@@ -27,8 +27,9 @@ describe("PracticeSession", () => {
 
     const answerInput = screen.getByLabelText("answer");
     const question = screen.getByText(/\+.*=/).textContent ?? "";
-    const [a, b] = question.match(/\d+/g)!.map(Number);
-    await user.type(answerInput, String(a + b));
+    const digits = question.match(/\d+/g)!.map(Number);
+    const sum = digits[0]! + digits[1]!;
+    await user.type(answerInput, String(sum));
     await user.click(screen.getByRole("button", { name: "Submit" }));
 
     expect(screen.getByText("Correct!")).toBeInTheDocument();

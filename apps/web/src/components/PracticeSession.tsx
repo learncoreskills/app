@@ -1,4 +1,9 @@
-import { createMasterySignal, createSession, type AdditionSession } from "@learncoreskills/mental-addition";
+import {
+  createMasterySignal,
+  createSession,
+  type AdditionSession,
+  type Tier,
+} from "@learncoreskills/mental-addition";
 import { useState } from "react";
 
 import { pluginRegistry } from "../registry.js";
@@ -9,7 +14,7 @@ const DEFAULT_FEEDBACK_DELAY_MS = 1200;
 
 export interface PracticeSessionProps {
   childId: string;
-  tier: number;
+  tier: Tier;
   onComplete: () => void;
   /** Overridable for tests — the real UI uses the default so feedback is visible before advancing. */
   feedbackDelayMs?: number;

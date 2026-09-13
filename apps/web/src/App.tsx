@@ -1,3 +1,4 @@
+import type { Tier } from "@learncoreskills/mental-addition";
 import { useState } from "react";
 
 import { MasteryDisplay } from "./components/MasteryDisplay.js";
@@ -7,7 +8,7 @@ import { TierPicker } from "./components/TierPicker.js";
 import { useMastery } from "./hooks/useMastery.js";
 import { useProfiles } from "./hooks/useProfiles.js";
 
-type Screen = { name: "home" } | { name: "session"; tier: number };
+type Screen = { name: "home" } | { name: "session"; tier: Tier };
 
 export function App() {
   const { children, activeChildId, createProfile, switchProfile } = useProfiles();

@@ -1,14 +1,18 @@
+import type { Tier } from "@learncoreskills/mental-addition";
 import { useState } from "react";
 
 import { mentalAdditionCompetency } from "../curriculum.js";
 
 export interface TierPickerProps {
-  onStart: (tier: number) => void;
+  onStart: (tier: Tier) => void;
 }
 
 export function TierPicker({ onStart }: TierPickerProps) {
-  const [tier, setTier] = useState(1);
-  const tiers = Array.from({ length: mentalAdditionCompetency.tierCount }, (_, i) => i + 1);
+  const [tier, setTier] = useState<Tier>(1);
+  const tiers = Array.from(
+    { length: mentalAdditionCompetency.tierCount },
+    (_, i) => (i + 1) as Tier,
+  );
 
   return (
     <div>
@@ -17,7 +21,7 @@ export function TierPicker({ onStart }: TierPickerProps) {
       <select
         id="tier-select"
         value={tier}
-        onChange={(e) => setTier(Number(e.target.value))}
+        onChange={(e) => setTier(Number(e.target.value) as Tier)}
       >
         {tiers.map((t) => (
           <option key={t} value={t}>
