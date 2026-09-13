@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "../specs"
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": "../blog"
+		}
+	],
+	"settings": {}
+}
