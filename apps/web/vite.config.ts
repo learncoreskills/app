@@ -1,10 +1,11 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-// Served from https://learncoreskills.github.io/app/ in production (repo name "app"),
+// Built output is pushed to the public learncoreskills/distrib repo (this repo, learncoreskills/app,
+// stays private) and served from https://learncoreskills.github.io/distrib/ in production —
 // but from the site root during local dev so `npm run dev` isn't awkward to use.
 export default defineConfig(({ mode }) => ({
-  base: mode === "production" ? "/app/" : "/",
+  base: mode === "production" ? "/distrib/" : "/",
   plugins: [react()],
   optimizeDeps: {
     exclude: ["@learncoreskills/competency-model"],
