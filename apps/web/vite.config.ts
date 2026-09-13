@@ -8,6 +8,12 @@ export default defineConfig(({ mode }) => ({
   base: mode === "production" ? "/distrib/" : "/",
   plugins: [react()],
   optimizeDeps: {
-    exclude: ["@learncoreskills/competency-model"],
+    exclude: [
+      "@learncoreskills/competency-model",
+      "@learncoreskills/plugin-engine",
+      "@learncoreskills/mastery-engine",
+      "@learncoreskills/mental-addition",
+      "@learncoreskills/profiles",
+    ],
   },
 }));

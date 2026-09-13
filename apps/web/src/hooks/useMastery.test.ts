@@ -1,0 +1,48 @@
+import type { MasterySignal } from "@learncoreskills/plugin-engine";
+import { renderHook } from "@testing-library/react";
+import { beforeEach, describe, expect, it } from "vitest";
+
+import { appendMasterySignal } from "../storage/masterySignals.js";
+import { useMastery } from "./useMastery.js";
+
+function makeSignal(overrides: Partial<MasterySignal> = {}): MasterySignal {
+  return {
+    competencyId: "math.addition.mental",
+    tier: 1,
+    correct: true,
+    timeMs: 1000,
+    timestamp: Date.now(),
+    questionId: "q1",
+    ...overrides,
+  };
+}
+
+beforeEach(() => {
+  window.localStorage.clear();
+});
+
+describe("useMastery", () => {
+  it("returns null when childId is null", () => {
+    const { result } = renderHook(() => useMastery(null));
+    expect(result.current).toBeNull();
+  });
+
+  it("returns 0% when no signals have been recorded", () => {
+    const { result } = renderHook(() => useMastery("alex"));
+    expect(result.current?.percentage).toBe(0);
+  });
+
+  it("reflects newly appended signals when refreshToken changes", () => {
+    const { result, rerender } = renderHook(({ token }: { token: number }) => useMastery("alex", token), {
+      initialProps: { token: 0 },
+    });
+    expect(result.current?.percentage).toBe(0);
+
+    for (let i = 0; i < 10; i++) {
+      appendMasterySignal("alex", makeSignal({ questionId: `q${i}` }));
+    }
+    rerender({ token: 1 });
+
+    expect(result.current?.tiers[0]?.percentage).toBe(100);
+  });
+});

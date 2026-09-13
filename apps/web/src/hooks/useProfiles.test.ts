@@ -1,0 +1,49 @@
+import { act, renderHook } from "@testing-library/react";
+import { beforeEach, describe, expect, it } from "vitest";
+
+import { useProfiles } from "./useProfiles.js";
+
+beforeEach(() => {
+  window.localStorage.clear();
+});
+
+describe("useProfiles", () => {
+  it("starts with no children and no active profile", () => {
+    const { result } = renderHook(() => useProfiles());
+    expect(result.current.children).toEqual([]);
+    expect(result.current.activeChildId).toBeNull();
+  });
+
+  it("createProfile adds a child and auto-activates the first one", () => {
+    const { result } = renderHook(() => useProfiles());
+
+    act(() => result.current.createProfile("Alex"));
+
+    expect(result.current.children).toHaveLength(1);
+    expect(result.current.children[0]?.alias).toBe("Alex");
+    expect(result.current.activeChildId).toBe(result.current.children[0]?.id);
+  });
+
+  it("createProfile for a second child does not change the active child", () => {
+    const { result } = renderHook(() => useProfiles());
+
+    act(() => result.current.createProfile("Alex"));
+    const firstId = result.current.activeChildId;
+    act(() => result.current.createProfile("Sam"));
+
+    expect(result.current.children).toHaveLength(2);
+    expect(result.current.activeChildId).toBe(firstId);
+  });
+
+  it("switchProfile updates the active child", () => {
+    const { result } = renderHook(() => useProfiles());
+
+    act(() => result.current.createProfile("Alex"));
+    act(() => result.current.createProfile("Sam"));
+    const samId = result.current.children[1]!.id;
+
+    act(() => result.current.switchProfile(samId));
+
+    expect(result.current.activeChildId).toBe(samId);
+  });
+});

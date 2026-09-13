@@ -1,41 +1,57 @@
-import type { Competency, Subject } from "@learncoreskills/competency-model";
-import { validateCompetencyModel } from "@learncoreskills/competency-model";
+import { useState } from "react";
 
-// Placeholder data — the real curriculum content lands with a later feature
-// (docs/product/CURRICULUM.md). This just proves packages/core/competency-model
-// is wired up end-to-end through the deploy pipeline.
-const subjects: Subject[] = [{ id: "mathematics", nameKey: "subject.mathematics.name" }];
+import { MasteryDisplay } from "./components/MasteryDisplay.js";
+import { PracticeSession } from "./components/PracticeSession.js";
+import { ProfileManager } from "./components/ProfileManager.js";
+import { TierPicker } from "./components/TierPicker.js";
+import { useMastery } from "./hooks/useMastery.js";
+import { useProfiles } from "./hooks/useProfiles.js";
 
-const competencies: Competency[] = [
-  {
-    id: "math.addition.mental",
-    nameKey: "competency.math.addition.mental.name",
-    descriptionKey: "competency.math.addition.mental.description",
-    subjectId: "mathematics",
-    level: 1,
-    tierCount: 5,
-    prerequisiteIds: [],
-  },
-];
+type Screen = { name: "home" } | { name: "session"; tier: number };
 
 export function App() {
-  const result = validateCompetencyModel(subjects, competencies);
+  const { children, activeChildId, createProfile, switchProfile } = useProfiles();
+  const [screen, setScreen] = useState<Screen>({ name: "home" });
+  const [masteryRefreshToken, setMasteryRefreshToken] = useState(0);
+  const mastery = useMastery(activeChildId, masteryRefreshToken);
+
+  function handleSwitchProfile(childId: string): void {
+    switchProfile(childId);
+    setScreen({ name: "home" });
+  }
 
   return (
     <main style={{ fontFamily: "system-ui, sans-serif", padding: "2rem" }}>
       <h1>Learn Core Skills</h1>
-      <p>Deploy pipeline placeholder — real UI lands with later features.</p>
-      <p>
-        <code>packages/core/competency-model</code> validation of a sample competency set:{" "}
-        <strong>{result.valid ? "valid ✓" : "invalid ✗"}</strong>
-      </p>
-      <ul>
-        {competencies.map((c) => (
-          <li key={c.id}>
-            {c.id} — subject: {c.subjectId}, level: {c.level}, tiers: {c.tierCount}
-          </li>
-        ))}
-      </ul>
+
+      <ProfileManager
+        profiles={children}
+        activeChildId={activeChildId}
+        onCreate={createProfile}
+        onSwitch={handleSwitchProfile}
+      />
+
+      {activeChildId !== null && (
+        <section>
+          <MasteryDisplay mastery={mastery} />
+
+          {screen.name === "home" && (
+            <TierPicker onStart={(tier) => setScreen({ name: "session", tier })} />
+          )}
+
+          {screen.name === "session" && (
+            <PracticeSession
+              key={`${activeChildId}-${screen.tier}`}
+              childId={activeChildId}
+              tier={screen.tier}
+              onComplete={() => {
+                setMasteryRefreshToken((t) => t + 1);
+                setScreen({ name: "home" });
+              }}
+            />
+          )}
+        </section>
+      )}
     </main>
   );
 }
