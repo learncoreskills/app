@@ -1,6 +1,7 @@
 import type { Tier } from "@learncoreskills/mental-addition";
 import { useState } from "react";
 
+import "./App.css";
 import { MasteryDisplay } from "./components/MasteryDisplay.js";
 import { PracticeSession } from "./components/PracticeSession.js";
 import { ProfileManager } from "./components/ProfileManager.js";
@@ -22,8 +23,13 @@ export function App() {
   }
 
   return (
-    <main style={{ fontFamily: "system-ui, sans-serif", padding: "2rem" }}>
-      <h1>Learn Core Skills</h1>
+    <main className="app-shell">
+      <header className="app-header">
+        <span className="app-mascot" aria-hidden="true">
+          🦉
+        </span>
+        <h1 className="app-title">Learn Core Skills</h1>
+      </header>
 
       <ProfileManager
         profiles={children}

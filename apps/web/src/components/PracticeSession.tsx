@@ -59,31 +59,45 @@ export function PracticeSession({
     }, feedbackDelayMs);
   }
 
+  const progressPercent = (currentIndex / SESSION_LENGTH) * 100;
+
   return (
-    <div>
-      <p>
-        Question {currentIndex + 1} of {SESSION_LENGTH}
-      </p>
-      <p>
-        {question.operandA} + {question.operandB} = ?
-      </p>
-      <form onSubmit={handleSubmit}>
+    <div className="card">
+      <div className="session-progress">
+        <p>
+          Question {currentIndex + 1} of {SESSION_LENGTH}
+        </p>
+      </div>
+      <div className="progress-track" aria-hidden="true">
+        <span className="progress-fill" style={{ width: `${progressPercent}%` }} />
+      </div>
+      <div className="equation-card">
+        <p>
+          {question.operandA} + {question.operandB} = ?
+        </p>
+      </div>
+      <form onSubmit={handleSubmit} className="answer-form">
         <input
           type="number"
           aria-label="answer"
+          className="text-input answer-input"
           value={answer}
           onChange={(e) => setAnswer(e.target.value)}
           disabled={feedback !== null}
         />
-        <button type="submit" disabled={feedback !== null}>
-          Submit
+        <button type="submit" className="btn" disabled={feedback !== null}>
+          <span aria-hidden="true">✅ </span>Submit
         </button>
       </form>
       {feedback !== null &&
         (feedback.correct ? (
-          <p role="status">Correct!</p>
+          <p role="status" className="feedback-banner feedback-correct">
+            <span aria-hidden="true">🎉 </span>Correct!
+          </p>
         ) : (
-          <p role="status">Not quite — the answer was {feedback.correctSum}.</p>
+          <p role="status" className="feedback-banner feedback-incorrect">
+            <span aria-hidden="true">💛 </span>Not quite — the answer was {feedback.correctSum}.
+          </p>
         ))}
     </div>
   );

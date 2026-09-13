@@ -6,10 +6,16 @@ export interface MasteryDisplayProps {
 
 export function MasteryDisplay({ mastery }: MasteryDisplayProps) {
   const percentage = mastery?.percentage ?? 0;
+  const rounded = Math.round(percentage);
 
   return (
-    <p>
-      Mental addition mastery: <strong>{Math.round(percentage)}%</strong>
-    </p>
+    <div className="card">
+      <p className="mastery-text">
+        <span aria-hidden="true">⭐</span> Mental addition mastery: <strong>{rounded}%</strong>
+      </p>
+      <span className="progress-track" aria-hidden="true">
+        <span className="progress-fill" style={{ width: `${rounded}%` }} />
+      </span>
+    </div>
   );
 }

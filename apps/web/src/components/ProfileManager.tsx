@@ -8,6 +8,23 @@ export interface ProfileManagerProps {
   onSwitch: (childId: string) => void;
 }
 
+const AVATARS = ["🐵", "🐸", "🦊", "🐼", "🐯", "🐨", "🐰", "🦁", "🐷", "🐙"];
+const AVATAR_COLORS = [
+  "#ff8a3d",
+  "#3fa9f5",
+  "#3ecf6e",
+  "#ff6f9c",
+  "#7c4dff",
+  "#00c2a8",
+  "#ffc93c",
+];
+
+function pickFor(id: string, palette: string[]): string {
+  let hash = 0;
+  for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) % 997;
+  return palette[hash % palette.length]!;
+}
+
 export function ProfileManager({ profiles, activeChildId, onCreate, onSwitch }: ProfileManagerProps) {
   const [alias, setAlias] = useState("");
 
@@ -19,32 +36,57 @@ export function ProfileManager({ profiles, activeChildId, onCreate, onSwitch }: 
   }
 
   return (
-    <div>
-      <h2>{profiles.length === 0 ? "Add your first child" : "Children"}</h2>
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="alias-input">Child's name</label>
-        <input
-          id="alias-input"
-          type="text"
-          value={alias}
-          onChange={(e) => setAlias(e.target.value)}
-        />
-        <button type="submit">Add child</button>
+    <div className="card">
+      <h2 className="card-title">
+        <span aria-hidden="true">{profiles.length === 0 ? "👋" : "🧒"}</span>
+        {profiles.length === 0 ? "Add your first child" : "Children"}
+      </h2>
+      <form onSubmit={handleSubmit} className="form-row">
+        <div className="field">
+          <label htmlFor="alias-input" className="field-label">
+            Child's name
+          </label>
+          <input
+            id="alias-input"
+            type="text"
+            className="text-input"
+            value={alias}
+            onChange={(e) => setAlias(e.target.value)}
+          />
+        </div>
+        <button type="submit" className="btn">
+          <span aria-hidden="true">➕ </span>Add child
+        </button>
       </form>
       {profiles.length > 0 && (
-        <ul>
-          {profiles.map((child) => (
-            <li key={child.id}>
-              {child.alias}
-              {child.id === activeChildId ? (
-                " (active)"
-              ) : (
-                <button type="button" onClick={() => onSwitch(child.id)}>
-                  Switch to {child.alias}
-                </button>
-              )}
-            </li>
-          ))}
+        <ul className="profile-list">
+          {profiles.map((child) => {
+            const isActive = child.id === activeChildId;
+            return (
+              <li
+                key={child.id}
+                className={`profile-chip${isActive ? " is-active" : ""}`}
+              >
+                <span
+                  className="avatar-circle"
+                  style={{ background: pickFor(child.id, AVATAR_COLORS) }}
+                  aria-hidden="true"
+                >
+                  {pickFor(child.id, AVATARS)}
+                </span>
+                <span className="profile-name">{child.alias}</span>
+                {isActive ? (
+                  <span className="active-badge">
+                    <span aria-hidden="true">⭐</span> (active)
+                  </span>
+                ) : (
+                  <button type="button" className="btn btn-ghost" onClick={() => onSwitch(child.id)}>
+                    Switch to {child.alias}
+                  </button>
+                )}
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>

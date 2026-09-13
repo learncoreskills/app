@@ -15,22 +15,29 @@ export function TierPicker({ onStart }: TierPickerProps) {
   );
 
   return (
-    <div>
-      <h2>Mental addition</h2>
-      <label htmlFor="tier-select">Tier</label>
-      <select
-        id="tier-select"
-        value={tier}
-        onChange={(e) => setTier(Number(e.target.value) as Tier)}
-      >
-        {tiers.map((t) => (
-          <option key={t} value={t}>
-            Tier {t}
-          </option>
-        ))}
-      </select>
-      <button type="button" onClick={() => onStart(tier)}>
-        Start session
+    <div className="card">
+      <h2 className="card-title">
+        <span aria-hidden="true">➕</span>Mental addition
+      </h2>
+      <div className="field">
+        <label htmlFor="tier-select" className="field-label">
+          Tier
+        </label>
+        <select
+          id="tier-select"
+          className="select-input"
+          value={tier}
+          onChange={(e) => setTier(Number(e.target.value) as Tier)}
+        >
+          {tiers.map((t) => (
+            <option key={t} value={t}>
+              Tier {t}
+            </option>
+          ))}
+        </select>
+      </div>
+      <button type="button" className="btn btn-teal btn-lg" onClick={() => onStart(tier)}>
+        <span aria-hidden="true">🚀 </span>Start session
       </button>
     </div>
   );
