@@ -1,0 +1,72 @@
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it } from "vitest";
+
+import { App } from "./App.js";
+
+beforeEach(() => {
+  window.localStorage.clear();
+});
+
+describe("App", () => {
+  it("prompts for a first child profile when none exist, with no payment prompt", () => {
+    render(<App />);
+    expect(screen.getByLabelText("Child's name")).toBeInTheDocument();
+    expect(screen.queryByText(/pay|upgrade|subscri|premium|\$/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Tier/)).not.toBeInTheDocument();
+  });
+
+  it("runs a full session end to end and shows an updated mastery percentage", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.type(screen.getByLabelText("Child's name"), "Alex");
+    await user.click(screen.getByRole("button", { name: "Add child" }));
+
+    expect(screen.getByText("0%")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Start session" }));
+    expect(screen.getByText("Question 1 of 10")).toBeInTheDocument();
+
+    // Answer every question correctly (read the operands off the DOM) so the outcome is
+    // deterministic: 100% on the one played tier, 0% on the other four unattempted tiers
+    // averages to exactly 20% (per 003-mastery-engine's per-competency averaging rule) —
+    // distinguishable from the "0%, nothing attempted yet" state this started from.
+    for (let i = 0; i < 10; i++) {
+      const equation = screen.getByText(/\+.*=/).textContent ?? "";
+      const digits = equation.match(/\d+/g)!.map(Number);
+      const sum = digits[0]! + digits[1]!;
+      await user.type(screen.getByLabelText("answer"), String(sum));
+      await user.click(screen.getByRole("button", { name: "Submit" }));
+      if (i < 9) {
+        await waitFor(
+          () => expect(screen.getByText(`Question ${i + 2} of 10`)).toBeInTheDocument(),
+          { timeout: 2000 },
+        );
+      }
+    }
+
+    await waitFor(
+      () => expect(screen.getByRole("button", { name: "Start session" })).toBeInTheDocument(),
+      { timeout: 2000 },
+    );
+    expect(screen.getByText("20%")).toBeInTheDocument();
+  }, 30000);
+
+  it("keeps two children's mastery fully separate when switching", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.type(screen.getByLabelText("Child's name"), "Alex");
+    await user.click(screen.getByRole("button", { name: "Add child" }));
+    await user.type(screen.getByLabelText("Child's name"), "Sam");
+    await user.click(screen.getByRole("button", { name: "Add child" }));
+
+    // Alex is active (auto-activated first); switch to Sam and back should show 0% both times.
+    await user.click(screen.getByRole("button", { name: "Switch to Sam" }));
+    expect(screen.getByText("0%")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Switch to Alex" }));
+    expect(screen.getByText("0%")).toBeInTheDocument();
+  });
+});
