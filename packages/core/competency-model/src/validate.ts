@@ -1,0 +1,129 @@
+import type { Competency, Subject } from "./types.js";
+
+export interface ValidationResult {
+  valid: boolean;
+  errors: ValidationError[];
+}
+
+export type ValidationError =
+  | { kind: "duplicate-subject-id"; id: string }
+  | { kind: "duplicate-competency-id"; id: string }
+  | { kind: "unknown-subject-reference"; competencyId: string; subjectId: string }
+  | { kind: "unknown-prerequisite-reference"; competencyId: string; prerequisiteId: string }
+  | { kind: "invalid-tier-count"; competencyId: string; tierCount: number }
+  | { kind: "invalid-level"; competencyId: string; level: number }
+  | { kind: "prerequisite-cycle"; competencyIds: string[] };
+
+/**
+ * Returns the competency ids participating in one or more prerequisite cycles, or an empty
+ * array if the prerequisiteIds graph over the given competencies is acyclic.
+ */
+export function detectPrerequisiteCycles(competencies: Competency[]): string[] {
+  const byId = new Map(competencies.map((c) => [c.id, c]));
+  const state = new Map<string, "visiting" | "done">();
+  const cyclic = new Set<string>();
+
+  function visit(id: string, path: string[]): void {
+    const status = state.get(id);
+    if (status === "done") return;
+    if (status === "visiting") {
+      const cycleStart = path.indexOf(id);
+      for (const cycleId of path.slice(cycleStart)) cyclic.add(cycleId);
+      return;
+    }
+
+    state.set(id, "visiting");
+    const competency = byId.get(id);
+    if (competency) {
+      for (const prerequisiteId of competency.prerequisiteIds) {
+        if (byId.has(prerequisiteId)) visit(prerequisiteId, [...path, id]);
+      }
+    }
+    state.set(id, "done");
+  }
+
+  for (const competency of competencies) visit(competency.id, []);
+
+  return [...cyclic];
+}
+
+/**
+ * Convenience lookup: returns the Competency with the given id from the set, or undefined.
+ * Never throws.
+ */
+export function findCompetency(
+  competencies: Competency[],
+  id: string,
+): Competency | undefined {
+  return competencies.find((c) => c.id === id);
+}
+
+/**
+ * Validates a loaded set of subjects and competencies. Pure function: same input set always
+ * yields the same result.
+ */
+export function validateCompetencyModel(
+  subjects: Subject[],
+  competencies: Competency[],
+): ValidationResult {
+  const errors: ValidationError[] = [];
+
+  const seenSubjectIds = new Set<string>();
+  for (const subject of subjects) {
+    if (seenSubjectIds.has(subject.id)) {
+      errors.push({ kind: "duplicate-subject-id", id: subject.id });
+    }
+    seenSubjectIds.add(subject.id);
+  }
+
+  const seenCompetencyIds = new Set<string>();
+  for (const competency of competencies) {
+    if (seenCompetencyIds.has(competency.id)) {
+      errors.push({ kind: "duplicate-competency-id", id: competency.id });
+    }
+    seenCompetencyIds.add(competency.id);
+  }
+
+  for (const competency of competencies) {
+    if (!seenSubjectIds.has(competency.subjectId)) {
+      errors.push({
+        kind: "unknown-subject-reference",
+        competencyId: competency.id,
+        subjectId: competency.subjectId,
+      });
+    }
+
+    if (!Number.isInteger(competency.tierCount) || competency.tierCount < 1) {
+      errors.push({
+        kind: "invalid-tier-count",
+        competencyId: competency.id,
+        tierCount: competency.tierCount,
+      });
+    }
+
+    if (!Number.isInteger(competency.level) || competency.level < 1 || competency.level > 5) {
+      errors.push({
+        kind: "invalid-level",
+        competencyId: competency.id,
+        level: competency.level,
+      });
+    }
+
+    for (const prerequisiteId of competency.prerequisiteIds) {
+      if (!seenCompetencyIds.has(prerequisiteId)) {
+        errors.push({
+          kind: "unknown-prerequisite-reference",
+          competencyId: competency.id,
+          prerequisiteId,
+        });
+      }
+    }
+  }
+
+  const cyclicIds = detectPrerequisiteCycles(competencies);
+  if (cyclicIds.length > 0) {
+    errors.push({ kind: "prerequisite-cycle", competencyIds: cyclicIds });
+  }
+
+  return { valid: errors.length === 0, errors };
+}
