@@ -19,7 +19,7 @@ describe("BlogPostPage", () => {
     renderAt("daily-practice-and-docs");
     expect(screen.getByText("2026-09-14")).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /day 3: daily sessions/i }),
+      screen.getByRole("heading", { name: /day 3: a smarter daily practice/i }),
     ).toBeInTheDocument();
   });
 
