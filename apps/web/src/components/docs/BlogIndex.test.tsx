@@ -5,7 +5,7 @@ import { MemoryRouter } from "react-router-dom";
 import { BlogIndex } from "./BlogIndex.js";
 
 describe("BlogIndex", () => {
-  it("lists posts newest first and excludes non-post files", () => {
+  it("lists posts newest first with a summary and excludes non-post files", () => {
     render(
       <MemoryRouter>
         <BlogIndex />
@@ -13,7 +13,18 @@ describe("BlogIndex", () => {
     );
 
     const links = screen.getAllByRole("link");
-    expect(links[0]).toHaveAttribute("href", "/blog/daily-practice-plan-and-implementation");
+    expect(links[0]).toHaveAttribute("href", "/blog/daily-practice-and-docs");
     expect(screen.queryByRole("link", { name: /README/i })).not.toBeInTheDocument();
+    expect(document.querySelectorAll(".docs-entry-summary").length).toBeGreaterThan(0);
+  });
+
+  it("does not show pagination controls when there are 5 or fewer posts", () => {
+    render(
+      <MemoryRouter>
+        <BlogIndex />
+      </MemoryRouter>,
+    );
+
+    expect(screen.queryByRole("navigation", { name: /blog pages/i })).not.toBeInTheDocument();
   });
 });

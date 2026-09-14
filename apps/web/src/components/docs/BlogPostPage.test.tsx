@@ -16,10 +16,10 @@ function renderAt(id: string) {
 
 describe("BlogPostPage", () => {
   it("renders a known post's title, date, and content", () => {
-    renderAt("daily-practice-plan-and-implementation");
+    renderAt("daily-practice-and-docs");
     expect(screen.getByText("2026-09-14")).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /seventh feature: daily practice/i }),
+      screen.getByRole("heading", { name: /day 3: daily sessions/i }),
     ).toBeInTheDocument();
   });
 

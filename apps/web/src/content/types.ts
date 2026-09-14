@@ -14,5 +14,7 @@ export interface BlogPost {
   /** YYYY-MM-DD */
   date: string;
   title: string;
+  /** First paragraph after the title, for the paginated index list. */
+  summary: string;
   content: string;
 }

@@ -1,3 +1,4 @@
+import { extractSummary } from "./extractSummary.js";
 import { extractTitle } from "./extractTitle.js";
 import { parseBlogFilename } from "./parseBlogFilename.js";
 import type { BlogPost } from "./types.js";
@@ -21,6 +22,7 @@ export function loadBlog(): BlogPost[] {
       id: parsed.id,
       date: parsed.date,
       title: extractTitle(content, parsed.id),
+      summary: extractSummary(content),
       content,
     });
   }

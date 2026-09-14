@@ -131,6 +131,42 @@
   margin-top: 0.25rem;
 }
 
+.docs-entry-summary {
+  margin: 0.5rem 0 0;
+  color: var(--docs-color-text);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.docs-pagination {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.docs-pagination button {
+  font-family: var(--docs-font-ui);
+  font-size: 0.85rem;
+  border: 1px solid var(--docs-color-border);
+  border-radius: 6px;
+  background: var(--docs-color-surface);
+  color: var(--docs-color-text);
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+}
+
+.docs-pagination button:hover:not(:disabled),
+.docs-pagination button:focus-visible:not(:disabled) {
+  color: var(--docs-color-accent);
+  border-color: var(--docs-color-accent);
+}
+
+.docs-pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .docs-category-heading {
   font-family: var(--docs-font-ui);
   font-size: 0.85rem;
