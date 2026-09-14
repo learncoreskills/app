@@ -16,6 +16,11 @@ describe("App", () => {
     expect(screen.queryByText(/Tier/)).not.toBeInTheDocument();
   });
 
+  it("shows a Documentation link even before any child profile exists (FR-011)", () => {
+    render(<App />);
+    expect(screen.getByRole("link", { name: "Documentation" })).toHaveAttribute("href", "/docs");
+  });
+
   it("runs a full session end to end and shows an updated mastery percentage", async () => {
     const user = userEvent.setup();
     render(<App />);

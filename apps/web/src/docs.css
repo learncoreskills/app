@@ -1,0 +1,168 @@
+/*
+  Professional/calm theme for the parent-/teacher-facing documentation & blog area (FR-007).
+  Deliberately distinct from App.css's playful child-facing look (SC-003).
+
+  App.css sets `background`, `font-family`, and `color` on the global `body` element — those are
+  inherited/cascading properties that would otherwise bleed into this area, so .docs-theme
+  explicitly resets all three on itself rather than merely adding new rules alongside body's
+  (see 010-docs-and-blog/research.md Decision — /speckit-analyze finding C1).
+*/
+
+.docs-theme {
+  --docs-color-bg: #f7f7f5;
+  --docs-color-surface: #ffffff;
+  --docs-color-border: #e2e2df;
+  --docs-color-text: #2b2b2e;
+  --docs-color-text-muted: #5c5c62;
+  --docs-color-accent: #2f5d8a;
+  --docs-color-accent-soft: #eaf1f8;
+  --docs-font: "Georgia", "Iowan Old Style", "Palatino Linotype", serif;
+  --docs-font-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  min-height: 100vh;
+  background: var(--docs-color-bg);
+  background-attachment: initial;
+  font-family: var(--docs-font);
+  color: var(--docs-color-text);
+  line-height: 1.6;
+}
+
+.docs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--docs-color-border);
+  background: var(--docs-color-surface);
+  font-family: var(--docs-font-ui);
+}
+
+.docs-nav a {
+  color: var(--docs-color-accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.docs-nav a:hover,
+.docs-nav a:focus-visible {
+  text-decoration: underline;
+}
+
+.docs-nav .docs-nav-back {
+  margin-left: auto;
+  color: var(--docs-color-text-muted);
+  font-weight: 400;
+}
+
+.docs-main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.docs-badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-family: var(--docs-font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.docs-theme .build-info {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 2rem;
+  text-align: center;
+  font-family: var(--docs-font-ui);
+  font-size: 0.75rem;
+  color: var(--docs-color-text-muted);
+}
+
+.docs-badge-shipped {
+  background: #e3f2e7;
+  color: #2a6e3f;
+}
+
+.docs-badge-in-progress {
+  background: #fdf1dc;
+  color: #8a5a12;
+}
+
+.docs-badge-planned {
+  background: var(--docs-color-accent-soft);
+  color: var(--docs-color-accent);
+}
+
+.docs-entry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.docs-entry-list li {
+  border: 1px solid var(--docs-color-border);
+  border-radius: 8px;
+  background: var(--docs-color-surface);
+  padding: 0.9rem 1.1rem;
+}
+
+.docs-entry-list a {
+  color: var(--docs-color-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.docs-entry-list a:hover,
+.docs-entry-list a:focus-visible {
+  color: var(--docs-color-accent);
+}
+
+.docs-entry-meta {
+  font-family: var(--docs-font-ui);
+  font-size: 0.85rem;
+  color: var(--docs-color-text-muted);
+  margin-top: 0.25rem;
+}
+
+.docs-category-heading {
+  font-family: var(--docs-font-ui);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--docs-color-text-muted);
+  margin: 2rem 0 0.75rem;
+}
+
+.docs-markdown h1,
+.docs-markdown h2,
+.docs-markdown h3 {
+  font-family: var(--docs-font-ui);
+  color: var(--docs-color-text);
+}
+
+.docs-markdown table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+.docs-markdown th,
+.docs-markdown td {
+  border: 1px solid var(--docs-color-border);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+}
+
+.docs-markdown code {
+  background: var(--docs-color-accent-soft);
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}

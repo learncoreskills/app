@@ -51,12 +51,30 @@ body {
 }
 
 .app-header {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
   padding: 1.25rem 0 1.75rem;
   text-align: center;
+}
+
+.app-docs-link {
+  position: absolute;
+  top: 1.1rem;
+  right: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-ink-soft);
+  text-decoration: none;
+}
+
+.app-docs-link:hover,
+.app-docs-link:focus-visible {
+  color: var(--color-purple-dark);
+  text-decoration: underline;
 }
 
 .app-mascot {
@@ -108,7 +126,9 @@ body {
   color: #fff;
   background: var(--color-purple);
   box-shadow: 0 6px 0 var(--color-purple-dark);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
   white-space: nowrap;
 }
 
@@ -419,4 +439,13 @@ body {
   .btn {
     width: 100%;
   }
+}
+
+.app-shell .build-info {
+  margin-top: 2rem;
+  padding-top: 0.75rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--color-ink-soft);
+  opacity: 0.7;
 }

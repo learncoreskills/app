@@ -17,13 +17,37 @@ jobs:
   quality:
     name: Lint, typecheck, test, coverage
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: app
+
+      # 010-docs-and-blog bundles specs/blog content at build time (import.meta.glob), so both
+      # sibling repos must be checked out alongside app before any install/test/build step below.
+      # learncoreskills/specs is private — needs a token with read access (reusing the existing
+      # DISTRIB_DEPLOY_TOKEN, which already has cross-repo access for the deploy job below; swap
+      # in a separate, more narrowly-scoped secret here if that token's access doesn't cover it).
+      - name: Checkout learncoreskills/specs (private, content source)
+        uses: actions/checkout@v4
+        with:
+          repository: learncoreskills/specs
+          token: ${{ secrets.DISTRIB_DEPLOY_TOKEN }}
+          path: specs
+
+      - name: Checkout learncoreskills/blog (public, content source)
+        uses: actions/checkout@v4
+        with:
+          repository: learncoreskills/blog
+          path: blog
 
       - uses: actions/setup-node@v4
         with:
-          node-version-file: ".nvmrc"
+          node-version-file: "app/.nvmrc"
           cache: "npm"
+          cache-dependency-path: "app/package-lock.json"
 
       - run: npm install
 
@@ -31,7 +55,7 @@ jobs:
 
       - run: npm run typecheck
 
-      - name: Test with coverage (95%+ gate on packages/core/*, ADR-0004)
+      - name: Test with coverage (95%+ gate on packages/core/*, ADR-0004; 70% gate on apps/web)
         run: npm run coverage
 
       - name: Build (typecheck + production bundle for apps/web)
@@ -42,13 +66,32 @@ jobs:
     needs: quality
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: app
+
+      - name: Checkout learncoreskills/specs (private, content source)
+        uses: actions/checkout@v4
+        with:
+          repository: learncoreskills/specs
+          token: ${{ secrets.DISTRIB_DEPLOY_TOKEN }}
+          path: specs
+
+      - name: Checkout learncoreskills/blog (public, content source)
+        uses: actions/checkout@v4
+        with:
+          repository: learncoreskills/blog
+          path: blog
 
       - uses: actions/setup-node@v4
         with:
-          node-version-file: ".nvmrc"
+          node-version-file: "app/.nvmrc"
           cache: "npm"
+          cache-dependency-path: "app/package-lock.json"
 
       - run: npm install
 
@@ -59,15 +102,15 @@ jobs:
       # learncoreskills/distrib repo, which serves it via classic "deploy from a branch" Pages,
       # fronted by the custom domain learncoreskills.com. `cname` below writes the CNAME file
       # into the published branch on every deploy — without it, each deploy force-pushes the
-      # branch and silently drops the custom-domain config, since publish_dir (apps/web/dist)
-      # never contains one itself.
+      # branch and silently drops the custom-domain config, since publish_dir
+      # (app/apps/web/dist) never contains one itself.
       - name: Push build output to learncoreskills/distrib
         uses: peaceiris/actions-gh-pages@v4
         with:
           personal_token: ${{ secrets.DISTRIB_DEPLOY_TOKEN }}
           external_repository: learncoreskills/distrib
           publish_branch: main
-          publish_dir: apps/web/dist
+          publish_dir: app/apps/web/dist
           cname: learncoreskills.com
           user_name: "github-actions[bot]"
           user_email: "github-actions[bot]@users.noreply.github.com"
