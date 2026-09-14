@@ -27,14 +27,14 @@ jobs:
 
       # 010-docs-and-blog bundles specs/blog content at build time (import.meta.glob), so both
       # sibling repos must be checked out alongside app before any install/test/build step below.
-      # learncoreskills/specs is private — needs a token with read access (reusing the existing
-      # DISTRIB_DEPLOY_TOKEN, which already has cross-repo access for the deploy job below; swap
-      # in a separate, more narrowly-scoped secret here if that token's access doesn't cover it).
+      # learncoreskills/specs is private — needs a token with read access. READ_TOKEN is a
+      # narrowly-scoped PAT (read-only on specs) kept separate from DISTRIB_DEPLOY_TOKEN, which
+      # stays limited to pushing built output to distrib in the deploy job below.
       - name: Checkout learncoreskills/specs (private, content source)
         uses: actions/checkout@v4
         with:
           repository: learncoreskills/specs
-          token: ${{ secrets.DISTRIB_DEPLOY_TOKEN }}
+          token: ${{ secrets.READ_TOKEN }}
           path: specs
 
       - name: Checkout learncoreskills/blog (public, content source)
@@ -78,7 +78,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: learncoreskills/specs
-          token: ${{ secrets.DISTRIB_DEPLOY_TOKEN }}
+          token: ${{ secrets.READ_TOKEN }}
           path: specs
 
       - name: Checkout learncoreskills/blog (public, content source)
