@@ -56,7 +56,11 @@ jobs:
 
       # This repo (learncoreskills/app) stays private. GitHub Pages requires a public repo on
       # the Free plan, so only the built static output — no source — is pushed to the public
-      # learncoreskills/distrib repo, which serves it via classic "deploy from a branch" Pages.
+      # learncoreskills/distrib repo, which serves it via classic "deploy from a branch" Pages,
+      # fronted by the custom domain learncoreskills.com. `cname` below writes the CNAME file
+      # into the published branch on every deploy — without it, each deploy force-pushes the
+      # branch and silently drops the custom-domain config, since publish_dir (apps/web/dist)
+      # never contains one itself.
       - name: Push build output to learncoreskills/distrib
         uses: peaceiris/actions-gh-pages@v4
         with:
@@ -64,6 +68,7 @@ jobs:
           external_repository: learncoreskills/distrib
           publish_branch: main
           publish_dir: apps/web/dist
+          cname: learncoreskills.com
           user_name: "github-actions[bot]"
           user_email: "github-actions[bot]@users.noreply.github.com"
           commit_message: "Deploy ${{ github.repository }}@${{ github.sha }}"
