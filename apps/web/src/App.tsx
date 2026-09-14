@@ -37,12 +37,14 @@ function PracticeApp() {
           🦉
         </span>
         <h1 className="app-title">Learn Core Skills</h1>
-        <Link to="/docs" className="app-docs-link">
-          Documentation
-        </Link>
-        <Link to="/parent" className="app-docs-link">
-          Parent Area
-        </Link>
+        <nav className="app-header-links" aria-label="Parent and teacher links">
+          <Link to="/docs" className="app-docs-link">
+            Documentation
+          </Link>
+          <Link to="/parent" className="app-docs-link">
+            Parent Area
+          </Link>
+        </nav>
       </header>
 
       <ProfileManager
