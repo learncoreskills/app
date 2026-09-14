@@ -12,6 +12,7 @@ export interface UseProfilesResult {
   activeChildId: string | null;
   createProfile: (alias: string) => void;
   switchProfile: (childId: string) => void;
+  refresh: () => void;
 }
 
 export function useProfiles(): UseProfilesResult {
@@ -22,10 +23,15 @@ export function useProfiles(): UseProfilesResult {
     getActiveChildId(window.localStorage),
   );
 
-  function createProfile(alias: string): void {
-    createChildProfile(window.localStorage, alias);
+  /** Re-reads both pieces of state from storage — used after a write made outside this hook (e.g. a child import). */
+  function refresh(): void {
     setChildren(listChildProfiles(window.localStorage));
     setActiveChildId(getActiveChildId(window.localStorage));
+  }
+
+  function createProfile(alias: string): void {
+    createChildProfile(window.localStorage, alias);
+    refresh();
   }
 
   function switchProfile(childId: string): void {
@@ -33,5 +39,5 @@ export function useProfiles(): UseProfilesResult {
     setActiveChildId(getActiveChildId(window.localStorage));
   }
 
-  return { children, activeChildId, createProfile, switchProfile };
+  return { children, activeChildId, createProfile, switchProfile, refresh };
 }

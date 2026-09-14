@@ -21,6 +21,18 @@ describe("App", () => {
     expect(screen.getByRole("link", { name: "Documentation" })).toHaveAttribute("href", "/docs");
   });
 
+  it("shows a Parent Area link that navigates to /parent, and back again", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole("link", { name: "Parent Area" }));
+    expect(screen.getByRole("link", { name: "Back to practice app" })).toBeInTheDocument();
+
+    // Return to "/" so BrowserRouter's shared history doesn't leak into later tests in this file.
+    await user.click(screen.getByRole("link", { name: "Back to practice app" }));
+    expect(screen.getByLabelText("Child's name")).toBeInTheDocument();
+  });
+
   it("runs a full session end to end and shows an updated mastery percentage", async () => {
     const user = userEvent.setup();
     render(<App />);

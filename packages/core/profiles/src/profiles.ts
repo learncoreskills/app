@@ -37,6 +37,28 @@ export function createChildProfile(store: KeyValueStore, alias: string): ChildPr
   return child;
 }
 
+/**
+ * Writes `profile` into the profile list, replacing the existing entry with the same `id` if one
+ * exists, otherwise appending it. Used by child import (011-parent-area-export-import) to
+ * recreate/restore a profile with a specific, already-known id — unlike `createChildProfile`,
+ * which always mints a fresh one. If this is the first profile ever on this device, it becomes
+ * the active profile (same rule `createChildProfile` applies); an existing active profile is
+ * never changed by an upsert.
+ */
+export function upsertChildProfile(store: KeyValueStore, profile: ChildProfile): void {
+  const state = readState(store);
+  const index = state.children.findIndex((c) => c.id === profile.id);
+  const children =
+    index === -1
+      ? [...state.children, profile]
+      : state.children.map((c, i) => (i === index ? profile : c));
+
+  writeState(store, {
+    children,
+    activeChildId: state.activeChildId ?? profile.id,
+  });
+}
+
 /** Returns every child profile on this device, in creation order. */
 export function listChildProfiles(store: KeyValueStore): ChildProfile[] {
   return readState(store).children;

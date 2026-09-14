@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "exportedAt": 1757836800000,
+  "profile": {
+    "id": "fixture-child-1",
+    "alias": "Sample Child",
+    "createdAt": 1757750400000
+  },
+  "masterySignals": [
+    {
+      "competencyId": "math.addition.mental",
+      "tier": 1,
+      "correct": true,
+      "timeMs": 3200,
+      "timestamp": 1757750460000,
+      "questionId": "q1"
+    },
+    {
+      "competencyId": "math.addition.mental",
+      "tier": 1,
+      "correct": false,
+      "timeMs": 5400,
+      "timestamp": 1757750520000,
+      "questionId": "q2"
+    },
+    {
+      "competencyId": "math.addition.mental",
+      "tier": 2,
+      "correct": true,
+      "timeMs": 2800,
+      "timestamp": 1757836740000,
+      "questionId": "q3"
+    }
+  ]
+}

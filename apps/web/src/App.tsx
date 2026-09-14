@@ -10,6 +10,7 @@ import { DocPage } from "./components/docs/DocPage.js";
 import { DocsIndex } from "./components/docs/DocsIndex.js";
 import { DocsLayout } from "./components/docs/DocsLayout.js";
 import { MasteryDisplay } from "./components/MasteryDisplay.js";
+import { ParentArea } from "./components/parent/ParentArea.js";
 import { PracticeSession } from "./components/PracticeSession.js";
 import { ProfileManager } from "./components/ProfileManager.js";
 import { TierPicker } from "./components/TierPicker.js";
@@ -38,6 +39,9 @@ function PracticeApp() {
         <h1 className="app-title">Learn Core Skills</h1>
         <Link to="/docs" className="app-docs-link">
           Documentation
+        </Link>
+        <Link to="/parent" className="app-docs-link">
+          Parent Area
         </Link>
       </header>
 
@@ -112,6 +116,7 @@ export function App() {
             </DocsLayout>
           }
         />
+        <Route path="/parent" element={<ParentArea />} />
       </Routes>
     </BrowserRouter>
   );

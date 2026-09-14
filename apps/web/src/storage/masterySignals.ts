@@ -15,3 +15,12 @@ export function appendMasterySignal(childId: string, signal: MasterySignal): voi
   const signals = [...readMasterySignals(childId), signal];
   window.localStorage.setItem(childStorageKey(childId, SIGNALS_KEY), JSON.stringify(signals));
 }
+
+/**
+ * Replaces the child's entire persisted signal log with `signals` — unlike `appendMasterySignal`,
+ * which only adds one. Used by child import (011-parent-area-export-import) to restore a full
+ * exported history in one write.
+ */
+export function writeMasterySignals(childId: string, signals: MasterySignal[]): void {
+  window.localStorage.setItem(childStorageKey(childId, SIGNALS_KEY), JSON.stringify(signals));
+}

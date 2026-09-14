@@ -1,3 +1,4 @@
+import { upsertChildProfile } from "@learncoreskills/profiles";
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 
@@ -45,5 +46,18 @@ describe("useProfiles", () => {
     act(() => result.current.switchProfile(samId));
 
     expect(result.current.activeChildId).toBe(samId);
+  });
+
+  it("refresh picks up a profile written directly to storage (e.g. by an import)", () => {
+    const { result } = renderHook(() => useProfiles());
+    expect(result.current.children).toEqual([]);
+
+    act(() => {
+      upsertChildProfile(window.localStorage, { id: "imported-1", alias: "Riley", createdAt: 1 });
+    });
+    act(() => result.current.refresh());
+
+    expect(result.current.children).toHaveLength(1);
+    expect(result.current.activeChildId).toBe("imported-1");
   });
 });
