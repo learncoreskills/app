@@ -1,44 +1,53 @@
+import { deriveTopicGrade } from "@learncoreskills/mastery-engine";
 import { useState } from "react";
 
+import { useChildGrade } from "../hooks/useChildGrade.js";
 import { exercises, type Grade } from "../exercises.js";
 import type { PracticeSessionSelection } from "../mixedSession.js";
+import { readMasterySignals } from "../storage/masterySignals.js";
 
 export interface GradePickerProps {
+  childId: string;
   onStart: (selections: PracticeSessionSelection[]) => void;
 }
 
 /**
- * One checkbox per operation, plus (only while checked) a "Grade" selector for that operation —
- * replaces the old single Operation+Tier dropdown pair. A child can check one or more operations;
- * each checked operation keeps its own independent grade (data-model.md §4). "Start session" is
- * disabled until at least one operation is checked (spec.md FR-002).
+ * One checkbox per topic — no grade/level control (019-per-topic-grade-progression FR-009). Each
+ * checked topic's grade is resolved automatically at "Start session" time via deriveTopicGrade,
+ * from the child's own signal history and school grade, never chosen manually (spec.md FR-006/
+ * FR-007 — resolved once here, then fixed for the whole session).
  */
-export function GradePicker({ onStart }: GradePickerProps) {
-  const [gradeByExerciseKey, setGradeByExerciseKey] = useState<Record<string, Grade>>({});
-
-  const checkedKeys = exercises.map((e) => e.key).filter((key) => key in gradeByExerciseKey);
+export function GradePicker({ childId, onStart }: GradePickerProps) {
+  const [checkedKeys, setCheckedKeys] = useState<Set<string>>(new Set());
+  const { currentGrade: schoolGrade } = useChildGrade(childId);
 
   function toggleExercise(key: string, checked: boolean): void {
-    setGradeByExerciseKey((current) => {
-      const next = { ...current };
+    setCheckedKeys((current) => {
+      const next = new Set(current);
       if (checked) {
-        const exercise = exercises.find((e) => e.key === key);
-        next[key] = exercise?.competency.targetGrade === "P" ? "P" : 1;
+        next.add(key);
       } else {
-        delete next[key];
+        next.delete(key);
       }
       return next;
     });
   }
 
-  function setGrade(key: string, grade: Grade): void {
-    setGradeByExerciseKey((current) => ({ ...current, [key]: grade }));
-  }
-
   function handleStart(): void {
+    const signals = readMasterySignals(childId);
+    // "P" or not-yet-set both floor to 1 (spec.md FR-005 edge cases) — deriveTopicGrade never sees
+    // the "P" literal itself (contracts/derive-topic-grade.api.md).
+    const schoolGradeFloor = schoolGrade === "P" || schoolGrade === null ? 1 : schoolGrade;
+
     const selections: PracticeSessionSelection[] = exercises
-      .filter((e) => e.key in gradeByExerciseKey)
-      .map((e) => ({ exerciseKey: e.key, grade: gradeByExerciseKey[e.key]! }));
+      .filter((exercise) => checkedKeys.has(exercise.key))
+      .map((exercise) => {
+        const grade: Grade =
+          exercise.competency.gradeCount <= 1
+            ? "P"
+            : (deriveTopicGrade(signals, exercise.competency, schoolGradeFloor) as Grade);
+        return { exerciseKey: exercise.key, grade };
+      });
     onStart(selections);
   }
 
@@ -48,16 +57,8 @@ export function GradePicker({ onStart }: GradePickerProps) {
         <span aria-hidden="true">🧮 </span>Practice session
       </h2>
       {exercises.map((exercise) => {
-        const checked = exercise.key in gradeByExerciseKey;
-        const grades: Grade[] =
-          exercise.competency.targetGrade === "P"
-            ? ["P"]
-            : Array.from(
-                { length: exercise.competency.gradeCount },
-                (_, i) => (i + 1) as Grade,
-              );
+        const checked = checkedKeys.has(exercise.key);
         const checkboxId = `exercise-checkbox-${exercise.key}`;
-        const gradeSelectId = `grade-select-${exercise.key}`;
 
         return (
           <div className="field" key={exercise.key}>
@@ -71,35 +72,13 @@ export function GradePicker({ onStart }: GradePickerProps) {
               <span aria-hidden="true">{exercise.icon} </span>
               {exercise.label}
             </label>
-            {checked && (
-              <>
-                <label htmlFor={gradeSelectId} className="field-label">
-                  Grade
-                </label>
-                <select
-                  id={gradeSelectId}
-                  className="select-input"
-                  value={gradeByExerciseKey[exercise.key]}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    setGrade(exercise.key, (val === "P" ? "P" : Number(val)) as Grade);
-                  }}
-                >
-                  {grades.map((g) => (
-                    <option key={g} value={g}>
-                      {g === "P" ? "P" : `Grade ${g}`}
-                    </option>
-                  ))}
-                </select>
-              </>
-            )}
           </div>
         );
       })}
       <button
         type="button"
         className="btn btn-teal btn-lg"
-        disabled={checkedKeys.length === 0}
+        disabled={checkedKeys.size === 0}
         onClick={handleStart}
       >
         <span aria-hidden="true">🚀 </span>Start session

@@ -1,6 +1,9 @@
 import type { ChildProfile } from "@learncoreskills/profiles";
 import { useState } from "react";
 
+import { GradeSelector } from "./GradeSelector.js";
+import { useChildGrade } from "../hooks/useChildGrade.js";
+
 export interface ProfileManagerProps {
   profiles: ChildProfile[];
   activeChildId: string | null;
@@ -27,6 +30,10 @@ function pickFor(id: string, palette: string[]): string {
 
 export function ProfileManager({ profiles, activeChildId, onCreate, onSwitch }: ProfileManagerProps) {
   const [alias, setAlias] = useState("");
+  // School grade (019-per-topic-grade-progression FR-001/FR-002): surfaced here, not only in the
+  // Parent Area's AdvancementReport (which renders the same GradeSelector against the same
+  // useChildGrade hook — one persisted value, two places it can be set/changed).
+  const { currentGrade, setGrade } = useChildGrade(activeChildId);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -89,6 +96,7 @@ export function ProfileManager({ profiles, activeChildId, onCreate, onSwitch }: 
           })}
         </ul>
       )}
+      {activeChildId !== null && <GradeSelector currentGrade={currentGrade} onSelect={setGrade} />}
     </div>
   );
 }

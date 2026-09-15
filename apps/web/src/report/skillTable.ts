@@ -10,7 +10,8 @@ export interface SkillTableRow {
   grades: Array<{ grade: number; percentage: number | null }>;
 }
 
-function skillLabelFor(competencyId: string): string {
+/** Exported for reuse by TopicMasteryTags (019-per-topic-grade-progression). */
+export function skillLabelFor(competencyId: string): string {
   const exercise = exercises.find((e) => e.competencies.some((c) => c.id === competencyId));
   if (!exercise) return competencyId;
   return exercise.competencyLabels?.[competencyId] ?? exercise.label;

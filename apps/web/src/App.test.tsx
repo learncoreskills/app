@@ -33,23 +33,25 @@ describe("App", () => {
     expect(screen.getByLabelText("Child's name")).toBeInTheDocument();
   });
 
-  it("runs a full session end to end and shows an updated mastery percentage", async () => {
+  it("runs a full session end to end and shows a new per-topic mastery tag (019-per-topic-grade-progression)", async () => {
     const user = userEvent.setup();
     render(<App />);
 
     await user.type(screen.getByLabelText("Child's name"), "Alex");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
-    expect(screen.getByText("0%")).toBeInTheDocument();
+    // No topic has been attempted yet — no mastery tag of any kind (spec.md FR-011).
+    expect(screen.queryByText(/%|not enough attempts/i)).not.toBeInTheDocument();
 
     await user.click(screen.getByLabelText("➕ Addition"));
     await user.click(screen.getByRole("button", { name: "Start session" }));
     expect(screen.getByText("Question 1 of 10")).toBeInTheDocument();
 
     // Answer every question correctly (read the operands off the DOM) so the outcome is
-    // deterministic: 100% on the one played grade, 0% on the other four unattempted grades
-    // averages to exactly 20% (per 003-mastery-engine's per-competency averaging rule) —
-    // distinguishable from the "0%, nothing attempted yet" state this started from.
+    // deterministic: 10/10 correct at Grade 1 is a "strong" session (>=90%, spec.md FR-006a),
+    // which moves Addition's derived current grade up to Grade 2 for the next session — with zero
+    // attempts recorded yet at that new grade, the tag now shows the *new* grade alongside a
+    // "not enough attempts yet" score, not a percentage carried over from Grade 1.
     for (let i = 0; i < 10; i++) {
       const equation = screen.getByText(/\+.*=/).textContent ?? "";
       const digits = equation.match(/\d+/g)!.map(Number);
@@ -68,7 +70,11 @@ describe("App", () => {
       () => expect(screen.getByRole("button", { name: "Start session" })).toBeInTheDocument(),
       { timeout: 2000 },
     );
-    expect(screen.getByText("20%")).toBeInTheDocument();
+    // Scoped to the tag's own classes — "Addition"/"G2" would otherwise also match the checkbox
+    // label and the (always-rendered, per 019-per-topic-grade-progression) school-grade selector.
+    expect(screen.getByText("Addition", { selector: ".topic-mastery-tag-label" })).toBeInTheDocument();
+    expect(screen.getByText("G2", { selector: ".topic-mastery-tag-grade" })).toBeInTheDocument();
+    expect(screen.getByText("Not enough attempts yet")).toBeInTheDocument();
   }, 30000);
 
   it("lets a child with existing Grade 1 mastery immediately start a baseline module, and vice versa (017 FR-006/SC-005)", async () => {
@@ -139,11 +145,12 @@ describe("App", () => {
     await user.type(screen.getByLabelText("Child's name"), "Sam");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
-    // Alex is active (auto-activated first); switch to Sam and back should show 0% both times.
+    // Alex is active (auto-activated first); switch to Sam and back — neither has practiced
+    // anything, so neither shows any mastery tag (spec.md FR-011), in either direction.
     await user.click(screen.getByRole("button", { name: "Switch to Sam" }));
-    expect(screen.getByText("0%")).toBeInTheDocument();
+    expect(screen.queryByText(/%|not enough attempts/i)).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Switch to Alex" }));
-    expect(screen.getByText("0%")).toBeInTheDocument();
+    expect(screen.queryByText(/%|not enough attempts/i)).not.toBeInTheDocument();
   });
 });

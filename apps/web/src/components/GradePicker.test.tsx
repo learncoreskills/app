@@ -1,8 +1,10 @@
+import { createChildProfile, setChildGrade } from "@learncoreskills/profiles";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { GradePicker } from "./GradePicker.js";
+import { appendMasterySignal } from "../storage/masterySignals.js";
 
 // GradePicker's label textContent is "<icon> <label>" (the icon span is aria-hidden for sighted
 // users but testing-library's getByLabelText still matches raw label textContent, icon included)
@@ -13,16 +15,48 @@ const SUBTRACTION_LABEL = "➖ Subtraction";
 const MULTIPLICATION_LABEL = "✖️ Multiplication";
 const SHAPE_RECOGNITION_LABEL = "🔺 Shape Recognition";
 
+function recordStrongSession(childId: string, competencyId: string, grade: number): void {
+  for (let i = 0; i < 10; i++) {
+    appendMasterySignal(childId, {
+      competencyId,
+      grade,
+      correct: i < 9,
+      timeMs: 1000,
+      timestamp: i,
+      questionId: `${competencyId}-${grade}-${i}`,
+    });
+  }
+}
+
+function recordWeakSession(childId: string, competencyId: string, grade: number): void {
+  for (let i = 0; i < 10; i++) {
+    appendMasterySignal(childId, {
+      competencyId,
+      grade,
+      correct: i < 2,
+      timeMs: 1000,
+      timestamp: i,
+      questionId: `${competencyId}-${grade}-${i}`,
+    });
+  }
+}
+
+beforeEach(() => {
+  window.localStorage.clear();
+});
+
 describe("GradePicker", () => {
   it("offers all four operations as checkboxes", () => {
-    render(<GradePicker onStart={vi.fn()} />);
+    const child = createChildProfile(window.localStorage, "Alex");
+    render(<GradePicker childId={child.id} onStart={vi.fn()} />);
     for (const label of [ADDITION_LABEL, SUBTRACTION_LABEL, MULTIPLICATION_LABEL, "➗ Division"]) {
       expect(screen.getByLabelText(label)).toBeInTheDocument();
     }
   });
 
   it("offers all six baseline modules as checkboxes (017-baseline-mastery-tracking)", () => {
-    render(<GradePicker onStart={vi.fn()} />);
+    const child = createChildProfile(window.localStorage, "Alex");
+    render(<GradePicker childId={child.id} onStart={vi.fn()} />);
     for (const label of [
       "🔢 Counting & Quantities",
       "🍎 Concrete Addition & Subtraction",
@@ -35,34 +69,24 @@ describe("GradePicker", () => {
     }
   });
 
-  it("shows a Grade selector (1-5) only once an operation is checked", async () => {
+  it("shows no grade/level control of any kind, even once a topic is checked (spec.md SC-007)", async () => {
+    const child = createChildProfile(window.localStorage, "Alex");
     const user = userEvent.setup();
-    render(<GradePicker onStart={vi.fn()} />);
+    render(<GradePicker childId={child.id} onStart={vi.fn()} />);
 
-    expect(screen.queryByLabelText("Grade")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/grade/i)).not.toBeInTheDocument();
 
     await user.click(screen.getByLabelText(ADDITION_LABEL));
 
-    expect(screen.getByLabelText("Grade")).toBeInTheDocument();
-    for (let grade = 1; grade <= 5; grade++) {
-      expect(screen.getByRole("option", { name: `Grade ${grade}` })).toBeInTheDocument();
-    }
+    expect(screen.queryByLabelText(/grade/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
+    expect(screen.queryByRole("option")).not.toBeInTheDocument();
   });
 
-  it("shows a single-option Grade selector for a gradeCount:1 baseline module", async () => {
+  it("disables Start session until at least one topic is checked", async () => {
+    const child = createChildProfile(window.localStorage, "Alex");
     const user = userEvent.setup();
-    render(<GradePicker onStart={vi.fn()} />);
-
-    await user.click(screen.getByLabelText(SHAPE_RECOGNITION_LABEL));
-
-    const options = screen.getAllByRole("option");
-    expect(options).toHaveLength(1);
-    expect(options[0]).toHaveTextContent("P");
-  });
-
-  it("disables Start session until at least one operation is checked", async () => {
-    const user = userEvent.setup();
-    render(<GradePicker onStart={vi.fn()} />);
+    render(<GradePicker childId={child.id} onStart={vi.fn()} />);
 
     expect(screen.getByRole("button", { name: "Start session" })).toBeDisabled();
 
@@ -73,29 +97,24 @@ describe("GradePicker", () => {
     expect(screen.getByRole("button", { name: "Start session" })).toBeDisabled();
   });
 
-  it("calls onStart with a PracticeSessionSelection per checked operation, at its own chosen grade", async () => {
+  it("resolves a never-attempted topic to the child's school grade (spec.md FR-005)", async () => {
+    const child = createChildProfile(window.localStorage, "Alex");
+    setChildGrade(window.localStorage, child.id, 4);
     const onStart = vi.fn();
     const user = userEvent.setup();
-    render(<GradePicker onStart={onStart} />);
+    render(<GradePicker childId={child.id} onStart={onStart} />);
 
-    await user.click(screen.getByLabelText(ADDITION_LABEL));
-    await user.click(screen.getByLabelText(SUBTRACTION_LABEL));
-    const gradeSelects = screen.getAllByLabelText("Grade");
-    await user.selectOptions(gradeSelects[0]!, "3");
-    await user.selectOptions(gradeSelects[1]!, "2");
-
+    await user.click(screen.getByLabelText(MULTIPLICATION_LABEL));
     await user.click(screen.getByRole("button", { name: "Start session" }));
 
-    expect(onStart).toHaveBeenCalledWith([
-      { exerciseKey: "addition", grade: 3 },
-      { exerciseKey: "subtraction", grade: 2 },
-    ]);
+    expect(onStart).toHaveBeenCalledWith([{ exerciseKey: "multiplication", grade: 4 }]);
   });
 
-  it("calls onStart with a single selection when only one operation is checked", async () => {
+  it("resolves a never-attempted topic to grade 1 when no school grade has been set yet (spec.md FR-005 edge case)", async () => {
+    const child = createChildProfile(window.localStorage, "Alex");
     const onStart = vi.fn();
     const user = userEvent.setup();
-    render(<GradePicker onStart={onStart} />);
+    render(<GradePicker childId={child.id} onStart={onStart} />);
 
     await user.click(screen.getByLabelText(MULTIPLICATION_LABEL));
     await user.click(screen.getByRole("button", { name: "Start session" }));
@@ -103,10 +122,31 @@ describe("GradePicker", () => {
     expect(onStart).toHaveBeenCalledWith([{ exerciseKey: "multiplication", grade: 1 }]);
   });
 
-  it("calls onStart with grade P for a checked baseline module", async () => {
+  it("resolves each checked topic's own derived grade independently in a mixed session (spec.md User Story 2 AS-5)", async () => {
+    const child = createChildProfile(window.localStorage, "Alex");
+    setChildGrade(window.localStorage, child.id, 2);
+    recordStrongSession(child.id, "math.addition.mental", 2);
+    recordWeakSession(child.id, "math.multiplication.mental", 2);
+
     const onStart = vi.fn();
     const user = userEvent.setup();
-    render(<GradePicker onStart={onStart} />);
+    render(<GradePicker childId={child.id} onStart={onStart} />);
+
+    await user.click(screen.getByLabelText(ADDITION_LABEL));
+    await user.click(screen.getByLabelText(MULTIPLICATION_LABEL));
+    await user.click(screen.getByRole("button", { name: "Start session" }));
+
+    expect(onStart).toHaveBeenCalledWith([
+      { exerciseKey: "addition", grade: 3 },
+      { exerciseKey: "multiplication", grade: 1 },
+    ]);
+  });
+
+  it("calls onStart with grade P for a checked baseline module", async () => {
+    const child = createChildProfile(window.localStorage, "Alex");
+    const onStart = vi.fn();
+    const user = userEvent.setup();
+    render(<GradePicker childId={child.id} onStart={onStart} />);
 
     await user.click(screen.getByLabelText(SHAPE_RECOGNITION_LABEL));
     await user.click(screen.getByRole("button", { name: "Start session" }));

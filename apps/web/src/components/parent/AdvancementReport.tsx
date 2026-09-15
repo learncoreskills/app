@@ -6,7 +6,7 @@ import { useMastery } from "../../hooks/useMastery.js";
 import { computeMathematicsAreaProgress } from "../../radar/mathematicsRadar.js";
 import { deriveSkillTableRows } from "../../report/skillTable.js";
 import { readMasterySignals } from "../../storage/masterySignals.js";
-import { GradeSelector } from "./GradeSelector.js";
+import { GradeSelector } from "../GradeSelector.js";
 import { MathematicsRadar } from "./MathematicsRadar.js";
 import { SkillMasteryTable } from "./SkillMasteryTable.js";
 import { WholeChildRadar } from "./WholeChildRadar.js";
@@ -17,7 +17,7 @@ export interface AdvancementReportProps {
 
 /**
  * Parent-facing per-competency mastery view (FR-002) — reuses the same mastery computation
- * MasteryDisplay already shows on the child-facing screen, no new mastery logic. Shows a
+ * TopicMasteryTags already shows on the child-facing screen, no new mastery logic. Shows a
  * "no progress yet" state (FR-003) when nothing has been attempted, instead of a bare 0% — this
  * takes precedence over the grade prompt below (contracts/screen-flow.md): there is nothing for
  * either radar chart to plot yet regardless of grade.

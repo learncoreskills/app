@@ -4,7 +4,7 @@ import type { GradeMastery } from "./types.js";
 
 const MIN_ATTEMPTS_FOR_PERCENTAGE = 5;
 const MAX_ATTEMPTS_CONSIDERED = 50;
-const MASTERY_THRESHOLD = 90;
+export const MASTERY_THRESHOLD = 90;
 
 /**
  * Computes mastery for one competency+grade from the given signal log. Pure: same signals array

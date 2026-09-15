@@ -8,13 +8,11 @@ import { BlogPostPage } from "./components/docs/BlogPostPage.js";
 import { DocPage } from "./components/docs/DocPage.js";
 import { DocsIndex } from "./components/docs/DocsIndex.js";
 import { DocsLayout } from "./components/docs/DocsLayout.js";
-import { MasteryDisplay } from "./components/MasteryDisplay.js";
 import { ParentArea } from "./components/parent/ParentArea.js";
 import { PracticeSession } from "./components/PracticeSession.js";
 import { ProfileManager } from "./components/ProfileManager.js";
 import { GradePicker } from "./components/GradePicker.js";
-import { getExerciseByKey } from "./exercises.js";
-import { useMastery } from "./hooks/useMastery.js";
+import { TopicMasteryTags } from "./components/TopicMasteryTags.js";
 import { useProfiles } from "./hooks/useProfiles.js";
 import type { PracticeSessionSelection } from "./mixedSession.js";
 
@@ -23,14 +21,6 @@ type Screen = { name: "home" } | { name: "session"; selections: PracticeSessionS
 function PracticeApp() {
   const { children, activeChildId, createProfile, switchProfile } = useProfiles();
   const [screen, setScreen] = useState<Screen>({ name: "home" });
-  // MasteryDisplay stays per-operation (spec.md Out of Scope — no combined mixed-operation
-  // mastery view); defaults to addition, same as before the GradePicker's operation dropdown was
-  // replaced by checkboxes.
-  const [selectedExerciseKey] = useState("addition");
-  const [masteryRefreshToken, setMasteryRefreshToken] = useState(0);
-  const allMastery = useMastery(activeChildId, masteryRefreshToken);
-  const selectedExercise = getExerciseByKey(selectedExerciseKey);
-  const mastery = allMastery?.find((m) => m.competencyId === selectedExercise.competency.id) ?? null;
 
   function handleSwitchProfile(childId: string): void {
     switchProfile(childId);
@@ -63,10 +53,13 @@ function PracticeApp() {
 
       {activeChildId !== null && (
         <section>
-          <MasteryDisplay mastery={mastery} label={selectedExercise.label} />
+          <TopicMasteryTags childId={activeChildId} />
 
           {screen.name === "home" && (
-            <GradePicker onStart={(selections) => setScreen({ name: "session", selections })} />
+            <GradePicker
+              childId={activeChildId}
+              onStart={(selections) => setScreen({ name: "session", selections })}
+            />
           )}
 
           {screen.name === "session" && (
@@ -74,10 +67,7 @@ function PracticeApp() {
               key={`${activeChildId}-${screen.selections.map((s) => `${s.exerciseKey}-${s.grade}`).join(",")}`}
               childId={activeChildId}
               selections={screen.selections}
-              onComplete={() => {
-                setMasteryRefreshToken((t) => t + 1);
-                setScreen({ name: "home" });
-              }}
+              onComplete={() => setScreen({ name: "home" })}
             />
           )}
         </section>

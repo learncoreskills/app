@@ -159,6 +159,9 @@ export function PracticeSession({
           {secondsRemaining}s
         </p>
       </div>
+      <p className="question-topic-indicator">
+        {exercise.label} · {question.grade === "P" ? "P" : `Grade ${question.grade}`}
+      </p>
       {question.presentation.kind === "equation" ? (
         <>
           <div className="equation-card">

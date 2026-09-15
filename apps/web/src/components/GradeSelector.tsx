@@ -6,12 +6,15 @@ export interface GradeSelectorProps {
 }
 
 /**
- * Lets a parent set or change the active child's current grade (012-progression-radar-chart
- * FR-001/FR-002; "P" added by 017-baseline-mastery-tracking for the pre-school baseline tier, per
- * spec.md Clarifications — selecting it shows the same radar component using baseline areas
- * instead of a separate section). Renders the same control whether or not a grade is already set
- * — the caller (AdvancementReport) decides whether to show it as a blocking prompt or a small
- * "change grade" affordance above the radar charts.
+ * Lets a parent set or change the active child's school grade (012-progression-radar-chart
+ * FR-001/FR-002; "P" added by 017-baseline-mastery-tracking for the pre-school baseline tier).
+ * Renders the same control whether or not a grade is already set — the caller decides whether to
+ * show it as a blocking prompt or a small "change grade" affordance. Dual-purpose since
+ * 019-per-topic-grade-progression: rendered both by `ProfileManager` (main profile-management
+ * flow, where this feature requires the school grade to be settable) and by `AdvancementReport`
+ * (Parent Area, where selecting it also filters the progression radar). Both read/write the same
+ * `ChildProfile.currentGrade` via `useChildGrade` — this is the child's "School Grade", distinct
+ * from any topic's own auto-adapted current grade (see 019's data-model.md §0).
  */
 export function GradeSelector({ currentGrade, onSelect }: GradeSelectorProps) {
   return (

@@ -236,6 +236,75 @@ describe("PracticeSession", () => {
     expect(readMasterySignals("alex")[0]?.competencyId).toBe("math.geometry.baseline-shapes");
   });
 
+  it("shows the topic name and grade alongside every question in a single-topic session (019-per-topic-grade-progression User Story 5)", async () => {
+    const user = userEvent.setup();
+    render(
+      <PracticeSession
+        childId="alex"
+        selections={[{ exerciseKey: "addition", grade: 3 }]}
+        onComplete={vi.fn()}
+        feedbackDelayMs={0}
+      />,
+    );
+
+    for (let i = 0; i < 10; i++) {
+      expect(screen.getByText("Addition · Grade 3")).toBeInTheDocument();
+      await user.type(screen.getByLabelText("answer"), "0");
+      await user.click(screen.getByRole("button", { name: "Submit" }));
+      if (i < 9) {
+        await waitFor(() => expect(screen.getByText(`Question ${i + 2} of 10`)).toBeInTheDocument());
+      }
+    }
+  });
+
+  it("shows each question's own topic and grade in a mixed session, changing as topics interleave (spec.md SC-006)", async () => {
+    const user = userEvent.setup();
+    render(
+      <PracticeSession
+        childId="alex"
+        selections={[
+          { exerciseKey: "addition", grade: 3 },
+          { exerciseKey: "subtraction", grade: 1 },
+        ]}
+        onComplete={vi.fn()}
+        feedbackDelayMs={0}
+      />,
+    );
+
+    const seenIndicators = new Set<string>();
+    for (let i = 0; i < 10; i++) {
+      const equationText = screen.getByText(/=/).textContent ?? "";
+      const isAddition = equationText.includes("+");
+      const expectedIndicator = isAddition ? "Addition · Grade 3" : "Subtraction · Grade 1";
+      expect(screen.getByText(expectedIndicator)).toBeInTheDocument();
+      seenIndicators.add(expectedIndicator);
+
+      const digits = equationText.match(/\d+/g)!.map(Number);
+      const answer = isAddition ? digits[0]! + digits[1]! : digits[0]! - digits[1]!;
+      await user.type(screen.getByLabelText("answer"), String(answer));
+      await user.click(screen.getByRole("button", { name: "Submit" }));
+      if (i < 9) {
+        await waitFor(() => expect(screen.getByText(`Question ${i + 2} of 10`)).toBeInTheDocument());
+      }
+    }
+
+    // A 10-question session mixing two topics is overwhelmingly likely to include both at least
+    // once; asserting both were seen catches a bug where the indicator got stuck on one topic.
+    expect(seenIndicators).toEqual(new Set(["Addition · Grade 3", "Subtraction · Grade 1"]));
+  });
+
+  it("shows 'P' (not 'Grade P') for a single-level baseline topic's indicator", () => {
+    render(
+      <PracticeSession
+        childId="alex"
+        selections={[{ exerciseKey: "baseline-shape-recognition", grade: "P" }]}
+        onComplete={vi.fn()}
+        feedbackDelayMs={0}
+      />,
+    );
+    expect(screen.getByText("Shape Recognition · P")).toBeInTheDocument();
+  });
+
   it("disables submit button for equation questions when answer is empty", () => {
     render(
       <PracticeSession
