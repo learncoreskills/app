@@ -4,6 +4,7 @@ import "../../docs.css";
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { BuildInfo } from "../BuildInfo.js";
 import { AdvancementReport } from "./AdvancementReport.js";
+import { CompetencyReference } from "./CompetencyReference.js";
 import { ExportChildButton } from "./ExportChildButton.js";
 import { ImportChildButton } from "./ImportChildButton.js";
 
@@ -42,6 +43,7 @@ export function ParentArea() {
             <ImportChildButton onImported={refresh} />
           </section>
         )}
+        <CompetencyReference />
       </main>
       <BuildInfo />
     </div>

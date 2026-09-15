@@ -294,3 +294,113 @@
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
 }
+
+/* 013-competency-reference: "What your child will learn". Collapsed-by-default disclosure per
+   subject keeps the screen scannable (spec.md SC-002/SC-003) — each subject only grows once a
+   parent opens it, and the intro/badges stay within the docs-theme calm/professional palette. */
+
+.competency-reference {
+  margin-top: 2rem;
+}
+
+.competency-reference-intro {
+  color: var(--docs-color-text-muted);
+  font-size: 0.95rem;
+  max-width: 42rem;
+}
+
+.competency-subject-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.competency-subject {
+  border: 1px solid var(--docs-color-border);
+  border-radius: 8px;
+  background: var(--docs-color-surface);
+  padding: 0.15rem 1rem;
+}
+
+.competency-subject[open] {
+  padding-bottom: 0.9rem;
+}
+
+.competency-subject-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.75rem 0;
+  cursor: pointer;
+  font-family: var(--docs-font-ui);
+  list-style: none;
+}
+
+.competency-subject-summary::-webkit-details-marker {
+  display: none;
+}
+
+.competency-subject-summary::before {
+  content: "▸";
+  display: inline-block;
+  margin-right: 0.5rem;
+  color: var(--docs-color-text-muted);
+  transition: transform 0.15s ease;
+}
+
+.competency-subject[open] > .competency-subject-summary::before {
+  transform: rotate(90deg);
+}
+
+.competency-subject-label {
+  font-weight: 600;
+  color: var(--docs-color-text);
+}
+
+.competency-badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.competency-badge-tracked {
+  background: #e3f2e7;
+  color: #2a6e3f;
+}
+
+.competency-badge-reference {
+  background: var(--docs-color-accent-soft);
+  color: var(--docs-color-text-muted);
+}
+
+.competency-subject-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--docs-color-border);
+}
+
+.competency-tier-label {
+  font-family: var(--docs-font-ui);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--docs-color-accent);
+  margin: 0.75rem 0 0.4rem;
+}
+
+.competency-skill-list {
+  margin: 0;
+  padding-left: 1.3rem;
+}
+
+.competency-skill-list li {
+  margin: 0.2rem 0;
+  font-size: 0.95rem;
+}
