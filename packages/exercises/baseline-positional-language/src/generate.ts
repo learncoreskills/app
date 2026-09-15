@@ -14,8 +14,8 @@ const POSITION_LABELS: Record<Position, string> = {
   "next-to": "next to",
 };
 
-function isValidGrade(grade: number): grade is Grade {
-  return grade === 1;
+function isValidGrade(grade: unknown): grade is Grade {
+  return grade === "P" || grade === 1;
 }
 
 /** A simple, deterministic text "scene" — layout alone hints at the relationship (no image asset). */
@@ -51,11 +51,11 @@ function shuffledPositions(rng: () => number): Position[] {
  * Throws if grade is not exactly 1 (this competency's only difficulty level, gradeCount: 1).
  */
 export function generatePositionalLanguageQuestion(
-  grade: number,
+  grade: unknown,
   seed: number,
 ): PositionalLanguageQuestion {
   if (!isValidGrade(grade)) {
-    throw new Error(`invalid grade: ${grade} (must be exactly 1)`);
+    throw new Error(`invalid grade: ${grade} (must be exactly 1 or "P")`);
   }
 
   const rng = createRng(seed);

@@ -1,6 +1,6 @@
 import type { Question } from "@learncoreskills/plugin-engine";
 
-export type Grade = 1;
+export type Grade = "P" | 1;
 
 export const COMPETENCY_ID = "math.addition.baseline-concrete";
 

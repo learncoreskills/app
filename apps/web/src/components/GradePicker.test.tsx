@@ -57,7 +57,7 @@ describe("GradePicker", () => {
 
     const options = screen.getAllByRole("option");
     expect(options).toHaveLength(1);
-    expect(options[0]).toHaveTextContent("Grade 1");
+    expect(options[0]).toHaveTextContent("P");
   });
 
   it("disables Start session until at least one operation is checked", async () => {
@@ -103,7 +103,7 @@ describe("GradePicker", () => {
     expect(onStart).toHaveBeenCalledWith([{ exerciseKey: "multiplication", grade: 1 }]);
   });
 
-  it("calls onStart with grade 1 for a checked baseline module", async () => {
+  it("calls onStart with grade P for a checked baseline module", async () => {
     const onStart = vi.fn();
     const user = userEvent.setup();
     render(<GradePicker onStart={onStart} />);
@@ -112,7 +112,7 @@ describe("GradePicker", () => {
     await user.click(screen.getByRole("button", { name: "Start session" }));
 
     expect(onStart).toHaveBeenCalledWith([
-      { exerciseKey: "baseline-shape-recognition", grade: 1 },
+      { exerciseKey: "baseline-shape-recognition", grade: "P" },
     ]);
   });
 });

@@ -15,8 +15,8 @@ const PROMPT_BY_ATTRIBUTE: Record<Attribute, string> = {
   capacity: "Which one holds more?",
 };
 
-function isValidGrade(grade: number): grade is Grade {
-  return grade === 1;
+function isValidGrade(grade: unknown): grade is Grade {
+  return grade === "P" || grade === 1;
 }
 
 /** Picks two distinct objects for the given attribute, at index positions i != j. */
@@ -36,11 +36,11 @@ function pickTwoObjects(rng: () => number, objects: string[]): [string, string] 
  * seeded RNG only.
  */
 export function generateDirectComparisonQuestion(
-  grade: number,
+  grade: unknown,
   seed: number,
 ): DirectComparisonQuestion {
   if (!isValidGrade(grade)) {
-    throw new Error(`invalid grade: ${grade} (must be exactly 1)`);
+    throw new Error(`invalid grade: ${grade} (must be exactly 1 or "P")`);
   }
 
   const rng = createRng(seed);

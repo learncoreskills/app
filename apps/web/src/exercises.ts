@@ -58,7 +58,7 @@ import {
   mentalSubtractionCompetency,
 } from "./curriculum.js";
 
-export type Grade = 1 | 2 | 3 | 4 | 5;
+export type Grade = "P" | 1 | 2 | 3 | 4 | 5;
 
 /** One selectable answer for a "choice" question (017-baseline-mastery-tracking). */
 export interface QuestionOption {

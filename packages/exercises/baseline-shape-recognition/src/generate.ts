@@ -8,8 +8,8 @@ const SHAPES: { name: ShapeName; emoji: string }[] = [
   { name: "rectangle", emoji: "▭" },
 ];
 
-function isValidGrade(grade: number): grade is Grade {
-  return grade === 1;
+function isValidGrade(grade: unknown): grade is Grade {
+  return grade === "P" || grade === 1;
 }
 
 /** Fisher-Yates shuffle of `SHAPES`' names, driven entirely by the given RNG. */
@@ -26,14 +26,14 @@ function shuffledShapeNames(rng: () => number): ShapeName[] {
 
 /**
  * Deterministic: same (grade, seed) always returns a deep-equal ShapeRecognitionQuestion. Throws
- * if grade is not exactly 1 (this competency's only difficulty level, gradeCount: 1).
+ * if grade is not exactly 1 or "P" (this competency's only difficulty level, gradeCount: 1).
  */
 export function generateShapeRecognitionQuestion(
-  grade: number,
+  grade: unknown,
   seed: number,
 ): ShapeRecognitionQuestion {
   if (!isValidGrade(grade)) {
-    throw new Error(`invalid grade: ${grade} (must be exactly 1)`);
+    throw new Error(`invalid grade: ${grade} (must be exactly 1 or "P")`);
   }
 
   const rng = createRng(seed);

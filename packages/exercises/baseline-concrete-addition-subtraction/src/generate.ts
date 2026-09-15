@@ -3,8 +3,8 @@ import type { ConcreteArithmeticQuestion, Grade } from "./types.js";
 
 const OBJECT_EMOJI = ["🍎", "⭐", "🔵", "🚗", "🐳"];
 
-function isValidGrade(grade: number): grade is Grade {
-  return grade === 1;
+function isValidGrade(grade: unknown): grade is Grade {
+  return grade === "P" || grade === 1;
 }
 
 function generateAddition(grade: Grade, seed: number, rng: () => number): ConcreteArithmeticQuestion {
@@ -46,11 +46,11 @@ function generateSubtraction(
  * Throws if grade is not exactly 1 (this competency's only difficulty level, gradeCount: 1).
  */
 export function generateConcreteArithmeticQuestion(
-  grade: number,
+  grade: unknown,
   seed: number,
 ): ConcreteArithmeticQuestion {
   if (!isValidGrade(grade)) {
-    throw new Error(`invalid grade: ${grade} (must be exactly 1)`);
+    throw new Error(`invalid grade: ${grade} (must be exactly 1 or "P")`);
   }
 
   const rng = createRng(seed);

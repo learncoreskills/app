@@ -22,7 +22,8 @@ export function GradePicker({ onStart }: GradePickerProps) {
     setGradeByExerciseKey((current) => {
       const next = { ...current };
       if (checked) {
-        next[key] = 1;
+        const exercise = exercises.find((e) => e.key === key);
+        next[key] = exercise?.competency.targetGrade === "P" ? "P" : 1;
       } else {
         delete next[key];
       }
@@ -48,10 +49,13 @@ export function GradePicker({ onStart }: GradePickerProps) {
       </h2>
       {exercises.map((exercise) => {
         const checked = exercise.key in gradeByExerciseKey;
-        const grades = Array.from(
-          { length: exercise.competency.gradeCount },
-          (_, i) => (i + 1) as Grade,
-        );
+        const grades: Grade[] =
+          exercise.competency.targetGrade === "P"
+            ? ["P"]
+            : Array.from(
+                { length: exercise.competency.gradeCount },
+                (_, i) => (i + 1) as Grade,
+              );
         const checkboxId = `exercise-checkbox-${exercise.key}`;
         const gradeSelectId = `grade-select-${exercise.key}`;
 
@@ -76,11 +80,14 @@ export function GradePicker({ onStart }: GradePickerProps) {
                   id={gradeSelectId}
                   className="select-input"
                   value={gradeByExerciseKey[exercise.key]}
-                  onChange={(e) => setGrade(exercise.key, Number(e.target.value) as Grade)}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setGrade(exercise.key, (val === "P" ? "P" : Number(val)) as Grade);
+                  }}
                 >
                   {grades.map((g) => (
                     <option key={g} value={g}>
-                      Grade {g}
+                      {g === "P" ? "P" : `Grade ${g}`}
                     </option>
                   ))}
                 </select>
