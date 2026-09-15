@@ -51,6 +51,18 @@ describe("createMasterySignal", () => {
       expect(signal.questionId).toBe(question.id);
     }
   });
+
+  it("omits endReason when not provided", () => {
+    const question = baselineCalendarTimeBasicsPlugin.generateQuestion(1, 0);
+    const signal = createMasterySignal(question, true, 1000, 1_700_000_000_000);
+    expect(signal).not.toHaveProperty("endReason");
+  });
+
+  it("includes endReason when provided", () => {
+    const question = baselineCalendarTimeBasicsPlugin.generateQuestion(1, 0);
+    const signal = createMasterySignal(question, false, 1000, 1_700_000_000_000, "timeout");
+    expect(signal.endReason).toBe("timeout");
+  });
 });
 
 describe("conforms to the plugin-engine contract without redefining it", () => {
