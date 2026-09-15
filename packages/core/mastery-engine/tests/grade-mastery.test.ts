@@ -27,13 +27,21 @@ describe("computeGradeMastery", () => {
     expect(result.mastered).toBe(false);
   });
 
-  it("only considers the most recent 10 signals, by timestamp, when more than 10 exist", () => {
+  it("considers all 20 signals when 20 exist, not only the most recent 10 (016-advancement-report-table AS-1)", () => {
     const older = makeSignals({ competencyId: "x", grade: 1, count: 10, correct: 0, startTimestamp: 0 });
     const recent = makeSignals({ competencyId: "x", grade: 1, count: 10, correct: 10, startTimestamp: 100000 });
+    const result = computeGradeMastery([...recent, ...older], "x", 1);
+    expect(result.percentage).toBe(50); // 10 correct of 20 considered
+    expect(result.attemptsConsidered).toBe(20);
+  });
+
+  it("only considers the most recent 50 signals, by timestamp, when more than 50 exist (016-advancement-report-table AS-2)", () => {
+    const older = makeSignals({ competencyId: "x", grade: 1, count: 10, correct: 0, startTimestamp: 0 });
+    const recent = makeSignals({ competencyId: "x", grade: 1, count: 50, correct: 50, startTimestamp: 100000 });
     // Shuffle the input order to prove sort-by-timestamp, not array order, determines recency.
     const result = computeGradeMastery([...recent, ...older], "x", 1);
     expect(result.percentage).toBe(100);
-    expect(result.attemptsConsidered).toBe(10);
+    expect(result.attemptsConsidered).toBe(50);
   });
 
   it("excludes signals for a different competencyId or grade", () => {

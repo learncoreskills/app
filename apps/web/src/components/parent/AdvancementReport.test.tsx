@@ -7,11 +7,21 @@ import { appendMasterySignal } from "../../storage/masterySignals.js";
 import { AdvancementReport } from "./AdvancementReport.js";
 
 function recordSignals(childId: string, count = 5): void {
+  recordSignalsFor(childId, "math.addition.mental", 1, count, count);
+}
+
+function recordSignalsFor(
+  childId: string,
+  competencyId: string,
+  grade: number,
+  count: number,
+  correctCount: number,
+): void {
   for (let i = 0; i < count; i++) {
     appendMasterySignal(childId, {
-      competencyId: "math.addition.mental",
-      grade: 1,
-      correct: true,
+      competencyId,
+      grade,
+      correct: i < correctCount,
       timeMs: 1000,
       timestamp: Date.now(),
       questionId: `q${i}`,
@@ -122,5 +132,79 @@ describe("AdvancementReport", () => {
     // No non-mathematics domain shows a fabricated percentage anywhere in the document.
     expect(screen.queryByText(/^Science.*\d+%/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Music.*\d+%/)).not.toBeInTheDocument();
+  });
+
+  describe("skill mastery table (016-advancement-report-table)", () => {
+    it("shows one row for the attempted skill, with only its attempted grade tier filled in", () => {
+      const child = createChildProfile(window.localStorage, "Alex");
+      recordSignalsFor(child.id, "math.addition.mental", 1, 10, 8);
+
+      render(<AdvancementReport childId={child.id} />);
+
+      const table = screen.getByRole("table", { name: "Skill mastery by grade" });
+      expect(table).toBeInTheDocument();
+      expect(screen.getByRole("row", { name: /Mathematics.*Addition/ })).toBeInTheDocument();
+      expect(screen.getByText("80%")).toBeInTheDocument();
+    });
+
+    it("shows an independent row per attempted skill and omits never-attempted skills", () => {
+      const child = createChildProfile(window.localStorage, "Alex");
+      recordSignalsFor(child.id, "math.addition.mental", 1, 10, 8);
+      recordSignalsFor(child.id, "math.subtraction.mental", 1, 10, 5);
+
+      render(<AdvancementReport childId={child.id} />);
+
+      expect(screen.getByRole("row", { name: /Mathematics.*Addition/ })).toBeInTheDocument();
+      expect(screen.getByRole("row", { name: /Mathematics.*Subtraction/ })).toBeInTheDocument();
+      expect(screen.queryByRole("row", { name: /Multiplication/ })).not.toBeInTheDocument();
+      expect(screen.queryByRole("row", { name: /Division/ })).not.toBeInTheDocument();
+    });
+
+    it("shows the table for a child who has only practiced a non-addition skill", () => {
+      const child = createChildProfile(window.localStorage, "Alex");
+      recordSignalsFor(child.id, "math.subtraction.mental", 1, 10, 6);
+
+      render(<AdvancementReport childId={child.id} />);
+
+      expect(screen.queryByText(/No progress yet/)).not.toBeInTheDocument();
+      expect(screen.getByRole("row", { name: /Mathematics.*Subtraction/ })).toBeInTheDocument();
+      // The addition-specific text stays scoped to addition (unchanged from before this feature)
+      // and is correctly absent since addition itself was never attempted.
+      expect(screen.queryByText(/Mental addition mastery/)).not.toBeInTheDocument();
+    });
+
+    it("renders a blank cell, never 0%, for a grade tier below the not-started threshold", () => {
+      const child = createChildProfile(window.localStorage, "Alex");
+      // 5 attempts is the minimum for a percentage (mastery-engine); 3 stays "not-started".
+      recordSignalsFor(child.id, "math.addition.mental", 1, 5, 5);
+      recordSignalsFor(child.id, "math.addition.mental", 2, 3, 3);
+
+      render(<AdvancementReport childId={child.id} />);
+
+      expect(screen.queryByText("0%")).not.toBeInTheDocument();
+    });
+
+    it("does not render the table for a child with no recorded signals", () => {
+      const child = createChildProfile(window.localStorage, "Alex");
+
+      render(<AdvancementReport childId={child.id} />);
+
+      expect(screen.queryByRole("table", { name: "Skill mastery by grade" })).not.toBeInTheDocument();
+    });
+  });
+
+  it("the mastery text and mathematics radar both reflect the last-50 window, not last-10 (016 US2 AS-5)", async () => {
+    const child = createChildProfile(window.localStorage, "Alex");
+    // 20 attempts at math.addition.mental/grade 1: oldest 10 incorrect, most recent 10 correct.
+    // A last-10 window would show 100% for this grade; the last-50 window must show 50% instead
+    // (10 of 20 correct) — overall competency average across all 5 grades: (50+0+0+0+0)/5 = 10%.
+    recordSignalsFor(child.id, "math.addition.mental", 1, 10, 0);
+    recordSignalsFor(child.id, "math.addition.mental", 1, 10, 10);
+    setChildGrade(window.localStorage, child.id, 1);
+
+    render(<AdvancementReport childId={child.id} />);
+
+    expect(screen.getByText(/Mental addition mastery/)).toHaveTextContent("10%");
+    expect(screen.getByText("Addition: 10% (target 100%)")).toBeInTheDocument();
   });
 });

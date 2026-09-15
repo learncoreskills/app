@@ -4,9 +4,11 @@ import { allCompetencies, mentalAdditionCompetency } from "../../curriculum.js";
 import { useChildGrade } from "../../hooks/useChildGrade.js";
 import { useMastery } from "../../hooks/useMastery.js";
 import { computeMathematicsAreaProgress } from "../../radar/mathematicsRadar.js";
+import { deriveSkillTableRows } from "../../report/skillTable.js";
 import { readMasterySignals } from "../../storage/masterySignals.js";
 import { GradeSelector } from "./GradeSelector.js";
 import { MathematicsRadar } from "./MathematicsRadar.js";
+import { SkillMasteryTable } from "./SkillMasteryTable.js";
 import { WholeChildRadar } from "./WholeChildRadar.js";
 
 export interface AdvancementReportProps {
@@ -38,7 +40,16 @@ export function AdvancementReport({ childId }: AdvancementReportProps) {
     return computeMathematicsAreaProgress(allCompetencies, readMasterySignals(childId), currentGrade);
   }, [childId, currentGrade]);
 
-  if (mastery === null || mastery.grades.every((grade) => grade.percentage === "not-started")) {
+  // 016-advancement-report-table: the skill table (unlike the mental-addition text above, which
+  // stays scoped to that one competency) must show up whenever ANY competency has been attempted
+  // — a child who has only practiced, say, subtraction still has real progress to show.
+  const skillTableRows = useMemo(
+    () => deriveSkillTableRows(allCompetencies, allMastery ?? []),
+    [allMastery],
+  );
+  const hasAnyProgress = skillTableRows.length > 0 || (mastery !== null && mastery.grades.some((grade) => grade.percentage !== "not-started"));
+
+  if (!hasAnyProgress) {
     return (
       <div className="card">
         <h2>Advancement Report</h2>
@@ -50,9 +61,11 @@ export function AdvancementReport({ childId }: AdvancementReportProps) {
   return (
     <div className="card">
       <h2>Advancement Report</h2>
-      <p>
-        Mental addition mastery: <strong>{Math.round(mastery.percentage)}%</strong>
-      </p>
+      {mastery !== null && mastery.grades.some((grade) => grade.percentage !== "not-started") && (
+        <p>
+          Mental addition mastery: <strong>{Math.round(mastery.percentage)}%</strong>
+        </p>
+      )}
       <GradeSelector currentGrade={currentGrade} onSelect={setGrade} />
       {mathematicsAreaProgress !== null && (
         <>
@@ -60,6 +73,7 @@ export function AdvancementReport({ childId }: AdvancementReportProps) {
           <WholeChildRadar mathematicsAreaProgress={mathematicsAreaProgress} />
         </>
       )}
+      {skillTableRows.length > 0 && <SkillMasteryTable rows={skillTableRows} />}
     </div>
   );
 }

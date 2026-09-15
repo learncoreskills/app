@@ -3,13 +3,13 @@ import type { MasterySignal } from "@learncoreskills/plugin-engine";
 import type { GradeMastery } from "./types.js";
 
 const MIN_ATTEMPTS_FOR_PERCENTAGE = 5;
-const MAX_ATTEMPTS_CONSIDERED = 10;
+const MAX_ATTEMPTS_CONSIDERED = 50;
 const MASTERY_THRESHOLD = 90;
 
 /**
  * Computes mastery for one competency+grade from the given signal log. Pure: same signals array
  * (any order) always yields the same result. Considers only the most recent
- * min(10, total) signals matching { competencyId, grade }, by timestamp.
+ * min(50, total) signals matching { competencyId, grade }, by timestamp.
  */
 export function computeGradeMastery(
   signals: MasterySignal[],

@@ -404,3 +404,27 @@
   margin: 0.2rem 0;
   font-size: 0.95rem;
 }
+
+/* 016-advancement-report-table: SkillMasteryTable, kept within the same calm/professional
+   parent-area palette as RadarChart/CompetencySubjectSection above (--docs-color-* tokens). */
+
+.skill-mastery-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+  font-family: var(--docs-font-ui);
+  font-size: 0.9rem;
+}
+
+.skill-mastery-table th,
+.skill-mastery-table td {
+  border: 1px solid var(--docs-color-border);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+}
+
+.skill-mastery-table th {
+  background: var(--docs-color-surface);
+  color: var(--docs-color-text-muted);
+  font-weight: 600;
+}
