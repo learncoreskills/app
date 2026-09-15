@@ -53,6 +53,18 @@ describe("createMasterySignal", () => {
       questionId: question.id,
     });
   });
+
+  it("omits endReason when not provided", () => {
+    const question = baselinePositionalLanguagePlugin.generateQuestion(1, 1);
+    const signal = createMasterySignal(question, true, 1500, 1_700_000_000_000);
+    expect(signal).not.toHaveProperty("endReason");
+  });
+
+  it("includes endReason when provided", () => {
+    const question = baselinePositionalLanguagePlugin.generateQuestion(1, 1);
+    const signal = createMasterySignal(question, false, 1500, 1_700_000_000_000, "timeout");
+    expect(signal.endReason).toBe("timeout");
+  });
 });
 
 describe("conforms to the plugin-engine contract without redefining it", () => {
