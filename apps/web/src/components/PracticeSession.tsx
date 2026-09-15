@@ -109,7 +109,7 @@ export function PracticeSession({
               onChange={(e) => setAnswer(e.target.value)}
               disabled={feedback !== null}
             />
-            <button type="submit" className="btn" disabled={feedback !== null}>
+            <button type="submit" className="btn" disabled={feedback !== null || !answer}>
               <span aria-hidden="true">✅ </span>Submit
             </button>
           </form>

@@ -235,4 +235,44 @@ describe("PracticeSession", () => {
     await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
     expect(readMasterySignals("alex")[0]?.competencyId).toBe("math.geometry.baseline-shapes");
   });
+
+  it("disables submit button for equation questions when answer is empty", () => {
+    render(
+      <PracticeSession
+        childId="alex"
+        selections={[{ exerciseKey: "addition", grade: 1 }]}
+        onComplete={vi.fn()}
+        feedbackDelayMs={0}
+      />,
+    );
+
+    const submitButton = screen.getByRole("button", { name: "Submit" });
+    expect(submitButton).toBeDisabled();
+
+    const answerInput = screen.getByLabelText("answer");
+    expect(submitButton).toBeDisabled();
+  });
+
+  it("enables submit button for equation questions when answer is provided", async () => {
+    const user = userEvent.setup();
+    render(
+      <PracticeSession
+        childId="alex"
+        selections={[{ exerciseKey: "addition", grade: 1 }]}
+        onComplete={vi.fn()}
+        feedbackDelayMs={0}
+      />,
+    );
+
+    const submitButton = screen.getByRole("button", { name: "Submit" });
+    const answerInput = screen.getByLabelText("answer");
+
+    expect(submitButton).toBeDisabled();
+
+    await user.type(answerInput, "5");
+    expect(submitButton).not.toBeDisabled();
+
+    await user.clear(answerInput);
+    expect(submitButton).toBeDisabled();
+  });
 });
