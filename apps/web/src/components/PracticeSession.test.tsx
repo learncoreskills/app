@@ -74,4 +74,45 @@ describe("PracticeSession", () => {
     await waitFor(() => expect(onComplete).toHaveBeenCalledTimes(1));
     expect(readMasterySignals("alex")).toHaveLength(10);
   });
+
+  it.each([
+    { exerciseKey: "subtraction", equationPattern: /-.*=/, competencyId: "math.subtraction.mental" },
+    {
+      exerciseKey: "multiplication",
+      equationPattern: /×.*=/,
+      competencyId: "math.multiplication.mental",
+    },
+    { exerciseKey: "division", equationPattern: /÷.*=/, competencyId: "math.division.mental" },
+  ])(
+    "supports the $exerciseKey operation end to end",
+    async ({ exerciseKey, equationPattern, competencyId }) => {
+      const user = userEvent.setup();
+      render(
+        <PracticeSession
+          childId="alex"
+          tier={1}
+          exerciseKey={exerciseKey}
+          onComplete={vi.fn()}
+          feedbackDelayMs={50}
+        />,
+      );
+
+      const equationText = screen.getByText(equationPattern).textContent ?? "";
+      const [left, right] = equationText.match(/\d+/g)!.map(Number);
+      const answer =
+        exerciseKey === "subtraction"
+          ? left! - right!
+          : exerciseKey === "multiplication"
+            ? left! * right!
+            : left! / right!;
+
+      await user.type(screen.getByLabelText("answer"), String(answer));
+      await user.click(screen.getByRole("button", { name: "Submit" }));
+
+      expect(screen.getByText("Correct!")).toBeInTheDocument();
+      await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
+      expect(readMasterySignals("alex")[0]?.competencyId).toBe(competencyId);
+      expect(readMasterySignals("alex")[0]?.correct).toBe(true);
+    },
+  );
 });

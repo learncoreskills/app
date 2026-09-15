@@ -1,24 +1,41 @@
-import type { Tier } from "@learncoreskills/mental-addition";
 import { useState } from "react";
 
-import { mentalAdditionCompetency } from "../curriculum.js";
+import { exercises, type ExerciseDefinition, type Tier } from "../exercises.js";
 
 export interface TierPickerProps {
-  onStart: (tier: Tier) => void;
+  selectedExerciseKey: string;
+  onSelectExercise: (key: string) => void;
+  onStart: (exerciseKey: string, tier: Tier) => void;
 }
 
-export function TierPicker({ onStart }: TierPickerProps) {
+export function TierPicker({ selectedExerciseKey, onSelectExercise, onStart }: TierPickerProps) {
   const [tier, setTier] = useState<Tier>(1);
-  const tiers = Array.from(
-    { length: mentalAdditionCompetency.tierCount },
-    (_, i) => (i + 1) as Tier,
-  );
+  const selectedExercise: ExerciseDefinition =
+    exercises.find((e) => e.key === selectedExerciseKey) ?? exercises[0]!;
+  const tiers = Array.from({ length: selectedExercise.competency.tierCount }, (_, i) => (i + 1) as Tier);
 
   return (
     <div className="card">
       <h2 className="card-title">
-        <span aria-hidden="true">➕</span>Mental addition
+        <span aria-hidden="true">{selectedExercise.icon}</span>Mental {selectedExercise.label.toLowerCase()}
       </h2>
+      <div className="field">
+        <label htmlFor="exercise-select" className="field-label">
+          Operation
+        </label>
+        <select
+          id="exercise-select"
+          className="select-input"
+          value={selectedExerciseKey}
+          onChange={(e) => onSelectExercise(e.target.value)}
+        >
+          {exercises.map((exercise) => (
+            <option key={exercise.key} value={exercise.key}>
+              {exercise.label}
+            </option>
+          ))}
+        </select>
+      </div>
       <div className="field">
         <label htmlFor="tier-select" className="field-label">
           Tier
@@ -36,7 +53,11 @@ export function TierPicker({ onStart }: TierPickerProps) {
           ))}
         </select>
       </div>
-      <button type="button" className="btn btn-teal btn-lg" onClick={() => onStart(tier)}>
+      <button
+        type="button"
+        className="btn btn-teal btn-lg"
+        onClick={() => onStart(selectedExerciseKey, tier)}
+      >
         <span aria-hidden="true">🚀 </span>Start session
       </button>
     </div>

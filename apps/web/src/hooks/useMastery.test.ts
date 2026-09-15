@@ -29,8 +29,10 @@ describe("useMastery", () => {
 
   it("returns 0% for every known competency when no signals have been recorded", () => {
     const { result } = renderHook(() => useMastery("alex"));
-    expect(result.current).toHaveLength(1);
-    expect(result.current?.[0]?.percentage).toBe(0);
+    // One entry per math.*.mental competency in curriculum.ts's allCompetencies (addition,
+    // subtraction, multiplication, division — 014-mental-subtraction-multiplication-division-exercise).
+    expect(result.current).toHaveLength(4);
+    expect(result.current?.every((m) => m.percentage === 0)).toBe(true);
   });
 
   it("reflects newly appended signals when refreshToken changes", () => {

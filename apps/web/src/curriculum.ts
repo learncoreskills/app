@@ -15,13 +15,49 @@ export const mentalAdditionCompetency: Competency = {
   prerequisiteIds: [],
 };
 
+/** 014-mental-subtraction-multiplication-division-exercise FR-012: soft prerequisite on addition. */
+export const mentalSubtractionCompetency: Competency = {
+  id: "math.subtraction.mental",
+  nameKey: "competency.math.subtraction.mental.name",
+  descriptionKey: "competency.math.subtraction.mental.description",
+  subjectId: "mathematics",
+  level: 1,
+  tierCount: 5,
+  prerequisiteIds: ["math.addition.mental"],
+};
+
+export const mentalMultiplicationCompetency: Competency = {
+  id: "math.multiplication.mental",
+  nameKey: "competency.math.multiplication.mental.name",
+  descriptionKey: "competency.math.multiplication.mental.description",
+  subjectId: "mathematics",
+  level: 1,
+  tierCount: 5,
+  prerequisiteIds: [],
+};
+
+/** 014-mental-subtraction-multiplication-division-exercise FR-012: soft prerequisite on multiplication. */
+export const mentalDivisionCompetency: Competency = {
+  id: "math.division.mental",
+  nameKey: "competency.math.division.mental.name",
+  descriptionKey: "competency.math.division.mental.description",
+  subjectId: "mathematics",
+  level: 1,
+  tierCount: 5,
+  prerequisiteIds: ["math.multiplication.mental"],
+};
+
 /**
- * Every competency the app currently knows about, across every subject. Just one today
- * (`mentalAdditionCompetency`) — this list is the single place `useMastery`
- * (012-progression-radar-chart) and the radar charts read from, so a new competency only needs
- * to be added here, never in multiple places.
+ * Every competency the app currently knows about, across every subject — this list is the single
+ * place `useMastery` (012-progression-radar-chart) and the radar charts read from, so a new
+ * competency only needs to be added here, never in multiple places.
  */
-export const allCompetencies: Competency[] = [mentalAdditionCompetency];
+export const allCompetencies: Competency[] = [
+  mentalAdditionCompetency,
+  mentalSubtractionCompetency,
+  mentalMultiplicationCompetency,
+  mentalDivisionCompetency,
+];
 
 export interface MathematicsArea {
   /** Stable key, also the second segment of a `math.<areaKey>.*` competency id (see below). */

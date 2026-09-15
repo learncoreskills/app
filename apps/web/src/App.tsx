@@ -1,4 +1,3 @@
-import type { Tier } from "@learncoreskills/mental-addition";
 import { useState } from "react";
 import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 
@@ -14,18 +13,20 @@ import { ParentArea } from "./components/parent/ParentArea.js";
 import { PracticeSession } from "./components/PracticeSession.js";
 import { ProfileManager } from "./components/ProfileManager.js";
 import { TierPicker } from "./components/TierPicker.js";
-import { mentalAdditionCompetency } from "./curriculum.js";
+import { getExerciseByKey, type Tier } from "./exercises.js";
 import { useMastery } from "./hooks/useMastery.js";
 import { useProfiles } from "./hooks/useProfiles.js";
 
-type Screen = { name: "home" } | { name: "session"; tier: Tier };
+type Screen = { name: "home" } | { name: "session"; exerciseKey: string; tier: Tier };
 
 function PracticeApp() {
   const { children, activeChildId, createProfile, switchProfile } = useProfiles();
   const [screen, setScreen] = useState<Screen>({ name: "home" });
+  const [selectedExerciseKey, setSelectedExerciseKey] = useState("addition");
   const [masteryRefreshToken, setMasteryRefreshToken] = useState(0);
   const allMastery = useMastery(activeChildId, masteryRefreshToken);
-  const mastery = allMastery?.find((m) => m.competencyId === mentalAdditionCompetency.id) ?? null;
+  const selectedExercise = getExerciseByKey(selectedExerciseKey);
+  const mastery = allMastery?.find((m) => m.competencyId === selectedExercise.competency.id) ?? null;
 
   function handleSwitchProfile(childId: string): void {
     switchProfile(childId);
@@ -58,16 +59,21 @@ function PracticeApp() {
 
       {activeChildId !== null && (
         <section>
-          <MasteryDisplay mastery={mastery} />
+          <MasteryDisplay mastery={mastery} label={selectedExercise.label} />
 
           {screen.name === "home" && (
-            <TierPicker onStart={(tier) => setScreen({ name: "session", tier })} />
+            <TierPicker
+              selectedExerciseKey={selectedExerciseKey}
+              onSelectExercise={setSelectedExerciseKey}
+              onStart={(exerciseKey, tier) => setScreen({ name: "session", exerciseKey, tier })}
+            />
           )}
 
           {screen.name === "session" && (
             <PracticeSession
-              key={`${activeChildId}-${screen.tier}`}
+              key={`${activeChildId}-${screen.exerciseKey}-${screen.tier}`}
               childId={activeChildId}
+              exerciseKey={screen.exerciseKey}
               tier={screen.tier}
               onComplete={() => {
                 setMasteryRefreshToken((t) => t + 1);

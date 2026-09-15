@@ -104,13 +104,18 @@ describe("AdvancementReport", () => {
 
   it("renders the whole-child radar with exactly one real (mathematics) axis, per FR-007/FR-008", () => {
     const child = createChildProfile(window.localStorage, "Alex");
-    recordSignals(child.id, 10); // -> 20% overall mathematics mastery, see above
+    // recordSignals only exercises the addition competency -> its area is 20% (see above). At
+    // grade 1, math.subtraction.mental/math.multiplication.mental/math.division.mental
+    // (014-mental-subtraction-multiplication-division-exercise) are also tracked areas now, each
+    // at 0% (no signals recorded for them), so the overall mathematics average across all four
+    // tracked areas is (20 + 0 + 0 + 0) / 4 = 5%.
+    recordSignals(child.id, 10);
     setChildGrade(window.localStorage, child.id, 1);
 
     render(<AdvancementReport childId={child.id} />);
 
     expect(screen.getByRole("heading", { name: "Whole-child skill map" })).toBeInTheDocument();
-    expect(screen.getByText("Mathematics: 20% (target 100%)")).toBeInTheDocument();
+    expect(screen.getByText("Mathematics: 5% (target 100%)")).toBeInTheDocument();
     expect(screen.getByText("Science: not tracked yet")).toBeInTheDocument();
     expect(screen.getByText("Music: not tracked yet")).toBeInTheDocument();
 
