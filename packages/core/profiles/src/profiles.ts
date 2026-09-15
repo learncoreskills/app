@@ -27,6 +27,7 @@ export function createChildProfile(store: KeyValueStore, alias: string): ChildPr
     id: crypto.randomUUID(),
     alias,
     createdAt: Date.now(),
+    currentGrade: null,
   };
 
   writeState(store, {
@@ -76,4 +77,22 @@ export function switchActiveChild(store: KeyValueStore, childId: string): void {
     throw new Error(`no such child profile: ${childId}`);
   }
   writeState(store, { ...state, activeChildId: childId });
+}
+
+/**
+ * Sets (or changes) the given child's current grade (012-progression-radar-chart FR-001). Throws
+ * if childId does not match an existing profile, same convention as switchActiveChild.
+ */
+export function setChildGrade(
+  store: KeyValueStore,
+  childId: string,
+  grade: 1 | 2 | 3 | 4 | 5,
+): void {
+  const state = readState(store);
+  const index = state.children.findIndex((c) => c.id === childId);
+  if (index === -1) {
+    throw new Error(`no such child profile: ${childId}`);
+  }
+  const children = state.children.map((c, i) => (i === index ? { ...c, currentGrade: grade } : c));
+  writeState(store, { ...state, children });
 }

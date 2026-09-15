@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { serializeChildExport } from "./serialize.js";
 import { CURRENT_SCHEMA_VERSION, type ChildExportProfile } from "./types.js";
 
-const profile: ChildExportProfile = { id: "child-1", alias: "Alex", createdAt: 1000 };
+const profile: ChildExportProfile = { id: "child-1", alias: "Alex", createdAt: 1000, currentGrade: 3 };
 
 const signals: MasterySignal[] = [
   {
@@ -25,7 +25,13 @@ describe("serializeChildExport", () => {
 
   it("copies the profile fields verbatim", () => {
     const result = serializeChildExport(profile, signals);
-    expect(result.profile).toEqual({ id: "child-1", alias: "Alex", createdAt: 1000 });
+    expect(result.profile).toEqual({ id: "child-1", alias: "Alex", createdAt: 1000, currentGrade: 3 });
+  });
+
+  it("normalizes a missing currentGrade to null", () => {
+    const profileWithoutGrade: ChildExportProfile = { id: "child-2", alias: "Sam", createdAt: 2000 };
+    const result = serializeChildExport(profileWithoutGrade, signals);
+    expect(result.profile.currentGrade).toBeNull();
   });
 
   it("copies the mastery signal log verbatim, unfiltered", () => {

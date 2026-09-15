@@ -5,11 +5,22 @@ export interface Migration {
 }
 
 /**
- * Ordered, one entry per version bump ever shipped. Empty today — schema v1 is the only version
- * that has ever existed. Adding schema v2 later means appending a `{ fromVersion: 1, migrate }`
- * step here, never editing this file's existing entries (contracts/child-export-file.md).
+ * Ordered, one entry per version bump ever shipped. Dropping support for a version means removing
+ * its step here AND raising `OLDEST_SUPPORTED_SCHEMA_VERSION` below, in the same change — never
+ * editing an existing entry in place (contracts/child-export-file.md).
  */
-export const migrations: Migration[] = [];
+export const migrations: Migration[] = [
+  {
+    // v1 -> v2 (012-progression-radar-chart): v1 predates `currentGrade` entirely, so `null`
+    // ("not yet set") is the only correct reading of a v1 file — matches how a real device with
+    // no grade set behaves today.
+    fromVersion: 1,
+    migrate(data) {
+      const v1 = data as { profile: Record<string, unknown> } & Record<string, unknown>;
+      return { ...v1, profile: { ...v1.profile, currentGrade: null } };
+    },
+  },
+];
 
 /**
  * The oldest schema version this app's importer still accepts. Dropping support for a version

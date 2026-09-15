@@ -1,4 +1,13 @@
+import { useMemo } from "react";
+
+import { allCompetencies, mentalAdditionCompetency } from "../../curriculum.js";
+import { useChildGrade } from "../../hooks/useChildGrade.js";
 import { useMastery } from "../../hooks/useMastery.js";
+import { computeMathematicsAreaProgress } from "../../radar/mathematicsRadar.js";
+import { readMasterySignals } from "../../storage/masterySignals.js";
+import { GradeSelector } from "./GradeSelector.js";
+import { MathematicsRadar } from "./MathematicsRadar.js";
+import { WholeChildRadar } from "./WholeChildRadar.js";
 
 export interface AdvancementReportProps {
   childId: string;
@@ -7,10 +16,27 @@ export interface AdvancementReportProps {
 /**
  * Parent-facing per-competency mastery view (FR-002) — reuses the same mastery computation
  * MasteryDisplay already shows on the child-facing screen, no new mastery logic. Shows a
- * "no progress yet" state (FR-003) when nothing has been attempted, instead of a bare 0%.
+ * "no progress yet" state (FR-003) when nothing has been attempted, instead of a bare 0% — this
+ * takes precedence over the grade prompt below (contracts/screen-flow.md): there is nothing for
+ * either radar chart to plot yet regardless of grade.
+ *
+ * `useMastery` returns one entry per known competency (012-progression-radar-chart); this
+ * component's own text still reports only mental addition, unchanged from before that
+ * generalization — the radar charts (added alongside this text, not replacing it) are what
+ * consume the rest of the array.
  */
 export function AdvancementReport({ childId }: AdvancementReportProps) {
-  const mastery = useMastery(childId);
+  const allMastery = useMastery(childId);
+  const mastery = allMastery?.find((m) => m.competencyId === mentalAdditionCompetency.id) ?? null;
+  const { currentGrade, setGrade } = useChildGrade(childId);
+
+  // Shared with WholeChildRadar below (data-model.md: the whole-child map's mathematics axis
+  // reuses this same computation rather than re-deriving it) — computed here, once, whenever a
+  // grade is set, regardless of which of the two radar charts end up rendering it.
+  const mathematicsAreaProgress = useMemo(() => {
+    if (currentGrade === null) return null;
+    return computeMathematicsAreaProgress(allCompetencies, readMasterySignals(childId), currentGrade);
+  }, [childId, currentGrade]);
 
   if (mastery === null || mastery.tiers.every((tier) => tier.percentage === "not-started")) {
     return (
@@ -27,6 +53,13 @@ export function AdvancementReport({ childId }: AdvancementReportProps) {
       <p>
         Mental addition mastery: <strong>{Math.round(mastery.percentage)}%</strong>
       </p>
+      <GradeSelector currentGrade={currentGrade} onSelect={setGrade} />
+      {mathematicsAreaProgress !== null && (
+        <>
+          <MathematicsRadar progress={mathematicsAreaProgress} />
+          <WholeChildRadar mathematicsAreaProgress={mathematicsAreaProgress} />
+        </>
+      )}
     </div>
   );
 }

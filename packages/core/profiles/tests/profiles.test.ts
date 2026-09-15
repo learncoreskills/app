@@ -4,6 +4,7 @@ import {
   createChildProfile,
   getActiveChildId,
   listChildProfiles,
+  setChildGrade,
   switchActiveChild,
   upsertChildProfile,
 } from "../src/profiles.js";
@@ -24,6 +25,11 @@ describe("createChildProfile", () => {
     expect(child.alias).toBe("Alex");
     expect(child.createdAt).toBeTypeOf("number");
     expect(listChildProfiles(store)).toEqual([child]);
+  });
+
+  it("has no current grade set by default", () => {
+    const child = createChildProfile(store, "Alex");
+    expect(child.currentGrade).toBeNull();
   });
 
   it("allows creating a second child with no payment/upgrade check of any kind", () => {
@@ -104,5 +110,45 @@ describe("upsertChildProfile", () => {
       sam,
     ]);
     expect(getActiveChildId(store)).toBe(alex.id);
+  });
+});
+
+describe("setChildGrade", () => {
+  it("sets the given child's current grade", () => {
+    const alex = createChildProfile(store, "Alex");
+    setChildGrade(store, alex.id, 3);
+
+    const updated = listChildProfiles(store).find((c) => c.id === alex.id);
+    expect(updated?.currentGrade).toBe(3);
+  });
+
+  it("persists a changed grade, overwriting the previous value", () => {
+    const alex = createChildProfile(store, "Alex");
+    setChildGrade(store, alex.id, 1);
+    setChildGrade(store, alex.id, 4);
+
+    const updated = listChildProfiles(store).find((c) => c.id === alex.id);
+    expect(updated?.currentGrade).toBe(4);
+  });
+
+  it("does not affect other profiles' grades", () => {
+    const alex = createChildProfile(store, "Alex");
+    const sam = createChildProfile(store, "Sam");
+    setChildGrade(store, alex.id, 2);
+
+    const profiles = listChildProfiles(store);
+    expect(profiles.find((c) => c.id === alex.id)?.currentGrade).toBe(2);
+    expect(profiles.find((c) => c.id === sam.id)?.currentGrade).toBe(sam.currentGrade);
+  });
+
+  it("throws for a non-existent profile, without changing any stored state", () => {
+    createChildProfile(store, "Alex");
+    expect(() => setChildGrade(store, "does-not-exist", 2)).toThrow(/no such child profile/);
+  });
+
+  it("treats a profile with no currentGrade key at all (predates this field) as unset", () => {
+    upsertChildProfile(store, { id: "legacy-1", alias: "Legacy", createdAt: 1 });
+    const legacy = listChildProfiles(store).find((c) => c.id === "legacy-1");
+    expect(legacy?.currentGrade ?? null).toBeNull();
   });
 });

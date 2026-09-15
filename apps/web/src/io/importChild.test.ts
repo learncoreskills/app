@@ -42,7 +42,7 @@ describe("importChild", () => {
 
     expect(result).toEqual({ status: "imported", childId: "child-1" });
     expect(listChildProfiles(window.localStorage)).toEqual([
-      { id: "child-1", alias: "Alex", createdAt: 500 },
+      { id: "child-1", alias: "Alex", createdAt: 500, currentGrade: null },
     ]);
     expect(readMasterySignals("child-1")).toHaveLength(1);
     expect(getActiveChildId(window.localStorage)).toBe("child-1");
@@ -106,6 +106,7 @@ describe("importAsNewProfile", () => {
       id: newId,
       alias: "Alex",
       createdAt: 500,
+      currentGrade: null,
     });
     expect(readMasterySignals(newId)).toHaveLength(1);
   });
@@ -122,7 +123,7 @@ describe("importReplacingExisting", () => {
 
     expect(id).toBe("child-1");
     expect(listChildProfiles(window.localStorage)).toEqual([
-      { id: "child-1", alias: "Alex", createdAt: 500 },
+      { id: "child-1", alias: "Alex", createdAt: 500, currentGrade: null },
     ]);
     expect(readMasterySignals("child-1")).toHaveLength(1);
   });

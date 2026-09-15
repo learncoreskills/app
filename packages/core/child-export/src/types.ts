@@ -1,10 +1,18 @@
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
-/** The current, in-memory shape any supported schema version is migrated up to on parse. */
+/**
+ * The current, in-memory shape any supported schema version is migrated up to on parse.
+ * `currentGrade` is optional (rather than always-present) purely so a real `ChildProfile`
+ * (`@learncoreskills/profiles`, whose own `currentGrade` is likewise optional for pre-existing
+ * profiles) can be passed to `serializeChildExport` straight through with no conversion, per that
+ * function's existing doc comment — `serializeChildExport` always normalizes it to an explicit
+ * `null` when absent before writing the file (012-progression-radar-chart).
+ */
 export interface ChildExportProfile {
   id: string;
   alias: string;
   createdAt: number;
+  currentGrade?: 1 | 2 | 3 | 4 | 5 | null;
 }
 
 /**
@@ -17,9 +25,22 @@ export interface ChildExportFileV1 {
   schemaVersion: 1;
   /** Unix epoch milliseconds when the file was produced. Informational only. */
   exportedAt: number;
-  profile: ChildExportProfile;
+  profile: Omit<ChildExportProfile, "currentGrade">;
+  masterySignals: MasterySignal[];
+}
+
+/**
+ * Schema v2 (012-progression-radar-chart): adds `profile.currentGrade`, always present as an
+ * explicit `null` or `1..5` integer (never omitted, unlike the flexible `ChildExportProfile`
+ * carrier type) — a v1 file has no such field at all and is migrated up to this shape with
+ * `currentGrade: null` (`migrations.ts`).
+ */
+export interface ChildExportFileV2 {
+  schemaVersion: 2;
+  exportedAt: number;
+  profile: ChildExportProfile & { currentGrade: 1 | 2 | 3 | 4 | 5 | null };
   masterySignals: MasterySignal[];
 }
 
 /** The current schema version this app's exporter always writes. */
-export const CURRENT_SCHEMA_VERSION = 1;
+export const CURRENT_SCHEMA_VERSION = 2;

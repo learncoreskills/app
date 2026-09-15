@@ -2,6 +2,14 @@ export interface ChildProfile {
   id: string;
   alias: string;
   createdAt: number;
+  /**
+   * The grade (G1-G5, stored as 1-5) the child is currently in, or null if not yet set by a
+   * parent (012-progression-radar-chart). Optional — a profile created before this field existed
+   * has no `currentGrade` key in storage at all; callers that care about the distinction between
+   * "not set" and "predates this field" should read `currentGrade ?? null`, which treats both the
+   * same way (never an error, never a fabricated value).
+   */
+  currentGrade?: 1 | 2 | 3 | 4 | 5 | null;
 }
 
 export interface ProfilesState {

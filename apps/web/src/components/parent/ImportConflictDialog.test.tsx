@@ -12,7 +12,7 @@ beforeEach(() => {
 });
 
 const parsed: ParsedChildExport = {
-  profile: { id: "child-1", alias: "Riley", createdAt: 500 },
+  profile: { id: "child-1", alias: "Riley", createdAt: 500, currentGrade: null },
   masterySignals: [
     {
       competencyId: "math.addition.mental",
@@ -58,7 +58,7 @@ describe("ImportConflictDialog", () => {
 
     expect(onResolved).toHaveBeenCalledWith("child-1");
     expect(listChildProfiles(window.localStorage)).toEqual([
-      { id: "child-1", alias: "Riley", createdAt: 500 },
+      { id: "child-1", alias: "Riley", createdAt: 500, currentGrade: null },
     ]);
     expect(readMasterySignals("child-1")).toHaveLength(1);
   });

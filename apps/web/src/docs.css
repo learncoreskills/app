@@ -202,3 +202,95 @@
   border-radius: 4px;
   font-size: 0.9em;
 }
+
+/* 012-progression-radar-chart: GradeSelector and RadarChart, kept within the calm/professional
+   parent-area palette (FR-009) via the existing --docs-color-* tokens above, not new colors. */
+
+.grade-selector-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--docs-font-ui);
+}
+
+.grade-selector-option {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--docs-color-border);
+  border-radius: 999px;
+  background: var(--docs-color-surface);
+  color: var(--docs-color-text);
+  font-family: var(--docs-font-ui);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.grade-selector-option:hover,
+.grade-selector-option:focus-visible {
+  border-color: var(--docs-color-accent);
+}
+
+.grade-selector-option[aria-checked="true"] {
+  background: var(--docs-color-accent);
+  border-color: var(--docs-color-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.radar-chart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+.radar-chart-svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.radar-chart-spoke {
+  stroke: var(--docs-color-text-muted);
+}
+
+.radar-chart-spoke-muted {
+  stroke: var(--docs-color-border);
+  stroke-dasharray: 3, 3;
+}
+
+.radar-chart-label {
+  fill: var(--docs-color-text);
+}
+
+.radar-chart-label-muted {
+  fill: var(--docs-color-text-muted);
+}
+
+.radar-chart-target-shape {
+  stroke: var(--docs-color-accent);
+  stroke-dasharray: 4, 3;
+}
+
+.radar-chart-current-shape {
+  fill: var(--docs-color-accent);
+  fill-opacity: 0.25;
+  stroke: var(--docs-color-accent);
+}
+
+.radar-chart-current-point {
+  fill: var(--docs-color-accent);
+}
+
+.radar-chart-fallback-list {
+  font-family: var(--docs-font-ui);
+  color: var(--docs-color-text);
+}
+
+/* Visually hidden but present in the DOM (contracts/radar-chart-component.md's accessibility
+   contract) — the chart's data must also be readable as text, not only as SVG shapes. */
+.radar-chart-accessible-list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}

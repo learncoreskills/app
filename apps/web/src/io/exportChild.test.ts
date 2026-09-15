@@ -48,8 +48,13 @@ describe("exportChild", () => {
     expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:mock-url");
 
     const parsed = JSON.parse(await readBlobText(capturedBlob!));
-    expect(parsed.schemaVersion).toBe(1);
-    expect(parsed.profile).toEqual({ id: child.id, alias: "Alex", createdAt: child.createdAt });
+    expect(parsed.schemaVersion).toBe(2);
+    expect(parsed.profile).toEqual({
+      id: child.id,
+      alias: "Alex",
+      createdAt: child.createdAt,
+      currentGrade: null,
+    });
     expect(parsed.masterySignals).toHaveLength(1);
     expect(parsed.masterySignals[0]).toMatchObject({ questionId: "q1" });
   });

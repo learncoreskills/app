@@ -1,6 +1,6 @@
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
-import { CURRENT_SCHEMA_VERSION, type ChildExportFileV1, type ChildExportProfile } from "./types.js";
+import { CURRENT_SCHEMA_VERSION, type ChildExportFileV2, type ChildExportProfile } from "./types.js";
 
 /**
  * Builds the current-version export file for one child. Pure — takes already-loaded data, does
@@ -11,12 +11,14 @@ import { CURRENT_SCHEMA_VERSION, type ChildExportFileV1, type ChildExportProfile
  * has no DOM lib (tsconfig.base.json), and `profiles.ts`'s `crypto.randomUUID()` call would
  * otherwise be type-checked transitively under this package's stricter lib set; the two types are
  * structurally identical, so callers (e.g. apps/web/src/io/exportChild.ts) can pass a real
- * `ChildProfile` straight through with no conversion.
+ * `ChildProfile` straight through with no conversion. `currentGrade` is normalized to an explicit
+ * `null` here when absent — the file always carries the field even though the flexible
+ * `ChildExportProfile` carrier type leaves it optional (types.ts).
  */
 export function serializeChildExport(
   profile: ChildExportProfile,
   masterySignals: MasterySignal[],
-): ChildExportFileV1 {
+): ChildExportFileV2 {
   return {
     schemaVersion: CURRENT_SCHEMA_VERSION,
     exportedAt: Date.now(),
@@ -24,6 +26,7 @@ export function serializeChildExport(
       id: profile.id,
       alias: profile.alias,
       createdAt: profile.createdAt,
+      currentGrade: profile.currentGrade ?? null,
     },
     masterySignals,
   };

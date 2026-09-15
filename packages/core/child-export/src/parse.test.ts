@@ -1,13 +1,14 @@
 import { describe, expect, it } from "vitest";
 
 import v1Fixture from "../tests/fixtures/v1.json" with { type: "json" };
+import v2Fixture from "../tests/fixtures/v2.json" with { type: "json" };
 import { parseChildExport } from "./parse.js";
-import { CURRENT_SCHEMA_VERSION, type ChildExportFileV1 } from "./types.js";
+import { CURRENT_SCHEMA_VERSION, type ChildExportFileV2 } from "./types.js";
 
-const validFile: ChildExportFileV1 = {
+const validFile: ChildExportFileV2 = {
   schemaVersion: CURRENT_SCHEMA_VERSION,
   exportedAt: 12345,
-  profile: { id: "child-1", alias: "Alex", createdAt: 1000 },
+  profile: { id: "child-1", alias: "Alex", createdAt: 1000, currentGrade: 3 },
   masterySignals: [
     {
       competencyId: "math.addition.mental",
@@ -86,7 +87,7 @@ describe("parseChildExport", () => {
   // released schema version, asserted to still parse successfully against whatever
   // CURRENT_SCHEMA_VERSION is today. A future migration change that breaks this fixture fails
   // CI, not just a future manual check.
-  it("parses the v1 fixture file successfully against the current schema version", () => {
+  it("parses the v1 fixture file successfully, migrating currentGrade to null", () => {
     const result = parseChildExport(v1Fixture);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
@@ -94,8 +95,40 @@ describe("parseChildExport", () => {
       id: "fixture-child-1",
       alias: "Sample Child",
       createdAt: 1757750400000,
+      currentGrade: null,
     });
     expect(result.data.masterySignals).toHaveLength(3);
+  });
+
+  it("parses the v2 fixture file successfully, preserving currentGrade", () => {
+    const result = parseChildExport(v2Fixture);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.data.profile.currentGrade).toBe(2);
+  });
+
+  it("rejects a file whose profile.currentGrade is out of range", () => {
+    const result = parseChildExport({
+      ...validFile,
+      profile: { ...validFile.profile, currentGrade: 6 },
+    });
+    expect(result).toEqual({ ok: false, reason: "invalid-shape" });
+  });
+
+  it("rejects a file whose profile.currentGrade is not an integer", () => {
+    const result = parseChildExport({
+      ...validFile,
+      profile: { ...validFile.profile, currentGrade: 2.5 },
+    });
+    expect(result).toEqual({ ok: false, reason: "invalid-shape" });
+  });
+
+  it("accepts a file whose profile.currentGrade is explicitly null", () => {
+    const result = parseChildExport({
+      ...validFile,
+      profile: { ...validFile.profile, currentGrade: null },
+    });
+    expect(result.ok).toBe(true);
   });
 
   it("rejects a file whose schemaVersion is missing entirely", () => {
@@ -130,10 +163,8 @@ describe("parseChildExport", () => {
     expect(result).toEqual({ ok: false, reason: "unsupported-newer-version" });
   });
 
-  // "unsupported-older-version" (both the OLDEST_SUPPORTED_SCHEMA_VERSION guard and the
-  // no-registered-migration-step defensive branch in parse.ts) has no reachable input today:
-  // CURRENT_SCHEMA_VERSION === OLDEST_SUPPORTED_SCHEMA_VERSION === 1, and schemaVersion must
-  // already be a positive integer, so 1 is the only value that isn't already "invalid-shape" or
-  // "unsupported-newer-version". Both branches become reachable and testable the moment a real
-  // schema v2 ships and support for v1 is later dropped — see migrations.ts.
+  // "unsupported-older-version" has no reachable input today: OLDEST_SUPPORTED_SCHEMA_VERSION is
+  // still 1 (v1 files must keep importing, per specs/011 FR-005), so no schemaVersion between 1
+  // and CURRENT_SCHEMA_VERSION falls below it. Becomes reachable and testable only once a future
+  // change deliberately drops support for an old version — see migrations.ts.
 });

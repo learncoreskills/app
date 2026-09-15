@@ -1,10 +1,10 @@
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
 import { migrations, OLDEST_SUPPORTED_SCHEMA_VERSION } from "./migrations.js";
-import { CURRENT_SCHEMA_VERSION, type ChildExportFileV1, type ChildExportProfile } from "./types.js";
+import { CURRENT_SCHEMA_VERSION, type ChildExportFileV2 } from "./types.js";
 
 export interface ParsedChildExport {
-  profile: ChildExportProfile;
+  profile: ChildExportFileV2["profile"];
   masterySignals: MasterySignal[];
 }
 
@@ -16,12 +16,17 @@ function isPositiveInteger(value: unknown): value is number {
   return typeof value === "number" && Number.isInteger(value) && value > 0;
 }
 
+function isValidCurrentGrade(value: unknown): value is 1 | 2 | 3 | 4 | 5 | null {
+  return value === null || (typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 5);
+}
+
 function isValidShape(
   data: unknown,
-): data is Omit<ChildExportFileV1, "schemaVersion" | "exportedAt"> {
-  // Defensive: `data` here is always `migrated`, which (with today's empty migrations array) is
-  // always `raw`, already known to be a non-null object by the time parseChildExport calls this.
-  // Guards against a future migration step ever producing something other than an object.
+): data is Omit<ChildExportFileV2, "schemaVersion" | "exportedAt"> {
+  // Defensive: `data` here is always `migrated`, which is always a non-null object by the time
+  // parseChildExport calls this (either `raw` itself, already checked, or this file's own
+  // migrate() output, which always spreads into an object). Guards against a future migration
+  // step ever producing something other than an object.
   /* v8 ignore next 2 */
   if (typeof data !== "object" || data === null) return false;
   const candidate = data as Record<string, unknown>;
@@ -32,6 +37,7 @@ function isValidShape(
   if (typeof p.id !== "string" || p.id.length === 0) return false;
   if (typeof p.alias !== "string") return false;
   if (typeof p.createdAt !== "number") return false;
+  if (!isValidCurrentGrade(p.currentGrade)) return false;
 
   return Array.isArray(candidate.masterySignals);
 }
@@ -55,10 +61,9 @@ export function parseChildExport(raw: unknown): ParseResult {
   if (schemaVersion > CURRENT_SCHEMA_VERSION) {
     return { ok: false, reason: "unsupported-newer-version" };
   }
-  // Unreachable today: CURRENT_SCHEMA_VERSION === OLDEST_SUPPORTED_SCHEMA_VERSION === 1, and
-  // schemaVersion is already known positive, so 1 is the only value that reaches this line.
-  // Becomes reachable — and coverable — the moment OLDEST_SUPPORTED_SCHEMA_VERSION is ever
-  // raised past 1 (dropping support for an old version, per migrations.ts).
+  // Unreachable today: OLDEST_SUPPORTED_SCHEMA_VERSION is 1, and schemaVersion is already known
+  // positive, so this only fires once a future change drops support for an old version (raises
+  // OLDEST_SUPPORTED_SCHEMA_VERSION past 1, per migrations.ts) and an even-older file is imported.
   /* v8 ignore next 3 */
   if (schemaVersion < OLDEST_SUPPORTED_SCHEMA_VERSION) {
     return { ok: false, reason: "unsupported-older-version" };
@@ -67,18 +72,17 @@ export function parseChildExport(raw: unknown): ParseResult {
   let migrated: unknown = raw;
   let version = schemaVersion;
   while (version < CURRENT_SCHEMA_VERSION) {
-    // Unreachable today for the same reason as the guard above — the loop only ever runs once a
-    // real schema v2+ exists and a file declares an older, still-supported version.
-    /* v8 ignore start */
     const step = migrations.find((m) => m.fromVersion === version);
     if (!step) {
       // No migration path registered from this (in-range) version — treat as unsupported rather
-      // than guess at the shape.
+      // than guess at the shape. Unreachable today: every version between
+      // OLDEST_SUPPORTED_SCHEMA_VERSION and CURRENT_SCHEMA_VERSION has a registered step; becomes
+      // reachable only if a future version bump ships without adding its migration step.
+      /* v8 ignore next 2 */
       return { ok: false, reason: "unsupported-older-version" };
     }
     migrated = step.migrate(migrated);
     version += 1;
-    /* v8 ignore stop */
   }
 
   if (!isValidShape(migrated)) {
@@ -92,6 +96,7 @@ export function parseChildExport(raw: unknown): ParseResult {
         id: migrated.profile.id,
         alias: migrated.profile.alias,
         createdAt: migrated.profile.createdAt,
+        currentGrade: migrated.profile.currentGrade,
       },
       masterySignals: migrated.masterySignals as MasterySignal[],
     },

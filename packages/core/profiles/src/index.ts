@@ -5,5 +5,6 @@ export {
   getActiveChildId,
   switchActiveChild,
   upsertChildProfile,
+  setChildGrade,
 } from "./profiles.js";
 export { childStorageKey } from "./namespace.js";

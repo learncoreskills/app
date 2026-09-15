@@ -27,22 +27,28 @@ describe("useMastery", () => {
     expect(result.current).toBeNull();
   });
 
-  it("returns 0% when no signals have been recorded", () => {
+  it("returns 0% for every known competency when no signals have been recorded", () => {
     const { result } = renderHook(() => useMastery("alex"));
-    expect(result.current?.percentage).toBe(0);
+    expect(result.current).toHaveLength(1);
+    expect(result.current?.[0]?.percentage).toBe(0);
   });
 
   it("reflects newly appended signals when refreshToken changes", () => {
     const { result, rerender } = renderHook(({ token }: { token: number }) => useMastery("alex", token), {
       initialProps: { token: 0 },
     });
-    expect(result.current?.percentage).toBe(0);
+    expect(result.current?.[0]?.percentage).toBe(0);
 
     for (let i = 0; i < 10; i++) {
       appendMasterySignal("alex", makeSignal({ questionId: `q${i}` }));
     }
     rerender({ token: 1 });
 
-    expect(result.current?.tiers[0]?.percentage).toBe(100);
+    expect(result.current?.[0]?.tiers[0]?.percentage).toBe(100);
+  });
+
+  it("identifies each entry by its competencyId", () => {
+    const { result } = renderHook(() => useMastery("alex"));
+    expect(result.current?.[0]?.competencyId).toBe("math.addition.mental");
   });
 });

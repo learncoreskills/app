@@ -14,6 +14,7 @@ import { ParentArea } from "./components/parent/ParentArea.js";
 import { PracticeSession } from "./components/PracticeSession.js";
 import { ProfileManager } from "./components/ProfileManager.js";
 import { TierPicker } from "./components/TierPicker.js";
+import { mentalAdditionCompetency } from "./curriculum.js";
 import { useMastery } from "./hooks/useMastery.js";
 import { useProfiles } from "./hooks/useProfiles.js";
 
@@ -23,7 +24,8 @@ function PracticeApp() {
   const { children, activeChildId, createProfile, switchProfile } = useProfiles();
   const [screen, setScreen] = useState<Screen>({ name: "home" });
   const [masteryRefreshToken, setMasteryRefreshToken] = useState(0);
-  const mastery = useMastery(activeChildId, masteryRefreshToken);
+  const allMastery = useMastery(activeChildId, masteryRefreshToken);
+  const mastery = allMastery?.find((m) => m.competencyId === mentalAdditionCompetency.id) ?? null;
 
   function handleSwitchProfile(childId: string): void {
     switchProfile(childId);
