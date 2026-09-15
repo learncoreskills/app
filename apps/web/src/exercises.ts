@@ -24,7 +24,7 @@ import {
   mentalSubtractionCompetency,
 } from "./curriculum.js";
 
-export type Tier = 1 | 2 | 3 | 4 | 5;
+export type Grade = 1 | 2 | 3 | 4 | 5;
 
 /**
  * A question normalized for generic display: any of the four operation packages' own question
@@ -37,13 +37,13 @@ export type Tier = 1 | 2 | 3 | 4 | 5;
 export interface NormalizedQuestion {
   raw: unknown;
   id: string;
-  tier: Tier;
+  grade: Grade;
   equation: string;
   correctAnswer: number;
 }
 
 export interface NormalizedSession {
-  tier: Tier;
+  grade: Grade;
   questions: NormalizedQuestion[];
 }
 
@@ -55,7 +55,7 @@ export interface ExerciseDefinition {
   /** Matches this exercise's `Plugin.id` in `registry.ts`'s `pluginRegistry`. */
   pluginId: string;
   competency: Competency;
-  createSession: (tier: Tier, seed: number) => NormalizedSession;
+  createSession: (grade: Grade, seed: number) => NormalizedSession;
   createMasterySignal: (
     raw: unknown,
     correct: boolean,
@@ -70,14 +70,14 @@ const additionExercise: ExerciseDefinition = {
   icon: "➕",
   pluginId: "mental-addition",
   competency: mentalAdditionCompetency,
-  createSession(tier, seed) {
-    const session = createAdditionSession(tier, seed);
+  createSession(grade, seed) {
+    const session = createAdditionSession(grade, seed);
     return {
-      tier: session.tier,
+      grade: session.grade,
       questions: session.questions.map((q) => ({
         raw: q,
         id: q.id,
-        tier: q.tier,
+        grade: q.grade,
         equation: `${q.operandA} + ${q.operandB}`,
         correctAnswer: q.correctSum,
       })),
@@ -98,14 +98,14 @@ const subtractionExercise: ExerciseDefinition = {
   icon: "➖",
   pluginId: "mental-subtraction",
   competency: mentalSubtractionCompetency,
-  createSession(tier, seed) {
-    const session = createSubtractionSession(tier, seed);
+  createSession(grade, seed) {
+    const session = createSubtractionSession(grade, seed);
     return {
-      tier: session.tier,
+      grade: session.grade,
       questions: session.questions.map((q) => ({
         raw: q,
         id: q.id,
-        tier: q.tier,
+        grade: q.grade,
         equation: `${q.minuend} - ${q.subtrahend}`,
         correctAnswer: q.correctDifference,
       })),
@@ -126,14 +126,14 @@ const multiplicationExercise: ExerciseDefinition = {
   icon: "✖️",
   pluginId: "mental-multiplication",
   competency: mentalMultiplicationCompetency,
-  createSession(tier, seed) {
-    const session = createMultiplicationSession(tier, seed);
+  createSession(grade, seed) {
+    const session = createMultiplicationSession(grade, seed);
     return {
-      tier: session.tier,
+      grade: session.grade,
       questions: session.questions.map((q) => ({
         raw: q,
         id: q.id,
-        tier: q.tier,
+        grade: q.grade,
         equation: `${q.factorA} × ${q.factorB}`,
         correctAnswer: q.correctProduct,
       })),
@@ -154,14 +154,14 @@ const divisionExercise: ExerciseDefinition = {
   icon: "➗",
   pluginId: "mental-division",
   competency: mentalDivisionCompetency,
-  createSession(tier, seed) {
-    const session = createDivisionSession(tier, seed);
+  createSession(grade, seed) {
+    const session = createDivisionSession(grade, seed);
     return {
-      tier: session.tier,
+      grade: session.grade,
       questions: session.questions.map((q) => ({
         raw: q,
         id: q.id,
-        tier: q.tier,
+        grade: q.grade,
         equation: `${q.dividend} ÷ ${q.divisor}`,
         correctAnswer: q.correctQuotient,
       })),

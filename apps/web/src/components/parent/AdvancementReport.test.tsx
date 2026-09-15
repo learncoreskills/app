@@ -10,7 +10,7 @@ function recordSignals(childId: string, count = 5): void {
   for (let i = 0; i < count; i++) {
     appendMasterySignal(childId, {
       competencyId: "math.addition.mental",
-      tier: 1,
+      grade: 1,
       correct: true,
       timeMs: 1000,
       timestamp: Date.now(),
@@ -84,8 +84,8 @@ describe("AdvancementReport", () => {
 
   it("renders the mathematics radar with the correct area once a grade is set, and updates when the grade changes", async () => {
     const child = createChildProfile(window.localStorage, "Alex");
-    // mentalAdditionCompetency has 5 tiers; recordSignals only exercises tier 1, so overall
-    // competency mastery averages that tier's 100% against four untouched tiers' 0% -> 20%.
+    // mentalAdditionCompetency has 5 grades; recordSignals only exercises grade 1, so overall
+    // competency mastery averages that grade's 100% against four untouched grades' 0% -> 20%.
     recordSignals(child.id, 10);
     setChildGrade(window.localStorage, child.id, 1);
     const user = userEvent.setup();
@@ -98,7 +98,7 @@ describe("AdvancementReport", () => {
 
     await user.click(screen.getByRole("radio", { name: "G2" }));
 
-    // math.addition.mental is level 1, so at grade 2 it's no longer applicable.
+    // math.addition.mental has target grade 1, so at grade 2 it's no longer applicable.
     expect(screen.getByText(/Addition: not yet applicable at this grade/)).toBeInTheDocument();
   });
 

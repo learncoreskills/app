@@ -12,7 +12,12 @@ beforeEach(() => {
 describe("PracticeSession", () => {
   it("starts on question 1 with no visible timer element", () => {
     render(
-      <PracticeSession childId="alex" tier={1} onComplete={vi.fn()} feedbackDelayMs={0} />,
+      <PracticeSession
+        childId="alex"
+        selections={[{ exerciseKey: "addition", grade: 1 }]}
+        onComplete={vi.fn()}
+        feedbackDelayMs={0}
+      />,
     );
     expect(screen.getByText("Question 1 of 10")).toBeInTheDocument();
     expect(screen.queryByText(/timer/i)).not.toBeInTheDocument();
@@ -22,7 +27,12 @@ describe("PracticeSession", () => {
   it("shows correct feedback and advances after a correct answer", async () => {
     const user = userEvent.setup();
     render(
-      <PracticeSession childId="alex" tier={1} onComplete={vi.fn()} feedbackDelayMs={50} />,
+      <PracticeSession
+        childId="alex"
+        selections={[{ exerciseKey: "addition", grade: 1 }]}
+        onComplete={vi.fn()}
+        feedbackDelayMs={50}
+      />,
     );
 
     const answerInput = screen.getByLabelText("answer");
@@ -42,7 +52,12 @@ describe("PracticeSession", () => {
   it("reveals the correct answer and advances after a wrong answer", async () => {
     const user = userEvent.setup();
     render(
-      <PracticeSession childId="alex" tier={1} onComplete={vi.fn()} feedbackDelayMs={50} />,
+      <PracticeSession
+        childId="alex"
+        selections={[{ exerciseKey: "addition", grade: 1 }]}
+        onComplete={vi.fn()}
+        feedbackDelayMs={50}
+      />,
     );
 
     const answerInput = screen.getByLabelText("answer");
@@ -59,7 +74,12 @@ describe("PracticeSession", () => {
     const onComplete = vi.fn();
     const user = userEvent.setup();
     render(
-      <PracticeSession childId="alex" tier={1} onComplete={onComplete} feedbackDelayMs={0} />,
+      <PracticeSession
+        childId="alex"
+        selections={[{ exerciseKey: "addition", grade: 1 }]}
+        onComplete={onComplete}
+        feedbackDelayMs={0}
+      />,
     );
 
     for (let i = 0; i < 10; i++) {
@@ -90,8 +110,7 @@ describe("PracticeSession", () => {
       render(
         <PracticeSession
           childId="alex"
-          tier={1}
-          exerciseKey={exerciseKey}
+          selections={[{ exerciseKey, grade: 1 }]}
           onComplete={vi.fn()}
           feedbackDelayMs={50}
         />,
@@ -115,4 +134,43 @@ describe("PracticeSession", () => {
       expect(readMasterySignals("alex")[0]?.correct).toBe(true);
     },
   );
+
+  it("mixes operations in one session, recording each answered question under its own competencyId", async () => {
+    const user = userEvent.setup();
+    render(
+      <PracticeSession
+        childId="alex"
+        selections={[
+          { exerciseKey: "addition", grade: 1 },
+          { exerciseKey: "subtraction", grade: 1 },
+        ]}
+        onComplete={vi.fn()}
+        feedbackDelayMs={0}
+      />,
+    );
+
+    const seenCompetencyIds = new Set<string>();
+    for (let i = 0; i < 10; i++) {
+      const equationText = screen.getByText(/=/).textContent ?? "";
+      const isAddition = equationText.includes("+");
+      const digits = equationText.match(/\d+/g)!.map(Number);
+      const answer = isAddition ? digits[0]! + digits[1]! : digits[0]! - digits[1]!;
+
+      await user.type(screen.getByLabelText("answer"), String(answer));
+      await user.click(screen.getByRole("button", { name: "Submit" }));
+      if (i < 9) {
+        await waitFor(() => expect(screen.getByText(`Question ${i + 2} of 10`)).toBeInTheDocument());
+      }
+    }
+
+    const signals = readMasterySignals("alex");
+    expect(signals).toHaveLength(10);
+    for (const signal of signals) {
+      expect(signal.correct).toBe(true);
+      seenCompetencyIds.add(signal.competencyId);
+    }
+    expect(seenCompetencyIds).toEqual(
+      new Set(["math.addition.mental", "math.subtraction.mental"]),
+    );
+  });
 });

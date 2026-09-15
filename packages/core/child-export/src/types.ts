@@ -42,5 +42,17 @@ export interface ChildExportFileV2 {
   masterySignals: MasterySignal[];
 }
 
+/**
+ * Schema v3 (015-mixed-operations-grade-rename): `masterySignals[i].tier` is renamed to `.grade`
+ * — a v1 or v2 file has `.tier` on every signal and is migrated up to this shape with `.grade`
+ * set from the old `.tier` value (`migrations.ts`). No other shape change from v2.
+ */
+export interface ChildExportFileV3 {
+  schemaVersion: 3;
+  exportedAt: number;
+  profile: ChildExportProfile & { currentGrade: 1 | 2 | 3 | 4 | 5 | null };
+  masterySignals: MasterySignal[];
+}
+
 /** The current schema version this app's exporter always writes. */
-export const CURRENT_SCHEMA_VERSION = 2;
+export const CURRENT_SCHEMA_VERSION = 3;

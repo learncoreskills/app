@@ -1,6 +1,6 @@
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
-import { CURRENT_SCHEMA_VERSION, type ChildExportFileV2, type ChildExportProfile } from "./types.js";
+import { CURRENT_SCHEMA_VERSION, type ChildExportFileV3, type ChildExportProfile } from "./types.js";
 
 /**
  * Builds the current-version export file for one child. Pure — takes already-loaded data, does
@@ -18,7 +18,7 @@ import { CURRENT_SCHEMA_VERSION, type ChildExportFileV2, type ChildExportProfile
 export function serializeChildExport(
   profile: ChildExportProfile,
   masterySignals: MasterySignal[],
-): ChildExportFileV2 {
+): ChildExportFileV3 {
   return {
     schemaVersion: CURRENT_SCHEMA_VERSION,
     exportedAt: Date.now(),

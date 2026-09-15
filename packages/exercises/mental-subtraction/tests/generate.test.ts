@@ -4,7 +4,7 @@ import { generateSubtractionQuestion } from "../src/generate.js";
 
 const SEEDS = Array.from({ length: 1000 }, (_, i) => i);
 
-describe("Tier 1 — single-digit - single-digit, no borrowing", () => {
+describe("Grade 1 — single-digit - single-digit, no borrowing", () => {
   it("never produces a minuend above 9, and both subtrahend/difference are single-digit", () => {
     for (const seed of SEEDS) {
       const q = generateSubtractionQuestion(1, seed);
@@ -18,7 +18,7 @@ describe("Tier 1 — single-digit - single-digit, no borrowing", () => {
   });
 });
 
-describe("Tier 2 — single-digit - single-digit, with borrowing", () => {
+describe("Grade 2 — single-digit - single-digit, with borrowing", () => {
   it("always borrows (minuend >= 10) with subtrahend/difference single-digit", () => {
     for (const seed of SEEDS) {
       const q = generateSubtractionQuestion(2, seed);
@@ -29,7 +29,7 @@ describe("Tier 2 — single-digit - single-digit, with borrowing", () => {
   });
 });
 
-describe("Tier 3 — two-digit - one-digit, no borrowing", () => {
+describe("Grade 3 — two-digit - one-digit, no borrowing", () => {
   it("never borrows in the ones place", () => {
     for (const seed of SEEDS) {
       const q = generateSubtractionQuestion(3, seed);
@@ -43,7 +43,7 @@ describe("Tier 3 — two-digit - one-digit, no borrowing", () => {
   });
 });
 
-describe("Tier 4 — two-digit - two-digit, with borrowing", () => {
+describe("Grade 4 — two-digit - two-digit, with borrowing", () => {
   it("always borrows in the ones place, both correctDifference and subtrahend two-digit", () => {
     for (const seed of SEEDS) {
       const q = generateSubtractionQuestion(4, seed);
@@ -56,7 +56,7 @@ describe("Tier 4 — two-digit - two-digit, with borrowing", () => {
   });
 });
 
-describe("Tier 5 — three-digit - two/three-digit, with borrowing", () => {
+describe("Grade 5 — three-digit - two/three-digit, with borrowing", () => {
   it("always borrows in the ones place, correctDifference three-digit, subtrahend two- or three-digit", () => {
     for (const seed of SEEDS) {
       const q = generateSubtractionQuestion(5, seed);
@@ -78,25 +78,25 @@ describe("Tier 5 — three-digit - two/three-digit, with borrowing", () => {
 });
 
 describe("determinism", () => {
-  it.each([1, 2, 3, 4, 5] as const)("tier %i: same (tier, seed) returns a deep-equal question", (tier) => {
-    const a = generateSubtractionQuestion(tier, 12345);
-    const b = generateSubtractionQuestion(tier, 12345);
+  it.each([1, 2, 3, 4, 5] as const)("grade %i: same (grade, seed) returns a deep-equal question", (grade) => {
+    const a = generateSubtractionQuestion(grade, 12345);
+    const b = generateSubtractionQuestion(grade, 12345);
     expect(a).toEqual(b);
   });
 });
 
-describe("invalid tier", () => {
-  it.each([0, 6, 2.5])("throws for tier %s", (tier) => {
-    expect(() => generateSubtractionQuestion(tier, 1)).toThrow(/invalid tier/);
+describe("invalid grade", () => {
+  it.each([0, 6, 2.5])("throws for grade %s", (grade) => {
+    expect(() => generateSubtractionQuestion(grade, 1)).toThrow(/invalid grade/);
   });
 });
 
-describe("negative-difference edge case (all tiers)", () => {
+describe("negative-difference edge case (all grades)", () => {
   it.each([1, 2, 3, 4, 5] as const)(
-    "tier %i: correctDifference is never negative, and minuend === subtrahend + correctDifference",
-    (tier) => {
+    "grade %i: correctDifference is never negative, and minuend === subtrahend + correctDifference",
+    (grade) => {
       for (const seed of SEEDS) {
-        const q = generateSubtractionQuestion(tier, seed);
+        const q = generateSubtractionQuestion(grade, seed);
         expect(q.correctDifference).toBeGreaterThanOrEqual(0);
         expect(q.minuend).toBe(q.subtrahend + q.correctDifference);
       }

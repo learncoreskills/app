@@ -16,10 +16,10 @@ export interface Competency {
   descriptionKey: string;
   /** References exactly one Subject.id. */
   subjectId: string;
-  /** Target Level (1-5). */
-  level: 1 | 2 | 3 | 4 | 5;
-  /** Number of difficulty tiers this competency exposes, owned per-competency (>= 1). */
-  tierCount: number;
+  /** Target Grade (1-5). */
+  targetGrade: 1 | 2 | 3 | 4 | 5;
+  /** Number of difficulty grades this competency exposes, owned per-competency (>= 1). */
+  gradeCount: number;
   /**
    * Zero or more prerequisite Competency ids. Soft recommendation signal only — MUST NEVER be
    * treated as a hard gate by any consumer.

@@ -1,8 +1,8 @@
-/** One 10-question, single-tier block — reuses the session unit from 002-mental-addition-exercise. */
+/** One 10-question, single-grade block — reuses the session unit from 002-mental-addition-exercise. */
 export interface DailySessionBlock {
   competencyId: string;
-  /** 1..mastery.tiers.length for the competency this block belongs to. */
-  tier: number;
+  /** 1..mastery.grades.length for the competency this block belongs to. */
+  grade: number;
   questionCount: 10;
 }
 
@@ -12,6 +12,6 @@ export interface DailySession {
 }
 
 export interface GenerateDailySessionOptions {
-  /** Parent/user-supplied override for the current tier. Must be an integer in 1..mastery.tiers.length. */
-  forcedTier?: number;
+  /** Parent/user-supplied override for the current grade. Must be an integer in 1..mastery.grades.length. */
+  forcedGrade?: number;
 }

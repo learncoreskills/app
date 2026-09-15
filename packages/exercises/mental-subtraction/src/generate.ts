@@ -1,32 +1,32 @@
 import { createRng, randInt } from "./rng.js";
-import type { SubtractionQuestion, Tier } from "./types.js";
+import type { SubtractionQuestion, Grade } from "./types.js";
 
-function isValidTier(tier: number): tier is Tier {
-  return Number.isInteger(tier) && tier >= 1 && tier <= 5;
+function isValidGrade(grade: number): grade is Grade {
+  return Number.isInteger(grade) && grade >= 1 && grade <= 5;
 }
 
 /**
- * Reuses 002-mental-addition-exercise's Tier 1-5 operand construction verbatim, relabeled
+ * Reuses 002-mental-addition-exercise's Grade 1-5 operand construction verbatim, relabeled
  * (operandA -> correctDifference, operandB -> subtrahend) per research.md #6: subtraction facts
  * are the exact inverse of addition facts (minuend = subtrahend + correctDifference).
  */
 
-/** Tier 1: single-digit - single-digit, no borrowing. Minuend is always <= 9 by construction. */
-function generateTier1(rng: () => number): { correctDifference: number; subtrahend: number } {
+/** Grade 1: single-digit - single-digit, no borrowing. Minuend is always <= 9 by construction. */
+function generateGrade1(rng: () => number): { correctDifference: number; subtrahend: number } {
   const correctDifference = randInt(rng, 0, 9);
   const subtrahend = randInt(rng, 0, 9 - correctDifference);
   return { correctDifference, subtrahend };
 }
 
-/** Tier 2: single-digit - single-digit, with borrowing. Minuend is always >= 10 by construction. */
-function generateTier2(rng: () => number): { correctDifference: number; subtrahend: number } {
+/** Grade 2: single-digit - single-digit, with borrowing. Minuend is always >= 10 by construction. */
+function generateGrade2(rng: () => number): { correctDifference: number; subtrahend: number } {
   const correctDifference = randInt(rng, 1, 9);
   const subtrahend = randInt(rng, Math.max(1, 10 - correctDifference), 9);
   return { correctDifference, subtrahend };
 }
 
-/** Tier 3: two-digit - one-digit, no borrowing. Ones digit of correctDifference + subtrahend is always <= 9. */
-function generateTier3(rng: () => number): { correctDifference: number; subtrahend: number } {
+/** Grade 3: two-digit - one-digit, no borrowing. Ones digit of correctDifference + subtrahend is always <= 9. */
+function generateGrade3(rng: () => number): { correctDifference: number; subtrahend: number } {
   const subtrahend = randInt(rng, 0, 9);
   const onesDiff = randInt(rng, 0, 9 - subtrahend);
   const tensDiff = randInt(rng, 1, 9);
@@ -40,8 +40,8 @@ function generateBorrowingOnesDigits(rng: () => number): { onesDiff: number; one
   return { onesDiff, onesSubtrahend };
 }
 
-/** Tier 4: two-digit - two-digit, with borrowing (ones place always borrows). */
-function generateTier4(rng: () => number): { correctDifference: number; subtrahend: number } {
+/** Grade 4: two-digit - two-digit, with borrowing (ones place always borrows). */
+function generateGrade4(rng: () => number): { correctDifference: number; subtrahend: number } {
   const { onesDiff, onesSubtrahend } = generateBorrowingOnesDigits(rng);
   const tensDiff = randInt(rng, 1, 9);
   const tensSubtrahend = randInt(rng, 1, 9);
@@ -51,8 +51,8 @@ function generateTier4(rng: () => number): { correctDifference: number; subtrahe
   };
 }
 
-/** Tier 5: three-digit - two/three-digit, with borrowing (ones place always borrows). */
-function generateTier5(rng: () => number): { correctDifference: number; subtrahend: number } {
+/** Grade 5: three-digit - two/three-digit, with borrowing (ones place always borrows). */
+function generateGrade5(rng: () => number): { correctDifference: number; subtrahend: number } {
   const { onesDiff, onesSubtrahend } = generateBorrowingOnesDigits(rng);
   const tensDiff = randInt(rng, 0, 9);
   const hundredsDiff = randInt(rng, 1, 9);
@@ -67,31 +67,31 @@ function generateTier5(rng: () => number): { correctDifference: number; subtrahe
 }
 
 /**
- * Deterministic: same (tier, seed) always returns a deep-equal SubtractionQuestion. Constructs
- * subtrahend/correctDifference per each tier's digit-count/borrowing rule directly (reusing
- * addition's proven construction, relabeled), never generates-then-filters. Throws if tier is not
+ * Deterministic: same (grade, seed) always returns a deep-equal SubtractionQuestion. Constructs
+ * subtrahend/correctDifference per each grade's digit-count/borrowing rule directly (reusing
+ * addition's proven construction, relabeled), never generates-then-filters. Throws if grade is not
  * an integer in 1..5.
  */
-export function generateSubtractionQuestion(tier: number, seed: number): SubtractionQuestion {
-  if (!isValidTier(tier)) {
-    throw new Error(`invalid tier: ${tier} (must be an integer in 1..5)`);
+export function generateSubtractionQuestion(grade: number, seed: number): SubtractionQuestion {
+  if (!isValidGrade(grade)) {
+    throw new Error(`invalid grade: ${grade} (must be an integer in 1..5)`);
   }
 
   const rng = createRng(seed);
   const { correctDifference, subtrahend } =
-    tier === 1
-      ? generateTier1(rng)
-      : tier === 2
-        ? generateTier2(rng)
-        : tier === 3
-          ? generateTier3(rng)
-          : tier === 4
-            ? generateTier4(rng)
-            : generateTier5(rng);
+    grade === 1
+      ? generateGrade1(rng)
+      : grade === 2
+        ? generateGrade2(rng)
+        : grade === 3
+          ? generateGrade3(rng)
+          : grade === 4
+            ? generateGrade4(rng)
+            : generateGrade5(rng);
 
   return {
-    id: `mental-subtraction-${tier}-${seed}`,
-    tier,
+    id: `mental-subtraction-${grade}-${seed}`,
+    grade,
     minuend: subtrahend + correctDifference,
     subtrahend,
     correctDifference,

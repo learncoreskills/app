@@ -12,7 +12,7 @@ describe("MasteryDisplay", () => {
   it("shows the rounded percentage from a CompetencyMastery", () => {
     render(
       <MasteryDisplay
-        mastery={{ competencyId: "math.addition.mental", percentage: 87.6, tiers: [] }}
+        mastery={{ competencyId: "math.addition.mental", percentage: 87.6, grades: [] }}
       />,
     );
     expect(screen.getByText("88%")).toBeInTheDocument();

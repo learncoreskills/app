@@ -16,7 +16,7 @@ const parsed: ParsedChildExport = {
   masterySignals: [
     {
       competencyId: "math.addition.mental",
-      tier: 1,
+      grade: 1,
       correct: true,
       timeMs: 1000,
       timestamp: 999,

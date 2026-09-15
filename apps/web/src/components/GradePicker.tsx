@@ -1,62 +1,99 @@
 import { useState } from "react";
 
-import { exercises, type ExerciseDefinition, type Tier } from "../exercises.js";
+import { exercises, type Grade } from "../exercises.js";
+import type { PracticeSessionSelection } from "../mixedSession.js";
 
-export interface TierPickerProps {
-  selectedExerciseKey: string;
-  onSelectExercise: (key: string) => void;
-  onStart: (exerciseKey: string, tier: Tier) => void;
+export interface GradePickerProps {
+  onStart: (selections: PracticeSessionSelection[]) => void;
 }
 
-export function TierPicker({ selectedExerciseKey, onSelectExercise, onStart }: TierPickerProps) {
-  const [tier, setTier] = useState<Tier>(1);
-  const selectedExercise: ExerciseDefinition =
-    exercises.find((e) => e.key === selectedExerciseKey) ?? exercises[0]!;
-  const tiers = Array.from({ length: selectedExercise.competency.tierCount }, (_, i) => (i + 1) as Tier);
+/**
+ * One checkbox per operation, plus (only while checked) a "Grade" selector for that operation —
+ * replaces the old single Operation+Tier dropdown pair. A child can check one or more operations;
+ * each checked operation keeps its own independent grade (data-model.md §4). "Start session" is
+ * disabled until at least one operation is checked (spec.md FR-002).
+ */
+export function GradePicker({ onStart }: GradePickerProps) {
+  const [gradeByExerciseKey, setGradeByExerciseKey] = useState<Record<string, Grade>>({});
+
+  const checkedKeys = exercises.map((e) => e.key).filter((key) => key in gradeByExerciseKey);
+
+  function toggleExercise(key: string, checked: boolean): void {
+    setGradeByExerciseKey((current) => {
+      const next = { ...current };
+      if (checked) {
+        next[key] = 1;
+      } else {
+        delete next[key];
+      }
+      return next;
+    });
+  }
+
+  function setGrade(key: string, grade: Grade): void {
+    setGradeByExerciseKey((current) => ({ ...current, [key]: grade }));
+  }
+
+  function handleStart(): void {
+    const selections: PracticeSessionSelection[] = exercises
+      .filter((e) => e.key in gradeByExerciseKey)
+      .map((e) => ({ exerciseKey: e.key, grade: gradeByExerciseKey[e.key]! }));
+    onStart(selections);
+  }
 
   return (
     <div className="card">
       <h2 className="card-title">
-        <span aria-hidden="true">{selectedExercise.icon}</span>Mental {selectedExercise.label.toLowerCase()}
+        <span aria-hidden="true">🧮 </span>Practice session
       </h2>
-      <div className="field">
-        <label htmlFor="exercise-select" className="field-label">
-          Operation
-        </label>
-        <select
-          id="exercise-select"
-          className="select-input"
-          value={selectedExerciseKey}
-          onChange={(e) => onSelectExercise(e.target.value)}
-        >
-          {exercises.map((exercise) => (
-            <option key={exercise.key} value={exercise.key}>
+      {exercises.map((exercise) => {
+        const checked = exercise.key in gradeByExerciseKey;
+        const grades = Array.from(
+          { length: exercise.competency.gradeCount },
+          (_, i) => (i + 1) as Grade,
+        );
+        const checkboxId = `exercise-checkbox-${exercise.key}`;
+        const gradeSelectId = `grade-select-${exercise.key}`;
+
+        return (
+          <div className="field" key={exercise.key}>
+            <label htmlFor={checkboxId} className="field-label">
+              <input
+                id={checkboxId}
+                type="checkbox"
+                checked={checked}
+                onChange={(e) => toggleExercise(exercise.key, e.target.checked)}
+              />
+              <span aria-hidden="true">{exercise.icon} </span>
               {exercise.label}
-            </option>
-          ))}
-        </select>
-      </div>
-      <div className="field">
-        <label htmlFor="tier-select" className="field-label">
-          Tier
-        </label>
-        <select
-          id="tier-select"
-          className="select-input"
-          value={tier}
-          onChange={(e) => setTier(Number(e.target.value) as Tier)}
-        >
-          {tiers.map((t) => (
-            <option key={t} value={t}>
-              Tier {t}
-            </option>
-          ))}
-        </select>
-      </div>
+            </label>
+            {checked && (
+              <>
+                <label htmlFor={gradeSelectId} className="field-label">
+                  Grade
+                </label>
+                <select
+                  id={gradeSelectId}
+                  className="select-input"
+                  value={gradeByExerciseKey[exercise.key]}
+                  onChange={(e) => setGrade(exercise.key, Number(e.target.value) as Grade)}
+                >
+                  {grades.map((g) => (
+                    <option key={g} value={g}>
+                      Grade {g}
+                    </option>
+                  ))}
+                </select>
+              </>
+            )}
+          </div>
+        );
+      })}
       <button
         type="button"
         className="btn btn-teal btn-lg"
-        onClick={() => onStart(selectedExerciseKey, tier)}
+        disabled={checkedKeys.length === 0}
+        onClick={handleStart}
       >
         <span aria-hidden="true">🚀 </span>Start session
       </button>

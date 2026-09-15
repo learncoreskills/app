@@ -14,14 +14,14 @@ function competency(overrides: Partial<Competency> = {}): Competency {
     nameKey: "competency.math.addition.mental.name",
     descriptionKey: "competency.math.addition.mental.description",
     subjectId: "mathematics",
-    level: 1,
-    tierCount: 5,
+    targetGrade: 1,
+    gradeCount: 5,
     prerequisiteIds: [],
     ...overrides,
   };
 }
 
-describe("validateCompetencyModel — identity, tier, and level bounds", () => {
+describe("validateCompetencyModel — identity, grade, and target grade bounds", () => {
   it("accepts a well-formed competency (spec Acceptance Scenario 1)", () => {
     const result = validateCompetencyModel([mathematics], [competency()]);
     expect(result.valid).toBe(true);
@@ -40,42 +40,42 @@ describe("validateCompetencyModel — identity, tier, and level bounds", () => {
     });
   });
 
-  it("accepts a 1-tier competency (spec edge case: not every competency has 5 tiers)", () => {
+  it("accepts a 1-grade competency (spec edge case: not every competency has 5 grades)", () => {
     const result = validateCompetencyModel(
       [mathematics],
-      [competency({ id: "math.counting", tierCount: 1 })],
+      [competency({ id: "math.counting", gradeCount: 1 })],
     );
     expect(result.valid).toBe(true);
   });
 
-  it("rejects a non-positive or non-integer tierCount", () => {
-    const zero = validateCompetencyModel([mathematics], [competency({ tierCount: 0 })]);
+  it("rejects a non-positive or non-integer gradeCount", () => {
+    const zero = validateCompetencyModel([mathematics], [competency({ gradeCount: 0 })]);
     expect(zero.errors).toContainEqual({
-      kind: "invalid-tier-count",
+      kind: "invalid-grade-count",
       competencyId: "math.addition.mental",
-      tierCount: 0,
+      gradeCount: 0,
     });
 
     const fractional = validateCompetencyModel(
       [mathematics],
-      [competency({ tierCount: 2.5 })],
+      [competency({ gradeCount: 2.5 })],
     );
     expect(fractional.errors).toContainEqual({
-      kind: "invalid-tier-count",
+      kind: "invalid-grade-count",
       competencyId: "math.addition.mental",
-      tierCount: 2.5,
+      gradeCount: 2.5,
     });
   });
 
-  it("rejects a level outside 1..5", () => {
+  it("rejects a targetGrade outside 1..5", () => {
     const result = validateCompetencyModel(
       [mathematics],
-      [competency({ level: 6 as Competency["level"] })],
+      [competency({ targetGrade: 6 as Competency["targetGrade"] })],
     );
     expect(result.errors).toContainEqual({
-      kind: "invalid-level",
+      kind: "invalid-target-grade",
       competencyId: "math.addition.mental",
-      level: 6,
+      targetGrade: 6,
     });
   });
 });
@@ -93,7 +93,7 @@ describe("validateCompetencyModel — prerequisites (spec Acceptance Scenario 2,
     const base = competency();
     const advanced = competency({
       id: "math.addition.mental.advanced",
-      level: 2,
+      targetGrade: 2,
       prerequisiteIds: [base.id],
     });
     const result = validateCompetencyModel([mathematics], [base, advanced]);

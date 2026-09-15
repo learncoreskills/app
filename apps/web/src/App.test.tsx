@@ -42,11 +42,12 @@ describe("App", () => {
 
     expect(screen.getByText("0%")).toBeInTheDocument();
 
+    await user.click(screen.getByLabelText(/Addition/));
     await user.click(screen.getByRole("button", { name: "Start session" }));
     expect(screen.getByText("Question 1 of 10")).toBeInTheDocument();
 
     // Answer every question correctly (read the operands off the DOM) so the outcome is
-    // deterministic: 100% on the one played tier, 0% on the other four unattempted tiers
+    // deterministic: 100% on the one played grade, 0% on the other four unattempted grades
     // averages to exactly 20% (per 003-mastery-engine's per-competency averaging rule) —
     // distinguishable from the "0%, nothing attempted yet" state this started from.
     for (let i = 0; i < 10; i++) {

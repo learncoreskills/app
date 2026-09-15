@@ -2,13 +2,13 @@ import type { MasterySignal, Plugin } from "@learncoreskills/plugin-engine";
 
 import { generateAdditionQuestion } from "./generate.js";
 import { createRng } from "./rng.js";
-import type { AdditionQuestion, AdditionSession, Tier } from "./types.js";
+import type { AdditionQuestion, AdditionSession, Grade } from "./types.js";
 
 const COMPETENCY_ID = "math.addition.mental";
 
 /**
  * Pure. Produces exactly the shared MasterySignal shape from 004-exercise-plugin-engine,
- * sourcing competencyId/tier/questionId from the given question.
+ * sourcing competencyId/grade/questionId from the given question.
  */
 export function createMasterySignal(
   question: AdditionQuestion,
@@ -18,7 +18,7 @@ export function createMasterySignal(
 ): MasterySignal {
   return {
     competencyId: COMPETENCY_ID,
-    tier: question.tier,
+    grade: question.grade,
     correct,
     timeMs,
     timestamp,
@@ -27,25 +27,25 @@ export function createMasterySignal(
 }
 
 /**
- * Deterministic: same (tier, seed) always returns a deep-equal AdditionSession with exactly 10
- * questions, all at the given tier.
+ * Deterministic: same (grade, seed) always returns a deep-equal AdditionSession with exactly 10
+ * questions, all at the given grade.
  */
-export function createSession(tier: Tier, seed: number): AdditionSession {
+export function createSession(grade: Grade, seed: number): AdditionSession {
   const rng = createRng(seed);
   const questions: AdditionQuestion[] = [];
   for (let i = 0; i < 10; i++) {
     const subSeed = Math.floor(rng() * 0xffffffff);
-    questions.push(generateAdditionQuestion(tier, subSeed));
+    questions.push(generateAdditionQuestion(grade, subSeed));
   }
-  return { tier, questions };
+  return { grade, questions };
 }
 
 /** The Plugin implementation (004's contract) — trains math.addition.mental. */
 export const mentalAdditionPlugin: Plugin<AdditionQuestion, number> = {
   id: "mental-addition",
   competencyIds: [COMPETENCY_ID],
-  generateQuestion(tier, seed) {
-    return generateAdditionQuestion(tier, seed);
+  generateQuestion(grade, seed) {
+    return generateAdditionQuestion(grade, seed);
   },
   validateAnswer(question, answer) {
     return { correct: answer === question.correctSum };

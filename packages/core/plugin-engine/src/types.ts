@@ -14,8 +14,8 @@ export interface PrintableQuestion {
 export interface MasterySignal {
   /** References a Competency.id from @learncoreskills/competency-model. */
   competencyId: string;
-  /** The tier (1..competency.tierCount) the question was generated at. */
-  tier: number;
+  /** The grade (1..competency.gradeCount) the question was generated at. */
+  grade: number;
   /** Result of validateAnswer. */
   correct: boolean;
   /** Time taken to answer, in milliseconds. */
@@ -37,11 +37,11 @@ export interface Plugin<TQuestion extends Question = Question, TAnswer = unknown
   /** Every id must reference a Competency.id that exists in the competency model. */
   competencyIds: string[];
   /**
-   * MUST be deterministic: same (tier, seed) always returns a deep-equal TQuestion. MUST
-   * reject/throw for a tier outside the trained competency's own 1..tierCount scale — use
-   * isValidTier.
+   * MUST be deterministic: same (grade, seed) always returns a deep-equal TQuestion. MUST
+   * reject/throw for a grade outside the trained competency's own 1..gradeCount scale — use
+   * isValidGrade.
    */
-  generateQuestion(tier: number, seed: number): TQuestion;
+  generateQuestion(grade: number, seed: number): TQuestion;
   /** MUST be deterministic: same (question, answer) always returns the same correctness result. */
   validateAnswer(question: TQuestion, answer: TAnswer): { correct: boolean };
   /** Optional — feeds the printable-worksheets feature. A plugin without it just doesn't support it. */

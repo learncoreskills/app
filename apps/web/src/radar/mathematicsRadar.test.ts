@@ -9,15 +9,15 @@ const additionG1: Competency = {
   nameKey: "competency.math.addition.mental.name",
   descriptionKey: "competency.math.addition.mental.description",
   subjectId: "mathematics",
-  level: 1,
-  tierCount: 1,
+  targetGrade: 1,
+  gradeCount: 1,
   prerequisiteIds: [],
 };
 
-function signalsForTier1(count: number, correctCount: number): MasterySignal[] {
+function signalsForGrade1(count: number, correctCount: number): MasterySignal[] {
   return Array.from({ length: count }, (_, i) => ({
     competencyId: additionG1.id,
-    tier: 1,
+    grade: 1,
     correct: i < correctCount,
     timeMs: 1000,
     timestamp: i,
@@ -40,7 +40,7 @@ describe("computeMathematicsAreaProgress", () => {
   });
 
   it("computes the real average mastery for an area with a matching competency at the current grade", () => {
-    const signals = signalsForTier1(10, 8); // 80% accuracy over the last 10
+    const signals = signalsForGrade1(10, 8); // 80% accuracy over the last 10
     const result = computeMathematicsAreaProgress([additionG1], signals, 1);
     const addition = result.find((r) => r.areaKey === "addition");
     expect(addition?.status).toBe("tracked");
@@ -56,7 +56,7 @@ describe("computeMathematicsAreaProgress", () => {
   });
 
   it("changing currentGrade changes which competencies are included", () => {
-    const signals = signalsForTier1(10, 10);
+    const signals = signalsForGrade1(10, 10);
     const atG1 = computeMathematicsAreaProgress([additionG1], signals, 1);
     const atG2 = computeMathematicsAreaProgress([additionG1], signals, 2);
 

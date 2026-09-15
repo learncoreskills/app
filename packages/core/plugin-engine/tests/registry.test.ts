@@ -9,8 +9,8 @@ const mentalAddition: Competency = {
   nameKey: "competency.math.addition.mental.name",
   descriptionKey: "competency.math.addition.mental.description",
   subjectId: "mathematics",
-  level: 1,
-  tierCount: 5,
+  targetGrade: 1,
+  gradeCount: 5,
   prerequisiteIds: [],
 };
 
@@ -24,8 +24,8 @@ function makeEchoPlugin(id: string, competencyIds: string[] = [mentalAddition.id
   return {
     id,
     competencyIds,
-    generateQuestion(tier, seed) {
-      return { id: `${id}-${tier}-${seed}`, value: seed };
+    generateQuestion(grade, seed) {
+      return { id: `${id}-${grade}-${seed}`, value: seed };
     },
     validateAnswer(question, answer) {
       return { correct: answer === question.value };

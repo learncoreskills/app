@@ -1,30 +1,30 @@
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
-import type { TierMastery } from "./types.js";
+import type { GradeMastery } from "./types.js";
 
 const MIN_ATTEMPTS_FOR_PERCENTAGE = 5;
 const MAX_ATTEMPTS_CONSIDERED = 10;
 const MASTERY_THRESHOLD = 90;
 
 /**
- * Computes mastery for one competency+tier from the given signal log. Pure: same signals array
+ * Computes mastery for one competency+grade from the given signal log. Pure: same signals array
  * (any order) always yields the same result. Considers only the most recent
- * min(10, total) signals matching { competencyId, tier }, by timestamp.
+ * min(10, total) signals matching { competencyId, grade }, by timestamp.
  */
-export function computeTierMastery(
+export function computeGradeMastery(
   signals: MasterySignal[],
   competencyId: string,
-  tier: number,
-): TierMastery {
+  grade: number,
+): GradeMastery {
   const relevant = signals
-    .filter((s) => s.competencyId === competencyId && s.tier === tier)
+    .filter((s) => s.competencyId === competencyId && s.grade === grade)
     .sort((a, b) => a.timestamp - b.timestamp);
 
   const considered = relevant.slice(-MAX_ATTEMPTS_CONSIDERED);
   const attemptsConsidered = considered.length;
 
   if (attemptsConsidered < MIN_ATTEMPTS_FOR_PERCENTAGE) {
-    return { competencyId, tier, percentage: "not-started", attemptsConsidered, mastered: false };
+    return { competencyId, grade, percentage: "not-started", attemptsConsidered, mastered: false };
   }
 
   const correctCount = considered.filter((s) => s.correct).length;
@@ -32,7 +32,7 @@ export function computeTierMastery(
 
   return {
     competencyId,
-    tier,
+    grade,
     percentage,
     attemptsConsidered,
     mastered: percentage >= MASTERY_THRESHOLD,

@@ -1,9 +1,9 @@
-export interface TierMastery {
+export interface GradeMastery {
   competencyId: string;
-  tier: number;
-  /** "not-started" when fewer than 5 attempts have been recorded at this tier. */
+  grade: number;
+  /** "not-started" when fewer than 5 attempts have been recorded at this grade. */
   percentage: number | "not-started";
-  /** min(10, total attempts recorded at this competency+tier). */
+  /** min(10, total attempts recorded at this competency+grade). */
   attemptsConsidered: number;
   /** true iff percentage is a number >= 90. Always false when percentage is "not-started". */
   mastered: boolean;
@@ -11,7 +11,7 @@ export interface TierMastery {
 
 export interface CompetencyMastery {
   competencyId: string;
-  /** Average of every tier's percentage (1..tierCount), "not-started" tiers counted as 0. */
+  /** Average of every grade's percentage (1..gradeCount), "not-started" grades counted as 0. */
   percentage: number;
-  tiers: TierMastery[];
+  grades: GradeMastery[];
 }

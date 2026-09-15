@@ -1,45 +1,45 @@
-import type { CompetencyMastery, TierMastery } from "@learncoreskills/mastery-engine";
+import type { CompetencyMastery, GradeMastery } from "@learncoreskills/mastery-engine";
 
 interface MakeMasteryOptions {
-  tierCount?: number;
+  gradeCount?: number;
   competencyId?: string;
-  /** Tiers to mark mastered (percentage 95, attemptsConsidered 10). */
+  /** Grades to mark mastered (percentage 95, attemptsConsidered 10). */
   mastered?: number[];
-  /** Tiers to mark not-started. This is also the default for any tier not otherwise listed. */
+  /** Grades to mark not-started. This is also the default for any grade not otherwise listed. */
   notStarted?: number[];
-  /** Tiers with a specific attempted-but-possibly-not-mastered percentage. */
-  attempted?: { tier: number; percentage: number }[];
+  /** Grades with a specific attempted-but-possibly-not-mastered percentage. */
+  attempted?: { grade: number; percentage: number }[];
 }
 
-const DEFAULT_TIER_COUNT = 5;
+const DEFAULT_GRADE_COUNT = 5;
 const DEFAULT_COMPETENCY_ID = "math.addition.mental";
 const MASTERED_PERCENTAGE = 95;
 const ATTEMPTS_CONSIDERED = 10;
 
 export function makeMastery(options: MakeMasteryOptions = {}): CompetencyMastery {
   const {
-    tierCount = DEFAULT_TIER_COUNT,
+    gradeCount = DEFAULT_GRADE_COUNT,
     competencyId = DEFAULT_COMPETENCY_ID,
     mastered = [],
     attempted = [],
   } = options;
 
-  const tiers: TierMastery[] = Array.from({ length: tierCount }, (_, i) => {
-    const tier = i + 1;
-    const attemptedEntry = attempted.find((entry) => entry.tier === tier);
+  const grades: GradeMastery[] = Array.from({ length: gradeCount }, (_, i) => {
+    const grade = i + 1;
+    const attemptedEntry = attempted.find((entry) => entry.grade === grade);
     if (attemptedEntry) {
       return {
         competencyId,
-        tier,
+        grade,
         percentage: attemptedEntry.percentage,
         attemptsConsidered: ATTEMPTS_CONSIDERED,
         mastered: attemptedEntry.percentage >= 90,
       };
     }
-    if (mastered.includes(tier)) {
+    if (mastered.includes(grade)) {
       return {
         competencyId,
-        tier,
+        grade,
         percentage: MASTERED_PERCENTAGE,
         attemptsConsidered: ATTEMPTS_CONSIDERED,
         mastered: true,
@@ -47,7 +47,7 @@ export function makeMastery(options: MakeMasteryOptions = {}): CompetencyMastery
     }
     return {
       competencyId,
-      tier,
+      grade,
       percentage: "not-started",
       attemptsConsidered: 0,
       mastered: false,
@@ -55,10 +55,10 @@ export function makeMastery(options: MakeMasteryOptions = {}): CompetencyMastery
   });
 
   const percentage =
-    tiers.reduce((sum, t) => sum + (t.percentage === "not-started" ? 0 : t.percentage), 0) /
-    tiers.length;
+    grades.reduce((sum, g) => sum + (g.percentage === "not-started" ? 0 : g.percentage), 0) /
+    grades.length;
 
-  return { competencyId, percentage, tiers };
+  return { competencyId, percentage, grades };
 }
 
 export function countBy<T>(items: T[], keyFn: (item: T) => number): Record<number, number> {

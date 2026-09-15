@@ -10,8 +10,8 @@ export type ValidationError =
   | { kind: "duplicate-competency-id"; id: string }
   | { kind: "unknown-subject-reference"; competencyId: string; subjectId: string }
   | { kind: "unknown-prerequisite-reference"; competencyId: string; prerequisiteId: string }
-  | { kind: "invalid-tier-count"; competencyId: string; tierCount: number }
-  | { kind: "invalid-level"; competencyId: string; level: number }
+  | { kind: "invalid-grade-count"; competencyId: string; gradeCount: number }
+  | { kind: "invalid-target-grade"; competencyId: string; targetGrade: number }
   | { kind: "prerequisite-cycle"; competencyIds: string[] };
 
 /**
@@ -93,19 +93,23 @@ export function validateCompetencyModel(
       });
     }
 
-    if (!Number.isInteger(competency.tierCount) || competency.tierCount < 1) {
+    if (!Number.isInteger(competency.gradeCount) || competency.gradeCount < 1) {
       errors.push({
-        kind: "invalid-tier-count",
+        kind: "invalid-grade-count",
         competencyId: competency.id,
-        tierCount: competency.tierCount,
+        gradeCount: competency.gradeCount,
       });
     }
 
-    if (!Number.isInteger(competency.level) || competency.level < 1 || competency.level > 5) {
+    if (
+      !Number.isInteger(competency.targetGrade) ||
+      competency.targetGrade < 1 ||
+      competency.targetGrade > 5
+    ) {
       errors.push({
-        kind: "invalid-level",
+        kind: "invalid-target-grade",
         competencyId: competency.id,
-        level: competency.level,
+        targetGrade: competency.targetGrade,
       });
     }
 

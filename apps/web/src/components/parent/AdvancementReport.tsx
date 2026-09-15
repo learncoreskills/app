@@ -38,7 +38,7 @@ export function AdvancementReport({ childId }: AdvancementReportProps) {
     return computeMathematicsAreaProgress(allCompetencies, readMasterySignals(childId), currentGrade);
   }, [childId, currentGrade]);
 
-  if (mastery === null || mastery.tiers.every((tier) => tier.percentage === "not-started")) {
+  if (mastery === null || mastery.grades.every((grade) => grade.percentage === "not-started")) {
     return (
       <div className="card">
         <h2>Advancement Report</h2>

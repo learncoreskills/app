@@ -29,7 +29,7 @@ describe("exportChild", () => {
     const child = createChildProfile(window.localStorage, "Alex");
     appendMasterySignal(child.id, {
       competencyId: "math.addition.mental",
-      tier: 1,
+      grade: 1,
       correct: true,
       timeMs: 1000,
       timestamp: 123,
@@ -48,7 +48,7 @@ describe("exportChild", () => {
     expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:mock-url");
 
     const parsed = JSON.parse(await readBlobText(capturedBlob!));
-    expect(parsed.schemaVersion).toBe(2);
+    expect(parsed.schemaVersion).toBe(3);
     expect(parsed.profile).toEqual({
       id: child.id,
       alias: "Alex",

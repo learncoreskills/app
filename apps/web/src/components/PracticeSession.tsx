@@ -1,7 +1,8 @@
 import type { Question } from "@learncoreskills/plugin-engine";
 import { useState } from "react";
 
-import { getExerciseByKey, type NormalizedSession, type Tier } from "../exercises.js";
+import { getExerciseByKey, type NormalizedSession } from "../exercises.js";
+import { composeMixedSession, type PracticeSessionSelection } from "../mixedSession.js";
 import { pluginRegistry } from "../registry.js";
 import { appendMasterySignal } from "../storage/masterySignals.js";
 
@@ -10,31 +11,39 @@ const DEFAULT_FEEDBACK_DELAY_MS = 1200;
 
 export interface PracticeSessionProps {
   childId: string;
-  tier: Tier;
+  /** One or more checked operations, each at its own grade (data-model.md §3). */
+  selections: PracticeSessionSelection[];
   onComplete: () => void;
-  /** Which operation to practice — defaults to addition, matching the app's original behavior. */
-  exerciseKey?: string;
   /** Overridable for tests — the real UI uses the default so feedback is visible before advancing. */
   feedbackDelayMs?: number;
 }
 
 export function PracticeSession({
   childId,
-  tier,
+  selections,
   onComplete,
-  exerciseKey = "addition",
   feedbackDelayMs = DEFAULT_FEEDBACK_DELAY_MS,
 }: PracticeSessionProps) {
-  const exercise = getExerciseByKey(exerciseKey);
-  const [session] = useState<NormalizedSession>(() => exercise.createSession(tier, Date.now()));
+  const [session] = useState<NormalizedSession>(() => composeMixedSession(selections, Date.now()));
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState<{ correct: boolean; correctAnswer: number } | null>(null);
   const [questionStartedAt, setQuestionStartedAt] = useState(() => Date.now());
 
   const question = session.questions[currentIndex];
+  if (!question) return null;
+
+  // A mixed session's questions can come from different operations — route each one back to its
+  // own exercise's plugin/createMasterySignal (data-model.md §3) by matching the question's own
+  // id prefix (every exercise package ids its questions `${pluginId}-...`) rather than assuming a
+  // single fixed exercise for the whole session.
+  const questionId = (question.raw as { id: string }).id;
+  const selection = selections.find((s) =>
+    questionId.startsWith(`${getExerciseByKey(s.exerciseKey).pluginId}-`),
+  );
+  const exercise = getExerciseByKey((selection ?? selections[0]!).exerciseKey);
   const plugin = pluginRegistry.getPlugin(exercise.pluginId);
-  if (!question || !plugin) return null;
+  if (!plugin) return null;
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();

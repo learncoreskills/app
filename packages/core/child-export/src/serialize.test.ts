@@ -9,7 +9,7 @@ const profile: ChildExportProfile = { id: "child-1", alias: "Alex", createdAt: 1
 const signals: MasterySignal[] = [
   {
     competencyId: "math.addition.mental",
-    tier: 1,
+    grade: 1,
     correct: true,
     timeMs: 1500,
     timestamp: 2000,

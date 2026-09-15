@@ -28,7 +28,7 @@ export function computeMathematicsAreaProgress(
 ): MathematicsAreaProgress[] {
   return mathematicsAreas.map((area) => {
     const matching = competencies.filter(
-      (c) => getMathematicsAreaForCompetency(c) === area.areaKey && c.level === currentGrade,
+      (c) => getMathematicsAreaForCompetency(c) === area.areaKey && c.targetGrade === currentGrade,
     );
 
     if (matching.length === 0) {

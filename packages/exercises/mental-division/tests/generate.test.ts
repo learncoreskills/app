@@ -3,9 +3,9 @@ import { describe, expect, it } from "vitest";
 import { generateDivisionQuestion } from "../src/generate.js";
 
 const SEEDS = Array.from({ length: 1000 }, (_, i) => i);
-const TIERS = [1, 2, 3, 4, 5] as const;
+const GRADES = [1, 2, 3, 4, 5] as const;
 
-describe("Tier 1 — divisor/quotient from factors 0-2", () => {
+describe("Grade 1 — divisor/quotient from factors 0-2", () => {
   it("divisor in 1..2 (never 0), quotient in 0..2, dividend exact", () => {
     for (const seed of SEEDS) {
       const q = generateDivisionQuestion(1, seed);
@@ -18,7 +18,7 @@ describe("Tier 1 — divisor/quotient from factors 0-2", () => {
   });
 });
 
-describe("Tier 2 — divisor/quotient from factors 0-5", () => {
+describe("Grade 2 — divisor/quotient from factors 0-5", () => {
   it("divisor in 1..5, quotient in 0..5, dividend exact", () => {
     for (const seed of SEEDS) {
       const q = generateDivisionQuestion(2, seed);
@@ -31,7 +31,7 @@ describe("Tier 2 — divisor/quotient from factors 0-5", () => {
   });
 });
 
-describe("Tier 3 — divisor/quotient from factors 0-10 (core times tables)", () => {
+describe("Grade 3 — divisor/quotient from factors 0-10 (core times tables)", () => {
   it("divisor in 1..10, quotient in 0..10, dividend exact", () => {
     for (const seed of SEEDS) {
       const q = generateDivisionQuestion(3, seed);
@@ -44,7 +44,7 @@ describe("Tier 3 — divisor/quotient from factors 0-10 (core times tables)", ()
   });
 });
 
-describe("Tier 4 — divisor/quotient from factors 0-12 (extended times tables)", () => {
+describe("Grade 4 — divisor/quotient from factors 0-12 (extended times tables)", () => {
   it("divisor in 1..12, quotient in 0..12, dividend exact", () => {
     for (const seed of SEEDS) {
       const q = generateDivisionQuestion(4, seed);
@@ -57,7 +57,7 @@ describe("Tier 4 — divisor/quotient from factors 0-12 (extended times tables)"
   });
 });
 
-describe("Tier 5 — divisor 1-9, quotient 11-20 (asymmetric, mirrors multiplication)", () => {
+describe("Grade 5 — divisor 1-9, quotient 11-20 (asymmetric, mirrors multiplication)", () => {
   it("divisor in 1..9, quotient in 11..20, dividend exact and <= 180", () => {
     for (const seed of SEEDS) {
       const q = generateDivisionQuestion(5, seed);
@@ -71,10 +71,10 @@ describe("Tier 5 — divisor 1-9, quotient 11-20 (asymmetric, mirrors multiplica
   });
 });
 
-describe("divisor never 0, dividend always exactly divisible (all tiers)", () => {
-  it.each(TIERS)("tier %i", (tier) => {
+describe("divisor never 0, dividend always exactly divisible (all grades)", () => {
+  it.each(GRADES)("grade %i", (grade) => {
     for (const seed of SEEDS) {
-      const q = generateDivisionQuestion(tier, seed);
+      const q = generateDivisionQuestion(grade, seed);
       expect(q.divisor).not.toBe(0);
       expect(q.dividend % q.divisor).toBe(0);
     }
@@ -82,15 +82,15 @@ describe("divisor never 0, dividend always exactly divisible (all tiers)", () =>
 });
 
 describe("determinism", () => {
-  it.each(TIERS)("tier %i: same (tier, seed) returns a deep-equal question", (tier) => {
-    const a = generateDivisionQuestion(tier, 12345);
-    const b = generateDivisionQuestion(tier, 12345);
+  it.each(GRADES)("grade %i: same (grade, seed) returns a deep-equal question", (grade) => {
+    const a = generateDivisionQuestion(grade, 12345);
+    const b = generateDivisionQuestion(grade, 12345);
     expect(a).toEqual(b);
   });
 });
 
-describe("invalid tier", () => {
-  it.each([0, 6, 2.5])("throws for tier %s", (tier) => {
-    expect(() => generateDivisionQuestion(tier, 1)).toThrow(/invalid tier/);
+describe("invalid grade", () => {
+  it.each([0, 6, 2.5])("throws for grade %s", (grade) => {
+    expect(() => generateDivisionQuestion(grade, 1)).toThrow(/invalid grade/);
   });
 });

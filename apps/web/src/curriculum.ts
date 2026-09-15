@@ -10,8 +10,8 @@ export const mentalAdditionCompetency: Competency = {
   nameKey: "competency.math.addition.mental.name",
   descriptionKey: "competency.math.addition.mental.description",
   subjectId: "mathematics",
-  level: 1,
-  tierCount: 5,
+  targetGrade: 1,
+  gradeCount: 5,
   prerequisiteIds: [],
 };
 
@@ -21,8 +21,8 @@ export const mentalSubtractionCompetency: Competency = {
   nameKey: "competency.math.subtraction.mental.name",
   descriptionKey: "competency.math.subtraction.mental.description",
   subjectId: "mathematics",
-  level: 1,
-  tierCount: 5,
+  targetGrade: 1,
+  gradeCount: 5,
   prerequisiteIds: ["math.addition.mental"],
 };
 
@@ -31,8 +31,8 @@ export const mentalMultiplicationCompetency: Competency = {
   nameKey: "competency.math.multiplication.mental.name",
   descriptionKey: "competency.math.multiplication.mental.description",
   subjectId: "mathematics",
-  level: 1,
-  tierCount: 5,
+  targetGrade: 1,
+  gradeCount: 5,
   prerequisiteIds: [],
 };
 
@@ -42,8 +42,8 @@ export const mentalDivisionCompetency: Competency = {
   nameKey: "competency.math.division.mental.name",
   descriptionKey: "competency.math.division.mental.description",
   subjectId: "mathematics",
-  level: 1,
-  tierCount: 5,
+  targetGrade: 1,
+  gradeCount: 5,
   prerequisiteIds: ["math.multiplication.mental"],
 };
 

@@ -4,7 +4,7 @@ import { rankWeakestCompetencies } from "../src/rank.js";
 import type { CompetencyMastery } from "../src/types.js";
 
 function mastery(competencyId: string, percentage: number): CompetencyMastery {
-  return { competencyId, percentage, tiers: [] };
+  return { competencyId, percentage, grades: [] };
 }
 
 describe("rankWeakestCompetencies", () => {

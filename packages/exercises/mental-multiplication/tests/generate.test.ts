@@ -4,7 +4,7 @@ import { generateMultiplicationQuestion } from "../src/generate.js";
 
 const SEEDS = Array.from({ length: 1000 }, (_, i) => i);
 
-describe("Tier 1 — factors 0-2", () => {
+describe("Grade 1 — factors 0-2", () => {
   it("both factors always in 0..2", () => {
     for (const seed of SEEDS) {
       const q = generateMultiplicationQuestion(1, seed);
@@ -17,7 +17,7 @@ describe("Tier 1 — factors 0-2", () => {
   });
 });
 
-describe("Tier 2 — factors 0-5", () => {
+describe("Grade 2 — factors 0-5", () => {
   it("both factors always in 0..5", () => {
     for (const seed of SEEDS) {
       const q = generateMultiplicationQuestion(2, seed);
@@ -29,7 +29,7 @@ describe("Tier 2 — factors 0-5", () => {
   });
 });
 
-describe("Tier 3 — factors 0-10 (core times tables)", () => {
+describe("Grade 3 — factors 0-10 (core times tables)", () => {
   it("both factors always in 0..10", () => {
     for (const seed of SEEDS) {
       const q = generateMultiplicationQuestion(3, seed);
@@ -41,7 +41,7 @@ describe("Tier 3 — factors 0-10 (core times tables)", () => {
   });
 });
 
-describe("Tier 4 — factors 0-12 (extended times tables)", () => {
+describe("Grade 4 — factors 0-12 (extended times tables)", () => {
   it("both factors always in 0..12", () => {
     for (const seed of SEEDS) {
       const q = generateMultiplicationQuestion(4, seed);
@@ -53,7 +53,7 @@ describe("Tier 4 — factors 0-12 (extended times tables)", () => {
   });
 });
 
-describe("Tier 5 — two-digit (11-20) x single-digit (0-9)", () => {
+describe("Grade 5 — two-digit (11-20) x single-digit (0-9)", () => {
   it("factorA always 11..20, factorB always 0..9, product may be up to three digits", () => {
     for (const seed of SEEDS) {
       const q = generateMultiplicationQuestion(5, seed);
@@ -73,15 +73,15 @@ describe("Tier 5 — two-digit (11-20) x single-digit (0-9)", () => {
 });
 
 describe("determinism", () => {
-  it.each([1, 2, 3, 4, 5] as const)("tier %i: same (tier, seed) returns a deep-equal question", (tier) => {
-    const a = generateMultiplicationQuestion(tier, 12345);
-    const b = generateMultiplicationQuestion(tier, 12345);
+  it.each([1, 2, 3, 4, 5] as const)("grade %i: same (grade, seed) returns a deep-equal question", (grade) => {
+    const a = generateMultiplicationQuestion(grade, 12345);
+    const b = generateMultiplicationQuestion(grade, 12345);
     expect(a).toEqual(b);
   });
 });
 
-describe("invalid tier", () => {
-  it.each([0, 6, 2.5])("throws for tier %s", (tier) => {
-    expect(() => generateMultiplicationQuestion(tier, 1)).toThrow(/invalid tier/);
+describe("invalid grade", () => {
+  it.each([0, 6, 2.5])("throws for grade %s", (grade) => {
+    expect(() => generateMultiplicationQuestion(grade, 1)).toThrow(/invalid grade/);
   });
 });

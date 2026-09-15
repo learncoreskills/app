@@ -2,17 +2,18 @@ import { describe, expect, it } from "vitest";
 
 import v1Fixture from "../tests/fixtures/v1.json" with { type: "json" };
 import v2Fixture from "../tests/fixtures/v2.json" with { type: "json" };
+import v3Fixture from "../tests/fixtures/v3.json" with { type: "json" };
 import { parseChildExport } from "./parse.js";
-import { CURRENT_SCHEMA_VERSION, type ChildExportFileV2 } from "./types.js";
+import { CURRENT_SCHEMA_VERSION, type ChildExportFileV3 } from "./types.js";
 
-const validFile: ChildExportFileV2 = {
+const validFile: ChildExportFileV3 = {
   schemaVersion: CURRENT_SCHEMA_VERSION,
   exportedAt: 12345,
   profile: { id: "child-1", alias: "Alex", createdAt: 1000, currentGrade: 3 },
   masterySignals: [
     {
       competencyId: "math.addition.mental",
-      tier: 1,
+      grade: 1,
       correct: true,
       timeMs: 1500,
       timestamp: 2000,
@@ -87,7 +88,7 @@ describe("parseChildExport", () => {
   // released schema version, asserted to still parse successfully against whatever
   // CURRENT_SCHEMA_VERSION is today. A future migration change that breaks this fixture fails
   // CI, not just a future manual check.
-  it("parses the v1 fixture file successfully, migrating currentGrade to null", () => {
+  it("parses the v1 fixture file successfully, migrating currentGrade to null and tier to grade", () => {
     const result = parseChildExport(v1Fixture);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
@@ -98,13 +99,30 @@ describe("parseChildExport", () => {
       currentGrade: null,
     });
     expect(result.data.masterySignals).toHaveLength(3);
+    for (const signal of result.data.masterySignals) {
+      expect(signal).toHaveProperty("grade");
+      expect(signal).not.toHaveProperty("tier");
+    }
   });
 
-  it("parses the v2 fixture file successfully, preserving currentGrade", () => {
+  it("parses the v2 fixture file successfully, preserving currentGrade and migrating tier to grade", () => {
     const result = parseChildExport(v2Fixture);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(result.data.profile.currentGrade).toBe(2);
+    expect(result.data.masterySignals).toHaveLength(2);
+    for (const signal of result.data.masterySignals) {
+      expect(signal).toHaveProperty("grade");
+      expect(signal).not.toHaveProperty("tier");
+    }
+  });
+
+  it("parses the v3 fixture file as-is (current version, no migration needed)", () => {
+    const result = parseChildExport(v3Fixture);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.data.profile.currentGrade).toBe(3);
+    expect(result.data.masterySignals).toEqual(v3Fixture.masterySignals);
   });
 
   it("rejects a file whose profile.currentGrade is out of range", () => {

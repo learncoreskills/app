@@ -9,8 +9,8 @@ const mentalAddition: Competency = {
   nameKey: "competency.math.addition.mental.name",
   descriptionKey: "competency.math.addition.mental.description",
   subjectId: "mathematics",
-  level: 1,
-  tierCount: 5,
+  targetGrade: 1,
+  gradeCount: 5,
   prerequisiteIds: [],
 };
 
@@ -37,8 +37,8 @@ describe("validateCompetencyModel — subjects (spec User Story 2)", () => {
       nameKey: "competency.science.states-of-matter.name",
       descriptionKey: "competency.science.states-of-matter.description",
       subjectId: "science",
-      level: 1,
-      tierCount: 3,
+      targetGrade: 1,
+      gradeCount: 3,
       prerequisiteIds: [],
     };
 

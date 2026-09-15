@@ -2,45 +2,45 @@ import type { CompetencyMastery } from "@learncoreskills/mastery-engine";
 
 import type { DailySession, DailySessionBlock, GenerateDailySessionOptions } from "./types.js";
 
-const CURRENT_TIER_BLOCK_COUNT = 3;
+const CURRENT_GRADE_BLOCK_COUNT = 3;
 const QUESTIONS_PER_BLOCK = 10;
 
 /**
- * The lowest tier that isn't yet mastered, or the highest tier if every tier is mastered.
- * `mastery.tiers` is assumed to have one entry per 1..tierCount (per 003-mastery-engine's contract).
+ * The lowest grade that isn't yet mastered, or the highest grade if every grade is mastered.
+ * `mastery.grades` is assumed to have one entry per 1..gradeCount (per 003-mastery-engine's contract).
  */
-function deriveCurrentTier(mastery: CompetencyMastery): number {
-  const index = mastery.tiers.findIndex((tierMastery) => !tierMastery.mastered);
-  return index === -1 ? mastery.tiers.length : index + 1;
+function deriveCurrentGrade(mastery: CompetencyMastery): number {
+  const index = mastery.grades.findIndex((gradeMastery) => !gradeMastery.mastered);
+  return index === -1 ? mastery.grades.length : index + 1;
 }
 
-/** Redirects a swing-block target that falls outside 1..tierCount back onto a valid tier. */
-function clampSwingTarget(target: number, tierCount: number, currentTier: number): number {
+/** Redirects a swing-block target that falls outside 1..gradeCount back onto a valid grade. */
+function clampSwingTarget(target: number, gradeCount: number, currentGrade: number): number {
   if (target < 1) {
-    return currentTier;
+    return currentGrade;
   }
-  if (target > tierCount) {
-    return currentTier - 1;
+  if (target > gradeCount) {
+    return currentGrade - 1;
   }
   return target;
 }
 
 /**
- * Picks the tier for each of the 2 "swing" blocks, based on the current tier's own mastery:
- *   - not-started (< 5 attempts)          -> both blocks at the previous tier
- *   - attempted, not mastered (< 90%)     -> 1 block next tier, 1 block previous tier
- *   - mastered (>= 90%)                   -> both blocks at the next tier
- * Targets outside 1..tierCount are redirected per clampSwingTarget.
+ * Picks the grade for each of the 2 "swing" blocks, based on the current grade's own mastery:
+ *   - not-started (< 5 attempts)          -> both blocks at the previous grade
+ *   - attempted, not mastered (< 90%)     -> 1 block next grade, 1 block previous grade
+ *   - mastered (>= 90%)                   -> both blocks at the next grade
+ * Targets outside 1..gradeCount are redirected per clampSwingTarget.
  */
-function selectSwingTiers(mastery: CompetencyMastery, currentTier: number): [number, number] {
-  const tierCount = mastery.tiers.length;
-  const currentMastery = mastery.tiers[currentTier - 1];
+function selectSwingTiers(mastery: CompetencyMastery, currentGrade: number): [number, number] {
+  const gradeCount = mastery.grades.length;
+  const currentMastery = mastery.grades[currentGrade - 1];
   if (currentMastery === undefined) {
-    throw new Error(`generateDailySession: no TierMastery found for tier ${currentTier}`);
+    throw new Error(`generateDailySession: no GradeMastery found for grade ${currentGrade}`);
   }
 
-  const nextTarget = currentTier + 1;
-  const previousTarget = currentTier - 1;
+  const nextTarget = currentGrade + 1;
+  const previousTarget = currentGrade - 1;
 
   let targets: [number, number];
   if (currentMastery.percentage === "not-started") {
@@ -52,17 +52,17 @@ function selectSwingTiers(mastery: CompetencyMastery, currentTier: number): [num
   }
 
   return [
-    clampSwingTarget(targets[0], tierCount, currentTier),
-    clampSwingTarget(targets[1], tierCount, currentTier),
+    clampSwingTarget(targets[0], gradeCount, currentGrade),
+    clampSwingTarget(targets[1], gradeCount, currentGrade),
   ];
 }
 
 /**
  * Generates one child's daily practice plan for a single competency: 5 fixed 10-question blocks
- * (50 questions total). 3 blocks are always at the current tier — `options.forcedTier` if
- * supplied, otherwise the lowest tier in `mastery.tiers` that isn't yet mastered (capped at the
- * highest tier if all are mastered). The other 2 ("swing") blocks are chosen from the current
- * tier's own mastery via selectSwingTiers. Pure: the same (competencyId, mastery, options) always
+ * (50 questions total). 3 blocks are always at the current grade — `options.forcedGrade` if
+ * supplied, otherwise the lowest grade in `mastery.grades` that isn't yet mastered (capped at the
+ * highest grade if all are mastered). The other 2 ("swing") blocks are chosen from the current
+ * grade's own mastery via selectSwingTiers. Pure: the same (competencyId, mastery, options) always
  * yields the same DailySession.
  */
 export function generateDailySession(
@@ -70,32 +70,32 @@ export function generateDailySession(
   mastery: CompetencyMastery,
   options?: GenerateDailySessionOptions,
 ): DailySession {
-  const tierCount = mastery.tiers.length;
-  if (tierCount === 0) {
-    throw new Error("generateDailySession: mastery.tiers must not be empty");
+  const gradeCount = mastery.grades.length;
+  if (gradeCount === 0) {
+    throw new Error("generateDailySession: mastery.grades must not be empty");
   }
 
-  const forcedTier = options?.forcedTier;
+  const forcedGrade = options?.forcedGrade;
   if (
-    forcedTier !== undefined &&
-    (!Number.isInteger(forcedTier) || forcedTier < 1 || forcedTier > tierCount)
+    forcedGrade !== undefined &&
+    (!Number.isInteger(forcedGrade) || forcedGrade < 1 || forcedGrade > gradeCount)
   ) {
     throw new Error(
-      `generateDailySession: forcedTier ${String(forcedTier)} is out of range 1..${tierCount}`,
+      `generateDailySession: forcedGrade ${String(forcedGrade)} is out of range 1..${gradeCount}`,
     );
   }
 
-  const currentTier = forcedTier ?? deriveCurrentTier(mastery);
-  const swingTiers = selectSwingTiers(mastery, currentTier);
+  const currentGrade = forcedGrade ?? deriveCurrentGrade(mastery);
+  const swingGrades = selectSwingTiers(mastery, currentGrade);
 
-  const tiers: number[] = [
-    ...Array.from({ length: CURRENT_TIER_BLOCK_COUNT }, () => currentTier),
-    ...swingTiers,
+  const grades: number[] = [
+    ...Array.from({ length: CURRENT_GRADE_BLOCK_COUNT }, () => currentGrade),
+    ...swingGrades,
   ];
 
-  const blocks: DailySessionBlock[] = tiers.map((tier) => ({
+  const blocks: DailySessionBlock[] = grades.map((grade) => ({
     competencyId,
-    tier,
+    grade,
     questionCount: QUESTIONS_PER_BLOCK,
   }));
 

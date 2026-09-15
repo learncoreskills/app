@@ -1,10 +1,10 @@
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
 import { migrations, OLDEST_SUPPORTED_SCHEMA_VERSION } from "./migrations.js";
-import { CURRENT_SCHEMA_VERSION, type ChildExportFileV2 } from "./types.js";
+import { CURRENT_SCHEMA_VERSION, type ChildExportFileV3 } from "./types.js";
 
 export interface ParsedChildExport {
-  profile: ChildExportFileV2["profile"];
+  profile: ChildExportFileV3["profile"];
   masterySignals: MasterySignal[];
 }
 
@@ -22,7 +22,7 @@ function isValidCurrentGrade(value: unknown): value is 1 | 2 | 3 | 4 | 5 | null 
 
 function isValidShape(
   data: unknown,
-): data is Omit<ChildExportFileV2, "schemaVersion" | "exportedAt"> {
+): data is Omit<ChildExportFileV3, "schemaVersion" | "exportedAt"> {
   // Defensive: `data` here is always `migrated`, which is always a non-null object by the time
   // parseChildExport calls this (either `raw` itself, already checked, or this file's own
   // migrate() output, which always spreads into an object). Guards against a future migration

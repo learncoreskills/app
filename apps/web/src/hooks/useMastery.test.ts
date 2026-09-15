@@ -8,7 +8,7 @@ import { useMastery } from "./useMastery.js";
 function makeSignal(overrides: Partial<MasterySignal> = {}): MasterySignal {
   return {
     competencyId: "math.addition.mental",
-    tier: 1,
+    grade: 1,
     correct: true,
     timeMs: 1000,
     timestamp: Date.now(),
@@ -46,7 +46,7 @@ describe("useMastery", () => {
     }
     rerender({ token: 1 });
 
-    expect(result.current?.[0]?.tiers[0]?.percentage).toBe(100);
+    expect(result.current?.[0]?.grades[0]?.percentage).toBe(100);
   });
 
   it("identifies each entry by its competencyId", () => {

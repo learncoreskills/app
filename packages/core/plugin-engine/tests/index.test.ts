@@ -1,15 +1,15 @@
 import type { Competency } from "@learncoreskills/competency-model";
 import { describe, expect, it } from "vitest";
 
-import { createRegistry, isValidTier, type MasterySignal, type Plugin, type Question } from "../src/index.js";
+import { createRegistry, isValidGrade, type MasterySignal, type Plugin, type Question } from "../src/index.js";
 
 const mentalAddition: Competency = {
   id: "math.addition.mental",
   nameKey: "competency.math.addition.mental.name",
   descriptionKey: "competency.math.addition.mental.description",
   subjectId: "mathematics",
-  level: 1,
-  tierCount: 5,
+  targetGrade: 1,
+  gradeCount: 5,
   prerequisiteIds: [],
 };
 
@@ -23,9 +23,9 @@ interface EchoQuestion extends Question {
 const echoPlugin: Plugin<EchoQuestion, number> = {
   id: "echo",
   competencyIds: [mentalAddition.id],
-  generateQuestion(tier, seed) {
-    if (!isValidTier(mentalAddition, tier)) throw new Error("invalid tier");
-    return { id: `echo-${tier}-${seed}`, value: seed };
+  generateQuestion(grade, seed) {
+    if (!isValidGrade(mentalAddition, grade)) throw new Error("invalid grade");
+    return { id: `echo-${grade}-${seed}`, value: seed };
   },
   validateAnswer(question, answer) {
     return { correct: answer === question.value };
@@ -40,9 +40,9 @@ interface DoubleQuestion extends Question {
 const doublePlugin: Plugin<DoubleQuestion, number> = {
   id: "double",
   competencyIds: [mentalAddition.id],
-  generateQuestion(tier, seed) {
-    if (!isValidTier(mentalAddition, tier)) throw new Error("invalid tier");
-    return { id: `double-${tier}-${seed}`, target: seed * 2 };
+  generateQuestion(grade, seed) {
+    if (!isValidGrade(mentalAddition, grade)) throw new Error("invalid grade");
+    return { id: `double-${grade}-${seed}`, target: seed * 2 };
   },
   validateAnswer(question, answer) {
     return { correct: answer === question.target };
@@ -51,12 +51,12 @@ const doublePlugin: Plugin<DoubleQuestion, number> = {
 
 function toMasterySignal(
   competencyId: string,
-  tier: number,
+  grade: number,
   question: Question,
   correct: boolean,
   timeMs: number,
 ): MasterySignal {
-  return { competencyId, tier, correct, timeMs, timestamp: Date.now(), questionId: question.id };
+  return { competencyId, grade, correct, timeMs, timestamp: Date.now(), questionId: question.id };
 }
 
 describe("echo plugin registers and runs end-to-end (US1)", () => {
@@ -77,7 +77,7 @@ describe("echo plugin registers and runs end-to-end (US1)", () => {
     const doubleResult = doublePlugin.validateAnswer(doubleQuestion, 84);
     const doubleSignal = toMasterySignal(mentalAddition.id, 2, doubleQuestion, doubleResult.correct, 900);
 
-    const expectedKeys = ["competencyId", "tier", "correct", "timeMs", "timestamp", "questionId"].sort();
+    const expectedKeys = ["competencyId", "grade", "correct", "timeMs", "timestamp", "questionId"].sort();
     expect(Object.keys(echoSignal).sort()).toEqual(expectedKeys);
     expect(Object.keys(doubleSignal).sort()).toEqual(expectedKeys);
     expect(echoSignal.correct).toBe(true);
@@ -86,7 +86,7 @@ describe("echo plugin registers and runs end-to-end (US1)", () => {
 });
 
 describe("echo plugin determinism (US2)", () => {
-  it("generateQuestion returns the same question for the same (tier, seed)", () => {
+  it("generateQuestion returns the same question for the same (grade, seed)", () => {
     const q1 = echoPlugin.generateQuestion(2, 42);
     const q2 = echoPlugin.generateQuestion(2, 42);
     expect(q1).toEqual(q2);
@@ -99,7 +99,7 @@ describe("echo plugin determinism (US2)", () => {
     expect(r1).toEqual(r2);
   });
 
-  it("rejects a tier the trained competency doesn't define", () => {
-    expect(() => echoPlugin.generateQuestion(6, 42)).toThrow("invalid tier");
+  it("rejects a grade the trained competency doesn't define", () => {
+    expect(() => echoPlugin.generateQuestion(6, 42)).toThrow("invalid grade");
   });
 });

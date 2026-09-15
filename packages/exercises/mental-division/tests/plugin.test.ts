@@ -21,16 +21,16 @@ describe("mentalDivisionPlugin.validateAnswer", () => {
 });
 
 describe("createSession", () => {
-  it("returns exactly 10 questions, all at the requested tier", () => {
+  it("returns exactly 10 questions, all at the requested grade", () => {
     const session = createSession(3, 42);
-    expect(session.tier).toBe(3);
+    expect(session.grade).toBe(3);
     expect(session.questions).toHaveLength(10);
     for (const question of session.questions) {
-      expect(question.tier).toBe(3);
+      expect(question.grade).toBe(3);
     }
   });
 
-  it("is deterministic for the same (tier, seed)", () => {
+  it("is deterministic for the same (grade, seed)", () => {
     const a = createSession(4, 99);
     const b = createSession(4, 99);
     expect(a).toEqual(b);
@@ -56,7 +56,7 @@ describe("createMasterySignal", () => {
 
     expect(signal).toEqual({
       competencyId: "math.division.mental",
-      tier: question.tier,
+      grade: question.grade,
       correct: true,
       timeMs: 1500,
       timestamp,
@@ -73,8 +73,8 @@ describe("FR-011/FR-012 — conforms to the plugin-engine contract, prerequisite
         nameKey: "competency.math.division.mental.name",
         descriptionKey: "competency.math.division.mental.description",
         subjectId: "mathematics",
-        level: 1 as const,
-        tierCount: 5,
+        targetGrade: 1 as const,
+        gradeCount: 5,
         prerequisiteIds: ["math.multiplication.mental"],
       },
       {
@@ -82,8 +82,8 @@ describe("FR-011/FR-012 — conforms to the plugin-engine contract, prerequisite
         nameKey: "competency.math.multiplication.mental.name",
         descriptionKey: "competency.math.multiplication.mental.description",
         subjectId: "mathematics",
-        level: 1 as const,
-        tierCount: 5,
+        targetGrade: 1 as const,
+        gradeCount: 5,
         prerequisiteIds: [],
       },
     ];

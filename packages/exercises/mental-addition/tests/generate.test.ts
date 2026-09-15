@@ -4,7 +4,7 @@ import { generateAdditionQuestion } from "../src/generate.js";
 
 const SEEDS = Array.from({ length: 1000 }, (_, i) => i);
 
-describe("Tier 1 — single-digit + single-digit, no carrying", () => {
+describe("Grade 1 — single-digit + single-digit, no carrying", () => {
   it("never produces a sum above 9, and both operands are single-digit", () => {
     for (const seed of SEEDS) {
       const q = generateAdditionQuestion(1, seed);
@@ -18,7 +18,7 @@ describe("Tier 1 — single-digit + single-digit, no carrying", () => {
   });
 });
 
-describe("Tier 2 — single-digit + single-digit, with carrying", () => {
+describe("Grade 2 — single-digit + single-digit, with carrying", () => {
   it("always carries (sum >= 10) with both operands single-digit", () => {
     for (const seed of SEEDS) {
       const q = generateAdditionQuestion(2, seed);
@@ -29,7 +29,7 @@ describe("Tier 2 — single-digit + single-digit, with carrying", () => {
   });
 });
 
-describe("Tier 3 — two-digit + one-digit, no carrying", () => {
+describe("Grade 3 — two-digit + one-digit, no carrying", () => {
   it("never carries in the ones place", () => {
     for (const seed of SEEDS) {
       const q = generateAdditionQuestion(3, seed);
@@ -43,7 +43,7 @@ describe("Tier 3 — two-digit + one-digit, no carrying", () => {
   });
 });
 
-describe("Tier 4 — two-digit + two-digit, with carrying", () => {
+describe("Grade 4 — two-digit + two-digit, with carrying", () => {
   it("always carries in the ones place, both operands two-digit", () => {
     for (const seed of SEEDS) {
       const q = generateAdditionQuestion(4, seed);
@@ -56,7 +56,7 @@ describe("Tier 4 — two-digit + two-digit, with carrying", () => {
   });
 });
 
-describe("Tier 5 — three-digit + two/three-digit, with carrying", () => {
+describe("Grade 5 — three-digit + two/three-digit, with carrying", () => {
   it("always carries in the ones place, operandA three-digit, operandB two- or three-digit", () => {
     for (const seed of SEEDS) {
       const q = generateAdditionQuestion(5, seed);
@@ -76,15 +76,15 @@ describe("Tier 5 — three-digit + two/three-digit, with carrying", () => {
 });
 
 describe("determinism", () => {
-  it.each([1, 2, 3, 4, 5] as const)("tier %i: same (tier, seed) returns a deep-equal question", (tier) => {
-    const a = generateAdditionQuestion(tier, 12345);
-    const b = generateAdditionQuestion(tier, 12345);
+  it.each([1, 2, 3, 4, 5] as const)("grade %i: same (grade, seed) returns a deep-equal question", (grade) => {
+    const a = generateAdditionQuestion(grade, 12345);
+    const b = generateAdditionQuestion(grade, 12345);
     expect(a).toEqual(b);
   });
 });
 
-describe("invalid tier", () => {
-  it.each([0, 6, 2.5])("throws for tier %s", (tier) => {
-    expect(() => generateAdditionQuestion(tier, 1)).toThrow(/invalid tier/);
+describe("invalid grade", () => {
+  it.each([0, 6, 2.5])("throws for grade %s", (grade) => {
+    expect(() => generateAdditionQuestion(grade, 1)).toThrow(/invalid grade/);
   });
 });

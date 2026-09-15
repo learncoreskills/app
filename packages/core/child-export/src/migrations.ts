@@ -20,6 +20,21 @@ export const migrations: Migration[] = [
       return { ...v1, profile: { ...v1.profile, currentGrade: null } };
     },
   },
+  {
+    // v2 -> v3 (015-mixed-operations-grade-rename): each masterySignals[i].tier is renamed to
+    // .grade — the value carries over unchanged, only the key name changes (data-model.md §2b).
+    fromVersion: 2,
+    migrate(data) {
+      const v2 = data as { masterySignals: unknown[] } & Record<string, unknown>;
+      return {
+        ...v2,
+        masterySignals: v2.masterySignals.map((signal) => {
+          const { tier, ...rest } = signal as Record<string, unknown>;
+          return { ...rest, grade: tier };
+        }),
+      };
+    },
+  },
 ];
 
 /**

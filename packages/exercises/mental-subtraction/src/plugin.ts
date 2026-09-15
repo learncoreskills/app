@@ -2,13 +2,13 @@ import type { MasterySignal, Plugin } from "@learncoreskills/plugin-engine";
 
 import { generateSubtractionQuestion } from "./generate.js";
 import { createRng } from "./rng.js";
-import type { SubtractionQuestion, SubtractionSession, Tier } from "./types.js";
+import type { SubtractionQuestion, SubtractionSession, Grade } from "./types.js";
 
 const COMPETENCY_ID = "math.subtraction.mental";
 
 /**
  * Pure. Produces exactly the shared MasterySignal shape from 004-exercise-plugin-engine,
- * sourcing competencyId/tier/questionId from the given question.
+ * sourcing competencyId/grade/questionId from the given question.
  */
 export function createMasterySignal(
   question: SubtractionQuestion,
@@ -18,7 +18,7 @@ export function createMasterySignal(
 ): MasterySignal {
   return {
     competencyId: COMPETENCY_ID,
-    tier: question.tier,
+    grade: question.grade,
     correct,
     timeMs,
     timestamp,
@@ -27,25 +27,25 @@ export function createMasterySignal(
 }
 
 /**
- * Deterministic: same (tier, seed) always returns a deep-equal SubtractionSession with exactly 10
- * questions, all at the given tier.
+ * Deterministic: same (grade, seed) always returns a deep-equal SubtractionSession with exactly 10
+ * questions, all at the given grade.
  */
-export function createSession(tier: Tier, seed: number): SubtractionSession {
+export function createSession(grade: Grade, seed: number): SubtractionSession {
   const rng = createRng(seed);
   const questions: SubtractionQuestion[] = [];
   for (let i = 0; i < 10; i++) {
     const subSeed = Math.floor(rng() * 0xffffffff);
-    questions.push(generateSubtractionQuestion(tier, subSeed));
+    questions.push(generateSubtractionQuestion(grade, subSeed));
   }
-  return { tier, questions };
+  return { grade, questions };
 }
 
 /** The Plugin implementation (004's contract) — trains math.subtraction.mental. */
 export const mentalSubtractionPlugin: Plugin<SubtractionQuestion, number> = {
   id: "mental-subtraction",
   competencyIds: [COMPETENCY_ID],
-  generateQuestion(tier, seed) {
-    return generateSubtractionQuestion(tier, seed);
+  generateQuestion(grade, seed) {
+    return generateSubtractionQuestion(grade, seed);
   },
   validateAnswer(question, answer) {
     return { correct: answer === question.correctDifference };
