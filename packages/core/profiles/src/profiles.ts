@@ -16,8 +16,15 @@ function writeState(store: KeyValueStore, state: ProfilesState): void {
  * Creates a new child profile with the given alias (required, non-empty) and persists it. The
  * first child ever created automatically becomes the active profile. Throws if alias is
  * empty/whitespace-only. No payment/upgrade check of any kind.
+ *
+ * `grade`, when given, sets the child's school grade at creation time (same value `setChildGrade`
+ * writes) — a parent can set it here instead of only afterwards.
  */
-export function createChildProfile(store: KeyValueStore, alias: string): ChildProfile {
+export function createChildProfile(
+  store: KeyValueStore,
+  alias: string,
+  grade?: "P" | 1 | 2 | 3 | 4 | 5,
+): ChildProfile {
   if (alias.trim().length === 0) {
     throw new Error("alias is required");
   }
@@ -27,7 +34,7 @@ export function createChildProfile(store: KeyValueStore, alias: string): ChildPr
     id: crypto.randomUUID(),
     alias,
     createdAt: Date.now(),
-    currentGrade: null,
+    currentGrade: grade ?? null,
   };
 
   writeState(store, {

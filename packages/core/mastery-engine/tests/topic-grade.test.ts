@@ -108,4 +108,74 @@ describe("deriveTopicGrade", () => {
     expect(additionGrade).toBe(3);
     expect(multiplicationGrade).toBe(1);
   });
+
+  describe("020-number-sense-g1-g5 competencies (each gradeCount > 1, per Constitution Principle III)", () => {
+    const numberSenseCompetencies: Competency[] = [
+      { ...graduatedCompetency, id: "math.number-sense.counting-range", gradeCount: 4 },
+      { ...graduatedCompetency, id: "math.number-sense.skip-counting", gradeCount: 5 },
+      { ...graduatedCompetency, id: "math.number-sense.odd-even", gradeCount: 5 },
+      { ...graduatedCompetency, id: "math.number-sense.ordinals", gradeCount: 5 },
+      { ...graduatedCompetency, id: "math.number-sense.negative-numbers", targetGrade: 4, gradeCount: 5 },
+      { ...graduatedCompetency, id: "math.number-sense.primes-factors", targetGrade: 5, gradeCount: 5 },
+      { ...graduatedCompetency, id: "math.number-sense.squares", targetGrade: 5, gradeCount: 5 },
+      { ...graduatedCompetency, id: "math.number-sense.roman-numerals", targetGrade: 5, gradeCount: 5 },
+    ];
+
+    it.each(numberSenseCompetencies)(
+      "$id moves up one level on a strong session, down one on a weak one, floored/capped at 1/gradeCount",
+      (competency) => {
+        const strong = makeSignals({ competencyId: competency.id, grade: 2, count: 10, correct: 9 });
+        expect(deriveTopicGrade(strong, competency, 2)).toBe(3);
+
+        const weak = makeSignals({ competencyId: competency.id, grade: 2, count: 10, correct: 1 });
+        expect(deriveTopicGrade(weak, competency, 2)).toBe(1);
+
+        const atCeiling = makeSignals({
+          competencyId: competency.id,
+          grade: competency.gradeCount,
+          count: 10,
+          correct: 10,
+        });
+        expect(deriveTopicGrade(atCeiling, competency, competency.gradeCount)).toBe(
+          competency.gradeCount,
+        );
+
+        const atFloor = makeSignals({ competencyId: competency.id, grade: 1, count: 10, correct: 0 });
+        expect(deriveTopicGrade(atFloor, competency, 1)).toBe(1);
+      },
+    );
+  });
+
+  describe("021-place-value-g1-g5 competencies", () => {
+    const placeValueCompetencies: Competency[] = [
+      { ...graduatedCompetency, id: "math.place-value.understanding", targetGrade: 1, gradeCount: 5 },
+      { ...graduatedCompetency, id: "math.place-value.powers-of-ten", targetGrade: 3, gradeCount: 5 },
+      { ...graduatedCompetency, id: "math.place-value.rounding", targetGrade: 4, gradeCount: 5 },
+      { ...graduatedCompetency, id: "math.place-value.multiply-divide-ten", targetGrade: 5, gradeCount: 5 },
+    ];
+
+    it.each(placeValueCompetencies)(
+      "$id moves up one level on a strong session, down one on a weak one, floored/capped at 1/gradeCount",
+      (competency) => {
+        const strong = makeSignals({ competencyId: competency.id, grade: 2, count: 10, correct: 9 });
+        expect(deriveTopicGrade(strong, competency, 2)).toBe(3);
+
+        const weak = makeSignals({ competencyId: competency.id, grade: 2, count: 10, correct: 1 });
+        expect(deriveTopicGrade(weak, competency, 2)).toBe(1);
+
+        const atCeiling = makeSignals({
+          competencyId: competency.id,
+          grade: competency.gradeCount,
+          count: 10,
+          correct: 10,
+        });
+        expect(deriveTopicGrade(atCeiling, competency, competency.gradeCount)).toBe(
+          competency.gradeCount,
+        );
+
+        const atFloor = makeSignals({ competencyId: competency.id, grade: 1, count: 10, correct: 0 });
+        expect(deriveTopicGrade(atFloor, competency, 1)).toBe(1);
+      },
+    );
+  });
 });

@@ -1,4 +1,3 @@
-import { createChildProfile } from "@learncoreskills/profiles";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -18,15 +17,62 @@ describe("ProfileManager", () => {
     expect(screen.queryByRole("list")).not.toBeInTheDocument();
   });
 
-  it("with no active child, shows no school-grade control (nothing to set it for yet)", () => {
+  it("with zero profiles, still shows a school-grade control for the child being created", () => {
     render(
       <ProfileManager profiles={[]} activeChildId={null} onCreate={vi.fn()} onSwitch={vi.fn()} />,
     );
-    expect(screen.queryByRole("radiogroup", { name: "Grade" })).not.toBeInTheDocument();
+    expect(screen.getByRole("radiogroup", { name: "Grade" })).toBeInTheDocument();
+    const options = screen.getAllByRole("radio");
+    expect(options.some((o) => o.getAttribute("aria-checked") === "true")).toBe(false);
   });
 
-  it("with an active child and no school grade set, shows the school-grade control with nothing selected", () => {
+  it("selecting a grade in the creation form includes it in onCreate", async () => {
+    const onCreate = vi.fn();
+    const user = userEvent.setup();
     render(
+      <ProfileManager profiles={[]} activeChildId={null} onCreate={onCreate} onSwitch={vi.fn()} />,
+    );
+
+    await user.type(screen.getByLabelText("Child's name"), "Alex");
+    await user.click(screen.getByRole("radio", { name: "G3" }));
+    await user.click(screen.getByRole("button", { name: "Add child" }));
+
+    expect(onCreate).toHaveBeenCalledWith("Alex", 3);
+  });
+
+  it("resets the creation form's grade selection after creating a child", async () => {
+    const user = userEvent.setup();
+    render(
+      <ProfileManager profiles={[]} activeChildId={null} onCreate={vi.fn()} onSwitch={vi.fn()} />,
+    );
+
+    await user.type(screen.getByLabelText("Child's name"), "Alex");
+    await user.click(screen.getByRole("radio", { name: "G3" }));
+    await user.click(screen.getByRole("button", { name: "Add child" }));
+
+    expect(screen.getByRole("radio", { name: "G3" })).toHaveAttribute("aria-checked", "false");
+  });
+
+  it("shows each child's current grade next to their profile", () => {
+    const { container } = render(
+      <ProfileManager
+        profiles={[
+          { id: "1", alias: "Alex", createdAt: 0, currentGrade: 3 },
+          { id: "2", alias: "Sam", createdAt: 1, currentGrade: "P" },
+        ]}
+        activeChildId="1"
+        onCreate={vi.fn()}
+        onSwitch={vi.fn()}
+      />,
+    );
+    const badges = Array.from(container.querySelectorAll(".profile-grade-badge")).map(
+      (badge) => badge.textContent,
+    );
+    expect(badges).toEqual(["G3", "P"]);
+  });
+
+  it("shows a fallback next to a child with no grade set yet", () => {
+    const { container } = render(
       <ProfileManager
         profiles={[{ id: "1", alias: "Alex", createdAt: 0 }]}
         activeChildId="1"
@@ -34,35 +80,7 @@ describe("ProfileManager", () => {
         onSwitch={vi.fn()}
       />,
     );
-    expect(screen.getByText("Set your child's current grade to see their progression chart:")).toBeInTheDocument();
-    const options = screen.getAllByRole("radio");
-    expect(options.some((o) => o.getAttribute("aria-checked") === "true")).toBe(false);
-  });
-
-  it("selecting a school grade persists it and shows it pre-filled on the next render", async () => {
-    const child = createChildProfile(window.localStorage, "Alex");
-    const user = userEvent.setup();
-    const { rerender } = render(
-      <ProfileManager
-        profiles={[child]}
-        activeChildId={child.id}
-        onCreate={vi.fn()}
-        onSwitch={vi.fn()}
-      />,
-    );
-
-    await user.click(screen.getByRole("radio", { name: "G3" }));
-    expect(screen.getByRole("radio", { name: "G3" })).toHaveAttribute("aria-checked", "true");
-
-    rerender(
-      <ProfileManager
-        profiles={[child]}
-        activeChildId={child.id}
-        onCreate={vi.fn()}
-        onSwitch={vi.fn()}
-      />,
-    );
-    expect(screen.getByRole("radio", { name: "G3" })).toHaveAttribute("aria-checked", "true");
+    expect(container.querySelector(".profile-grade-badge")?.textContent).toBe("No grade set");
   });
 
   it("never shows a per-topic grade control anywhere in profile management", () => {

@@ -236,6 +236,143 @@ describe("PracticeSession", () => {
     expect(readMasterySignals("alex")[0]?.competencyId).toBe("math.geometry.baseline-shapes");
   });
 
+  it("supports a number-sense 'equation'-kind question end to end (counting-range), whichever of its randomly-drawn question kinds appears first", async () => {
+    // number-sense-counting-range mixes three question kinds (next/previous -> "equation",
+    // compare -> "choice") within one session, and PracticeSession seeds its session from
+    // Date.now() rather than a fixed test seed, so which kind lands first is not controllable
+    // here — branch on whichever presentation actually renders (mirrors how the existing
+    // 'choice'-kind test below doesn't know the correct answer in advance either).
+    const user = userEvent.setup();
+    render(
+      <PracticeSession
+        childId="alex"
+        selections={[{ exerciseKey: "number-sense-counting-range", grade: 1 }]}
+        onComplete={vi.fn()}
+        feedbackDelayMs={50}
+      />,
+    );
+
+    const answerInput = screen.queryByLabelText("answer");
+    if (answerInput) {
+      const equationText = (screen.getByText(/ = \?$/).textContent ?? "").replace(/ = \?$/, "");
+      const match = equationText.match(/^(-?\d+) ([+-]) 1$/);
+      expect(match).not.toBeNull();
+      const [, nStr, operator] = match!;
+      const n = Number(nStr);
+      const answer = operator === "+" ? n + 1 : n - 1;
+      await user.type(answerInput, String(answer));
+      await user.click(screen.getByRole("button", { name: "Submit" }));
+    } else {
+      const optionButtons = screen
+        .getAllByRole("button")
+        .filter((button): button is HTMLButtonElement => button instanceof HTMLButtonElement);
+      expect(optionButtons.length).toBeGreaterThanOrEqual(2);
+      await user.click(optionButtons[0]!);
+    }
+
+    expect(
+      screen.queryByText("Correct!") ?? screen.getByText(/Not quite/),
+    ).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
+    expect(readMasterySignals("alex")[0]?.competencyId).toBe("math.number-sense.counting-range");
+  });
+
+  it("supports a number-sense 'choice'-kind question end to end (odd-even), never revealing a raw option id", async () => {
+    const user = userEvent.setup();
+    render(
+      <PracticeSession
+        childId="alex"
+        selections={[{ exerciseKey: "number-sense-odd-even", grade: 1 }]}
+        onComplete={vi.fn()}
+        feedbackDelayMs={50}
+      />,
+    );
+
+    const optionButtons = screen
+      .getAllByRole("button")
+      .filter((button): button is HTMLButtonElement => button instanceof HTMLButtonElement);
+    expect(optionButtons.length).toBeGreaterThanOrEqual(2);
+    const optionLabels = optionButtons.map((button) => button.textContent);
+
+    await user.click(optionButtons[0]!);
+
+    const correctBanner = screen.queryByText("Correct!");
+    if (correctBanner) {
+      expect(correctBanner).toBeInTheDocument();
+    } else {
+      const incorrectBanner = screen.getByText(/Not quite/);
+      const revealedAnswer = incorrectBanner.textContent ?? "";
+      expect(optionLabels.some((label) => label && revealedAnswer.includes(label))).toBe(true);
+      expect(revealedAnswer).not.toMatch(/^(odd|even)$/);
+    }
+
+    await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
+    expect(readMasterySignals("alex")[0]?.competencyId).toBe("math.number-sense.odd-even");
+  });
+
+  it("supports a place-value 'choice'-kind question end to end (rounding), never revealing a raw option id", async () => {
+    const user = userEvent.setup();
+    render(
+      <PracticeSession
+        childId="alex"
+        selections={[{ exerciseKey: "place-value-rounding", grade: 1 }]}
+        onComplete={vi.fn()}
+        feedbackDelayMs={50}
+      />,
+    );
+
+    const optionButtons = screen
+      .getAllByRole("button")
+      .filter((button): button is HTMLButtonElement => button instanceof HTMLButtonElement);
+    expect(optionButtons.length).toBeGreaterThanOrEqual(2);
+    const optionLabels = optionButtons.map((button) => button.textContent);
+
+    await user.click(optionButtons[0]!);
+
+    const correctBanner = screen.queryByText("Correct!");
+    if (correctBanner) {
+      expect(correctBanner).toBeInTheDocument();
+    } else {
+      const incorrectBanner = screen.getByText(/Not quite/);
+      const revealedAnswer = incorrectBanner.textContent ?? "";
+      expect(optionLabels.some((label) => label && revealedAnswer.includes(label))).toBe(true);
+      expect(revealedAnswer).not.toMatch(/^opt-\d$/);
+    }
+
+    await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
+    expect(readMasterySignals("alex")[0]?.competencyId).toBe("math.place-value.rounding");
+  });
+
+  it("supports a place-value 'equation'-kind question end to end (powers-of-ten)", async () => {
+    const user = userEvent.setup();
+    render(
+      <PracticeSession
+        childId="alex"
+        selections={[{ exerciseKey: "place-value-powers-of-ten", grade: 1 }]}
+        onComplete={vi.fn()}
+        feedbackDelayMs={50}
+      />,
+    );
+
+    const answerInput = screen.getByLabelText("answer");
+    const equationText = (screen.getByText(/ = \?$/).textContent ?? "").replace(/ = \?$/, "");
+    const match = equationText.match(/^(-?\d+) ([+-]) (\d+)$/);
+    expect(match).not.toBeNull();
+    const [, operandStr, operator, magnitudeStr] = match!;
+    const operand = Number(operandStr);
+    const magnitude = Number(magnitudeStr);
+    const answer = operator === "+" ? operand + magnitude : operand - magnitude;
+    await user.type(answerInput, String(answer));
+    await user.click(screen.getByRole("button", { name: "Submit" }));
+
+    expect(screen.getByText("Correct!")).toBeInTheDocument();
+
+    await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
+    expect(readMasterySignals("alex")).toHaveLength(1);
+    expect(readMasterySignals("alex")[0]?.correct).toBe(true);
+    expect(readMasterySignals("alex")[0]?.competencyId).toBe("math.place-value.powers-of-ten");
+  });
+
   it("shows the topic name and grade alongside every question in a single-topic session (019-per-topic-grade-progression User Story 5)", async () => {
     const user = userEvent.setup();
     render(

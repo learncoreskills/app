@@ -16,6 +16,10 @@ export interface GradePickerProps {
  * checked topic's grade is resolved automatically at "Start session" time via deriveTopicGrade,
  * from the child's own signal history and school grade, never chosen manually (spec.md FR-006/
  * FR-007 — resolved once here, then fixed for the whole session).
+ *
+ * The full topic list is collapsed behind a `<details>` disclosure by default — listing every
+ * topic up front added little once the list grew past four operations plus six baseline modules;
+ * a parent/child now opens it deliberately instead of scrolling past all of them every time.
  */
 export function GradePicker({ childId, onStart }: GradePickerProps) {
   const [checkedKeys, setCheckedKeys] = useState<Set<string>>(new Set());
@@ -56,25 +60,34 @@ export function GradePicker({ childId, onStart }: GradePickerProps) {
       <h2 className="card-title">
         <span aria-hidden="true">🧮 </span>Practice session
       </h2>
-      {exercises.map((exercise) => {
-        const checked = checkedKeys.has(exercise.key);
-        const checkboxId = `exercise-checkbox-${exercise.key}`;
+      <details className="activity-picker">
+        <summary className="activity-picker-summary">
+          {checkedKeys.size === 0
+            ? "Choose activities to practice"
+            : `${checkedKeys.size} ${checkedKeys.size === 1 ? "activity" : "activities"} selected`}
+        </summary>
+        <div className="activity-picker-body">
+          {exercises.map((exercise) => {
+            const checked = checkedKeys.has(exercise.key);
+            const checkboxId = `exercise-checkbox-${exercise.key}`;
 
-        return (
-          <div className="field" key={exercise.key}>
-            <label htmlFor={checkboxId} className="field-label">
-              <input
-                id={checkboxId}
-                type="checkbox"
-                checked={checked}
-                onChange={(e) => toggleExercise(exercise.key, e.target.checked)}
-              />
-              <span aria-hidden="true">{exercise.icon} </span>
-              {exercise.label}
-            </label>
-          </div>
-        );
-      })}
+            return (
+              <div className="field" key={exercise.key}>
+                <label htmlFor={checkboxId} className="field-label">
+                  <input
+                    id={checkboxId}
+                    type="checkbox"
+                    checked={checked}
+                    onChange={(e) => toggleExercise(exercise.key, e.target.checked)}
+                  />
+                  <span aria-hidden="true">{exercise.icon} </span>
+                  {exercise.label}
+                </label>
+              </div>
+            );
+          })}
+        </div>
+      </details>
       <button
         type="button"
         className="btn btn-teal btn-lg"

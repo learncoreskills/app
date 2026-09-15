@@ -157,6 +157,141 @@ export const baselinePositionCompetency: Competency = {
 };
 
 /**
+ * The eight Grade 1-5 number-sense competencies (020-number-sense-g1-g5). Unlike the baseline
+ * ("P") tier above, none of these is a single-flat-level competency — Constitution Principle III
+ * requires every competency positioned within the Grade 1-5 scale to expose multiple internal
+ * difficulty levels, so each `gradeCount` is > 1 and adapts automatically per child via the
+ * existing per-topic grade progression (019-per-topic-grade-progression), exactly like the four
+ * mental-arithmetic competencies below. `targetGrade` records the framework grade each skill is
+ * introduced/grouped under for radar/report display, independent of its internal difficulty ramp.
+ */
+export const numberSenseCountingRangeCompetency: Competency = {
+  id: "math.number-sense.counting-range",
+  nameKey: "competency.math.number-sense.counting-range.name",
+  descriptionKey: "competency.math.number-sense.counting-range.description",
+  subjectId: "mathematics",
+  targetGrade: 1,
+  gradeCount: 4,
+  prerequisiteIds: [],
+};
+
+export const numberSenseSkipCountingCompetency: Competency = {
+  id: "math.number-sense.skip-counting",
+  nameKey: "competency.math.number-sense.skip-counting.name",
+  descriptionKey: "competency.math.number-sense.skip-counting.description",
+  subjectId: "mathematics",
+  targetGrade: 1,
+  gradeCount: 5,
+  prerequisiteIds: [],
+};
+
+export const numberSenseOddEvenCompetency: Competency = {
+  id: "math.number-sense.odd-even",
+  nameKey: "competency.math.number-sense.odd-even.name",
+  descriptionKey: "competency.math.number-sense.odd-even.description",
+  subjectId: "mathematics",
+  targetGrade: 1,
+  gradeCount: 5,
+  prerequisiteIds: [],
+};
+
+export const numberSenseOrdinalsCompetency: Competency = {
+  id: "math.number-sense.ordinals",
+  nameKey: "competency.math.number-sense.ordinals.name",
+  descriptionKey: "competency.math.number-sense.ordinals.description",
+  subjectId: "mathematics",
+  targetGrade: 1,
+  gradeCount: 5,
+  prerequisiteIds: [],
+};
+
+export const numberSenseNegativeNumbersCompetency: Competency = {
+  id: "math.number-sense.negative-numbers",
+  nameKey: "competency.math.number-sense.negative-numbers.name",
+  descriptionKey: "competency.math.number-sense.negative-numbers.description",
+  subjectId: "mathematics",
+  targetGrade: 4,
+  gradeCount: 5,
+  prerequisiteIds: [],
+};
+
+export const numberSensePrimesFactorsCompetency: Competency = {
+  id: "math.number-sense.primes-factors",
+  nameKey: "competency.math.number-sense.primes-factors.name",
+  descriptionKey: "competency.math.number-sense.primes-factors.description",
+  subjectId: "mathematics",
+  targetGrade: 5,
+  gradeCount: 5,
+  prerequisiteIds: [],
+};
+
+export const numberSenseSquaresCompetency: Competency = {
+  id: "math.number-sense.squares",
+  nameKey: "competency.math.number-sense.squares.name",
+  descriptionKey: "competency.math.number-sense.squares.description",
+  subjectId: "mathematics",
+  targetGrade: 5,
+  gradeCount: 5,
+  prerequisiteIds: [],
+};
+
+export const numberSenseRomanNumeralsCompetency: Competency = {
+  id: "math.number-sense.roman-numerals",
+  nameKey: "competency.math.number-sense.roman-numerals.name",
+  descriptionKey: "competency.math.number-sense.roman-numerals.description",
+  subjectId: "mathematics",
+  targetGrade: 5,
+  gradeCount: 5,
+  prerequisiteIds: [],
+};
+
+/**
+ * The four Grade 1-5 place-value competencies (021-place-value-g1-g5). Same rationale as the
+ * number-sense competencies above: every one is positioned within the Grade 1-5 scale, so per
+ * Constitution Principle III each exposes multiple internal difficulty levels (`gradeCount: 5`)
+ * rather than the baseline tier's single-flat-level exemption.
+ */
+export const placeValueUnderstandingCompetency: Competency = {
+  id: "math.place-value.understanding",
+  nameKey: "competency.math.place-value.understanding.name",
+  descriptionKey: "competency.math.place-value.understanding.description",
+  subjectId: "mathematics",
+  targetGrade: 1,
+  gradeCount: 5,
+  prerequisiteIds: [],
+};
+
+export const placeValuePowersOfTenCompetency: Competency = {
+  id: "math.place-value.powers-of-ten",
+  nameKey: "competency.math.place-value.powers-of-ten.name",
+  descriptionKey: "competency.math.place-value.powers-of-ten.description",
+  subjectId: "mathematics",
+  targetGrade: 3,
+  gradeCount: 5,
+  prerequisiteIds: [],
+};
+
+export const placeValueRoundingCompetency: Competency = {
+  id: "math.place-value.rounding",
+  nameKey: "competency.math.place-value.rounding.name",
+  descriptionKey: "competency.math.place-value.rounding.description",
+  subjectId: "mathematics",
+  targetGrade: 4,
+  gradeCount: 5,
+  prerequisiteIds: [],
+};
+
+export const placeValueMultiplyDivideTenCompetency: Competency = {
+  id: "math.place-value.multiply-divide-ten",
+  nameKey: "competency.math.place-value.multiply-divide-ten.name",
+  descriptionKey: "competency.math.place-value.multiply-divide-ten.description",
+  subjectId: "mathematics",
+  targetGrade: 5,
+  gradeCount: 5,
+  prerequisiteIds: [],
+};
+
+/**
  * Every competency the app currently knows about, across every subject — this list is the single
  * place `useMastery` (012-progression-radar-chart) and the radar charts read from, so a new
  * competency only needs to be added here, never in multiple places.
@@ -176,6 +311,18 @@ export const allCompetencies: Competency[] = [
   baselineDaysOfWeekCompetency,
   baselineShapesCompetency,
   baselinePositionCompetency,
+  numberSenseCountingRangeCompetency,
+  numberSenseSkipCountingCompetency,
+  numberSenseOddEvenCompetency,
+  numberSenseOrdinalsCompetency,
+  numberSenseNegativeNumbersCompetency,
+  numberSensePrimesFactorsCompetency,
+  numberSenseSquaresCompetency,
+  numberSenseRomanNumeralsCompetency,
+  placeValueUnderstandingCompetency,
+  placeValuePowersOfTenCompetency,
+  placeValueRoundingCompetency,
+  placeValueMultiplyDivideTenCompetency,
 ];
 
 export interface MathematicsArea {

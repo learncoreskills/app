@@ -10,7 +10,7 @@ import { useState } from "react";
 export interface UseProfilesResult {
   children: ChildProfile[];
   activeChildId: string | null;
-  createProfile: (alias: string) => void;
+  createProfile: (alias: string, grade?: "P" | 1 | 2 | 3 | 4 | 5) => void;
   switchProfile: (childId: string) => void;
   refresh: () => void;
 }
@@ -29,8 +29,8 @@ export function useProfiles(): UseProfilesResult {
     setActiveChildId(getActiveChildId(window.localStorage));
   }
 
-  function createProfile(alias: string): void {
-    createChildProfile(window.localStorage, alias);
+  function createProfile(alias: string, grade?: "P" | 1 | 2 | 3 | 4 | 5): void {
+    createChildProfile(window.localStorage, alias, grade);
     refresh();
   }
 

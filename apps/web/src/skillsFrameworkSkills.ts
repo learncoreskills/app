@@ -3,15 +3,25 @@
  * transcribed verbatim (013-competency-reference). Static reference content only — per
  * the constitution's v1.6.0 exception, this is display text for the parent-facing
  * competency reference, not generated from `curriculum.ts`'s `allCompetencies`: only
- * `mathematics` corresponds to what the app actually tracks elsewhere, and as of
- * 017-baseline-mastery-tracking that correspondence now includes the "P" tier too — the ten
- * bullets under `mathematics.P` below describe the same ten skills as the ten real, tracked
- * `math.*.baseline-*` competencies in `curriculum.ts` (FR-011: the two must keep describing the
- * same skills, not diverge). Every other domain/tier combination here (including every
- * non-mathematics "P" entry) remains reference/context only, backed by no tracked competency, per
- * the constitution's Product Constraints. A domain key with a tier missing here means the
- * framework defines no items for that domain at that tier — the reference UI must not render an
- * empty tier.
+ * `mathematics` corresponds to what the app actually tracks elsewhere. Four growing subsets of
+ * the `mathematics` bullets below now describe a real tracked competency in `curriculum.ts`:
+ * the ten `mathematics.P` bullets (017-baseline-mastery-tracking, `math.*.baseline-*`
+ * competencies), the four arithmetic-fluency bullets folded into `math.*.mental`
+ * (002/014/015), eight `mathematics.G1`/`G4`/`G5` number-sense bullets — counting/reading/
+ * writing/ordering numbers, counting in 2s/5s/10s, odd/even, ordinal numbers (G1), negative
+ * numbers (G4), and primes/factors/multiples, square numbers, and Roman numerals (G5) — now
+ * backed by the eight `math.number-sense.*` competencies added in 020-number-sense-g1-g5, and the
+ * place-value bullets at G1 (two-digit numbers as tens and units), G2 (hundreds, tens and units;
+ * partitioning/recombining a three-digit number), G3 (place value to thousands; instantly
+ * adding/subtracting 1/10/100/1,000), G4 (place value to millions; rounding to the nearest 10,
+ * 100 or 1,000), and G5 (decimal place value to thousandths; rounding decimals to a given number
+ * of places; multiplying/dividing by 10/100/1,000) — now backed by the four
+ * `math.place-value.*` competencies added in 021-place-value-g1-g5. Each such subset must keep
+ * describing the same skills as its tracked competencies, not diverge (FR-011/FR-012). Every
+ * other domain/tier combination here (including every non-mathematics "P" entry, and every other
+ * mathematics bullet) remains reference/context only, backed by no tracked competency, per the
+ * constitution's Product Constraints. A domain key with a tier missing here means the framework
+ * defines no items for that domain at that tier — the reference UI must not render an empty tier.
  *
  * Keep in sync with `skillsFrameworkDomains` (domain identity/order) and with the source
  * markdown by hand; this is a point-in-time snapshot, not a generated-at-build artifact.
