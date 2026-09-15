@@ -117,15 +117,19 @@ describe("AdvancementReport", () => {
     // recordSignals only exercises the addition competency -> its area is 20% (see above). At
     // grade 1, math.subtraction.mental/math.multiplication.mental/math.division.mental
     // (014-mental-subtraction-multiplication-division-exercise) are also tracked areas now, each
-    // at 0% (no signals recorded for them), so the overall mathematics average across all four
-    // tracked areas is (20 + 0 + 0 + 0) / 4 = 5%.
+    // at 0% (no signals recorded for them). 020-number-sense-g1-g5 adds four more grade-1
+    // number-sense competencies (counting-range, skip-counting, odd-even, ordinals), which all
+    // share the single "number-sense" area, and 021-place-value-g1-g5 adds a grade-1
+    // place-value-understanding competency (its own "place-value" area) — so both areas are now
+    // tracked (at 0%), making six tracked areas total: (20 + 0 + 0 + 0 + 0 + 0) / 6 = 3.33%,
+    // which rounds to 3%.
     recordSignals(child.id, 10);
     setChildGrade(window.localStorage, child.id, 1);
 
     render(<AdvancementReport childId={child.id} />);
 
     expect(screen.getByRole("heading", { name: "Whole-child skill map" })).toBeInTheDocument();
-    expect(screen.getByText("Mathematics: 5% (target 100%)")).toBeInTheDocument();
+    expect(screen.getByText("Mathematics: 3% (target 100%)")).toBeInTheDocument();
     expect(screen.getByText("Science: not tracked yet")).toBeInTheDocument();
     expect(screen.getByText("Music: not tracked yet")).toBeInTheDocument();
 
@@ -190,6 +194,18 @@ describe("AdvancementReport", () => {
       render(<AdvancementReport childId={child.id} />);
 
       expect(screen.queryByRole("table", { name: "Skill mastery by grade" })).not.toBeInTheDocument();
+    });
+
+    it("shows a row for an attempted number-sense competency (020-number-sense-g1-g5)", () => {
+      const child = createChildProfile(window.localStorage, "Alex");
+      recordSignalsFor(child.id, "math.number-sense.counting-range", 1, 10, 7);
+
+      render(<AdvancementReport childId={child.id} />);
+
+      expect(
+        screen.getByRole("row", { name: /Mathematics.*Counting & Number Range/ }),
+      ).toBeInTheDocument();
+      expect(screen.getByText("70%")).toBeInTheDocument();
     });
   });
 

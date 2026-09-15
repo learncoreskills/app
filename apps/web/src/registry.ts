@@ -8,6 +8,18 @@ import { mentalAdditionPlugin } from "@learncoreskills/mental-addition";
 import { mentalDivisionPlugin } from "@learncoreskills/mental-division";
 import { mentalMultiplicationPlugin } from "@learncoreskills/mental-multiplication";
 import { mentalSubtractionPlugin } from "@learncoreskills/mental-subtraction";
+import { numberSenseCountingRangePlugin } from "@learncoreskills/number-sense-counting-range";
+import { numberSenseNegativeNumbersPlugin } from "@learncoreskills/number-sense-negative-numbers";
+import { numberSenseOddEvenPlugin } from "@learncoreskills/number-sense-odd-even";
+import { numberSenseOrdinalsPlugin } from "@learncoreskills/number-sense-ordinals";
+import { numberSensePrimesFactorsPlugin } from "@learncoreskills/number-sense-primes-factors";
+import { numberSenseRomanNumeralsPlugin } from "@learncoreskills/number-sense-roman-numerals";
+import { numberSenseSkipCountingPlugin } from "@learncoreskills/number-sense-skip-counting";
+import { numberSenseSquaresPlugin } from "@learncoreskills/number-sense-squares";
+import { placeValueMultiplyDivideTenPlugin } from "@learncoreskills/place-value-multiply-divide-ten";
+import { placeValuePowersOfTenPlugin } from "@learncoreskills/place-value-powers-of-ten";
+import { placeValueRoundingPlugin } from "@learncoreskills/place-value-rounding";
+import { placeValueUnderstandingPlugin } from "@learncoreskills/place-value-understanding";
 import { createRegistry } from "@learncoreskills/plugin-engine";
 
 import {
@@ -25,6 +37,18 @@ import {
   mentalDivisionCompetency,
   mentalMultiplicationCompetency,
   mentalSubtractionCompetency,
+  numberSenseCountingRangeCompetency,
+  numberSenseNegativeNumbersCompetency,
+  numberSenseOddEvenCompetency,
+  numberSenseOrdinalsCompetency,
+  numberSensePrimesFactorsCompetency,
+  numberSenseRomanNumeralsCompetency,
+  numberSenseSkipCountingCompetency,
+  numberSenseSquaresCompetency,
+  placeValueMultiplyDivideTenCompetency,
+  placeValuePowersOfTenCompetency,
+  placeValueRoundingCompetency,
+  placeValueUnderstandingCompetency,
 } from "./curriculum.js";
 
 export const pluginRegistry = createRegistry(
@@ -39,6 +63,18 @@ export const pluginRegistry = createRegistry(
     baselineCalendarTimeBasicsPlugin,
     baselineShapeRecognitionPlugin,
     baselinePositionalLanguagePlugin,
+    numberSenseCountingRangePlugin,
+    numberSenseSkipCountingPlugin,
+    numberSenseOddEvenPlugin,
+    numberSenseOrdinalsPlugin,
+    numberSenseNegativeNumbersPlugin,
+    numberSensePrimesFactorsPlugin,
+    numberSenseSquaresPlugin,
+    numberSenseRomanNumeralsPlugin,
+    placeValueUnderstandingPlugin,
+    placeValuePowersOfTenPlugin,
+    placeValueRoundingPlugin,
+    placeValueMultiplyDivideTenPlugin,
   ],
   [
     mentalAdditionCompetency,
@@ -55,5 +91,17 @@ export const pluginRegistry = createRegistry(
     baselineDaysOfWeekCompetency,
     baselineShapesCompetency,
     baselinePositionCompetency,
+    numberSenseCountingRangeCompetency,
+    numberSenseSkipCountingCompetency,
+    numberSenseOddEvenCompetency,
+    numberSenseOrdinalsCompetency,
+    numberSenseNegativeNumbersCompetency,
+    numberSensePrimesFactorsCompetency,
+    numberSenseSquaresCompetency,
+    numberSenseRomanNumeralsCompetency,
+    placeValueUnderstandingCompetency,
+    placeValuePowersOfTenCompetency,
+    placeValueRoundingCompetency,
+    placeValueMultiplyDivideTenCompetency,
   ],
 );

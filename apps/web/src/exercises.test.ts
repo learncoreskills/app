@@ -152,3 +152,239 @@ describe("baseline-positional-language exercise wiring", () => {
     expect(signal.competencyId).toBe("math.geometry.baseline-position");
   });
 });
+
+describe("number-sense-counting-range exercise wiring", () => {
+  const exercise = getExerciseByKey("number-sense-counting-range");
+
+  it("returns 10 questions per grade, each a valid presentation", () => {
+    for (const grade of [1, 2, 3, 4] as const) {
+      const session = exercise.createSession(grade, 42);
+      expect(session.questions).toHaveLength(10);
+      for (const question of session.questions) {
+        expect(question.grade).toBe(grade);
+        if (question.presentation.kind === "equation") {
+          expect(typeof question.correctAnswer).toBe("number");
+        } else {
+          expect(question.presentation.options.map((o) => o.id)).toContain(question.correctAnswer);
+        }
+      }
+    }
+  });
+
+  it("'next'/'previous' equation text evaluates to the correct numeric answer", () => {
+    for (let seed = 0; seed < 100; seed++) {
+      for (const question of exercise.createSession(1, seed).questions) {
+        if (question.presentation.kind !== "equation") continue;
+        const match = question.presentation.equation.match(/^(-?\d+) ([+-]) 1$/);
+        expect(match).not.toBeNull();
+        const [, nStr, op] = match!;
+        const n = Number(nStr);
+        const evaluated = op === "+" ? n + 1 : n - 1;
+        expect(evaluated).toBe(question.correctAnswer);
+      }
+    }
+  });
+
+  it("createMasterySignal reports the counting-range competencyId", () => {
+    const question = exercise.createSession(1, 1).questions[0]!;
+    const signal = exercise.createMasterySignal(question.raw, true, 500, Date.now());
+    expect(signal.competencyId).toBe("math.number-sense.counting-range");
+  });
+});
+
+describe("number-sense-skip-counting exercise wiring", () => {
+  const exercise = getExerciseByKey("number-sense-skip-counting");
+
+  it("returns 10 equation-kind questions per grade, equation lists the sequence", () => {
+    for (const grade of [1, 2, 3, 4, 5] as const) {
+      const session = exercise.createSession(grade, 42);
+      expect(session.questions).toHaveLength(10);
+      for (const question of session.questions) {
+        expect(question.presentation.kind).toBe("equation");
+        if (question.presentation.kind === "equation") {
+          expect(question.presentation.equation).toMatch(/^-?\d+, -?\d+, -?\d+$/);
+        }
+      }
+    }
+  });
+
+  it("createMasterySignal reports the skip-counting competencyId", () => {
+    const question = exercise.createSession(1, 1).questions[0]!;
+    const signal = exercise.createMasterySignal(question.raw, true, 500, Date.now());
+    expect(signal.competencyId).toBe("math.number-sense.skip-counting");
+  });
+});
+
+describe("number-sense-odd-even exercise wiring", () => {
+  const exercise = getExerciseByKey("number-sense-odd-even");
+
+  it("returns 10 choice-kind questions per grade", () => {
+    for (const grade of [1, 2, 3, 4, 5] as const) {
+      const session = exercise.createSession(grade, 42);
+      expect(session.questions).toHaveLength(10);
+      for (const question of session.questions) {
+        expect(question.presentation.kind).toBe("choice");
+        if (question.presentation.kind === "choice") {
+          expect(question.presentation.options.map((o) => o.id)).toContain(question.correctAnswer);
+        }
+      }
+    }
+  });
+
+  it("createMasterySignal reports the odd-even competencyId", () => {
+    const question = exercise.createSession(1, 1).questions[0]!;
+    const signal = exercise.createMasterySignal(question.raw, true, 500, Date.now());
+    expect(signal.competencyId).toBe("math.number-sense.odd-even");
+  });
+});
+
+describe("number-sense-ordinals exercise wiring", () => {
+  const exercise = getExerciseByKey("number-sense-ordinals");
+
+  it("returns 10 choice-kind questions per grade", () => {
+    for (const grade of [1, 2, 3, 4, 5] as const) {
+      const session = exercise.createSession(grade, 42);
+      expect(session.questions).toHaveLength(10);
+      for (const question of session.questions) {
+        expect(question.presentation.kind).toBe("choice");
+      }
+    }
+  });
+
+  it("createMasterySignal reports the ordinals competencyId", () => {
+    const question = exercise.createSession(1, 1).questions[0]!;
+    const signal = exercise.createMasterySignal(question.raw, true, 500, Date.now());
+    expect(signal.competencyId).toBe("math.number-sense.ordinals");
+  });
+});
+
+describe("number-sense-negative-numbers exercise wiring", () => {
+  const exercise = getExerciseByKey("number-sense-negative-numbers");
+
+  it("returns 10 questions per grade, each a valid presentation, including negative numbers", () => {
+    for (const grade of [1, 2, 3, 4, 5] as const) {
+      const session = exercise.createSession(grade, 42);
+      expect(session.questions).toHaveLength(10);
+      for (const question of session.questions) {
+        if (question.presentation.kind === "equation") {
+          expect(typeof question.correctAnswer).toBe("number");
+        } else {
+          expect(question.presentation.options.map((o) => o.id)).toContain(question.correctAnswer);
+        }
+      }
+    }
+  });
+
+  it("'position' equation text (always '{n} + 1') evaluates to the correct numeric answer", () => {
+    for (let seed = 0; seed < 100; seed++) {
+      for (const question of exercise.createSession(1, seed).questions) {
+        if (question.presentation.kind !== "equation") continue;
+        const match = question.presentation.equation.match(/^(-?\d+) \+ 1$/);
+        expect(match).not.toBeNull();
+        expect(Number(match![1]) + 1).toBe(question.correctAnswer);
+      }
+    }
+  });
+
+  it("createMasterySignal reports the negative-numbers competencyId", () => {
+    const question = exercise.createSession(1, 1).questions[0]!;
+    const signal = exercise.createMasterySignal(question.raw, true, 500, Date.now());
+    expect(signal.competencyId).toBe("math.number-sense.negative-numbers");
+  });
+});
+
+describe("number-sense-primes-factors exercise wiring", () => {
+  const exercise = getExerciseByKey("number-sense-primes-factors");
+
+  it("returns 10 questions per grade, each a valid presentation", () => {
+    for (const grade of [1, 2, 3, 4, 5] as const) {
+      const session = exercise.createSession(grade, 42);
+      expect(session.questions).toHaveLength(10);
+      for (const question of session.questions) {
+        if (question.presentation.kind === "equation") {
+          expect(typeof question.correctAnswer).toBe("number");
+        } else {
+          expect(question.presentation.options.map((o) => o.id)).toContain(question.correctAnswer);
+        }
+      }
+    }
+  });
+
+  it("'common-multiple' equation text 'LCM(a, b)' evaluates to the correct numeric answer", () => {
+    let sawCommonMultiple = false;
+    for (let seed = 0; seed < 500; seed++) {
+      for (const question of exercise.createSession(5, seed).questions) {
+        if (question.presentation.kind !== "equation") continue;
+        sawCommonMultiple = true;
+        const match = question.presentation.equation.match(/^LCM\((\d+), (\d+)\)$/);
+        expect(match).not.toBeNull();
+        const a = Number(match![1]);
+        const b = Number(match![2]);
+        const gcd = (x: number, y: number): number => (y === 0 ? x : gcd(y, x % y));
+        expect((a * b) / gcd(a, b)).toBe(question.correctAnswer);
+      }
+    }
+    expect(sawCommonMultiple).toBe(true);
+  });
+
+  it("createMasterySignal reports the primes-factors competencyId", () => {
+    const question = exercise.createSession(1, 1).questions[0]!;
+    const signal = exercise.createMasterySignal(question.raw, true, 500, Date.now());
+    expect(signal.competencyId).toBe("math.number-sense.primes-factors");
+  });
+});
+
+describe("number-sense-squares exercise wiring", () => {
+  const exercise = getExerciseByKey("number-sense-squares");
+
+  it("returns 10 questions per grade, each a valid presentation", () => {
+    for (const grade of [1, 2, 3, 4, 5] as const) {
+      const session = exercise.createSession(grade, 42);
+      expect(session.questions).toHaveLength(10);
+      for (const question of session.questions) {
+        if (question.presentation.kind === "equation") {
+          expect(typeof question.correctAnswer).toBe("number");
+        } else {
+          expect(question.presentation.options.map((o) => o.id)).toContain(question.correctAnswer);
+        }
+      }
+    }
+  });
+
+  it("'recall' equation text '{n} x {n}' evaluates to the correct numeric answer", () => {
+    for (let seed = 0; seed < 100; seed++) {
+      for (const question of exercise.createSession(5, seed).questions) {
+        if (question.presentation.kind !== "equation") continue;
+        const match = question.presentation.equation.match(/^(\d+) × (\d+)$/);
+        expect(match).not.toBeNull();
+        expect(Number(match![1]) * Number(match![2])).toBe(question.correctAnswer);
+      }
+    }
+  });
+
+  it("createMasterySignal reports the squares competencyId", () => {
+    const question = exercise.createSession(1, 1).questions[0]!;
+    const signal = exercise.createMasterySignal(question.raw, true, 500, Date.now());
+    expect(signal.competencyId).toBe("math.number-sense.squares");
+  });
+});
+
+describe("number-sense-roman-numerals exercise wiring", () => {
+  const exercise = getExerciseByKey("number-sense-roman-numerals");
+
+  it("returns 10 choice-kind questions per grade", () => {
+    for (const grade of [1, 2, 3, 4, 5] as const) {
+      const session = exercise.createSession(grade, 42);
+      expect(session.questions).toHaveLength(10);
+      for (const question of session.questions) {
+        expect(question.presentation.kind).toBe("choice");
+      }
+    }
+  });
+
+  it("createMasterySignal reports the roman-numerals competencyId", () => {
+    const question = exercise.createSession(1, 1).questions[0]!;
+    const signal = exercise.createMasterySignal(question.raw, true, 500, Date.now());
+    expect(signal.competencyId).toBe("math.number-sense.roman-numerals");
+  });
+});

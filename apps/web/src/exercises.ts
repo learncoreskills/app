@@ -39,6 +39,54 @@ import {
   createMasterySignal as createSubtractionMasterySignal,
   createSession as createSubtractionSession,
 } from "@learncoreskills/mental-subtraction";
+import {
+  createMasterySignal as createNumberSenseCountingRangeMasterySignal,
+  createSession as createNumberSenseCountingRangeSession,
+} from "@learncoreskills/number-sense-counting-range";
+import {
+  createMasterySignal as createNumberSenseNegativeNumbersMasterySignal,
+  createSession as createNumberSenseNegativeNumbersSession,
+} from "@learncoreskills/number-sense-negative-numbers";
+import {
+  createMasterySignal as createNumberSenseOddEvenMasterySignal,
+  createSession as createNumberSenseOddEvenSession,
+} from "@learncoreskills/number-sense-odd-even";
+import {
+  createMasterySignal as createNumberSenseOrdinalsMasterySignal,
+  createSession as createNumberSenseOrdinalsSession,
+} from "@learncoreskills/number-sense-ordinals";
+import {
+  createMasterySignal as createNumberSensePrimesFactorsMasterySignal,
+  createSession as createNumberSensePrimesFactorsSession,
+} from "@learncoreskills/number-sense-primes-factors";
+import {
+  createMasterySignal as createNumberSenseRomanNumeralsMasterySignal,
+  createSession as createNumberSenseRomanNumeralsSession,
+} from "@learncoreskills/number-sense-roman-numerals";
+import {
+  createMasterySignal as createNumberSenseSkipCountingMasterySignal,
+  createSession as createNumberSenseSkipCountingSession,
+} from "@learncoreskills/number-sense-skip-counting";
+import {
+  createMasterySignal as createNumberSenseSquaresMasterySignal,
+  createSession as createNumberSenseSquaresSession,
+} from "@learncoreskills/number-sense-squares";
+import {
+  createMasterySignal as createPlaceValueMultiplyDivideTenMasterySignal,
+  createSession as createPlaceValueMultiplyDivideTenSession,
+} from "@learncoreskills/place-value-multiply-divide-ten";
+import {
+  createMasterySignal as createPlaceValuePowersOfTenMasterySignal,
+  createSession as createPlaceValuePowersOfTenSession,
+} from "@learncoreskills/place-value-powers-of-ten";
+import {
+  createMasterySignal as createPlaceValueRoundingMasterySignal,
+  createSession as createPlaceValueRoundingSession,
+} from "@learncoreskills/place-value-rounding";
+import {
+  createMasterySignal as createPlaceValueUnderstandingMasterySignal,
+  createSession as createPlaceValueUnderstandingSession,
+} from "@learncoreskills/place-value-understanding";
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
 import {
@@ -56,6 +104,18 @@ import {
   mentalDivisionCompetency,
   mentalMultiplicationCompetency,
   mentalSubtractionCompetency,
+  numberSenseCountingRangeCompetency,
+  numberSenseNegativeNumbersCompetency,
+  numberSenseOddEvenCompetency,
+  numberSenseOrdinalsCompetency,
+  numberSensePrimesFactorsCompetency,
+  numberSenseRomanNumeralsCompetency,
+  numberSenseSkipCountingCompetency,
+  numberSenseSquaresCompetency,
+  placeValueMultiplyDivideTenCompetency,
+  placeValuePowersOfTenCompetency,
+  placeValueRoundingCompetency,
+  placeValueUnderstandingCompetency,
 } from "./curriculum.js";
 
 export type Grade = "P" | 1 | 2 | 3 | 4 | 5;
@@ -478,6 +538,424 @@ const baselinePositionalLanguageExercise: ExerciseDefinition = {
     ),
 };
 
+const numberSenseCountingRangeExercise: ExerciseDefinition = {
+  key: "number-sense-counting-range",
+  label: "Counting & Number Range",
+  icon: "🔢",
+  pluginId: "number-sense-counting-range",
+  competency: numberSenseCountingRangeCompetency,
+  competencies: [numberSenseCountingRangeCompetency],
+  createSession(grade, seed) {
+    const session = createNumberSenseCountingRangeSession(grade as 1 | 2 | 3 | 4, seed);
+    return {
+      grade: session.grade,
+      questions: session.questions.map((q) => {
+        if (q.kind === "compare") {
+          return {
+            raw: q,
+            id: q.id,
+            grade: q.grade,
+            presentation: { kind: "choice", prompt: q.prompt, options: q.options! },
+            correctAnswer: q.correctOptionId!,
+          };
+        }
+        // "next"/"previous": reframe as a bare arithmetic expression so the UI's fixed
+        // "{equation} = ?" rendering reads naturally (no embedded question mark).
+        const n = q.kind === "next" ? q.numericAnswer! - 1 : q.numericAnswer! + 1;
+        const equation = q.kind === "next" ? `${n} + 1` : `${n} - 1`;
+        return {
+          raw: q,
+          id: q.id,
+          grade: q.grade,
+          presentation: { kind: "equation", equation },
+          correctAnswer: q.numericAnswer!,
+        };
+      }),
+    };
+  },
+  createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
+    createNumberSenseCountingRangeMasterySignal(
+      raw as Parameters<typeof createNumberSenseCountingRangeMasterySignal>[0],
+      correct,
+      timeMs,
+      timestamp,
+      endReason,
+    ),
+};
+
+const numberSenseSkipCountingExercise: ExerciseDefinition = {
+  key: "number-sense-skip-counting",
+  label: "Skip Counting",
+  icon: "➡️",
+  pluginId: "number-sense-skip-counting",
+  competency: numberSenseSkipCountingCompetency,
+  competencies: [numberSenseSkipCountingCompetency],
+  createSession(grade, seed) {
+    const session = createNumberSenseSkipCountingSession(grade as 1 | 2 | 3 | 4 | 5, seed);
+    return {
+      grade: session.grade,
+      questions: session.questions.map((q) => ({
+        raw: q,
+        id: q.id,
+        grade: q.grade,
+        presentation: {
+          kind: "equation",
+          equation: `${q.sequence[0]}, ${q.sequence[1]}, ${q.sequence[2]}`,
+        },
+        correctAnswer: q.correctAnswer,
+      })),
+    };
+  },
+  createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
+    createNumberSenseSkipCountingMasterySignal(
+      raw as Parameters<typeof createNumberSenseSkipCountingMasterySignal>[0],
+      correct,
+      timeMs,
+      timestamp,
+      endReason,
+    ),
+};
+
+const numberSenseOddEvenExercise: ExerciseDefinition = {
+  key: "number-sense-odd-even",
+  label: "Odd & Even",
+  icon: "🔀",
+  pluginId: "number-sense-odd-even",
+  competency: numberSenseOddEvenCompetency,
+  competencies: [numberSenseOddEvenCompetency],
+  createSession(grade, seed) {
+    const session = createNumberSenseOddEvenSession(grade as 1 | 2 | 3 | 4 | 5, seed);
+    return {
+      grade: session.grade,
+      questions: session.questions.map((q) => ({
+        raw: q,
+        id: q.id,
+        grade: q.grade,
+        presentation: { kind: "choice", prompt: q.prompt, options: q.options },
+        correctAnswer: q.correctOptionId,
+      })),
+    };
+  },
+  createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
+    createNumberSenseOddEvenMasterySignal(
+      raw as Parameters<typeof createNumberSenseOddEvenMasterySignal>[0],
+      correct,
+      timeMs,
+      timestamp,
+      endReason,
+    ),
+};
+
+const numberSenseOrdinalsExercise: ExerciseDefinition = {
+  key: "number-sense-ordinals",
+  label: "Ordinal Numbers",
+  icon: "🥇",
+  pluginId: "number-sense-ordinals",
+  competency: numberSenseOrdinalsCompetency,
+  competencies: [numberSenseOrdinalsCompetency],
+  createSession(grade, seed) {
+    const session = createNumberSenseOrdinalsSession(grade as 1 | 2 | 3 | 4 | 5, seed);
+    return {
+      grade: session.grade,
+      questions: session.questions.map((q) => ({
+        raw: q,
+        id: q.id,
+        grade: q.grade,
+        presentation: { kind: "choice", prompt: q.prompt, options: q.options },
+        correctAnswer: q.correctOptionId,
+      })),
+    };
+  },
+  createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
+    createNumberSenseOrdinalsMasterySignal(
+      raw as Parameters<typeof createNumberSenseOrdinalsMasterySignal>[0],
+      correct,
+      timeMs,
+      timestamp,
+      endReason,
+    ),
+};
+
+const numberSenseNegativeNumbersExercise: ExerciseDefinition = {
+  key: "number-sense-negative-numbers",
+  label: "Negative Numbers",
+  icon: "🌡️",
+  pluginId: "number-sense-negative-numbers",
+  competency: numberSenseNegativeNumbersCompetency,
+  competencies: [numberSenseNegativeNumbersCompetency],
+  createSession(grade, seed) {
+    const session = createNumberSenseNegativeNumbersSession(grade as 1 | 2 | 3 | 4 | 5, seed);
+    return {
+      grade: session.grade,
+      questions: session.questions.map((q) => {
+        if (q.kind === "compare") {
+          return {
+            raw: q,
+            id: q.id,
+            grade: q.grade,
+            presentation: { kind: "choice", prompt: q.prompt, options: q.options! },
+            correctAnswer: q.correctOptionId!,
+          };
+        }
+        // "position": always reframed as "{n} + 1 = ?" — mathematically valid regardless of
+        // whether the underlying question was originally phrased as "after" or "before", since
+        // n is derived from the real numericAnswer.
+        const n = q.numericAnswer! - 1;
+        return {
+          raw: q,
+          id: q.id,
+          grade: q.grade,
+          presentation: { kind: "equation", equation: `${n} + 1` },
+          correctAnswer: q.numericAnswer!,
+        };
+      }),
+    };
+  },
+  createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
+    createNumberSenseNegativeNumbersMasterySignal(
+      raw as Parameters<typeof createNumberSenseNegativeNumbersMasterySignal>[0],
+      correct,
+      timeMs,
+      timestamp,
+      endReason,
+    ),
+};
+
+const numberSensePrimesFactorsExercise: ExerciseDefinition = {
+  key: "number-sense-primes-factors",
+  label: "Primes & Factors",
+  icon: "🧮",
+  pluginId: "number-sense-primes-factors",
+  competency: numberSensePrimesFactorsCompetency,
+  competencies: [numberSensePrimesFactorsCompetency],
+  createSession(grade, seed) {
+    const session = createNumberSensePrimesFactorsSession(grade as 1 | 2 | 3 | 4 | 5, seed);
+    return {
+      grade: session.grade,
+      questions: session.questions.map((q) => {
+        if (q.kind === "common-multiple") {
+          const match = q.prompt.match(/of (\d+) and (\d+)/);
+          const equation = match ? `LCM(${match[1]}, ${match[2]})` : q.prompt;
+          return {
+            raw: q,
+            id: q.id,
+            grade: q.grade,
+            presentation: { kind: "equation", equation },
+            correctAnswer: q.numericAnswer!,
+          };
+        }
+        return {
+          raw: q,
+          id: q.id,
+          grade: q.grade,
+          presentation: { kind: "choice", prompt: q.prompt, options: q.options! },
+          correctAnswer: q.correctOptionId!,
+        };
+      }),
+    };
+  },
+  createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
+    createNumberSensePrimesFactorsMasterySignal(
+      raw as Parameters<typeof createNumberSensePrimesFactorsMasterySignal>[0],
+      correct,
+      timeMs,
+      timestamp,
+      endReason,
+    ),
+};
+
+const numberSenseSquaresExercise: ExerciseDefinition = {
+  key: "number-sense-squares",
+  label: "Square Numbers",
+  icon: "⬜",
+  pluginId: "number-sense-squares",
+  competency: numberSenseSquaresCompetency,
+  competencies: [numberSenseSquaresCompetency],
+  createSession(grade, seed) {
+    const session = createNumberSenseSquaresSession(grade as 1 | 2 | 3 | 4 | 5, seed);
+    return {
+      grade: session.grade,
+      questions: session.questions.map((q) => {
+        if (q.kind === "recall") {
+          const n = Math.sqrt(q.numericAnswer!);
+          return {
+            raw: q,
+            id: q.id,
+            grade: q.grade,
+            presentation: { kind: "equation", equation: `${n} × ${n}` },
+            correctAnswer: q.numericAnswer!,
+          };
+        }
+        return {
+          raw: q,
+          id: q.id,
+          grade: q.grade,
+          presentation: { kind: "choice", prompt: q.prompt, options: q.options! },
+          correctAnswer: q.correctOptionId!,
+        };
+      }),
+    };
+  },
+  createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
+    createNumberSenseSquaresMasterySignal(
+      raw as Parameters<typeof createNumberSenseSquaresMasterySignal>[0],
+      correct,
+      timeMs,
+      timestamp,
+      endReason,
+    ),
+};
+
+const numberSenseRomanNumeralsExercise: ExerciseDefinition = {
+  key: "number-sense-roman-numerals",
+  label: "Roman Numerals",
+  icon: "🏛️",
+  pluginId: "number-sense-roman-numerals",
+  competency: numberSenseRomanNumeralsCompetency,
+  competencies: [numberSenseRomanNumeralsCompetency],
+  createSession(grade, seed) {
+    const session = createNumberSenseRomanNumeralsSession(grade as 1 | 2 | 3 | 4 | 5, seed);
+    return {
+      grade: session.grade,
+      questions: session.questions.map((q) => ({
+        raw: q,
+        id: q.id,
+        grade: q.grade,
+        presentation: { kind: "choice", prompt: q.prompt, options: q.options },
+        correctAnswer: q.correctOptionId,
+      })),
+    };
+  },
+  createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
+    createNumberSenseRomanNumeralsMasterySignal(
+      raw as Parameters<typeof createNumberSenseRomanNumeralsMasterySignal>[0],
+      correct,
+      timeMs,
+      timestamp,
+      endReason,
+    ),
+};
+
+const placeValueUnderstandingExercise: ExerciseDefinition = {
+  key: "place-value-understanding",
+  label: "Place Value Understanding",
+  icon: "🔟",
+  pluginId: "place-value-understanding",
+  competency: placeValueUnderstandingCompetency,
+  competencies: [placeValueUnderstandingCompetency],
+  createSession(grade, seed) {
+    const session = createPlaceValueUnderstandingSession(grade as 1 | 2 | 3 | 4 | 5, seed);
+    return {
+      grade: session.grade,
+      questions: session.questions.map((q) => ({
+        raw: q,
+        id: q.id,
+        grade: q.grade,
+        presentation: { kind: "choice", prompt: q.prompt, options: q.options },
+        correctAnswer: q.correctOptionId,
+      })),
+    };
+  },
+  createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
+    createPlaceValueUnderstandingMasterySignal(
+      raw as Parameters<typeof createPlaceValueUnderstandingMasterySignal>[0],
+      correct,
+      timeMs,
+      timestamp,
+      endReason,
+    ),
+};
+
+const placeValuePowersOfTenExercise: ExerciseDefinition = {
+  key: "place-value-powers-of-ten",
+  label: "Add/Subtract Powers of Ten",
+  icon: "➕",
+  pluginId: "place-value-powers-of-ten",
+  competency: placeValuePowersOfTenCompetency,
+  competencies: [placeValuePowersOfTenCompetency],
+  createSession(grade, seed) {
+    const session = createPlaceValuePowersOfTenSession(grade as 1 | 2 | 3 | 4 | 5, seed);
+    return {
+      grade: session.grade,
+      questions: session.questions.map((q) => ({
+        raw: q,
+        id: q.id,
+        grade: q.grade,
+        presentation: { kind: "equation", equation: q.equation },
+        correctAnswer: q.correctAnswer,
+      })),
+    };
+  },
+  createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
+    createPlaceValuePowersOfTenMasterySignal(
+      raw as Parameters<typeof createPlaceValuePowersOfTenMasterySignal>[0],
+      correct,
+      timeMs,
+      timestamp,
+      endReason,
+    ),
+};
+
+const placeValueRoundingExercise: ExerciseDefinition = {
+  key: "place-value-rounding",
+  label: "Rounding",
+  icon: "🔵",
+  pluginId: "place-value-rounding",
+  competency: placeValueRoundingCompetency,
+  competencies: [placeValueRoundingCompetency],
+  createSession(grade, seed) {
+    const session = createPlaceValueRoundingSession(grade as 1 | 2 | 3 | 4 | 5, seed);
+    return {
+      grade: session.grade,
+      questions: session.questions.map((q) => ({
+        raw: q,
+        id: q.id,
+        grade: q.grade,
+        presentation: { kind: "choice", prompt: q.prompt, options: q.options },
+        correctAnswer: q.correctOptionId,
+      })),
+    };
+  },
+  createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
+    createPlaceValueRoundingMasterySignal(
+      raw as Parameters<typeof createPlaceValueRoundingMasterySignal>[0],
+      correct,
+      timeMs,
+      timestamp,
+      endReason,
+    ),
+};
+
+const placeValueMultiplyDivideTenExercise: ExerciseDefinition = {
+  key: "place-value-multiply-divide-ten",
+  label: "Multiply/Divide by Powers of Ten",
+  icon: "✖️",
+  pluginId: "place-value-multiply-divide-ten",
+  competency: placeValueMultiplyDivideTenCompetency,
+  competencies: [placeValueMultiplyDivideTenCompetency],
+  createSession(grade, seed) {
+    const session = createPlaceValueMultiplyDivideTenSession(grade as 1 | 2 | 3 | 4 | 5, seed);
+    return {
+      grade: session.grade,
+      questions: session.questions.map((q) => ({
+        raw: q,
+        id: q.id,
+        grade: q.grade,
+        presentation: { kind: "equation", equation: q.equation },
+        correctAnswer: q.correctAnswer,
+      })),
+    };
+  },
+  createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
+    createPlaceValueMultiplyDivideTenMasterySignal(
+      raw as Parameters<typeof createPlaceValueMultiplyDivideTenMasterySignal>[0],
+      correct,
+      timeMs,
+      timestamp,
+      endReason,
+    ),
+};
+
 export const exercises: ExerciseDefinition[] = [
   additionExercise,
   subtractionExercise,
@@ -489,6 +967,18 @@ export const exercises: ExerciseDefinition[] = [
   baselineCalendarTimeBasicsExercise,
   baselineShapeRecognitionExercise,
   baselinePositionalLanguageExercise,
+  numberSenseCountingRangeExercise,
+  numberSenseSkipCountingExercise,
+  numberSenseOddEvenExercise,
+  numberSenseOrdinalsExercise,
+  numberSenseNegativeNumbersExercise,
+  numberSensePrimesFactorsExercise,
+  numberSenseSquaresExercise,
+  numberSenseRomanNumeralsExercise,
+  placeValueUnderstandingExercise,
+  placeValuePowersOfTenExercise,
+  placeValueRoundingExercise,
+  placeValueMultiplyDivideTenExercise,
 ];
 
 export function getExerciseByKey(key: string): ExerciseDefinition {

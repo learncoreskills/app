@@ -225,6 +225,57 @@ body {
   margin-bottom: 0;
 }
 
+/* Activity picker (collapsed topic list) */
+
+.activity-picker {
+  border: 3px solid #e4dcff;
+  border-radius: var(--radius-sm);
+  background: #fbfaff;
+  padding: 0 1rem;
+  margin-bottom: 1rem;
+}
+
+.activity-picker[open] {
+  padding-bottom: 0.75rem;
+}
+
+.activity-picker-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 0;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-purple-dark);
+  list-style: none;
+}
+
+.activity-picker-summary::-webkit-details-marker {
+  display: none;
+}
+
+.activity-picker-summary::before {
+  content: "▸";
+  display: inline-block;
+  color: var(--color-ink-soft);
+  transition: transform 0.15s ease;
+}
+
+.activity-picker[open] > .activity-picker-summary::before {
+  transform: rotate(90deg);
+}
+
+.activity-picker-body {
+  padding-top: 0.25rem;
+  border-top: 3px solid #e4dcff;
+}
+
+.activity-picker-body .field {
+  margin-bottom: 0;
+  margin-top: 0.75rem;
+}
+
 /* Profiles */
 
 .profile-list {
@@ -267,6 +318,16 @@ body {
   font-family: var(--font-display);
   font-weight: 700;
   color: var(--color-ink);
+}
+
+.profile-grade-badge {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #fff;
+  background: var(--color-teal-dark);
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
 }
 
 .active-badge {

@@ -31,8 +31,10 @@ describe("useMastery", () => {
     const { result } = renderHook(() => useMastery("alex"));
     // One entry per competency in curriculum.ts's allCompetencies: 4 math.*.mental competencies
     // (addition, subtraction, multiplication, division — 014-mental-subtraction-multiplication-
-    // division-exercise) + 10 baseline "P" competencies (017-baseline-mastery-tracking).
-    expect(result.current).toHaveLength(14);
+    // division-exercise) + 10 baseline "P" competencies (017-baseline-mastery-tracking) + 8
+    // number-sense Grade 1-5 competencies (020-number-sense-g1-g5) + 4 place-value Grade 1-5
+    // competencies (021-place-value-g1-g5).
+    expect(result.current).toHaveLength(26);
     expect(result.current?.every((m) => m.percentage === 0)).toBe(true);
   });
 

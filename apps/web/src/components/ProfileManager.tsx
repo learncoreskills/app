@@ -2,12 +2,11 @@ import type { ChildProfile } from "@learncoreskills/profiles";
 import { useState } from "react";
 
 import { GradeSelector } from "./GradeSelector.js";
-import { useChildGrade } from "../hooks/useChildGrade.js";
 
 export interface ProfileManagerProps {
   profiles: ChildProfile[];
   activeChildId: string | null;
-  onCreate: (alias: string) => void;
+  onCreate: (alias: string, grade?: "P" | 1 | 2 | 3 | 4 | 5) => void;
   onSwitch: (childId: string) => void;
 }
 
@@ -28,18 +27,29 @@ function pickFor(id: string, palette: string[]): string {
   return palette[hash % palette.length]!;
 }
 
+function formatGrade(grade: ChildProfile["currentGrade"]): string {
+  if (grade === null || grade === undefined) return "No grade set";
+  return grade === "P" ? "P" : `G${grade}`;
+}
+
 export function ProfileManager({ profiles, activeChildId, onCreate, onSwitch }: ProfileManagerProps) {
   const [alias, setAlias] = useState("");
-  // School grade (019-per-topic-grade-progression FR-001/FR-002): surfaced here, not only in the
-  // Parent Area's AdvancementReport (which renders the same GradeSelector against the same
-  // useChildGrade hook — one persisted value, two places it can be set/changed).
-  const { currentGrade, setGrade } = useChildGrade(activeChildId);
+  // School grade (019-per-topic-grade-progression FR-001/FR-002): chosen here for the child being
+  // created. Changing an existing child's grade afterwards happens in the Parent Area's
+  // AdvancementReport instead (via useChildGrade), not here — one persisted value, set at
+  // creation, updated later in exactly one other place.
+  const [newChildGrade, setNewChildGrade] = useState<"P" | 1 | 2 | 3 | 4 | 5 | null>(null);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (alias.trim().length === 0) return;
-    onCreate(alias);
+    if (newChildGrade === null) {
+      onCreate(alias);
+    } else {
+      onCreate(alias, newChildGrade);
+    }
     setAlias("");
+    setNewChildGrade(null);
   }
 
   return (
@@ -65,6 +75,11 @@ export function ProfileManager({ profiles, activeChildId, onCreate, onSwitch }: 
           <span aria-hidden="true">➕ </span>Add child
         </button>
       </form>
+      <GradeSelector
+        currentGrade={newChildGrade}
+        onSelect={setNewChildGrade}
+        unsetPrompt="Set the new child's current grade (optional — you can also set this later in the Parent Area):"
+      />
       {profiles.length > 0 && (
         <ul className="profile-list">
           {profiles.map((child) => {
@@ -82,6 +97,7 @@ export function ProfileManager({ profiles, activeChildId, onCreate, onSwitch }: 
                   {pickFor(child.id, AVATARS)}
                 </span>
                 <span className="profile-name">{child.alias}</span>
+                <span className="profile-grade-badge">{formatGrade(child.currentGrade)}</span>
                 {isActive ? (
                   <span className="active-badge">
                     <span aria-hidden="true">⭐</span> (active)
@@ -96,7 +112,6 @@ export function ProfileManager({ profiles, activeChildId, onCreate, onSwitch }: 
           })}
         </ul>
       )}
-      {activeChildId !== null && <GradeSelector currentGrade={currentGrade} onSelect={setGrade} />}
     </div>
   );
 }

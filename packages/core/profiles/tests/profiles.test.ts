@@ -46,6 +46,17 @@ describe("createChildProfile", () => {
   it("throws for a whitespace-only alias", () => {
     expect(() => createChildProfile(store, "   ")).toThrow(/alias is required/);
   });
+
+  it("sets the current grade at creation time when given", () => {
+    const child = createChildProfile(store, "Alex", 3);
+    expect(child.currentGrade).toBe(3);
+    expect(listChildProfiles(store)[0]?.currentGrade).toBe(3);
+  });
+
+  it('accepts "P" as the creation-time grade', () => {
+    const child = createChildProfile(store, "Alex", "P");
+    expect(child.currentGrade).toBe("P");
+  });
 });
 
 describe("active profile", () => {

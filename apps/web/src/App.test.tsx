@@ -8,6 +8,11 @@ beforeEach(() => {
   window.localStorage.clear();
 });
 
+/** Opens GradePicker's collapsed activity list — a real user must do this before any checkbox is reachable. */
+async function openActivityList(user: ReturnType<typeof userEvent.setup>): Promise<void> {
+  await user.click(screen.getByText("Choose activities to practice"));
+}
+
 describe("App", () => {
   it("prompts for a first child profile when none exist, with no payment prompt", () => {
     render(<App />);
@@ -43,6 +48,7 @@ describe("App", () => {
     // No topic has been attempted yet — no mastery tag of any kind (spec.md FR-011).
     expect(screen.queryByText(/%|not enough attempts/i)).not.toBeInTheDocument();
 
+    await openActivityList(user);
     await user.click(screen.getByLabelText("➕ Addition"));
     await user.click(screen.getByRole("button", { name: "Start session" }));
     expect(screen.getByText("Question 1 of 10")).toBeInTheDocument();
@@ -85,6 +91,7 @@ describe("App", () => {
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
     // Build real Grade 1 addition mastery first.
+    await openActivityList(user);
     await user.click(screen.getByLabelText("➕ Addition"));
     await user.click(screen.getByRole("button", { name: "Start session" }));
     for (let i = 0; i < 10; i++) {
@@ -107,6 +114,7 @@ describe("App", () => {
 
     // With that Grade 1 mastery now recorded, a baseline module must still be immediately
     // selectable and startable — no prerequisite-completion step, no lock, no extra screen.
+    await openActivityList(user);
     await user.click(screen.getByLabelText("🔺 Shape Recognition"));
     await user.click(screen.getByRole("button", { name: "Start session" }));
     expect(screen.getByText("Question 1 of 10")).toBeInTheDocument();
@@ -133,6 +141,7 @@ describe("App", () => {
       () => expect(screen.getByRole("button", { name: "Start session" })).toBeInTheDocument(),
       { timeout: 2000 },
     );
+    await openActivityList(user);
     expect(screen.getByLabelText("➕ Addition")).not.toBeDisabled();
   }, 30000);
 

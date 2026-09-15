@@ -25,6 +25,14 @@ describe("useProfiles", () => {
     expect(result.current.activeChildId).toBe(result.current.children[0]?.id);
   });
 
+  it("createProfile sets the given grade at creation time", () => {
+    const { result } = renderHook(() => useProfiles());
+
+    act(() => result.current.createProfile("Alex", 2));
+
+    expect(result.current.children[0]?.currentGrade).toBe(2);
+  });
+
   it("createProfile for a second child does not change the active child", () => {
     const { result } = renderHook(() => useProfiles());
 

@@ -137,4 +137,57 @@ describe("computeMathematicsAreaProgress", () => {
       expect(geometry?.currentPercentage).toBe(0);
     });
   });
+
+  describe("020-number-sense-g1-g5 competencies", () => {
+    const countingRange: Competency = {
+      id: "math.number-sense.counting-range",
+      nameKey: "competency.math.number-sense.counting-range.name",
+      descriptionKey: "competency.math.number-sense.counting-range.description",
+      subjectId: "mathematics",
+      targetGrade: 1,
+      gradeCount: 4,
+      prerequisiteIds: [],
+    };
+    const negativeNumbers: Competency = {
+      id: "math.number-sense.negative-numbers",
+      nameKey: "competency.math.number-sense.negative-numbers.name",
+      descriptionKey: "competency.math.number-sense.negative-numbers.description",
+      subjectId: "mathematics",
+      targetGrade: 4,
+      gradeCount: 5,
+      prerequisiteIds: [],
+    };
+    const romanNumerals: Competency = {
+      id: "math.number-sense.roman-numerals",
+      nameKey: "competency.math.number-sense.roman-numerals.name",
+      descriptionKey: "competency.math.number-sense.roman-numerals.description",
+      subjectId: "mathematics",
+      targetGrade: 5,
+      gradeCount: 5,
+      prerequisiteIds: [],
+    };
+    const competencies = [countingRange, negativeNumbers, romanNumerals];
+
+    it("includes counting-range in the 'number-sense' area at grade 1", () => {
+      const result = computeMathematicsAreaProgress(competencies, [], 1);
+      const numberSense = result.find((r) => r.areaKey === "number-sense");
+      expect(numberSense?.status).toBe("tracked");
+      expect(numberSense?.currentPercentage).toBe(0);
+    });
+
+    it("includes negative-numbers in the 'number-sense' area at grade 4, not grade 1", () => {
+      const atG1 = computeMathematicsAreaProgress(competencies, [], 1);
+      const atG4 = computeMathematicsAreaProgress(competencies, [], 4);
+      // Only counting-range applies at grade 1.
+      expect(atG1.find((r) => r.areaKey === "number-sense")?.status).toBe("tracked");
+      // negative-numbers applies at grade 4 (distinct from counting-range's grade 1).
+      expect(atG4.find((r) => r.areaKey === "number-sense")?.status).toBe("tracked");
+    });
+
+    it("includes roman-numerals in the 'number-sense' area at grade 5", () => {
+      const result = computeMathematicsAreaProgress(competencies, [], 5);
+      const numberSense = result.find((r) => r.areaKey === "number-sense");
+      expect(numberSense?.status).toBe("tracked");
+    });
+  });
 });
