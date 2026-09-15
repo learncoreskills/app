@@ -26,6 +26,11 @@ export interface AdvancementReportProps {
  * component's own text still reports only mental addition, unchanged from before that
  * generalization — the radar charts (added alongside this text, not replacing it) are what
  * consume the rest of the array.
+ *
+ * 017-baseline-mastery-tracking FR-009/FR-010: also gates the radar charts (not the skill table,
+ * which already omits unattempted competencies on its own) behind a per-selected-grade "any
+ * attempts yet" check, so a grade with real applicable competencies but zero attempts shows an
+ * explicit message instead of every area rendering a misleading 0%.
  */
 export function AdvancementReport({ childId }: AdvancementReportProps) {
   const allMastery = useMastery(childId);
@@ -49,6 +54,28 @@ export function AdvancementReport({ childId }: AdvancementReportProps) {
   );
   const hasAnyProgress = skillTableRows.length > 0 || (mastery !== null && mastery.grades.some((grade) => grade.percentage !== "not-started"));
 
+  // 017-baseline-mastery-tracking FR-009/FR-010: distinct from the `hasAnyProgress` gate above
+  // (which is global, across every grade), and distinct from computeMathematicsAreaProgress's own
+  // "not-applicable-at-grade" status (a grade with zero applicable competencies, e.g. G2-G5 today
+  // for the four mental-arithmetic competencies, which correctly keeps rendering "not yet
+  // applicable" per area, unaffected by this) — this covers the one remaining gap: a grade *with*
+  // applicable competencies where none of them have been attempted yet, which would otherwise
+  // render every one of that grade's radar areas as a false 0% instead of an explicit no-data
+  // state (e.g. a fresh profile selecting "P" for the first time).
+  const shouldShowNoBaselineDataMessage = useMemo(() => {
+    if (currentGrade === null || allMastery === null) return false;
+    const competenciesAtGrade = allCompetencies.filter((c) => c.targetGrade === currentGrade);
+    if (competenciesAtGrade.length === 0) return false;
+    const hasAnyAttempt = competenciesAtGrade.some((competency) => {
+      const competencyMastery = allMastery.find((m) => m.competencyId === competency.id);
+      return (
+        competencyMastery !== undefined &&
+        competencyMastery.grades.some((grade) => grade.percentage !== "not-started")
+      );
+    });
+    return !hasAnyAttempt;
+  }, [allMastery, currentGrade]);
+
   if (!hasAnyProgress) {
     return (
       <div className="card">
@@ -67,12 +94,15 @@ export function AdvancementReport({ childId }: AdvancementReportProps) {
         </p>
       )}
       <GradeSelector currentGrade={currentGrade} onSelect={setGrade} />
-      {mathematicsAreaProgress !== null && (
-        <>
-          <MathematicsRadar progress={mathematicsAreaProgress} />
-          <WholeChildRadar mathematicsAreaProgress={mathematicsAreaProgress} />
-        </>
-      )}
+      {mathematicsAreaProgress !== null &&
+        (shouldShowNoBaselineDataMessage ? (
+          <p>No progress recorded yet for this tier.</p>
+        ) : (
+          <>
+            <MathematicsRadar progress={mathematicsAreaProgress} />
+            <WholeChildRadar mathematicsAreaProgress={mathematicsAreaProgress} />
+          </>
+        ))}
       {skillTableRows.length > 0 && <SkillMasteryTable rows={skillTableRows} />}
     </div>
   );

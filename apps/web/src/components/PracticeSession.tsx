@@ -27,7 +27,7 @@ export function PracticeSession({
   const [session] = useState<NormalizedSession>(() => composeMixedSession(selections, Date.now()));
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answer, setAnswer] = useState("");
-  const [feedback, setFeedback] = useState<{ correct: boolean; correctAnswer: number } | null>(null);
+  const [feedback, setFeedback] = useState<{ correct: boolean } | null>(null);
   const [questionStartedAt, setQuestionStartedAt] = useState(() => Date.now());
 
   const question = session.questions[currentIndex];
@@ -45,19 +45,26 @@ export function PracticeSession({
   const plugin = pluginRegistry.getPlugin(exercise.pluginId);
   if (!plugin) return null;
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  // The correct answer's display text — the raw value itself for an "equation" question, or the
+  // matching option's label for a "choice" one (never a bare option id, contracts/
+  // question-presentation.contract.md rule 3).
+  const correctAnswerDisplay =
+    question.presentation.kind === "choice"
+      ? (question.presentation.options.find((o) => o.id === question.correctAnswer)?.label ??
+        String(question.correctAnswer))
+      : String(question.correctAnswer);
+
+  function submitAnswer(rawAnswer: number | string) {
     if (feedback !== null || !question || !plugin) return;
 
-    const numericAnswer = Number(answer);
-    const { correct } = plugin.validateAnswer(question.raw as Question, numericAnswer);
+    const { correct } = plugin.validateAnswer(question.raw as Question, rawAnswer);
     const timeMs = Date.now() - questionStartedAt;
 
     appendMasterySignal(
       childId,
       exercise.createMasterySignal(question.raw, correct, timeMs, Date.now()),
     );
-    setFeedback({ correct, correctAnswer: question.correctAnswer });
+    setFeedback({ correct });
 
     setTimeout(() => {
       setFeedback(null);
@@ -69,6 +76,11 @@ export function PracticeSession({
         setQuestionStartedAt(Date.now());
       }
     }, feedbackDelayMs);
+  }
+
+  function handleEquationSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    submitAnswer(Number(answer));
   }
 
   const progressPercent = (currentIndex / SESSION_LENGTH) * 100;
@@ -83,22 +95,43 @@ export function PracticeSession({
       <div className="progress-track" aria-hidden="true">
         <span className="progress-fill" style={{ width: `${progressPercent}%` }} />
       </div>
-      <div className="equation-card">
-        <p>{question.equation} = ?</p>
-      </div>
-      <form onSubmit={handleSubmit} className="answer-form">
-        <input
-          type="number"
-          aria-label="answer"
-          className="text-input answer-input"
-          value={answer}
-          onChange={(e) => setAnswer(e.target.value)}
-          disabled={feedback !== null}
-        />
-        <button type="submit" className="btn" disabled={feedback !== null}>
-          <span aria-hidden="true">✅ </span>Submit
-        </button>
-      </form>
+      {question.presentation.kind === "equation" ? (
+        <>
+          <div className="equation-card">
+            <p>{question.presentation.equation} = ?</p>
+          </div>
+          <form onSubmit={handleEquationSubmit} className="answer-form">
+            <input
+              type="number"
+              aria-label="answer"
+              className="text-input answer-input"
+              value={answer}
+              onChange={(e) => setAnswer(e.target.value)}
+              disabled={feedback !== null}
+            />
+            <button type="submit" className="btn" disabled={feedback !== null}>
+              <span aria-hidden="true">✅ </span>Submit
+            </button>
+          </form>
+        </>
+      ) : (
+        <div className="choice-card">
+          <p>{question.presentation.prompt}</p>
+          <div className="choice-options" role="group" aria-label="answer options">
+            {question.presentation.options.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                className="btn choice-option"
+                disabled={feedback !== null}
+                onClick={() => submitAnswer(option.id)}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       {feedback !== null &&
         (feedback.correct ? (
           <p role="status" className="feedback-banner feedback-correct">
@@ -106,7 +139,7 @@ export function PracticeSession({
           </p>
         ) : (
           <p role="status" className="feedback-banner feedback-incorrect">
-            <span aria-hidden="true">💛 </span>Not quite — the answer was {feedback.correctAnswer}.
+            <span aria-hidden="true">💛 </span>Not quite — the answer was {correctAnswerDisplay}.
           </p>
         ))}
     </div>

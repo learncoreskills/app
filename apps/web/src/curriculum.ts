@@ -5,6 +5,7 @@ export const mathematicsSubject: Subject = {
   nameKey: "subject.mathematics.name",
 };
 
+/** 017-baseline-mastery-tracking: soft prerequisite on the baseline concrete-arithmetic skill. */
 export const mentalAdditionCompetency: Competency = {
   id: "math.addition.mental",
   nameKey: "competency.math.addition.mental.name",
@@ -12,10 +13,13 @@ export const mentalAdditionCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: 1,
   gradeCount: 5,
-  prerequisiteIds: [],
+  prerequisiteIds: ["math.addition.baseline-concrete"],
 };
 
-/** 014-mental-subtraction-multiplication-division-exercise FR-012: soft prerequisite on addition. */
+/**
+ * 014-mental-subtraction-multiplication-division-exercise FR-012: soft prerequisite on addition.
+ * 017-baseline-mastery-tracking: also a soft prerequisite on the baseline concrete-arithmetic skill.
+ */
 export const mentalSubtractionCompetency: Competency = {
   id: "math.subtraction.mental",
   nameKey: "competency.math.subtraction.mental.name",
@@ -23,7 +27,7 @@ export const mentalSubtractionCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: 1,
   gradeCount: 5,
-  prerequisiteIds: ["math.addition.mental"],
+  prerequisiteIds: ["math.addition.mental", "math.addition.baseline-concrete"],
 };
 
 export const mentalMultiplicationCompetency: Competency = {
@@ -48,6 +52,111 @@ export const mentalDivisionCompetency: Competency = {
 };
 
 /**
+ * The ten pre-school baseline ("P" tier) mathematics competencies (017-baseline-mastery-tracking).
+ * Each has a single difficulty level (gradeCount: 1, per the feature's Clarifications and the
+ * v1.7.0 constitution amendment) and no prerequisites of its own — baseline is the earliest tier.
+ */
+export const baselineCountingCompetency: Competency = {
+  id: "math.number-sense.baseline-counting",
+  nameKey: "competency.math.number-sense.baseline-counting.name",
+  descriptionKey: "competency.math.number-sense.baseline-counting.description",
+  subjectId: "mathematics",
+  targetGrade: "P",
+  gradeCount: 1,
+  prerequisiteIds: [],
+};
+
+export const baselineSubitizingCompetency: Competency = {
+  id: "math.number-sense.baseline-subitizing",
+  nameKey: "competency.math.number-sense.baseline-subitizing.name",
+  descriptionKey: "competency.math.number-sense.baseline-subitizing.description",
+  subjectId: "mathematics",
+  targetGrade: "P",
+  gradeCount: 1,
+  prerequisiteIds: [],
+};
+
+export const baselineDigitsCompetency: Competency = {
+  id: "math.number-sense.baseline-digits",
+  nameKey: "competency.math.number-sense.baseline-digits.name",
+  descriptionKey: "competency.math.number-sense.baseline-digits.description",
+  subjectId: "mathematics",
+  targetGrade: "P",
+  gradeCount: 1,
+  prerequisiteIds: [],
+};
+
+export const baselineCompareGroupsCompetency: Competency = {
+  id: "math.comparing-ordering.baseline-groups",
+  nameKey: "competency.math.comparing-ordering.baseline-groups.name",
+  descriptionKey: "competency.math.comparing-ordering.baseline-groups.description",
+  subjectId: "mathematics",
+  targetGrade: "P",
+  gradeCount: 1,
+  prerequisiteIds: [],
+};
+
+export const baselineConcreteArithmeticCompetency: Competency = {
+  id: "math.addition.baseline-concrete",
+  nameKey: "competency.math.addition.baseline-concrete.name",
+  descriptionKey: "competency.math.addition.baseline-concrete.description",
+  subjectId: "mathematics",
+  targetGrade: "P",
+  gradeCount: 1,
+  prerequisiteIds: [],
+};
+
+export const baselineDirectComparisonCompetency: Competency = {
+  id: "math.measurement.baseline-comparison",
+  nameKey: "competency.math.measurement.baseline-comparison.name",
+  descriptionKey: "competency.math.measurement.baseline-comparison.description",
+  subjectId: "mathematics",
+  targetGrade: "P",
+  gradeCount: 1,
+  prerequisiteIds: [],
+};
+
+export const baselineDayOrderCompetency: Competency = {
+  id: "math.time.baseline-day-order",
+  nameKey: "competency.math.time.baseline-day-order.name",
+  descriptionKey: "competency.math.time.baseline-day-order.description",
+  subjectId: "mathematics",
+  targetGrade: "P",
+  gradeCount: 1,
+  prerequisiteIds: [],
+};
+
+export const baselineDaysOfWeekCompetency: Competency = {
+  id: "math.time.baseline-days-of-week",
+  nameKey: "competency.math.time.baseline-days-of-week.name",
+  descriptionKey: "competency.math.time.baseline-days-of-week.description",
+  subjectId: "mathematics",
+  targetGrade: "P",
+  gradeCount: 1,
+  prerequisiteIds: [],
+};
+
+export const baselineShapesCompetency: Competency = {
+  id: "math.geometry.baseline-shapes",
+  nameKey: "competency.math.geometry.baseline-shapes.name",
+  descriptionKey: "competency.math.geometry.baseline-shapes.description",
+  subjectId: "mathematics",
+  targetGrade: "P",
+  gradeCount: 1,
+  prerequisiteIds: [],
+};
+
+export const baselinePositionCompetency: Competency = {
+  id: "math.geometry.baseline-position",
+  nameKey: "competency.math.geometry.baseline-position.name",
+  descriptionKey: "competency.math.geometry.baseline-position.description",
+  subjectId: "mathematics",
+  targetGrade: "P",
+  gradeCount: 1,
+  prerequisiteIds: [],
+};
+
+/**
  * Every competency the app currently knows about, across every subject — this list is the single
  * place `useMastery` (012-progression-radar-chart) and the radar charts read from, so a new
  * competency only needs to be added here, never in multiple places.
@@ -57,6 +166,16 @@ export const allCompetencies: Competency[] = [
   mentalSubtractionCompetency,
   mentalMultiplicationCompetency,
   mentalDivisionCompetency,
+  baselineCountingCompetency,
+  baselineSubitizingCompetency,
+  baselineDigitsCompetency,
+  baselineCompareGroupsCompetency,
+  baselineConcreteArithmeticCompetency,
+  baselineDirectComparisonCompetency,
+  baselineDayOrderCompetency,
+  baselineDaysOfWeekCompetency,
+  baselineShapesCompetency,
+  baselinePositionCompetency,
 ];
 
 export interface MathematicsArea {

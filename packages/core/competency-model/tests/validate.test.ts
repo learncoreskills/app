@@ -78,6 +78,15 @@ describe("validateCompetencyModel — identity, grade, and target grade bounds",
       targetGrade: 6,
     });
   });
+
+  it('accepts targetGrade "P" (017-baseline-mastery-tracking: pre-school baseline tier)', () => {
+    const result = validateCompetencyModel(
+      [mathematics],
+      [competency({ id: "math.geometry.baseline-shapes", targetGrade: "P", gradeCount: 1 })],
+    );
+    expect(result.valid).toBe(true);
+    expect(result.errors).toEqual([]);
+  });
 });
 
 describe("validateCompetencyModel — prerequisites (spec Acceptance Scenario 2, edge cases)", () => {

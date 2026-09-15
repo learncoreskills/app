@@ -11,7 +11,7 @@ export type ValidationError =
   | { kind: "unknown-subject-reference"; competencyId: string; subjectId: string }
   | { kind: "unknown-prerequisite-reference"; competencyId: string; prerequisiteId: string }
   | { kind: "invalid-grade-count"; competencyId: string; gradeCount: number }
-  | { kind: "invalid-target-grade"; competencyId: string; targetGrade: number }
+  | { kind: "invalid-target-grade"; competencyId: string; targetGrade: Competency["targetGrade"] }
   | { kind: "prerequisite-cycle"; competencyIds: string[] };
 
 /**
@@ -102,9 +102,10 @@ export function validateCompetencyModel(
     }
 
     if (
-      !Number.isInteger(competency.targetGrade) ||
-      competency.targetGrade < 1 ||
-      competency.targetGrade > 5
+      competency.targetGrade !== "P" &&
+      (!Number.isInteger(competency.targetGrade) ||
+        competency.targetGrade < 1 ||
+        competency.targetGrade > 5)
     ) {
       errors.push({
         kind: "invalid-target-grade",

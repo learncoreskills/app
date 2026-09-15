@@ -16,8 +16,12 @@ function isPositiveInteger(value: unknown): value is number {
   return typeof value === "number" && Number.isInteger(value) && value > 0;
 }
 
-function isValidCurrentGrade(value: unknown): value is 1 | 2 | 3 | 4 | 5 | null {
-  return value === null || (typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 5);
+function isValidCurrentGrade(value: unknown): value is "P" | 1 | 2 | 3 | 4 | 5 | null {
+  return (
+    value === null ||
+    value === "P" ||
+    (typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 5)
+  );
 }
 
 function isValidShape(

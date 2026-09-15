@@ -86,7 +86,7 @@ export function switchActiveChild(store: KeyValueStore, childId: string): void {
 export function setChildGrade(
   store: KeyValueStore,
   childId: string,
-  grade: 1 | 2 | 3 | 4 | 5,
+  grade: "P" | 1 | 2 | 3 | 4 | 5,
 ): void {
   const state = readState(store);
   const index = state.children.findIndex((c) => c.id === childId);

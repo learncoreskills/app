@@ -149,6 +149,16 @@ describe("parseChildExport", () => {
     expect(result.ok).toBe(true);
   });
 
+  it('accepts a file whose profile.currentGrade is "P" (017-baseline-mastery-tracking)', () => {
+    const result = parseChildExport({
+      ...validFile,
+      profile: { ...validFile.profile, currentGrade: "P" },
+    });
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.data.profile.currentGrade).toBe("P");
+  });
+
   it("rejects a file whose schemaVersion is missing entirely", () => {
     const { schemaVersion, ...rest } = validFile;
     void schemaVersion;

@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 
@@ -42,7 +42,7 @@ describe("App", () => {
 
     expect(screen.getByText("0%")).toBeInTheDocument();
 
-    await user.click(screen.getByLabelText(/Addition/));
+    await user.click(screen.getByLabelText("➕ Addition"));
     await user.click(screen.getByRole("button", { name: "Start session" }));
     expect(screen.getByText("Question 1 of 10")).toBeInTheDocument();
 
@@ -69,6 +69,65 @@ describe("App", () => {
       { timeout: 2000 },
     );
     expect(screen.getByText("20%")).toBeInTheDocument();
+  }, 30000);
+
+  it("lets a child with existing Grade 1 mastery immediately start a baseline module, and vice versa (017 FR-006/SC-005)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.type(screen.getByLabelText("Child's name"), "Alex");
+    await user.click(screen.getByRole("button", { name: "Add child" }));
+
+    // Build real Grade 1 addition mastery first.
+    await user.click(screen.getByLabelText("➕ Addition"));
+    await user.click(screen.getByRole("button", { name: "Start session" }));
+    for (let i = 0; i < 10; i++) {
+      const equation = screen.getByText(/\+.*=/).textContent ?? "";
+      const digits = equation.match(/\d+/g)!.map(Number);
+      const sum = digits[0]! + digits[1]!;
+      await user.type(screen.getByLabelText("answer"), String(sum));
+      await user.click(screen.getByRole("button", { name: "Submit" }));
+      if (i < 9) {
+        await waitFor(
+          () => expect(screen.getByText(`Question ${i + 2} of 10`)).toBeInTheDocument(),
+          { timeout: 2000 },
+        );
+      }
+    }
+    await waitFor(
+      () => expect(screen.getByRole("button", { name: "Start session" })).toBeInTheDocument(),
+      { timeout: 2000 },
+    );
+
+    // With that Grade 1 mastery now recorded, a baseline module must still be immediately
+    // selectable and startable — no prerequisite-completion step, no lock, no extra screen.
+    await user.click(screen.getByLabelText("🔺 Shape Recognition"));
+    await user.click(screen.getByRole("button", { name: "Start session" }));
+    expect(screen.getByText("Question 1 of 10")).toBeInTheDocument();
+    // A choice-kind question renders tappable options, not the numeric keypad used above.
+    expect(screen.queryByLabelText("answer")).not.toBeInTheDocument();
+
+    for (let i = 0; i < 10; i++) {
+      // Scoped to the answer-options group — the page-level "Add child" button (ProfileManager's
+      // form, always rendered) is also a `role: button` and must not be picked up here.
+      const optionsGroup = screen.getByRole("group", { name: "answer options" });
+      const optionButtons = within(optionsGroup).getAllByRole("button");
+      await user.click(optionButtons[0]!);
+      if (i < 9) {
+        await waitFor(
+          () => expect(screen.getByText(`Question ${i + 2} of 10`)).toBeInTheDocument(),
+          { timeout: 2000 },
+        );
+      }
+    }
+
+    // Symmetrically: with baseline mastery now also recorded, Grade 1 addition is, still,
+    // immediately selectable too (it never became unavailable in the first place).
+    await waitFor(
+      () => expect(screen.getByRole("button", { name: "Start session" })).toBeInTheDocument(),
+      { timeout: 2000 },
+    );
+    expect(screen.getByLabelText("➕ Addition")).not.toBeDisabled();
   }, 30000);
 
   it("keeps two children's mastery fully separate when switching", async () => {

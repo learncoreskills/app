@@ -1,15 +1,17 @@
-const GRADES: (1 | 2 | 3 | 4 | 5)[] = [1, 2, 3, 4, 5];
+const GRADES: ("P" | 1 | 2 | 3 | 4 | 5)[] = ["P", 1, 2, 3, 4, 5];
 
 export interface GradeSelectorProps {
-  currentGrade: 1 | 2 | 3 | 4 | 5 | null;
-  onSelect: (grade: 1 | 2 | 3 | 4 | 5) => void;
+  currentGrade: "P" | 1 | 2 | 3 | 4 | 5 | null;
+  onSelect: (grade: "P" | 1 | 2 | 3 | 4 | 5) => void;
 }
 
 /**
  * Lets a parent set or change the active child's current grade (012-progression-radar-chart
- * FR-001/FR-002). Renders the same control whether or not a grade is already set — the caller
- * (AdvancementReport) decides whether to show it as a blocking prompt or a small "change grade"
- * affordance above the radar charts.
+ * FR-001/FR-002; "P" added by 017-baseline-mastery-tracking for the pre-school baseline tier, per
+ * spec.md Clarifications — selecting it shows the same radar component using baseline areas
+ * instead of a separate section). Renders the same control whether or not a grade is already set
+ * — the caller (AdvancementReport) decides whether to show it as a blocking prompt or a small
+ * "change grade" affordance above the radar charts.
  */
 export function GradeSelector({ currentGrade, onSelect }: GradeSelectorProps) {
   return (
@@ -30,7 +32,7 @@ export function GradeSelector({ currentGrade, onSelect }: GradeSelectorProps) {
             aria-pressed={currentGrade === grade}
             onClick={() => onSelect(grade)}
           >
-            {`G${grade}`}
+            {grade === "P" ? "P" : `G${grade}`}
           </button>
         ))}
       </div>

@@ -12,7 +12,7 @@ export interface ChildExportProfile {
   id: string;
   alias: string;
   createdAt: number;
-  currentGrade?: 1 | 2 | 3 | 4 | 5 | null;
+  currentGrade?: "P" | 1 | 2 | 3 | 4 | 5 | null;
 }
 
 /**
@@ -38,7 +38,7 @@ export interface ChildExportFileV1 {
 export interface ChildExportFileV2 {
   schemaVersion: 2;
   exportedAt: number;
-  profile: ChildExportProfile & { currentGrade: 1 | 2 | 3 | 4 | 5 | null };
+  profile: ChildExportProfile & { currentGrade: "P" | 1 | 2 | 3 | 4 | 5 | null };
   masterySignals: MasterySignal[];
 }
 
@@ -50,7 +50,7 @@ export interface ChildExportFileV2 {
 export interface ChildExportFileV3 {
   schemaVersion: 3;
   exportedAt: number;
-  profile: ChildExportProfile & { currentGrade: 1 | 2 | 3 | 4 | 5 | null };
+  profile: ChildExportProfile & { currentGrade: "P" | 1 | 2 | 3 | 4 | 5 | null };
   masterySignals: MasterySignal[];
 }
 

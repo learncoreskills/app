@@ -12,6 +12,12 @@
     "coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "@learncoreskills/baseline-calendar-time-basics": "*",
+    "@learncoreskills/baseline-concrete-addition-subtraction": "*",
+    "@learncoreskills/baseline-counting-quantities": "*",
+    "@learncoreskills/baseline-direct-comparison": "*",
+    "@learncoreskills/baseline-positional-language": "*",
+    "@learncoreskills/baseline-shape-recognition": "*",
     "@learncoreskills/child-export": "*",
     "@learncoreskills/competency-model": "*",
     "@learncoreskills/plugin-engine": "*",

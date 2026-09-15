@@ -11,7 +11,9 @@ export interface SkillTableRow {
 }
 
 function skillLabelFor(competencyId: string): string {
-  return exercises.find((exercise) => exercise.competency.id === competencyId)?.label ?? competencyId;
+  const exercise = exercises.find((e) => e.competencies.some((c) => c.id === competencyId));
+  if (!exercise) return competencyId;
+  return exercise.competencyLabels?.[competencyId] ?? exercise.label;
 }
 
 /**

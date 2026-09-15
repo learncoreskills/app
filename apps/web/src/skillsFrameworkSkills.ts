@@ -2,10 +2,16 @@
  * Grade-tagged skill text for every domain in `docs/product/PRIMARY-SKILLS-FRAMEWORK.md`,
  * transcribed verbatim (013-competency-reference). Static reference content only — per
  * the constitution's v1.6.0 exception, this is display text for the parent-facing
- * competency reference, never a trackable competency/subject record: only `mathematics`
- * corresponds to what the app actually tracks elsewhere (see `curriculum.ts`,
- * `allCompetencies`). A domain key with a tier missing here means the framework defines no
- * items for that domain at that tier — the reference UI must not render an empty tier.
+ * competency reference, not generated from `curriculum.ts`'s `allCompetencies`: only
+ * `mathematics` corresponds to what the app actually tracks elsewhere, and as of
+ * 017-baseline-mastery-tracking that correspondence now includes the "P" tier too — the ten
+ * bullets under `mathematics.P` below describe the same ten skills as the ten real, tracked
+ * `math.*.baseline-*` competencies in `curriculum.ts` (FR-011: the two must keep describing the
+ * same skills, not diverge). Every other domain/tier combination here (including every
+ * non-mathematics "P" entry) remains reference/context only, backed by no tracked competency, per
+ * the constitution's Product Constraints. A domain key with a tier missing here means the
+ * framework defines no items for that domain at that tier — the reference UI must not render an
+ * empty tier.
  *
  * Keep in sync with `skillsFrameworkDomains` (domain identity/order) and with the source
  * markdown by hand; this is a point-in-time snapshot, not a generated-at-build artifact.

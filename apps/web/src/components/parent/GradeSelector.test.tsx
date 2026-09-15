@@ -12,6 +12,27 @@ describe("GradeSelector", () => {
     }
   });
 
+  it('renders a "P" option for the baseline tier (017-baseline-mastery-tracking)', () => {
+    render(<GradeSelector currentGrade={null} onSelect={vi.fn()} />);
+    expect(screen.getByRole("radio", { name: "P" })).toBeInTheDocument();
+  });
+
+  it('selecting "P" calls onSelect with "P"', async () => {
+    const onSelect = vi.fn();
+    const user = userEvent.setup();
+    render(<GradeSelector currentGrade={null} onSelect={onSelect} />);
+
+    await user.click(screen.getByRole("radio", { name: "P" }));
+
+    expect(onSelect).toHaveBeenCalledWith("P");
+  });
+
+  it('shows "P" as selected when currentGrade is "P"', () => {
+    render(<GradeSelector currentGrade="P" onSelect={vi.fn()} />);
+    expect(screen.getByRole("radio", { name: "P" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("radio", { name: "G1" })).toHaveAttribute("aria-checked", "false");
+  });
+
   it("shows a prompt when no grade is set yet", () => {
     render(<GradeSelector currentGrade={null} onSelect={vi.fn()} />);
     expect(screen.getByText(/Set your child's current grade/)).toBeInTheDocument();

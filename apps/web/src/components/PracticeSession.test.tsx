@@ -173,4 +173,66 @@ describe("PracticeSession", () => {
       new Set(["math.addition.mental", "math.subtraction.mental"]),
     );
   });
+
+  it("supports a baseline 'equation'-kind question end to end (concrete-addition-subtraction)", async () => {
+    const user = userEvent.setup();
+    render(
+      <PracticeSession
+        childId="alex"
+        selections={[{ exerciseKey: "baseline-concrete-addition-subtraction", grade: 1 }]}
+        onComplete={vi.fn()}
+        feedbackDelayMs={50}
+      />,
+    );
+
+    const equationText = (screen.getByText(/[+-]/).textContent ?? "").replace(/ = \?$/, "");
+    const operator = equationText.includes(" + ") ? "+" : "-";
+    const [leftPart, rightPart] = equationText.split(` ${operator} `);
+    const leftCount = Array.from(leftPart!).length;
+    const rightCount = Array.from(rightPart!).length;
+    const answer = operator === "+" ? leftCount + rightCount : leftCount - rightCount;
+
+    await user.type(screen.getByLabelText("answer"), String(answer));
+    await user.click(screen.getByRole("button", { name: "Submit" }));
+
+    expect(screen.getByText("Correct!")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
+    expect(readMasterySignals("alex")[0]?.competencyId).toBe("math.addition.baseline-concrete");
+    expect(readMasterySignals("alex")[0]?.correct).toBe(true);
+  });
+
+  it("supports a baseline 'choice'-kind question end to end (shape-recognition), never revealing a raw option id", async () => {
+    const user = userEvent.setup();
+    render(
+      <PracticeSession
+        childId="alex"
+        selections={[{ exerciseKey: "baseline-shape-recognition", grade: 1 }]}
+        onComplete={vi.fn()}
+        feedbackDelayMs={50}
+      />,
+    );
+
+    const optionButtons = screen
+      .getAllByRole("button")
+      .filter((button): button is HTMLButtonElement => button instanceof HTMLButtonElement);
+    expect(optionButtons.length).toBeGreaterThanOrEqual(2);
+    const optionLabels = optionButtons.map((button) => button.textContent);
+
+    await user.click(optionButtons[0]!);
+
+    const correctBanner = screen.queryByText("Correct!");
+    if (correctBanner) {
+      expect(correctBanner).toBeInTheDocument();
+    } else {
+      const incorrectBanner = screen.getByText(/Not quite/);
+      const revealedAnswer = incorrectBanner.textContent ?? "";
+      // The revealed answer must be one of the option labels shown, never a raw option id
+      // (contracts/question-presentation.contract.md rule 3).
+      expect(optionLabels.some((label) => label && revealedAnswer.includes(label))).toBe(true);
+      expect(revealedAnswer).not.toMatch(/shape-\w+/);
+    }
+
+    await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
+    expect(readMasterySignals("alex")[0]?.competencyId).toBe("math.geometry.baseline-shapes");
+  });
 });

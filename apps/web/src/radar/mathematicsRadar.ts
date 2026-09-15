@@ -24,7 +24,7 @@ export interface MathematicsAreaProgress {
 export function computeMathematicsAreaProgress(
   competencies: Competency[],
   masterySignals: MasterySignal[],
-  currentGrade: 1 | 2 | 3 | 4 | 5,
+  currentGrade: "P" | 1 | 2 | 3 | 4 | 5,
 ): MathematicsAreaProgress[] {
   return mathematicsAreas.map((area) => {
     const matching = competencies.filter(

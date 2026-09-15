@@ -193,6 +193,40 @@ describe("AdvancementReport", () => {
     });
   });
 
+  describe('baseline "P" tier (017-baseline-mastery-tracking)', () => {
+    it("shows an explicit no-data message, not a false 0%, when 'P' is selected with no baseline attempts yet", async () => {
+      const child = createChildProfile(window.localStorage, "Alex");
+      // Any progress at all (e.g. Grade 1 addition) is enough to pass the top-level
+      // hasAnyProgress gate — the point here is the *baseline* tier specifically has zero
+      // attempts, which must still be distinguished from a genuine 0%.
+      recordSignals(child.id);
+      const user = userEvent.setup();
+
+      render(<AdvancementReport childId={child.id} />);
+      await user.click(screen.getByRole("radio", { name: "P" }));
+
+      expect(screen.getByText("No progress recorded yet for this tier.")).toBeInTheDocument();
+      expect(screen.queryByRole("heading", { name: "Mathematics" })).not.toBeInTheDocument();
+    });
+
+    it("shows the mathematics radar and skill table rows for baseline competencies once attempted", async () => {
+      const child = createChildProfile(window.localStorage, "Alex");
+      recordSignalsFor(child.id, "math.geometry.baseline-shapes", 1, 10, 8);
+      setChildGrade(window.localStorage, child.id, "P");
+
+      render(<AdvancementReport childId={child.id} />);
+
+      expect(
+        screen.queryByText("No progress recorded yet for this tier."),
+      ).not.toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Mathematics" })).toBeInTheDocument();
+      expect(
+        screen.getByRole("row", { name: /Mathematics.*Shape Recognition/ }),
+      ).toBeInTheDocument();
+      expect(screen.getByText("80%")).toBeInTheDocument();
+    });
+  });
+
   it("the mastery text and mathematics radar both reflect the last-50 window, not last-10 (016 US2 AS-5)", async () => {
     const child = createChildProfile(window.localStorage, "Alex");
     // 20 attempts at math.addition.mental/grade 1: oldest 10 incorrect, most recent 10 correct.

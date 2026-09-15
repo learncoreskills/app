@@ -38,6 +38,18 @@ describe("useChildGrade", () => {
     expect(freshResult.current.currentGrade).toBe(4);
   });
 
+  it('setGrade accepts "P" (017-baseline-mastery-tracking) and persists it', () => {
+    const child = createChildProfile(window.localStorage, "Alex");
+    const { result } = renderHook(() => useChildGrade(child.id));
+
+    act(() => result.current.setGrade("P"));
+
+    expect(result.current.currentGrade).toBe("P");
+
+    const { result: freshResult } = renderHook(() => useChildGrade(child.id));
+    expect(freshResult.current.currentGrade).toBe("P");
+  });
+
   it("re-reads when childId changes", () => {
     const alex = createChildProfile(window.localStorage, "Alex");
     const sam = createChildProfile(window.localStorage, "Sam");

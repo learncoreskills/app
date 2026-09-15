@@ -1,0 +1,74 @@
+import type { MasterySignal, Plugin } from "@learncoreskills/plugin-engine";
+
+import { generateCountingQuantitiesQuestion } from "./generate.js";
+import { createRng } from "./rng.js";
+import {
+  COMPARE_GROUPS_COMPETENCY_ID,
+  COUNTING_COMPETENCY_ID,
+  DIGIT_COMPETENCY_ID,
+  SUBITIZING_COMPETENCY_ID,
+  type CountingQuantitiesQuestion,
+  type CountingQuantitiesSession,
+  type Grade,
+} from "./types.js";
+
+/**
+ * Pure. Sources competencyId/grade/questionId from the given question — competencyId varies per
+ * question `kind` (contract rule 5: one competency per generated question).
+ */
+export function createMasterySignal(
+  question: CountingQuantitiesQuestion,
+  correct: boolean,
+  timeMs: number,
+  timestamp: number,
+): MasterySignal {
+  return {
+    competencyId: question.competencyId,
+    grade: question.grade,
+    correct,
+    timeMs,
+    timestamp,
+    questionId: question.id,
+  };
+}
+
+/**
+ * Deterministic: same (grade, seed) always returns a deep-equal CountingQuantitiesSession with
+ * exactly 10 questions, all at the given grade.
+ */
+export function createSession(grade: Grade, seed: number): CountingQuantitiesSession {
+  const rng = createRng(seed);
+  const questions: CountingQuantitiesQuestion[] = [];
+  for (let i = 0; i < 10; i++) {
+    const subSeed = Math.floor(rng() * 0xffffffff);
+    questions.push(generateCountingQuantitiesQuestion(grade, subSeed));
+  }
+  return { grade, questions };
+}
+
+/**
+ * The Plugin implementation (contracts/baseline-plugin.contract.md) — trains the four
+ * counting/number-sense baseline competencies.
+ */
+export const baselineCountingQuantitiesPlugin: Plugin<CountingQuantitiesQuestion, number | string> = {
+  id: "baseline-counting-quantities",
+  competencyIds: [
+    COUNTING_COMPETENCY_ID,
+    SUBITIZING_COMPETENCY_ID,
+    DIGIT_COMPETENCY_ID,
+    COMPARE_GROUPS_COMPETENCY_ID,
+  ],
+  generateQuestion(grade, seed) {
+    return generateCountingQuantitiesQuestion(grade, seed);
+  },
+  validateAnswer(question, answer) {
+    switch (question.kind) {
+      case "counting":
+      case "subitizing":
+        return { correct: answer === question.correctAnswer };
+      case "digit":
+      case "compare-groups":
+        return { correct: answer === question.correctOptionId };
+    }
+  },
+};
