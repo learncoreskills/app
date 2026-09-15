@@ -13,7 +13,7 @@ describe("BlogIndex", () => {
     );
 
     const links = screen.getAllByRole("link");
-    expect(links[0]).toHaveAttribute("href", "/blog/daily-practice-and-docs");
+    expect(links[0]).toHaveAttribute("href", "/blog/a-chart-that-shows-the-whole-picture");
     expect(screen.queryByRole("link", { name: /README/i })).not.toBeInTheDocument();
     expect(document.querySelectorAll(".docs-entry-summary").length).toBeGreaterThan(0);
   });
