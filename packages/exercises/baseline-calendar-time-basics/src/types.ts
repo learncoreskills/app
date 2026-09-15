@@ -1,6 +1,6 @@
 import type { Question } from "@learncoreskills/plugin-engine";
 
-export type Grade = "P" | 1;
+export type Grade = 1;
 
 export const DAY_ORDER_COMPETENCY_ID = "math.time.baseline-day-order";
 export const DAYS_OF_WEEK_COMPETENCY_ID = "math.time.baseline-days-of-week";

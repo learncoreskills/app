@@ -24,6 +24,8 @@ export interface MasterySignal {
   timestamp: number;
   /** The Question.id this signal is about. */
   questionId: string;
+  /** How the question ended: 'correct' for correct answers, 'wrong-answer' for incorrect submissions, 'timeout' if time ran out (spec 018). */
+  endReason?: "correct" | "wrong-answer" | "timeout";
 }
 
 /**

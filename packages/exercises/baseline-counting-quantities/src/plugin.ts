@@ -21,6 +21,7 @@ export function createMasterySignal(
   correct: boolean,
   timeMs: number,
   timestamp: number,
+  endReason?: "correct" | "wrong-answer" | "timeout",
 ): MasterySignal {
   return {
     competencyId: question.competencyId,
@@ -29,6 +30,7 @@ export function createMasterySignal(
     timeMs,
     timestamp,
     questionId: question.id,
+    ...(endReason && { endReason }),
   };
 }
 

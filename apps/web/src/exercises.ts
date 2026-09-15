@@ -126,6 +126,7 @@ export interface ExerciseDefinition {
     correct: boolean,
     timeMs: number,
     timestamp: number,
+    endReason?: "correct" | "wrong-answer" | "timeout",
   ) => MasterySignal;
 }
 
@@ -137,7 +138,7 @@ const additionExercise: ExerciseDefinition = {
   competency: mentalAdditionCompetency,
   competencies: [mentalAdditionCompetency],
   createSession(grade, seed) {
-    const session = createAdditionSession(grade, seed);
+    const session = createAdditionSession(grade as 1 | 2 | 3 | 4 | 5, seed);
     return {
       grade: session.grade,
       questions: session.questions.map((q) => ({
@@ -149,12 +150,13 @@ const additionExercise: ExerciseDefinition = {
       })),
     };
   },
-  createMasterySignal: (raw, correct, timeMs, timestamp) =>
+  createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
     createAdditionMasterySignal(
       raw as Parameters<typeof createAdditionMasterySignal>[0],
       correct,
       timeMs,
       timestamp,
+      endReason,
     ),
 };
 
@@ -166,7 +168,7 @@ const subtractionExercise: ExerciseDefinition = {
   competency: mentalSubtractionCompetency,
   competencies: [mentalSubtractionCompetency],
   createSession(grade, seed) {
-    const session = createSubtractionSession(grade, seed);
+    const session = createSubtractionSession(grade as 1 | 2 | 3 | 4 | 5, seed);
     return {
       grade: session.grade,
       questions: session.questions.map((q) => ({
@@ -178,12 +180,13 @@ const subtractionExercise: ExerciseDefinition = {
       })),
     };
   },
-  createMasterySignal: (raw, correct, timeMs, timestamp) =>
+  createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
     createSubtractionMasterySignal(
       raw as Parameters<typeof createSubtractionMasterySignal>[0],
       correct,
       timeMs,
       timestamp,
+      endReason,
     ),
 };
 
@@ -195,7 +198,7 @@ const multiplicationExercise: ExerciseDefinition = {
   competency: mentalMultiplicationCompetency,
   competencies: [mentalMultiplicationCompetency],
   createSession(grade, seed) {
-    const session = createMultiplicationSession(grade, seed);
+    const session = createMultiplicationSession(grade as 1 | 2 | 3 | 4 | 5, seed);
     return {
       grade: session.grade,
       questions: session.questions.map((q) => ({
@@ -207,12 +210,13 @@ const multiplicationExercise: ExerciseDefinition = {
       })),
     };
   },
-  createMasterySignal: (raw, correct, timeMs, timestamp) =>
+  createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
     createMultiplicationMasterySignal(
       raw as Parameters<typeof createMultiplicationMasterySignal>[0],
       correct,
       timeMs,
       timestamp,
+      endReason,
     ),
 };
 
@@ -224,7 +228,7 @@ const divisionExercise: ExerciseDefinition = {
   competency: mentalDivisionCompetency,
   competencies: [mentalDivisionCompetency],
   createSession(grade, seed) {
-    const session = createDivisionSession(grade, seed);
+    const session = createDivisionSession(grade as 1 | 2 | 3 | 4 | 5, seed);
     return {
       grade: session.grade,
       questions: session.questions.map((q) => ({
@@ -236,12 +240,13 @@ const divisionExercise: ExerciseDefinition = {
       })),
     };
   },
-  createMasterySignal: (raw, correct, timeMs, timestamp) =>
+  createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
     createDivisionMasterySignal(
       raw as Parameters<typeof createDivisionMasterySignal>[0],
       correct,
       timeMs,
       timestamp,
+      endReason,
     ),
 };
 

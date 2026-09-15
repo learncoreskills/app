@@ -1,6 +1,6 @@
 import type { Question } from "@learncoreskills/plugin-engine";
 
-export type Grade = "P" | 1;
+export type Grade = 1;
 
 export const COUNTING_COMPETENCY_ID = "math.number-sense.baseline-counting";
 export const SUBITIZING_COMPETENCY_ID = "math.number-sense.baseline-subitizing";

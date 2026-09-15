@@ -248,9 +248,6 @@ describe("PracticeSession", () => {
 
     const submitButton = screen.getByRole("button", { name: "Submit" });
     expect(submitButton).toBeDisabled();
-
-    const answerInput = screen.getByLabelText("answer");
-    expect(submitButton).toBeDisabled();
   });
 
   it("enables submit button for equation questions when answer is provided", async () => {

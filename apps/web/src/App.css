@@ -309,6 +309,41 @@ body {
   transition: width 0.5s ease;
 }
 
+/* Countdown timer */
+
+.countdown-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.countdown-gauge {
+  flex: 1;
+  height: 0.75rem;
+  background: #ffdee5;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.countdown-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-orange), var(--color-red));
+  transition: width 0.1s linear;
+}
+
+.countdown-text {
+  min-width: 3rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 0;
+  color: var(--color-orange);
+  text-align: center;
+}
+
 /* Tier picker */
 
 .tier-grid {

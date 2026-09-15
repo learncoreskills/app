@@ -1,5 +1,5 @@
 import type { Question } from "@learncoreskills/plugin-engine";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { getExerciseByKey, type NormalizedSession } from "../exercises.js";
 import { composeMixedSession, type PracticeSessionSelection } from "../mixedSession.js";
@@ -8,6 +8,7 @@ import { appendMasterySignal } from "../storage/masterySignals.js";
 
 const SESSION_LENGTH = 10;
 const DEFAULT_FEEDBACK_DELAY_MS = 1200;
+const QUESTION_TIMEOUT_MS = 30000;
 
 export interface PracticeSessionProps {
   childId: string;
@@ -27,8 +28,10 @@ export function PracticeSession({
   const [session] = useState<NormalizedSession>(() => composeMixedSession(selections, Date.now()));
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answer, setAnswer] = useState("");
-  const [feedback, setFeedback] = useState<{ correct: boolean } | null>(null);
+  const [feedback, setFeedback] = useState<{ correct: boolean; reason: "submission" | "timeout" } | null>(null);
   const [questionStartedAt, setQuestionStartedAt] = useState(() => Date.now());
+  const [secondsRemaining, setSecondsRemaining] = useState(30);
+  const [timedOut, setTimedOut] = useState(false);
 
   const question = session.questions[currentIndex];
   if (!question) return null;
@@ -44,6 +47,50 @@ export function PracticeSession({
   const exercise = getExerciseByKey((selection ?? selections[0]!).exerciseKey);
   const plugin = pluginRegistry.getPlugin(exercise.pluginId);
   if (!plugin) return null;
+
+  useEffect(() => {
+    if (feedback !== null || timedOut) return;
+
+    const startTime = questionStartedAt;
+    const interval = setInterval(() => {
+      const elapsed = Date.now() - startTime;
+      const remaining = Math.max(0, 30 - Math.floor(elapsed / 1000));
+      setSecondsRemaining(remaining);
+
+      if (elapsed >= QUESTION_TIMEOUT_MS) {
+        clearInterval(interval);
+        setTimedOut(true);
+      }
+    }, 100);
+
+    return () => clearInterval(interval);
+  }, [feedback, timedOut, questionStartedAt]);
+
+  useEffect(() => {
+    if (!timedOut || feedback !== null) return;
+
+    const { correct } = { correct: false };
+    const timeMs = QUESTION_TIMEOUT_MS;
+
+    appendMasterySignal(
+      childId,
+      exercise.createMasterySignal(question.raw, correct, timeMs, Date.now(), "timeout"),
+    );
+    setFeedback({ correct, reason: "timeout" });
+
+    setTimeout(() => {
+      setFeedback(null);
+      setAnswer("");
+      setTimedOut(false);
+      if (currentIndex + 1 >= SESSION_LENGTH) {
+        onComplete();
+      } else {
+        setCurrentIndex((i) => i + 1);
+        setQuestionStartedAt(Date.now());
+        setSecondsRemaining(30);
+      }
+    }, feedbackDelayMs);
+  }, [timedOut, feedback, childId, exercise, question, currentIndex, feedbackDelayMs, onComplete]);
 
   // The correct answer's display text — the raw value itself for an "equation" question, or the
   // matching option's label for a "choice" one (never a bare option id, contracts/
@@ -62,9 +109,16 @@ export function PracticeSession({
 
     appendMasterySignal(
       childId,
-      exercise.createMasterySignal(question.raw, correct, timeMs, Date.now()),
+      exercise.createMasterySignal(
+        question.raw,
+        correct,
+        timeMs,
+        Date.now(),
+        correct ? "correct" : "wrong-answer",
+      ),
     );
-    setFeedback({ correct });
+    setFeedback({ correct, reason: "submission" });
+    setTimedOut(false);
 
     setTimeout(() => {
       setFeedback(null);
@@ -74,6 +128,7 @@ export function PracticeSession({
       } else {
         setCurrentIndex((i) => i + 1);
         setQuestionStartedAt(Date.now());
+        setSecondsRemaining(30);
       }
     }, feedbackDelayMs);
   }
@@ -84,6 +139,7 @@ export function PracticeSession({
   }
 
   const progressPercent = (currentIndex / SESSION_LENGTH) * 100;
+  const timeoutPercent = (secondsRemaining / 30) * 100;
 
   return (
     <div className="card">
@@ -94,6 +150,14 @@ export function PracticeSession({
       </div>
       <div className="progress-track" aria-hidden="true">
         <span className="progress-fill" style={{ width: `${progressPercent}%` }} />
+      </div>
+      <div className="countdown-container">
+        <div className="countdown-gauge" aria-hidden="true">
+          <span className="countdown-fill" style={{ width: `${timeoutPercent}%` }} />
+        </div>
+        <p className="countdown-text" aria-label={`${secondsRemaining} seconds remaining`}>
+          {secondsRemaining}s
+        </p>
       </div>
       {question.presentation.kind === "equation" ? (
         <>
@@ -136,6 +200,10 @@ export function PracticeSession({
         (feedback.correct ? (
           <p role="status" className="feedback-banner feedback-correct">
             <span aria-hidden="true">🎉 </span>Correct!
+          </p>
+        ) : feedback.reason === "timeout" ? (
+          <p role="status" className="feedback-banner feedback-incorrect">
+            <span aria-hidden="true">⏱️ </span>Time&apos;s up! The answer was {correctAnswerDisplay}.
           </p>
         ) : (
           <p role="status" className="feedback-banner feedback-incorrect">
