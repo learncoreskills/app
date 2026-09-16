@@ -1,4 +1,4 @@
-import type { MasterySignal, Plugin } from "@learncoreskills/plugin-engine";
+import type { MasterySignal, Plugin, QuestionPresentationResult } from "@learncoreskills/plugin-engine";
 
 import { generateCountingRangeQuestion } from "./generate.js";
 import { createRng } from "./rng.js";
@@ -52,5 +52,21 @@ export const numberSenseCountingRangePlugin: Plugin<CountingRangeQuestion, numbe
       return { correct: answer === question.correctOptionId };
     }
     return { correct: answer === question.numericAnswer };
+  },
+  toPresentation(question): QuestionPresentationResult {
+    if (question.kind === "compare") {
+      return {
+        presentation: { kind: "choice", prompt: question.prompt, options: question.options! },
+        correctAnswer: question.correctOptionId!,
+      };
+    }
+    // "next"/"previous": reframe as a bare arithmetic expression so the UI's fixed
+    // "{equation} = ?" rendering reads naturally (no embedded question mark).
+    const n = question.kind === "next" ? question.numericAnswer! - 1 : question.numericAnswer! + 1;
+    const equation = question.kind === "next" ? `${n} + 1` : `${n} - 1`;
+    return {
+      presentation: { kind: "equation", equation },
+      correctAnswer: question.numericAnswer!,
+    };
   },
 };

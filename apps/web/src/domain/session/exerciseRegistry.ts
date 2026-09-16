@@ -87,7 +87,7 @@ import {
   createMasterySignal as createPlaceValueUnderstandingMasterySignal,
   createSession as createPlaceValueUnderstandingSession,
 } from "@learncoreskills/place-value-understanding";
-import type { MasterySignal } from "@learncoreskills/plugin-engine";
+import type { MasterySignal, Question } from "@learncoreskills/plugin-engine";
 
 import {
   baselineCompareGroupsCompetency,
@@ -117,6 +117,7 @@ import {
   placeValueRoundingCompetency,
   placeValueUnderstandingCompetency,
 } from "../curriculum/curriculum.js";
+import { pluginRegistry } from "./pluginRegistry.js";
 
 export type Grade = "P" | 1 | 2 | 3 | 4 | 5;
 
@@ -190,6 +191,31 @@ export interface ExerciseDefinition {
   ) => MasterySignal;
 }
 
+/**
+ * Normalizes one exercise package's own session shape generically, via that exercise's plugin's
+ * own `toPresentation(question)` (User Story 2, FR-010) — no per-exercise presentation branch
+ * remains here; every plugin declares its own on-screen shape.
+ */
+function normalizeSession<TQuestion extends Question>(
+  pluginId: string,
+  session: { grade: Grade; questions: TQuestion[] },
+): NormalizedSession {
+  const plugin = pluginRegistry.getPlugin(pluginId)!;
+  return {
+    grade: session.grade,
+    questions: session.questions.map((q) => {
+      const { presentation, correctAnswer } = plugin.toPresentation!(q);
+      return {
+        raw: q,
+        id: q.id,
+        grade: (q as unknown as { grade: Grade }).grade,
+        presentation,
+        correctAnswer,
+      };
+    }),
+  };
+}
+
 const additionExercise: ExerciseDefinition = {
   key: "addition",
   label: "Addition",
@@ -198,17 +224,7 @@ const additionExercise: ExerciseDefinition = {
   competency: mentalAdditionCompetency,
   competencies: [mentalAdditionCompetency],
   createSession(grade, seed) {
-    const session = createAdditionSession(grade as 1 | 2 | 3 | 4 | 5, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => ({
-        raw: q,
-        id: q.id,
-        grade: q.grade,
-        presentation: { kind: "equation", equation: `${q.operandA} + ${q.operandB}` },
-        correctAnswer: q.correctSum,
-      })),
-    };
+    return normalizeSession("mental-addition", createAdditionSession(grade as 1 | 2 | 3 | 4 | 5, seed));
   },
   createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
     createAdditionMasterySignal(
@@ -228,17 +244,10 @@ const subtractionExercise: ExerciseDefinition = {
   competency: mentalSubtractionCompetency,
   competencies: [mentalSubtractionCompetency],
   createSession(grade, seed) {
-    const session = createSubtractionSession(grade as 1 | 2 | 3 | 4 | 5, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => ({
-        raw: q,
-        id: q.id,
-        grade: q.grade,
-        presentation: { kind: "equation", equation: `${q.minuend} - ${q.subtrahend}` },
-        correctAnswer: q.correctDifference,
-      })),
-    };
+    return normalizeSession(
+      "mental-subtraction",
+      createSubtractionSession(grade as 1 | 2 | 3 | 4 | 5, seed),
+    );
   },
   createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
     createSubtractionMasterySignal(
@@ -258,17 +267,10 @@ const multiplicationExercise: ExerciseDefinition = {
   competency: mentalMultiplicationCompetency,
   competencies: [mentalMultiplicationCompetency],
   createSession(grade, seed) {
-    const session = createMultiplicationSession(grade as 1 | 2 | 3 | 4 | 5, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => ({
-        raw: q,
-        id: q.id,
-        grade: q.grade,
-        presentation: { kind: "equation", equation: `${q.factorA} × ${q.factorB}` },
-        correctAnswer: q.correctProduct,
-      })),
-    };
+    return normalizeSession(
+      "mental-multiplication",
+      createMultiplicationSession(grade as 1 | 2 | 3 | 4 | 5, seed),
+    );
   },
   createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
     createMultiplicationMasterySignal(
@@ -288,17 +290,7 @@ const divisionExercise: ExerciseDefinition = {
   competency: mentalDivisionCompetency,
   competencies: [mentalDivisionCompetency],
   createSession(grade, seed) {
-    const session = createDivisionSession(grade as 1 | 2 | 3 | 4 | 5, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => ({
-        raw: q,
-        id: q.id,
-        grade: q.grade,
-        presentation: { kind: "equation", equation: `${q.dividend} ÷ ${q.divisor}` },
-        correctAnswer: q.correctQuotient,
-      })),
-    };
+    return normalizeSession("mental-division", createDivisionSession(grade as 1 | 2 | 3 | 4 | 5, seed));
   },
   createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
     createDivisionMasterySignal(
@@ -329,45 +321,10 @@ const baselineCountingQuantitiesExercise: ExerciseDefinition = {
     [baselineCompareGroupsCompetency.id]: "Comparing groups",
   },
   createSession(grade, seed) {
-    const session = createBaselineCountingQuantitiesSession(grade as 1, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => {
-        if (q.kind === "counting" || q.kind === "subitizing") {
-          return {
-            raw: q,
-            id: q.id,
-            grade: q.grade,
-            presentation: { kind: "equation", equation: q.emoji.repeat(q.count) },
-            correctAnswer: q.correctAnswer,
-          };
-        }
-        if (q.kind === "digit") {
-          return {
-            raw: q,
-            id: q.id,
-            grade: q.grade,
-            presentation: {
-              kind: "choice",
-              prompt: `${q.emoji.repeat(q.count)} — which number is this?`,
-              options: q.options,
-            },
-            correctAnswer: q.correctOptionId,
-          };
-        }
-        return {
-          raw: q,
-          id: q.id,
-          grade: q.grade,
-          presentation: {
-            kind: "choice",
-            prompt: `${q.leftEmoji.repeat(q.leftCount)}   vs   ${q.rightEmoji.repeat(q.rightCount)} — which side has more?`,
-            options: q.options,
-          },
-          correctAnswer: q.correctOptionId,
-        };
-      }),
-    };
+    return normalizeSession(
+      "baseline-counting-quantities",
+      createBaselineCountingQuantitiesSession(grade as 1, seed),
+    );
   },
   createMasterySignal: (raw, correct, timeMs, timestamp) =>
     createBaselineCountingQuantitiesMasterySignal(
@@ -386,20 +343,10 @@ const baselineConcreteAdditionSubtractionExercise: ExerciseDefinition = {
   competency: baselineConcreteArithmeticCompetency,
   competencies: [baselineConcreteArithmeticCompetency],
   createSession(grade, seed) {
-    const session = createBaselineConcreteArithmeticSession(grade as 1, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => ({
-        raw: q,
-        id: q.id,
-        grade: q.grade,
-        presentation: {
-          kind: "equation",
-          equation: `${q.emoji.repeat(q.leftCount)} ${q.operator} ${q.emoji.repeat(q.rightCount)}`,
-        },
-        correctAnswer: q.correctAnswer,
-      })),
-    };
+    return normalizeSession(
+      "baseline-concrete-addition-subtraction",
+      createBaselineConcreteArithmeticSession(grade as 1, seed),
+    );
   },
   createMasterySignal: (raw, correct, timeMs, timestamp) =>
     createBaselineConcreteArithmeticMasterySignal(
@@ -418,17 +365,10 @@ const baselineDirectComparisonExercise: ExerciseDefinition = {
   competency: baselineDirectComparisonCompetency,
   competencies: [baselineDirectComparisonCompetency],
   createSession(grade, seed) {
-    const session = createBaselineDirectComparisonSession(grade as 1, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => ({
-        raw: q,
-        id: q.id,
-        grade: q.grade,
-        presentation: { kind: "choice", prompt: q.prompt, options: q.options },
-        correctAnswer: q.correctOptionId,
-      })),
-    };
+    return normalizeSession(
+      "baseline-direct-comparison",
+      createBaselineDirectComparisonSession(grade as 1, seed),
+    );
   },
   createMasterySignal: (raw, correct, timeMs, timestamp) =>
     createBaselineDirectComparisonMasterySignal(
@@ -451,17 +391,10 @@ const baselineCalendarTimeBasicsExercise: ExerciseDefinition = {
     [baselineDaysOfWeekCompetency.id]: "Days of the week",
   },
   createSession(grade, seed) {
-    const session = createBaselineCalendarTimeBasicsSession(grade as 1, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => ({
-        raw: q,
-        id: q.id,
-        grade: q.grade,
-        presentation: { kind: "choice", prompt: q.prompt, options: q.options },
-        correctAnswer: q.correctOptionId,
-      })),
-    };
+    return normalizeSession(
+      "baseline-calendar-time-basics",
+      createBaselineCalendarTimeBasicsSession(grade as 1, seed),
+    );
   },
   createMasterySignal: (raw, correct, timeMs, timestamp) =>
     createBaselineCalendarTimeBasicsMasterySignal(
@@ -480,21 +413,10 @@ const baselineShapeRecognitionExercise: ExerciseDefinition = {
   competency: baselineShapesCompetency,
   competencies: [baselineShapesCompetency],
   createSession(grade, seed) {
-    const session = createBaselineShapeRecognitionSession(grade as 1, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => ({
-        raw: q,
-        id: q.id,
-        grade: q.grade,
-        presentation: {
-          kind: "choice",
-          prompt: `${q.emoji} — what shape is this?`,
-          options: q.options,
-        },
-        correctAnswer: q.correctOptionId,
-      })),
-    };
+    return normalizeSession(
+      "baseline-shape-recognition",
+      createBaselineShapeRecognitionSession(grade as 1, seed),
+    );
   },
   createMasterySignal: (raw, correct, timeMs, timestamp) =>
     createBaselineShapeRecognitionMasterySignal(
@@ -513,21 +435,10 @@ const baselinePositionalLanguageExercise: ExerciseDefinition = {
   competency: baselinePositionCompetency,
   competencies: [baselinePositionCompetency],
   createSession(grade, seed) {
-    const session = createBaselinePositionalLanguageSession(grade as 1, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => ({
-        raw: q,
-        id: q.id,
-        grade: q.grade,
-        presentation: {
-          kind: "choice",
-          prompt: `${q.scene}\nWhere is ${q.subjectLabel}?`,
-          options: q.options,
-        },
-        correctAnswer: q.correctOptionId,
-      })),
-    };
+    return normalizeSession(
+      "baseline-positional-language",
+      createBaselinePositionalLanguageSession(grade as 1, seed),
+    );
   },
   createMasterySignal: (raw, correct, timeMs, timestamp) =>
     createBaselinePositionalLanguageMasterySignal(
@@ -546,32 +457,10 @@ const numberSenseCountingRangeExercise: ExerciseDefinition = {
   competency: numberSenseCountingRangeCompetency,
   competencies: [numberSenseCountingRangeCompetency],
   createSession(grade, seed) {
-    const session = createNumberSenseCountingRangeSession(grade as 1 | 2 | 3 | 4, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => {
-        if (q.kind === "compare") {
-          return {
-            raw: q,
-            id: q.id,
-            grade: q.grade,
-            presentation: { kind: "choice", prompt: q.prompt, options: q.options! },
-            correctAnswer: q.correctOptionId!,
-          };
-        }
-        // "next"/"previous": reframe as a bare arithmetic expression so the UI's fixed
-        // "{equation} = ?" rendering reads naturally (no embedded question mark).
-        const n = q.kind === "next" ? q.numericAnswer! - 1 : q.numericAnswer! + 1;
-        const equation = q.kind === "next" ? `${n} + 1` : `${n} - 1`;
-        return {
-          raw: q,
-          id: q.id,
-          grade: q.grade,
-          presentation: { kind: "equation", equation },
-          correctAnswer: q.numericAnswer!,
-        };
-      }),
-    };
+    return normalizeSession(
+      "number-sense-counting-range",
+      createNumberSenseCountingRangeSession(grade as 1 | 2 | 3 | 4, seed),
+    );
   },
   createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
     createNumberSenseCountingRangeMasterySignal(
@@ -591,20 +480,10 @@ const numberSenseSkipCountingExercise: ExerciseDefinition = {
   competency: numberSenseSkipCountingCompetency,
   competencies: [numberSenseSkipCountingCompetency],
   createSession(grade, seed) {
-    const session = createNumberSenseSkipCountingSession(grade as 1 | 2 | 3 | 4 | 5, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => ({
-        raw: q,
-        id: q.id,
-        grade: q.grade,
-        presentation: {
-          kind: "equation",
-          equation: `${q.sequence[0]}, ${q.sequence[1]}, ${q.sequence[2]}`,
-        },
-        correctAnswer: q.correctAnswer,
-      })),
-    };
+    return normalizeSession(
+      "number-sense-skip-counting",
+      createNumberSenseSkipCountingSession(grade as 1 | 2 | 3 | 4 | 5, seed),
+    );
   },
   createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
     createNumberSenseSkipCountingMasterySignal(
@@ -624,17 +503,10 @@ const numberSenseOddEvenExercise: ExerciseDefinition = {
   competency: numberSenseOddEvenCompetency,
   competencies: [numberSenseOddEvenCompetency],
   createSession(grade, seed) {
-    const session = createNumberSenseOddEvenSession(grade as 1 | 2 | 3 | 4 | 5, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => ({
-        raw: q,
-        id: q.id,
-        grade: q.grade,
-        presentation: { kind: "choice", prompt: q.prompt, options: q.options },
-        correctAnswer: q.correctOptionId,
-      })),
-    };
+    return normalizeSession(
+      "number-sense-odd-even",
+      createNumberSenseOddEvenSession(grade as 1 | 2 | 3 | 4 | 5, seed),
+    );
   },
   createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
     createNumberSenseOddEvenMasterySignal(
@@ -654,17 +526,10 @@ const numberSenseOrdinalsExercise: ExerciseDefinition = {
   competency: numberSenseOrdinalsCompetency,
   competencies: [numberSenseOrdinalsCompetency],
   createSession(grade, seed) {
-    const session = createNumberSenseOrdinalsSession(grade as 1 | 2 | 3 | 4 | 5, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => ({
-        raw: q,
-        id: q.id,
-        grade: q.grade,
-        presentation: { kind: "choice", prompt: q.prompt, options: q.options },
-        correctAnswer: q.correctOptionId,
-      })),
-    };
+    return normalizeSession(
+      "number-sense-ordinals",
+      createNumberSenseOrdinalsSession(grade as 1 | 2 | 3 | 4 | 5, seed),
+    );
   },
   createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
     createNumberSenseOrdinalsMasterySignal(
@@ -684,32 +549,10 @@ const numberSenseNegativeNumbersExercise: ExerciseDefinition = {
   competency: numberSenseNegativeNumbersCompetency,
   competencies: [numberSenseNegativeNumbersCompetency],
   createSession(grade, seed) {
-    const session = createNumberSenseNegativeNumbersSession(grade as 1 | 2 | 3 | 4 | 5, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => {
-        if (q.kind === "compare") {
-          return {
-            raw: q,
-            id: q.id,
-            grade: q.grade,
-            presentation: { kind: "choice", prompt: q.prompt, options: q.options! },
-            correctAnswer: q.correctOptionId!,
-          };
-        }
-        // "position": always reframed as "{n} + 1 = ?" — mathematically valid regardless of
-        // whether the underlying question was originally phrased as "after" or "before", since
-        // n is derived from the real numericAnswer.
-        const n = q.numericAnswer! - 1;
-        return {
-          raw: q,
-          id: q.id,
-          grade: q.grade,
-          presentation: { kind: "equation", equation: `${n} + 1` },
-          correctAnswer: q.numericAnswer!,
-        };
-      }),
-    };
+    return normalizeSession(
+      "number-sense-negative-numbers",
+      createNumberSenseNegativeNumbersSession(grade as 1 | 2 | 3 | 4 | 5, seed),
+    );
   },
   createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
     createNumberSenseNegativeNumbersMasterySignal(
@@ -729,30 +572,10 @@ const numberSensePrimesFactorsExercise: ExerciseDefinition = {
   competency: numberSensePrimesFactorsCompetency,
   competencies: [numberSensePrimesFactorsCompetency],
   createSession(grade, seed) {
-    const session = createNumberSensePrimesFactorsSession(grade as 1 | 2 | 3 | 4 | 5, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => {
-        if (q.kind === "common-multiple") {
-          const match = q.prompt.match(/of (\d+) and (\d+)/);
-          const equation = match ? `LCM(${match[1]}, ${match[2]})` : q.prompt;
-          return {
-            raw: q,
-            id: q.id,
-            grade: q.grade,
-            presentation: { kind: "equation", equation },
-            correctAnswer: q.numericAnswer!,
-          };
-        }
-        return {
-          raw: q,
-          id: q.id,
-          grade: q.grade,
-          presentation: { kind: "choice", prompt: q.prompt, options: q.options! },
-          correctAnswer: q.correctOptionId!,
-        };
-      }),
-    };
+    return normalizeSession(
+      "number-sense-primes-factors",
+      createNumberSensePrimesFactorsSession(grade as 1 | 2 | 3 | 4 | 5, seed),
+    );
   },
   createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
     createNumberSensePrimesFactorsMasterySignal(
@@ -772,29 +595,10 @@ const numberSenseSquaresExercise: ExerciseDefinition = {
   competency: numberSenseSquaresCompetency,
   competencies: [numberSenseSquaresCompetency],
   createSession(grade, seed) {
-    const session = createNumberSenseSquaresSession(grade as 1 | 2 | 3 | 4 | 5, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => {
-        if (q.kind === "recall") {
-          const n = Math.sqrt(q.numericAnswer!);
-          return {
-            raw: q,
-            id: q.id,
-            grade: q.grade,
-            presentation: { kind: "equation", equation: `${n} × ${n}` },
-            correctAnswer: q.numericAnswer!,
-          };
-        }
-        return {
-          raw: q,
-          id: q.id,
-          grade: q.grade,
-          presentation: { kind: "choice", prompt: q.prompt, options: q.options! },
-          correctAnswer: q.correctOptionId!,
-        };
-      }),
-    };
+    return normalizeSession(
+      "number-sense-squares",
+      createNumberSenseSquaresSession(grade as 1 | 2 | 3 | 4 | 5, seed),
+    );
   },
   createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
     createNumberSenseSquaresMasterySignal(
@@ -814,17 +618,10 @@ const numberSenseRomanNumeralsExercise: ExerciseDefinition = {
   competency: numberSenseRomanNumeralsCompetency,
   competencies: [numberSenseRomanNumeralsCompetency],
   createSession(grade, seed) {
-    const session = createNumberSenseRomanNumeralsSession(grade as 1 | 2 | 3 | 4 | 5, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => ({
-        raw: q,
-        id: q.id,
-        grade: q.grade,
-        presentation: { kind: "choice", prompt: q.prompt, options: q.options },
-        correctAnswer: q.correctOptionId,
-      })),
-    };
+    return normalizeSession(
+      "number-sense-roman-numerals",
+      createNumberSenseRomanNumeralsSession(grade as 1 | 2 | 3 | 4 | 5, seed),
+    );
   },
   createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
     createNumberSenseRomanNumeralsMasterySignal(
@@ -844,17 +641,10 @@ const placeValueUnderstandingExercise: ExerciseDefinition = {
   competency: placeValueUnderstandingCompetency,
   competencies: [placeValueUnderstandingCompetency],
   createSession(grade, seed) {
-    const session = createPlaceValueUnderstandingSession(grade as 1 | 2 | 3 | 4 | 5, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => ({
-        raw: q,
-        id: q.id,
-        grade: q.grade,
-        presentation: { kind: "choice", prompt: q.prompt, options: q.options },
-        correctAnswer: q.correctOptionId,
-      })),
-    };
+    return normalizeSession(
+      "place-value-understanding",
+      createPlaceValueUnderstandingSession(grade as 1 | 2 | 3 | 4 | 5, seed),
+    );
   },
   createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
     createPlaceValueUnderstandingMasterySignal(
@@ -874,17 +664,10 @@ const placeValuePowersOfTenExercise: ExerciseDefinition = {
   competency: placeValuePowersOfTenCompetency,
   competencies: [placeValuePowersOfTenCompetency],
   createSession(grade, seed) {
-    const session = createPlaceValuePowersOfTenSession(grade as 1 | 2 | 3 | 4 | 5, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => ({
-        raw: q,
-        id: q.id,
-        grade: q.grade,
-        presentation: { kind: "equation", equation: q.equation },
-        correctAnswer: q.correctAnswer,
-      })),
-    };
+    return normalizeSession(
+      "place-value-powers-of-ten",
+      createPlaceValuePowersOfTenSession(grade as 1 | 2 | 3 | 4 | 5, seed),
+    );
   },
   createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
     createPlaceValuePowersOfTenMasterySignal(
@@ -904,17 +687,10 @@ const placeValueRoundingExercise: ExerciseDefinition = {
   competency: placeValueRoundingCompetency,
   competencies: [placeValueRoundingCompetency],
   createSession(grade, seed) {
-    const session = createPlaceValueRoundingSession(grade as 1 | 2 | 3 | 4 | 5, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => ({
-        raw: q,
-        id: q.id,
-        grade: q.grade,
-        presentation: { kind: "choice", prompt: q.prompt, options: q.options },
-        correctAnswer: q.correctOptionId,
-      })),
-    };
+    return normalizeSession(
+      "place-value-rounding",
+      createPlaceValueRoundingSession(grade as 1 | 2 | 3 | 4 | 5, seed),
+    );
   },
   createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
     createPlaceValueRoundingMasterySignal(
@@ -934,17 +710,10 @@ const placeValueMultiplyDivideTenExercise: ExerciseDefinition = {
   competency: placeValueMultiplyDivideTenCompetency,
   competencies: [placeValueMultiplyDivideTenCompetency],
   createSession(grade, seed) {
-    const session = createPlaceValueMultiplyDivideTenSession(grade as 1 | 2 | 3 | 4 | 5, seed);
-    return {
-      grade: session.grade,
-      questions: session.questions.map((q) => ({
-        raw: q,
-        id: q.id,
-        grade: q.grade,
-        presentation: { kind: "equation", equation: q.equation },
-        correctAnswer: q.correctAnswer,
-      })),
-    };
+    return normalizeSession(
+      "place-value-multiply-divide-ten",
+      createPlaceValueMultiplyDivideTenSession(grade as 1 | 2 | 3 | 4 | 5, seed),
+    );
   },
   createMasterySignal: (raw, correct, timeMs, timestamp, endReason) =>
     createPlaceValueMultiplyDivideTenMasterySignal(

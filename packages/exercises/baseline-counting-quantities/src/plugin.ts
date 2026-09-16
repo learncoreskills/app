@@ -1,4 +1,4 @@
-import type { MasterySignal, Plugin } from "@learncoreskills/plugin-engine";
+import type { MasterySignal, Plugin, QuestionPresentationResult } from "@learncoreskills/plugin-engine";
 
 import { generateCountingQuantitiesQuestion } from "./generate.js";
 import { createRng } from "./rng.js";
@@ -72,5 +72,31 @@ export const baselineCountingQuantitiesPlugin: Plugin<CountingQuantitiesQuestion
       case "compare-groups":
         return { correct: answer === question.correctOptionId };
     }
+  },
+  toPresentation(question): QuestionPresentationResult {
+    if (question.kind === "counting" || question.kind === "subitizing") {
+      return {
+        presentation: { kind: "equation", equation: question.emoji.repeat(question.count) },
+        correctAnswer: question.correctAnswer,
+      };
+    }
+    if (question.kind === "digit") {
+      return {
+        presentation: {
+          kind: "choice",
+          prompt: `${question.emoji.repeat(question.count)} — which number is this?`,
+          options: question.options,
+        },
+        correctAnswer: question.correctOptionId,
+      };
+    }
+    return {
+      presentation: {
+        kind: "choice",
+        prompt: `${question.leftEmoji.repeat(question.leftCount)}   vs   ${question.rightEmoji.repeat(question.rightCount)} — which side has more?`,
+        options: question.options,
+      },
+      correctAnswer: question.correctOptionId,
+    };
   },
 };

@@ -1,4 +1,4 @@
-import type { MasterySignal, Plugin } from "@learncoreskills/plugin-engine";
+import type { MasterySignal, Plugin, QuestionPresentationResult } from "@learncoreskills/plugin-engine";
 
 import { generateNegativeNumbersQuestion } from "./generate.js";
 import { createRng } from "./rng.js";
@@ -54,5 +54,21 @@ export const numberSenseNegativeNumbersPlugin: Plugin<NegativeNumbersQuestion, n
       return { correct: answer === question.correctOptionId };
     }
     return { correct: answer === question.numericAnswer };
+  },
+  toPresentation(question): QuestionPresentationResult {
+    if (question.kind === "compare") {
+      return {
+        presentation: { kind: "choice", prompt: question.prompt, options: question.options! },
+        correctAnswer: question.correctOptionId!,
+      };
+    }
+    // "position": always reframed as "{n} + 1 = ?" — mathematically valid regardless of whether
+    // the underlying question was originally phrased as "after" or "before", since n is derived
+    // from the real numericAnswer.
+    const n = question.numericAnswer! - 1;
+    return {
+      presentation: { kind: "equation", equation: `${n} + 1` },
+      correctAnswer: question.numericAnswer!,
+    };
   },
 };

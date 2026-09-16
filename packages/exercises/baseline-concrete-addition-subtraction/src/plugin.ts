@@ -1,4 +1,4 @@
-import type { MasterySignal, Plugin } from "@learncoreskills/plugin-engine";
+import type { MasterySignal, Plugin, QuestionPresentationResult } from "@learncoreskills/plugin-engine";
 
 import { generateConcreteArithmeticQuestion } from "./generate.js";
 import { createRng } from "./rng.js";
@@ -51,5 +51,14 @@ export const baselineConcreteAdditionSubtractionPlugin: Plugin<ConcreteArithmeti
   },
   validateAnswer(question, answer) {
     return { correct: answer === question.correctAnswer };
+  },
+  toPresentation(question): QuestionPresentationResult {
+    return {
+      presentation: {
+        kind: "equation",
+        equation: `${question.emoji.repeat(question.leftCount)} ${question.operator} ${question.emoji.repeat(question.rightCount)}`,
+      },
+      correctAnswer: question.correctAnswer,
+    };
   },
 };

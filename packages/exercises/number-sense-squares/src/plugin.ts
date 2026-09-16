@@ -1,4 +1,4 @@
-import type { MasterySignal, Plugin } from "@learncoreskills/plugin-engine";
+import type { MasterySignal, Plugin, QuestionPresentationResult } from "@learncoreskills/plugin-engine";
 
 import { generateSquaresQuestion } from "./generate.js";
 import { createRng } from "./rng.js";
@@ -56,5 +56,18 @@ export const numberSenseSquaresPlugin: Plugin<SquaresQuestion, number | string> 
       case "recognize":
         return { correct: answer === question.correctOptionId };
     }
+  },
+  toPresentation(question): QuestionPresentationResult {
+    if (question.kind === "recall") {
+      const n = Math.sqrt(question.numericAnswer!);
+      return {
+        presentation: { kind: "equation", equation: `${n} × ${n}` },
+        correctAnswer: question.numericAnswer!,
+      };
+    }
+    return {
+      presentation: { kind: "choice", prompt: question.prompt, options: question.options! },
+      correctAnswer: question.correctOptionId!,
+    };
   },
 };

@@ -1,4 +1,4 @@
-import type { MasterySignal, Plugin } from "@learncoreskills/plugin-engine";
+import type { MasterySignal, Plugin, QuestionPresentationResult } from "@learncoreskills/plugin-engine";
 
 import { generateMultiplyDivideTenQuestion } from "./generate.js";
 import { createRng } from "./rng.js";
@@ -51,5 +51,11 @@ export const placeValueMultiplyDivideTenPlugin: Plugin<MultiplyDivideTenQuestion
   },
   validateAnswer(question, answer) {
     return { correct: answer === question.correctAnswer };
+  },
+  toPresentation(question): QuestionPresentationResult {
+    return {
+      presentation: { kind: "equation", equation: question.equation },
+      correctAnswer: question.correctAnswer,
+    };
   },
 };

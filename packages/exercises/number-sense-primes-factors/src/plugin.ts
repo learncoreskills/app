@@ -1,4 +1,4 @@
-import type { MasterySignal, Plugin } from "@learncoreskills/plugin-engine";
+import type { MasterySignal, Plugin, QuestionPresentationResult } from "@learncoreskills/plugin-engine";
 
 import { generatePrimesFactorsQuestion } from "./generate.js";
 import { createRng } from "./rng.js";
@@ -57,5 +57,19 @@ export const numberSensePrimesFactorsPlugin: Plugin<PrimesFactorsQuestion, numbe
       return { correct: answer === question.numericAnswer };
     }
     return { correct: answer === question.correctOptionId };
+  },
+  toPresentation(question): QuestionPresentationResult {
+    if (question.kind === "common-multiple") {
+      const match = question.prompt.match(/of (\d+) and (\d+)/);
+      const equation = match ? `LCM(${match[1]}, ${match[2]})` : question.prompt;
+      return {
+        presentation: { kind: "equation", equation },
+        correctAnswer: question.numericAnswer!,
+      };
+    }
+    return {
+      presentation: { kind: "choice", prompt: question.prompt, options: question.options! },
+      correctAnswer: question.correctOptionId!,
+    };
   },
 };

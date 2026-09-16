@@ -1,4 +1,4 @@
-import type { MasterySignal, Plugin } from "@learncoreskills/plugin-engine";
+import type { MasterySignal, Plugin, QuestionPresentationResult } from "@learncoreskills/plugin-engine";
 
 import { generateCalendarTimeBasicsQuestion } from "./generate.js";
 import { createRng } from "./rng.js";
@@ -52,5 +52,11 @@ export const baselineCalendarTimeBasicsPlugin: Plugin<CalendarTimeBasicsQuestion
   },
   validateAnswer(question, answer) {
     return { correct: answer === question.correctOptionId };
+  },
+  toPresentation(question): QuestionPresentationResult {
+    return {
+      presentation: { kind: "choice", prompt: question.prompt, options: question.options },
+      correctAnswer: question.correctOptionId,
+    };
   },
 };

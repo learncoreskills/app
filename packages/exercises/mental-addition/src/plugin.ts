@@ -1,4 +1,4 @@
-import type { MasterySignal, Plugin } from "@learncoreskills/plugin-engine";
+import type { MasterySignal, Plugin, QuestionPresentationResult } from "@learncoreskills/plugin-engine";
 
 import { generateAdditionQuestion } from "./generate.js";
 import { createRng } from "./rng.js";
@@ -51,5 +51,11 @@ export const mentalAdditionPlugin: Plugin<AdditionQuestion, number> = {
   },
   validateAnswer(question, answer) {
     return { correct: answer === question.correctSum };
+  },
+  toPresentation(question): QuestionPresentationResult {
+    return {
+      presentation: { kind: "equation", equation: `${question.operandA} + ${question.operandB}` },
+      correctAnswer: question.correctSum,
+    };
   },
 };

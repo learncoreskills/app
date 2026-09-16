@@ -1,4 +1,4 @@
-import type { MasterySignal, Plugin } from "@learncoreskills/plugin-engine";
+import type { MasterySignal, Plugin, QuestionPresentationResult } from "@learncoreskills/plugin-engine";
 
 import { generateMultiplicationQuestion } from "./generate.js";
 import { createRng } from "./rng.js";
@@ -51,5 +51,11 @@ export const mentalMultiplicationPlugin: Plugin<MultiplicationQuestion, number> 
   },
   validateAnswer(question, answer) {
     return { correct: answer === question.correctProduct };
+  },
+  toPresentation(question): QuestionPresentationResult {
+    return {
+      presentation: { kind: "equation", equation: `${question.factorA} × ${question.factorB}` },
+      correctAnswer: question.correctProduct,
+    };
   },
 };

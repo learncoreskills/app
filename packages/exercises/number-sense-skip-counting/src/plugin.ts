@@ -1,4 +1,4 @@
-import type { MasterySignal, Plugin } from "@learncoreskills/plugin-engine";
+import type { MasterySignal, Plugin, QuestionPresentationResult } from "@learncoreskills/plugin-engine";
 
 import { generateSkipCountingQuestion } from "./generate.js";
 import { createRng } from "./rng.js";
@@ -51,5 +51,14 @@ export const numberSenseSkipCountingPlugin: Plugin<SkipCountingQuestion, number>
   },
   validateAnswer(question, answer) {
     return { correct: answer === question.correctAnswer };
+  },
+  toPresentation(question): QuestionPresentationResult {
+    return {
+      presentation: {
+        kind: "equation",
+        equation: `${question.sequence[0]}, ${question.sequence[1]}, ${question.sequence[2]}`,
+      },
+      correctAnswer: question.correctAnswer,
+    };
   },
 };

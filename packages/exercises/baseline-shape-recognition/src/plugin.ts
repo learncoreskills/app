@@ -1,4 +1,4 @@
-import type { MasterySignal, Plugin } from "@learncoreskills/plugin-engine";
+import type { MasterySignal, Plugin, QuestionPresentationResult } from "@learncoreskills/plugin-engine";
 
 import { generateShapeRecognitionQuestion } from "./generate.js";
 import { createRng } from "./rng.js";
@@ -51,5 +51,15 @@ export const baselineShapeRecognitionPlugin: Plugin<ShapeRecognitionQuestion, st
   },
   validateAnswer(question, answer) {
     return { correct: answer === question.correctOptionId };
+  },
+  toPresentation(question): QuestionPresentationResult {
+    return {
+      presentation: {
+        kind: "choice",
+        prompt: `${question.emoji} — what shape is this?`,
+        options: question.options,
+      },
+      correctAnswer: question.correctOptionId,
+    };
   },
 };

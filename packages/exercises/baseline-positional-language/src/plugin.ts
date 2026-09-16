@@ -1,4 +1,4 @@
-import type { MasterySignal, Plugin } from "@learncoreskills/plugin-engine";
+import type { MasterySignal, Plugin, QuestionPresentationResult } from "@learncoreskills/plugin-engine";
 
 import { generatePositionalLanguageQuestion } from "./generate.js";
 import { createRng } from "./rng.js";
@@ -51,5 +51,15 @@ export const baselinePositionalLanguagePlugin: Plugin<PositionalLanguageQuestion
   },
   validateAnswer(question, answer) {
     return { correct: answer === question.correctOptionId };
+  },
+  toPresentation(question): QuestionPresentationResult {
+    return {
+      presentation: {
+        kind: "choice",
+        prompt: `${question.scene}\nWhere is ${question.subjectLabel}?`,
+        options: question.options,
+      },
+      correctAnswer: question.correctOptionId,
+    };
   },
 };
