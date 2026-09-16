@@ -39,6 +39,14 @@ export interface Competency {
    */
   prerequisiteIds: string[];
   /**
+   * The `skillsFrameworkSkillsByDomain[domainKey][tier][index]` bullet this competency represents,
+   * as `` `${domainKey}.${tier}.${index}` `` (025-subject-syllabus-pages amendment, FR-004/SC-002
+   * parity for Mathematics). Omitted means this competency has no single matching framework bullet
+   * (rare — every current Mathematics competency has one, some by best-effort match where the
+   * framework only describes the skill at a coarser grain).
+   */
+  frameworkSkillId?: string;
+  /**
    * The activities and/or prerequisite competencies that feed this competency's Competency Grade
    * Score (024-syllabus-competency-score FR-006/FR-007). Omitted/empty means no evaluable score
    * ("not-evaluable" — never invented, never an error).

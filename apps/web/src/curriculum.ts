@@ -22,6 +22,9 @@ export const mentalAdditionCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: 1,
   gradeCount: 5,
+  /** Best-effort match: the framework has no separate mental-fluency bullet per operation at G1,
+   *  only "Adds and subtracts within 20." (index 7) — closest single bullet, not an exact 1:1. */
+  frameworkSkillId: "mathematics.G1.7",
   prerequisiteIds: ["math.addition.baseline-concrete"],
   scoreInputs: [
     { kind: "activity", id: "math.addition.mental" },
@@ -40,6 +43,9 @@ export const mentalSubtractionCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: 1,
   gradeCount: 5,
+  /** Best-effort match: closest single G1 bullet describing subtraction as a concept, since the
+   *  framework has no separate mental-fluency bullet per operation at G1 — not an exact 1:1. */
+  frameworkSkillId: "mathematics.G1.8",
   prerequisiteIds: ["math.addition.mental", "math.addition.baseline-concrete"],
   scoreInputs: [
     { kind: "activity", id: "math.subtraction.mental" },
@@ -55,6 +61,9 @@ export const mentalMultiplicationCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: 1,
   gradeCount: 5,
+  /** Best-effort match: closest single G1 bullet describing multiplication as a concept, since the
+   *  framework has no separate mental-fluency bullet per operation at G1 — not an exact 1:1. */
+  frameworkSkillId: "mathematics.G1.9",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.multiplication.mental" }],
 };
@@ -67,6 +76,10 @@ export const mentalDivisionCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: 1,
   gradeCount: 5,
+  /** Best-effort match: closest single G1 bullet describing division as a concept (sharing
+   *  equally), since the framework has no separate mental-fluency bullet per operation — not an
+   *  exact 1:1. */
+  frameworkSkillId: "mathematics.G1.10",
   prerequisiteIds: ["math.multiplication.mental"],
   scoreInputs: [
     { kind: "activity", id: "math.division.mental" },
@@ -86,6 +99,7 @@ export const baselineCountingCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: "P",
   gradeCount: 1,
+  frameworkSkillId: "mathematics.P.0",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.number-sense.baseline-counting" }],
 };
@@ -97,6 +111,7 @@ export const baselineSubitizingCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: "P",
   gradeCount: 1,
+  frameworkSkillId: "mathematics.P.1",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.number-sense.baseline-subitizing" }],
 };
@@ -108,6 +123,7 @@ export const baselineDigitsCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: "P",
   gradeCount: 1,
+  frameworkSkillId: "mathematics.P.3",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.number-sense.baseline-digits" }],
 };
@@ -119,6 +135,7 @@ export const baselineCompareGroupsCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: "P",
   gradeCount: 1,
+  frameworkSkillId: "mathematics.P.2",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.comparing-ordering.baseline-groups" }],
 };
@@ -130,6 +147,7 @@ export const baselineConcreteArithmeticCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: "P",
   gradeCount: 1,
+  frameworkSkillId: "mathematics.P.4",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.addition.baseline-concrete" }],
 };
@@ -141,6 +159,7 @@ export const baselineDirectComparisonCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: "P",
   gradeCount: 1,
+  frameworkSkillId: "mathematics.P.5",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.measurement.baseline-comparison" }],
 };
@@ -152,6 +171,7 @@ export const baselineDayOrderCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: "P",
   gradeCount: 1,
+  frameworkSkillId: "mathematics.P.6",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.time.baseline-day-order" }],
 };
@@ -163,6 +183,7 @@ export const baselineDaysOfWeekCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: "P",
   gradeCount: 1,
+  frameworkSkillId: "mathematics.P.7",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.time.baseline-days-of-week" }],
 };
@@ -174,6 +195,7 @@ export const baselineShapesCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: "P",
   gradeCount: 1,
+  frameworkSkillId: "mathematics.P.8",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.geometry.baseline-shapes" }],
 };
@@ -185,6 +207,7 @@ export const baselinePositionCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: "P",
   gradeCount: 1,
+  frameworkSkillId: "mathematics.P.9",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.geometry.baseline-position" }],
 };
@@ -205,6 +228,7 @@ export const numberSenseCountingRangeCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: 1,
   gradeCount: 4,
+  frameworkSkillId: "mathematics.G1.0",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.number-sense.counting-range" }],
 };
@@ -216,6 +240,7 @@ export const numberSenseSkipCountingCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: 1,
   gradeCount: 5,
+  frameworkSkillId: "mathematics.G1.2",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.number-sense.skip-counting" }],
 };
@@ -227,6 +252,7 @@ export const numberSenseOddEvenCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: 1,
   gradeCount: 5,
+  frameworkSkillId: "mathematics.G1.3",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.number-sense.odd-even" }],
 };
@@ -238,6 +264,7 @@ export const numberSenseOrdinalsCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: 1,
   gradeCount: 5,
+  frameworkSkillId: "mathematics.G1.4",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.number-sense.ordinals" }],
 };
@@ -249,6 +276,7 @@ export const numberSenseNegativeNumbersCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: 4,
   gradeCount: 5,
+  frameworkSkillId: "mathematics.G4.1",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.number-sense.negative-numbers" }],
 };
@@ -260,6 +288,7 @@ export const numberSensePrimesFactorsCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: 5,
   gradeCount: 5,
+  frameworkSkillId: "mathematics.G5.0",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.number-sense.primes-factors" }],
 };
@@ -271,6 +300,7 @@ export const numberSenseSquaresCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: 5,
   gradeCount: 5,
+  frameworkSkillId: "mathematics.G5.2",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.number-sense.squares" }],
 };
@@ -282,6 +312,7 @@ export const numberSenseRomanNumeralsCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: 5,
   gradeCount: 5,
+  frameworkSkillId: "mathematics.G5.3",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.number-sense.roman-numerals" }],
 };
@@ -299,6 +330,7 @@ export const placeValueUnderstandingCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: 1,
   gradeCount: 5,
+  frameworkSkillId: "mathematics.G1.5",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.place-value.understanding" }],
 };
@@ -310,6 +342,7 @@ export const placeValuePowersOfTenCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: 3,
   gradeCount: 5,
+  frameworkSkillId: "mathematics.G3.1",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.place-value.powers-of-ten" }],
 };
@@ -321,6 +354,7 @@ export const placeValueRoundingCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: 4,
   gradeCount: 5,
+  frameworkSkillId: "mathematics.G4.3",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.place-value.rounding" }],
 };
@@ -332,6 +366,7 @@ export const placeValueMultiplyDivideTenCompetency: Competency = {
   subjectId: "mathematics",
   targetGrade: 5,
   gradeCount: 5,
+  frameworkSkillId: "mathematics.G5.6",
   prerequisiteIds: [],
   scoreInputs: [{ kind: "activity", id: "math.place-value.multiply-divide-ten" }],
 };

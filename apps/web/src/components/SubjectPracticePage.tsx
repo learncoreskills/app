@@ -15,7 +15,7 @@ import {
   type SyllabusRow,
 } from "../subjectSyllabus.js";
 import { readMasterySignals } from "../storage/masterySignals.js";
-import { buildSyllabusGrade, toSyllabusRows } from "../syllabus.js";
+import { buildMathematicsSyllabusGrade } from "../syllabus.js";
 import { GradePicker } from "./GradePicker.js";
 import { PracticeSession } from "./PracticeSession.js";
 import { SyllabusView } from "./SyllabusView.js";
@@ -30,12 +30,15 @@ type Screen =
 const GRADE_ORDER: Grade[] = ["P", 1, 2, 3, 4, 5];
 
 /** Every grade with at least one item for this subject, in browsing order — for Mathematics,
- *  every grade appearing in allCompetencies (024-syllabus-competency-score FR-002/FR-010); for a
- *  reference-only domain, every tier with at least one skillsFrameworkSkillsByDomain entry
- *  (025-subject-syllabus-pages FR-002). */
+ *  every tier with at least one skillsFrameworkSkillsByDomain entry, same as every other subject
+ *  (025-subject-syllabus-pages amendment: Mathematics's grade list now matches the full framework
+ *  reference, not just grades with a tracked Competency, so e.g. Grade 2 is reachable again); for
+ *  a reference-only domain, unchanged (025-subject-syllabus-pages FR-002). */
 function availableGradesFor(pageSource: ReturnType<typeof resolveSubjectPage>): Grade[] {
   if (pageSource.kind === "tracked") {
-    return GRADE_ORDER.filter((g) => allCompetencies.some((c) => c.targetGrade === g));
+    return GRADE_ORDER.filter(
+      (g) => (skillsFrameworkSkillsByDomain["mathematics"]?.[GRADE_TIER[g]]?.length ?? 0) > 0,
+    );
   }
   if (pageSource.kind === "reference") {
     return GRADE_ORDER.filter(
@@ -54,7 +57,11 @@ function availableGradesFor(pageSource: ReturnType<typeof resolveSubjectPage>): 
  *  returning to the syllabus at its original grade when a session started there completes.
  *  025-subject-syllabus-pages: every skills-framework domain (not only Mathematics) resolves to a
  *  page here — non-Mathematics domains get a static, always-"Coming soon" Syllabus tab and a
- *  "coming soon" Practice tab placeholder in place of the grade/activity picker (FR-001/FR-009). */
+ *  "coming soon" Practice tab placeholder in place of the grade/activity picker (FR-001/FR-009).
+ *  025-subject-syllabus-pages (amendment): Mathematics's Syllabus tab now also shows the full
+ *  curriculum-framework reference list per grade (parity with every other subject, FR-004/SC-002),
+ *  substituting real Passed/Not-yet status and activity chips only where a tracked Competency
+ *  actually backs that framework bullet (buildMathematicsSyllabusGrade). */
 export function SubjectPracticePage() {
   const { subjectId } = useParams<{ subjectId: string }>();
   const { activeChildId } = useProfiles();
@@ -110,12 +117,14 @@ export function SubjectPracticePage() {
   if (screen.name === "syllabus") {
     if (pageSource.kind === "tracked") {
       const signals = readMasterySignals(activeChildId);
-      const { entries } = buildSyllabusGrade(signals, allCompetencies, screen.grade);
-      rows = toSyllabusRows(entries, (exercise) => selectActivity(exercise, screen.grade));
-      passedTotal = {
-        passed: entries.filter((e) => e.passStatus === "passed").length,
-        total: entries.length,
-      };
+      const built = buildMathematicsSyllabusGrade(
+        signals,
+        allCompetencies,
+        GRADE_TIER[screen.grade],
+        (exercise) => selectActivity(exercise, screen.grade),
+      );
+      rows = built.rows;
+      passedTotal = built.passedTotal;
     } else if (pageSource.kind === "reference") {
       rows = buildReferenceSyllabusGrade(pageSource.domain.domainKey, GRADE_TIER[screen.grade]);
     }

@@ -119,7 +119,9 @@ describe("SubjectPracticePage", () => {
 
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
 
-      expect(screen.getByText("Addition", { selector: ".syllabus-entry-label" })).toBeInTheDocument();
+      expect(
+        screen.getByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" }),
+      ).toBeInTheDocument();
     });
 
     it("opens the syllabus at the lowest available grade when schoolGrade is null (Edge Cases, FR-003)", async () => {
@@ -131,7 +133,9 @@ describe("SubjectPracticePage", () => {
 
       // The lowest available grade in curriculum.ts is "P" (baseline tier).
       expect(
-        screen.getByText("Shape Recognition", { selector: ".syllabus-entry-label" }),
+        screen.getByText("Names circle, square, triangle, rectangle.", {
+          selector: ".syllabus-entry-label",
+        }),
       ).toBeInTheDocument();
     });
 
@@ -142,15 +146,19 @@ describe("SubjectPracticePage", () => {
       renderAt("/subjects/mathematics");
 
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
-      expect(screen.getByText("Addition", { selector: ".syllabus-entry-label" })).toBeInTheDocument();
+      expect(
+        screen.getByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" }),
+      ).toBeInTheDocument();
 
       await user.click(screen.getByRole("button", { name: /Next grade/ }));
       expect(
-        screen.queryByText("Addition", { selector: ".syllabus-entry-label" }),
+        screen.queryByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" }),
       ).not.toBeInTheDocument();
 
       await user.click(screen.getByRole("button", { name: /Previous grade/ }));
-      expect(screen.getByText("Addition", { selector: ".syllabus-entry-label" })).toBeInTheDocument();
+      expect(
+        screen.getByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" }),
+      ).toBeInTheDocument();
 
       expect(
         listChildProfiles(window.localStorage).find((c) => c.id === child.id)?.currentGrade,
@@ -182,7 +190,9 @@ describe("SubjectPracticePage", () => {
 
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
       expect(
-        screen.getByText("Addition", { selector: ".syllabus-entry-label" }).closest(".syllabus-entry"),
+        screen
+          .getByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" })
+          .closest(".syllabus-entry"),
       ).toHaveTextContent("Not yet");
 
       // Two 10-question sessions (20 correct answers total) cross FAST_PASS_ATTEMPTS at 100%,
@@ -197,7 +207,9 @@ describe("SubjectPracticePage", () => {
       }
 
       expect(
-        screen.getByText("Addition", { selector: ".syllabus-entry-label" }).closest(".syllabus-entry"),
+        screen
+          .getByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" })
+          .closest(".syllabus-entry"),
       ).toHaveTextContent("Passed");
     }, 30000);
   });

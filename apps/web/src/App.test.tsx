@@ -61,7 +61,7 @@ describe("App", () => {
     await user.click(screen.getByRole("button", { name: "Syllabus" }));
     await user.click(screen.getByRole("button", { name: /Next grade/ }));
     const additionRowBefore = screen
-      .getByText("Addition", { selector: ".syllabus-entry-label" })
+      .getByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" })
       .closest<HTMLElement>(".syllabus-entry")!;
     expect(within(additionRowBefore).getByText("Not yet")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Practice" }));
@@ -104,7 +104,7 @@ describe("App", () => {
     await user.click(screen.getByRole("button", { name: "Syllabus" }));
     await user.click(screen.getByRole("button", { name: /Next grade/ }));
     const additionRowAfter = screen
-      .getByText("Addition", { selector: ".syllabus-entry-label" })
+      .getByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" })
       .closest<HTMLElement>(".syllabus-entry")!;
     expect(within(additionRowAfter).getByText("Passed")).toBeInTheDocument();
   }, 30000);

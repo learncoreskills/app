@@ -3,20 +3,10 @@ import { computeGradeMastery } from "@learncoreskills/mastery-engine";
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
 import type { ExerciseDefinition } from "./exercises.js";
-import { skillLabelFor } from "./report/skillTable.js";
+import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "./skillsFrameworkSkills.js";
 import { activitiesForRow, type SyllabusRow } from "./subjectSyllabus.js";
 
 export type PassStatus = "passed" | "not-yet";
-
-export interface SyllabusEntry {
-  competency: Competency;
-  passStatus: PassStatus;
-}
-
-export interface SyllabusGrade {
-  grade: "P" | 1 | 2 | 3 | 4 | 5;
-  entries: SyllabusEntry[];
-}
 
 /**
  * "Passed" iff computeGradeMastery reports mastered at ANY of the competency's internal grades
@@ -34,43 +24,57 @@ function isPassed(signals: MasterySignal[], competency: Competency): boolean {
 }
 
 /**
- * Projects every competency whose `targetGrade` matches `grade` into a syllabus listing with a
- * live Passed/Not-yet status (024-syllabus-competency-score FR-001/FR-010) — pure, no hardcoded
- * per-grade list.
+ * Every syllabus row for Mathematics at `tier`, merging the full curriculum-framework reference
+ * list (for item-count parity with every other subject, 025-subject-syllabus-pages amendment
+ * FR-004/SC-002 — this is what makes Grade 2 and the rest of Grade 4 reappear) with real
+ * tracked-competency status/chips wherever a competency's `frameworkSkillId` names that grade's
+ * bullet. A framework bullet with no matching tracked competency renders as a "Reference" row,
+ * identical in kind to a non-Mathematics row — never a fabricated Passed/Not-yet status (spec
+ * FR-013). Row `label` is always the full framework bullet text, matching every other subject.
  */
-export function buildSyllabusGrade(
+export function buildMathematicsSyllabusGrade(
   signals: MasterySignal[],
   allCompetencies: Competency[],
-  grade: "P" | 1 | 2 | 3 | 4 | 5,
-): SyllabusGrade {
-  const entries: SyllabusEntry[] = allCompetencies
-    .filter((competency) => competency.targetGrade === grade)
-    .map((competency) => ({
-      competency,
-      passStatus: isPassed(signals, competency) ? "passed" : "not-yet",
-    }));
-
-  return { grade, entries };
-}
-
-/**
- * Projects Mathematics's `SyllabusEntry[]` into the shared `SyllabusRow[]` shape `SyllabusView`
- * renders (025-subject-syllabus-pages) — same activity-lookup pattern as the reference-domain
- * path (`activitiesForRow`), so both sources feed identical row markup.
- */
-export function toSyllabusRows(
-  entries: SyllabusEntry[],
+  tier: SkillsFrameworkTier,
   onSelectActivity: (exercise: ExerciseDefinition) => void,
-): SyllabusRow[] {
-  return entries.map(({ competency, passStatus }) => {
+): { rows: SyllabusRow[]; passedTotal: { passed: number; total: number } } {
+  const trackedByFrameworkId = new Map(
+    allCompetencies
+      .filter((c) => c.frameworkSkillId !== undefined)
+      .map((c) => [c.frameworkSkillId as string, c]),
+  );
+  const skills = skillsFrameworkSkillsByDomain["mathematics"]?.[tier] ?? [];
+
+  let passed = 0;
+  let total = 0;
+  const rows: SyllabusRow[] = skills.map((label, index) => {
+    const frameworkSkillId = `mathematics.${tier}.${index}`;
+    const competency = trackedByFrameworkId.get(frameworkSkillId);
+    if (competency === undefined) {
+      const activities = activitiesForRow(frameworkSkillId, onSelectActivity);
+      return {
+        id: frameworkSkillId,
+        label,
+        statusLabel: "Reference",
+        statusIcon: null,
+        activities,
+        allowRandom: activities.length > 1,
+      };
+    }
+
+    total += 1;
+    const passStatus: PassStatus = isPassed(signals, competency) ? "passed" : "not-yet";
+    if (passStatus === "passed") passed += 1;
     const activities = activitiesForRow(competency.id, onSelectActivity);
     return {
       id: competency.id,
-      label: skillLabelFor(competency.id),
+      label,
       statusLabel: passStatus === "passed" ? "Passed" : "Not yet",
       statusIcon: passStatus === "passed" ? "✓" : "○",
       activities,
       allowRandom: activities.length > 1,
     };
   });
+
+  return { rows, passedTotal: { passed, total } };
 }
