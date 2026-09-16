@@ -151,10 +151,17 @@ export function loadAllSubjects(index: SubjectsIndex): void {
   }
 }
 
-/** Test-only: resets all in-memory loader state between test cases. */
+/**
+ * Test-only: resets all loaded-subject state between test cases and notifies subscribers so any
+ * derived live view (exerciseRegistry.ts's `exercises`, curriculum.ts's `allCompetencies`) resyncs
+ * to empty. Deliberately does NOT clear `listeners` — those framework-module subscriptions are
+ * registered once, permanently, at module-load time (not per-test), so clearing them here would
+ * silently and permanently disconnect a module's live view from further loader updates for the
+ * rest of the test file/worker.
+ */
 export function resetSubjectLoaderForTests(): void {
   subjectRecords.clear();
-  listeners.clear();
+  notify();
 }
 
 /** Test-only: seeds a subject as already `ready` with the given module, bypassing the HTTP

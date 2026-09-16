@@ -1,6 +1,6 @@
 import type { Competency, Subject } from "@learncoreskills/competency-model";
 
-import { getLoadedSubjectModule } from "../session/subjectLoader.js";
+import { getLoadedSubjectModule, subscribeToSubjectLoader } from "../session/subjectLoader.js";
 
 /** The only subject this feature introduces (FR-013) — mathematics is the sole subject with real
  *  tracked content today. Its own competency/area data lives in the subjects/mathematics repo
@@ -33,25 +33,6 @@ function loadedMathModule(): MathSubjectModuleShape | undefined {
     | undefined;
 }
 
-/**
- * Every competency the currently-loaded subject(s) know about — empty until mathematics finishes
- * loading (subjectLoader.ts), per FR-002. Read as a live getter (Proxy over an empty array) so
- * every existing consumer (`useMastery`, the radar charts, AdvancementReport, TopicMasteryTags,
- * seo/routes.ts) keeps reading `allCompetencies` exactly as before this feature, automatically
- * seeing the populated list once mathematics becomes `ready`.
- */
-export const allCompetencies: Competency[] = new Proxy([] as Competency[], {
-  get(_target, prop, receiver) {
-    return Reflect.get(loadedMathModule()?.competencies ?? [], prop, receiver);
-  },
-  ownKeys() {
-    return Reflect.ownKeys(loadedMathModule()?.competencies ?? []);
-  },
-  getOwnPropertyDescriptor(_target, prop) {
-    return Reflect.getOwnPropertyDescriptor(loadedMathModule()?.competencies ?? [], prop);
-  },
-});
-
 export interface MathematicsArea {
   /** Stable key, also the second segment of a `math.<areaKey>.*` competency id. */
   areaKey: string;
@@ -62,21 +43,35 @@ export interface MathematicsArea {
 }
 
 /**
+ * Every competency the currently-loaded subject(s) know about — empty until mathematics finishes
+ * loading (subjectLoader.ts), per FR-002. A real (non-Proxy) array kept in sync with the loader by
+ * mutation (see exerciseRegistry.ts for why a Proxy-based live view isn't used — it doesn't play
+ * correctly with Array.prototype methods). Every existing consumer (`useMastery`, the radar
+ * charts, AdvancementReport, TopicMasteryTags, seo/routes.ts) keeps reading `allCompetencies`
+ * exactly as before this feature, automatically seeing the populated list once mathematics
+ * becomes `ready`.
+ */
+export const allCompetencies: Competency[] = [];
+
+/**
  * The top-level mathematics areas (012-progression-radar-chart, one radar axis per area),
  * relocated to subjects/mathematics along with the rest of its competency data
- * (029-independent-deployment) — read here as a live view, same pattern as `allCompetencies`.
+ * (029-independent-deployment) — kept in sync the same way as `allCompetencies`.
  */
-export const mathematicsAreas: MathematicsArea[] = new Proxy([] as MathematicsArea[], {
-  get(_target, prop, receiver) {
-    return Reflect.get(loadedMathModule()?.mathematicsAreas ?? [], prop, receiver);
-  },
-  ownKeys() {
-    return Reflect.ownKeys(loadedMathModule()?.mathematicsAreas ?? []);
-  },
-  getOwnPropertyDescriptor(_target, prop) {
-    return Reflect.getOwnPropertyDescriptor(loadedMathModule()?.mathematicsAreas ?? [], prop);
-  },
+export const mathematicsAreas: MathematicsArea[] = [];
+
+subscribeToSubjectLoader(() => {
+  syncCurriculumFromLoader();
 });
+syncCurriculumFromLoader();
+
+function syncCurriculumFromLoader(): void {
+  const mod = loadedMathModule();
+  allCompetencies.length = 0;
+  allCompetencies.push(...(mod?.competencies ?? []));
+  mathematicsAreas.length = 0;
+  mathematicsAreas.push(...(mod?.mathematicsAreas ?? []));
+}
 
 /**
  * Maps a competency to one of `mathematicsAreas`'s keys — delegates to the loaded mathematics

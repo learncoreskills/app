@@ -1,18 +1,23 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import mathSubjectEntry from "@learncoreskills/subject-math";
-import { createSession as createAdditionSession } from "@learncoreskills/subject-math/packages/mental-addition/src/index.js";
-import { createSession as createMultiplicationSession } from "@learncoreskills/subject-math/packages/mental-multiplication/src/index.js";
-
-import { seedSubjectForTests } from "./subjectLoader.js";
+import { resetSubjectLoaderForTests } from "./subjectLoader.js";
+import {
+  fakeAdditionExercise,
+  fakeMultiplicationExercise,
+  seedFakeMathSubject,
+} from "./test-fixtures/fakeMathSubject.js";
 import { composeMixedSession, type PracticeSessionSelection } from "./mixedSession.js";
 
-beforeAll(async () => {
-  const mod = await mathSubjectEntry();
-  seedSubjectForTests("math", mod);
-});
-
 describe("composeMixedSession", () => {
+  beforeEach(() => {
+    resetSubjectLoaderForTests();
+    seedFakeMathSubject();
+  });
+
+  afterEach(() => {
+    resetSubjectLoaderForTests();
+  });
+
   it("throws when given zero selections", () => {
     expect(() => composeMixedSession([], 1)).toThrow();
   });
@@ -89,16 +94,16 @@ describe("composeMixedSession", () => {
   });
 
   it("with exactly one selection, is behaviorally identical to that exercise's own createSession", () => {
-    const direct = createMultiplicationSession(3, 42);
+    const direct = fakeMultiplicationExercise.createSession(3, 42);
     const mixed = composeMixedSession([{ exerciseKey: "multiplication", grade: 3 }], 42);
 
-    expect(mixed.questions.map((q) => q.raw)).toEqual(direct.questions);
+    expect(mixed.questions.map((q) => q.raw)).toEqual(direct.questions.map((q) => q.raw));
   });
 
   it("with exactly one selection (addition), also matches createSession directly", () => {
-    const direct = createAdditionSession(2, 7);
+    const direct = fakeAdditionExercise.createSession(2, 7);
     const mixed = composeMixedSession([{ exerciseKey: "addition", grade: 2 }], 7);
 
-    expect(mixed.questions.map((q) => q.raw)).toEqual(direct.questions);
+    expect(mixed.questions.map((q) => q.raw)).toEqual(direct.questions.map((q) => q.raw));
   });
 });

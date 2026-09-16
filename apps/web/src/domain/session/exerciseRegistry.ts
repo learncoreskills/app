@@ -1,7 +1,7 @@
 import type { Competency } from "@learncoreskills/competency-model";
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
-import { getLoadedSubjectModule } from "./subjectLoader.js";
+import { getLoadedSubjectModule, subscribeToSubjectLoader } from "./subjectLoader.js";
 
 /** The only subject this feature introduces (FR-013) — mathematics is the sole subject with real
  *  tracked content today, loaded at runtime via subjectLoader.ts instead of statically imported
@@ -96,26 +96,30 @@ function loadedMathExercises(): ExerciseDefinition[] {
 
 /**
  * Every exercise the currently-loaded subject(s) offer — empty until mathematics finishes loading
- * (subjectLoader.ts), per FR-002's "shell renders before any subject fetch resolves." Reading this
- * as a live getter (rather than a snapshot array captured at import time) means every consumer
- * automatically sees the populated list once the subject becomes `ready`, with no consumer needing
- * to change (mixedSession.ts, practiceSession.ts, syllabus.ts, subjectSyllabus.ts, GradePicker,
- * skillTable.ts all keep using `exercises` exactly as before this feature).
+ * (subjectLoader.ts), per FR-002's "shell renders before any subject fetch resolves." This is a
+ * real (non-Proxy) array, kept in sync with the loader by mutation (`syncExercisesFromLoader`,
+ * called from subjectLoader's notify hook) rather than read live on every access — plain mutation
+ * plays correctly with Array.prototype methods (map/filter/some), which a Proxy-based live view
+ * does not reliably (Array.prototype algorithms make assumptions about a target's own backing
+ * store that a get-trap-only Proxy over a *different* backing array can violate). Every existing
+ * consumer (mixedSession.ts, practiceSession.ts, syllabus.ts, subjectSyllabus.ts, GradePicker,
+ * skillTable.ts) keeps using `exercises` exactly as before this feature.
  */
-export const exercises: ExerciseDefinition[] = new Proxy([] as ExerciseDefinition[], {
-  get(_target, prop, receiver) {
-    return Reflect.get(loadedMathExercises(), prop, receiver);
-  },
-  ownKeys() {
-    return Reflect.ownKeys(loadedMathExercises());
-  },
-  getOwnPropertyDescriptor(_target, prop) {
-    return Reflect.getOwnPropertyDescriptor(loadedMathExercises(), prop);
-  },
+export const exercises: ExerciseDefinition[] = [];
+
+subscribeToSubjectLoader(() => {
+  syncExercisesFromLoader();
 });
+syncExercisesFromLoader();
+
+function syncExercisesFromLoader(): void {
+  const latest = loadedMathExercises();
+  exercises.length = 0;
+  exercises.push(...latest);
+}
 
 export function getExerciseByKey(key: string): ExerciseDefinition {
-  const exercise = loadedMathExercises().find((e) => e.key === key);
+  const exercise = exercises.find((e) => e.key === key);
   if (!exercise) throw new Error(`unknown exercise key: ${key}`);
   return exercise;
 }
