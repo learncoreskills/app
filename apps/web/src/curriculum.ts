@@ -5,6 +5,14 @@ export const mathematicsSubject: Subject = {
   nameKey: "subject.mathematics.name",
 };
 
+/** 022-home-subjects-navigation: every subject offered on the home page's subjects list. */
+export const allSubjects: Subject[] = [mathematicsSubject];
+
+/** Hardcoded English display text, same pre-i18n convention as `MathematicsArea.label` below. */
+export const subjectLabels: Record<string, string> = {
+  mathematics: "Mathematics",
+};
+
 /** 017-baseline-mastery-tracking: soft prerequisite on the baseline concrete-arithmetic skill. */
 export const mentalAdditionCompetency: Competency = {
   id: "math.addition.mental",

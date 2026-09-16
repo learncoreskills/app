@@ -8,6 +8,11 @@ beforeEach(() => {
   window.localStorage.clear();
 });
 
+/** Navigates from the home page to the Mathematics subject page, where the activity picker lives (022-home-subjects-navigation). */
+async function goToMathematics(user: ReturnType<typeof userEvent.setup>): Promise<void> {
+  await user.click(screen.getByRole("link", { name: "Mathematics" }));
+}
+
 /** Opens GradePicker's collapsed activity list — a real user must do this before any checkbox is reachable. */
 async function openActivityList(user: ReturnType<typeof userEvent.setup>): Promise<void> {
   await user.click(screen.getByText("Choose activities to practice"));
@@ -48,6 +53,7 @@ describe("App", () => {
     // No topic has been attempted yet — no mastery tag of any kind (spec.md FR-011).
     expect(screen.queryByText(/%|not enough attempts/i)).not.toBeInTheDocument();
 
+    await goToMathematics(user);
     await openActivityList(user);
     await user.click(screen.getByLabelText("➕ Addition"));
     await user.click(screen.getByRole("button", { name: "Start session" }));
@@ -91,6 +97,7 @@ describe("App", () => {
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
     // Build real Grade 1 addition mastery first.
+    await goToMathematics(user);
     await openActivityList(user);
     await user.click(screen.getByLabelText("➕ Addition"));
     await user.click(screen.getByRole("button", { name: "Start session" }));
@@ -122,8 +129,7 @@ describe("App", () => {
     expect(screen.queryByLabelText("answer")).not.toBeInTheDocument();
 
     for (let i = 0; i < 10; i++) {
-      // Scoped to the answer-options group — the page-level "Add child" button (ProfileManager's
-      // form, always rendered) is also a `role: button` and must not be picked up here.
+      // Scoped to the answer-options group so only its buttons are picked up here.
       const optionsGroup = screen.getByRole("group", { name: "answer options" });
       const optionButtons = within(optionsGroup).getAllByRole("button");
       await user.click(optionButtons[0]!);
@@ -161,5 +167,24 @@ describe("App", () => {
 
     await user.click(screen.getByRole("button", { name: "Switch to Alex" }));
     expect(screen.queryByText(/%|not enough attempts/i)).not.toBeInTheDocument();
+  });
+
+  it("shows the subjects list only once a child is active, and navigates to Mathematics's own page (022-home-subjects-navigation)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(screen.queryByRole("link", { name: "Mathematics" })).not.toBeInTheDocument();
+
+    await user.type(screen.getByLabelText("Child's name"), "Alex");
+    await user.click(screen.getByRole("button", { name: "Add child" }));
+    expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument();
+    expect(screen.queryByText("Choose activities to practice")).not.toBeInTheDocument();
+
+    await goToMathematics(user);
+    expect(screen.getByText("Choose activities to practice")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Child's name")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("link", { name: "Back to home" }));
+    expect(screen.getByLabelText("Child's name")).toBeInTheDocument();
   });
 });
