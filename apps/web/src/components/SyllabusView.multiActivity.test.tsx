@@ -1,80 +1,35 @@
-import type { Competency } from "@learncoreskills/competency-model";
-import { createChildProfile } from "@learncoreskills/profiles";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-const sharedCompetency: Competency = {
-  id: "test.shared.competency",
-  nameKey: "test.shared.competency.name",
-  descriptionKey: "test.shared.competency.description",
-  subjectId: "mathematics",
-  targetGrade: 1,
-  gradeCount: 1,
-  prerequisiteIds: [],
-};
-
-const fakeExerciseA = {
-  key: "fake-exercise-a",
-  label: "Fake Activity A",
-  icon: "🅰️",
-  pluginId: "fake-plugin-a",
-  competency: sharedCompetency,
-  competencies: [sharedCompetency],
-  createSession: vi.fn(),
-  createMasterySignal: vi.fn(),
-};
-
-const fakeExerciseB = {
-  key: "fake-exercise-b",
-  label: "Fake Activity B",
-  icon: "🅱️",
-  pluginId: "fake-plugin-b",
-  competency: sharedCompetency,
-  competencies: [sharedCompetency],
-  createSession: vi.fn(),
-  createMasterySignal: vi.fn(),
-};
-
-vi.mock("../exercises.js", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("../exercises.js")>();
-  return {
-    ...actual,
-    exercises: [fakeExerciseA, fakeExerciseB],
-  };
-});
-
-vi.mock("../curriculum.js", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("../curriculum.js")>();
-  return {
-    ...actual,
-    allCompetencies: [sharedCompetency],
-  };
-});
-
-const { SyllabusView } = await import("./SyllabusView.js");
+import type { SyllabusRow } from "../subjectSyllabus.js";
+import { SyllabusView } from "./SyllabusView.js";
 
 const navProps = {
+  gradeLabel: "Grade 1",
   onPrevGrade: vi.fn(),
   onNextGrade: vi.fn(),
   hasPrevGrade: true,
   hasNextGrade: true,
 };
 
-describe("SyllabusView (competency with more than one matching activity)", () => {
-  it("shows every matching activity as its own chip plus a Random chip, and Random invokes one of them", async () => {
-    const child = createChildProfile(window.localStorage, "Alex");
-    const onSelectActivity = vi.fn();
+describe("SyllabusView (row with more than one matching activity)", () => {
+  it("shows every matching activity as its own chip plus a Random chip, and Random invokes onRandomSelect with the row", async () => {
+    const onRandomSelect = vi.fn();
     const user = userEvent.setup();
+    const multiActivityRow: SyllabusRow = {
+      id: "test.shared.competency",
+      label: "Shared Skill",
+      statusLabel: "Not yet",
+      statusIcon: "○",
+      allowRandom: true,
+      activities: [
+        { key: "fake-exercise-a", icon: "🅰️", label: "Fake Activity A", onSelect: vi.fn() },
+        { key: "fake-exercise-b", icon: "🅱️", label: "Fake Activity B", onSelect: vi.fn() },
+      ],
+    };
 
-    render(
-      <SyllabusView
-        childId={child.id}
-        grade={1}
-        onSelectActivity={onSelectActivity}
-        {...navProps}
-      />,
-    );
+    render(<SyllabusView rows={[multiActivityRow]} {...navProps} onRandomSelect={onRandomSelect} />);
 
     expect(screen.getByRole("button", { name: /Fake Activity A/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Fake Activity B/ })).toBeInTheDocument();
@@ -83,9 +38,7 @@ describe("SyllabusView (competency with more than one matching activity)", () =>
 
     await user.click(randomButton);
 
-    expect(onSelectActivity).toHaveBeenCalledTimes(1);
-    const [exercise, grade] = onSelectActivity.mock.calls[0]!;
-    expect(["fake-exercise-a", "fake-exercise-b"]).toContain(exercise.key);
-    expect(grade).toBe(1);
+    expect(onRandomSelect).toHaveBeenCalledTimes(1);
+    expect(onRandomSelect).toHaveBeenCalledWith(multiActivityRow);
   });
 });

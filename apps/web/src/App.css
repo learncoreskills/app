@@ -430,6 +430,14 @@ body {
   box-shadow: 0 4px 0 var(--color-purple-dark);
 }
 
+.practice-tab-coming-soon {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--color-ink-soft);
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
 /* Syllabus view (024-syllabus-competency-score) */
 
 .syllabus-view-header {

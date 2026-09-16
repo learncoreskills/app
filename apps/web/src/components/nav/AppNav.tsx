@@ -2,8 +2,8 @@ import type { ChildProfile } from "@learncoreskills/profiles";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
-import { subjectLabels } from "../../curriculum.js";
 import { useProfiles } from "../../hooks/useProfiles.js";
+import { subjectLabelFor } from "../../subjectSyllabus.js";
 import { LanguageFlagControl } from "./LanguageFlagControl.js";
 import { SwitchKidPanel } from "./SwitchKidPanel.js";
 import { useLanguagePreference } from "./useLanguagePreference.js";
@@ -21,7 +21,7 @@ function useCurrentPage(): { label: string; skin: "playful" | "professional" } {
   if (pathname === "/") return { label: "Home", skin: "playful" };
   if (pathname.startsWith("/subjects/")) {
     const subjectId = pathname.split("/")[2] ?? "";
-    return { label: subjectLabels[subjectId] ?? subjectId, skin: "playful" };
+    return { label: subjectLabelFor(subjectId), skin: "playful" };
   }
   if (pathname.startsWith("/docs")) return { label: "Documentation", skin: "professional" };
   if (pathname.startsWith("/blog")) return { label: "Blog", skin: "professional" };

@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it } from "vitest";
 
+import { skillsFrameworkSkillsByDomain } from "../skillsFrameworkSkills.js";
 import { SubjectPracticePage } from "./SubjectPracticePage.js";
 
 function renderAt(path: string) {
@@ -43,9 +44,9 @@ describe("SubjectPracticePage", () => {
     expect(screen.getByText("home page")).toBeInTheDocument();
   });
 
-  it("redirects to home for an unknown subject id, even with an active child (FR-009)", () => {
+  it("redirects to home for a truly unknown subject id, even with an active child (FR-009)", () => {
     createChildProfile(window.localStorage, "Alex");
-    renderAt("/subjects/science");
+    renderAt("/subjects/not-a-real-subject");
     expect(screen.getByText("home page")).toBeInTheDocument();
   });
 
@@ -53,6 +54,60 @@ describe("SubjectPracticePage", () => {
     createChildProfile(window.localStorage, "Alex");
     renderAt("/subjects/mathematics");
     expect(screen.getByText("Choose activities to practice")).toBeInTheDocument();
+  });
+
+  describe("non-Mathematics reference subject pages (025-subject-syllabus-pages)", () => {
+    it("no longer redirects to home for a reference-only subject id (FR-001)", () => {
+      createChildProfile(window.localStorage, "Alex");
+      renderAt("/subjects/science");
+      expect(screen.queryByText("home page")).not.toBeInTheDocument();
+    });
+
+    it("shows a 'coming soon' placeholder on the Practice tab instead of the grade/activity picker (FR-009)", () => {
+      createChildProfile(window.localStorage, "Alex");
+      renderAt("/subjects/science");
+      expect(
+        screen.getByText("Practice activities for this subject are coming soon."),
+      ).toBeInTheDocument();
+      expect(screen.queryByText("Choose activities to practice")).not.toBeInTheDocument();
+    });
+
+    it("Mathematics's Practice tab is unchanged (still renders the grade/activity picker)", () => {
+      createChildProfile(window.localStorage, "Alex");
+      renderAt("/subjects/mathematics");
+      expect(
+        screen.queryByText("Practice activities for this subject are coming soon."),
+      ).not.toBeInTheDocument();
+      expect(screen.getByText("Choose activities to practice")).toBeInTheDocument();
+    });
+
+    it("the Syllabus tab lists every item skillsFrameworkSkillsByDomain defines for the shown grade, with matching text and count (SC-002)", async () => {
+      createChildProfile(window.localStorage, "Alex");
+      const user = userEvent.setup();
+      renderAt("/subjects/science");
+
+      await user.click(screen.getByRole("button", { name: "Syllabus" }));
+
+      const expectedSkills = skillsFrameworkSkillsByDomain["science"]?.P ?? [];
+      expect(expectedSkills.length).toBeGreaterThan(0);
+      for (const skill of expectedSkills) {
+        expect(screen.getByText(skill, { selector: ".syllabus-entry-label" })).toBeInTheDocument();
+      }
+      expect(screen.getAllByText("Coming soon")).toHaveLength(expectedSkills.length);
+    });
+
+    it("previous/next grade navigation works across available tiers and is disabled at both ends", async () => {
+      createChildProfile(window.localStorage, "Alex");
+      const user = userEvent.setup();
+      renderAt("/subjects/science");
+
+      await user.click(screen.getByRole("button", { name: "Syllabus" }));
+      // Science's lowest defined tier is "P" (Pre-school baseline) - previous should be disabled.
+      expect(screen.getByRole("button", { name: /Previous grade/ })).toBeDisabled();
+
+      await user.click(screen.getByRole("button", { name: /Next grade/ }));
+      expect(screen.getByRole("button", { name: /Previous grade/ })).toBeEnabled();
+    });
   });
 
   describe("syllabus view (024-syllabus-competency-score)", () => {

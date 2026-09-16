@@ -1,56 +1,42 @@
-import { createChildProfile } from "@learncoreskills/profiles";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
+import type { SyllabusRow } from "../subjectSyllabus.js";
 import { SyllabusView } from "./SyllabusView.js";
-import { appendMasterySignal } from "../storage/masterySignals.js";
-
-function recordSignals(
-  childId: string,
-  competencyId: string,
-  grade: number,
-  count: number,
-  correctCount: number,
-): void {
-  for (let i = 0; i < count; i++) {
-    appendMasterySignal(childId, {
-      competencyId,
-      grade,
-      correct: i < correctCount,
-      timeMs: 1000,
-      timestamp: i,
-      questionId: `${competencyId}-${grade}-${i}`,
-    });
-  }
-}
-
-beforeEach(() => {
-  window.localStorage.clear();
-});
 
 const navProps = {
+  gradeLabel: "Grade 1",
   onPrevGrade: vi.fn(),
   onNextGrade: vi.fn(),
   hasPrevGrade: true,
   hasNextGrade: true,
 };
 
-describe("SyllabusView", () => {
-  it("renders every competency for the given grade exactly once with the correct Passed/Not yet label (AS-1)", () => {
-    const child = createChildProfile(window.localStorage, "Alex");
-    // math.addition.mental (targetGrade 1) mastered; math.multiplication.mental (targetGrade 1) not.
-    recordSignals(child.id, "math.addition.mental", 1, 20, 18);
-    recordSignals(child.id, "math.multiplication.mental", 1, 20, 4);
+function row(overrides: Partial<SyllabusRow> = {}): SyllabusRow {
+  return {
+    id: "row-1",
+    label: "Addition",
+    statusLabel: "Not yet",
+    statusIcon: "○",
+    activities: [],
+    allowRandom: false,
+    ...overrides,
+  };
+}
 
+describe("SyllabusView", () => {
+  it("renders every row exactly once with the correct Passed/Not yet label (AS-1)", () => {
     render(
-      <SyllabusView childId={child.id} grade={1} onSelectActivity={vi.fn()} {...navProps} />,
+      <SyllabusView
+        rows={[
+          row({ id: "a", label: "Addition", statusLabel: "Passed", statusIcon: "✓" }),
+          row({ id: "m", label: "Multiplication", statusLabel: "Not yet", statusIcon: "○" }),
+        ]}
+        {...navProps}
+      />,
     );
 
-    expect(screen.getByText("Addition", { selector: ".syllabus-entry-label" })).toBeInTheDocument();
-    expect(
-      screen.getByText("Multiplication", { selector: ".syllabus-entry-label" }),
-    ).toBeInTheDocument();
     const additionRow = screen
       .getByText("Addition", { selector: ".syllabus-entry-label" })
       .closest(".syllabus-entry")!;
@@ -61,11 +47,8 @@ describe("SyllabusView", () => {
     expect(multiplicationRow).toHaveTextContent("Not yet");
   });
 
-  it("renders a never-practiced competency as 'Not yet' (AS-2)", () => {
-    const child = createChildProfile(window.localStorage, "Alex");
-    render(
-      <SyllabusView childId={child.id} grade={1} onSelectActivity={vi.fn()} {...navProps} />,
-    );
+  it("renders a never-practiced row as 'Not yet' (AS-2)", () => {
+    render(<SyllabusView rows={[row()]} {...navProps} />);
 
     const additionRow = screen
       .getByText("Addition", { selector: ".syllabus-entry-label" })
@@ -73,78 +56,94 @@ describe("SyllabusView", () => {
     expect(additionRow).toHaveTextContent("Not yet");
   });
 
-  it("calls onSelectActivity with the clicked activity's exercise and the currently-displayed grade (FR-008)", async () => {
-    const child = createChildProfile(window.localStorage, "Alex");
-    const onSelectActivity = vi.fn();
+  it("calls an activity's onSelect when its chip is clicked (FR-008)", async () => {
+    const onSelect = vi.fn();
     const user = userEvent.setup();
 
     render(
       <SyllabusView
-        childId={child.id}
-        grade={1}
-        onSelectActivity={onSelectActivity}
+        rows={[
+          row({
+            activities: [{ key: "addition", icon: "➕", label: "Addition", onSelect }],
+          }),
+        ]}
         {...navProps}
       />,
     );
     await user.click(screen.getByRole("button", { name: /Addition/ }));
 
-    expect(onSelectActivity).toHaveBeenCalledTimes(1);
-    const [exercise, grade] = onSelectActivity.mock.calls[0]!;
-    expect(exercise.key).toBe("addition");
-    expect(grade).toBe(1);
+    expect(onSelect).toHaveBeenCalledTimes(1);
   });
 
-  it("renders a clearly-labeled empty state, not an error, for a grade with zero competencies", () => {
-    const child = createChildProfile(window.localStorage, "Alex");
-    // Grade 2 currently has zero Mathematics competencies in curriculum.ts.
-    render(
-      <SyllabusView childId={child.id} grade={2} onSelectActivity={vi.fn()} {...navProps} />,
-    );
+  it("shows a Random chip and calls onRandomSelect when a row allows random and has multiple activities", async () => {
+    const onRandomSelect = vi.fn();
+    const user = userEvent.setup();
+    const testRow = row({
+      activities: [
+        { key: "a", icon: "➕", label: "Addition", onSelect: vi.fn() },
+        { key: "b", icon: "➖", label: "Subtraction", onSelect: vi.fn() },
+      ],
+      allowRandom: true,
+    });
+
+    render(<SyllabusView rows={[testRow]} {...navProps} onRandomSelect={onRandomSelect} />);
+    await user.click(screen.getByRole("button", { name: /Random/ }));
+
+    expect(onRandomSelect).toHaveBeenCalledWith(testRow);
+  });
+
+  it('shows "Coming soon" when a row has no activities', () => {
+    render(<SyllabusView rows={[row({ activities: [] })]} {...navProps} />);
+    expect(screen.getByText("Coming soon")).toBeInTheDocument();
+  });
+
+  it("renders a clearly-labeled empty state, not an error, for a grade with zero rows", () => {
+    render(<SyllabusView rows={[]} {...navProps} />);
     expect(screen.getByText("No competencies defined for this grade yet.")).toBeInTheDocument();
+  });
+
+  it('omits the status icon and shows "Reference" for a reference-only row (FR-013)', () => {
+    const { container } = render(
+      <SyllabusView
+        rows={[row({ statusLabel: "Reference", statusIcon: null })]}
+        {...navProps}
+      />,
+    );
+    expect(container.querySelector(".syllabus-entry-status-icon")).toBeNull();
+    expect(screen.getByText("Reference")).toBeInTheDocument();
+  });
+
+  it("shows the passedTotal subtitle only when provided", () => {
+    const { rerender } = render(<SyllabusView rows={[row()]} {...navProps} />);
+    expect(screen.queryByText(/passed/)).not.toBeInTheDocument();
+
+    rerender(
+      <SyllabusView rows={[row()]} {...navProps} passedTotal={{ passed: 1, total: 2 }} />,
+    );
+    expect(screen.getByText("1 of 2 passed")).toBeInTheDocument();
   });
 
   describe("grade navigation (024-syllabus-competency-score US2)", () => {
     it("disables 'Previous grade' when hasPrevGrade is false (AS-2)", () => {
-      const child = createChildProfile(window.localStorage, "Alex");
-      render(
-        <SyllabusView
-          childId={child.id}
-          grade={1}
-          onSelectActivity={vi.fn()}
-          {...navProps}
-          hasPrevGrade={false}
-        />,
-      );
+      render(<SyllabusView rows={[row()]} {...navProps} hasPrevGrade={false} />);
       expect(screen.getByRole("button", { name: /Previous grade/ })).toBeDisabled();
       expect(screen.getByRole("button", { name: /Next grade/ })).toBeEnabled();
     });
 
     it("disables 'Next grade' when hasNextGrade is false (AS-3)", () => {
-      const child = createChildProfile(window.localStorage, "Alex");
-      render(
-        <SyllabusView
-          childId={child.id}
-          grade={1}
-          onSelectActivity={vi.fn()}
-          {...navProps}
-          hasNextGrade={false}
-        />,
-      );
+      render(<SyllabusView rows={[row()]} {...navProps} hasNextGrade={false} />);
       expect(screen.getByRole("button", { name: /Next grade/ })).toBeDisabled();
       expect(screen.getByRole("button", { name: /Previous grade/ })).toBeEnabled();
     });
 
     it("invokes onPrevGrade/onNextGrade when their enabled buttons are clicked", async () => {
-      const child = createChildProfile(window.localStorage, "Alex");
       const onPrevGrade = vi.fn();
       const onNextGrade = vi.fn();
       const user = userEvent.setup();
 
       render(
         <SyllabusView
-          childId={child.id}
-          grade={1}
-          onSelectActivity={vi.fn()}
+          rows={[row()]}
           {...navProps}
           onPrevGrade={onPrevGrade}
           onNextGrade={onNextGrade}

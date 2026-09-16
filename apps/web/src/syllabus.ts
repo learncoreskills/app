@@ -2,6 +2,10 @@ import type { Competency } from "@learncoreskills/competency-model";
 import { computeGradeMastery } from "@learncoreskills/mastery-engine";
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
+import type { ExerciseDefinition } from "./exercises.js";
+import { skillLabelFor } from "./report/skillTable.js";
+import { activitiesForRow, type SyllabusRow } from "./subjectSyllabus.js";
+
 export type PassStatus = "passed" | "not-yet";
 
 export interface SyllabusEntry {
@@ -47,4 +51,26 @@ export function buildSyllabusGrade(
     }));
 
   return { grade, entries };
+}
+
+/**
+ * Projects Mathematics's `SyllabusEntry[]` into the shared `SyllabusRow[]` shape `SyllabusView`
+ * renders (025-subject-syllabus-pages) — same activity-lookup pattern as the reference-domain
+ * path (`activitiesForRow`), so both sources feed identical row markup.
+ */
+export function toSyllabusRows(
+  entries: SyllabusEntry[],
+  onSelectActivity: (exercise: ExerciseDefinition) => void,
+): SyllabusRow[] {
+  return entries.map(({ competency, passStatus }) => {
+    const activities = activitiesForRow(competency.id, onSelectActivity);
+    return {
+      id: competency.id,
+      label: skillLabelFor(competency.id),
+      statusLabel: passStatus === "passed" ? "Passed" : "Not yet",
+      statusIcon: passStatus === "passed" ? "✓" : "○",
+      activities,
+      allowRandom: activities.length > 1,
+    };
+  });
 }

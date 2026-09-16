@@ -2,18 +2,22 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 
+import { skillsFrameworkDomains } from "../skillsFramework.js";
+import { subjectLabelFor } from "../subjectSyllabus.js";
 import { SubjectsList } from "./SubjectsList.js";
 
 describe("SubjectsList", () => {
-  it("shows a Mathematics link pointing to its subject page, and no other subject yet", () => {
+  it("shows a link for every one of the 20 skills-framework domains (025-subject-syllabus-pages)", () => {
     render(
       <MemoryRouter>
         <SubjectsList />
       </MemoryRouter>,
     );
 
-    const mathLink = screen.getByRole("link", { name: "Mathematics" });
-    expect(mathLink).toHaveAttribute("href", "/subjects/mathematics");
-    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(screen.getAllByRole("link")).toHaveLength(skillsFrameworkDomains.length);
+    for (const domain of skillsFrameworkDomains) {
+      const link = screen.getByRole("link", { name: subjectLabelFor(domain.domainKey) });
+      expect(link).toHaveAttribute("href", `/subjects/${domain.domainKey}`);
+    }
   });
 });

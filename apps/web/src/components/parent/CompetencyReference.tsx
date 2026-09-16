@@ -1,49 +1,14 @@
-import { useMemo } from "react";
+import { Link } from "react-router-dom";
 
 import { skillsFrameworkDomains } from "../../skillsFramework.js";
-import {
-  skillsFrameworkSkillsByDomain,
-  skillsFrameworkTierLabels,
-  type SkillsFrameworkTier,
-} from "../../skillsFrameworkSkills.js";
-import { CompetencySubjectSection } from "./CompetencySubjectSection.js";
-
-const TIER_ORDER: SkillsFrameworkTier[] = ["P", "G1", "G2", "G3", "G4", "G5"];
-
-interface SubjectViewModel {
-  domainKey: string;
-  label: string;
-  isTracked: boolean;
-  tiers: Array<{ tier: SkillsFrameworkTier; tierLabel: string; skills: string[] }>;
-}
-
-function buildSubjects(): SubjectViewModel[] {
-  return skillsFrameworkDomains.map((domain) => {
-    const tiersForDomain = skillsFrameworkSkillsByDomain[domain.domainKey] ?? {};
-    return {
-      domainKey: domain.domainKey,
-      label: domain.label,
-      isTracked: domain.domainKey === "mathematics",
-      tiers: TIER_ORDER.filter((tier) => tiersForDomain[tier] !== undefined).map((tier) => ({
-        tier,
-        tierLabel: skillsFrameworkTierLabels[tier],
-        skills: tiersForDomain[tier]!,
-      })),
-    };
-  });
-}
 
 /**
- * Parent-facing "what your child will learn" reference (013-competency-reference): every subject
- * from `docs/product/PRIMARY-SKILLS-FRAMEWORK.md`, collapsed by default (User Story 1), each
- * expandable into its grade-by-grade skill breakdown (User Story 2). Static reference content —
- * per the constitution's v1.6.0 exception, only mathematics is marked as reflecting real tracked
- * progress (User Story 3); every other subject is explicit reference-only context, independent of
- * any specific child's actual mastery data.
+ * Parent-facing "what your child will learn" intro (013-competency-reference). The
+ * subject-by-subject, grade-by-grade skill breakdown formerly expandable here now lives on each
+ * subject's own page (025-subject-syllabus-pages FR-010/FR-011) — this section keeps the heading
+ * and intro paragraph, followed by a plain list of links to every subject's page.
  */
 export function CompetencyReference() {
-  const subjects = useMemo(buildSubjects, []);
-
   return (
     <section className="competency-reference" aria-label="What your child will learn">
       <h2>What your child will learn</h2>
@@ -53,17 +18,13 @@ export function CompetencyReference() {
         Mathematics is the only subject this app currently tracks real progress for — every other
         subject below is general reference material, not this child&rsquo;s measured progress.
       </p>
-      <div className="competency-subject-list">
-        {subjects.map((subject) => (
-          <CompetencySubjectSection
-            key={subject.domainKey}
-            domainKey={subject.domainKey}
-            label={subject.label}
-            isTracked={subject.isTracked}
-            tiers={subject.tiers}
-          />
+      <ul className="competency-subject-links">
+        {skillsFrameworkDomains.map((domain) => (
+          <li key={domain.domainKey}>
+            <Link to={`/subjects/${domain.domainKey}`}>{domain.label}</Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

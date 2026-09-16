@@ -31,6 +31,13 @@ describe("AppNav current-page indicator", () => {
     ).toBeInTheDocument();
   });
 
+  it("shows the fallback skills-framework label for a non-Mathematics subject (025-subject-syllabus-pages)", () => {
+    renderAt("/subjects/science");
+    expect(
+      screen.getByText("Science", { selector: ".app-nav-current-page" }),
+    ).toBeInTheDocument();
+  });
+
   it('shows "Documentation" at /docs and /docs/:id', () => {
     renderAt("/docs");
     expect(

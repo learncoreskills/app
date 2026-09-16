@@ -1,11 +1,21 @@
 import { useState } from "react";
 import { Navigate, useParams } from "react-router-dom";
 
-import { allCompetencies, allSubjects } from "../curriculum.js";
+import { allCompetencies } from "../curriculum.js";
+import { exercises } from "../exercises.js";
 import { useChildGrade } from "../hooks/useChildGrade.js";
 import { useProfiles } from "../hooks/useProfiles.js";
 import type { PracticeSessionSelection } from "../mixedSession.js";
 import type { ExerciseDefinition } from "../exercises.js";
+import { skillsFrameworkSkillsByDomain, skillsFrameworkTierLabels } from "../skillsFrameworkSkills.js";
+import {
+  buildReferenceSyllabusGrade,
+  GRADE_TIER,
+  resolveSubjectPage,
+  type SyllabusRow,
+} from "../subjectSyllabus.js";
+import { readMasterySignals } from "../storage/masterySignals.js";
+import { buildSyllabusGrade, toSyllabusRows } from "../syllabus.js";
 import { GradePicker } from "./GradePicker.js";
 import { PracticeSession } from "./PracticeSession.js";
 import { SyllabusView } from "./SyllabusView.js";
@@ -17,14 +27,22 @@ type Screen =
   | { name: "syllabus"; grade: Grade }
   | { name: "session"; selections: PracticeSessionSelection[]; returnTo: Screen | null };
 
-/** Every grade that actually appears in allCompetencies, in browsing order (024-syllabus-competency-score FR-002/FR-010 — no hardcoded per-grade list). */
 const GRADE_ORDER: Grade[] = ["P", 1, 2, 3, 4, 5];
-const AVAILABLE_GRADES: Grade[] = GRADE_ORDER.filter((g) =>
-  allCompetencies.some((c) => c.targetGrade === g),
-);
 
-function lowestAvailableGrade(): Grade {
-  return AVAILABLE_GRADES[0] ?? 1;
+/** Every grade with at least one item for this subject, in browsing order — for Mathematics,
+ *  every grade appearing in allCompetencies (024-syllabus-competency-score FR-002/FR-010); for a
+ *  reference-only domain, every tier with at least one skillsFrameworkSkillsByDomain entry
+ *  (025-subject-syllabus-pages FR-002). */
+function availableGradesFor(pageSource: ReturnType<typeof resolveSubjectPage>): Grade[] {
+  if (pageSource.kind === "tracked") {
+    return GRADE_ORDER.filter((g) => allCompetencies.some((c) => c.targetGrade === g));
+  }
+  if (pageSource.kind === "reference") {
+    return GRADE_ORDER.filter(
+      (g) => (skillsFrameworkSkillsByDomain[pageSource.domain.domainKey]?.[GRADE_TIER[g]]?.length ?? 0) > 0,
+    );
+  }
+  return [];
 }
 
 /** 022-home-subjects-navigation: the activity picker + practice session, ported unchanged from the former single-page PracticeApp, now scoped to one subject's own route.
@@ -33,16 +51,25 @@ function lowestAvailableGrade(): Grade {
  *  024-syllabus-competency-score: adds a "Syllabus" screen alongside the picker, with read-only
  *  prev/next grade browsing (FR-002/FR-009) and click-through (via a per-competency activity chip,
  *  or Random when more than one activity matches) into the existing session flow (FR-008),
- *  returning to the syllabus at its original grade when a session started there completes. */
+ *  returning to the syllabus at its original grade when a session started there completes.
+ *  025-subject-syllabus-pages: every skills-framework domain (not only Mathematics) resolves to a
+ *  page here — non-Mathematics domains get a static, always-"Coming soon" Syllabus tab and a
+ *  "coming soon" Practice tab placeholder in place of the grade/activity picker (FR-001/FR-009). */
 export function SubjectPracticePage() {
   const { subjectId } = useParams<{ subjectId: string }>();
   const { activeChildId } = useProfiles();
   const { currentGrade: schoolGrade } = useChildGrade(activeChildId);
   const [screen, setScreen] = useState<Screen>({ name: "picker" });
 
-  const subject = allSubjects.find((s) => s.id === subjectId);
-  if (activeChildId === null || subject === undefined) {
+  const pageSource = resolveSubjectPage(subjectId ?? "");
+  if (activeChildId === null || pageSource.kind === "not-found") {
     return <Navigate to="/" replace />;
+  }
+
+  const AVAILABLE_GRADES = availableGradesFor(pageSource);
+
+  function lowestAvailableGrade(): Grade {
+    return AVAILABLE_GRADES[0] ?? 1;
   }
 
   function openSyllabus(): void {
@@ -72,6 +99,28 @@ export function SubjectPracticePage() {
 
   const gradeIndex = screen.name === "syllabus" ? AVAILABLE_GRADES.indexOf(screen.grade) : -1;
 
+  const hasAnyActivity = exercises.some((e) =>
+    e.competencies.some((c) =>
+      pageSource.kind === "tracked" ? c.subjectId === pageSource.subject.id : false,
+    ),
+  );
+
+  let rows: SyllabusRow[] = [];
+  let passedTotal: { passed: number; total: number } | undefined;
+  if (screen.name === "syllabus") {
+    if (pageSource.kind === "tracked") {
+      const signals = readMasterySignals(activeChildId);
+      const { entries } = buildSyllabusGrade(signals, allCompetencies, screen.grade);
+      rows = toSyllabusRows(entries, (exercise) => selectActivity(exercise, screen.grade));
+      passedTotal = {
+        passed: entries.filter((e) => e.passStatus === "passed").length,
+        total: entries.length,
+      };
+    } else if (pageSource.kind === "reference") {
+      rows = buildReferenceSyllabusGrade(pageSource.domain.domainKey, GRADE_TIER[screen.grade]);
+    }
+  }
+
   return (
     <main className="app-shell">
       <section>
@@ -92,22 +141,31 @@ export function SubjectPracticePage() {
           </button>
         </div>
 
-        {screen.name === "picker" && (
-          <GradePicker
-            childId={activeChildId}
-            onStart={(selections) => setScreen({ name: "session", selections, returnTo: null })}
-          />
-        )}
+        {screen.name === "picker" &&
+          (hasAnyActivity ? (
+            <GradePicker
+              childId={activeChildId}
+              onStart={(selections) => setScreen({ name: "session", selections, returnTo: null })}
+            />
+          ) : (
+            <p className="practice-tab-coming-soon">
+              Practice activities for this subject are coming soon.
+            </p>
+          ))}
 
         {screen.name === "syllabus" && (
           <SyllabusView
-            childId={activeChildId}
-            grade={screen.grade}
-            onSelectActivity={selectActivity}
+            rows={rows}
+            gradeLabel={skillsFrameworkTierLabels[GRADE_TIER[screen.grade]]}
             onPrevGrade={() => navigateGrade(-1)}
             onNextGrade={() => navigateGrade(1)}
             hasPrevGrade={gradeIndex > 0}
             hasNextGrade={gradeIndex !== -1 && gradeIndex < AVAILABLE_GRADES.length - 1}
+            {...(passedTotal !== undefined ? { passedTotal } : {})}
+            onRandomSelect={(row) => {
+              const activity = row.activities[Math.floor(Math.random() * row.activities.length)];
+              activity?.onSelect();
+            }}
           />
         )}
 
