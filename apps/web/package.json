@@ -38,6 +38,7 @@
     "@learncoreskills/place-value-powers-of-ten": "*",
     "@learncoreskills/place-value-rounding": "*",
     "@learncoreskills/place-value-understanding": "*",
+    "@learncoreskills/preferences": "*",
     "@learncoreskills/profiles": "*",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",

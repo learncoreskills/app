@@ -26,8 +26,10 @@ describe("App", () => {
     expect(screen.queryByText(/Tier/)).not.toBeInTheDocument();
   });
 
-  it("shows a Documentation link even before any child profile exists (FR-011)", () => {
+  it("shows a Documentation link even before any child profile exists (FR-011)", async () => {
+    const user = userEvent.setup();
     render(<App />);
+    await user.click(screen.getByText("Menu"));
     expect(screen.getByRole("link", { name: "Documentation" })).toHaveAttribute("href", "/docs");
   });
 
@@ -35,11 +37,13 @@ describe("App", () => {
     const user = userEvent.setup();
     render(<App />);
 
+    await user.click(screen.getByText("Menu"));
     await user.click(screen.getByRole("link", { name: "Parent Area" }));
-    expect(screen.getByRole("link", { name: "Back to practice app" })).toBeInTheDocument();
+    expect(screen.getByText("Parent Area", { selector: ".app-nav-current-page" })).toBeInTheDocument();
 
     // Return to "/" so BrowserRouter's shared history doesn't leak into later tests in this file.
-    await user.click(screen.getByRole("link", { name: "Back to practice app" }));
+    await user.click(screen.getByText("Menu"));
+    await user.click(screen.getByRole("link", { name: "Home" }));
     expect(screen.getByLabelText("Child's name")).toBeInTheDocument();
   });
 
@@ -157,14 +161,23 @@ describe("App", () => {
 
     await user.type(screen.getByLabelText("Child's name"), "Alex");
     await user.click(screen.getByRole("button", { name: "Add child" }));
+
+    // 023-persistent-nav-menu FR-010: once a child is active, add/switch only happens through the
+    // persistent nav's switch-kid control, not inline on the home page.
+    await user.click(screen.getByText("Menu"));
+    await user.click(screen.getByRole("button", { name: "Switch kid" }));
     await user.type(screen.getByLabelText("Child's name"), "Sam");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
     // Alex is active (auto-activated first); switch to Sam and back — neither has practiced
     // anything, so neither shows any mastery tag (spec.md FR-011), in either direction.
+    await user.click(screen.getByText("Menu"));
+    await user.click(screen.getByRole("button", { name: "Switch kid" }));
     await user.click(screen.getByRole("button", { name: "Switch to Sam" }));
     expect(screen.queryByText(/%|not enough attempts/i)).not.toBeInTheDocument();
 
+    await user.click(screen.getByText("Menu"));
+    await user.click(screen.getByRole("button", { name: "Switch kid" }));
     await user.click(screen.getByRole("button", { name: "Switch to Alex" }));
     expect(screen.queryByText(/%|not enough attempts/i)).not.toBeInTheDocument();
   });
@@ -184,7 +197,8 @@ describe("App", () => {
     expect(screen.getByText("Choose activities to practice")).toBeInTheDocument();
     expect(screen.queryByLabelText("Child's name")).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("link", { name: "Back to home" }));
-    expect(screen.getByLabelText("Child's name")).toBeInTheDocument();
+    await user.click(screen.getByText("Menu"));
+    await user.click(screen.getByRole("link", { name: "Home" }));
+    expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument();
   });
 });

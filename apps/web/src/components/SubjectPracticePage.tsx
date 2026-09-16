@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
 
-import { allSubjects, subjectLabels } from "../curriculum.js";
+import { allSubjects } from "../curriculum.js";
 import { useProfiles } from "../hooks/useProfiles.js";
 import type { PracticeSessionSelection } from "../mixedSession.js";
 import { GradePicker } from "./GradePicker.js";
@@ -10,7 +10,9 @@ import { TopicMasteryTags } from "./TopicMasteryTags.js";
 
 type Screen = { name: "picker" } | { name: "session"; selections: PracticeSessionSelection[] };
 
-/** 022-home-subjects-navigation: the activity picker + practice session, ported unchanged from the former single-page PracticeApp, now scoped to one subject's own route. */
+/** 022-home-subjects-navigation: the activity picker + practice session, ported unchanged from the former single-page PracticeApp, now scoped to one subject's own route.
+ *  023-persistent-nav-menu: the page's own header (mascot/title/"Back to home") is removed — the
+ *  persistent AppNav (mounted in App.tsx) now shows the subject name and a Home link. */
 export function SubjectPracticePage() {
   const { subjectId } = useParams<{ subjectId: string }>();
   const { activeChildId } = useProfiles();
@@ -23,18 +25,6 @@ export function SubjectPracticePage() {
 
   return (
     <main className="app-shell">
-      <header className="app-header">
-        <span className="app-mascot" aria-hidden="true">
-          🦉
-        </span>
-        <h1 className="app-title">{subjectLabels[subject.id] ?? subject.id}</h1>
-        <nav className="app-header-links" aria-label="Home link">
-          <Link to="/" className="app-docs-link">
-            Back to home
-          </Link>
-        </nav>
-      </header>
-
       <section>
         <TopicMasteryTags childId={activeChildId} />
 

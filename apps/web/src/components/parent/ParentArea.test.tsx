@@ -10,19 +10,6 @@ beforeEach(() => {
 });
 
 describe("ParentArea", () => {
-  it("always renders a link back to the practice app", () => {
-    render(
-      <MemoryRouter>
-        <ParentArea />
-      </MemoryRouter>,
-    );
-
-    expect(screen.getByRole("link", { name: "Back to practice app" })).toHaveAttribute(
-      "href",
-      "/",
-    );
-  });
-
   it("shows a create-a-profile-first state when there is no active child", () => {
     render(
       <MemoryRouter>

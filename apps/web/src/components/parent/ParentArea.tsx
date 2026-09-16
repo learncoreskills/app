@@ -15,18 +15,15 @@ import { ImportChildButton } from "./ImportChildButton.js";
  * parent restoring a backup onto a brand-new device has zero profiles yet (spec User Story 2,
  * AS-2: "a device with zero or more existing child profiles"), so ImportChildButton must stay
  * reachable even in that state.
+ *
+ * 023-persistent-nav-menu: the "Parent Area"/back-to-app nav formerly rendered here is now
+ * provided by the persistent AppNav (mounted in App.tsx), not duplicated here.
  */
 export function ParentArea() {
   const { activeChildId, refresh } = useProfiles();
 
   return (
     <div className="docs-theme">
-      <nav className="docs-nav" aria-label="Parent area navigation">
-        <span>Parent Area</span>
-        <Link to="/" className="docs-nav-back">
-          Back to practice app
-        </Link>
-      </nav>
       <main className="docs-main">
         {activeChildId === null ? (
           <div>

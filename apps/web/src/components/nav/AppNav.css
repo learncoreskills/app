@@ -1,0 +1,154 @@
+/* 023-persistent-nav-menu: shared structural layout for AppNav, fixed/sticky on every page.
+   Skin-specific colors come from App.css (--playful) / docs.css (--professional) tokens via the
+   app-nav--playful / app-nav--professional modifier classes below, not new colors here. */
+
+.app-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+}
+
+.app-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+}
+
+.app-nav-current-page {
+  font-weight: 700;
+}
+
+.app-nav-details {
+  display: flex;
+  align-items: center;
+}
+
+.app-nav-details-summary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+}
+
+.app-nav-details-summary::-webkit-details-marker {
+  display: none;
+}
+
+.app-nav-details-body {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+.app-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.app-nav-child {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.app-nav-child-invite {
+  font-weight: 600;
+}
+
+.switch-kid-panel {
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.language-flag-control {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.language-flag {
+  border: 2px solid transparent;
+  background: transparent;
+  border-radius: 999px;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.language-flag.is-selected {
+  border-color: currentColor;
+  font-weight: 700;
+}
+
+/* Playful skin (home / subject pages) — reuses App.css's tokens */
+
+.app-nav--playful {
+  background: var(--color-card);
+  box-shadow: var(--shadow-soft);
+}
+
+.app-nav--playful .app-nav-current-page {
+  font-family: var(--font-display);
+  color: var(--color-purple-dark);
+}
+
+.app-nav--playful .app-nav-link {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-ink-soft);
+  text-decoration: none;
+}
+
+.app-nav--playful .app-nav-link:hover,
+.app-nav--playful .app-nav-link:focus-visible {
+  color: var(--color-purple-dark);
+  text-decoration: underline;
+}
+
+.app-nav--playful .app-nav-details-summary,
+.app-nav--playful .app-nav-child-name,
+.app-nav--playful .app-nav-child-invite {
+  color: var(--color-ink);
+}
+
+/* Professional skin (docs / blog / parent area) — reuses docs.css's tokens */
+
+.app-nav--professional {
+  background: var(--docs-color-surface, #ffffff);
+  border-bottom: 1px solid var(--docs-color-border, #e2e2df);
+  font-family: var(--docs-font-ui, system-ui, sans-serif);
+}
+
+.app-nav--professional .app-nav-current-page {
+  color: var(--docs-color-accent, #2f5d8a);
+}
+
+.app-nav--professional .app-nav-link {
+  color: var(--docs-color-accent, #2f5d8a);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.app-nav--professional .app-nav-link:hover,
+.app-nav--professional .app-nav-link:focus-visible {
+  text-decoration: underline;
+}
+
+.app-nav--professional .app-nav-details-summary,
+.app-nav--professional .app-nav-child-name,
+.app-nav--professional .app-nav-child-invite {
+  color: var(--docs-color-text, #2b2b2e);
+}
+
+@media (max-width: 420px) {
+  .app-nav-details-body {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
