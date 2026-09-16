@@ -64,7 +64,7 @@ describe("SubjectPracticePage", () => {
 
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
 
-      expect(screen.getByText("Addition")).toBeInTheDocument();
+      expect(screen.getByText("Addition", { selector: ".syllabus-entry-label" })).toBeInTheDocument();
     });
 
     it("opens the syllabus at the lowest available grade when schoolGrade is null (Edge Cases, FR-003)", async () => {
@@ -75,7 +75,9 @@ describe("SubjectPracticePage", () => {
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
 
       // The lowest available grade in curriculum.ts is "P" (baseline tier).
-      expect(screen.getByText("Shape Recognition")).toBeInTheDocument();
+      expect(
+        screen.getByText("Shape Recognition", { selector: ".syllabus-entry-label" }),
+      ).toBeInTheDocument();
     });
 
     it("round-trips next-grade then previous-grade twice back to the original content, without touching schoolGrade (AS-1, SC-002, FR-009)", async () => {
@@ -85,13 +87,15 @@ describe("SubjectPracticePage", () => {
       renderAt("/subjects/mathematics");
 
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
-      expect(screen.getByText("Addition")).toBeInTheDocument();
+      expect(screen.getByText("Addition", { selector: ".syllabus-entry-label" })).toBeInTheDocument();
 
       await user.click(screen.getByRole("button", { name: /Next grade/ }));
-      expect(screen.queryByText("Addition")).not.toBeInTheDocument();
+      expect(
+        screen.queryByText("Addition", { selector: ".syllabus-entry-label" }),
+      ).not.toBeInTheDocument();
 
       await user.click(screen.getByRole("button", { name: /Previous grade/ }));
-      expect(screen.getByText("Addition")).toBeInTheDocument();
+      expect(screen.getByText("Addition", { selector: ".syllabus-entry-label" })).toBeInTheDocument();
 
       expect(
         listChildProfiles(window.localStorage).find((c) => c.id === child.id)?.currentGrade,
@@ -107,7 +111,7 @@ describe("SubjectPracticePage", () => {
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
       await user.click(screen.getByRole("button", { name: /Previous grade/ })); // -> "P" tier
 
-      await user.click(screen.getByText("Shape Recognition"));
+      await user.click(screen.getByRole("button", { name: /Shape Recognition/ }));
 
       expect(screen.getByText(/Question 1 of/)).toBeInTheDocument();
       expect(
@@ -123,13 +127,13 @@ describe("SubjectPracticePage", () => {
 
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
       expect(
-        screen.getByText("Addition", { selector: ".syllabus-entry-label" }).closest("button"),
+        screen.getByText("Addition", { selector: ".syllabus-entry-label" }).closest(".syllabus-entry"),
       ).toHaveTextContent("Not yet");
 
       // Two 10-question sessions (20 correct answers total) cross FAST_PASS_ATTEMPTS at 100%,
       // moving Addition's status from "Not yet" to "Passed".
       for (let session = 0; session < 2; session++) {
-        await user.click(screen.getByText("Addition", { selector: ".syllabus-entry-label" }));
+        await user.click(screen.getByRole("button", { name: /Addition/ }));
         await completeAdditionSession(user);
         await waitFor(
           () => expect(screen.getByRole("button", { name: /Next grade/ })).toBeInTheDocument(),
@@ -138,7 +142,7 @@ describe("SubjectPracticePage", () => {
       }
 
       expect(
-        screen.getByText("Addition", { selector: ".syllabus-entry-label" }).closest("button"),
+        screen.getByText("Addition", { selector: ".syllabus-entry-label" }).closest(".syllabus-entry"),
       ).toHaveTextContent("Passed");
     }, 30000);
   });

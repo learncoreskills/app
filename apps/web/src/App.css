@@ -478,8 +478,8 @@ body {
 .syllabus-entry {
   width: 100%;
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
+  flex-direction: column;
+  gap: 0.55rem;
   font-family: var(--font-body);
   font-size: 1.05rem;
   text-align: left;
@@ -488,15 +488,56 @@ body {
   border: 3px solid rgba(124, 77, 255, 0.1);
   background: #fbfaff;
   color: var(--color-ink);
+}
+
+.syllabus-entry-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.syllabus-entry-activities {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding-left: 2.35rem;
+}
+
+.syllabus-activity-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 2px solid rgba(124, 77, 255, 0.2);
+  background: #fff;
+  color: var(--color-purple-dark);
   cursor: pointer;
   transition:
     transform 0.12s ease,
-    border-color 0.12s ease;
+    border-color 0.12s ease,
+    background 0.12s ease;
 }
 
-.syllabus-entry:hover {
+.syllabus-activity-chip:hover {
   transform: translateY(-1px);
   border-color: var(--color-purple);
+  background: #f4f0ff;
+}
+
+.syllabus-activity-random {
+  color: var(--color-ink-soft);
+  border-style: dashed;
+}
+
+.syllabus-entry-coming-soon {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--color-ink-soft);
 }
 
 .syllabus-entry-status-icon {

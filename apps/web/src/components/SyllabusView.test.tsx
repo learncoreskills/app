@@ -44,13 +44,19 @@ describe("SyllabusView", () => {
     recordSignals(child.id, "math.multiplication.mental", 1, 20, 4);
 
     render(
-      <SyllabusView childId={child.id} grade={1} onSelectCompetency={vi.fn()} {...navProps} />,
+      <SyllabusView childId={child.id} grade={1} onSelectActivity={vi.fn()} {...navProps} />,
     );
 
-    expect(screen.getByText("Addition")).toBeInTheDocument();
-    expect(screen.getByText("Multiplication")).toBeInTheDocument();
-    const additionRow = screen.getByText("Addition").closest("button")!;
-    const multiplicationRow = screen.getByText("Multiplication").closest("button")!;
+    expect(screen.getByText("Addition", { selector: ".syllabus-entry-label" })).toBeInTheDocument();
+    expect(
+      screen.getByText("Multiplication", { selector: ".syllabus-entry-label" }),
+    ).toBeInTheDocument();
+    const additionRow = screen
+      .getByText("Addition", { selector: ".syllabus-entry-label" })
+      .closest(".syllabus-entry")!;
+    const multiplicationRow = screen
+      .getByText("Multiplication", { selector: ".syllabus-entry-label" })
+      .closest(".syllabus-entry")!;
     expect(additionRow).toHaveTextContent("Passed");
     expect(multiplicationRow).toHaveTextContent("Not yet");
   });
@@ -58,31 +64,33 @@ describe("SyllabusView", () => {
   it("renders a never-practiced competency as 'Not yet' (AS-2)", () => {
     const child = createChildProfile(window.localStorage, "Alex");
     render(
-      <SyllabusView childId={child.id} grade={1} onSelectCompetency={vi.fn()} {...navProps} />,
+      <SyllabusView childId={child.id} grade={1} onSelectActivity={vi.fn()} {...navProps} />,
     );
 
-    const additionRow = screen.getByText("Addition").closest("button")!;
+    const additionRow = screen
+      .getByText("Addition", { selector: ".syllabus-entry-label" })
+      .closest(".syllabus-entry")!;
     expect(additionRow).toHaveTextContent("Not yet");
   });
 
-  it("calls onSelectCompetency with the clicked competency and the currently-displayed grade (FR-008)", async () => {
+  it("calls onSelectActivity with the clicked activity's exercise and the currently-displayed grade (FR-008)", async () => {
     const child = createChildProfile(window.localStorage, "Alex");
-    const onSelectCompetency = vi.fn();
+    const onSelectActivity = vi.fn();
     const user = userEvent.setup();
 
     render(
       <SyllabusView
         childId={child.id}
         grade={1}
-        onSelectCompetency={onSelectCompetency}
+        onSelectActivity={onSelectActivity}
         {...navProps}
       />,
     );
-    await user.click(screen.getByText("Addition"));
+    await user.click(screen.getByRole("button", { name: /Addition/ }));
 
-    expect(onSelectCompetency).toHaveBeenCalledTimes(1);
-    const [competency, grade] = onSelectCompetency.mock.calls[0]!;
-    expect(competency.id).toBe("math.addition.mental");
+    expect(onSelectActivity).toHaveBeenCalledTimes(1);
+    const [exercise, grade] = onSelectActivity.mock.calls[0]!;
+    expect(exercise.key).toBe("addition");
     expect(grade).toBe(1);
   });
 
@@ -90,7 +98,7 @@ describe("SyllabusView", () => {
     const child = createChildProfile(window.localStorage, "Alex");
     // Grade 2 currently has zero Mathematics competencies in curriculum.ts.
     render(
-      <SyllabusView childId={child.id} grade={2} onSelectCompetency={vi.fn()} {...navProps} />,
+      <SyllabusView childId={child.id} grade={2} onSelectActivity={vi.fn()} {...navProps} />,
     );
     expect(screen.getByText("No competencies defined for this grade yet.")).toBeInTheDocument();
   });
@@ -102,7 +110,7 @@ describe("SyllabusView", () => {
         <SyllabusView
           childId={child.id}
           grade={1}
-          onSelectCompetency={vi.fn()}
+          onSelectActivity={vi.fn()}
           {...navProps}
           hasPrevGrade={false}
         />,
@@ -117,7 +125,7 @@ describe("SyllabusView", () => {
         <SyllabusView
           childId={child.id}
           grade={1}
-          onSelectCompetency={vi.fn()}
+          onSelectActivity={vi.fn()}
           {...navProps}
           hasNextGrade={false}
         />,
@@ -136,7 +144,7 @@ describe("SyllabusView", () => {
         <SyllabusView
           childId={child.id}
           grade={1}
-          onSelectCompetency={vi.fn()}
+          onSelectActivity={vi.fn()}
           {...navProps}
           onPrevGrade={onPrevGrade}
           onNextGrade={onNextGrade}

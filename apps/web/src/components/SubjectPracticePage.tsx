@@ -1,4 +1,3 @@
-import type { Competency } from "@learncoreskills/competency-model";
 import { useState } from "react";
 import { Navigate, useParams } from "react-router-dom";
 
@@ -6,7 +5,7 @@ import { allCompetencies, allSubjects } from "../curriculum.js";
 import { useChildGrade } from "../hooks/useChildGrade.js";
 import { useProfiles } from "../hooks/useProfiles.js";
 import type { PracticeSessionSelection } from "../mixedSession.js";
-import { exercises } from "../exercises.js";
+import type { ExerciseDefinition } from "../exercises.js";
 import { GradePicker } from "./GradePicker.js";
 import { PracticeSession } from "./PracticeSession.js";
 import { SyllabusView } from "./SyllabusView.js";
@@ -32,8 +31,9 @@ function lowestAvailableGrade(): Grade {
  *  023-persistent-nav-menu: the page's own header (mascot/title/"Back to home") is removed — the
  *  persistent AppNav (mounted in App.tsx) now shows the subject name and a Home link.
  *  024-syllabus-competency-score: adds a "Syllabus" screen alongside the picker, with read-only
- *  prev/next grade browsing (FR-002/FR-009) and click-through into the existing session flow
- *  (FR-008), returning to the syllabus at its original grade when a session started there completes. */
+ *  prev/next grade browsing (FR-002/FR-009) and click-through (via a per-competency activity chip,
+ *  or Random when more than one activity matches) into the existing session flow (FR-008),
+ *  returning to the syllabus at its original grade when a session started there completes. */
 export function SubjectPracticePage() {
   const { subjectId } = useParams<{ subjectId: string }>();
   const { activeChildId } = useProfiles();
@@ -53,9 +53,7 @@ export function SubjectPracticePage() {
     setScreen({ name: "syllabus", grade: defaultGrade });
   }
 
-  function selectCompetency(competency: Competency, grade: Grade): void {
-    const exercise = exercises.find((e) => e.competencies.some((c) => c.id === competency.id));
-    if (exercise === undefined) return;
+  function selectActivity(exercise: ExerciseDefinition, grade: Grade): void {
     setScreen({
       name: "session",
       selections: [{ exerciseKey: exercise.key, grade }],
@@ -105,7 +103,7 @@ export function SubjectPracticePage() {
           <SyllabusView
             childId={activeChildId}
             grade={screen.grade}
-            onSelectCompetency={selectCompetency}
+            onSelectActivity={selectActivity}
             onPrevGrade={() => navigateGrade(-1)}
             onNextGrade={() => navigateGrade(1)}
             hasPrevGrade={gradeIndex > 0}
