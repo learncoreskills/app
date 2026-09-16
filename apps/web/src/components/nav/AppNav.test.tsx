@@ -59,20 +59,15 @@ describe("AppNav current-page indicator", () => {
 });
 
 describe("AppNav links", () => {
-  it("always renders Home, Documentation, Blog, and Parent Area links, plus Switch kid/Switch language, behind the Menu disclosure", async () => {
+  it("always renders Home, Documentation, Blog, and Parent Area links behind the menu button", async () => {
     const user = userEvent.setup();
     renderAt("/docs");
-    await user.click(screen.getByText("Menu"));
+    await user.click(screen.getByRole("button", { name: "Toggle menu" }));
 
     expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
     expect(screen.getByRole("link", { name: "Documentation" })).toHaveAttribute("href", "/docs");
     expect(screen.getByRole("link", { name: "Blog" })).toHaveAttribute("href", "/blog");
     expect(screen.getByRole("link", { name: "Parent Area" })).toHaveAttribute("href", "/parent");
-    expect(screen.getByRole("link", { name: "Switch kid" })).toHaveAttribute("href", "/#switch-kid");
-    expect(screen.getByRole("link", { name: "Switch language" })).toHaveAttribute(
-      "href",
-      "/#switch-language",
-    );
   });
 });
 
@@ -97,35 +92,20 @@ describe("AppNav active child display (menu-restructure amendment, FR-004)", () 
     expect(screen.getByText("No grade set")).toBeInTheDocument();
   });
 
-  it('offers a "Switch kid" link to the home page\'s Switch Kid card, not an in-menu popover', async () => {
-    createChildProfile(window.localStorage, "Alex");
-    const user = userEvent.setup();
-    renderAt("/");
-    await user.click(screen.getByText("Menu"));
-
-    expect(screen.getByRole("link", { name: "Switch kid" })).toBeInTheDocument();
-    expect(screen.queryByRole("dialog", { name: "Switch kid" })).not.toBeInTheDocument();
-  });
 });
 
 describe("AppNav narrow-screen reachability (FR-015, menu-restructure amendment)", () => {
-  it("keeps the child/grade display and the language flag on the bar (never collapsed) and every other control reachable via the details disclosure", () => {
+  it("keeps the child/grade display and the language flag on the bar (never collapsed) and navigation links reachable via the menu button", () => {
     createChildProfile(window.localStorage, "Alex", 2);
     renderAt("/");
 
-    // Child/grade and the selected flag are outside .app-nav-details-body entirely — always in
-    // the DOM and never gated behind the disclosure, regardless of viewport width.
+    // Child/grade and the selected flag are always visible on the bar
     expect(screen.getByText("Home", { selector: ".app-nav-current-page" })).toBeInTheDocument();
     expect(screen.getByText("Alex")).toBeInTheDocument();
     expect(screen.getByText("English")).toBeInTheDocument();
 
-    // The secondary controls start collapsed behind <summary>Menu</summary> (no JS/media-query
-    // gating removes them from the DOM — CSS alone changes layout at narrow widths), so every
-    // control is queryable without first resizing the viewport.
-    expect(screen.getByRole("link", { name: "Documentation" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Blog" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Switch kid" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Switch language" })).toBeInTheDocument();
+    // Navigation links are behind the menu button
+    expect(screen.getByRole("button", { name: "Toggle menu" })).toBeInTheDocument();
   });
 });
 
@@ -155,14 +135,13 @@ describe("AppNav language flag (menu-restructure amendment, FR-011/FR-011a)", ()
     expect(screen.queryByRole("group", { name: "Language preference" })).not.toBeInTheDocument();
   });
 
-  it('offers a "Switch language" link to the home page\'s Switch Language card, where the full flag list lives', async () => {
-    const user = userEvent.setup();
+  it("shows only the selected flag on the nav bar, not the full language choice list", () => {
     renderAt("/");
-    await user.click(screen.getByText("Menu"));
 
-    expect(screen.getByRole("link", { name: "Switch language" })).toHaveAttribute(
-      "href",
-      "/#switch-language",
-    );
+    // Only the selected flag is shown
+    expect(screen.getByText("English")).toBeInTheDocument();
+    expect(screen.queryByText("French")).not.toBeInTheDocument();
+    // No language preference group visible (that's in the SwitchLanguageCard, rendered elsewhere)
+    expect(screen.queryByRole("group", { name: "Language preference" })).not.toBeInTheDocument();
   });
 });

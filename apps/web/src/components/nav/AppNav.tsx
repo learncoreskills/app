@@ -1,5 +1,6 @@
 import type { ChildProfile } from "@learncoreskills/profiles";
 import type { Language } from "@learncoreskills/preferences";
+import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 import { useProfiles } from "../../hooks/useProfiles.js";
@@ -44,9 +45,14 @@ export function AppNav() {
   const { label, skin } = useCurrentPage();
   const { children, activeChildId } = useProfiles();
   const { language } = useLanguagePreference();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const activeChild = children.find((c) => c.id === activeChildId) ?? null;
   const selectedFlag = FLAGS[language];
+
+  function handleMenuToggle() {
+    setMenuOpen(!menuOpen);
+  }
 
   return (
     <header className={`app-nav app-nav--${skin}`}>
@@ -70,31 +76,33 @@ export function AppNav() {
           </span>
         </div>
 
-        <details className="app-nav-details">
-          <summary className="app-nav-details-summary">Menu</summary>
-          <div className="app-nav-details-body">
+        <button
+          className={`app-nav-menu-button${menuOpen ? " is-open" : ""}`}
+          onClick={handleMenuToggle}
+          aria-expanded={menuOpen}
+          aria-label="Toggle menu"
+        >
+          <span aria-hidden="true" className="menu-icon">☰</span>
+        </button>
+
+        {menuOpen && (
+          <div className="app-nav-menu-panel">
             <div className="app-nav-links">
-              <Link to="/" className="app-nav-link">
+              <Link to="/" className="app-nav-link" onClick={() => setMenuOpen(false)}>
                 Home
               </Link>
-              <Link to="/docs" className="app-nav-link">
+              <Link to="/docs" className="app-nav-link" onClick={() => setMenuOpen(false)}>
                 Documentation
               </Link>
-              <Link to="/blog" className="app-nav-link">
+              <Link to="/blog" className="app-nav-link" onClick={() => setMenuOpen(false)}>
                 Blog
               </Link>
-              <Link to="/parent" className="app-nav-link">
+              <Link to="/parent" className="app-nav-link" onClick={() => setMenuOpen(false)}>
                 Parent Area
-              </Link>
-              <Link to="/#switch-kid" className="app-nav-link">
-                Switch kid
-              </Link>
-              <Link to="/#switch-language" className="app-nav-link">
-                Switch language
               </Link>
             </div>
           </div>
-        </details>
+        )}
       </nav>
     </header>
   );

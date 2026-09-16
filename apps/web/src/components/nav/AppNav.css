@@ -22,33 +22,71 @@
   font-weight: 700;
 }
 
-.app-nav-details {
-  display: flex;
-  align-items: center;
-}
-
-.app-nav-details-summary {
+.app-nav-menu-button {
+  background: transparent;
+  border: none;
   cursor: pointer;
-  list-style: none;
-  font-weight: 600;
-}
-
-.app-nav-details-summary::-webkit-details-marker {
-  display: none;
-}
-
-.app-nav-details-body {
+  padding: 0.5rem 0.75rem;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding-top: 0.5rem;
+  justify-content: center;
+  font-size: 1.5rem;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  flex-shrink: 0;
+}
+
+.app-nav-menu-button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.app-nav-menu-button.is-open {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.app-nav-menu-panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 200px;
+  background: var(--color-card, white);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  animation: slideDown 0.2s ease-out;
+  border-radius: 4px;
+  margin-top: 0.5rem;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-nav-menu-panel .app-nav-links {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0.5rem;
 }
 
 .app-nav-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
+}
+
+.app-nav-link {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background-color 0.2s;
 }
 
 .app-nav-child {
@@ -74,10 +112,12 @@
 }
 
 .app-nav-language {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.35rem;
   font-weight: 600;
+  white-space: nowrap;
+  font-size: 0.9rem;
 }
 
 .language-flag-control {
@@ -162,9 +202,52 @@
   color: var(--docs-color-text, #2b2b2e);
 }
 
-@media (max-width: 420px) {
-  .app-nav-details-body {
-    flex-direction: column;
-    align-items: flex-start;
+@media (max-width: 768px) {
+  .app-nav-bar {
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .app-nav-status {
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .app-nav-language {
+    font-size: 0.8rem;
+  }
+
+  .app-nav-current-page {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-nav-bar {
+    flex-wrap: wrap;
+  }
+
+  .app-nav-status {
+    order: 2;
+    width: 100%;
+  }
+
+  .app-nav-current-page {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .app-nav-menu-button {
+    order: 3;
+  }
+
+  .app-nav-child-name {
+    display: none;
+  }
+
+  .app-nav-language {
+    flex-basis: 100%;
   }
 }

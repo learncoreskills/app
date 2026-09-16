@@ -19,8 +19,11 @@ async function openActivityList(user: ReturnType<typeof userEvent.setup>): Promi
 }
 
 describe("App", () => {
-  it("prompts for a first child profile when none exist, with no payment prompt", () => {
+  it("prompts for a first child profile when none exist, with no payment prompt", async () => {
+    const user = userEvent.setup();
     render(<App />);
+    // Open the switch kid panel to find the form
+    await user.click(screen.getByRole("button", { name: "Switch child" }));
     expect(screen.getByLabelText("Child's name")).toBeInTheDocument();
     expect(screen.queryByText(/pay|upgrade|subscri|premium|\$/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Tier/)).not.toBeInTheDocument();
@@ -29,7 +32,7 @@ describe("App", () => {
   it("shows a Documentation link even before any child profile exists (FR-011)", async () => {
     const user = userEvent.setup();
     render(<App />);
-    await user.click(screen.getByText("Menu"));
+    await user.click(screen.getByRole("button", { name: "Toggle menu" }));
     expect(screen.getByRole("link", { name: "Documentation" })).toHaveAttribute("href", "/docs");
   });
 
@@ -37,23 +40,33 @@ describe("App", () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByText("Menu"));
+    await user.click(screen.getByRole("button", { name: "Toggle menu" }));
     await user.click(screen.getByRole("link", { name: "Parent Area" }));
     expect(screen.getByText("Parent Area", { selector: ".app-nav-current-page" })).toBeInTheDocument();
 
     // Return to "/" so BrowserRouter's shared history doesn't leak into later tests in this file.
-    await user.click(screen.getByText("Menu"));
+    await user.click(screen.getByRole("button", { name: "Toggle menu" }));
     await user.click(screen.getByRole("link", { name: "Home" }));
-    expect(screen.getByLabelText("Child's name")).toBeInTheDocument();
+    // After going back to home, the switch kid panel button should be visible
+    expect(screen.getByRole("button", { name: "Switch child" })).toBeInTheDocument();
   });
 
   it("runs a full session end to end and marks the competency Passed on the Syllabus (024-syllabus-competency-score)", async () => {
     const user = userEvent.setup();
     render(<App />);
 
+    // Open the switch kid panel to create a child
+    await user.click(screen.getByRole("button", { name: "Switch child" }));
+    // Wait for the panel to open
+    await waitFor(() => expect(screen.getByRole("heading", { name: /Add your first child|Switch kid/ })).toBeInTheDocument());
     await user.type(screen.getByLabelText("Child's name"), "Alex");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
+    // Wait for Alex to appear in the nav bar
+    await waitFor(() => expect(screen.getByText("Alex")).toBeInTheDocument(), { timeout: 5000 });
+
+    // Wait for the subjects list to appear
+    await waitFor(() => expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument(), { timeout: 5000 });
     await goToMathematics(user);
 
     // Before any attempt, Addition is listed as "Not yet" on the Grade 1 syllabus (a new child
@@ -113,8 +126,12 @@ describe("App", () => {
     const user = userEvent.setup();
     render(<App />);
 
+    await user.click(screen.getByRole("button", { name: "Switch child" }));
     await user.type(screen.getByLabelText("Child's name"), "Alex");
     await user.click(screen.getByRole("button", { name: "Add child" }));
+
+    // Wait for the subjects list to appear
+    await waitFor(() => expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument(), { timeout: 5000 });
 
     // Build real Grade 1 addition mastery first.
     await goToMathematics(user);
@@ -176,20 +193,34 @@ describe("App", () => {
     const user = userEvent.setup();
     render(<App />);
 
+    await user.click(screen.getByRole("button", { name: "Switch child" }));
     await user.type(screen.getByLabelText("Child's name"), "Alex");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
+    // Wait for the panel to close
+    await waitFor(() =>
+      expect(screen.queryByRole("heading", { name: "Switch kid" })).not.toBeInTheDocument(),
+    );
+
     // 023-persistent-nav-menu (menu-restructure amendment, FR-006/FR-016): once a child is
-    // active, add/switch happens on the home page's always-visible Switch Kid card, not inline
+    // active, add/switch happens via the Switch Kid panel at the top, not inline
     // as part of the Subjects area and not behind a menu popover.
+    await user.click(screen.getByRole("button", { name: "Switch child" }));
     await user.type(screen.getByLabelText("Child's name"), "Sam");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
+    // Wait for the panel to close
+    await waitFor(() =>
+      expect(screen.queryByRole("heading", { name: "Switch kid" })).not.toBeInTheDocument(),
+    );
+
     // Alex is active (auto-activated first); switch to Sam and back — neither has practiced
     // anything, so neither shows any mastery tag (spec.md FR-011), in either direction.
+    await user.click(screen.getByRole("button", { name: "Switch child" }));
     await user.click(screen.getByRole("button", { name: "Switch to Sam" }));
     expect(screen.queryByText(/%|not enough attempts/i)).not.toBeInTheDocument();
 
+    await user.click(screen.getByRole("button", { name: "Switch child" }));
     await user.click(screen.getByRole("button", { name: "Switch to Alex" }));
     expect(screen.queryByText(/%|not enough attempts/i)).not.toBeInTheDocument();
   });
@@ -200,9 +231,12 @@ describe("App", () => {
 
     expect(screen.queryByRole("link", { name: "Mathematics" })).not.toBeInTheDocument();
 
+    await user.click(screen.getByRole("button", { name: "Switch child" }));
     await user.type(screen.getByLabelText("Child's name"), "Alex");
     await user.click(screen.getByRole("button", { name: "Add child" }));
-    expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument();
+
+    // Wait for the subjects list to appear
+    await waitFor(() => expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument(), { timeout: 5000 });
     expect(screen.queryByText("Choose activities to practice")).not.toBeInTheDocument();
 
     await goToMathematics(user);
