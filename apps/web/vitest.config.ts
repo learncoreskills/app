@@ -6,6 +6,15 @@ export default defineConfig({
     // (rendered by BuildInfo) needs to be duplicated here too.
     __BUILD_DATE__: JSON.stringify("00000000"),
   },
+  server: {
+    fs: {
+      // Vitest uses this config file instead of vite.config.ts (see above), so the
+      // server.fs.allow stopgap for sibling-repo markdown (import.meta.glob in loadBlog.ts/
+      // loadNarrativeDocs.ts — see vite.config.ts's own comment on this same entry) needs to be
+      // duplicated here too, or blog/docs content fails to collect under test.
+      allow: ["../../../specs", "../../../blog", "."],
+    },
+  },
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test-setup.ts"],

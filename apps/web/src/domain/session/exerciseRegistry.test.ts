@@ -26,7 +26,7 @@ const fakeExercise: ExerciseDefinition = {
   pluginId: "fake-plugin",
   competency: fakeCompetency,
   competencies: [fakeCompetency],
-  createSession: (grade, _seed) => ({
+  createSession: (grade) => ({
     grade,
     questions: [
       {
