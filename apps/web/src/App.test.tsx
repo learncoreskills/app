@@ -1,8 +1,13 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it } from "vitest";
 
+import { createChildProfile } from "@learncoreskills/profiles";
+
 import { App } from "./App.js";
+import { ProfilesProvider } from "./hooks/useProfiles.js";
+import { SubjectPracticePage } from "./components/SubjectPracticePage.js";
 
 beforeEach(() => {
   window.localStorage.clear();
@@ -33,7 +38,7 @@ describe("App", () => {
     const user = userEvent.setup();
     render(<App />);
     await user.click(screen.getByRole("button", { name: "Toggle menu" }));
-    expect(screen.getByRole("link", { name: "Documentation" })).toHaveAttribute("href", "/docs");
+    expect(screen.getByRole("link", { name: "Documentation" })).toHaveAttribute("href", "/en/docs");
   });
 
   it("shows a Parent Area link that navigates to /parent, and back again", async () => {
@@ -250,5 +255,52 @@ describe("App", () => {
     await user.click(screen.getByRole("button", { name: "Toggle menu" }));
     await user.click(screen.getByRole("link", { name: "Home" }));
     expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument();
+  });
+});
+
+/** 027-seo-optimization: contracts/language-routing.contract.md's Test Expectations — a minimal
+ *  route tree exercising SubjectPracticePage directly under both `:lang` values, without needing a
+ *  full child-creation flow through <App/> for each case. */
+function renderSubjectAt(path: string) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <ProfilesProvider>
+        <Routes>
+          <Route path="/:lang/subjects/:subjectId" element={<SubjectPracticePage />} />
+        </Routes>
+      </ProfilesProvider>
+    </MemoryRouter>,
+  );
+}
+
+describe("URL-based language routing (027-seo-optimization)", () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    createChildProfile(window.localStorage, "Alex");
+  });
+
+  it("renders SubjectPracticePage at both /en/subjects/mathematics and /fr/subjects/mathematics", () => {
+    const en = renderSubjectAt("/en/subjects/mathematics");
+    expect(screen.getByRole("button", { name: "Syllabus" })).toBeInTheDocument();
+    en.unmount();
+
+    renderSubjectAt("/fr/subjects/mathematics");
+    expect(screen.getByRole("button", { name: "Syllabus" })).toBeInTheDocument();
+  });
+
+  it("renders /fr/subjects/mathematics successfully even though no French content variant exists yet (no 404, spec Edge Case)", () => {
+    renderSubjectAt("/fr/subjects/mathematics");
+    expect(screen.queryByText(/couldn't be found/i)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Syllabus" })).toBeInTheDocument();
+  });
+
+  it("redirects a bare legacy path (/subjects/mathematics) to /en/subjects/mathematics, rendering the real page there (FR-012)", async () => {
+    window.history.pushState({}, "", "/subjects/mathematics");
+    render(<App />);
+
+    // <BareRedirect> issues a client-side <Navigate>, landing on the real /en/subjects/mathematics
+    // route — SubjectPracticePage renders there exactly as it would from a direct visit.
+    await waitFor(() => expect(window.location.pathname).toBe("/en/subjects/mathematics"));
+    expect(screen.getByRole("button", { name: "Syllabus" })).toBeInTheDocument();
   });
 });

@@ -6,6 +6,7 @@ import { exercises } from "../domain/session/exerciseRegistry.js";
 import { useChildGrade } from "../hooks/useChildGrade.js";
 import { useMasterySignals } from "../hooks/useMasterySignals.js";
 import { useProfiles } from "../hooks/useProfiles.js";
+import { useTranslation } from "../i18n/useTranslation.js";
 import type { PracticeSessionSelection } from "../domain/session/mixedSession.js";
 import type { ExerciseDefinition } from "../domain/session/exerciseRegistry.js";
 import { skillsFrameworkSkillsByDomain, skillsFrameworkTierLabels } from "../domain/curriculum/skillsFrameworkSkills.js";
@@ -71,6 +72,7 @@ export function SubjectPracticePage() {
   const { activeChildId } = useProfiles();
   const { currentGrade: schoolGrade } = useChildGrade(activeChildId);
   const readMasterySignals = useMasterySignals();
+  const { t, lang } = useTranslation();
 
   const pageSource = resolveSubjectPage(subjectId ?? "");
   const AVAILABLE_GRADES = availableGradesFor(pageSource);
@@ -93,7 +95,7 @@ export function SubjectPracticePage() {
   }));
 
   if (activeChildId === null || pageSource.kind === "not-found") {
-    return <Navigate to="/" replace />;
+    return <Navigate to={`/${lang}/`} replace />;
   }
 
   function openSyllabus(): void {
@@ -170,9 +172,7 @@ export function SubjectPracticePage() {
               onStart={(selections) => setScreen({ name: "session", selections, returnTo: null })}
             />
           ) : (
-            <p className="practice-tab-coming-soon">
-              Practice activities for this subject are coming soon.
-            </p>
+            <p className="practice-tab-coming-soon">{t("subjectPage.comingSoon")}</p>
           ))}
 
         {screen.name === "syllabus" && (

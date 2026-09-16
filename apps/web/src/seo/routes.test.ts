@@ -32,13 +32,14 @@ describe("allRoutes", () => {
     expect(routes).toHaveLength(expected);
   });
 
-  it("produces exactly one legacyRedirect descriptor per distinct path", () => {
+  it("produces exactly one legacyRedirect descriptor per distinct path except '/' (the SPA shell, not a legacy redirect)", () => {
     const routes = allRoutes();
     const canonicalPaths = new Set(
       routes.filter((r) => r.kind !== "legacyRedirect").map((r) => r.path),
     );
     const legacyRoutes = routes.filter((r) => r.kind === "legacyRedirect");
-    expect(legacyRoutes).toHaveLength(canonicalPaths.size);
+    expect(legacyRoutes).toHaveLength(canonicalPaths.size - 1);
+    expect(legacyRoutes.some((r) => r.path === "/")).toBe(false);
     const legacyPaths = legacyRoutes.map((r) => r.path);
     expect(new Set(legacyPaths).size).toBe(legacyPaths.length);
     for (const route of legacyRoutes) {

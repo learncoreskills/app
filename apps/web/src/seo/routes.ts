@@ -52,11 +52,14 @@ function blogRoutes(): RouteDescriptor[] {
 /** One `legacyRedirect`-kind descriptor per distinct `path` produced above (research.md
  *  Decision 3 / FR-012 / SC-005) — language-agnostic, the redirect always targets "en". Consumed
  *  only by the prerender script's redirect-page writer, never by `sitemapEntriesFrom` or by
- *  `pageMetadataFor` in its normal per-language form. */
+ *  `pageMetadataFor` in its normal per-language form. Excludes `path === "/"` — the bare site root
+ *  is `dist/index.html`, the actual SPA shell (which itself redirects client-side to `/en/`), not
+ *  a legacy path needing its own separate redirect page; giving it one here would overwrite that
+ *  shell file. */
 function legacyRedirectRoutes(canonical: RouteDescriptor[]): RouteDescriptor[] {
   const seen = new Map<string, RouteDescriptor>();
   for (const route of canonical) {
-    if (!seen.has(route.path)) {
+    if (route.path !== "/" && !seen.has(route.path)) {
       seen.set(route.path, route);
     }
   }

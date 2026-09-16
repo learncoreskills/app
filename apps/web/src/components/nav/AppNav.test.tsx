@@ -67,10 +67,10 @@ describe("AppNav links", () => {
     renderAt("/docs");
     await user.click(screen.getByRole("button", { name: "Toggle menu" }));
 
-    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
-    expect(screen.getByRole("link", { name: "Documentation" })).toHaveAttribute("href", "/docs");
-    expect(screen.getByRole("link", { name: "Blog" })).toHaveAttribute("href", "/blog");
-    expect(screen.getByRole("link", { name: "Parent Area" })).toHaveAttribute("href", "/parent");
+    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/en/");
+    expect(screen.getByRole("link", { name: "Documentation" })).toHaveAttribute("href", "/en/docs");
+    expect(screen.getByRole("link", { name: "Blog" })).toHaveAttribute("href", "/en/blog");
+    expect(screen.getByRole("link", { name: "Parent Area" })).toHaveAttribute("href", "/en/parent");
   });
 });
 

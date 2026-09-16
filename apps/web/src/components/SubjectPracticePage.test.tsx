@@ -13,7 +13,7 @@ function renderAt(path: string) {
     <MemoryRouter initialEntries={[path]}>
       <ProfilesProvider>
         <Routes>
-          <Route path="/" element={<div>home page</div>} />
+          <Route path="/en/" element={<div>home page</div>} />
           <Route path="/subjects/:subjectId" element={<SubjectPracticePage />} />
         </Routes>
       </ProfilesProvider>

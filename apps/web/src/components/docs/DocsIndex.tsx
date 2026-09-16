@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 
 import { documentationEntries } from "../../content/index.js";
 import type { DocStatus, DocumentationEntry } from "../../content/types.js";
+import { useTranslation } from "../../i18n/useTranslation.js";
 
 const CATEGORY_LABELS: Record<DocumentationEntry["category"], string> = {
   spec: "Specifications",
@@ -20,12 +21,13 @@ function StatusBadge({ status }: { status: DocStatus }) {
 }
 
 export function DocsIndex() {
+  const { t, lang } = useTranslation();
   const categories: DocumentationEntry["category"][] = ["spec", "product", "architecture"];
 
   return (
     <div>
-      <h1>Documentation</h1>
-      <p>Every specification and reference document behind this product, shipped and planned.</p>
+      <h1>{t("docsIndex.heading")}</h1>
+      <p>{t("docsIndex.intro")}</p>
       {categories.map((category) => {
         const entries = documentationEntries.filter((e) => e.category === category);
         if (entries.length === 0) {
@@ -37,7 +39,7 @@ export function DocsIndex() {
             <ul className="docs-entry-list">
               {entries.map((entry) => (
                 <li key={entry.id}>
-                  <Link to={`/docs/${entry.id}`}>{entry.title}</Link>
+                  <Link to={`/${lang}/docs/${entry.id}`}>{entry.title}</Link>
                   {entry.status !== undefined && (
                     <div className="docs-entry-meta">
                       <StatusBadge status={entry.status} />

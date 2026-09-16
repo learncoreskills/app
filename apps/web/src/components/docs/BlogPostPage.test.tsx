@@ -26,6 +26,6 @@ describe("BlogPostPage", () => {
   it("shows a not-found state with a link back to /blog for an unknown id", () => {
     renderAt("does-not-exist");
     expect(screen.getByText(/couldn't be found/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Back to blog/i })).toHaveAttribute("href", "/blog");
+    expect(screen.getByRole("link", { name: /Back to blog/i })).toHaveAttribute("href", "/en/blog");
   });
 });

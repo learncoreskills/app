@@ -5,6 +5,7 @@ import { Link, useLocation } from "react-router-dom";
 
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { subjectLabelFor } from "../../domain/curriculum/subjectSyllabus.js";
+import { useTranslation } from "../../i18n/useTranslation.js";
 import { useLanguagePreference } from "./useLanguagePreference.js";
 
 function formatGrade(grade: ChildProfile["currentGrade"]): string {
@@ -17,20 +18,30 @@ const FLAGS: Record<Language, { flag: string; label: string }> = {
   fr: { flag: "🇫🇷", label: "French" },
 };
 
+/** Strips a leading `/en` or `/fr` segment, if present, so the page-kind checks below work the
+ *  same whether the app is on a `/:lang/...` route or (briefly, before its redirect fires) a bare
+ *  legacy path (027-seo-optimization). */
+function pathWithoutLangPrefix(pathname: string): string {
+  const match = /^\/(en|fr)(\/.*|$)/.exec(pathname);
+  return match ? (match[2] === "" ? "/" : match[2]!) : pathname;
+}
+
 /** Derives the current-page label and visual skin from the route, so every page automatically
  *  stays correct without each page remembering to announce itself (research.md item 2). */
 function useCurrentPage(): { label: string; skin: "playful" | "professional" } {
   const { pathname } = useLocation();
+  const { t } = useTranslation();
+  const path = pathWithoutLangPrefix(pathname);
 
-  if (pathname === "/") return { label: "Home", skin: "playful" };
-  if (pathname.startsWith("/subjects/")) {
-    const subjectId = pathname.split("/")[2] ?? "";
+  if (path === "/") return { label: t("nav.home"), skin: "playful" };
+  if (path.startsWith("/subjects/")) {
+    const subjectId = path.split("/")[2] ?? "";
     return { label: subjectLabelFor(subjectId), skin: "playful" };
   }
-  if (pathname.startsWith("/docs")) return { label: "Documentation", skin: "professional" };
-  if (pathname.startsWith("/blog")) return { label: "Blog", skin: "professional" };
-  if (pathname === "/parent") return { label: "Parent Area", skin: "professional" };
-  return { label: "Home", skin: "playful" };
+  if (path.startsWith("/docs")) return { label: t("nav.documentation"), skin: "professional" };
+  if (path.startsWith("/blog")) return { label: t("nav.blog"), skin: "professional" };
+  if (path === "/parent") return { label: t("nav.parentArea"), skin: "professional" };
+  return { label: t("nav.home"), skin: "playful" };
 }
 
 /** 023-persistent-nav-menu: the single shared persistent menu shown on every page, replacing the
@@ -45,6 +56,7 @@ export function AppNav() {
   const { label, skin } = useCurrentPage();
   const { children, activeChildId } = useProfiles();
   const { language } = useLanguagePreference();
+  const { lang, t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const activeChild = children.find((c) => c.id === activeChildId) ?? null;
@@ -88,17 +100,17 @@ export function AppNav() {
         {menuOpen && (
           <div className="app-nav-menu-panel">
             <div className="app-nav-links">
-              <Link to="/" className="app-nav-link" onClick={() => setMenuOpen(false)}>
-                Home
+              <Link to={`/${lang}/`} className="app-nav-link" onClick={() => setMenuOpen(false)}>
+                {t("nav.home")}
               </Link>
-              <Link to="/docs" className="app-nav-link" onClick={() => setMenuOpen(false)}>
-                Documentation
+              <Link to={`/${lang}/docs`} className="app-nav-link" onClick={() => setMenuOpen(false)}>
+                {t("nav.documentation")}
               </Link>
-              <Link to="/blog" className="app-nav-link" onClick={() => setMenuOpen(false)}>
-                Blog
+              <Link to={`/${lang}/blog`} className="app-nav-link" onClick={() => setMenuOpen(false)}>
+                {t("nav.blog")}
               </Link>
-              <Link to="/parent" className="app-nav-link" onClick={() => setMenuOpen(false)}>
-                Parent Area
+              <Link to={`/${lang}/parent`} className="app-nav-link" onClick={() => setMenuOpen(false)}>
+                {t("nav.parentArea")}
               </Link>
             </div>
           </div>

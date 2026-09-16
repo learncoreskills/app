@@ -25,6 +25,6 @@ describe("DocsIndex", () => {
     );
 
     const link = screen.getByRole("link", { name: /Daily Practice/i });
-    expect(link).toHaveAttribute("href", "/docs/005-daily-practice");
+    expect(link).toHaveAttribute("href", "/en/docs/005-daily-practice");
   });
 });

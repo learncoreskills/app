@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 
 import "../../docs.css";
 import { useProfiles } from "../../hooks/useProfiles.js";
+import { useTranslation } from "../../i18n/useTranslation.js";
 import { BuildInfo } from "../BuildInfo.js";
 import { AdvancementReport } from "./AdvancementReport.js";
 import { CompetencyReference } from "./CompetencyReference.js";
@@ -21,6 +22,7 @@ import { ImportChildButton } from "./ImportChildButton.js";
  */
 export function ParentArea() {
   const { activeChildId, refresh } = useProfiles();
+  const { lang } = useTranslation();
 
   return (
     <div className="docs-theme">
@@ -28,7 +30,7 @@ export function ParentArea() {
         {activeChildId === null ? (
           <div>
             <p>
-              No active child profile yet. <Link to="/">Create a child profile first</Link>, or
+              No active child profile yet. <Link to={`/${lang}/`}>Create a child profile first</Link>, or
               import a previously exported child below.
             </p>
             <ImportChildButton onImported={refresh} />

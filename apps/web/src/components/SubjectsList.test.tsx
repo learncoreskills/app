@@ -17,7 +17,7 @@ describe("SubjectsList", () => {
     expect(screen.getAllByRole("link")).toHaveLength(skillsFrameworkDomains.length);
     for (const domain of skillsFrameworkDomains) {
       const link = screen.getByRole("link", { name: subjectLabelFor(domain.domainKey) });
-      expect(link).toHaveAttribute("href", `/subjects/${domain.domainKey}`);
+      expect(link).toHaveAttribute("href", `/en/subjects/${domain.domainKey}`);
     }
   });
 });

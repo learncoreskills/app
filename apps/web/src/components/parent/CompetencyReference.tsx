@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
 import { skillsFrameworkDomains } from "../../domain/curriculum/skillsFramework.js";
+import { useTranslation } from "../../i18n/useTranslation.js";
 
 /**
  * Parent-facing "what your child will learn" intro (013-competency-reference). The
@@ -9,6 +10,8 @@ import { skillsFrameworkDomains } from "../../domain/curriculum/skillsFramework.
  * and intro paragraph, followed by a plain list of links to every subject's page.
  */
 export function CompetencyReference() {
+  const { lang } = useTranslation();
+
   return (
     <section className="competency-reference" aria-label="What your child will learn">
       <h2>What your child will learn</h2>
@@ -21,7 +24,7 @@ export function CompetencyReference() {
       <ul className="competency-subject-links">
         {skillsFrameworkDomains.map((domain) => (
           <li key={domain.domainKey}>
-            <Link to={`/subjects/${domain.domainKey}`}>{domain.label}</Link>
+            <Link to={`/${lang}/subjects/${domain.domainKey}`}>{domain.label}</Link>
           </li>
         ))}
       </ul>

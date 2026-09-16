@@ -13,7 +13,7 @@ describe("BlogIndex", () => {
     );
 
     const links = screen.getAllByRole("link");
-    expect(links[0]).toHaveAttribute("href", "/blog/making-setup-faster");
+    expect(links[0]).toHaveAttribute("href", "/en/blog/making-setup-faster");
     expect(screen.queryByRole("link", { name: /README/i })).not.toBeInTheDocument();
     expect(document.querySelectorAll(".docs-entry-summary").length).toBeGreaterThan(0);
   });

@@ -25,7 +25,7 @@ describe("DocPage", () => {
     expect(screen.getByText(/couldn't be found/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Back to documentation/i })).toHaveAttribute(
       "href",
-      "/docs",
+      "/en/docs",
     );
   });
 });
