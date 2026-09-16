@@ -394,6 +394,157 @@ body {
   color: var(--color-ink-soft);
 }
 
+/* Subject page: Practice / Syllabus tabs (024-syllabus-competency-score) */
+
+.subject-practice-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.subject-practice-tabs button {
+  flex: 1;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 0.7rem 1rem;
+  border: 3px solid rgba(124, 77, 255, 0.15);
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease,
+    border-color 0.12s ease;
+}
+
+.subject-practice-tabs button:hover {
+  border-color: var(--color-purple);
+}
+
+.subject-practice-tabs button.active {
+  background: var(--color-purple);
+  border-color: var(--color-purple);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--color-purple-dark);
+}
+
+/* Syllabus view (024-syllabus-competency-score) */
+
+.syllabus-view-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.syllabus-view-title {
+  text-align: center;
+}
+
+.syllabus-view-title .card-title {
+  margin: 0;
+  justify-content: center;
+}
+
+.syllabus-view-subtitle {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--color-ink-soft);
+  margin-top: 0.15rem;
+}
+
+.syllabus-nav-btn {
+  flex-shrink: 0;
+}
+
+.syllabus-empty-state {
+  color: var(--color-ink-soft);
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+.syllabus-entry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.syllabus-entry {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  text-align: left;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-md);
+  border: 3px solid rgba(124, 77, 255, 0.1);
+  background: #fbfaff;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    border-color 0.12s ease;
+}
+
+.syllabus-entry:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-purple);
+}
+
+.syllabus-entry-status-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.syllabus-entry-status-icon-passed {
+  background: var(--color-green);
+  color: #fff;
+}
+
+.syllabus-entry-status-icon-not-yet {
+  background: #eee6ff;
+  color: var(--color-ink-soft);
+}
+
+.syllabus-entry-label {
+  flex: 1;
+  font-weight: 600;
+}
+
+.syllabus-entry-status {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+}
+
+.syllabus-entry-status-passed {
+  background: rgba(62, 207, 110, 0.15);
+  color: #1f8f47;
+}
+
+.syllabus-entry-status-not-yet {
+  background: rgba(124, 77, 255, 0.1);
+  color: var(--color-ink-soft);
+}
+
 .progress-track {
   display: block;
   width: 100%;

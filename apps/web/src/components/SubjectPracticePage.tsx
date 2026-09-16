@@ -10,7 +10,6 @@ import { exercises } from "../exercises.js";
 import { GradePicker } from "./GradePicker.js";
 import { PracticeSession } from "./PracticeSession.js";
 import { SyllabusView } from "./SyllabusView.js";
-import { TopicMasteryTags } from "./TopicMasteryTags.js";
 
 type Grade = "P" | 1 | 2 | 3 | 4 | 5;
 
@@ -78,8 +77,6 @@ export function SubjectPracticePage() {
   return (
     <main className="app-shell">
       <section>
-        <TopicMasteryTags childId={activeChildId} />
-
         <div className="subject-practice-tabs">
           <button
             type="button"

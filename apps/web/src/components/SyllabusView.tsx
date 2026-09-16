@@ -4,6 +4,16 @@ import { allCompetencies } from "../curriculum.js";
 import { skillLabelFor } from "../report/skillTable.js";
 import { buildSyllabusGrade } from "../syllabus.js";
 import { readMasterySignals } from "../storage/masterySignals.js";
+import { skillsFrameworkTierLabels } from "../skillsFrameworkSkills.js";
+
+const GRADE_TIER: Record<"P" | 1 | 2 | 3 | 4 | 5, keyof typeof skillsFrameworkTierLabels> = {
+  P: "P",
+  1: "G1",
+  2: "G2",
+  3: "G3",
+  4: "G4",
+  5: "G5",
+};
 
 export interface SyllabusViewProps {
   childId: string;
@@ -33,18 +43,35 @@ export function SyllabusView({
 }: SyllabusViewProps) {
   const signals = readMasterySignals(childId);
   const { entries } = buildSyllabusGrade(signals, allCompetencies, grade);
+  const gradeLabel = skillsFrameworkTierLabels[GRADE_TIER[grade]];
+  const passedCount = entries.filter((e) => e.passStatus === "passed").length;
 
   return (
     <div className="card syllabus-view">
       <div className="syllabus-view-header">
-        <button type="button" onClick={onPrevGrade} disabled={!hasPrevGrade}>
-          <span aria-hidden="true">◀ </span>Previous grade
+        <button
+          type="button"
+          className="btn-ghost syllabus-nav-btn"
+          onClick={onPrevGrade}
+          disabled={!hasPrevGrade}
+        >
+          <span aria-hidden="true">◀</span> Previous grade
         </button>
-        <h2 className="card-title">
-          <span aria-hidden="true">📖 </span>Syllabus
-        </h2>
-        <button type="button" onClick={onNextGrade} disabled={!hasNextGrade}>
-          Next grade<span aria-hidden="true"> ▶</span>
+        <div className="syllabus-view-title">
+          <h2 className="card-title">{gradeLabel}</h2>
+          {entries.length > 0 && (
+            <span className="syllabus-view-subtitle">
+              {passedCount} of {entries.length} passed
+            </span>
+          )}
+        </div>
+        <button
+          type="button"
+          className="btn-ghost syllabus-nav-btn"
+          onClick={onNextGrade}
+          disabled={!hasNextGrade}
+        >
+          Next grade <span aria-hidden="true">▶</span>
         </button>
       </div>
       {entries.length === 0 ? (
@@ -58,6 +85,12 @@ export function SyllabusView({
                 className="syllabus-entry"
                 onClick={() => onSelectCompetency(competency, grade)}
               >
+                <span
+                  className={`syllabus-entry-status-icon syllabus-entry-status-icon-${passStatus}`}
+                  aria-hidden="true"
+                >
+                  {passStatus === "passed" ? "✓" : "○"}
+                </span>
                 <span className="syllabus-entry-label">{skillLabelFor(competency.id)}</span>
                 <span
                   className={`syllabus-entry-status syllabus-entry-status-${passStatus}`}

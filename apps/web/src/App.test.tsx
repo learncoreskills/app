@@ -47,17 +47,24 @@ describe("App", () => {
     expect(screen.getByLabelText("Child's name")).toBeInTheDocument();
   });
 
-  it("runs a full session end to end and shows a new per-topic mastery tag (019-per-topic-grade-progression)", async () => {
+  it("runs a full session end to end and marks the competency Passed on the Syllabus (024-syllabus-competency-score)", async () => {
     const user = userEvent.setup();
     render(<App />);
 
     await user.type(screen.getByLabelText("Child's name"), "Alex");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
-    // No topic has been attempted yet — no mastery tag of any kind (spec.md FR-011).
-    expect(screen.queryByText(/%|not enough attempts/i)).not.toBeInTheDocument();
-
     await goToMathematics(user);
+
+    // Before any attempt, Addition is listed as "Not yet" on the Grade 1 syllabus (a new child
+    // with no school grade set starts the syllabus at "P", so advance one grade first).
+    await user.click(screen.getByRole("button", { name: "Syllabus" }));
+    await user.click(screen.getByRole("button", { name: /Next grade/ }));
+    const additionRowBefore = screen
+      .getByText("Addition", { selector: ".syllabus-entry-label" })
+      .closest("button")!;
+    expect(within(additionRowBefore).getByText("Not yet")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Practice" }));
 
     // Answer every question correctly across two 10-question sessions (read the operands off the
     // DOM) so the outcome is deterministic: 20/20 correct at Grade 1 crosses the new
@@ -92,11 +99,14 @@ describe("App", () => {
       );
     }
 
-    // Scoped to the tag's own classes — "Addition"/"G2" would otherwise also match the checkbox
-    // label and the (always-rendered, per 019-per-topic-grade-progression) school-grade selector.
-    expect(screen.getByText("Addition", { selector: ".topic-mastery-tag-label" })).toBeInTheDocument();
-    expect(screen.getByText("G2", { selector: ".topic-mastery-tag-grade" })).toBeInTheDocument();
-    expect(screen.getByText("Not enough attempts yet")).toBeInTheDocument();
+    // 20/20 correct at Grade 1 crosses the FAST_PASS_ATTEMPTS floor (024-syllabus-competency-score
+    // FR-004, 20 attempts minimum) at >=80%, so Addition now shows Passed on the Grade 1 syllabus.
+    await user.click(screen.getByRole("button", { name: "Syllabus" }));
+    await user.click(screen.getByRole("button", { name: /Next grade/ }));
+    const additionRowAfter = screen
+      .getByText("Addition", { selector: ".syllabus-entry-label" })
+      .closest("button")!;
+    expect(within(additionRowAfter).getByText("Passed")).toBeInTheDocument();
   }, 30000);
 
   it("lets a child with existing Grade 1 mastery immediately start a baseline module, and vice versa (017 FR-006/SC-005)", async () => {
