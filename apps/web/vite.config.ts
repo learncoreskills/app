@@ -12,7 +12,34 @@ export default defineConfig(() => ({
     // Rendered in the footer so a deployed build can be traced back to when it was built.
     __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10).replace(/-/g, "")),
   },
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: "spa-fallback",
+      configResolved() {},
+      apply: "serve",
+      async resolveId(id) {
+        return null;
+      },
+      async transform(code) {
+        return null;
+      },
+      configureServer(server) {
+        return () => {
+          server.middlewares.use((req, res, next) => {
+            if (
+              req.method === "GET" &&
+              !req.url.includes(".") &&
+              !req.url.startsWith("/node_modules")
+            ) {
+              req.url = "/";
+            }
+            next();
+          });
+        };
+      },
+    },
+  ],
   server: {
     fs: {
       // 010-docs-and-blog bundles markdown straight from the sibling specs/blog repos via
