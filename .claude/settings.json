@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(npm test *)",
+      "Bash(npx vitest *)",
+      "Bash(npx tsc *)",
+      "Bash(source ~/.nvm/nvm.sh)",
+      "Bash(scripts/validate.sh)",
+      "Bash(scripts/validate.sh *)"
+    ]
+  }
+}
