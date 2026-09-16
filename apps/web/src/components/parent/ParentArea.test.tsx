@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 
+import { ProfilesProvider } from "../../hooks/useProfiles.js";
 import { ParentArea } from "./ParentArea.js";
 
 beforeEach(() => {
@@ -13,7 +14,9 @@ describe("ParentArea", () => {
   it("shows a create-a-profile-first state when there is no active child", () => {
     render(
       <MemoryRouter>
-        <ParentArea />
+        <ProfilesProvider>
+          <ParentArea />
+        </ProfilesProvider>
       </MemoryRouter>,
     );
 
@@ -23,7 +26,9 @@ describe("ParentArea", () => {
   it("still offers import with zero existing profiles (restoring onto a fresh device)", () => {
     render(
       <MemoryRouter>
-        <ParentArea />
+        <ProfilesProvider>
+          <ParentArea />
+        </ProfilesProvider>
       </MemoryRouter>,
     );
 
@@ -34,7 +39,9 @@ describe("ParentArea", () => {
     createChildProfile(window.localStorage, "Alex");
     render(
       <MemoryRouter>
-        <ParentArea />
+        <ProfilesProvider>
+          <ParentArea />
+        </ProfilesProvider>
       </MemoryRouter>,
     );
 

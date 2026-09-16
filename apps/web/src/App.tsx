@@ -15,7 +15,7 @@ import { useLanguagePreference } from "./components/nav/useLanguagePreference.js
 import { ParentArea } from "./components/parent/ParentArea.js";
 import { SubjectPracticePage } from "./components/SubjectPracticePage.js";
 import { SubjectsList } from "./components/SubjectsList.js";
-import { useProfiles } from "./hooks/useProfiles.js";
+import { ProfilesProvider, useProfiles } from "./hooks/useProfiles.js";
 
 /** 022-home-subjects-navigation: add-child + subjects list — the activity picker and practice
  *  session live on each subject's own route (SubjectPracticePage).
@@ -36,7 +36,10 @@ function HomePage() {
   );
 }
 
-export function App() {
+/** Renders the routes and the persistent chrome that reads/writes profile state — split out from
+ *  App() so it can sit inside ProfilesProvider and share the one useProfiles() instance with
+ *  every other consumer (AppNav, HomePage, SubjectPracticePage, ParentArea). */
+function AppShell() {
   const { children, activeChildId, createProfile, switchProfile } = useProfiles();
   const { language, setLanguage } = useLanguagePreference();
 
@@ -89,5 +92,13 @@ export function App() {
         <Route path="/parent" element={<ParentArea />} />
       </Routes>
     </BrowserRouter>
+  );
+}
+
+export function App() {
+  return (
+    <ProfilesProvider>
+      <AppShell />
+    </ProfilesProvider>
   );
 }

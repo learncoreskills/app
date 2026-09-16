@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it } from "vitest";
 
+import { ProfilesProvider } from "../../hooks/useProfiles.js";
 import { AppNav } from "./AppNav.js";
 
 beforeEach(() => {
@@ -13,7 +14,9 @@ beforeEach(() => {
 function renderAt(path: string) {
   return render(
     <MemoryRouter initialEntries={[path]}>
-      <AppNav />
+      <ProfilesProvider>
+        <AppNav />
+      </ProfilesProvider>
     </MemoryRouter>,
   );
 }

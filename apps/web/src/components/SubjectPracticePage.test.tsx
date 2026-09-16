@@ -4,16 +4,19 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it } from "vitest";
 
+import { ProfilesProvider } from "../hooks/useProfiles.js";
 import { skillsFrameworkSkillsByDomain } from "../skillsFrameworkSkills.js";
 import { SubjectPracticePage } from "./SubjectPracticePage.js";
 
 function renderAt(path: string) {
   render(
     <MemoryRouter initialEntries={[path]}>
-      <Routes>
-        <Route path="/" element={<div>home page</div>} />
-        <Route path="/subjects/:subjectId" element={<SubjectPracticePage />} />
-      </Routes>
+      <ProfilesProvider>
+        <Routes>
+          <Route path="/" element={<div>home page</div>} />
+          <Route path="/subjects/:subjectId" element={<SubjectPracticePage />} />
+        </Routes>
+      </ProfilesProvider>
     </MemoryRouter>,
   );
 }

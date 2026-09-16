@@ -247,7 +247,7 @@ describe("App", () => {
     expect(screen.getByText("Choose activities to practice")).toBeInTheDocument();
     expect(screen.queryByLabelText("Child's name")).not.toBeInTheDocument();
 
-    await user.click(screen.getByText("Menu"));
+    await user.click(screen.getByRole("button", { name: "Toggle menu" }));
     await user.click(screen.getByRole("link", { name: "Home" }));
     expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument();
   });

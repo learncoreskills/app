@@ -1,22 +1,27 @@
 import { upsertChildProfile } from "@learncoreskills/profiles";
 import { act, renderHook } from "@testing-library/react";
+import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { useProfiles } from "./useProfiles.js";
+import { ProfilesProvider, useProfiles } from "./useProfiles.js";
 
 beforeEach(() => {
   window.localStorage.clear();
 });
 
+function wrapper({ children }: { children: ReactNode }) {
+  return <ProfilesProvider>{children}</ProfilesProvider>;
+}
+
 describe("useProfiles", () => {
   it("starts with no children and no active profile", () => {
-    const { result } = renderHook(() => useProfiles());
+    const { result } = renderHook(() => useProfiles(), { wrapper });
     expect(result.current.children).toEqual([]);
     expect(result.current.activeChildId).toBeNull();
   });
 
   it("createProfile adds a child and auto-activates the first one", () => {
-    const { result } = renderHook(() => useProfiles());
+    const { result } = renderHook(() => useProfiles(), { wrapper });
 
     act(() => result.current.createProfile("Alex"));
 
@@ -26,7 +31,7 @@ describe("useProfiles", () => {
   });
 
   it("createProfile sets the given grade at creation time", () => {
-    const { result } = renderHook(() => useProfiles());
+    const { result } = renderHook(() => useProfiles(), { wrapper });
 
     act(() => result.current.createProfile("Alex", 2));
 
@@ -34,7 +39,7 @@ describe("useProfiles", () => {
   });
 
   it("createProfile for a second child does not change the active child", () => {
-    const { result } = renderHook(() => useProfiles());
+    const { result } = renderHook(() => useProfiles(), { wrapper });
 
     act(() => result.current.createProfile("Alex"));
     const firstId = result.current.activeChildId;
@@ -45,7 +50,7 @@ describe("useProfiles", () => {
   });
 
   it("switchProfile updates the active child", () => {
-    const { result } = renderHook(() => useProfiles());
+    const { result } = renderHook(() => useProfiles(), { wrapper });
 
     act(() => result.current.createProfile("Alex"));
     act(() => result.current.createProfile("Sam"));
@@ -57,7 +62,7 @@ describe("useProfiles", () => {
   });
 
   it("refresh picks up a profile written directly to storage (e.g. by an import)", () => {
-    const { result } = renderHook(() => useProfiles());
+    const { result } = renderHook(() => useProfiles(), { wrapper });
     expect(result.current.children).toEqual([]);
 
     act(() => {
