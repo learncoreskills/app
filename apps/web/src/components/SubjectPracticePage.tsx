@@ -61,30 +61,42 @@ function availableGradesFor(pageSource: ReturnType<typeof resolveSubjectPage>): 
  *  025-subject-syllabus-pages (amendment): Mathematics's Syllabus tab now also shows the full
  *  curriculum-framework reference list per grade (parity with every other subject, FR-004/SC-002),
  *  substituting real Passed/Not-yet status and activity chips only where a tracked Competency
- *  actually backs that framework bullet (buildMathematicsSyllabusGrade). */
+ *  actually backs that framework bullet (buildMathematicsSyllabusGrade).
+ *  025-subject-syllabus-pages (amendment 2, FR-008a): the page now opens on the Syllabus screen by
+ *  default (superseding 022-home-subjects-navigation's original "opens on the picker" default) —
+ *  Practice is reached from there as the second tab. Returning from a completed practice session
+ *  still lands back on Practice (022's FR-007), unaffected by this change. */
 export function SubjectPracticePage() {
   const { subjectId } = useParams<{ subjectId: string }>();
   const { activeChildId } = useProfiles();
   const { currentGrade: schoolGrade } = useChildGrade(activeChildId);
-  const [screen, setScreen] = useState<Screen>({ name: "picker" });
 
   const pageSource = resolveSubjectPage(subjectId ?? "");
-  if (activeChildId === null || pageSource.kind === "not-found") {
-    return <Navigate to="/" replace />;
-  }
-
   const AVAILABLE_GRADES = availableGradesFor(pageSource);
 
   function lowestAvailableGrade(): Grade {
     return AVAILABLE_GRADES[0] ?? 1;
   }
 
+  function defaultSyllabusGrade(): Grade {
+    return schoolGrade !== null && AVAILABLE_GRADES.includes(schoolGrade)
+      ? schoolGrade
+      : lowestAvailableGrade();
+  }
+
+  // 025-subject-syllabus-pages (amendment 2): a subject page opens on its Syllabus tab by
+  // default, at the child's current grade — Practice is reached from there as the second tab.
+  const [screen, setScreen] = useState<Screen>(() => ({
+    name: "syllabus",
+    grade: defaultSyllabusGrade(),
+  }));
+
+  if (activeChildId === null || pageSource.kind === "not-found") {
+    return <Navigate to="/" replace />;
+  }
+
   function openSyllabus(): void {
-    const defaultGrade: Grade =
-      schoolGrade !== null && AVAILABLE_GRADES.includes(schoolGrade)
-        ? schoolGrade
-        : lowestAvailableGrade();
-    setScreen({ name: "syllabus", grade: defaultGrade });
+    setScreen({ name: "syllabus", grade: defaultSyllabusGrade() });
   }
 
   function selectActivity(exercise: ExerciseDefinition, grade: Grade): void {

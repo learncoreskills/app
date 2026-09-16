@@ -118,6 +118,7 @@ describe("App", () => {
 
     // Build real Grade 1 addition mastery first.
     await goToMathematics(user);
+    await user.click(screen.getByRole("button", { name: "Practice" }));
     await openActivityList(user);
     await user.click(screen.getByLabelText("➕ Addition"));
     await user.click(screen.getByRole("button", { name: "Start session" }));
@@ -178,22 +179,17 @@ describe("App", () => {
     await user.type(screen.getByLabelText("Child's name"), "Alex");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
-    // 023-persistent-nav-menu FR-010: once a child is active, add/switch only happens through the
-    // persistent nav's switch-kid control, not inline on the home page.
-    await user.click(screen.getByText("Menu"));
-    await user.click(screen.getByRole("button", { name: "Switch kid" }));
+    // 023-persistent-nav-menu (menu-restructure amendment, FR-006/FR-016): once a child is
+    // active, add/switch happens on the home page's always-visible Switch Kid card, not inline
+    // as part of the Subjects area and not behind a menu popover.
     await user.type(screen.getByLabelText("Child's name"), "Sam");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
     // Alex is active (auto-activated first); switch to Sam and back — neither has practiced
     // anything, so neither shows any mastery tag (spec.md FR-011), in either direction.
-    await user.click(screen.getByText("Menu"));
-    await user.click(screen.getByRole("button", { name: "Switch kid" }));
     await user.click(screen.getByRole("button", { name: "Switch to Sam" }));
     expect(screen.queryByText(/%|not enough attempts/i)).not.toBeInTheDocument();
 
-    await user.click(screen.getByText("Menu"));
-    await user.click(screen.getByRole("button", { name: "Switch kid" }));
     await user.click(screen.getByRole("button", { name: "Switch to Alex" }));
     expect(screen.queryByText(/%|not enough attempts/i)).not.toBeInTheDocument();
   });
@@ -210,6 +206,10 @@ describe("App", () => {
     expect(screen.queryByText("Choose activities to practice")).not.toBeInTheDocument();
 
     await goToMathematics(user);
+    // 025-subject-syllabus-pages (amendment 2): Mathematics's page now opens on Syllabus by
+    // default — Practice is reached as the second tab.
+    expect(screen.queryByText("Choose activities to practice")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Practice" }));
     expect(screen.getByText("Choose activities to practice")).toBeInTheDocument();
     expect(screen.queryByLabelText("Child's name")).not.toBeInTheDocument();
 

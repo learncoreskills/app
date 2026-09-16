@@ -1,7 +1,7 @@
 import type { ChildProfile } from "@learncoreskills/profiles";
 import { useState } from "react";
 
-export interface ProfileManagerProps {
+export interface SwitchKidCardProps {
   profiles: ChildProfile[];
   activeChildId: string | null;
   onCreate: (alias: string, grade?: "P" | 1 | 2 | 3 | 4 | 5) => void;
@@ -30,12 +30,14 @@ function formatGrade(grade: ChildProfile["currentGrade"]): string {
   return grade === "P" ? "P" : `G${grade}`;
 }
 
-export function ProfileManager({ profiles, activeChildId, onCreate, onSwitch }: ProfileManagerProps) {
+/** 023-persistent-nav-menu (menu-restructure amendment, FR-006/FR-007/FR-016): the home-page card
+ *  reached from AppNav's "Switch kid" link, replacing the former SwitchKidPanel in-menu popover.
+ *  Same child list/switch/create fields and validation as before (FR-007's "without duplicating
+ *  that logic"), styled like the existing Subjects card (`.card`/`.card-title`) instead of a
+ *  `role="dialog"` popover, and always rendered inline on the home page rather than conditionally
+ *  opened. */
+export function SwitchKidCard({ profiles, activeChildId, onCreate, onSwitch }: SwitchKidCardProps) {
   const [alias, setAlias] = useState("");
-  // School grade (019-per-topic-grade-progression FR-001/FR-002): chosen here for the child being
-  // created. Changing an existing child's grade afterwards happens in the Parent Area's
-  // AdvancementReport instead (via useChildGrade), not here — one persisted value, set at
-  // creation, updated later in exactly one other place.
   const [newChildGrade, setNewChildGrade] = useState<"P" | 1 | 2 | 3 | 4 | 5 | null>(null);
 
   function handleSubmit(e: React.FormEvent) {
@@ -51,18 +53,48 @@ export function ProfileManager({ profiles, activeChildId, onCreate, onSwitch }: 
   }
 
   return (
-    <div className="card">
+    <div id="switch-kid" className="card">
       <h2 className="card-title">
         <span aria-hidden="true">{profiles.length === 0 ? "👋" : "🧒"}</span>
-        {profiles.length === 0 ? "Add your first child" : "Children"}
+        {profiles.length === 0 ? "Add your first child" : "Switch kid"}
       </h2>
+
+      {profiles.length > 0 && (
+        <ul className="profile-list">
+          {profiles.map((child) => {
+            const isActive = child.id === activeChildId;
+            return (
+              <li key={child.id} className={`profile-chip${isActive ? " is-active" : ""}`}>
+                <span
+                  className="avatar-circle"
+                  style={{ background: pickFor(child.id, AVATAR_COLORS) }}
+                  aria-hidden="true"
+                >
+                  {pickFor(child.id, AVATARS)}
+                </span>
+                <span className="profile-name">{child.alias}</span>
+                <span className="profile-grade-badge">{formatGrade(child.currentGrade)}</span>
+                {isActive ? (
+                  <span className="active-badge">
+                    <span aria-hidden="true">⭐</span> (active)
+                  </span>
+                ) : (
+                  <button type="button" className="btn btn-ghost" onClick={() => onSwitch(child.id)}>
+                    Switch to {child.alias}
+                  </button>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
       <form onSubmit={handleSubmit} className="form-row">
         <div className="field">
-          <label htmlFor="alias-input" className="field-label">
+          <label htmlFor="switch-kid-alias-input" className="field-label">
             Child's name
           </label>
           <input
-            id="alias-input"
+            id="switch-kid-alias-input"
             type="text"
             className="text-input"
             value={alias}
@@ -70,11 +102,11 @@ export function ProfileManager({ profiles, activeChildId, onCreate, onSwitch }: 
           />
         </div>
         <div className="field">
-          <label htmlFor="grade-select" className="field-label">
+          <label htmlFor="switch-kid-grade-select" className="field-label">
             Grade
           </label>
           <select
-            id="grade-select"
+            id="switch-kid-grade-select"
             className="text-input"
             value={newChildGrade ?? ""}
             onChange={(e) => {
@@ -99,38 +131,6 @@ export function ProfileManager({ profiles, activeChildId, onCreate, onSwitch }: 
           <span aria-hidden="true">➕ </span>Add child
         </button>
       </form>
-      {profiles.length > 0 && (
-        <ul className="profile-list">
-          {profiles.map((child) => {
-            const isActive = child.id === activeChildId;
-            return (
-              <li
-                key={child.id}
-                className={`profile-chip${isActive ? " is-active" : ""}`}
-              >
-                <span
-                  className="avatar-circle"
-                  style={{ background: pickFor(child.id, AVATAR_COLORS) }}
-                  aria-hidden="true"
-                >
-                  {pickFor(child.id, AVATARS)}
-                </span>
-                <span className="profile-name">{child.alias}</span>
-                <span className="profile-grade-badge">{formatGrade(child.currentGrade)}</span>
-                {isActive ? (
-                  <span className="active-badge">
-                    <span aria-hidden="true">⭐</span> (active)
-                  </span>
-                ) : (
-                  <button type="button" className="btn btn-ghost" onClick={() => onSwitch(child.id)}>
-                    Switch to {child.alias}
-                  </button>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      )}
     </div>
   );
 }

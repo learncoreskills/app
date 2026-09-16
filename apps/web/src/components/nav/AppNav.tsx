@@ -1,17 +1,20 @@
 import type { ChildProfile } from "@learncoreskills/profiles";
-import { useState } from "react";
+import type { Language } from "@learncoreskills/preferences";
 import { Link, useLocation } from "react-router-dom";
 
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { subjectLabelFor } from "../../subjectSyllabus.js";
-import { LanguageFlagControl } from "./LanguageFlagControl.js";
-import { SwitchKidPanel } from "./SwitchKidPanel.js";
 import { useLanguagePreference } from "./useLanguagePreference.js";
 
 function formatGrade(grade: ChildProfile["currentGrade"]): string {
   if (grade === null || grade === undefined) return "No grade set";
   return grade === "P" ? "P" : `G${grade}`;
 }
+
+const FLAGS: Record<Language, { flag: string; label: string }> = {
+  en: { flag: "🇬🇧", label: "English" },
+  fr: { flag: "🇫🇷", label: "French" },
+};
 
 /** Derives the current-page label and visual skin from the route, so every page automatically
  *  stays correct without each page remembering to announce itself (research.md item 2). */
@@ -31,19 +34,41 @@ function useCurrentPage(): { label: string; skin: "playful" | "professional" } {
 
 /** 023-persistent-nav-menu: the single shared persistent menu shown on every page, replacing the
  *  formerly duplicated per-page headers (home/subject "playful" header, docs/blog/parent
- *  "professional" nav). Mounted once in App.tsx above <Routes>, not per-route. */
+ *  "professional" nav). Mounted once in App.tsx above <Routes>, not per-route.
+ *  023-persistent-nav-menu (menu-restructure amendment, FR-004/FR-006/FR-011/FR-011a/FR-016): the
+ *  active child/grade and the selected language's flag now render unconditionally on the menu bar
+ *  itself (not inside the collapsible Menu body), and "Switch kid"/"Switch language" are links to
+ *  the SwitchKidCard/SwitchLanguageCard on the home page instead of in-menu popovers — the full
+ *  language flag list only appears on that Switch Language card. */
 export function AppNav() {
   const { label, skin } = useCurrentPage();
-  const { children, activeChildId, createProfile, switchProfile } = useProfiles();
-  const { language, setLanguage } = useLanguagePreference();
-  const [isSwitchKidOpen, setIsSwitchKidOpen] = useState(false);
+  const { children, activeChildId } = useProfiles();
+  const { language } = useLanguagePreference();
 
   const activeChild = children.find((c) => c.id === activeChildId) ?? null;
+  const selectedFlag = FLAGS[language];
 
   return (
     <header className={`app-nav app-nav--${skin}`}>
       <nav className="app-nav-bar" aria-label="App navigation">
         <span className="app-nav-current-page">{label}</span>
+
+        <div className="app-nav-status">
+          <div className="app-nav-child">
+            {activeChild !== null ? (
+              <>
+                <span className="app-nav-child-name">{activeChild.alias}</span>
+                <span className="profile-grade-badge">{formatGrade(activeChild.currentGrade)}</span>
+              </>
+            ) : (
+              <span className="app-nav-child-invite">Add or choose a child</span>
+            )}
+          </div>
+
+          <span className="app-nav-language" aria-label={`Language: ${selectedFlag.label}`}>
+            <span aria-hidden="true">{selectedFlag.flag}</span> {selectedFlag.label}
+          </span>
+        </div>
 
         <details className="app-nav-details">
           <summary className="app-nav-details-summary">Menu</summary>
@@ -61,40 +86,16 @@ export function AppNav() {
               <Link to="/parent" className="app-nav-link">
                 Parent Area
               </Link>
-            </div>
-
-            <div className="app-nav-child">
-              {activeChild !== null ? (
-                <>
-                  <span className="app-nav-child-name">{activeChild.alias}</span>
-                  <span className="profile-grade-badge">{formatGrade(activeChild.currentGrade)}</span>
-                </>
-              ) : (
-                <span className="app-nav-child-invite">Add or choose a child</span>
-              )}
-              <button
-                type="button"
-                className="btn btn-ghost"
-                onClick={() => setIsSwitchKidOpen((open) => !open)}
-              >
+              <Link to="/#switch-kid" className="app-nav-link">
                 Switch kid
-              </button>
+              </Link>
+              <Link to="/#switch-language" className="app-nav-link">
+                Switch language
+              </Link>
             </div>
-
-            <LanguageFlagControl language={language} setLanguage={setLanguage} />
           </div>
         </details>
       </nav>
-
-      {isSwitchKidOpen && (
-        <SwitchKidPanel
-          profiles={children}
-          activeChildId={activeChildId}
-          onCreate={createProfile}
-          onSwitch={switchProfile}
-          onClose={() => setIsSwitchKidOpen(false)}
-        />
-      )}
     </header>
   );
 }

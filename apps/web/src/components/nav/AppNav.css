@@ -62,8 +62,22 @@
   font-weight: 600;
 }
 
-.switch-kid-panel {
-  padding: 1rem 1.25rem 1.25rem;
+/* menu-restructure amendment: the child/grade block and the single selected-language flag now
+   live directly in .app-nav-bar (always visible, never behind .app-nav-details), grouped together
+   in .app-nav-status so they sit as one unit between the current-page label and the Menu
+   disclosure. */
+.app-nav-status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.app-nav-language {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
 }
 
 .language-flag-control {
@@ -113,7 +127,8 @@
 
 .app-nav--playful .app-nav-details-summary,
 .app-nav--playful .app-nav-child-name,
-.app-nav--playful .app-nav-child-invite {
+.app-nav--playful .app-nav-child-invite,
+.app-nav--playful .app-nav-language {
   color: var(--color-ink);
 }
 
@@ -142,7 +157,8 @@
 
 .app-nav--professional .app-nav-details-summary,
 .app-nav--professional .app-nav-child-name,
-.app-nav--professional .app-nav-child-invite {
+.app-nav--professional .app-nav-child-invite,
+.app-nav--professional .app-nav-language {
   color: var(--docs-color-text, #2b2b2e);
 }
 

@@ -3,61 +3,76 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-import { SwitchKidPanel } from "./SwitchKidPanel.js";
+import { SwitchKidCard } from "./SwitchKidCard.js";
 
 function makeChild(id: string, alias: string): ChildProfile {
   return { id, alias, createdAt: 1, currentGrade: null };
 }
 
-describe("SwitchKidPanel", () => {
-  it("offers 'switch to' for every non-active child and marks the active one", () => {
-    const profiles = [makeChild("1", "Alex"), makeChild("2", "Sam")];
-    render(
-      <SwitchKidPanel
-        profiles={profiles}
+describe("SwitchKidCard", () => {
+  it("renders as a card with id=switch-kid, matching the Subjects card pattern", () => {
+    const { container } = render(
+      <SwitchKidCard
+        profiles={[makeChild("1", "Alex")]}
         activeChildId="1"
         onCreate={vi.fn()}
         onSwitch={vi.fn()}
-        onClose={vi.fn()}
       />,
     );
+
+    const root = container.querySelector("#switch-kid");
+    expect(root).not.toBeNull();
+    expect(root).toHaveClass("card");
+  });
+
+  it('shows "Add your first child" when no profiles exist yet', () => {
+    render(<SwitchKidCard profiles={[]} activeChildId={null} onCreate={vi.fn()} onSwitch={vi.fn()} />);
+    expect(screen.getByText("Add your first child")).toBeInTheDocument();
+  });
+
+  it('shows "Switch kid" once at least one profile exists', () => {
+    render(
+      <SwitchKidCard
+        profiles={[makeChild("1", "Alex")]}
+        activeChildId="1"
+        onCreate={vi.fn()}
+        onSwitch={vi.fn()}
+      />,
+    );
+    expect(screen.getByText("Switch kid")).toBeInTheDocument();
+  });
+
+  it("offers 'switch to' for every non-active child and marks the active one", () => {
+    const profiles = [makeChild("1", "Alex"), makeChild("2", "Sam")];
+    render(<SwitchKidCard profiles={profiles} activeChildId="1" onCreate={vi.fn()} onSwitch={vi.fn()} />);
 
     expect(screen.getByRole("button", { name: "Switch to Sam" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Switch to Alex" })).not.toBeInTheDocument();
     expect(screen.getByText("(active)")).toBeInTheDocument();
   });
 
-  it("calls onSwitch then onClose when an existing child is chosen", async () => {
+  it("calls onSwitch when an existing child is chosen", async () => {
     const user = userEvent.setup();
     const onSwitch = vi.fn();
-    const onClose = vi.fn();
     render(
-      <SwitchKidPanel
+      <SwitchKidCard
         profiles={[makeChild("1", "Alex"), makeChild("2", "Sam")]}
         activeChildId="1"
         onCreate={vi.fn()}
         onSwitch={onSwitch}
-        onClose={onClose}
       />,
     );
 
     await user.click(screen.getByRole("button", { name: "Switch to Sam" }));
 
     expect(onSwitch).toHaveBeenCalledWith("2");
-    expect(onClose).toHaveBeenCalled();
   });
 
   it("requires a non-empty alias before creating a new child", async () => {
     const user = userEvent.setup();
     const onCreate = vi.fn();
     render(
-      <SwitchKidPanel
-        profiles={[makeChild("1", "Alex")]}
-        activeChildId="1"
-        onCreate={onCreate}
-        onSwitch={vi.fn()}
-        onClose={vi.fn()}
-      />,
+      <SwitchKidCard profiles={[makeChild("1", "Alex")]} activeChildId="1" onCreate={onCreate} onSwitch={vi.fn()} />,
     );
 
     await user.click(screen.getByRole("button", { name: "Add child" }));
@@ -69,13 +84,7 @@ describe("SwitchKidPanel", () => {
     const user = userEvent.setup();
     const onCreate = vi.fn();
     render(
-      <SwitchKidPanel
-        profiles={[makeChild("1", "Alex")]}
-        activeChildId="1"
-        onCreate={onCreate}
-        onSwitch={vi.fn()}
-        onClose={vi.fn()}
-      />,
+      <SwitchKidCard profiles={[makeChild("1", "Alex")]} activeChildId="1" onCreate={onCreate} onSwitch={vi.fn()} />,
     );
 
     await user.type(screen.getByLabelText("Child's name"), "   ");
@@ -88,13 +97,7 @@ describe("SwitchKidPanel", () => {
     const user = userEvent.setup();
     const onCreate = vi.fn();
     render(
-      <SwitchKidPanel
-        profiles={[makeChild("1", "Alex")]}
-        activeChildId="1"
-        onCreate={onCreate}
-        onSwitch={vi.fn()}
-        onClose={vi.fn()}
-      />,
+      <SwitchKidCard profiles={[makeChild("1", "Alex")]} activeChildId="1" onCreate={onCreate} onSwitch={vi.fn()} />,
     );
 
     await user.type(screen.getByLabelText("Child's name"), "Riley");
@@ -106,7 +109,7 @@ describe("SwitchKidPanel", () => {
 
   it("shows each child's current grade badge, with a fallback for no grade set", () => {
     const { container } = render(
-      <SwitchKidPanel
+      <SwitchKidCard
         profiles={[
           { id: "1", alias: "Alex", createdAt: 0, currentGrade: 3 },
           { id: "2", alias: "Sam", createdAt: 1, currentGrade: "P" },
@@ -115,7 +118,6 @@ describe("SwitchKidPanel", () => {
         activeChildId="1"
         onCreate={vi.fn()}
         onSwitch={vi.fn()}
-        onClose={vi.fn()}
       />,
     );
 
@@ -125,37 +127,30 @@ describe("SwitchKidPanel", () => {
     expect(badges).toEqual(["G3", "P", "No grade set"]);
   });
 
-  it("calls onCreate then onClose when a new child is added", async () => {
+  it("calls onCreate when a new child is added", async () => {
     const user = userEvent.setup();
     const onCreate = vi.fn();
-    const onClose = vi.fn();
     render(
-      <SwitchKidPanel
-        profiles={[makeChild("1", "Alex")]}
-        activeChildId="1"
-        onCreate={onCreate}
-        onSwitch={vi.fn()}
-        onClose={onClose}
-      />,
+      <SwitchKidCard profiles={[makeChild("1", "Alex")]} activeChildId="1" onCreate={onCreate} onSwitch={vi.fn()} />,
     );
 
     await user.type(screen.getByLabelText("Child's name"), "Riley");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
     expect(onCreate).toHaveBeenCalledWith("Riley");
-    expect(onClose).toHaveBeenCalled();
   });
 
   it("still offers the add-a-new-child path when there is only the active child to switch from", () => {
     render(
-      <SwitchKidPanel
-        profiles={[makeChild("1", "Alex")]}
-        activeChildId="1"
-        onCreate={vi.fn()}
-        onSwitch={vi.fn()}
-        onClose={vi.fn()}
-      />,
+      <SwitchKidCard profiles={[makeChild("1", "Alex")]} activeChildId="1" onCreate={vi.fn()} onSwitch={vi.fn()} />,
     );
+
+    expect(screen.getByLabelText("Child's name")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Add child" })).toBeInTheDocument();
+  });
+
+  it("still offers the add-a-new-child path when no profiles exist at all (first-time user)", () => {
+    render(<SwitchKidCard profiles={[]} activeChildId={null} onCreate={vi.fn()} onSwitch={vi.fn()} />);
 
     expect(screen.getByLabelText("Child's name")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Add child" })).toBeInTheDocument();

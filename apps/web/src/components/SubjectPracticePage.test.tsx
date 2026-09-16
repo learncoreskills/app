@@ -50,9 +50,18 @@ describe("SubjectPracticePage", () => {
     expect(screen.getByText("home page")).toBeInTheDocument();
   });
 
-  it("shows the activity picker for a known subject with an active child", () => {
+  it("opens on the Syllabus tab by default for a known subject with an active child (025-subject-syllabus-pages amendment 2, FR-008a)", () => {
     createChildProfile(window.localStorage, "Alex");
     renderAt("/subjects/mathematics");
+    expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
+    expect(screen.queryByText("Choose activities to practice")).not.toBeInTheDocument();
+  });
+
+  it("shows the activity picker after switching to the Practice tab", async () => {
+    createChildProfile(window.localStorage, "Alex");
+    const user = userEvent.setup();
+    renderAt("/subjects/mathematics");
+    await user.click(screen.getByRole("button", { name: "Practice" }));
     expect(screen.getByText("Choose activities to practice")).toBeInTheDocument();
   });
 
@@ -63,30 +72,31 @@ describe("SubjectPracticePage", () => {
       expect(screen.queryByText("home page")).not.toBeInTheDocument();
     });
 
-    it("shows a 'coming soon' placeholder on the Practice tab instead of the grade/activity picker (FR-009)", () => {
+    it("shows a 'coming soon' placeholder on the Practice tab instead of the grade/activity picker (FR-009)", async () => {
       createChildProfile(window.localStorage, "Alex");
+      const user = userEvent.setup();
       renderAt("/subjects/science");
+      await user.click(screen.getByRole("button", { name: "Practice" }));
       expect(
         screen.getByText("Practice activities for this subject are coming soon."),
       ).toBeInTheDocument();
       expect(screen.queryByText("Choose activities to practice")).not.toBeInTheDocument();
     });
 
-    it("Mathematics's Practice tab is unchanged (still renders the grade/activity picker)", () => {
+    it("Mathematics's Practice tab is unchanged (still renders the grade/activity picker)", async () => {
       createChildProfile(window.localStorage, "Alex");
+      const user = userEvent.setup();
       renderAt("/subjects/mathematics");
+      await user.click(screen.getByRole("button", { name: "Practice" }));
       expect(
         screen.queryByText("Practice activities for this subject are coming soon."),
       ).not.toBeInTheDocument();
       expect(screen.getByText("Choose activities to practice")).toBeInTheDocument();
     });
 
-    it("the Syllabus tab lists every item skillsFrameworkSkillsByDomain defines for the shown grade, with matching text and count (SC-002)", async () => {
+    it("the Syllabus tab lists every item skillsFrameworkSkillsByDomain defines for the shown grade, with matching text and count (SC-002)", () => {
       createChildProfile(window.localStorage, "Alex");
-      const user = userEvent.setup();
       renderAt("/subjects/science");
-
-      await user.click(screen.getByRole("button", { name: "Syllabus" }));
 
       const expectedSkills = skillsFrameworkSkillsByDomain["science"]?.P ?? [];
       expect(expectedSkills.length).toBeGreaterThan(0);
@@ -101,7 +111,6 @@ describe("SubjectPracticePage", () => {
       const user = userEvent.setup();
       renderAt("/subjects/science");
 
-      await user.click(screen.getByRole("button", { name: "Syllabus" }));
       // Science's lowest defined tier is "P" (Pre-school baseline) - previous should be disabled.
       expect(screen.getByRole("button", { name: /Previous grade/ })).toBeDisabled();
 
