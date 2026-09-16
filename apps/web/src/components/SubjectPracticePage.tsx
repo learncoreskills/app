@@ -4,6 +4,7 @@ import { Navigate, useParams } from "react-router-dom";
 import { allCompetencies } from "../domain/curriculum/curriculum.js";
 import { exercises } from "../domain/session/exerciseRegistry.js";
 import { useChildGrade } from "../hooks/useChildGrade.js";
+import { useMasterySignals } from "../hooks/useMasterySignals.js";
 import { useProfiles } from "../hooks/useProfiles.js";
 import type { PracticeSessionSelection } from "../domain/session/mixedSession.js";
 import type { ExerciseDefinition } from "../domain/session/exerciseRegistry.js";
@@ -14,7 +15,6 @@ import {
   resolveSubjectPage,
   type SyllabusRow,
 } from "../domain/curriculum/subjectSyllabus.js";
-import { readMasterySignals } from "../storage/masterySignals.js";
 import { buildMathematicsSyllabusGrade } from "../domain/curriculum/syllabus.js";
 import { GradePicker } from "./GradePicker.js";
 import { PracticeSession } from "./PracticeSession.js";
@@ -70,6 +70,7 @@ export function SubjectPracticePage() {
   const { subjectId } = useParams<{ subjectId: string }>();
   const { activeChildId } = useProfiles();
   const { currentGrade: schoolGrade } = useChildGrade(activeChildId);
+  const readMasterySignals = useMasterySignals();
 
   const pageSource = resolveSubjectPage(subjectId ?? "");
   const AVAILABLE_GRADES = availableGradesFor(pageSource);

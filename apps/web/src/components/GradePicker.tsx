@@ -2,9 +2,9 @@ import { deriveTopicGrade } from "@learncoreskills/mastery-engine";
 import { useState } from "react";
 
 import { useChildGrade } from "../hooks/useChildGrade.js";
+import { useMasterySignals } from "../hooks/useMasterySignals.js";
 import { exercises, type Grade } from "../domain/session/exerciseRegistry.js";
 import type { PracticeSessionSelection } from "../domain/session/mixedSession.js";
-import { readMasterySignals } from "../storage/masterySignals.js";
 
 export interface GradePickerProps {
   childId: string;
@@ -24,6 +24,7 @@ export interface GradePickerProps {
 export function GradePicker({ childId, onStart }: GradePickerProps) {
   const [checkedKeys, setCheckedKeys] = useState<Set<string>>(new Set());
   const { currentGrade: schoolGrade } = useChildGrade(childId);
+  const readMasterySignals = useMasterySignals();
 
   function toggleExercise(key: string, checked: boolean): void {
     setCheckedKeys((current) => {

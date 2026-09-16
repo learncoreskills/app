@@ -2,8 +2,8 @@ import { computeGradeMastery, deriveTopicGrade } from "@learncoreskills/mastery-
 
 import { allCompetencies } from "../domain/curriculum/curriculum.js";
 import { useChildGrade } from "../hooks/useChildGrade.js";
+import { useMasterySignals } from "../hooks/useMasterySignals.js";
 import { skillLabelFor } from "../report/skillTable.js";
-import { readMasterySignals } from "../storage/masterySignals.js";
 
 export interface TopicMasteryTagsProps {
   childId: string;
@@ -17,6 +17,7 @@ export interface TopicMasteryTagsProps {
  * empty-state message) when the child hasn't attempted any topic yet.
  */
 export function TopicMasteryTags({ childId }: TopicMasteryTagsProps) {
+  const readMasterySignals = useMasterySignals();
   const signals = readMasterySignals(childId);
   const { currentGrade: schoolGrade } = useChildGrade(childId);
   const schoolGradeFloor = schoolGrade === "P" || schoolGrade === null ? 1 : schoolGrade;

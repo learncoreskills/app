@@ -3,9 +3,9 @@ import { useMemo } from "react";
 import { allCompetencies, mentalAdditionCompetency } from "../../domain/curriculum/curriculum.js";
 import { useChildGrade } from "../../hooks/useChildGrade.js";
 import { useMastery } from "../../hooks/useMastery.js";
+import { useMasterySignals } from "../../hooks/useMasterySignals.js";
 import { computeMathematicsAreaProgress } from "../../radar/mathematicsRadar.js";
 import { deriveSkillTableRows } from "../../report/skillTable.js";
-import { readMasterySignals } from "../../storage/masterySignals.js";
 import { GradeSelector } from "../GradeSelector.js";
 import { MathematicsRadar } from "./MathematicsRadar.js";
 import { SkillMasteryTable } from "./SkillMasteryTable.js";
@@ -36,6 +36,7 @@ export function AdvancementReport({ childId }: AdvancementReportProps) {
   const allMastery = useMastery(childId);
   const mastery = allMastery?.find((m) => m.competencyId === mentalAdditionCompetency.id) ?? null;
   const { currentGrade, setGrade } = useChildGrade(childId);
+  const readMasterySignals = useMasterySignals();
 
   // Shared with WholeChildRadar below (data-model.md: the whole-child map's mathematics axis
   // reuses this same computation rather than re-deriving it) — computed here, once, whenever a
