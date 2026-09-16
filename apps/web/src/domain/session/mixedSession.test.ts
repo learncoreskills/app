@@ -1,9 +1,16 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 
-import { createSession as createAdditionSession } from "@learncoreskills/mental-addition";
-import { createSession as createMultiplicationSession } from "@learncoreskills/mental-multiplication";
+import mathSubjectEntry from "@learncoreskills/subject-math";
+import { createSession as createAdditionSession } from "@learncoreskills/subject-math/packages/mental-addition/src/index.js";
+import { createSession as createMultiplicationSession } from "@learncoreskills/subject-math/packages/mental-multiplication/src/index.js";
 
+import { seedSubjectForTests } from "./subjectLoader.js";
 import { composeMixedSession, type PracticeSessionSelection } from "./mixedSession.js";
+
+beforeAll(async () => {
+  const mod = await mathSubjectEntry();
+  seedSubjectForTests("math", mod);
+});
 
 describe("composeMixedSession", () => {
   it("throws when given zero selections", () => {

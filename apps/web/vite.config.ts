@@ -43,21 +43,12 @@ export default defineConfig(() => ({
       },
     },
   ],
-  server: {
-    fs: {
-      // 010-docs-and-blog bundles markdown straight from the sibling specs/blog repos via
-      // import.meta.glob; the dev server needs explicit permission to serve files outside its
-      // own project root (production `vite build` isn't subject to this — see research.md
-      // Decision 5).
-      allow: ["../../../specs", "../../../blog", "."],
-    },
-  },
   optimizeDeps: {
     exclude: [
       "@learncoreskills/competency-model",
       "@learncoreskills/plugin-engine",
       "@learncoreskills/mastery-engine",
-      "@learncoreskills/mental-addition",
+      "@learncoreskills/subject-contract",
       "@learncoreskills/profiles",
     ],
   },

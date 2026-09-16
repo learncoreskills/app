@@ -11,6 +11,10 @@
 		},
 		{
 			"path": "../distrib"
+		},
+
+		{
+			"path": "../subjects"
 		}
 	],
 	"settings": {}

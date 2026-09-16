@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { allCompetencies, mentalAdditionCompetency } from "../../domain/curriculum/curriculum.js";
+import { allCompetencies } from "../../domain/curriculum/curriculum.js";
 import { useChildGrade } from "../../hooks/useChildGrade.js";
 import { useMastery } from "../../hooks/useMastery.js";
 import { useMasterySignals } from "../../hooks/useMasterySignals.js";
@@ -36,7 +36,11 @@ export interface AdvancementReportProps {
 export function AdvancementReport({ childId }: AdvancementReportProps) {
   const { t } = useTranslation();
   const allMastery = useMastery(childId);
-  const mastery = allMastery?.find((m) => m.competencyId === mentalAdditionCompetency.id) ?? null;
+  // "math.addition.mental" is mentalAdditionCompetency's stable id (subjects/mathematics/src/
+  // curriculum.ts) — referenced by its known string id rather than the competency object itself,
+  // since the framework no longer statically imports mathematics-specific competency constants
+  // (029-independent-deployment: mathematics is now an independently-loaded subject).
+  const mastery = allMastery?.find((m) => m.competencyId === "math.addition.mental") ?? null;
   const { currentGrade, setGrade } = useChildGrade(childId);
   const readMasterySignals = useMasterySignals();
 

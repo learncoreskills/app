@@ -8,10 +8,11 @@ export default defineConfig({
   },
   server: {
     fs: {
-      // Vitest uses this config file instead of vite.config.ts, so the same sibling-repo
-      // allowance (010-docs-and-blog, research.md Decision 5) needs to be duplicated here — it's
-      // needed by `npm test`/`npm run coverage` too, not only `npm run dev`.
-      allow: ["../../../specs", "../../../blog", "."],
+      // 029-independent-deployment: apps/web no longer inlines specs/blog content at build time
+      // (that coupling is removed by this feature), but its test-only @learncoreskills/subject-math
+      // devDependency (mixedSession.test.ts et al., needed for parity coverage against the real
+      // mathematics subject) is a file: dependency outside this project's own root.
+      allow: ["../../../subjects", "."],
     },
   },
   test: {

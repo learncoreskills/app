@@ -1,107 +1,29 @@
-import { baselineCalendarTimeBasicsPlugin } from "@learncoreskills/baseline-calendar-time-basics";
-import { baselineConcreteAdditionSubtractionPlugin } from "@learncoreskills/baseline-concrete-addition-subtraction";
-import { baselineCountingQuantitiesPlugin } from "@learncoreskills/baseline-counting-quantities";
-import { baselineDirectComparisonPlugin } from "@learncoreskills/baseline-direct-comparison";
-import { baselinePositionalLanguagePlugin } from "@learncoreskills/baseline-positional-language";
-import { baselineShapeRecognitionPlugin } from "@learncoreskills/baseline-shape-recognition";
-import { mentalAdditionPlugin } from "@learncoreskills/mental-addition";
-import { mentalDivisionPlugin } from "@learncoreskills/mental-division";
-import { mentalMultiplicationPlugin } from "@learncoreskills/mental-multiplication";
-import { mentalSubtractionPlugin } from "@learncoreskills/mental-subtraction";
-import { numberSenseCountingRangePlugin } from "@learncoreskills/number-sense-counting-range";
-import { numberSenseNegativeNumbersPlugin } from "@learncoreskills/number-sense-negative-numbers";
-import { numberSenseOddEvenPlugin } from "@learncoreskills/number-sense-odd-even";
-import { numberSenseOrdinalsPlugin } from "@learncoreskills/number-sense-ordinals";
-import { numberSensePrimesFactorsPlugin } from "@learncoreskills/number-sense-primes-factors";
-import { numberSenseRomanNumeralsPlugin } from "@learncoreskills/number-sense-roman-numerals";
-import { numberSenseSkipCountingPlugin } from "@learncoreskills/number-sense-skip-counting";
-import { numberSenseSquaresPlugin } from "@learncoreskills/number-sense-squares";
-import { placeValueMultiplyDivideTenPlugin } from "@learncoreskills/place-value-multiply-divide-ten";
-import { placeValuePowersOfTenPlugin } from "@learncoreskills/place-value-powers-of-ten";
-import { placeValueRoundingPlugin } from "@learncoreskills/place-value-rounding";
-import { placeValueUnderstandingPlugin } from "@learncoreskills/place-value-understanding";
-import { createRegistry } from "@learncoreskills/plugin-engine";
+import type { Plugin, PluginRegistry } from "@learncoreskills/plugin-engine";
 
-import {
-  baselineCompareGroupsCompetency,
-  baselineConcreteArithmeticCompetency,
-  baselineCountingCompetency,
-  baselineDayOrderCompetency,
-  baselineDaysOfWeekCompetency,
-  baselineDigitsCompetency,
-  baselineDirectComparisonCompetency,
-  baselinePositionCompetency,
-  baselineShapesCompetency,
-  baselineSubitizingCompetency,
-  mentalAdditionCompetency,
-  mentalDivisionCompetency,
-  mentalMultiplicationCompetency,
-  mentalSubtractionCompetency,
-  numberSenseCountingRangeCompetency,
-  numberSenseNegativeNumbersCompetency,
-  numberSenseOddEvenCompetency,
-  numberSenseOrdinalsCompetency,
-  numberSensePrimesFactorsCompetency,
-  numberSenseRomanNumeralsCompetency,
-  numberSenseSkipCountingCompetency,
-  numberSenseSquaresCompetency,
-  placeValueMultiplyDivideTenCompetency,
-  placeValuePowersOfTenCompetency,
-  placeValueRoundingCompetency,
-  placeValueUnderstandingCompetency,
-} from "../curriculum/curriculum.js";
+import { getLoadedSubjectModule } from "./subjectLoader.js";
 
-export const pluginRegistry = createRegistry(
-  [
-    mentalAdditionPlugin,
-    mentalSubtractionPlugin,
-    mentalMultiplicationPlugin,
-    mentalDivisionPlugin,
-    baselineCountingQuantitiesPlugin,
-    baselineConcreteAdditionSubtractionPlugin,
-    baselineDirectComparisonPlugin,
-    baselineCalendarTimeBasicsPlugin,
-    baselineShapeRecognitionPlugin,
-    baselinePositionalLanguagePlugin,
-    numberSenseCountingRangePlugin,
-    numberSenseSkipCountingPlugin,
-    numberSenseOddEvenPlugin,
-    numberSenseOrdinalsPlugin,
-    numberSenseNegativeNumbersPlugin,
-    numberSensePrimesFactorsPlugin,
-    numberSenseSquaresPlugin,
-    numberSenseRomanNumeralsPlugin,
-    placeValueUnderstandingPlugin,
-    placeValuePowersOfTenPlugin,
-    placeValueRoundingPlugin,
-    placeValueMultiplyDivideTenPlugin,
-  ],
-  [
-    mentalAdditionCompetency,
-    mentalSubtractionCompetency,
-    mentalMultiplicationCompetency,
-    mentalDivisionCompetency,
-    baselineCountingCompetency,
-    baselineSubitizingCompetency,
-    baselineDigitsCompetency,
-    baselineCompareGroupsCompetency,
-    baselineConcreteArithmeticCompetency,
-    baselineDirectComparisonCompetency,
-    baselineDayOrderCompetency,
-    baselineDaysOfWeekCompetency,
-    baselineShapesCompetency,
-    baselinePositionCompetency,
-    numberSenseCountingRangeCompetency,
-    numberSenseSkipCountingCompetency,
-    numberSenseOddEvenCompetency,
-    numberSenseOrdinalsCompetency,
-    numberSenseNegativeNumbersCompetency,
-    numberSensePrimesFactorsCompetency,
-    numberSenseSquaresCompetency,
-    numberSenseRomanNumeralsCompetency,
-    placeValueUnderstandingCompetency,
-    placeValuePowersOfTenCompetency,
-    placeValueRoundingCompetency,
-    placeValueMultiplyDivideTenCompetency,
-  ],
-);
+/** The only subject this feature introduces (FR-013). */
+const MATH_SUBJECT_ID = "math";
+
+/**
+ * A live view over the currently-loaded mathematics subject's own plugins
+ * (Constitution Principle V: createRegistry/validatePluginRegistry already ran once, inside the
+ * subject's own register() — this is just a read-through lookup, not a second validation pass).
+ * Empty (getPlugin always undefined, all() always []) until the subject finishes loading
+ * (subjectLoader.ts) — every caller here (practiceSession.ts) only runs once a session is already
+ * in progress, which is only reachable after mathematics is `ready`.
+ */
+export const pluginRegistry: PluginRegistry = {
+  getPlugin(id: string): Plugin | undefined {
+    const mod = getLoadedSubjectModule(MATH_SUBJECT_ID);
+    return mod?.plugins.find((p) => p.id === id);
+  },
+  getPluginsForCompetency(competencyId: string): Plugin[] {
+    const mod = getLoadedSubjectModule(MATH_SUBJECT_ID);
+    return mod?.plugins.filter((p) => p.competencyIds.includes(competencyId)) ?? [];
+  },
+  all(): Plugin[] {
+    const mod = getLoadedSubjectModule(MATH_SUBJECT_ID);
+    return mod?.plugins ?? [];
+  },
+};
