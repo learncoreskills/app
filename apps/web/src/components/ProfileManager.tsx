@@ -1,8 +1,6 @@
 import type { ChildProfile } from "@learncoreskills/profiles";
 import { useState } from "react";
 
-import { GradeSelector } from "./GradeSelector.js";
-
 export interface ProfileManagerProps {
   profiles: ChildProfile[];
   activeChildId: string | null;
@@ -71,15 +69,36 @@ export function ProfileManager({ profiles, activeChildId, onCreate, onSwitch }: 
             onChange={(e) => setAlias(e.target.value)}
           />
         </div>
+        <div className="field">
+          <label htmlFor="grade-select" className="field-label">
+            Grade
+          </label>
+          <select
+            id="grade-select"
+            className="text-input"
+            value={newChildGrade ?? ""}
+            onChange={(e) => {
+              const value = e.target.value;
+              if (value === "") {
+                setNewChildGrade(null);
+              } else {
+                setNewChildGrade((value === "P" ? "P" : parseInt(value)) as "P" | 1 | 2 | 3 | 4 | 5);
+              }
+            }}
+          >
+            <option value="">Select grade...</option>
+            <option value="P">P (Pre-K)</option>
+            <option value="1">Grade 1</option>
+            <option value="2">Grade 2</option>
+            <option value="3">Grade 3</option>
+            <option value="4">Grade 4</option>
+            <option value="5">Grade 5</option>
+          </select>
+        </div>
         <button type="submit" className="btn">
           <span aria-hidden="true">➕ </span>Add child
         </button>
       </form>
-      <GradeSelector
-        currentGrade={newChildGrade}
-        onSelect={setNewChildGrade}
-        unsetPrompt="Set the new child's current grade (optional — you can also set this later in the Parent Area):"
-      />
       {profiles.length > 0 && (
         <ul className="profile-list">
           {profiles.map((child) => {

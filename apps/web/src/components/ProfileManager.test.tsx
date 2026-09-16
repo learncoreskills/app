@@ -21,9 +21,8 @@ describe("ProfileManager", () => {
     render(
       <ProfileManager profiles={[]} activeChildId={null} onCreate={vi.fn()} onSwitch={vi.fn()} />,
     );
-    expect(screen.getByRole("radiogroup", { name: "Grade" })).toBeInTheDocument();
-    const options = screen.getAllByRole("radio");
-    expect(options.some((o) => o.getAttribute("aria-checked") === "true")).toBe(false);
+    expect(screen.getByLabelText("Grade")).toBeInTheDocument();
+    expect(screen.getByDisplayValue("Select grade...")).toBeInTheDocument();
   });
 
   it("selecting a grade in the creation form includes it in onCreate", async () => {
@@ -34,7 +33,7 @@ describe("ProfileManager", () => {
     );
 
     await user.type(screen.getByLabelText("Child's name"), "Alex");
-    await user.click(screen.getByRole("radio", { name: "G3" }));
+    await user.selectOptions(screen.getByLabelText("Grade"), "3");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
     expect(onCreate).toHaveBeenCalledWith("Alex", 3);
@@ -47,10 +46,10 @@ describe("ProfileManager", () => {
     );
 
     await user.type(screen.getByLabelText("Child's name"), "Alex");
-    await user.click(screen.getByRole("radio", { name: "G3" }));
+    await user.selectOptions(screen.getByLabelText("Grade"), "3");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
-    expect(screen.getByRole("radio", { name: "G3" })).toHaveAttribute("aria-checked", "false");
+    expect(screen.getByDisplayValue("Select grade...")).toBeInTheDocument();
   });
 
   it("shows each child's current grade next to their profile", () => {
@@ -92,8 +91,9 @@ describe("ProfileManager", () => {
         onSwitch={vi.fn()}
       />,
     );
-    // Exactly one grade control (the school-grade GradeSelector) — never one per topic.
-    expect(screen.getAllByRole("radiogroup")).toHaveLength(1);
+    // Only the school-grade select — never one per topic.
+    expect(screen.getByLabelText("Grade")).toBeInTheDocument();
+    expect(screen.queryAllByRole("radiogroup")).toHaveLength(0);
   });
 
   it("has no payment/upgrade text anywhere", () => {
