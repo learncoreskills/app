@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useParams } from "react-router-dom";
 
 import "./App.css";
 import "./components/nav/AppNav.css";
@@ -36,9 +36,63 @@ function HomePage() {
   );
 }
 
+/** 027-seo-optimization: everything under `/:lang` — react-router has no built-in "constrain this
+ *  param to one of these literal values" syntax, so an unrecognized `:lang` (anything but "en"/
+ *  "fr") redirects to the same path under "en" rather than rendering with a bogus language value
+ *  (contracts/language-routing.contract.md's route shape, `/:lang(en|fr)/...`, expressed this way
+ *  in actual react-router code). */
+function LanguageRoutes() {
+  const { lang } = useParams<{ lang: string }>();
+  if (lang !== "en" && lang !== "fr") {
+    return <Navigate to="/en/" replace />;
+  }
+
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/subjects/:subjectId" element={<SubjectPracticePage />} />
+      <Route
+        path="/docs"
+        element={
+          <DocsLayout>
+            <DocsIndex />
+          </DocsLayout>
+        }
+      />
+      <Route
+        path="/docs/:id"
+        element={
+          <DocsLayout>
+            <DocPage />
+          </DocsLayout>
+        }
+      />
+      <Route
+        path="/blog"
+        element={
+          <DocsLayout>
+            <BlogIndex />
+          </DocsLayout>
+        }
+      />
+      <Route
+        path="/blog/:id"
+        element={
+          <DocsLayout>
+            <BlogPostPage />
+          </DocsLayout>
+        }
+      />
+      <Route path="/parent" element={<ParentArea />} />
+    </Routes>
+  );
+}
+
 /** Renders the routes and the persistent chrome that reads/writes profile state — split out from
  *  App() so it can sit inside ProfilesProvider and share the one useProfiles() instance with
- *  every other consumer (AppNav, HomePage, SubjectPracticePage, ParentArea). */
+ *  every other consumer (AppNav, HomePage, SubjectPracticePage, ParentArea).
+ *  027-seo-optimization: every page route now lives under `/:lang` (FR-010), with every
+ *  pre-existing bare path redirecting to its "en" equivalent (FR-012) so old links keep working. */
 function AppShell() {
   const { children, activeChildId, createProfile, switchProfile } = useProfiles();
   const { language, setLanguage } = useLanguagePreference();
@@ -55,44 +109,25 @@ function AppShell() {
         setLanguage={setLanguage}
       />
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/subjects/:subjectId" element={<SubjectPracticePage />} />
-        <Route
-          path="/docs"
-          element={
-            <DocsLayout>
-              <DocsIndex />
-            </DocsLayout>
-          }
-        />
-        <Route
-          path="/docs/:id"
-          element={
-            <DocsLayout>
-              <DocPage />
-            </DocsLayout>
-          }
-        />
-        <Route
-          path="/blog"
-          element={
-            <DocsLayout>
-              <BlogIndex />
-            </DocsLayout>
-          }
-        />
-        <Route
-          path="/blog/:id"
-          element={
-            <DocsLayout>
-              <BlogPostPage />
-            </DocsLayout>
-          }
-        />
-        <Route path="/parent" element={<ParentArea />} />
+        <Route path="/:lang/*" element={<LanguageRoutes />} />
+        <Route path="/" element={<Navigate to="/en/" replace />} />
+        <Route path="/subjects/:subjectId" element={<BareRedirect prefix="/subjects" />} />
+        <Route path="/docs" element={<Navigate to="/en/docs" replace />} />
+        <Route path="/docs/:id" element={<BareRedirect prefix="/docs" />} />
+        <Route path="/blog" element={<Navigate to="/en/blog" replace />} />
+        <Route path="/blog/:id" element={<BareRedirect prefix="/blog" />} />
+        <Route path="/parent" element={<Navigate to="/en/parent" replace />} />
       </Routes>
     </BrowserRouter>
   );
+}
+
+/** A bare legacy path with one dynamic segment (e.g. `/subjects/:subjectId`) redirects to its
+ *  "en"-prefixed equivalent, preserving that segment (FR-012). */
+function BareRedirect({ prefix }: { prefix: string }) {
+  const params = useParams();
+  const segment = Object.values(params)[0] ?? "";
+  return <Navigate to={`/en${prefix}/${segment}`} replace />;
 }
 
 export function App() {

@@ -1,0 +1,133 @@
+/**
+ * The actual prerender logic, as a plain module — bundled by `prerender.ts` via Vite's build API
+ * (so `import.meta.glob` in `src/content/*` resolves at bundle time, the same way it does for the
+ * app's own `vite build`), then executed under plain Node. Kept separate from `prerender.ts`
+ * itself so the bundling driver stays a thin, un-bundled Node script.
+ */
+import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+
+import { pageMetadataFor } from "../src/seo/pageMetadata.js";
+import { allRoutes } from "../src/seo/routes.js";
+import { buildRobotsTxt } from "../src/seo/robots.js";
+import { buildSitemapXml, sitemapEntriesFrom } from "../src/seo/sitemap.js";
+import type { PageMetadata, RouteDescriptor } from "../src/seo/types.js";
+
+const SITE_ORIGIN = "https://learncoreskills.com";
+
+function writeFile(path: string, content: string): void {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, content, "utf-8");
+}
+
+/** `/subjects/mathematics` -> `<distDir>/en/subjects/mathematics/index.html`; `/` -> `<distDir>/en/index.html`. */
+function outputPathFor(distDir: string, lang: string, path: string): string {
+  const segment = path === "/" ? "" : path;
+  return join(distDir, lang, segment, "index.html");
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function headHtmlFor(metadata: PageMetadata): string {
+  const jsonLd =
+    metadata.structuredData !== null
+      ? `\n    <script type="application/ld+json">${JSON.stringify(metadata.structuredData)}</script>`
+      : "";
+
+  const hreflangLinks = metadata.hreflangAlternates
+    .map((alt) => `    <link rel="alternate" hreflang="${alt.lang}" href="${escapeHtml(alt.url)}" />`)
+    .join("\n");
+
+  return `    <title>${escapeHtml(metadata.title)}</title>
+    <meta name="description" content="${escapeHtml(metadata.description)}" />
+    <link rel="canonical" href="${escapeHtml(metadata.canonicalUrl)}" />
+${hreflangLinks}
+    <meta property="og:title" content="${escapeHtml(metadata.openGraph.title)}" />
+    <meta property="og:description" content="${escapeHtml(metadata.openGraph.description)}" />
+    <meta property="og:url" content="${escapeHtml(metadata.openGraph.url)}" />
+    <meta property="og:image" content="${escapeHtml(metadata.openGraph.image)}" />
+    <meta property="og:type" content="${metadata.openGraph.type}" />
+    <meta name="twitter:card" content="${metadata.twitter.card}" />
+    <meta name="twitter:title" content="${escapeHtml(metadata.twitter.title)}" />
+    <meta name="twitter:description" content="${escapeHtml(metadata.twitter.description)}" />
+    <meta name="twitter:image" content="${escapeHtml(metadata.twitter.image)}" />${jsonLd}`;
+}
+
+/** Real `<html><head>` (title, meta description, canonical, OG/Twitter, hreflang, JSON-LD)
+ *  followed by the built `dist/index.html`'s `<body>` shell (research.md Decision 1 — the SPA's
+ *  JS still boots and re-renders client-side on top). */
+function pageHtmlFor(shellHtml: string, metadata: PageMetadata): string {
+  const [beforeHead, afterHeadOpen] = splitOnce(shellHtml, "<head>");
+  const [headContent, afterHead] = splitOnce(afterHeadOpen, "</head>");
+  // Drop the shell's own static <title> — this page's derived title (below) replaces it, so the
+  // final <head> has exactly one <title>, not two with the derived one merely appearing last.
+  const headWithoutTitle = headContent.replace(/<title>.*?<\/title>\s*/s, "");
+  return `${beforeHead}<head>\n${headWithoutTitle}\n${headHtmlFor(metadata)}\n  </head>${afterHead}`;
+}
+
+function splitOnce(source: string, marker: string): [string, string] {
+  const index = source.indexOf(marker);
+  if (index === -1) throw new Error(`prerender: expected to find "${marker}" in dist/index.html`);
+  return [source.slice(0, index), source.slice(index + marker.length)];
+}
+
+/** A static meta-refresh redirect page for a legacy bare path (research.md Decision 3): resolves
+ *  for anyone with an old link, while `rel="canonical"` tells search engines the `en` URL is
+ *  authoritative — both needed because a crawler fetching the static file never executes the
+ *  live SPA's `<Navigate>` component. */
+function redirectHtmlFor(targetPath: string): string {
+  const targetUrl = `/en${targetPath === "/" ? "" : targetPath}`;
+  const canonicalUrl = `${SITE_ORIGIN}${targetUrl}`;
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content="0;url=${targetUrl}" />
+    <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
+    <title>Redirecting…</title>
+  </head>
+  <body>
+    <p>Redirecting to <a href="${escapeHtml(targetUrl)}">${escapeHtml(targetUrl)}</a>.</p>
+  </body>
+</html>
+`;
+}
+
+export function runPrerender(distDir: string): void {
+  const shellPath = join(distDir, "index.html");
+  if (!existsSync(shellPath)) {
+    throw new Error(`prerender: ${shellPath} not found — run vite build first`);
+  }
+  const shellHtml = readFileSync(shellPath, "utf-8");
+
+  const routes = allRoutes();
+  const canonicalRoutes = routes.filter(
+    (r): r is RouteDescriptor & { kind: Exclude<RouteDescriptor["kind"], "legacyRedirect"> } =>
+      r.kind !== "legacyRedirect",
+  );
+  const legacyRoutes = routes.filter((r) => r.kind === "legacyRedirect");
+
+  for (const route of canonicalRoutes) {
+    const metadata = pageMetadataFor(route);
+    const html = pageHtmlFor(shellHtml, metadata);
+    writeFile(outputPathFor(distDir, route.lang, route.path), html);
+  }
+
+  for (const route of legacyRoutes) {
+    writeFile(join(distDir, route.path === "/" ? "" : route.path, "index.html"), redirectHtmlFor(route.path));
+  }
+
+  const sitemapEntries = sitemapEntriesFrom(routes);
+  writeFile(join(distDir, "sitemap.xml"), buildSitemapXml(sitemapEntries));
+  writeFile(join(distDir, "robots.txt"), buildRobotsTxt(`${SITE_ORIGIN}/sitemap.xml`));
+
+  // dist/index.html -> dist/404.html (GitHub Pages SPA fallback) is copied by a separate CI step
+  // (.github/workflows/ci-cd.yml, after `npm run build`), unchanged by this feature — not
+  // duplicated here.
+}

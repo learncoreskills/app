@@ -1,0 +1,66 @@
+/**
+ * Post-`vite build` prerender step (research.md Decision 1, plan.md Project Structure). Run as
+ * `node scripts/prerender.ts` after `vite build` (see package.json's "build" script).
+ *
+ * `src/content/index.ts` (and everything under `src/seo/` that imports it transitively) uses
+ * `import.meta.glob`, a Vite-only syntax that plain Node cannot resolve on its own. So rather than
+ * importing `prerenderEntry.ts` directly under Node, this script uses Vite's own programmatic
+ * build API to bundle it into a single plain-JS module first (the same transform `vite build`
+ * already applies to the app itself), then dynamically imports *that* bundle and runs it. No new
+ * runtime dependency (no `tsx`/`vite-node`) is needed — `vite` is already a devDependency.
+ */
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, dirname } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+import { build } from "vite";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const webRoot = join(__dirname, "..");
+const distDir = join(webRoot, "dist");
+
+async function bundlePrerenderEntry(outDir: string): Promise<string> {
+  await build({
+    root: webRoot,
+    configFile: false,
+    logLevel: "warn",
+    define: {
+      // Same define as vite.config.ts's own build — sitemap.ts reads this for `lastmod`, and this
+      // bundling step is a separate `build()` invocation with its own config, so it needs it too.
+      __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10).replace(/-/g, "")),
+    },
+    build: {
+      outDir,
+      emptyOutDir: true,
+      ssr: join(__dirname, "prerenderEntry.ts"),
+      target: "node24",
+      rollupOptions: {
+        output: { entryFileNames: "prerenderEntry.mjs" },
+      },
+    },
+  });
+  return join(outDir, "prerenderEntry.mjs");
+}
+
+async function main(): Promise<void> {
+  if (!existsSync(distDir)) {
+    throw new Error(`prerender: ${distDir} not found — run vite build first`);
+  }
+
+  const bundleDir = mkdtempSync(join(tmpdir(), "lcs-prerender-"));
+  try {
+    const bundlePath = await bundlePrerenderEntry(bundleDir);
+    const { runPrerender } = (await import(pathToFileURL(bundlePath).href)) as {
+      runPrerender: (distDir: string) => void;
+    };
+    runPrerender(distDir);
+  } finally {
+    rmSync(bundleDir, { recursive: true, force: true });
+  }
+}
+
+main().catch((error: unknown) => {
+  console.error(error);
+  process.exitCode = 1;
+});

@@ -1,0 +1,254 @@
+import type { Language } from "@learncoreskills/preferences";
+
+import { blogPosts, documentationEntries } from "../content/index.js";
+import { extractSummary } from "../content/extractSummary.js";
+import { extractTitle } from "../content/extractTitle.js";
+import { subjectLabelFor } from "../domain/curriculum/subjectSyllabus.js";
+import {
+  skillsFrameworkSkillsByDomain,
+  skillsFrameworkTierLabels,
+  type SkillsFrameworkTier,
+} from "../domain/curriculum/skillsFrameworkSkills.js";
+import type { PageMetadata, RouteDescriptor } from "./types.js";
+
+const SITE_ORIGIN = "https://learncoreskills.com";
+const SITE_NAME = "Learn Core Skills";
+const DEFAULT_SOCIAL_IMAGE = `${SITE_ORIGIN}/social-default.png`;
+const ORGANIZATION_LOGO = `${SITE_ORIGIN}/icon-512.png`;
+
+const OTHER_LANGUAGE: Record<Language, Language> = { en: "fr", fr: "en" };
+
+const SITE_COPY: Record<Language, { home: { title: string; description: string }; parent: { title: string; description: string }; docsIndex: { title: string; description: string }; blogIndex: { title: string; description: string } }> = {
+  en: {
+    home: {
+      title: `${SITE_NAME} — Mastery-based practice for children`,
+      description:
+        "Free, mastery-based practice activities across mathematics and the whole-child skills framework, tracked per child with no lesson videos to sit through.",
+    },
+    parent: {
+      title: `Parent Area — ${SITE_NAME}`,
+      description:
+        "See your child's mastery progress, export or import their data, and browse the full skills-competency reference — all from one parent-facing dashboard.",
+    },
+    docsIndex: {
+      title: `Documentation — ${SITE_NAME}`,
+      description:
+        "Every specification and reference document behind this product, shipped and planned, in one browsable index.",
+    },
+    blogIndex: {
+      title: `Blog — ${SITE_NAME}`,
+      description: "The story of this project, told one post at a time as new features ship.",
+    },
+  },
+  fr: {
+    home: {
+      title: `${SITE_NAME} — Entraînement basé sur la maîtrise pour les enfants`,
+      description:
+        "Des activités d'entraînement gratuites et basées sur la maîtrise, en mathématiques et sur l'ensemble des compétences de l'enfant, suivies individuellement, sans vidéos de cours à regarder.",
+    },
+    parent: {
+      title: `Espace parent — ${SITE_NAME}`,
+      description:
+        "Suivez la progression de votre enfant, exportez ou importez ses données, et parcourez la référence complète des compétences — depuis un tableau de bord dédié aux parents.",
+    },
+    docsIndex: {
+      title: `Documentation — ${SITE_NAME}`,
+      description:
+        "Chaque spécification et document de référence derrière ce produit, publié ou prévu, dans un index consultable.",
+    },
+    blogIndex: {
+      title: `Blog — ${SITE_NAME}`,
+      description: "L'histoire de ce projet, racontée au fil des fonctionnalités livrées.",
+    },
+  },
+};
+
+const GRADE_TIERS: SkillsFrameworkTier[] = ["P", "G1", "G2", "G3", "G4", "G5"];
+
+/** Lowest/highest grade tier this domain's syllabus covers, and its total bullet count across all
+ *  tiers — built from the same `skillsFrameworkSkillsByDomain` data the syllabus page itself
+ *  renders (research.md Decision 6), never a separate hand-written per-subject blurb. */
+function syllabusScopeFor(domainKey: string): { lowest: string; highest: string; count: number } | null {
+  const byTier = skillsFrameworkSkillsByDomain[domainKey];
+  if (byTier === undefined) return null;
+
+  const tiersWithContent = GRADE_TIERS.filter((tier) => (byTier[tier]?.length ?? 0) > 0);
+  if (tiersWithContent.length === 0) return null;
+
+  const count = tiersWithContent.reduce((sum, tier) => sum + (byTier[tier]?.length ?? 0), 0);
+  return {
+    lowest: skillsFrameworkTierLabels[tiersWithContent[0]!],
+    highest: skillsFrameworkTierLabels[tiersWithContent[tiersWithContent.length - 1]!],
+    count,
+  };
+}
+
+function subjectDescriptionFor(subjectId: string, label: string, lang: Language): string {
+  const scope = syllabusScopeFor(subjectId);
+  if (scope === null) {
+    return fallbackDescription(label, lang);
+  }
+  if (lang === "fr") {
+    return scope.lowest === scope.highest
+      ? `Le programme de ${label} pour ${scope.lowest}, avec ${scope.count} compétences.`
+      : `Le programme de ${label}, de ${scope.lowest} à ${scope.highest}, avec ${scope.count} compétences au total.`;
+  }
+  return scope.lowest === scope.highest
+    ? `The ${label} syllabus for ${scope.lowest}, covering ${scope.count} competencies.`
+    : `The ${label} syllabus, from ${scope.lowest} through ${scope.highest}, covering ${scope.count} competencies in total.`;
+}
+
+/** FR-016 fallback: never an empty string, never the home page's description verbatim
+ *  (research.md Decision 6). */
+function fallbackDescription(title: string, lang: Language): string {
+  return lang === "fr" ? `${title} — ${SITE_NAME}` : `${title} — ${SITE_NAME}`;
+}
+
+/** A short, language-appropriate lead-in for `doc`/`blogPost` descriptions. The underlying doc/
+ *  post content has no French translation yet (research.md Decision 4 — French pages reuse the
+ *  same English content rather than blocking on a translation effort), so without this, an
+ *  `/en/docs/x` and `/fr/docs/x` page would derive byte-identical descriptions from the same
+ *  English excerpt — violating SC-002's "no two pages share identical title+description" across
+ *  the whole site (which spans both languages). This keeps the excerpt itself untranslated and
+ *  honest, while still making every URL's metadata distinct. */
+function localizedLeadIn(lang: Language): string {
+  return lang === "fr" ? "En anglais : " : "";
+}
+
+function canonicalUrlFor(route: RouteDescriptor): string {
+  return `${SITE_ORIGIN}/${route.lang}${route.path === "/" ? "" : route.path}`;
+}
+
+function hreflangAlternatesFor(route: RouteDescriptor): { lang: Language; url: string }[] {
+  const other = OTHER_LANGUAGE[route.lang];
+  return [{ lang: other, url: `${SITE_ORIGIN}/${other}${route.path === "/" ? "" : route.path}` }];
+}
+
+function buildMetadata(
+  route: RouteDescriptor,
+  title: string,
+  description: string,
+  options: {
+    type: "website" | "article";
+    image?: string;
+    structuredData?: Record<string, unknown> | null;
+  },
+): PageMetadata {
+  const url = canonicalUrlFor(route);
+  const image = options.image ?? DEFAULT_SOCIAL_IMAGE;
+  return {
+    title,
+    description,
+    canonicalUrl: url,
+    hreflangAlternates: hreflangAlternatesFor(route),
+    openGraph: {
+      title,
+      description,
+      url,
+      image,
+      type: options.type,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      image,
+    },
+    structuredData: options.structuredData ?? null,
+  };
+}
+
+/** Pure function mapping one `RouteDescriptor` to one `PageMetadata` value (contracts/
+ *  page-metadata.contract.md). No I/O, no `Date.now()`/`Math.random()` — repeated calls with the
+ *  same route produce byte-identical output (contract §7). */
+export function pageMetadataFor(route: RouteDescriptor): PageMetadata {
+  switch (route.kind) {
+    case "home": {
+      const copy = SITE_COPY[route.lang].home;
+      return buildMetadata(route, copy.title, copy.description, {
+        type: "website",
+        structuredData: {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: SITE_NAME,
+          url: SITE_ORIGIN,
+          logo: ORGANIZATION_LOGO,
+        },
+      });
+    }
+
+    case "parent": {
+      const copy = SITE_COPY[route.lang].parent;
+      return buildMetadata(route, copy.title, copy.description, { type: "website" });
+    }
+
+    case "docsIndex": {
+      const copy = SITE_COPY[route.lang].docsIndex;
+      return buildMetadata(route, copy.title, copy.description, { type: "website" });
+    }
+
+    case "blogIndex": {
+      const copy = SITE_COPY[route.lang].blogIndex;
+      return buildMetadata(route, copy.title, copy.description, { type: "website" });
+    }
+
+    case "subject": {
+      const label = subjectLabelFor(route.sourceId ?? "");
+      const description = subjectDescriptionFor(route.sourceId ?? "", label, route.lang);
+      return buildMetadata(route, label, description, { type: "website" });
+    }
+
+    case "doc": {
+      const entry = documentationEntries.find((e) => e.id === route.sourceId);
+      const title = entry !== undefined ? extractTitle(entry.content, entry.id) : (route.sourceId ?? "Document");
+      const summary = entry !== undefined ? extractSummary(entry.content) : "";
+      const description =
+        summary.length > 0
+          ? truncateForMeta(`${localizedLeadIn(route.lang)}${summary}`)
+          : fallbackDescription(title, route.lang);
+      return buildMetadata(route, title, description, {
+        type: "article",
+        structuredData: {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: title,
+        },
+      });
+    }
+
+    case "blogPost": {
+      const post = blogPosts.find((p) => p.id === route.sourceId);
+      const title = post?.title ?? route.sourceId ?? "Blog post";
+      const summary = post?.summary ?? "";
+      const description =
+        summary.length > 0
+          ? truncateForMeta(`${localizedLeadIn(route.lang)}${summary}`)
+          : fallbackDescription(title, route.lang);
+      return buildMetadata(route, title, description, {
+        type: "article",
+        structuredData: {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: title,
+          ...(post !== undefined ? { datePublished: post.date } : {}),
+        },
+      });
+    }
+
+    case "legacyRedirect":
+      // Never emitted in a page's normal metadata form — the prerender script's redirect-page
+      // writer (T024/T032) handles legacyRedirect routes separately, without calling this function.
+      throw new Error("pageMetadataFor: legacyRedirect routes have no page metadata");
+  }
+}
+
+const META_DESCRIPTION_TARGET = 160;
+
+/** `extractSummary`'s existing 200-char cap re-checked against typical meta-description length
+ *  guidance (~155-160 chars, contract's "target ~155-160 chars"). */
+function truncateForMeta(summary: string): string {
+  if (summary.length <= META_DESCRIPTION_TARGET) return summary;
+  const truncated = summary.slice(0, META_DESCRIPTION_TARGET);
+  const lastSpace = truncated.lastIndexOf(" ");
+  return `${truncated.slice(0, lastSpace > 0 ? lastSpace : META_DESCRIPTION_TARGET)}…`;
+}

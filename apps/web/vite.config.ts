@@ -1,10 +1,7 @@
+import type { IncomingMessage } from "node:http";
+
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
-
-interface ServerRequest {
-  method?: string;
-  url?: string;
-}
 
 // Built output is pushed to the public learncoreskills/distrib repo (this repo, learncoreskills/app,
 // stays private) and served from the custom domain https://learncoreskills.com/ (via the CNAME
@@ -31,7 +28,7 @@ export default defineConfig(() => ({
       },
       configureServer(server) {
         return () => {
-          server.middlewares.use((req: ServerRequest, res, next) => {
+          server.middlewares.use((req: IncomingMessage, res, next) => {
             if (
               req.method === "GET" &&
               req.url &&
