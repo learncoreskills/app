@@ -14,6 +14,16 @@ function renderAt(id: string) {
   );
 }
 
+function renderAtLang(lang: "en" | "fr", id: string) {
+  return render(
+    <MemoryRouter initialEntries={[`/${lang}/blog/${id}`]}>
+      <Routes>
+        <Route path="/:lang/blog/:id" element={<BlogPostPage />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+}
+
 describe("BlogPostPage", () => {
   it("renders a known post's title, date, and content", () => {
     renderAt("daily-practice-and-docs");
@@ -27,5 +37,16 @@ describe("BlogPostPage", () => {
     renderAt("does-not-exist");
     expect(screen.getByText(/couldn't be found/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Back to blog/i })).toHaveAttribute("href", "/en/blog");
+  });
+
+  describe("French localization (028-french-localization)", () => {
+    it("shows the French not-found state with a link back to /fr/blog for an unknown id", () => {
+      renderAtLang("fr", "does-not-exist");
+      expect(screen.getByText("Cet article est introuvable.")).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "Retour au blog" })).toHaveAttribute(
+        "href",
+        "/fr/blog",
+      );
+    });
   });
 });

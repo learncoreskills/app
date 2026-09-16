@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 
 import { SwitchLanguageCard } from "./SwitchLanguageCard.js";
@@ -40,5 +40,28 @@ describe("SwitchLanguageCard", () => {
     await user.click(screen.getByRole("button", { name: /French/ }));
 
     expect(setLanguage).toHaveBeenCalledWith("fr");
+  });
+
+  describe("French localization (028-french-localization)", () => {
+    function renderCardFr(language: "en" | "fr", setLanguage: (language: "en" | "fr") => void) {
+      return render(
+        <MemoryRouter initialEntries={["/fr/"]}>
+          <Routes>
+            <Route
+              path="/:lang/*"
+              element={<SwitchLanguageCard language={language} setLanguage={setLanguage} />}
+            />
+          </Routes>
+        </MemoryRouter>,
+      );
+    }
+
+    it('renders the "Changer de langue" heading and French flag labels ("Anglais"/"Français")', () => {
+      renderCardFr("en", vi.fn());
+
+      expect(screen.getByText("Changer de langue")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Anglais/ })).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByRole("button", { name: /Français/ })).toHaveAttribute("aria-pressed", "false");
+    });
   });
 });

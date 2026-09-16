@@ -3,6 +3,7 @@ import { computeGradeMastery, deriveTopicGrade } from "@learncoreskills/mastery-
 import { allCompetencies } from "../domain/curriculum/curriculum.js";
 import { useChildGrade } from "../hooks/useChildGrade.js";
 import { useMasterySignals } from "../hooks/useMasterySignals.js";
+import { useTranslation } from "../i18n/useTranslation.js";
 import { skillLabelFor } from "../report/skillTable.js";
 
 export interface TopicMasteryTagsProps {
@@ -21,6 +22,7 @@ export function TopicMasteryTags({ childId }: TopicMasteryTagsProps) {
   const signals = readMasterySignals(childId);
   const { currentGrade: schoolGrade } = useChildGrade(childId);
   const schoolGradeFloor = schoolGrade === "P" || schoolGrade === null ? 1 : schoolGrade;
+  const { t } = useTranslation();
 
   const attemptedCompetencies = allCompetencies.filter((competency) =>
     signals.some((s) => s.competencyId === competency.id),
@@ -41,7 +43,7 @@ export function TopicMasteryTags({ childId }: TopicMasteryTagsProps) {
             <span className="topic-mastery-tag-grade">{gradeLabel}</span>
             <span className="topic-mastery-tag-score">
               {gradeMastery.percentage === "not-started"
-                ? "Not enough attempts yet"
+                ? t("topicMasteryTags.notEnoughAttempts")
                 : `${Math.round(gradeMastery.percentage)}%`}
             </span>
           </div>

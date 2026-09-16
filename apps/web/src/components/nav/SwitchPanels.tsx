@@ -2,6 +2,7 @@ import type { ChildProfile } from "@learncoreskills/profiles";
 import type { Language } from "@learncoreskills/preferences";
 import { useState } from "react";
 
+import { useTranslation } from "../../i18n/useTranslation.js";
 import { LanguageFlagControl } from "./LanguageFlagControl.js";
 
 export interface SwitchPanelsProps {
@@ -30,8 +31,8 @@ function pickFor(id: string, palette: string[]): string {
   return palette[hash % palette.length]!;
 }
 
-function formatGrade(grade: ChildProfile["currentGrade"]): string {
-  if (grade === null || grade === undefined) return "No grade set";
+function formatGrade(grade: ChildProfile["currentGrade"], noGradeSetLabel: string): string {
+  if (grade === null || grade === undefined) return noGradeSetLabel;
   return grade === "P" ? "P" : `G${grade}`;
 }
 
@@ -46,6 +47,7 @@ export function SwitchPanels({
   const [activePanelId, setActivePanelId] = useState<"kid" | "language" | null>(null);
   const [alias, setAlias] = useState("");
   const [newChildGrade, setNewChildGrade] = useState<"P" | 1 | 2 | 3 | 4 | 5 | null>(null);
+  const { t } = useTranslation();
 
   function togglePanel(panelId: "kid" | "language") {
     setActivePanelId(activePanelId === panelId ? null : panelId);
@@ -76,31 +78,35 @@ export function SwitchPanels({
           className={`switch-panel-trigger${activePanelId === "kid" ? " is-active" : ""}`}
           onClick={() => togglePanel("kid")}
           aria-expanded={activePanelId === "kid"}
-          title="Switch child"
+          title={t("switchPanels.switchChildTitle")}
         >
           <span aria-hidden="true">{profiles.length === 0 ? "👋" : "🧒"}</span>
-          <span className="sr-only">Switch child</span>
+          <span className="sr-only">{t("switchPanels.switchChildTitle")}</span>
         </button>
 
         <button
           className={`switch-panel-trigger${activePanelId === "language" ? " is-active" : ""}`}
           onClick={() => togglePanel("language")}
           aria-expanded={activePanelId === "language"}
-          title="Switch language"
+          title={t("switchPanels.switchLanguageTitle")}
         >
           <span aria-hidden="true">🌐</span>
-          <span className="sr-only">Switch language</span>
+          <span className="sr-only">{t("switchPanels.switchLanguageTitle")}</span>
         </button>
       </div>
 
       {activePanelId === "kid" && (
         <div className="switch-panel switch-panel--kid">
           <div className="switch-panel-header">
-            <h2>{profiles.length === 0 ? "Add your first child" : "Switch kid"}</h2>
+            <h2>
+              {profiles.length === 0
+                ? t("switchKidCard.addFirstChildHeading")
+                : t("switchKidCard.switchKidHeading")}
+            </h2>
             <button
               className="switch-panel-close"
               onClick={() => setActivePanelId(null)}
-              aria-label="Close panel"
+              aria-label={t("switchPanels.closePanel")}
             >
               ✕
             </button>
@@ -121,10 +127,12 @@ export function SwitchPanels({
                         {pickFor(child.id, AVATARS)}
                       </span>
                       <span className="profile-name">{child.alias}</span>
-                      <span className="profile-grade-badge">{formatGrade(child.currentGrade)}</span>
+                      <span className="profile-grade-badge">
+                        {formatGrade(child.currentGrade, t("switchKidCard.noGradeSet"))}
+                      </span>
                       {isActive ? (
                         <span className="active-badge">
-                          <span aria-hidden="true">⭐</span> (active)
+                          <span aria-hidden="true">⭐</span> {t("switchKidCard.activeLabel")}
                         </span>
                       ) : (
                         <button
@@ -135,7 +143,7 @@ export function SwitchPanels({
                             setActivePanelId(null);
                           }}
                         >
-                          Switch to {child.alias}
+                          {t("switchKidCard.switchTo", { alias: child.alias })}
                         </button>
                       )}
                     </li>
@@ -147,7 +155,7 @@ export function SwitchPanels({
             <form onSubmit={handleCreateKid} className="form-row">
               <div className="field">
                 <label htmlFor="switch-kid-alias-input" className="field-label">
-                  Child's name
+                  {t("switchKidCard.childNameLabel")}
                 </label>
                 <input
                   id="switch-kid-alias-input"
@@ -159,7 +167,7 @@ export function SwitchPanels({
               </div>
               <div className="field">
                 <label htmlFor="switch-kid-grade-select" className="field-label">
-                  Grade
+                  {t("switchKidCard.gradeLabel")}
                 </label>
                 <select
                   id="switch-kid-grade-select"
@@ -176,17 +184,18 @@ export function SwitchPanels({
                     }
                   }}
                 >
-                  <option value="">Select grade...</option>
-                  <option value="P">P (Pre-K)</option>
-                  <option value="1">Grade 1</option>
-                  <option value="2">Grade 2</option>
-                  <option value="3">Grade 3</option>
-                  <option value="4">Grade 4</option>
-                  <option value="5">Grade 5</option>
+                  <option value="">{t("switchKidCard.selectGradePlaceholder")}</option>
+                  <option value="P">{t("switchKidCard.gradePreK")}</option>
+                  <option value="1">{t("switchKidCard.grade1")}</option>
+                  <option value="2">{t("switchKidCard.grade2")}</option>
+                  <option value="3">{t("switchKidCard.grade3")}</option>
+                  <option value="4">{t("switchKidCard.grade4")}</option>
+                  <option value="5">{t("switchKidCard.grade5")}</option>
                 </select>
               </div>
               <button type="submit" className="btn">
-                <span aria-hidden="true">➕ </span>Add child
+                <span aria-hidden="true">➕ </span>
+                {t("switchKidCard.addChild")}
               </button>
             </form>
           </div>
@@ -196,11 +205,11 @@ export function SwitchPanels({
       {activePanelId === "language" && (
         <div className="switch-panel switch-panel--language">
           <div className="switch-panel-header">
-            <h2>Switch language</h2>
+            <h2>{t("switchLanguageCard.heading")}</h2>
             <button
               className="switch-panel-close"
               onClick={() => setActivePanelId(null)}
-              aria-label="Close panel"
+              aria-label={t("switchPanels.closePanel")}
             >
               ✕
             </button>

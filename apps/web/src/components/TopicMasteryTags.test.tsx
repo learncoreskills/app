@@ -1,5 +1,6 @@
 import { createChildProfile } from "@learncoreskills/profiles";
 import { render, screen } from "@testing-library/react";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { TopicMasteryTags } from "./TopicMasteryTags.js";
@@ -81,5 +82,23 @@ describe("TopicMasteryTags", () => {
 
     expect(screen.getByText("Subitizing to 5")).toBeInTheDocument();
     expect(screen.queryByText("Counting to 20")).not.toBeInTheDocument();
+  });
+
+  describe("French localization (028-french-localization)", () => {
+    it('shows "Pas encore assez d\'essais" instead of a bare percentage below the minimum attempt count, in French', () => {
+      const child = createChildProfile(window.localStorage, "Alex");
+      recordSignals(child.id, "math.addition.mental", 1, 3, 3);
+
+      render(
+        <MemoryRouter initialEntries={["/fr/parent"]}>
+          <Routes>
+            <Route path="/:lang/*" element={<TopicMasteryTags childId={child.id} />} />
+          </Routes>
+        </MemoryRouter>,
+      );
+
+      expect(screen.getByText("Pas encore assez d'essais")).toBeInTheDocument();
+      expect(screen.queryByText("100%")).not.toBeInTheDocument();
+    });
   });
 });

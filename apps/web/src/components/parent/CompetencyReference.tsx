@@ -10,17 +10,12 @@ import { useTranslation } from "../../i18n/useTranslation.js";
  * and intro paragraph, followed by a plain list of links to every subject's page.
  */
 export function CompetencyReference() {
-  const { lang } = useTranslation();
+  const { t, lang } = useTranslation();
 
   return (
-    <section className="competency-reference" aria-label="What your child will learn">
-      <h2>What your child will learn</h2>
-      <p className="competency-reference-intro">
-        A subject-by-subject, grade-by-grade reference of the skills a child is typically expected
-        to master by the end of primary school. Expand a subject to see its grade breakdown.
-        Mathematics is the only subject this app currently tracks real progress for — every other
-        subject below is general reference material, not this child&rsquo;s measured progress.
-      </p>
+    <section className="competency-reference" aria-label={t("competencyReference.ariaLabel")}>
+      <h2>{t("competencyReference.heading")}</h2>
+      <p className="competency-reference-intro">{t("competencyReference.intro")}</p>
       <ul className="competency-subject-links">
         {skillsFrameworkDomains.map((domain) => (
           <li key={domain.domainKey}>

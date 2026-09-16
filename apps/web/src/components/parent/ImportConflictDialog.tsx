@@ -1,5 +1,6 @@
 import type { ParsedChildExport } from "@learncoreskills/child-export";
 
+import { useTranslation } from "../../i18n/useTranslation.js";
 import { importAsNewProfile, importReplacingExisting } from "../../io/importChild.js";
 
 export interface ImportConflictDialogProps {
@@ -14,20 +15,18 @@ export interface ImportConflictDialogProps {
  * or overwrites (FR-008).
  */
 export function ImportConflictDialog({ parsed, onResolved, onCancel }: ImportConflictDialogProps) {
+  const { t } = useTranslation();
   return (
-    <div role="dialog" aria-label="Resolve import conflict">
-      <p>
-        A profile matching "{parsed.profile.alias}" already exists on this device. How should this
-        import be applied?
-      </p>
+    <div role="dialog" aria-label={t("importConflictDialog.ariaLabel")}>
+      <p>{t("importConflictDialog.conflictMessage", { alias: parsed.profile.alias })}</p>
       <button type="button" onClick={() => onResolved(importAsNewProfile(parsed))}>
-        Import as a new profile
+        {t("importConflictDialog.importAsNew")}
       </button>
       <button type="button" onClick={() => onResolved(importReplacingExisting(parsed))}>
-        Replace this profile's data
+        {t("importConflictDialog.replaceExisting")}
       </button>
       <button type="button" onClick={onCancel}>
-        Cancel
+        {t("importConflictDialog.cancel")}
       </button>
     </div>
   );

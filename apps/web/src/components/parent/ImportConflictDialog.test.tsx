@@ -2,6 +2,7 @@ import type { ParsedChildExport } from "@learncoreskills/child-export";
 import { listChildProfiles, upsertChildProfile } from "@learncoreskills/profiles";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { readMasterySignals } from "../../storage/masterySignals.js";
@@ -75,5 +76,28 @@ describe("ImportConflictDialog", () => {
     expect(listChildProfiles(window.localStorage)).toEqual([
       { id: "child-1", alias: "Old Alias", createdAt: 1 },
     ]);
+  });
+
+  describe("French localization (028-french-localization)", () => {
+    it("renders the dialog aria-label, conflict message (with the child's alias), and button labels in French", () => {
+      render(
+        <MemoryRouter initialEntries={["/fr/parent"]}>
+          <Routes>
+            <Route
+              path="/:lang/*"
+              element={<ImportConflictDialog parsed={parsed} onResolved={vi.fn()} onCancel={vi.fn()} />}
+            />
+          </Routes>
+        </MemoryRouter>,
+      );
+
+      expect(screen.getByRole("dialog", { name: "Résoudre le conflit d'import" })).toBeInTheDocument();
+      expect(screen.getByText(/Un profil correspondant à « Riley »/)).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Importer comme nouveau profil" })).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: "Remplacer les données de ce profil" }),
+      ).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Annuler" })).toBeInTheDocument();
+    });
   });
 });

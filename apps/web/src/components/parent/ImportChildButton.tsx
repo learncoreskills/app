@@ -1,6 +1,8 @@
 import type { ParsedChildExport } from "@learncoreskills/child-export";
 import { useRef, useState, type ChangeEvent } from "react";
 
+import { useTranslation } from "../../i18n/useTranslation.js";
+import type { PlainStringKey } from "../../i18n/strings.js";
 import { importChild, type ImportResult } from "../../io/importChild.js";
 import { ImportConflictDialog } from "./ImportConflictDialog.js";
 
@@ -15,16 +17,16 @@ type ImportErrorReason = Extract<ImportResult, { status: "error" }>["reason"];
  * `reason` values, plus "unreadable"; quickstart.md Scenario 4) — never a generic/blank error
  * (FR-007).
  */
-function importErrorMessage(reason: ImportErrorReason): string {
+function importErrorMessageKey(reason: ImportErrorReason): PlainStringKey {
   switch (reason) {
     case "unreadable":
-      return "That file couldn't be read. Make sure you selected a valid export file.";
+      return "importChildButton.errorUnreadable";
     case "invalid-shape":
-      return "That file isn't a valid child export.";
+      return "importChildButton.errorInvalidShape";
     case "unsupported-newer-version":
-      return "That file was exported by a newer version of the app. Update the app to import it.";
+      return "importChildButton.errorUnsupportedNewer";
     case "unsupported-older-version":
-      return "That file is from a version of the app that's no longer supported for import.";
+      return "importChildButton.errorUnsupportedOlder";
   }
 }
 
@@ -37,6 +39,7 @@ export function ImportChildButton({ onImported }: ImportChildButtonProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [conflict, setConflict] = useState<ParsedChildExport | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const { t } = useTranslation();
 
   async function handleFileChange(event: ChangeEvent<HTMLInputElement>): Promise<void> {
     const file = event.target.files?.[0];
@@ -51,21 +54,21 @@ export function ImportChildButton({ onImported }: ImportChildButtonProps) {
     } else if (result.status === "conflict") {
       setConflict(result.parsed);
     } else {
-      setError(importErrorMessage(result.reason));
+      setError(t(importErrorMessageKey(result.reason)));
     }
   }
 
   return (
     <div>
       <button type="button" onClick={() => inputRef.current?.click()}>
-        Import a child's data
+        {t("importChildButton.label")}
       </button>
       <input
         ref={inputRef}
         type="file"
         accept="application/json"
         hidden
-        aria-label="Import a child export file"
+        aria-label={t("importChildButton.ariaLabel")}
         onChange={(event) => {
           void handleFileChange(event);
         }}

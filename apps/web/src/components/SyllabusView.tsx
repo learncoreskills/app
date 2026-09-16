@@ -1,3 +1,4 @@
+import { useTranslation } from "../i18n/useTranslation.js";
 import type { SyllabusRow } from "../domain/curriculum/subjectSyllabus.js";
 
 export interface SyllabusViewProps {
@@ -33,6 +34,7 @@ export function SyllabusView({
   onRandomSelect,
   passedTotal,
 }: SyllabusViewProps) {
+  const { t } = useTranslation();
   return (
     <div className="card syllabus-view">
       <div className="syllabus-view-header">
@@ -42,13 +44,13 @@ export function SyllabusView({
           onClick={onPrevGrade}
           disabled={!hasPrevGrade}
         >
-          <span aria-hidden="true">◀</span> Previous grade
+          <span aria-hidden="true">◀</span> {t("syllabusView.previousGrade")}
         </button>
         <div className="syllabus-view-title">
           <h2 className="card-title">{gradeLabel}</h2>
           {passedTotal !== undefined && (
             <span className="syllabus-view-subtitle">
-              {passedTotal.passed} of {passedTotal.total} passed
+              {t("syllabusView.passedTotal", { passed: passedTotal.passed, total: passedTotal.total })}
             </span>
           )}
         </div>
@@ -58,11 +60,11 @@ export function SyllabusView({
           onClick={onNextGrade}
           disabled={!hasNextGrade}
         >
-          Next grade <span aria-hidden="true">▶</span>
+          {t("syllabusView.nextGrade")} <span aria-hidden="true">▶</span>
         </button>
       </div>
       {rows.length === 0 ? (
-        <p className="syllabus-empty-state">No competencies defined for this grade yet.</p>
+        <p className="syllabus-empty-state">{t("syllabusView.emptyState")}</p>
       ) : (
         <ul className="syllabus-entry-list">
           {rows.map((row) => (
@@ -85,7 +87,7 @@ export function SyllabusView({
               </div>
               <div className="syllabus-entry-activities">
                 {row.activities.length === 0 ? (
-                  <span className="syllabus-entry-coming-soon">Coming soon</span>
+                  <span className="syllabus-entry-coming-soon">{t("syllabusView.comingSoon")}</span>
                 ) : (
                   <>
                     {row.activities.map((activity) => (
@@ -104,7 +106,7 @@ export function SyllabusView({
                         className="syllabus-activity-chip syllabus-activity-random"
                         onClick={() => onRandomSelect?.(row)}
                       >
-                        <span aria-hidden="true">🎲</span> Random
+                        <span aria-hidden="true">🎲</span> {t("syllabusView.random")}
                       </button>
                     )}
                   </>

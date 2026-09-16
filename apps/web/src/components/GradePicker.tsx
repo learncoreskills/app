@@ -3,6 +3,7 @@ import { useState } from "react";
 
 import { useChildGrade } from "../hooks/useChildGrade.js";
 import { useMasterySignals } from "../hooks/useMasterySignals.js";
+import { useTranslation } from "../i18n/useTranslation.js";
 import { exercises, type Grade } from "../domain/session/exerciseRegistry.js";
 import type { PracticeSessionSelection } from "../domain/session/mixedSession.js";
 
@@ -25,6 +26,7 @@ export function GradePicker({ childId, onStart }: GradePickerProps) {
   const [checkedKeys, setCheckedKeys] = useState<Set<string>>(new Set());
   const { currentGrade: schoolGrade } = useChildGrade(childId);
   const readMasterySignals = useMasterySignals();
+  const { t } = useTranslation();
 
   function toggleExercise(key: string, checked: boolean): void {
     setCheckedKeys((current) => {
@@ -59,13 +61,14 @@ export function GradePicker({ childId, onStart }: GradePickerProps) {
   return (
     <div className="card">
       <h2 className="card-title">
-        <span aria-hidden="true">🧮 </span>Practice session
+        <span aria-hidden="true">🧮 </span>
+        {t("gradePicker.heading")}
       </h2>
       <details className="activity-picker">
         <summary className="activity-picker-summary">
           {checkedKeys.size === 0
-            ? "Choose activities to practice"
-            : `${checkedKeys.size} ${checkedKeys.size === 1 ? "activity" : "activities"} selected`}
+            ? t("gradePicker.chooseActivities")
+            : t("gradePicker.activitiesSelected", { count: checkedKeys.size })}
         </summary>
         <div className="activity-picker-body">
           {exercises.map((exercise) => {
@@ -95,7 +98,8 @@ export function GradePicker({ childId, onStart }: GradePickerProps) {
         disabled={checkedKeys.size === 0}
         onClick={handleStart}
       >
-        <span aria-hidden="true">🚀 </span>Start session
+        <span aria-hidden="true">🚀 </span>
+        {t("gradePicker.startSession")}
       </button>
     </div>
   );

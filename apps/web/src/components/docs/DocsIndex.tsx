@@ -3,21 +3,23 @@ import { Link } from "react-router-dom";
 import { documentationEntries } from "../../content/index.js";
 import type { DocStatus, DocumentationEntry } from "../../content/types.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
+import type { PlainStringKey } from "../../i18n/strings.js";
 
-const CATEGORY_LABELS: Record<DocumentationEntry["category"], string> = {
-  spec: "Specifications",
-  product: "Product",
-  architecture: "Architecture",
+const CATEGORY_LABEL_KEYS: Record<DocumentationEntry["category"], PlainStringKey> = {
+  spec: "docsIndex.categorySpec",
+  product: "docsIndex.categoryProduct",
+  architecture: "docsIndex.categoryArchitecture",
 };
 
-const STATUS_LABELS: Record<DocStatus, string> = {
-  shipped: "Shipped",
-  "in-progress": "In Progress",
-  planned: "Planned",
+const STATUS_LABEL_KEYS: Record<DocStatus, PlainStringKey> = {
+  shipped: "docsIndex.statusShipped",
+  "in-progress": "docsIndex.statusInProgress",
+  planned: "docsIndex.statusPlanned",
 };
 
 function StatusBadge({ status }: { status: DocStatus }) {
-  return <span className={`docs-badge docs-badge-${status}`}>{STATUS_LABELS[status]}</span>;
+  const { t } = useTranslation();
+  return <span className={`docs-badge docs-badge-${status}`}>{t(STATUS_LABEL_KEYS[status])}</span>;
 }
 
 export function DocsIndex() {
@@ -35,7 +37,7 @@ export function DocsIndex() {
         }
         return (
           <div key={category}>
-            <h2 className="docs-category-heading">{CATEGORY_LABELS[category]}</h2>
+            <h2 className="docs-category-heading">{t(CATEGORY_LABEL_KEYS[category])}</h2>
             <ul className="docs-entry-list">
               {entries.map((entry) => (
                 <li key={entry.id}>

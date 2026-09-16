@@ -6,14 +6,14 @@ import { MarkdownContent } from "./MarkdownContent.js";
 
 export function BlogPostPage() {
   const { id } = useParams<{ id: string }>();
-  const { lang } = useTranslation();
+  const { t, lang } = useTranslation();
   const post = blogPosts.find((p) => p.id === id);
 
   if (post === undefined) {
     return (
       <div>
-        <p>This post couldn&apos;t be found.</p>
-        <Link to={`/${lang}/blog`}>Back to blog</Link>
+        <p>{t("blogPostPage.notFound")}</p>
+        <Link to={`/${lang}/blog`}>{t("blogPostPage.backToBlog")}</Link>
       </div>
     );
   }

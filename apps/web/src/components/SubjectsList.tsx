@@ -9,7 +9,7 @@ import { useTranslation } from "../i18n/useTranslation.js";
  *  every domain now has its own reachable subject page.
  *  027-seo-optimization: links now carry the current `:lang` segment. */
 export function SubjectsList() {
-  const { lang } = useTranslation();
+  const { t, lang } = useTranslation();
 
   const mathDomain = skillsFrameworkDomains.find((d) => d.domainKey === "mathematics");
   const otherDomains = skillsFrameworkDomains.filter((d) => d.domainKey !== "mathematics");
@@ -19,7 +19,8 @@ export function SubjectsList() {
       {mathDomain && (
         <div className="card">
           <h2 className="card-title">
-            <span aria-hidden="true">📚</span>Subjects
+            <span aria-hidden="true">📚</span>
+            {t("subjectsList.heading")}
           </h2>
           <ul className="subject-list">
             <li key={mathDomain.domainKey}>
@@ -32,9 +33,10 @@ export function SubjectsList() {
       )}
       <div className="card">
         <h2 className="card-title">
-          <span aria-hidden="true">⏳</span>Coming Soon
+          <span aria-hidden="true">⏳</span>
+          {t("subjectsList.comingSoonHeading")}
         </h2>
-        <p className="coming-soon-message">More subjects are being prepared for launch.</p>
+        <p className="coming-soon-message">{t("subjectsList.comingSoonMessage")}</p>
         <ul className="subject-list subjects-preview">
           {otherDomains.map((domain) => (
             <li key={domain.domainKey} className="disabled-subject">

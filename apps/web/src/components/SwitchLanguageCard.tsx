@@ -1,5 +1,6 @@
 import type { Language } from "@learncoreskills/preferences";
 
+import { useTranslation } from "../i18n/useTranslation.js";
 import { LanguageFlagControl } from "./nav/LanguageFlagControl.js";
 
 export interface SwitchLanguageCardProps {
@@ -13,10 +14,12 @@ export interface SwitchLanguageCardProps {
  *  here now, instead of always being visible inline in the menu. Styled like the existing Subjects
  *  card and always rendered inline on the home page, matching SwitchKidCard's pattern. */
 export function SwitchLanguageCard({ language, setLanguage }: SwitchLanguageCardProps) {
+  const { t } = useTranslation();
   return (
     <div id="switch-language" className="card">
       <h2 className="card-title">
-        <span aria-hidden="true">🌐</span>Switch language
+        <span aria-hidden="true">🌐</span>
+        {t("switchLanguageCard.heading")}
       </h2>
       <LanguageFlagControl language={language} setLanguage={setLanguage} />
     </div>

@@ -135,7 +135,10 @@ body {
   transition:
     transform 0.12s ease,
     box-shadow 0.12s ease;
-  white-space: nowrap;
+  /* 028-french-localization (FR-009): was `white-space: nowrap` — French button labels (e.g.
+     "Démarrer la séance", "Ajouter l'enfant") run longer than their English source and aren't
+     intentionally space-constrained here, so this no longer forces a single line/clips text. */
+  white-space: normal;
 }
 
 .btn:hover:not(:disabled) {

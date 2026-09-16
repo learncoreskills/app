@@ -21,6 +21,21 @@ function renderAt(path: string) {
   );
 }
 
+/** Renders under a real `/:lang/subjects/:subjectId` route so `useTranslation()` resolves French,
+ *  matching how the app actually mounts this page (028-french-localization). */
+function renderAtLang(lang: "en" | "fr", subjectId: string) {
+  render(
+    <MemoryRouter initialEntries={[`/${lang}/subjects/${subjectId}`]}>
+      <ProfilesProvider>
+        <Routes>
+          <Route path="/:lang/" element={<div>home page</div>} />
+          <Route path="/:lang/subjects/:subjectId" element={<SubjectPracticePage />} />
+        </Routes>
+      </ProfilesProvider>
+    </MemoryRouter>,
+  );
+}
+
 /** Answers every question in the currently-rendered addition session correctly. */
 async function completeAdditionSession(user: ReturnType<typeof userEvent.setup>): Promise<void> {
   for (let i = 0; i < 10; i++) {
@@ -224,5 +239,37 @@ describe("SubjectPracticePage", () => {
           .closest(".syllabus-entry"),
       ).toHaveTextContent("Passed");
     }, 30000);
+  });
+
+  describe("French localization (028-french-localization)", () => {
+    it("renders the Practice/Syllabus tab labels in French", () => {
+      createChildProfile(window.localStorage, "Alex");
+      renderAtLang("fr", "mathematics");
+
+      expect(screen.getByRole("button", { name: "Programme" })).toHaveClass("active");
+      expect(screen.getByRole("button", { name: "Pratique" })).toBeInTheDocument();
+    });
+
+    it("shows the activity picker's French chrome after switching to the Practice tab", async () => {
+      createChildProfile(window.localStorage, "Alex");
+      const user = userEvent.setup();
+      renderAtLang("fr", "mathematics");
+
+      await user.click(screen.getByRole("button", { name: "Pratique" }));
+
+      expect(screen.getByText("Choisir des activités à pratiquer")).toBeInTheDocument();
+    });
+
+    it("shows the French 'coming soon' placeholder for a reference-only subject's Practice tab", async () => {
+      createChildProfile(window.localStorage, "Alex");
+      const user = userEvent.setup();
+      renderAtLang("fr", "science");
+
+      await user.click(screen.getByRole("button", { name: "Pratique" }));
+
+      expect(
+        screen.getByText("Les activités de pratique pour cette matière arrivent bientôt."),
+      ).toBeInTheDocument();
+    });
   });
 });

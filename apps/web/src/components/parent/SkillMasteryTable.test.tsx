@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 
 import type { SkillTableRow } from "../../report/skillTable.js";
@@ -53,5 +54,23 @@ describe("SkillMasteryTable", () => {
 
     expect(screen.getByRole("table", { name: "Skill mastery by grade" })).toBeInTheDocument();
     expect(screen.getAllByRole("row")).toHaveLength(1);
+  });
+
+  describe("French localization (028-french-localization)", () => {
+    it("renders the table aria-label and column headers in French", () => {
+      render(
+        <MemoryRouter initialEntries={["/fr/parent"]}>
+          <Routes>
+            <Route path="/:lang/*" element={<SkillMasteryTable rows={[additionRow]} />} />
+          </Routes>
+        </MemoryRouter>,
+      );
+
+      expect(
+        screen.getByRole("table", { name: "Maîtrise des compétences par niveau" }),
+      ).toBeInTheDocument();
+      expect(screen.getByRole("columnheader", { name: "Matière" })).toBeInTheDocument();
+      expect(screen.getByRole("columnheader", { name: "Compétence" })).toBeInTheDocument();
+    });
   });
 });

@@ -4,8 +4,42 @@ import type { Language } from "@learncoreskills/preferences";
  * Chrome/UI text only (nav labels, headings, generic microcopy) — never a substitute for
  * `PageMetadata` content derivation (data-model.md `TranslationTable` scope boundary). Subject/doc/
  * post content stays sourced from `curriculum.ts`/`content/index.ts`.
+ *
+ * `TranslationValue<Params>` (contracts/translation-table.contract.md's `Interface` section): a
+ * plain key's value is a string; a parameterized key's value is a function from its own `Params`
+ * shape to a string, so each language's word order/pluralization can diverge independently
+ * (FR-004) — `en`/`fr` for the same key are never required to place params in the same order.
  */
-export type StringKey =
+export type TranslationValue<Params = undefined> = Params extends undefined
+  ? string
+  : (params: Params) => string;
+
+/** One entry per key that needs a dynamic value — extended by 028-french-localization (T009). */
+export interface ParamsByKey {
+  "practiceSession.progressLabel": { current: number; total: number };
+  "practiceSession.gradeIndicator": { grade: string };
+  "practiceSession.secondsRemainingAriaLabel": { seconds: number };
+  "practiceSession.timeoutFeedback": { correctAnswer: string };
+  "practiceSession.incorrectFeedback": { correctAnswer: string };
+  "gradePicker.activitiesSelected": { count: number };
+  "advancementReport.masteryPercent": { percent: number };
+  "syllabusView.passedTotal": { passed: number; total: number };
+  "appNav.languageAriaLabel": { languageLabel: string };
+  "switchKidCard.switchTo": { alias: string };
+  "radarChart.axisDescription": {
+    label: string;
+    state: "tracked" | "not-applicable-at-grade" | "not-tracked-yet";
+    current: number;
+    target: number;
+  };
+  "importConflictDialog.conflictMessage": { alias: string };
+  "blogIndex.pageOf": { page: number; pageCount: number };
+}
+
+export type ParamKey = keyof ParamsByKey;
+
+/** Every plain (non-parameterized) `StringKey` — the majority of chrome text. */
+export type PlainStringKey =
   | "nav.home"
   | "nav.documentation"
   | "nav.blog"
@@ -14,11 +48,131 @@ export type StringKey =
   | "docsIndex.intro"
   | "blogIndex.heading"
   | "blogIndex.intro"
-  | "subjectPage.comingSoon";
+  | "subjectPage.comingSoon"
+  // PracticeSession
+  | "practiceSession.answerAriaLabel"
+  | "practiceSession.answerOptionsAriaLabel"
+  | "practiceSession.submit"
+  | "practiceSession.correctFeedback"
+  // GradePicker
+  | "gradePicker.heading"
+  | "gradePicker.chooseActivities"
+  | "gradePicker.startSession"
+  // GradeSelector
+  | "gradeSelector.unsetPrompt"
+  | "gradeSelector.currentGradeLabel"
+  | "gradeSelector.currentGradeAriaLabel"
+  | "gradeSelector.gradeRadiogroupAriaLabel"
+  // SubjectPracticePage
+  | "subjectPage.practiceTab"
+  | "subjectPage.syllabusTab"
+  // SubjectsList
+  | "subjectsList.heading"
+  | "subjectsList.comingSoonHeading"
+  | "subjectsList.comingSoonMessage"
+  // SwitchKidCard / SwitchPanels (shared)
+  | "switchKidCard.addFirstChildHeading"
+  | "switchKidCard.switchKidHeading"
+  | "switchKidCard.activeLabel"
+  | "switchKidCard.childNameLabel"
+  | "switchKidCard.gradeLabel"
+  | "switchKidCard.selectGradePlaceholder"
+  | "switchKidCard.gradePreK"
+  | "switchKidCard.grade1"
+  | "switchKidCard.grade2"
+  | "switchKidCard.grade3"
+  | "switchKidCard.grade4"
+  | "switchKidCard.grade5"
+  | "switchKidCard.addChild"
+  | "switchKidCard.noGradeSet"
+  // SwitchLanguageCard
+  | "switchLanguageCard.heading"
+  // SyllabusView
+  | "syllabusView.previousGrade"
+  | "syllabusView.nextGrade"
+  | "syllabusView.emptyState"
+  | "syllabusView.comingSoon"
+  | "syllabusView.random"
+  // TopicMasteryTags
+  | "topicMasteryTags.notEnoughAttempts"
+  // nav/AppNav
+  | "appNav.ariaLabel"
+  | "appNav.addOrChooseChild"
+  | "appNav.toggleMenu"
+  // nav/SwitchPanels
+  | "switchPanels.switchChildTitle"
+  | "switchPanels.switchLanguageTitle"
+  | "switchPanels.closePanel"
+  // nav/LanguageFlagControl
+  | "languageFlagControl.ariaLabel"
+  | "languageFlagControl.english"
+  | "languageFlagControl.french"
+  // parent/ParentArea
+  | "parentArea.noActiveChild"
+  | "parentArea.createProfileFirstLink"
+  | "parentArea.importBelowSuffix"
+  | "parentArea.activeChildAriaLabel"
+  // parent/ExportChildButton
+  | "exportChildButton.label"
+  // parent/ImportChildButton
+  | "importChildButton.label"
+  | "importChildButton.ariaLabel"
+  | "importChildButton.errorUnreadable"
+  | "importChildButton.errorInvalidShape"
+  | "importChildButton.errorUnsupportedNewer"
+  | "importChildButton.errorUnsupportedOlder"
+  // parent/ImportConflictDialog
+  | "importConflictDialog.ariaLabel"
+  | "importConflictDialog.importAsNew"
+  | "importConflictDialog.replaceExisting"
+  | "importConflictDialog.cancel"
+  // parent/SkillMasteryTable
+  | "skillMasteryTable.ariaLabel"
+  | "skillMasteryTable.subjectHeader"
+  | "skillMasteryTable.skillHeader"
+  // parent/CompetencyReference
+  | "competencyReference.heading"
+  | "competencyReference.ariaLabel"
+  | "competencyReference.intro"
+  // parent/MathematicsRadar
+  | "mathematicsRadar.heading"
+  // parent/WholeChildRadar
+  | "wholeChildRadar.heading"
+  | "wholeChildRadar.intro"
+  // parent/RadarChart
+  | "radarChart.ariaLabel"
+  // parent/AdvancementReport
+  | "advancementReport.heading"
+  | "advancementReport.noProgressYet"
+  | "advancementReport.noBaselineData"
+  // docs/DocsIndex
+  | "docsIndex.categorySpec"
+  | "docsIndex.categoryProduct"
+  | "docsIndex.categoryArchitecture"
+  | "docsIndex.statusShipped"
+  | "docsIndex.statusInProgress"
+  | "docsIndex.statusPlanned"
+  // docs/DocPage
+  | "docPage.notFound"
+  | "docPage.backToDocumentation"
+  // docs/BlogIndex
+  | "blogIndex.paginationAriaLabel"
+  | "blogIndex.previous"
+  | "blogIndex.next"
+  // docs/BlogPostPage
+  | "blogPostPage.notFound"
+  | "blogPostPage.backToBlog"
+  // docs/MarkdownContent
+  | "markdownContent.displayError";
+
+export type StringKey = PlainStringKey | ParamKey;
 
 /** Every `StringKey` MUST have both an "en" and "fr" entry — a missing key is a `tsc` compile
- *  error by construction (data-model.md validation rule), not a runtime gap. */
-export const strings: Record<Language, Record<StringKey, string>> = {
+ *  error by construction (data-model.md validation rule), not a runtime gap. A plain key's value
+ *  is a `string`; a parameterized key's value is a `(params) => string` function — the two
+ *  languages' functions are independent bodies, not required to agree on param order or
+ *  pluralization (contracts/translation-table.contract.md rule 3). */
+export const strings: Record<Language, Record<PlainStringKey, string> & { [K in ParamKey]: (params: ParamsByKey[K]) => string }> = {
   en: {
     "nav.home": "Home",
     "nav.documentation": "Documentation",
@@ -30,17 +184,313 @@ export const strings: Record<Language, Record<StringKey, string>> = {
     "blogIndex.heading": "Blog",
     "blogIndex.intro": "The story of this project, one post per day, newest first.",
     "subjectPage.comingSoon": "Practice activities for this subject are coming soon.",
+
+    "practiceSession.answerAriaLabel": "answer",
+    "practiceSession.answerOptionsAriaLabel": "answer options",
+    "practiceSession.submit": "Submit",
+    "practiceSession.correctFeedback": "Correct!",
+    "practiceSession.progressLabel": ({ current, total }) => `Question ${current} of ${total}`,
+    "practiceSession.gradeIndicator": ({ grade }) => (grade === "P" ? "P" : `Grade ${grade}`),
+    "practiceSession.secondsRemainingAriaLabel": ({ seconds }) => `${seconds} seconds remaining`,
+    "practiceSession.timeoutFeedback": ({ correctAnswer }) =>
+      `Time's up! The answer was ${correctAnswer}.`,
+    "practiceSession.incorrectFeedback": ({ correctAnswer }) =>
+      `Not quite — the answer was ${correctAnswer}.`,
+
+    "gradePicker.heading": "Practice session",
+    "gradePicker.chooseActivities": "Choose activities to practice",
+    "gradePicker.startSession": "Start session",
+    "gradePicker.activitiesSelected": ({ count }) =>
+      `${count} ${count === 1 ? "activity" : "activities"} selected`,
+
+    "gradeSelector.unsetPrompt": "Set your child's current grade to see their progression chart:",
+    "gradeSelector.currentGradeLabel": "Current grade:",
+    "gradeSelector.currentGradeAriaLabel": "Current grade",
+    "gradeSelector.gradeRadiogroupAriaLabel": "Grade",
+
+    "subjectPage.practiceTab": "Practice",
+    "subjectPage.syllabusTab": "Syllabus",
+
+    "subjectsList.heading": "Subjects",
+    "subjectsList.comingSoonHeading": "Coming Soon",
+    "subjectsList.comingSoonMessage": "More subjects are being prepared for launch.",
+
+    "switchKidCard.addFirstChildHeading": "Add your first child",
+    "switchKidCard.switchKidHeading": "Switch kid",
+    "switchKidCard.activeLabel": "(active)",
+    "switchKidCard.childNameLabel": "Child's name",
+    "switchKidCard.gradeLabel": "Grade",
+    "switchKidCard.selectGradePlaceholder": "Select grade...",
+    "switchKidCard.gradePreK": "P (Pre-K)",
+    "switchKidCard.grade1": "Grade 1",
+    "switchKidCard.grade2": "Grade 2",
+    "switchKidCard.grade3": "Grade 3",
+    "switchKidCard.grade4": "Grade 4",
+    "switchKidCard.grade5": "Grade 5",
+    "switchKidCard.addChild": "Add child",
+    "switchKidCard.noGradeSet": "No grade set",
+    "switchKidCard.switchTo": ({ alias }) => `Switch to ${alias}`,
+
+    "switchLanguageCard.heading": "Switch language",
+
+    "syllabusView.previousGrade": "Previous grade",
+    "syllabusView.nextGrade": "Next grade",
+    "syllabusView.emptyState": "No competencies defined for this grade yet.",
+    "syllabusView.comingSoon": "Coming soon",
+    "syllabusView.random": "Random",
+    "syllabusView.passedTotal": ({ passed, total }) => `${passed} of ${total} passed`,
+
+    "topicMasteryTags.notEnoughAttempts": "Not enough attempts yet",
+
+    "appNav.ariaLabel": "App navigation",
+    "appNav.addOrChooseChild": "Add or choose a child",
+    "appNav.toggleMenu": "Toggle menu",
+    "appNav.languageAriaLabel": ({ languageLabel }) => `Language: ${languageLabel}`,
+
+    "switchPanels.switchChildTitle": "Switch child",
+    "switchPanels.switchLanguageTitle": "Switch language",
+    "switchPanels.closePanel": "Close panel",
+
+    "languageFlagControl.ariaLabel": "Language preference",
+    "languageFlagControl.english": "English",
+    "languageFlagControl.french": "French",
+
+    "parentArea.noActiveChild": "No active child profile yet.",
+    "parentArea.createProfileFirstLink": "Create a child profile first",
+    "parentArea.importBelowSuffix": ", or import a previously exported child below.",
+    "parentArea.activeChildAriaLabel": "Active child",
+
+    "exportChildButton.label": "Export this child's data",
+
+    "importChildButton.label": "Import a child's data",
+    "importChildButton.ariaLabel": "Import a child export file",
+    "importChildButton.errorUnreadable":
+      "That file couldn't be read. Make sure you selected a valid export file.",
+    "importChildButton.errorInvalidShape": "That file isn't a valid child export.",
+    "importChildButton.errorUnsupportedNewer":
+      "That file was exported by a newer version of the app. Update the app to import it.",
+    "importChildButton.errorUnsupportedOlder":
+      "That file is from a version of the app that's no longer supported for import.",
+
+    "importConflictDialog.ariaLabel": "Resolve import conflict",
+    "importConflictDialog.importAsNew": "Import as a new profile",
+    "importConflictDialog.replaceExisting": "Replace this profile's data",
+    "importConflictDialog.cancel": "Cancel",
+    "importConflictDialog.conflictMessage": ({ alias }) =>
+      `A profile matching "${alias}" already exists on this device. How should this import be applied?`,
+
+    "skillMasteryTable.ariaLabel": "Skill mastery by grade",
+    "skillMasteryTable.subjectHeader": "Subject",
+    "skillMasteryTable.skillHeader": "Skill",
+
+    "competencyReference.heading": "What your child will learn",
+    "competencyReference.ariaLabel": "What your child will learn",
+    "competencyReference.intro":
+      "A subject-by-subject, grade-by-grade reference of the skills a child is typically expected " +
+      "to master by the end of primary school. Expand a subject to see its grade breakdown. " +
+      "Mathematics is the only subject this app currently tracks real progress for — every other " +
+      "subject below is general reference material, not this child’s measured progress.",
+
+    "mathematicsRadar.heading": "Mathematics",
+
+    "wholeChildRadar.heading": "Whole-child skill map",
+    "wholeChildRadar.intro":
+      "An illustrative map of the full primary-skills framework. Only mathematics is tracked " +
+      "today — every other area will show real progress once the app supports it.",
+
+    "radarChart.ariaLabel": "Progress by category",
+    "radarChart.axisDescription": ({ label, state, current, target }) => {
+      if (state === "not-applicable-at-grade") return `${label}: not yet applicable at this grade`;
+      if (state === "not-tracked-yet") return `${label}: not tracked yet`;
+      return `${label}: ${current}% (target ${target}%)`;
+    },
+
+    "advancementReport.heading": "Advancement Report",
+    "advancementReport.noProgressYet":
+      "No progress yet — mastery will show up here once practice sessions are completed.",
+    "advancementReport.noBaselineData": "No progress recorded yet for this tier.",
+    "advancementReport.masteryPercent": ({ percent }) => `Mental addition mastery: ${percent}%`,
+
+    "docsIndex.categorySpec": "Specifications",
+    "docsIndex.categoryProduct": "Product",
+    "docsIndex.categoryArchitecture": "Architecture",
+    "docsIndex.statusShipped": "Shipped",
+    "docsIndex.statusInProgress": "In Progress",
+    "docsIndex.statusPlanned": "Planned",
+
+    "docPage.notFound": "This document couldn't be found.",
+    "docPage.backToDocumentation": "Back to documentation",
+
+    "blogIndex.paginationAriaLabel": "Blog pages",
+    "blogIndex.previous": "Previous",
+    "blogIndex.next": "Next",
+    "blogIndex.pageOf": ({ page, pageCount }) => `Page ${page} of ${pageCount}`,
+
+    "blogPostPage.notFound": "This post couldn't be found.",
+    "blogPostPage.backToBlog": "Back to blog",
+
+    "markdownContent.displayError": "This document couldn't be displayed.",
   },
   fr: {
     "nav.home": "Accueil",
-    "nav.documentation": "Documentation",
-    "nav.blog": "Blog",
+    "nav.documentation": "Docs",
+    "nav.blog": "Blogue",
     "nav.parentArea": "Espace parent",
-    "docsIndex.heading": "Documentation",
+    "docsIndex.heading": "Documentation technique",
     "docsIndex.intro":
       "Chaque spécification et document de référence derrière ce produit, publié ou prévu.",
-    "blogIndex.heading": "Blog",
+    "blogIndex.heading": "Blogue",
     "blogIndex.intro": "L'histoire de ce projet, un article par jour, du plus récent au plus ancien.",
     "subjectPage.comingSoon": "Les activités de pratique pour cette matière arrivent bientôt.",
+
+    "practiceSession.answerAriaLabel": "réponse",
+    "practiceSession.answerOptionsAriaLabel": "options de réponse",
+    "practiceSession.submit": "Valider",
+    "practiceSession.correctFeedback": "Correct !",
+    "practiceSession.progressLabel": ({ current, total }) => `Question ${current} sur ${total}`,
+    "practiceSession.gradeIndicator": ({ grade }) =>
+      grade === "P" ? "Maternelle" : `${grade}e année`,
+    "practiceSession.secondsRemainingAriaLabel": ({ seconds }) => `${seconds} secondes restantes`,
+    "practiceSession.timeoutFeedback": ({ correctAnswer }) =>
+      `Temps écoulé ! La réponse était ${correctAnswer}.`,
+    "practiceSession.incorrectFeedback": ({ correctAnswer }) =>
+      `Pas tout à fait — la réponse était ${correctAnswer}.`,
+
+    "gradePicker.heading": "Séance de pratique",
+    "gradePicker.chooseActivities": "Choisir des activités à pratiquer",
+    "gradePicker.startSession": "Démarrer la séance",
+    "gradePicker.activitiesSelected": ({ count }) =>
+      `${count} activité${count === 1 ? "" : "s"} sélectionnée${count === 1 ? "" : "s"}`,
+
+    "gradeSelector.unsetPrompt":
+      "Indiquez le niveau scolaire actuel de votre enfant pour voir son graphique de progression :",
+    "gradeSelector.currentGradeLabel": "Niveau actuel :",
+    "gradeSelector.currentGradeAriaLabel": "Niveau actuel",
+    "gradeSelector.gradeRadiogroupAriaLabel": "Niveau",
+
+    "subjectPage.practiceTab": "Pratique",
+    "subjectPage.syllabusTab": "Programme",
+
+    "subjectsList.heading": "Matières",
+    "subjectsList.comingSoonHeading": "Bientôt disponible",
+    "subjectsList.comingSoonMessage": "D'autres matières sont en préparation pour le lancement.",
+
+    "switchKidCard.addFirstChildHeading": "Ajoutez votre premier enfant",
+    "switchKidCard.switchKidHeading": "Changer d'enfant",
+    "switchKidCard.activeLabel": "(actif)",
+    "switchKidCard.childNameLabel": "Prénom de l'enfant",
+    "switchKidCard.gradeLabel": "Niveau",
+    "switchKidCard.selectGradePlaceholder": "Choisir un niveau...",
+    "switchKidCard.gradePreK": "M (Maternelle)",
+    "switchKidCard.grade1": "1re année",
+    "switchKidCard.grade2": "2e année",
+    "switchKidCard.grade3": "3e année",
+    "switchKidCard.grade4": "4e année",
+    "switchKidCard.grade5": "5e année",
+    "switchKidCard.addChild": "Ajouter l'enfant",
+    "switchKidCard.noGradeSet": "Aucun niveau défini",
+    "switchKidCard.switchTo": ({ alias }) => `Passer à ${alias}`,
+
+    "switchLanguageCard.heading": "Changer de langue",
+
+    "syllabusView.previousGrade": "Niveau précédent",
+    "syllabusView.nextGrade": "Niveau suivant",
+    "syllabusView.emptyState": "Aucune compétence définie pour ce niveau pour le moment.",
+    "syllabusView.comingSoon": "Bientôt disponible",
+    "syllabusView.random": "Aléatoire",
+    "syllabusView.passedTotal": ({ passed, total }) => `${passed} sur ${total} réussies`,
+
+    "topicMasteryTags.notEnoughAttempts": "Pas encore assez d'essais",
+
+    "appNav.ariaLabel": "Navigation de l'application",
+    "appNav.addOrChooseChild": "Ajouter ou choisir un enfant",
+    "appNav.toggleMenu": "Ouvrir le menu",
+    "appNav.languageAriaLabel": ({ languageLabel }) => `Langue : ${languageLabel}`,
+
+    "switchPanels.switchChildTitle": "Changer d'enfant",
+    "switchPanels.switchLanguageTitle": "Changer de langue",
+    "switchPanels.closePanel": "Fermer le panneau",
+
+    "languageFlagControl.ariaLabel": "Préférence de langue",
+    "languageFlagControl.english": "Anglais",
+    "languageFlagControl.french": "Français",
+
+    "parentArea.noActiveChild": "Aucun profil d'enfant actif pour le moment.",
+    "parentArea.createProfileFirstLink": "Créez d'abord un profil d'enfant",
+    "parentArea.importBelowSuffix": ", ou importez ci-dessous un enfant précédemment exporté.",
+    "parentArea.activeChildAriaLabel": "Enfant actif",
+
+    "exportChildButton.label": "Exporter les données de cet enfant",
+
+    "importChildButton.label": "Importer les données d'un enfant",
+    "importChildButton.ariaLabel": "Importer un fichier d'export d'enfant",
+    "importChildButton.errorUnreadable":
+      "Ce fichier n'a pas pu être lu. Assurez-vous d'avoir sélectionné un fichier d'export valide.",
+    "importChildButton.errorInvalidShape": "Ce fichier n'est pas un export d'enfant valide.",
+    "importChildButton.errorUnsupportedNewer":
+      "Ce fichier a été exporté par une version plus récente de l'application. Mettez à jour l'application pour l'importer.",
+    "importChildButton.errorUnsupportedOlder":
+      "Ce fichier provient d'une version de l'application qui n'est plus prise en charge pour l'import.",
+
+    "importConflictDialog.ariaLabel": "Résoudre le conflit d'import",
+    "importConflictDialog.importAsNew": "Importer comme nouveau profil",
+    "importConflictDialog.replaceExisting": "Remplacer les données de ce profil",
+    "importConflictDialog.cancel": "Annuler",
+    "importConflictDialog.conflictMessage": ({ alias }) =>
+      `Un profil correspondant à « ${alias} » existe déjà sur cet appareil. Comment souhaitez-vous appliquer cet import ?`,
+
+    "skillMasteryTable.ariaLabel": "Maîtrise des compétences par niveau",
+    "skillMasteryTable.subjectHeader": "Matière",
+    "skillMasteryTable.skillHeader": "Compétence",
+
+    "competencyReference.heading": "Ce que votre enfant va apprendre",
+    "competencyReference.ariaLabel": "Ce que votre enfant va apprendre",
+    "competencyReference.intro":
+      "Une référence matière par matière, niveau par niveau, des compétences qu'un enfant est " +
+      "généralement censé maîtriser d'ici la fin du primaire. Développez une matière pour voir sa " +
+      "répartition par niveau. Les mathématiques sont la seule matière pour laquelle cette " +
+      "application suit une progression réelle aujourd'hui — toute autre matière ci-dessous est un " +
+      "contenu de référence général, pas la progression mesurée de cet enfant.",
+
+    "mathematicsRadar.heading": "Mathématiques",
+
+    "wholeChildRadar.heading": "Carte des compétences de l'enfant",
+    "wholeChildRadar.intro":
+      "Une carte illustrative du référentiel complet des compétences du primaire. Seules les " +
+      "mathématiques sont suivies aujourd'hui — chaque autre domaine affichera une progression " +
+      "réelle une fois que l'application le prendra en charge.",
+
+    "radarChart.ariaLabel": "Progression par catégorie",
+    "radarChart.axisDescription": ({ label, state, current, target }) => {
+      if (state === "not-applicable-at-grade") return `${label} : pas encore applicable à ce niveau`;
+      if (state === "not-tracked-yet") return `${label} : pas encore suivi`;
+      return `${label} : ${current} % (objectif ${target} %)`;
+    },
+
+    "advancementReport.heading": "Rapport de progression",
+    "advancementReport.noProgressYet":
+      "Pas encore de progression — la maîtrise apparaîtra ici une fois des séances de pratique terminées.",
+    "advancementReport.noBaselineData": "Aucune progression enregistrée pour ce niveau pour le moment.",
+    "advancementReport.masteryPercent": ({ percent }) => `Maîtrise de l'addition mentale : ${percent} %`,
+
+    "docsIndex.categorySpec": "Spécifications",
+    "docsIndex.categoryProduct": "Produit",
+    "docsIndex.categoryArchitecture": "Architecture logicielle",
+    "docsIndex.statusShipped": "Publié",
+    "docsIndex.statusInProgress": "En cours",
+    "docsIndex.statusPlanned": "Prévu",
+
+    "docPage.notFound": "Ce document est introuvable.",
+    "docPage.backToDocumentation": "Retour à la documentation",
+
+    "blogIndex.paginationAriaLabel": "Pages du blog",
+    "blogIndex.previous": "Précédent",
+    "blogIndex.next": "Suivant",
+    "blogIndex.pageOf": ({ page, pageCount }) => `Page ${page} sur ${pageCount}`,
+
+    "blogPostPage.notFound": "Cet article est introuvable.",
+    "blogPostPage.backToBlog": "Retour au blog",
+
+    "markdownContent.displayError": "Ce document n'a pas pu être affiché.",
   },
 };

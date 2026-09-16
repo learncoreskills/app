@@ -1,10 +1,22 @@
 import { createChildProfile, setChildGrade } from "@learncoreskills/profiles";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { GradePicker } from "./GradePicker.js";
+import { GradePicker, type GradePickerProps } from "./GradePicker.js";
 import { appendMasterySignal } from "../storage/masterySignals.js";
+
+/** `GradePicker` calls `useTranslation()` (needs router `:lang` context). */
+function renderPicker(props: GradePickerProps, lang: "en" | "fr" = "en") {
+  return render(
+    <MemoryRouter initialEntries={[`/${lang}/subjects/mathematics`]}>
+      <Routes>
+        <Route path="/:lang/*" element={<GradePicker {...props} />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+}
 
 // GradePicker's label textContent is "<icon> <label>" (the icon span is aria-hidden for sighted
 // users but testing-library's getByLabelText still matches raw label textContent, icon included)
@@ -53,7 +65,7 @@ async function openActivityList(user: ReturnType<typeof userEvent.setup>): Promi
 describe("GradePicker", () => {
   it("collapses the activity list behind a disclosure by default", () => {
     const child = createChildProfile(window.localStorage, "Alex");
-    render(<GradePicker childId={child.id} onStart={vi.fn()} />);
+    renderPicker({ childId: child.id, onStart: vi.fn() });
     expect(screen.getByText("Choose activities to practice")).toBeInTheDocument();
     expect(screen.getByText("Choose activities to practice").closest("details")).not.toHaveAttribute(
       "open",
@@ -63,7 +75,7 @@ describe("GradePicker", () => {
   it("offers all four operations as checkboxes once opened", async () => {
     const child = createChildProfile(window.localStorage, "Alex");
     const user = userEvent.setup();
-    render(<GradePicker childId={child.id} onStart={vi.fn()} />);
+    renderPicker({ childId: child.id, onStart: vi.fn() });
     await openActivityList(user);
     for (const label of [ADDITION_LABEL, SUBTRACTION_LABEL, MULTIPLICATION_LABEL, "➗ Division"]) {
       expect(screen.getByLabelText(label)).toBeInTheDocument();
@@ -73,7 +85,7 @@ describe("GradePicker", () => {
   it("offers all six baseline modules as checkboxes (017-baseline-mastery-tracking)", async () => {
     const child = createChildProfile(window.localStorage, "Alex");
     const user = userEvent.setup();
-    render(<GradePicker childId={child.id} onStart={vi.fn()} />);
+    renderPicker({ childId: child.id, onStart: vi.fn() });
     await openActivityList(user);
     for (const label of [
       "🔢 Counting & Quantities",
@@ -90,7 +102,7 @@ describe("GradePicker", () => {
   it("offers all eight number-sense modules as checkboxes (020-number-sense-g1-g5)", async () => {
     const child = createChildProfile(window.localStorage, "Alex");
     const user = userEvent.setup();
-    render(<GradePicker childId={child.id} onStart={vi.fn()} />);
+    renderPicker({ childId: child.id, onStart: vi.fn() });
     await openActivityList(user);
     for (const label of [
       "🔢 Counting & Number Range",
@@ -111,7 +123,7 @@ describe("GradePicker", () => {
     setChildGrade(window.localStorage, child.id, 3);
     const user = userEvent.setup();
     const onStart = vi.fn();
-    render(<GradePicker childId={child.id} onStart={onStart} />);
+    renderPicker({ childId: child.id, onStart: onStart });
     await openActivityList(user);
     await user.click(screen.getByLabelText("🔢 Counting & Number Range"));
     await user.click(screen.getByRole("button", { name: /Start session/ }));
@@ -123,7 +135,7 @@ describe("GradePicker", () => {
   it("offers all four place-value modules as checkboxes (021-place-value-g1-g5)", async () => {
     const child = createChildProfile(window.localStorage, "Alex");
     const user = userEvent.setup();
-    render(<GradePicker childId={child.id} onStart={vi.fn()} />);
+    renderPicker({ childId: child.id, onStart: vi.fn() });
     await openActivityList(user);
     for (const label of [
       "🔟 Place Value Understanding",
@@ -140,7 +152,7 @@ describe("GradePicker", () => {
     setChildGrade(window.localStorage, child.id, 4);
     const user = userEvent.setup();
     const onStart = vi.fn();
-    render(<GradePicker childId={child.id} onStart={onStart} />);
+    renderPicker({ childId: child.id, onStart: onStart });
     await openActivityList(user);
     await user.click(screen.getByLabelText("🔵 Rounding"));
     await user.click(screen.getByRole("button", { name: /Start session/ }));
@@ -150,7 +162,7 @@ describe("GradePicker", () => {
   it("shows how many activities are selected once the list is collapsed again", async () => {
     const child = createChildProfile(window.localStorage, "Alex");
     const user = userEvent.setup();
-    render(<GradePicker childId={child.id} onStart={vi.fn()} />);
+    renderPicker({ childId: child.id, onStart: vi.fn() });
     await openActivityList(user);
 
     await user.click(screen.getByLabelText(ADDITION_LABEL));
@@ -162,7 +174,7 @@ describe("GradePicker", () => {
   it("shows no grade/level control of any kind, even once a topic is checked (spec.md SC-007)", async () => {
     const child = createChildProfile(window.localStorage, "Alex");
     const user = userEvent.setup();
-    render(<GradePicker childId={child.id} onStart={vi.fn()} />);
+    renderPicker({ childId: child.id, onStart: vi.fn() });
 
     expect(screen.queryByLabelText(/grade/i)).not.toBeInTheDocument();
 
@@ -177,7 +189,7 @@ describe("GradePicker", () => {
   it("disables Start session until at least one topic is checked", async () => {
     const child = createChildProfile(window.localStorage, "Alex");
     const user = userEvent.setup();
-    render(<GradePicker childId={child.id} onStart={vi.fn()} />);
+    renderPicker({ childId: child.id, onStart: vi.fn() });
 
     expect(screen.getByRole("button", { name: "Start session" })).toBeDisabled();
 
@@ -194,7 +206,7 @@ describe("GradePicker", () => {
     setChildGrade(window.localStorage, child.id, 4);
     const onStart = vi.fn();
     const user = userEvent.setup();
-    render(<GradePicker childId={child.id} onStart={onStart} />);
+    renderPicker({ childId: child.id, onStart: onStart });
 
     await openActivityList(user);
     await user.click(screen.getByLabelText(MULTIPLICATION_LABEL));
@@ -207,7 +219,7 @@ describe("GradePicker", () => {
     const child = createChildProfile(window.localStorage, "Alex");
     const onStart = vi.fn();
     const user = userEvent.setup();
-    render(<GradePicker childId={child.id} onStart={onStart} />);
+    renderPicker({ childId: child.id, onStart: onStart });
 
     await openActivityList(user);
     await user.click(screen.getByLabelText(MULTIPLICATION_LABEL));
@@ -224,7 +236,7 @@ describe("GradePicker", () => {
 
     const onStart = vi.fn();
     const user = userEvent.setup();
-    render(<GradePicker childId={child.id} onStart={onStart} />);
+    renderPicker({ childId: child.id, onStart: onStart });
 
     await openActivityList(user);
     await user.click(screen.getByLabelText(ADDITION_LABEL));
@@ -241,7 +253,7 @@ describe("GradePicker", () => {
     const child = createChildProfile(window.localStorage, "Alex");
     const onStart = vi.fn();
     const user = userEvent.setup();
-    render(<GradePicker childId={child.id} onStart={onStart} />);
+    renderPicker({ childId: child.id, onStart: onStart });
 
     await openActivityList(user);
     await user.click(screen.getByLabelText(SHAPE_RECOGNITION_LABEL));
@@ -250,5 +262,31 @@ describe("GradePicker", () => {
     expect(onStart).toHaveBeenCalledWith([
       { exerciseKey: "baseline-shape-recognition", grade: "P" },
     ]);
+  });
+
+  describe("French localization (028-french-localization)", () => {
+    it("renders the heading, disclosure summary, and start-session button in French", () => {
+      const child = createChildProfile(window.localStorage, "Alex");
+      renderPicker({ childId: child.id, onStart: vi.fn() }, "fr");
+
+      expect(screen.getByText("Séance de pratique")).toBeInTheDocument();
+      expect(screen.getByText("Choisir des activités à pratiquer")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Démarrer la séance" })).toBeInTheDocument();
+    });
+
+    it("shows the selected-count summary in French, with correct singular/plural agreement", async () => {
+      const child = createChildProfile(window.localStorage, "Alex");
+      const user = userEvent.setup();
+      renderPicker({ childId: child.id, onStart: vi.fn() }, "fr");
+
+      await user.click(screen.getByText("Choisir des activités à pratiquer"));
+      await user.click(screen.getByLabelText(ADDITION_LABEL));
+
+      expect(screen.getByText("1 activité sélectionnée")).toBeInTheDocument();
+
+      await user.click(screen.getByLabelText(MULTIPLICATION_LABEL));
+
+      expect(screen.getByText("2 activités sélectionnées")).toBeInTheDocument();
+    });
   });
 });

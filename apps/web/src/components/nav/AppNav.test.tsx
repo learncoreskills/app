@@ -1,7 +1,7 @@
 import { createChildProfile } from "@learncoreskills/profiles";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Route, Routes, useNavigate } from "react-router-dom";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { ProfilesProvider } from "../../hooks/useProfiles.js";
@@ -16,6 +16,21 @@ function renderAt(path: string) {
     <MemoryRouter initialEntries={[path]}>
       <ProfilesProvider>
         <AppNav />
+      </ProfilesProvider>
+    </MemoryRouter>,
+  );
+}
+
+/** Renders under a real `/:lang/*` route so `useTranslation()` resolves French, matching how
+ *  AppNav is actually mounted (App.tsx's LanguageRoutes) — `renderAt` above uses bare legacy paths
+ *  that never match a `:lang` param, so `t()` always falls back to English there. */
+function renderAtLang(lang: "en" | "fr", path: string) {
+  return render(
+    <MemoryRouter initialEntries={[`/${lang}${path}`]}>
+      <ProfilesProvider>
+        <Routes>
+          <Route path="/:lang/*" element={<AppNav />} />
+        </Routes>
       </ProfilesProvider>
     </MemoryRouter>,
   );
@@ -146,5 +161,87 @@ describe("AppNav language flag (menu-restructure amendment, FR-011/FR-011a)", ()
     expect(screen.queryByText("French")).not.toBeInTheDocument();
     // No language preference group visible (that's in the SwitchLanguageCard, rendered elsewhere)
     expect(screen.queryByRole("group", { name: "Language preference" })).not.toBeInTheDocument();
+  });
+});
+
+describe("French localization (028-french-localization)", () => {
+  it("renders every current-page label in French", () => {
+    renderAtLang("fr", "/");
+    expect(screen.getByText("Accueil", { selector: ".app-nav-current-page" })).toBeInTheDocument();
+
+    renderAtLang("fr", "/docs");
+    expect(screen.getByText("Docs", { selector: ".app-nav-current-page" })).toBeInTheDocument();
+
+    renderAtLang("fr", "/parent");
+    expect(
+      screen.getByText("Espace parent", { selector: ".app-nav-current-page" }),
+    ).toBeInTheDocument();
+  });
+
+  it("renders the nav aria-label, toggle-menu button, and menu links in French", async () => {
+    const user = userEvent.setup();
+    renderAtLang("fr", "/docs");
+
+    expect(screen.getByRole("navigation", { name: "Navigation de l'application" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Ouvrir le menu" }));
+
+    expect(screen.getByRole("link", { name: "Accueil" })).toHaveAttribute("href", "/fr/");
+    expect(screen.getByRole("link", { name: "Docs" })).toHaveAttribute("href", "/fr/docs");
+    expect(screen.getByRole("link", { name: "Blogue" })).toHaveAttribute("href", "/fr/blog");
+    expect(screen.getByRole("link", { name: "Espace parent" })).toHaveAttribute("href", "/fr/parent");
+  });
+
+  it("shows the French add-or-choose-a-child invitation and no-grade-set fallback", () => {
+    renderAtLang("fr", "/");
+    expect(screen.getByText("Ajouter ou choisir un enfant")).toBeInTheDocument();
+
+    createChildProfile(window.localStorage, "Alex");
+    renderAtLang("fr", "/");
+    expect(screen.getByText("Aucun niveau défini")).toBeInTheDocument();
+  });
+
+  it("shows the selected language label and its aria-label in French", () => {
+    renderAtLang("fr", "/");
+
+    expect(screen.getByText("Anglais")).toBeInTheDocument();
+    expect(screen.getByLabelText("Langue : Anglais")).toBeInTheDocument();
+  });
+});
+
+describe("English/French round trip (028-french-localization, US2 FR-002/FR-007)", () => {
+  it("re-rendering the same AppNav instance with :lang switched to 'en' after French shows every string in English again, with no leftover French text", () => {
+    createChildProfile(window.localStorage, "Alex", 3);
+
+    let navigateTo: (path: string) => void = () => {
+      throw new Error("navigate() called before router mounted");
+    };
+    function NavigateCapture() {
+      navigateTo = useNavigate();
+      return null;
+    }
+
+    render(
+      <MemoryRouter initialEntries={["/fr/docs"]}>
+        <ProfilesProvider>
+          <NavigateCapture />
+          <Routes>
+            <Route path="/:lang/*" element={<AppNav />} />
+          </Routes>
+        </ProfilesProvider>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText("Docs", { selector: ".app-nav-current-page" })).toBeInTheDocument();
+    expect(screen.getByText("Anglais")).toBeInTheDocument();
+
+    act(() => {
+      navigateTo("/en/docs");
+    });
+
+    expect(
+      screen.getByText("Documentation", { selector: ".app-nav-current-page" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("English")).toBeInTheDocument();
+    expect(screen.queryByText("Anglais")).not.toBeInTheDocument();
   });
 });

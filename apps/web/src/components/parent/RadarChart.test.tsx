@@ -1,7 +1,18 @@
 import { render, screen } from "@testing-library/react";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 
 import { RadarChart, type RadarChartAxis } from "./RadarChart.js";
+
+function renderAtLang(lang: "en" | "fr", axes: RadarChartAxis[]) {
+  return render(
+    <MemoryRouter initialEntries={[`/${lang}/parent`]}>
+      <Routes>
+        <Route path="/:lang/*" element={<RadarChart axes={axes} />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+}
 
 const trackedAxis: RadarChartAxis = {
   key: "addition",
@@ -67,5 +78,20 @@ describe("RadarChart", () => {
   it("renders correctly with a larger number of axes (whole-child scale)", () => {
     expect(() => render(<RadarChart axes={[trackedAxis, ...manyAxes(19)]} />)).not.toThrow();
     expect(screen.getAllByText(/Axis \d+/).length).toBeGreaterThanOrEqual(19);
+  });
+
+  describe("French localization (028-french-localization)", () => {
+    it("renders the chart's aria-label and per-axis descriptions in French", () => {
+      renderAtLang("fr", [trackedAxis, notApplicableAxis, notTrackedAxis]);
+
+      expect(screen.getByText("Addition : 80 % (objectif 100 %)")).toBeInTheDocument();
+      expect(screen.getByText("Fractions : pas encore applicable à ce niveau")).toBeInTheDocument();
+      expect(screen.getByText("Science : pas encore suivi")).toBeInTheDocument();
+    });
+
+    it("renders the fallback list's aria-label in French for fewer than 3 axes", () => {
+      renderAtLang("fr", [trackedAxis, notApplicableAxis]);
+      expect(screen.getByRole("list", { name: "Progression par catégorie" })).toBeInTheDocument();
+    });
   });
 });

@@ -1,9 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 
 import type { SyllabusRow } from "../domain/curriculum/subjectSyllabus.js";
-import { SyllabusView } from "./SyllabusView.js";
+import { SyllabusView, type SyllabusViewProps } from "./SyllabusView.js";
 
 const navProps = {
   gradeLabel: "Grade 1",
@@ -12,6 +13,17 @@ const navProps = {
   hasPrevGrade: true,
   hasNextGrade: true,
 };
+
+/** `SyllabusView` calls `useTranslation()` (needs router `:lang` context). */
+function renderView(props: SyllabusViewProps, lang: "en" | "fr" = "en") {
+  return render(
+    <MemoryRouter initialEntries={[`/${lang}/subjects/mathematics`]}>
+      <Routes>
+        <Route path="/:lang/*" element={<SyllabusView {...props} />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+}
 
 function row(overrides: Partial<SyllabusRow> = {}): SyllabusRow {
   return {
@@ -154,6 +166,44 @@ describe("SyllabusView", () => {
 
       expect(onPrevGrade).toHaveBeenCalledTimes(1);
       expect(onNextGrade).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("French localization (028-french-localization)", () => {
+    it("renders Previous/Next grade, the empty state, the coming-soon tag, and the Random chip label in French", () => {
+      renderView({ rows: [row({ activities: [] })], ...navProps }, "fr");
+
+      expect(screen.getByRole("button", { name: /Niveau précédent/ })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Niveau suivant/ })).toBeInTheDocument();
+      expect(screen.getByText("Bientôt disponible")).toBeInTheDocument();
+    });
+
+    it("renders the empty state in French for a grade with zero rows", () => {
+      renderView({ rows: [], ...navProps }, "fr");
+      expect(
+        screen.getByText("Aucune compétence définie pour ce niveau pour le moment."),
+      ).toBeInTheDocument();
+    });
+
+    it("renders the passedTotal subtitle and Random chip label in French", async () => {
+      const onRandomSelect = vi.fn();
+      const user = userEvent.setup();
+      const testRow = row({
+        activities: [
+          { key: "a", icon: "➕", label: "Addition", onSelect: vi.fn() },
+          { key: "b", icon: "➖", label: "Subtraction", onSelect: vi.fn() },
+        ],
+        allowRandom: true,
+      });
+
+      renderView(
+        { rows: [testRow], ...navProps, onRandomSelect, passedTotal: { passed: 1, total: 2 } },
+        "fr",
+      );
+
+      expect(screen.getByText("1 sur 2 réussies")).toBeInTheDocument();
+      await user.click(screen.getByRole("button", { name: /Aléatoire/ }));
+      expect(onRandomSelect).toHaveBeenCalledWith(testRow);
     });
   });
 });

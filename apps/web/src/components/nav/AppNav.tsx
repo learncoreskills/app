@@ -8,14 +8,14 @@ import { subjectLabelFor } from "../../domain/curriculum/subjectSyllabus.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import { useLanguagePreference } from "./useLanguagePreference.js";
 
-function formatGrade(grade: ChildProfile["currentGrade"]): string {
-  if (grade === null || grade === undefined) return "No grade set";
+function formatGrade(grade: ChildProfile["currentGrade"], noGradeSetLabel: string): string {
+  if (grade === null || grade === undefined) return noGradeSetLabel;
   return grade === "P" ? "P" : `G${grade}`;
 }
 
-const FLAGS: Record<Language, { flag: string; label: string }> = {
-  en: { flag: "🇬🇧", label: "English" },
-  fr: { flag: "🇫🇷", label: "French" },
+const FLAGS: Record<Language, { flag: string; labelKey: "languageFlagControl.english" | "languageFlagControl.french" }> = {
+  en: { flag: "🇬🇧", labelKey: "languageFlagControl.english" },
+  fr: { flag: "🇫🇷", labelKey: "languageFlagControl.french" },
 };
 
 /** Strips a leading `/en` or `/fr` segment, if present, so the page-kind checks below work the
@@ -61,6 +61,7 @@ export function AppNav() {
 
   const activeChild = children.find((c) => c.id === activeChildId) ?? null;
   const selectedFlag = FLAGS[language];
+  const selectedFlagLabel = t(selectedFlag.labelKey);
 
   function handleMenuToggle() {
     setMenuOpen(!menuOpen);
@@ -68,7 +69,7 @@ export function AppNav() {
 
   return (
     <header className={`app-nav app-nav--${skin}`}>
-      <nav className="app-nav-bar" aria-label="App navigation">
+      <nav className="app-nav-bar" aria-label={t("appNav.ariaLabel")}>
         <span className="app-nav-current-page">{label}</span>
 
         <div className="app-nav-status">
@@ -76,15 +77,20 @@ export function AppNav() {
             {activeChild !== null ? (
               <>
                 <span className="app-nav-child-name">{activeChild.alias}</span>
-                <span className="profile-grade-badge">{formatGrade(activeChild.currentGrade)}</span>
+                <span className="profile-grade-badge">
+                  {formatGrade(activeChild.currentGrade, t("switchKidCard.noGradeSet"))}
+                </span>
               </>
             ) : (
-              <span className="app-nav-child-invite">Add or choose a child</span>
+              <span className="app-nav-child-invite">{t("appNav.addOrChooseChild")}</span>
             )}
           </div>
 
-          <span className="app-nav-language" aria-label={`Language: ${selectedFlag.label}`}>
-            <span aria-hidden="true">{selectedFlag.flag}</span> {selectedFlag.label}
+          <span
+            className="app-nav-language"
+            aria-label={t("appNav.languageAriaLabel", { languageLabel: selectedFlagLabel })}
+          >
+            <span aria-hidden="true">{selectedFlag.flag}</span> {selectedFlagLabel}
           </span>
         </div>
 
@@ -92,7 +98,7 @@ export function AppNav() {
           className={`app-nav-menu-button${menuOpen ? " is-open" : ""}`}
           onClick={handleMenuToggle}
           aria-expanded={menuOpen}
-          aria-label="Toggle menu"
+          aria-label={t("appNav.toggleMenu")}
         >
           <span aria-hidden="true" className="menu-icon">☰</span>
         </button>

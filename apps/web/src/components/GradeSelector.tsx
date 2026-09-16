@@ -1,3 +1,5 @@
+import { useTranslation } from "../i18n/useTranslation.js";
+
 const GRADES: ("P" | 1 | 2 | 3 | 4 | 5)[] = ["P", 1, 2, 3, 4, 5];
 
 export interface GradeSelectorProps {
@@ -18,15 +20,18 @@ export interface GradeSelectorProps {
  * "School Grade", distinct from any topic's own auto-adapted current grade (see 019's
  * data-model.md §0).
  */
-export function GradeSelector({
-  currentGrade,
-  onSelect,
-  unsetPrompt = "Set your child's current grade to see their progression chart:",
-}: GradeSelectorProps) {
+export function GradeSelector({ currentGrade, onSelect, unsetPrompt }: GradeSelectorProps) {
+  const { t } = useTranslation();
+  const resolvedUnsetPrompt = unsetPrompt ?? t("gradeSelector.unsetPrompt");
+
   return (
-    <div className="card grade-selector" aria-label="Current grade">
-      <p>{currentGrade === null ? unsetPrompt : "Current grade:"}</p>
-      <div className="grade-selector-options" role="radiogroup" aria-label="Grade">
+    <div className="card grade-selector" aria-label={t("gradeSelector.currentGradeAriaLabel")}>
+      <p>{currentGrade === null ? resolvedUnsetPrompt : t("gradeSelector.currentGradeLabel")}</p>
+      <div
+        className="grade-selector-options"
+        role="radiogroup"
+        aria-label={t("gradeSelector.gradeRadiogroupAriaLabel")}
+      >
         {GRADES.map((grade) => (
           <button
             key={grade}

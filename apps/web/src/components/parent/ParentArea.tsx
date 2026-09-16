@@ -22,7 +22,7 @@ import { ImportChildButton } from "./ImportChildButton.js";
  */
 export function ParentArea() {
   const { activeChildId, refresh } = useProfiles();
-  const { lang } = useTranslation();
+  const { t, lang } = useTranslation();
 
   return (
     <div className="docs-theme">
@@ -30,13 +30,14 @@ export function ParentArea() {
         {activeChildId === null ? (
           <div>
             <p>
-              No active child profile yet. <Link to={`/${lang}/`}>Create a child profile first</Link>, or
-              import a previously exported child below.
+              {t("parentArea.noActiveChild")}{" "}
+              <Link to={`/${lang}/`}>{t("parentArea.createProfileFirstLink")}</Link>
+              {t("parentArea.importBelowSuffix")}
             </p>
             <ImportChildButton onImported={refresh} />
           </div>
         ) : (
-          <section aria-label="Active child">
+          <section aria-label={t("parentArea.activeChildAriaLabel")}>
             <AdvancementReport childId={activeChildId} />
             <ExportChildButton childId={activeChildId} />
             <ImportChildButton onImported={refresh} />

@@ -154,14 +154,14 @@ export function SubjectPracticePage() {
             className={screen.name === "picker" ? "active" : ""}
             onClick={() => setScreen({ name: "picker" })}
           >
-            Practice
+            {t("subjectPage.practiceTab")}
           </button>
           <button
             type="button"
             className={screen.name === "syllabus" ? "active" : ""}
             onClick={openSyllabus}
           >
-            Syllabus
+            {t("subjectPage.syllabusTab")}
           </button>
         </div>
 

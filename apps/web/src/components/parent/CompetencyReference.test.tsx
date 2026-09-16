@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 
 import { skillsFrameworkDomains } from "../../domain/curriculum/skillsFramework.js";
@@ -9,6 +9,16 @@ function renderWithRouter() {
   return render(
     <MemoryRouter>
       <CompetencyReference />
+    </MemoryRouter>,
+  );
+}
+
+function renderAtLang(lang: "en" | "fr") {
+  return render(
+    <MemoryRouter initialEntries={[`/${lang}/parent`]}>
+      <Routes>
+        <Route path="/:lang/*" element={<CompetencyReference />} />
+      </Routes>
     </MemoryRouter>,
   );
 }
@@ -37,5 +47,30 @@ describe("CompetencyReference", () => {
       const link = screen.getByRole("link", { name: domain.label });
       expect(link).toHaveAttribute("href", `/en/subjects/${domain.domainKey}`);
     }
+  });
+
+  describe("French localization (028-french-localization)", () => {
+    it("renders the heading, aria-label, and intro paragraph in French", () => {
+      renderAtLang("fr");
+
+      expect(
+        screen.getByRole("heading", { name: "Ce que votre enfant va apprendre" }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("region", { name: "Ce que votre enfant va apprendre" }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByText(/Une référence matière par matière, niveau par niveau/),
+      ).toBeInTheDocument();
+    });
+
+    it("links to every subject's own /fr/subjects/:id page", () => {
+      renderAtLang("fr");
+
+      for (const domain of skillsFrameworkDomains) {
+        const link = screen.getByRole("link", { name: domain.label });
+        expect(link).toHaveAttribute("href", `/fr/subjects/${domain.domainKey}`);
+      }
+    });
   });
 });

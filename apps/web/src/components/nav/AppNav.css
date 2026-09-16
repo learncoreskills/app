@@ -116,7 +116,9 @@
   align-items: center;
   gap: 0.35rem;
   font-weight: 600;
-  white-space: nowrap;
+  /* 028-french-localization (FR-009): was `white-space: nowrap` — "Anglais"/"Français" run
+     slightly longer than "English"/"French" and this sits in a wrapping flex row
+     (.app-nav-status), so it isn't intentionally space-constrained. */
   font-size: 0.9rem;
 }
 

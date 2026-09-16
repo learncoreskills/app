@@ -4,6 +4,7 @@ import { allCompetencies, mentalAdditionCompetency } from "../../domain/curricul
 import { useChildGrade } from "../../hooks/useChildGrade.js";
 import { useMastery } from "../../hooks/useMastery.js";
 import { useMasterySignals } from "../../hooks/useMasterySignals.js";
+import { useTranslation } from "../../i18n/useTranslation.js";
 import { computeMathematicsAreaProgress } from "../../radar/mathematicsRadar.js";
 import { deriveSkillTableRows } from "../../report/skillTable.js";
 import { GradeSelector } from "../GradeSelector.js";
@@ -33,6 +34,7 @@ export interface AdvancementReportProps {
  * explicit message instead of every area rendering a misleading 0%.
  */
 export function AdvancementReport({ childId }: AdvancementReportProps) {
+  const { t } = useTranslation();
   const allMastery = useMastery(childId);
   const mastery = allMastery?.find((m) => m.competencyId === mentalAdditionCompetency.id) ?? null;
   const { currentGrade, setGrade } = useChildGrade(childId);
@@ -80,24 +82,22 @@ export function AdvancementReport({ childId }: AdvancementReportProps) {
   if (!hasAnyProgress) {
     return (
       <div className="card">
-        <h2>Advancement Report</h2>
-        <p>No progress yet — mastery will show up here once practice sessions are completed.</p>
+        <h2>{t("advancementReport.heading")}</h2>
+        <p>{t("advancementReport.noProgressYet")}</p>
       </div>
     );
   }
 
   return (
     <div className="card">
-      <h2>Advancement Report</h2>
+      <h2>{t("advancementReport.heading")}</h2>
       {mastery !== null && mastery.grades.some((grade) => grade.percentage !== "not-started") && (
-        <p>
-          Mental addition mastery: <strong>{Math.round(mastery.percentage)}%</strong>
-        </p>
+        <p>{t("advancementReport.masteryPercent", { percent: Math.round(mastery.percentage) })}</p>
       )}
       <GradeSelector currentGrade={currentGrade} onSelect={setGrade} />
       {mathematicsAreaProgress !== null &&
         (shouldShowNoBaselineDataMessage ? (
-          <p>No progress recorded yet for this tier.</p>
+          <p>{t("advancementReport.noBaselineData")}</p>
         ) : (
           <>
             <MathematicsRadar progress={mathematicsAreaProgress} />

@@ -1,14 +1,17 @@
 import type { Language } from "@learncoreskills/preferences";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 
+import { useTranslation } from "../../i18n/useTranslation.js";
+import type { PlainStringKey } from "../../i18n/strings.js";
+
 export interface LanguageFlagControlProps {
   language: Language;
   setLanguage: (language: Language) => void;
 }
 
-const LANGUAGES: { code: Language; flag: string; label: string }[] = [
-  { code: "en", flag: "🇬🇧", label: "English" },
-  { code: "fr", flag: "🇫🇷", label: "French" },
+const LANGUAGES: { code: Language; flag: string; labelKey: PlainStringKey }[] = [
+  { code: "en", flag: "🇬🇧", labelKey: "languageFlagControl.english" },
+  { code: "fr", flag: "🇫🇷", labelKey: "languageFlagControl.french" },
 ];
 
 /** 027-seo-optimization (FR-013, contracts/language-routing.contract.md §2): the equivalent path
@@ -32,6 +35,7 @@ export function LanguageFlagControl({ language, setLanguage }: LanguageFlagContr
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { lang } = useParams<{ lang: string }>();
+  const { t } = useTranslation();
 
   function switchTo(code: Language): void {
     navigate(pathWithLanguage(pathname, lang, code));
@@ -39,8 +43,8 @@ export function LanguageFlagControl({ language, setLanguage }: LanguageFlagContr
   }
 
   return (
-    <div className="language-flag-control" role="group" aria-label="Language preference">
-      {LANGUAGES.map(({ code, flag, label }) => (
+    <div className="language-flag-control" role="group" aria-label={t("languageFlagControl.ariaLabel")}>
+      {LANGUAGES.map(({ code, flag, labelKey }) => (
         <button
           key={code}
           type="button"
@@ -48,7 +52,7 @@ export function LanguageFlagControl({ language, setLanguage }: LanguageFlagContr
           aria-pressed={code === language}
           onClick={() => switchTo(code)}
         >
-          <span aria-hidden="true">{flag}</span> {label}
+          <span aria-hidden="true">{flag}</span> {t(labelKey)}
         </button>
       ))}
     </div>

@@ -26,19 +26,19 @@ export function BlogIndex() {
         ))}
       </ul>
       {pageCount > 1 && (
-        <nav className="docs-pagination" aria-label="Blog pages">
+        <nav className="docs-pagination" aria-label={t("blogIndex.paginationAriaLabel")}>
           <button type="button" onClick={() => setPage((p) => p - 1)} disabled={page === 0}>
-            Previous
+            {t("blogIndex.previous")}
           </button>
           <span className="docs-entry-meta">
-            Page {page + 1} of {pageCount}
+            {t("blogIndex.pageOf", { page: page + 1, pageCount })}
           </span>
           <button
             type="button"
             onClick={() => setPage((p) => p + 1)}
             disabled={page >= pageCount - 1}
           >
-            Next
+            {t("blogIndex.next")}
           </button>
         </nav>
       )}

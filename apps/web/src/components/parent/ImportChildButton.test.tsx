@@ -1,9 +1,10 @@
 import { listChildProfiles, upsertChildProfile } from "@learncoreskills/profiles";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ImportChildButton } from "./ImportChildButton.js";
+import { ImportChildButton, type ImportChildButtonProps } from "./ImportChildButton.js";
 
 beforeEach(() => {
   window.localStorage.clear();
@@ -11,6 +12,17 @@ beforeEach(() => {
 
 function jsonFile(content: string, name = "export.json"): File {
   return new File([content], name, { type: "application/json" });
+}
+
+/** `ImportChildButton` (via `useTranslation()`) resolves French only under a real `:lang` route. */
+function renderAtLang(lang: "en" | "fr", props: ImportChildButtonProps) {
+  return render(
+    <MemoryRouter initialEntries={[`/${lang}/parent`]}>
+      <Routes>
+        <Route path="/:lang/*" element={<ImportChildButton {...props} />} />
+      </Routes>
+    </MemoryRouter>,
+  );
 }
 
 const validExportContent = JSON.stringify({
@@ -122,5 +134,53 @@ describe("ImportChildButton", () => {
     expect(listChildProfiles(window.localStorage)).toEqual([
       { id: "child-1", alias: "Old Alias", createdAt: 1 },
     ]);
+  });
+
+  describe("French localization (028-french-localization)", () => {
+    it("renders the button label and file-input aria-label in French", () => {
+      renderAtLang("fr", { onImported: vi.fn() });
+
+      expect(
+        screen.getByRole("button", { name: "Importer les données d'un enfant" }),
+      ).toBeInTheDocument();
+      expect(screen.getByLabelText("Importer un fichier d'export d'enfant")).toBeInTheDocument();
+    });
+
+    it("shows the French unreadable-file error message", async () => {
+      const user = userEvent.setup();
+      renderAtLang("fr", { onImported: vi.fn() });
+
+      const input = screen.getByLabelText("Importer un fichier d'export d'enfant");
+      await user.upload(input, jsonFile("not json at all {{{"));
+
+      expect(await screen.findByRole("alert")).toHaveTextContent(/n'a pas pu être lu/);
+    });
+
+    it("shows the French invalid-shape error message", async () => {
+      const user = userEvent.setup();
+      renderAtLang("fr", { onImported: vi.fn() });
+
+      const input = screen.getByLabelText("Importer un fichier d'export d'enfant");
+      await user.upload(input, jsonFile(JSON.stringify({ hello: "world" })));
+
+      expect(await screen.findByRole("alert")).toHaveTextContent(
+        "Ce fichier n'est pas un export d'enfant valide.",
+      );
+    });
+
+    it("shows the French conflict dialog when the profile id already exists", async () => {
+      upsertChildProfile(window.localStorage, { id: "child-1", alias: "Old Alias", createdAt: 1 });
+      const user = userEvent.setup();
+      renderAtLang("fr", { onImported: vi.fn() });
+
+      const input = screen.getByLabelText("Importer un fichier d'export d'enfant");
+      await user.upload(input, jsonFile(validExportContent));
+
+      const dialog = await screen.findByRole("dialog", { name: "Résoudre le conflit d'import" });
+      expect(dialog).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: "Remplacer les données de ce profil" }),
+      ).toBeInTheDocument();
+    });
   });
 });

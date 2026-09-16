@@ -284,14 +284,17 @@ describe("URL-based language routing (027-seo-optimization)", () => {
     expect(screen.getByRole("button", { name: "Syllabus" })).toBeInTheDocument();
     en.unmount();
 
+    // 028-french-localization: the Syllabus tab's chrome text is now genuinely translated
+    // ("Programme"), superseding this test's original 027-era assumption that French reused the
+    // English tab label verbatim.
     renderSubjectAt("/fr/subjects/mathematics");
-    expect(screen.getByRole("button", { name: "Syllabus" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Programme" })).toBeInTheDocument();
   });
 
-  it("renders /fr/subjects/mathematics successfully even though no French content variant exists yet (no 404, spec Edge Case)", () => {
+  it("renders /fr/subjects/mathematics successfully with its chrome text now in French (028-french-localization; no 404, spec Edge Case)", () => {
     renderSubjectAt("/fr/subjects/mathematics");
     expect(screen.queryByText(/couldn't be found/i)).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Syllabus" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Programme" })).toBeInTheDocument();
   });
 
   it("redirects a bare legacy path (/subjects/mathematics) to /en/subjects/mathematics, rendering the real page there (FR-012)", async () => {

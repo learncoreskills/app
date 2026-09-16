@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 
+import { useTranslation } from "../../i18n/useTranslation.js";
 import { computeWholeChildSkillMap } from "../../radar/wholeChildRadar.js";
 import type { MathematicsAreaProgress } from "../../radar/mathematicsRadar.js";
 import { RadarChart, type RadarChartAxis } from "./RadarChart.js";
@@ -15,6 +16,7 @@ export interface WholeChildRadarProps {
  * comment for why that's a deliberate boundary, not an implementation detail.
  */
 export function WholeChildRadar({ mathematicsAreaProgress }: WholeChildRadarProps) {
+  const { t } = useTranslation();
   const skillMap = useMemo(
     () => computeWholeChildSkillMap(mathematicsAreaProgress),
     [mathematicsAreaProgress],
@@ -30,11 +32,8 @@ export function WholeChildRadar({ mathematicsAreaProgress }: WholeChildRadarProp
 
   return (
     <div>
-      <h3>Whole-child skill map</h3>
-      <p>
-        An illustrative map of the full primary-skills framework. Only mathematics is tracked
-        today — every other area will show real progress once the app supports it.
-      </p>
+      <h3>{t("wholeChildRadar.heading")}</h3>
+      <p>{t("wholeChildRadar.intro")}</p>
       <RadarChart axes={axes} />
     </div>
   );

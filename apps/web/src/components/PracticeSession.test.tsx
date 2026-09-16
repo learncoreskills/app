@@ -1,9 +1,22 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter, Route, Routes, useNavigate } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { readMasterySignals } from "../storage/masterySignals.js";
-import { PracticeSession } from "./PracticeSession.js";
+import { PracticeSession, type PracticeSessionProps } from "./PracticeSession.js";
+
+/** `PracticeSession` calls `useTranslation()` (needs router `:lang` context) — renders under
+ *  `/:lang/*` like the real app, defaulting to English unless a test asks for French. */
+function renderSession(props: PracticeSessionProps, lang: "en" | "fr" = "en") {
+  return render(
+    <MemoryRouter initialEntries={[`/${lang}/subjects/mathematics`]}>
+      <Routes>
+        <Route path="/:lang/*" element={<PracticeSession {...props} />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+}
 
 beforeEach(() => {
   window.localStorage.clear();
@@ -11,14 +24,12 @@ beforeEach(() => {
 
 describe("PracticeSession", () => {
   it("starts on question 1 with no visible timer element", () => {
-    render(
-      <PracticeSession
-        childId="alex"
-        selections={[{ exerciseKey: "addition", grade: 1 }]}
-        onComplete={vi.fn()}
-        feedbackDelayMs={0}
-      />,
-    );
+    renderSession({
+      childId: "alex",
+      selections: [{ exerciseKey: "addition", grade: 1 }],
+      onComplete: vi.fn(),
+      feedbackDelayMs: 0,
+    });
     expect(screen.getByText("Question 1 of 10")).toBeInTheDocument();
     expect(screen.queryByText(/timer/i)).not.toBeInTheDocument();
     expect(screen.queryByRole("timer")).not.toBeInTheDocument();
@@ -26,14 +37,12 @@ describe("PracticeSession", () => {
 
   it("shows correct feedback and advances after a correct answer", async () => {
     const user = userEvent.setup();
-    render(
-      <PracticeSession
-        childId="alex"
-        selections={[{ exerciseKey: "addition", grade: 1 }]}
-        onComplete={vi.fn()}
-        feedbackDelayMs={50}
-      />,
-    );
+    renderSession({
+      childId: "alex",
+      selections: [{ exerciseKey: "addition", grade: 1 }],
+      onComplete: vi.fn(),
+      feedbackDelayMs: 50,
+    });
 
     const answerInput = screen.getByLabelText("answer");
     const question = screen.getByText(/\+.*=/).textContent ?? "";
@@ -51,14 +60,12 @@ describe("PracticeSession", () => {
 
   it("reveals the correct answer and advances after a wrong answer", async () => {
     const user = userEvent.setup();
-    render(
-      <PracticeSession
-        childId="alex"
-        selections={[{ exerciseKey: "addition", grade: 1 }]}
-        onComplete={vi.fn()}
-        feedbackDelayMs={50}
-      />,
-    );
+    renderSession({
+      childId: "alex",
+      selections: [{ exerciseKey: "addition", grade: 1 }],
+      onComplete: vi.fn(),
+      feedbackDelayMs: 50,
+    });
 
     const answerInput = screen.getByLabelText("answer");
     await user.type(answerInput, "-99999");
@@ -73,14 +80,12 @@ describe("PracticeSession", () => {
   it("calls onComplete exactly once after all 10 questions are answered", async () => {
     const onComplete = vi.fn();
     const user = userEvent.setup();
-    render(
-      <PracticeSession
-        childId="alex"
-        selections={[{ exerciseKey: "addition", grade: 1 }]}
-        onComplete={onComplete}
-        feedbackDelayMs={0}
-      />,
-    );
+    renderSession({
+      childId: "alex",
+      selections: [{ exerciseKey: "addition", grade: 1 }],
+      onComplete: onComplete,
+      feedbackDelayMs: 0,
+    });
 
     for (let i = 0; i < 10; i++) {
       const answerInput = screen.getByLabelText("answer");
@@ -107,14 +112,12 @@ describe("PracticeSession", () => {
     "supports the $exerciseKey operation end to end",
     async ({ exerciseKey, equationPattern, competencyId }) => {
       const user = userEvent.setup();
-      render(
-        <PracticeSession
-          childId="alex"
-          selections={[{ exerciseKey, grade: 1 }]}
-          onComplete={vi.fn()}
-          feedbackDelayMs={50}
-        />,
-      );
+      renderSession({
+      childId: "alex",
+      selections: [{ exerciseKey, grade: 1 }],
+      onComplete: vi.fn(),
+      feedbackDelayMs: 50,
+    });
 
       const equationText = screen.getByText(equationPattern).textContent ?? "";
       const [left, right] = equationText.match(/\d+/g)!.map(Number);
@@ -137,17 +140,15 @@ describe("PracticeSession", () => {
 
   it("mixes operations in one session, recording each answered question under its own competencyId", async () => {
     const user = userEvent.setup();
-    render(
-      <PracticeSession
-        childId="alex"
-        selections={[
-          { exerciseKey: "addition", grade: 1 },
-          { exerciseKey: "subtraction", grade: 1 },
-        ]}
-        onComplete={vi.fn()}
-        feedbackDelayMs={0}
-      />,
-    );
+    renderSession({
+      childId: "alex",
+      selections: [
+        { exerciseKey: "addition", grade: 1 },
+        { exerciseKey: "subtraction", grade: 1 },
+      ],
+      onComplete: vi.fn(),
+      feedbackDelayMs: 0,
+    });
 
     const seenCompetencyIds = new Set<string>();
     for (let i = 0; i < 10; i++) {
@@ -176,14 +177,12 @@ describe("PracticeSession", () => {
 
   it("supports a baseline 'equation'-kind question end to end (concrete-addition-subtraction)", async () => {
     const user = userEvent.setup();
-    render(
-      <PracticeSession
-        childId="alex"
-        selections={[{ exerciseKey: "baseline-concrete-addition-subtraction", grade: 1 }]}
-        onComplete={vi.fn()}
-        feedbackDelayMs={50}
-      />,
-    );
+    renderSession({
+      childId: "alex",
+      selections: [{ exerciseKey: "baseline-concrete-addition-subtraction", grade: 1 }],
+      onComplete: vi.fn(),
+      feedbackDelayMs: 50,
+    });
 
     const equationText = (screen.getByText(/[+-]/).textContent ?? "").replace(/ = \?$/, "");
     const operator = equationText.includes(" + ") ? "+" : "-";
@@ -203,14 +202,12 @@ describe("PracticeSession", () => {
 
   it("supports a baseline 'choice'-kind question end to end (shape-recognition), never revealing a raw option id", async () => {
     const user = userEvent.setup();
-    render(
-      <PracticeSession
-        childId="alex"
-        selections={[{ exerciseKey: "baseline-shape-recognition", grade: 1 }]}
-        onComplete={vi.fn()}
-        feedbackDelayMs={50}
-      />,
-    );
+    renderSession({
+      childId: "alex",
+      selections: [{ exerciseKey: "baseline-shape-recognition", grade: 1 }],
+      onComplete: vi.fn(),
+      feedbackDelayMs: 50,
+    });
 
     const optionButtons = screen
       .getAllByRole("button")
@@ -243,14 +240,12 @@ describe("PracticeSession", () => {
     // here — branch on whichever presentation actually renders (mirrors how the existing
     // 'choice'-kind test below doesn't know the correct answer in advance either).
     const user = userEvent.setup();
-    render(
-      <PracticeSession
-        childId="alex"
-        selections={[{ exerciseKey: "number-sense-counting-range", grade: 1 }]}
-        onComplete={vi.fn()}
-        feedbackDelayMs={50}
-      />,
-    );
+    renderSession({
+      childId: "alex",
+      selections: [{ exerciseKey: "number-sense-counting-range", grade: 1 }],
+      onComplete: vi.fn(),
+      feedbackDelayMs: 50,
+    });
 
     const answerInput = screen.queryByLabelText("answer");
     if (answerInput) {
@@ -279,14 +274,12 @@ describe("PracticeSession", () => {
 
   it("supports a number-sense 'choice'-kind question end to end (odd-even), never revealing a raw option id", async () => {
     const user = userEvent.setup();
-    render(
-      <PracticeSession
-        childId="alex"
-        selections={[{ exerciseKey: "number-sense-odd-even", grade: 1 }]}
-        onComplete={vi.fn()}
-        feedbackDelayMs={50}
-      />,
-    );
+    renderSession({
+      childId: "alex",
+      selections: [{ exerciseKey: "number-sense-odd-even", grade: 1 }],
+      onComplete: vi.fn(),
+      feedbackDelayMs: 50,
+    });
 
     const optionButtons = screen
       .getAllByRole("button")
@@ -312,14 +305,12 @@ describe("PracticeSession", () => {
 
   it("supports a place-value 'choice'-kind question end to end (rounding), never revealing a raw option id", async () => {
     const user = userEvent.setup();
-    render(
-      <PracticeSession
-        childId="alex"
-        selections={[{ exerciseKey: "place-value-rounding", grade: 1 }]}
-        onComplete={vi.fn()}
-        feedbackDelayMs={50}
-      />,
-    );
+    renderSession({
+      childId: "alex",
+      selections: [{ exerciseKey: "place-value-rounding", grade: 1 }],
+      onComplete: vi.fn(),
+      feedbackDelayMs: 50,
+    });
 
     const optionButtons = screen
       .getAllByRole("button")
@@ -345,14 +336,12 @@ describe("PracticeSession", () => {
 
   it("supports a place-value 'equation'-kind question end to end (powers-of-ten)", async () => {
     const user = userEvent.setup();
-    render(
-      <PracticeSession
-        childId="alex"
-        selections={[{ exerciseKey: "place-value-powers-of-ten", grade: 1 }]}
-        onComplete={vi.fn()}
-        feedbackDelayMs={50}
-      />,
-    );
+    renderSession({
+      childId: "alex",
+      selections: [{ exerciseKey: "place-value-powers-of-ten", grade: 1 }],
+      onComplete: vi.fn(),
+      feedbackDelayMs: 50,
+    });
 
     const answerInput = screen.getByLabelText("answer");
     const equationText = (screen.getByText(/ = \?$/).textContent ?? "").replace(/ = \?$/, "");
@@ -375,14 +364,12 @@ describe("PracticeSession", () => {
 
   it("shows the topic name and grade alongside every question in a single-topic session (019-per-topic-grade-progression User Story 5)", async () => {
     const user = userEvent.setup();
-    render(
-      <PracticeSession
-        childId="alex"
-        selections={[{ exerciseKey: "addition", grade: 3 }]}
-        onComplete={vi.fn()}
-        feedbackDelayMs={0}
-      />,
-    );
+    renderSession({
+      childId: "alex",
+      selections: [{ exerciseKey: "addition", grade: 3 }],
+      onComplete: vi.fn(),
+      feedbackDelayMs: 0,
+    });
 
     for (let i = 0; i < 10; i++) {
       expect(screen.getByText("Addition · Grade 3")).toBeInTheDocument();
@@ -396,17 +383,15 @@ describe("PracticeSession", () => {
 
   it("shows each question's own topic and grade in a mixed session, changing as topics interleave (spec.md SC-006)", async () => {
     const user = userEvent.setup();
-    render(
-      <PracticeSession
-        childId="alex"
-        selections={[
-          { exerciseKey: "addition", grade: 3 },
-          { exerciseKey: "subtraction", grade: 1 },
-        ]}
-        onComplete={vi.fn()}
-        feedbackDelayMs={0}
-      />,
-    );
+    renderSession({
+      childId: "alex",
+      selections: [
+        { exerciseKey: "addition", grade: 3 },
+        { exerciseKey: "subtraction", grade: 1 },
+      ],
+      onComplete: vi.fn(),
+      feedbackDelayMs: 0,
+    });
 
     const seenIndicators = new Set<string>();
     for (let i = 0; i < 10; i++) {
@@ -431,26 +416,22 @@ describe("PracticeSession", () => {
   });
 
   it("shows 'P' (not 'Grade P') for a single-level baseline topic's indicator", () => {
-    render(
-      <PracticeSession
-        childId="alex"
-        selections={[{ exerciseKey: "baseline-shape-recognition", grade: "P" }]}
-        onComplete={vi.fn()}
-        feedbackDelayMs={0}
-      />,
-    );
+    renderSession({
+      childId: "alex",
+      selections: [{ exerciseKey: "baseline-shape-recognition", grade: "P" }],
+      onComplete: vi.fn(),
+      feedbackDelayMs: 0,
+    });
     expect(screen.getByText("Shape Recognition · P")).toBeInTheDocument();
   });
 
   it("disables submit button for equation questions when answer is empty", () => {
-    render(
-      <PracticeSession
-        childId="alex"
-        selections={[{ exerciseKey: "addition", grade: 1 }]}
-        onComplete={vi.fn()}
-        feedbackDelayMs={0}
-      />,
-    );
+    renderSession({
+      childId: "alex",
+      selections: [{ exerciseKey: "addition", grade: 1 }],
+      onComplete: vi.fn(),
+      feedbackDelayMs: 0,
+    });
 
     const submitButton = screen.getByRole("button", { name: "Submit" });
     expect(submitButton).toBeDisabled();
@@ -458,14 +439,12 @@ describe("PracticeSession", () => {
 
   it("enables submit button for equation questions when answer is provided", async () => {
     const user = userEvent.setup();
-    render(
-      <PracticeSession
-        childId="alex"
-        selections={[{ exerciseKey: "addition", grade: 1 }]}
-        onComplete={vi.fn()}
-        feedbackDelayMs={0}
-      />,
-    );
+    renderSession({
+      childId: "alex",
+      selections: [{ exerciseKey: "addition", grade: 1 }],
+      onComplete: vi.fn(),
+      feedbackDelayMs: 0,
+    });
 
     const submitButton = screen.getByRole("button", { name: "Submit" });
     const answerInput = screen.getByLabelText("answer");
@@ -477,5 +456,131 @@ describe("PracticeSession", () => {
 
     await user.clear(answerInput);
     expect(submitButton).toBeDisabled();
+  });
+
+  describe("French localization (028-french-localization)", () => {
+    it("renders every piece of chrome text in French: progress, seconds-remaining aria-label, grade indicator, submit, answer aria-label, and feedback", async () => {
+      const user = userEvent.setup();
+      renderSession(
+        {
+          childId: "alex",
+          selections: [{ exerciseKey: "addition", grade: 3 }],
+          onComplete: vi.fn(),
+          feedbackDelayMs: 50,
+        },
+        "fr",
+      );
+
+      expect(screen.getByText("Question 1 sur 10")).toBeInTheDocument();
+      expect(screen.getByLabelText(/secondes restantes/)).toBeInTheDocument();
+      expect(screen.getByText(/· 3e année/)).toBeInTheDocument();
+      expect(screen.getByLabelText("réponse")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Valider" })).toBeInTheDocument();
+
+      const answerInput = screen.getByLabelText("réponse");
+      const question = screen.getByText(/\+.*=/).textContent ?? "";
+      const digits = question.match(/\d+/g)!.map(Number);
+      const sum = digits[0]! + digits[1]!;
+      await user.type(answerInput, String(sum));
+      await user.click(screen.getByRole("button", { name: "Valider" }));
+
+      expect(screen.getByText("Correct !")).toBeInTheDocument();
+      await waitFor(() => expect(screen.getByText("Question 2 sur 10")).toBeInTheDocument());
+    });
+
+    it("renders the incorrect-answer feedback as a full French sentence, not a spliced fragment (FR-004)", async () => {
+      const user = userEvent.setup();
+      renderSession(
+        {
+          childId: "alex",
+          selections: [{ exerciseKey: "addition", grade: 1 }],
+          onComplete: vi.fn(),
+          feedbackDelayMs: 50,
+        },
+        "fr",
+      );
+
+      await user.type(screen.getByLabelText("réponse"), "-99999");
+      await user.click(screen.getByRole("button", { name: "Valider" }));
+
+      expect(screen.getByText(/Pas tout à fait — la réponse était/)).toBeInTheDocument();
+      // Let the pending feedbackDelayMs timer resolve before the test/component unmounts, same as
+      // every other feedbackDelayMs-using test in this file — otherwise its setTimeout callback
+      // can fire after teardown (usePracticeSession.ts's post-submit timer has no unmount cleanup).
+      await waitFor(() => expect(screen.getByText("Question 2 sur 10")).toBeInTheDocument());
+    });
+
+    it('shows "Maternelle" (not "Grade P") for a single-level baseline topic\'s indicator in French', () => {
+      renderSession(
+        {
+          childId: "alex",
+          selections: [{ exerciseKey: "baseline-shape-recognition", grade: "P" }],
+          onComplete: vi.fn(),
+          feedbackDelayMs: 0,
+        },
+        "fr",
+      );
+      expect(screen.getByText(/· Maternelle/)).toBeInTheDocument();
+    });
+
+    it('renders the choice-kind "options de réponse" group aria-label in French', () => {
+      renderSession(
+        {
+          childId: "alex",
+          selections: [{ exerciseKey: "baseline-shape-recognition", grade: "P" }],
+          onComplete: vi.fn(),
+          feedbackDelayMs: 0,
+        },
+        "fr",
+      );
+      expect(screen.getByRole("group", { name: "options de réponse" })).toBeInTheDocument();
+    });
+  });
+
+  describe("English/French round trip (028-french-localization, US2 FR-002/FR-007)", () => {
+    it("re-rendering the same instance with :lang switched to 'en' after French shows every string in English again, with no leftover French text", () => {
+      const props: PracticeSessionProps = {
+        childId: "alex",
+        selections: [{ exerciseKey: "addition", grade: 1 }],
+        onComplete: vi.fn(),
+        feedbackDelayMs: 0,
+      };
+
+      // MemoryRouter only honors `initialEntries` on mount, so switching `:lang` for the SAME
+      // mounted PracticeSession instance needs an in-place navigate() call (exactly how a real
+      // language switch works — LanguageFlagControl navigates, it doesn't remount the router)
+      // rather than rerendering with a new MemoryRouter instance.
+      let navigateTo: (path: string) => void = () => {
+        throw new Error("navigate() called before router mounted");
+      };
+      function NavigateCapture() {
+        navigateTo = useNavigate();
+        return null;
+      }
+
+      render(
+        <MemoryRouter initialEntries={["/fr/subjects/mathematics"]}>
+          <NavigateCapture />
+          <Routes>
+            <Route path="/:lang/*" element={<PracticeSession {...props} />} />
+          </Routes>
+        </MemoryRouter>,
+      );
+
+      expect(screen.getByText("Question 1 sur 10")).toBeInTheDocument();
+      expect(screen.getByLabelText("réponse")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Valider" })).toBeInTheDocument();
+
+      act(() => {
+        navigateTo("/en/subjects/mathematics");
+      });
+
+      expect(screen.getByText("Question 1 of 10")).toBeInTheDocument();
+      expect(screen.getByLabelText("answer")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Submit" })).toBeInTheDocument();
+      expect(screen.queryByText("Question 1 sur 10")).not.toBeInTheDocument();
+      expect(screen.queryByLabelText("réponse")).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Valider" })).not.toBeInTheDocument();
+    });
   });
 });

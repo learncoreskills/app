@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { usePracticeSession } from "../hooks/usePracticeSession.js";
+import { useTranslation } from "../i18n/useTranslation.js";
 import type { PracticeSessionSelection } from "../domain/session/mixedSession.js";
 
 export interface PracticeSessionProps {
@@ -21,6 +22,7 @@ export function PracticeSession({
   feedbackDelayMs = DEFAULT_FEEDBACK_DELAY_MS,
 }: PracticeSessionProps) {
   const [answer, setAnswer] = useState("");
+  const { t } = useTranslation();
   const {
     question,
     exerciseLabel,
@@ -51,9 +53,7 @@ export function PracticeSession({
   return (
     <div className="card">
       <div className="session-progress">
-        <p>
-          Question {currentIndex + 1} of {sessionLength}
-        </p>
+        <p>{t("practiceSession.progressLabel", { current: currentIndex + 1, total: sessionLength })}</p>
       </div>
       <div className="progress-track" aria-hidden="true">
         <span className="progress-fill" style={{ width: `${progressPercent}%` }} />
@@ -62,12 +62,15 @@ export function PracticeSession({
         <div className="countdown-gauge" aria-hidden="true">
           <span className="countdown-fill" style={{ width: `${timeoutPercent}%` }} />
         </div>
-        <p className="countdown-text" aria-label={`${secondsRemaining} seconds remaining`}>
+        <p
+          className="countdown-text"
+          aria-label={t("practiceSession.secondsRemainingAriaLabel", { seconds: secondsRemaining })}
+        >
           {secondsRemaining}s
         </p>
       </div>
       <p className="question-topic-indicator">
-        {exerciseLabel} · {question.grade === "P" ? "P" : `Grade ${question.grade}`}
+        {exerciseLabel} · {t("practiceSession.gradeIndicator", { grade: String(question.grade) })}
       </p>
       {question.presentation.kind === "equation" ? (
         <>
@@ -77,21 +80,22 @@ export function PracticeSession({
           <form onSubmit={handleEquationSubmit} className="answer-form">
             <input
               type="number"
-              aria-label="answer"
+              aria-label={t("practiceSession.answerAriaLabel")}
               className="text-input answer-input"
               value={answer}
               onChange={(e) => setAnswer(e.target.value)}
               disabled={feedback !== null}
             />
             <button type="submit" className="btn" disabled={feedback !== null || !answer}>
-              <span aria-hidden="true">✅ </span>Submit
+              <span aria-hidden="true">✅ </span>
+              {t("practiceSession.submit")}
             </button>
           </form>
         </>
       ) : (
         <div className="choice-card">
           <p>{question.presentation.prompt}</p>
-          <div className="choice-options" role="group" aria-label="answer options">
+          <div className="choice-options" role="group" aria-label={t("practiceSession.answerOptionsAriaLabel")}>
             {question.presentation.options.map((option) => (
               <button
                 key={option.id}
@@ -109,15 +113,18 @@ export function PracticeSession({
       {feedback !== null &&
         (feedback.correct ? (
           <p role="status" className="feedback-banner feedback-correct">
-            <span aria-hidden="true">🎉 </span>Correct!
+            <span aria-hidden="true">🎉 </span>
+            {t("practiceSession.correctFeedback")}
           </p>
         ) : feedback.reason === "timeout" ? (
           <p role="status" className="feedback-banner feedback-incorrect">
-            <span aria-hidden="true">⏱️ </span>Time&apos;s up! The answer was {correctAnswerDisplay}.
+            <span aria-hidden="true">⏱️ </span>
+            {t("practiceSession.timeoutFeedback", { correctAnswer: correctAnswerDisplay })}
           </p>
         ) : (
           <p role="status" className="feedback-banner feedback-incorrect">
-            <span aria-hidden="true">💛 </span>Not quite — the answer was {correctAnswerDisplay}.
+            <span aria-hidden="true">💛 </span>
+            {t("practiceSession.incorrectFeedback", { correctAnswer: correctAnswerDisplay })}
           </p>
         ))}
     </div>

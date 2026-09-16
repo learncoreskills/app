@@ -1,3 +1,5 @@
+import { useTranslation } from "../../i18n/useTranslation.js";
+
 export interface RadarChartAxis {
   key: string;
   label: string;
@@ -44,16 +46,6 @@ function anchorFor(angle: number): "start" | "middle" | "end" {
   return "middle";
 }
 
-function axisDescription(axis: RadarChartAxis): string {
-  if (axis.state === "not-applicable-at-grade") {
-    return `${axis.label}: not yet applicable at this grade`;
-  }
-  if (axis.state === "not-tracked-yet") {
-    return `${axis.label}: not tracked yet`;
-  }
-  return `${axis.label}: ${Math.round(axis.current ?? 0)}% (target ${axis.target ?? 100}%)`;
-}
-
 /**
  * Generic, dependency-free inline-SVG radar/spider chart (012-progression-radar-chart,
  * contracts/radar-chart-component.md). Has no mathematics- or framework-specific knowledge — it
@@ -64,9 +56,18 @@ function axisDescription(axis: RadarChartAxis): string {
  * locked inside the SVG shapes alone.
  */
 export function RadarChart({ axes }: RadarChartProps) {
+  const { t } = useTranslation();
+  const axisDescription = (axis: RadarChartAxis): string =>
+    t("radarChart.axisDescription", {
+      label: axis.label,
+      state: axis.state,
+      current: Math.round(axis.current ?? 0),
+      target: axis.target ?? 100,
+    });
+
   if (axes.length < 3) {
     return (
-      <ul className="radar-chart-fallback-list" aria-label="Progress by category">
+      <ul className="radar-chart-fallback-list" aria-label={t("radarChart.ariaLabel")}>
         {axes.map((axis) => (
           <li key={axis.key}>{axisDescription(axis)}</li>
         ))}
@@ -96,7 +97,7 @@ export function RadarChart({ axes }: RadarChartProps) {
         width={SIZE}
         height={SIZE}
         role="img"
-        aria-label="Progress by category"
+        aria-label={t("radarChart.ariaLabel")}
       >
         {axes.map((axis, index) => {
           const angle = angleFor(index, axes.length);

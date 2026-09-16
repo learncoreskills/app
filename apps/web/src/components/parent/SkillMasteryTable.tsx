@@ -1,3 +1,4 @@
+import { useTranslation } from "../../i18n/useTranslation.js";
 import type { SkillTableRow } from "../../report/skillTable.js";
 
 export interface SkillMasteryTableProps {
@@ -11,15 +12,16 @@ export interface SkillMasteryTableProps {
  * already shaped by `deriveSkillTableRows`.
  */
 export function SkillMasteryTable({ rows }: SkillMasteryTableProps) {
+  const { t } = useTranslation();
   const gradeCount = rows.reduce((max, row) => Math.max(max, row.grades.length), 0);
   const gradeNumbers = Array.from({ length: gradeCount }, (_, i) => i + 1);
 
   return (
-    <table className="skill-mastery-table" aria-label="Skill mastery by grade">
+    <table className="skill-mastery-table" aria-label={t("skillMasteryTable.ariaLabel")}>
       <thead>
         <tr>
-          <th scope="col">Subject</th>
-          <th scope="col">Skill</th>
+          <th scope="col">{t("skillMasteryTable.subjectHeader")}</th>
+          <th scope="col">{t("skillMasteryTable.skillHeader")}</th>
           {gradeNumbers.map((grade) => (
             <th scope="col" key={grade}>
               G{grade}

@@ -1,6 +1,8 @@
 import type { ChildProfile } from "@learncoreskills/profiles";
 import { useState } from "react";
 
+import { useTranslation } from "../i18n/useTranslation.js";
+
 export interface SwitchKidCardProps {
   profiles: ChildProfile[];
   activeChildId: string | null;
@@ -25,8 +27,8 @@ function pickFor(id: string, palette: string[]): string {
   return palette[hash % palette.length]!;
 }
 
-function formatGrade(grade: ChildProfile["currentGrade"]): string {
-  if (grade === null || grade === undefined) return "No grade set";
+function formatGrade(grade: ChildProfile["currentGrade"], noGradeSetLabel: string): string {
+  if (grade === null || grade === undefined) return noGradeSetLabel;
   return grade === "P" ? "P" : `G${grade}`;
 }
 
@@ -39,6 +41,7 @@ function formatGrade(grade: ChildProfile["currentGrade"]): string {
 export function SwitchKidCard({ profiles, activeChildId, onCreate, onSwitch }: SwitchKidCardProps) {
   const [alias, setAlias] = useState("");
   const [newChildGrade, setNewChildGrade] = useState<"P" | 1 | 2 | 3 | 4 | 5 | null>(null);
+  const { t } = useTranslation();
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -56,7 +59,9 @@ export function SwitchKidCard({ profiles, activeChildId, onCreate, onSwitch }: S
     <div id="switch-kid" className="card">
       <h2 className="card-title">
         <span aria-hidden="true">{profiles.length === 0 ? "👋" : "🧒"}</span>
-        {profiles.length === 0 ? "Add your first child" : "Switch kid"}
+        {profiles.length === 0
+          ? t("switchKidCard.addFirstChildHeading")
+          : t("switchKidCard.switchKidHeading")}
       </h2>
 
       {profiles.length > 0 && (
@@ -73,14 +78,16 @@ export function SwitchKidCard({ profiles, activeChildId, onCreate, onSwitch }: S
                   {pickFor(child.id, AVATARS)}
                 </span>
                 <span className="profile-name">{child.alias}</span>
-                <span className="profile-grade-badge">{formatGrade(child.currentGrade)}</span>
+                <span className="profile-grade-badge">
+                  {formatGrade(child.currentGrade, t("switchKidCard.noGradeSet"))}
+                </span>
                 {isActive ? (
                   <span className="active-badge">
-                    <span aria-hidden="true">⭐</span> (active)
+                    <span aria-hidden="true">⭐</span> {t("switchKidCard.activeLabel")}
                   </span>
                 ) : (
                   <button type="button" className="btn btn-ghost" onClick={() => onSwitch(child.id)}>
-                    Switch to {child.alias}
+                    {t("switchKidCard.switchTo", { alias: child.alias })}
                   </button>
                 )}
               </li>
@@ -91,7 +98,7 @@ export function SwitchKidCard({ profiles, activeChildId, onCreate, onSwitch }: S
       <form onSubmit={handleSubmit} className="form-row">
         <div className="field">
           <label htmlFor="switch-kid-alias-input" className="field-label">
-            Child's name
+            {t("switchKidCard.childNameLabel")}
           </label>
           <input
             id="switch-kid-alias-input"
@@ -103,7 +110,7 @@ export function SwitchKidCard({ profiles, activeChildId, onCreate, onSwitch }: S
         </div>
         <div className="field">
           <label htmlFor="switch-kid-grade-select" className="field-label">
-            Grade
+            {t("switchKidCard.gradeLabel")}
           </label>
           <select
             id="switch-kid-grade-select"
@@ -118,17 +125,18 @@ export function SwitchKidCard({ profiles, activeChildId, onCreate, onSwitch }: S
               }
             }}
           >
-            <option value="">Select grade...</option>
-            <option value="P">P (Pre-K)</option>
-            <option value="1">Grade 1</option>
-            <option value="2">Grade 2</option>
-            <option value="3">Grade 3</option>
-            <option value="4">Grade 4</option>
-            <option value="5">Grade 5</option>
+            <option value="">{t("switchKidCard.selectGradePlaceholder")}</option>
+            <option value="P">{t("switchKidCard.gradePreK")}</option>
+            <option value="1">{t("switchKidCard.grade1")}</option>
+            <option value="2">{t("switchKidCard.grade2")}</option>
+            <option value="3">{t("switchKidCard.grade3")}</option>
+            <option value="4">{t("switchKidCard.grade4")}</option>
+            <option value="5">{t("switchKidCard.grade5")}</option>
           </select>
         </div>
         <button type="submit" className="btn">
-          <span aria-hidden="true">➕ </span>Add child
+          <span aria-hidden="true">➕ </span>
+          {t("switchKidCard.addChild")}
         </button>
       </form>
     </div>

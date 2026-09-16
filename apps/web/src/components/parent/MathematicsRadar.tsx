@@ -1,3 +1,4 @@
+import { useTranslation } from "../../i18n/useTranslation.js";
 import type { MathematicsAreaProgress } from "../../radar/mathematicsRadar.js";
 import { RadarChart, type RadarChartAxis } from "./RadarChart.js";
 
@@ -13,6 +14,7 @@ export interface MathematicsRadarProps {
  * array (contracts/screen-flow.md, data-model.md).
  */
 export function MathematicsRadar({ progress }: MathematicsRadarProps) {
+  const { t } = useTranslation();
   const axes: RadarChartAxis[] = progress.map((area) => ({
     key: area.areaKey,
     label: area.label,
@@ -23,7 +25,7 @@ export function MathematicsRadar({ progress }: MathematicsRadarProps) {
 
   return (
     <div>
-      <h3>Mathematics</h3>
+      <h3>{t("mathematicsRadar.heading")}</h3>
       <RadarChart axes={axes} />
     </div>
   );
