@@ -97,6 +97,14 @@ jobs:
 
       - run: npm run build --workspace apps/web
 
+      # GitHub Pages has no server-side router: a hard refresh (or direct link) on a client-side
+      # route like /subjects/math requests that literal path, finds no matching file, and would
+      # otherwise serve GitHub's own 404 page. GitHub Pages' documented fallback is to serve
+      # 404.html for any unmatched path, so copying the built index.html there makes it load the
+      # SPA shell instead — react-router then reads the URL and renders the right page client-side.
+      - name: Add SPA fallback (404.html) for client-side routing on GitHub Pages
+        run: cp apps/web/dist/index.html apps/web/dist/404.html
+
       # This repo (learncoreskills/app) stays private. GitHub Pages requires a public repo on
       # the Free plan, so only the built static output — no source — is pushed to the public
       # learncoreskills/distrib repo, which serves it via classic "deploy from a branch" Pages,
