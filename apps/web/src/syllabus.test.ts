@@ -61,7 +61,8 @@ describe("buildSyllabusGrade", () => {
   });
 
   it("resolves to not-yet, never an error, for a competency with no scoreInputs configured", () => {
-    const { scoreInputs: _scoreInputs, ...withoutScoreInputs } = competency({ id: "a", targetGrade: 1 });
+    const { scoreInputs, ...withoutScoreInputs } = competency({ id: "a", targetGrade: 1 });
+    void scoreInputs;
     const a: Competency = withoutScoreInputs;
     expect(() => buildSyllabusGrade([], [a], 1)).not.toThrow();
     const result = buildSyllabusGrade([], [a], 1);
