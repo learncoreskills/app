@@ -1,6 +1,11 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
+interface ServerRequest {
+  method?: string;
+  url?: string;
+}
+
 // Built output is pushed to the public learncoreskills/distrib repo (this repo, learncoreskills/app,
 // stays private) and served from the custom domain https://learncoreskills.com/ (via the CNAME
 // file the deploy workflow writes into learncoreskills/distrib) — a custom domain serves from the
@@ -18,17 +23,18 @@ export default defineConfig(() => ({
       name: "spa-fallback",
       configResolved() {},
       apply: "serve",
-      async resolveId(id) {
+      async resolveId() {
         return null;
       },
-      async transform(code) {
+      async transform() {
         return null;
       },
       configureServer(server) {
         return () => {
-          server.middlewares.use((req, res, next) => {
+          server.middlewares.use((req: ServerRequest, res, next) => {
             if (
               req.method === "GET" &&
+              req.url &&
               !req.url.includes(".") &&
               !req.url.startsWith("/node_modules")
             ) {
