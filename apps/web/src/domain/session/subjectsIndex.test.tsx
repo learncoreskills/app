@@ -1,6 +1,8 @@
+import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { fetchSubjectsIndex } from "./subjectsIndex.js";
+import { useSubjectsIndex } from "../../hooks/useSubjectsIndex.js";
 
 function jsonResponse(body: unknown, ok = true, status = 200): Response {
   return { ok, status, json: async () => body } as Response;
@@ -63,5 +65,36 @@ describe("fetchSubjectsIndex", () => {
     );
 
     await expect(fetchSubjectsIndex()).resolves.toEqual({ status: "unavailable" });
+  });
+});
+
+describe("useSubjectsIndex — framework shell never blocks render on the SubjectsIndex fetch (FR-002, T021)", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  /** Minimal stand-in for the framework shell: renders its own interactive chrome immediately,
+   *  independent of whatever useSubjectsIndex's fetch is doing. */
+  function ShellStandIn() {
+    const state = useSubjectsIndex();
+    return (
+      <div>
+        <button type="button">shell interactive</button>
+        <span data-testid="subjects-index-status">{state.status}</span>
+      </div>
+    );
+  }
+
+  it("renders and stays interactive while the SubjectsIndex fetch is pending indefinitely", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => new Promise<Response>(() => {})), // never resolves
+    );
+
+    render(<ShellStandIn />);
+
+    // The shell's own chrome is present and interactive without waiting on the fetch at all.
+    expect(screen.getByRole("button", { name: "shell interactive" })).toBeInTheDocument();
+    expect(screen.getByTestId("subjects-index-status").textContent).not.toBe("loaded");
   });
 });

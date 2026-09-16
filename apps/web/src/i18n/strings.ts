@@ -70,6 +70,7 @@ export type PlainStringKey =
   | "subjectsList.heading"
   | "subjectsList.comingSoonHeading"
   | "subjectsList.comingSoonMessage"
+  | "subjectsList.noSubjectsAvailable"
   // SwitchKidCard / SwitchPanels (shared)
   | "switchKidCard.addFirstChildHeading"
   | "switchKidCard.switchKidHeading"
@@ -214,6 +215,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "subjectsList.heading": "Subjects",
     "subjectsList.comingSoonHeading": "Coming Soon",
     "subjectsList.comingSoonMessage": "More subjects are being prepared for launch.",
+    "subjectsList.noSubjectsAvailable": "No subjects available yet.",
 
     "switchKidCard.addFirstChildHeading": "Add your first child",
     "switchKidCard.switchKidHeading": "Switch kid",
@@ -374,6 +376,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "subjectsList.heading": "Matières",
     "subjectsList.comingSoonHeading": "Bientôt disponible",
     "subjectsList.comingSoonMessage": "D'autres matières sont en préparation pour le lancement.",
+    "subjectsList.noSubjectsAvailable": "Aucune matière disponible pour le moment.",
 
     "switchKidCard.addFirstChildHeading": "Ajoutez votre premier enfant",
     "switchKidCard.switchKidHeading": "Changer d'enfant",

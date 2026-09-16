@@ -1,13 +1,14 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { createChildProfile } from "@learncoreskills/profiles";
 
 import { App } from "./App.js";
 import { ProfilesProvider } from "./hooks/useProfiles.js";
 import { SubjectPracticePage } from "./components/SubjectPracticePage.js";
+import { resetSubjectLoaderForTests } from "./domain/session/subjectLoader.js";
 
 beforeEach(() => {
   window.localStorage.clear();
@@ -255,6 +256,43 @@ describe("App", () => {
     await user.click(screen.getByRole("button", { name: "Toggle menu" }));
     await user.click(screen.getByRole("link", { name: "Home" }));
     expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument();
+  });
+
+  describe("shell renders independently of any subject data (029-independent-deployment, T024)", () => {
+    // No import-time dependency on packages/exercises/* remains after T015/T017 — this suite
+    // proves it by resetting the runtime subject loader to "nothing loaded" and confirming the
+    // framework shell's own routes (navigation, profile/child switching, parent area) still
+    // render and are usable, independent of any subject.
+    beforeEach(() => {
+      resetSubjectLoaderForTests();
+    });
+
+    afterEach(() => {
+      resetSubjectLoaderForTests();
+    });
+
+    it("renders navigation and profile switching with no subject loaded", async () => {
+      const user = userEvent.setup();
+      render(<App />);
+
+      expect(screen.getByRole("button", { name: "Toggle menu" })).toBeInTheDocument();
+
+      await user.click(screen.getByRole("button", { name: "Switch child" }));
+      expect(screen.getByLabelText("Child's name")).toBeInTheDocument();
+      await user.type(screen.getByLabelText("Child's name"), "Alex");
+      await user.click(screen.getByRole("button", { name: "Add child" }));
+
+      await waitFor(() => expect(screen.getByText("Alex")).toBeInTheDocument());
+    });
+
+    it("renders the Parent Area route with no subject loaded", async () => {
+      const user = userEvent.setup();
+      render(<App />);
+
+      await user.click(screen.getByRole("button", { name: "Toggle menu" }));
+      await user.click(screen.getByRole("link", { name: "Parent Area" }));
+      expect(screen.getByText("Parent Area", { selector: ".app-nav-current-page" })).toBeInTheDocument();
+    });
   });
 });
 

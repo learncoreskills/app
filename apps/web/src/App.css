@@ -329,6 +329,13 @@ body {
   font-style: italic;
 }
 
+.no-subjects-available {
+  font-size: 0.95rem;
+  color: var(--color-ink-soft);
+  margin: 0;
+  font-style: italic;
+}
+
 .subjects-preview {
   opacity: 0.6;
 }

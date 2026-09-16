@@ -21,27 +21,13 @@ jobs:
       run:
         working-directory: app
     steps:
+      # 029-independent-deployment (Decision 6): this workflow builds framework code only.
+      # Subjects (subject-math), blog, and docs (specs) each publish independently from their own
+      # repos/workflows and are fetched by the framework at runtime (SubjectsIndex/ContentIndex),
+      # so no sibling repo is checked out here anymore for build-time content inlining.
       - uses: actions/checkout@v4
         with:
           path: app
-
-      # 010-docs-and-blog bundles specs/blog content at build time (import.meta.glob), so both
-      # sibling repos must be checked out alongside app before any install/test/build step below.
-      # learncoreskills/specs is private — needs a token with read access. READ_TOKEN is a
-      # narrowly-scoped PAT (read-only on specs) kept separate from DISTRIB_DEPLOY_TOKEN, which
-      # stays limited to pushing built output to distrib in the deploy job below.
-      - name: Checkout learncoreskills/specs (private, content source)
-        uses: actions/checkout@v4
-        with:
-          repository: learncoreskills/specs
-          token: ${{ secrets.READ_TOKEN }}
-          path: specs
-
-      - name: Checkout learncoreskills/blog (public, content source)
-        uses: actions/checkout@v4
-        with:
-          repository: learncoreskills/blog
-          path: blog
 
       - uses: actions/setup-node@v4
         with:
@@ -62,6 +48,14 @@ jobs:
         run: npm run build --workspace apps/web
 
   deploy:
+    # 029-independent-deployment (Decision 5/Decision 6): this job builds and deploys ONLY
+    # framework code (apps/web) — no subject, blog, or docs content is checked out or inlined
+    # here. subject-math, blog, and specs (docs) each run their own independent CI workflow that
+    # publishes straight to its own path under learncoreskills/distrib
+    # (subjects/math/, blog/, docs/); none of those publishes trigger this workflow, and this
+    # workflow never triggers theirs. The framework's own published root paths (/, /en/, /fr/)
+    # are unchanged (FR-012 URL stability) — only where subject/blog/docs content now comes from
+    # (runtime fetch instead of build-time inlining) has changed.
     name: Publish apps/web build to learncoreskills/distrib (GitHub Pages)
     needs: quality
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
@@ -73,19 +67,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: app
-
-      - name: Checkout learncoreskills/specs (private, content source)
-        uses: actions/checkout@v4
-        with:
-          repository: learncoreskills/specs
-          token: ${{ secrets.READ_TOKEN }}
-          path: specs
-
-      - name: Checkout learncoreskills/blog (public, content source)
-        uses: actions/checkout@v4
-        with:
-          repository: learncoreskills/blog
-          path: blog
 
       - uses: actions/setup-node@v4
         with:
