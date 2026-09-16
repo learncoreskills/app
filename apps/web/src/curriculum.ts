@@ -1,4 +1,5 @@
 import type { Competency, Subject } from "@learncoreskills/competency-model";
+import { validateCompetencyModel } from "@learncoreskills/competency-model";
 
 export const mathematicsSubject: Subject = {
   id: "mathematics",
@@ -22,6 +23,10 @@ export const mentalAdditionCompetency: Competency = {
   targetGrade: 1,
   gradeCount: 5,
   prerequisiteIds: ["math.addition.baseline-concrete"],
+  scoreInputs: [
+    { kind: "activity", id: "math.addition.mental" },
+    { kind: "competency", id: "math.addition.baseline-concrete" },
+  ],
 };
 
 /**
@@ -36,6 +41,11 @@ export const mentalSubtractionCompetency: Competency = {
   targetGrade: 1,
   gradeCount: 5,
   prerequisiteIds: ["math.addition.mental", "math.addition.baseline-concrete"],
+  scoreInputs: [
+    { kind: "activity", id: "math.subtraction.mental" },
+    { kind: "competency", id: "math.addition.mental" },
+    { kind: "competency", id: "math.addition.baseline-concrete" },
+  ],
 };
 
 export const mentalMultiplicationCompetency: Competency = {
@@ -46,6 +56,7 @@ export const mentalMultiplicationCompetency: Competency = {
   targetGrade: 1,
   gradeCount: 5,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.multiplication.mental" }],
 };
 
 /** 014-mental-subtraction-multiplication-division-exercise FR-012: soft prerequisite on multiplication. */
@@ -57,6 +68,10 @@ export const mentalDivisionCompetency: Competency = {
   targetGrade: 1,
   gradeCount: 5,
   prerequisiteIds: ["math.multiplication.mental"],
+  scoreInputs: [
+    { kind: "activity", id: "math.division.mental" },
+    { kind: "competency", id: "math.multiplication.mental" },
+  ],
 };
 
 /**
@@ -72,6 +87,7 @@ export const baselineCountingCompetency: Competency = {
   targetGrade: "P",
   gradeCount: 1,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.number-sense.baseline-counting" }],
 };
 
 export const baselineSubitizingCompetency: Competency = {
@@ -82,6 +98,7 @@ export const baselineSubitizingCompetency: Competency = {
   targetGrade: "P",
   gradeCount: 1,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.number-sense.baseline-subitizing" }],
 };
 
 export const baselineDigitsCompetency: Competency = {
@@ -92,6 +109,7 @@ export const baselineDigitsCompetency: Competency = {
   targetGrade: "P",
   gradeCount: 1,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.number-sense.baseline-digits" }],
 };
 
 export const baselineCompareGroupsCompetency: Competency = {
@@ -102,6 +120,7 @@ export const baselineCompareGroupsCompetency: Competency = {
   targetGrade: "P",
   gradeCount: 1,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.comparing-ordering.baseline-groups" }],
 };
 
 export const baselineConcreteArithmeticCompetency: Competency = {
@@ -112,6 +131,7 @@ export const baselineConcreteArithmeticCompetency: Competency = {
   targetGrade: "P",
   gradeCount: 1,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.addition.baseline-concrete" }],
 };
 
 export const baselineDirectComparisonCompetency: Competency = {
@@ -122,6 +142,7 @@ export const baselineDirectComparisonCompetency: Competency = {
   targetGrade: "P",
   gradeCount: 1,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.measurement.baseline-comparison" }],
 };
 
 export const baselineDayOrderCompetency: Competency = {
@@ -132,6 +153,7 @@ export const baselineDayOrderCompetency: Competency = {
   targetGrade: "P",
   gradeCount: 1,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.time.baseline-day-order" }],
 };
 
 export const baselineDaysOfWeekCompetency: Competency = {
@@ -142,6 +164,7 @@ export const baselineDaysOfWeekCompetency: Competency = {
   targetGrade: "P",
   gradeCount: 1,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.time.baseline-days-of-week" }],
 };
 
 export const baselineShapesCompetency: Competency = {
@@ -152,6 +175,7 @@ export const baselineShapesCompetency: Competency = {
   targetGrade: "P",
   gradeCount: 1,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.geometry.baseline-shapes" }],
 };
 
 export const baselinePositionCompetency: Competency = {
@@ -162,6 +186,7 @@ export const baselinePositionCompetency: Competency = {
   targetGrade: "P",
   gradeCount: 1,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.geometry.baseline-position" }],
 };
 
 /**
@@ -181,6 +206,7 @@ export const numberSenseCountingRangeCompetency: Competency = {
   targetGrade: 1,
   gradeCount: 4,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.number-sense.counting-range" }],
 };
 
 export const numberSenseSkipCountingCompetency: Competency = {
@@ -191,6 +217,7 @@ export const numberSenseSkipCountingCompetency: Competency = {
   targetGrade: 1,
   gradeCount: 5,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.number-sense.skip-counting" }],
 };
 
 export const numberSenseOddEvenCompetency: Competency = {
@@ -201,6 +228,7 @@ export const numberSenseOddEvenCompetency: Competency = {
   targetGrade: 1,
   gradeCount: 5,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.number-sense.odd-even" }],
 };
 
 export const numberSenseOrdinalsCompetency: Competency = {
@@ -211,6 +239,7 @@ export const numberSenseOrdinalsCompetency: Competency = {
   targetGrade: 1,
   gradeCount: 5,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.number-sense.ordinals" }],
 };
 
 export const numberSenseNegativeNumbersCompetency: Competency = {
@@ -221,6 +250,7 @@ export const numberSenseNegativeNumbersCompetency: Competency = {
   targetGrade: 4,
   gradeCount: 5,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.number-sense.negative-numbers" }],
 };
 
 export const numberSensePrimesFactorsCompetency: Competency = {
@@ -231,6 +261,7 @@ export const numberSensePrimesFactorsCompetency: Competency = {
   targetGrade: 5,
   gradeCount: 5,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.number-sense.primes-factors" }],
 };
 
 export const numberSenseSquaresCompetency: Competency = {
@@ -241,6 +272,7 @@ export const numberSenseSquaresCompetency: Competency = {
   targetGrade: 5,
   gradeCount: 5,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.number-sense.squares" }],
 };
 
 export const numberSenseRomanNumeralsCompetency: Competency = {
@@ -251,6 +283,7 @@ export const numberSenseRomanNumeralsCompetency: Competency = {
   targetGrade: 5,
   gradeCount: 5,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.number-sense.roman-numerals" }],
 };
 
 /**
@@ -267,6 +300,7 @@ export const placeValueUnderstandingCompetency: Competency = {
   targetGrade: 1,
   gradeCount: 5,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.place-value.understanding" }],
 };
 
 export const placeValuePowersOfTenCompetency: Competency = {
@@ -277,6 +311,7 @@ export const placeValuePowersOfTenCompetency: Competency = {
   targetGrade: 3,
   gradeCount: 5,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.place-value.powers-of-ten" }],
 };
 
 export const placeValueRoundingCompetency: Competency = {
@@ -287,6 +322,7 @@ export const placeValueRoundingCompetency: Competency = {
   targetGrade: 4,
   gradeCount: 5,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.place-value.rounding" }],
 };
 
 export const placeValueMultiplyDivideTenCompetency: Competency = {
@@ -297,6 +333,7 @@ export const placeValueMultiplyDivideTenCompetency: Competency = {
   targetGrade: 5,
   gradeCount: 5,
   prerequisiteIds: [],
+  scoreInputs: [{ kind: "activity", id: "math.place-value.multiply-divide-ten" }],
 };
 
 /**
@@ -332,6 +369,25 @@ export const allCompetencies: Competency[] = [
   placeValueRoundingCompetency,
   placeValueMultiplyDivideTenCompetency,
 ];
+
+/**
+ * Fails fast at import time if curriculum.ts's own data (prerequisiteIds, scoreInputs) is
+ * malformed (024-syllabus-competency-score) — a `kind: "activity"` scoreInput's `id` is a
+ * Competency.id (this file's own self-referencing convention: an activity's score is scoped by
+ * the competency its questions are tagged with, not by ExerciseDefinition.key, since
+ * MasterySignal only carries competencyId), so the known-competency-id list doubles as the
+ * known-activity-id list here.
+ */
+const curriculumValidation = validateCompetencyModel(
+  allSubjects,
+  allCompetencies,
+  allCompetencies.map((c) => c.id),
+);
+if (!curriculumValidation.valid) {
+  throw new Error(
+    `curriculum.ts: invalid competency model: ${JSON.stringify(curriculumValidation.errors)}`,
+  );
+}
 
 export interface MathematicsArea {
   /** Stable key, also the second segment of a `math.<areaKey>.*` competency id (see below). */

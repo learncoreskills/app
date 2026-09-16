@@ -6,6 +6,19 @@ export interface Subject {
   nameKey: string;
 }
 
+/**
+ * One input feeding a Competency Grade Score (024-syllabus-competency-score FR-006/FR-007):
+ * either an activity's own attempt-based score, or a prerequisite competency's own recursively
+ * computed score. `weight` is a relative weight (> 0); omitted means an equal share among all of
+ * the competency's configured inputs.
+ */
+export interface CompetencyScoreInput {
+  kind: "activity" | "competency";
+  /** ExerciseDefinition.key when kind is "activity"; another Competency.id when "competency". */
+  id: string;
+  weight?: number;
+}
+
 /** The atomic unit of knowledge/skill the mastery system tracks per child. */
 export interface Competency {
   /** Unique, permanent, human-readable slug (e.g. "math.addition.mental"). */
@@ -25,4 +38,10 @@ export interface Competency {
    * treated as a hard gate by any consumer.
    */
   prerequisiteIds: string[];
+  /**
+   * The activities and/or prerequisite competencies that feed this competency's Competency Grade
+   * Score (024-syllabus-competency-score FR-006/FR-007). Omitted/empty means no evaluable score
+   * ("not-evaluable" — never invented, never an error).
+   */
+  scoreInputs?: CompetencyScoreInput[];
 }

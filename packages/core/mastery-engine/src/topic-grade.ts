@@ -18,7 +18,7 @@ export const WEAK_THRESHOLD = 50;
  * - Otherwise: takes the grade of the most-recent-by-timestamp signal for this competency, then
  *   re-applies computeGradeMastery's existing rolling window to that grade — >=MASTERY_THRESHOLD
  *   moves up one grade (capped at gradeCount), <WEAK_THRESHOLD moves down one grade (floored at
- *   1), "not-started" (fewer than 5 qualifying attempts) or anything in between leaves the grade
+ *   1), "not-started" (fewer than 20 qualifying attempts) or anything in between leaves the grade
  *   unchanged (spec.md FR-006).
  *
  * Pure: no Date.now(), no randomness, no I/O. `signals` should be the child's full, unfiltered

@@ -12,7 +12,10 @@ export type ValidationError =
   | { kind: "unknown-prerequisite-reference"; competencyId: string; prerequisiteId: string }
   | { kind: "invalid-grade-count"; competencyId: string; gradeCount: number }
   | { kind: "invalid-target-grade"; competencyId: string; targetGrade: Competency["targetGrade"] }
-  | { kind: "prerequisite-cycle"; competencyIds: string[] };
+  | { kind: "prerequisite-cycle"; competencyIds: string[] }
+  | { kind: "invalid-score-input-weight"; competencyId: string; inputId: string; weight: number }
+  | { kind: "unknown-score-input-competency"; competencyId: string; inputId: string }
+  | { kind: "unknown-score-input-activity"; competencyId: string; inputId: string };
 
 /**
  * Returns the competency ids participating in one or more prerequisite cycles, or an empty
@@ -65,6 +68,7 @@ export function findCompetency(
 export function validateCompetencyModel(
   subjects: Subject[],
   competencies: Competency[],
+  knownActivityKeys: string[] = [],
 ): ValidationResult {
   const errors: ValidationError[] = [];
 
@@ -120,6 +124,33 @@ export function validateCompetencyModel(
           kind: "unknown-prerequisite-reference",
           competencyId: competency.id,
           prerequisiteId,
+        });
+      }
+    }
+
+    for (const input of competency.scoreInputs ?? []) {
+      if (input.weight !== undefined && !(input.weight > 0)) {
+        errors.push({
+          kind: "invalid-score-input-weight",
+          competencyId: competency.id,
+          inputId: input.id,
+          weight: input.weight,
+        });
+      }
+
+      if (input.kind === "competency" && findCompetency(competencies, input.id) === undefined) {
+        errors.push({
+          kind: "unknown-score-input-competency",
+          competencyId: competency.id,
+          inputId: input.id,
+        });
+      }
+
+      if (input.kind === "activity" && !knownActivityKeys.includes(input.id)) {
+        errors.push({
+          kind: "unknown-score-input-activity",
+          competencyId: competency.id,
+          inputId: input.id,
         });
       }
     }

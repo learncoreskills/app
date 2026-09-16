@@ -16,11 +16,11 @@ const MULTIPLICATION_LABEL = "✖️ Multiplication";
 const SHAPE_RECOGNITION_LABEL = "🔺 Shape Recognition";
 
 function recordStrongSession(childId: string, competencyId: string, grade: number): void {
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 20; i++) {
     appendMasterySignal(childId, {
       competencyId,
       grade,
-      correct: i < 9,
+      correct: i < 18,
       timeMs: 1000,
       timestamp: i,
       questionId: `${competencyId}-${grade}-${i}`,
@@ -29,11 +29,11 @@ function recordStrongSession(childId: string, competencyId: string, grade: numbe
 }
 
 function recordWeakSession(childId: string, competencyId: string, grade: number): void {
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 20; i++) {
     appendMasterySignal(childId, {
       competencyId,
       grade,
-      correct: i < 2,
+      correct: i < 4,
       timeMs: 1000,
       timestamp: i,
       questionId: `${competencyId}-${grade}-${i}`,

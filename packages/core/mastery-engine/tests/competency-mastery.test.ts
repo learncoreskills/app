@@ -17,8 +17,8 @@ const competency: Competency = {
 describe("computeCompetencyMastery", () => {
   it("averages unattempted grades as 0%, not excluding them", () => {
     const signals = [
-      ...makeSignals({ competencyId: competency.id, grade: 1, count: 10, correct: 10 }),
-      ...makeSignals({ competencyId: competency.id, grade: 2, count: 10, correct: 10 }),
+      ...makeSignals({ competencyId: competency.id, grade: 1, count: 20, correct: 20 }),
+      ...makeSignals({ competencyId: competency.id, grade: 2, count: 20, correct: 20 }),
       // grades 3, 4, 5: zero signals
     ];
     const result = computeCompetencyMastery(signals, competency);
@@ -35,7 +35,7 @@ describe("computeCompetencyMastery", () => {
 
   it("reaches 100% only when every grade independently meets the threshold", () => {
     const signals = [1, 2, 3, 4, 5].flatMap((grade) =>
-      makeSignals({ competencyId: competency.id, grade, count: 10, correct: 10 }),
+      makeSignals({ competencyId: competency.id, grade, count: 20, correct: 20 }),
     );
     const result = computeCompetencyMastery(signals, competency);
     expect(result.percentage).toBe(100);
@@ -43,7 +43,7 @@ describe("computeCompetencyMastery", () => {
   });
 
   it("is deterministic: repeated calls with the same signals return a deep-equal result", () => {
-    const signals = makeSignals({ competencyId: competency.id, grade: 1, count: 10, correct: 7 });
+    const signals = makeSignals({ competencyId: competency.id, grade: 1, count: 20, correct: 14 });
     const a = computeCompetencyMastery(signals, competency);
     const b = computeCompetencyMastery(signals, competency);
     expect(a).toEqual(b);

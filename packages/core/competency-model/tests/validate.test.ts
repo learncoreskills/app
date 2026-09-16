@@ -157,3 +157,57 @@ describe("findCompetency", () => {
     expect(findCompetency([competency()], "missing")).toBeUndefined();
   });
 });
+
+describe("validateCompetencyModel — scoreInputs (024-syllabus-competency-score FR-006/FR-007)", () => {
+  it("rejects a scoreInputs weight that is not > 0", () => {
+    const result = validateCompetencyModel(
+      [mathematics],
+      [competency({ scoreInputs: [{ kind: "activity", id: "addition", weight: 0 }] })],
+      ["addition"],
+    );
+    expect(result.errors).toContainEqual({
+      kind: "invalid-score-input-weight",
+      competencyId: "math.addition.mental",
+      inputId: "addition",
+      weight: 0,
+    });
+  });
+
+  it("rejects a kind:'competency' scoreInput referencing a nonexistent competency id", () => {
+    const result = validateCompetencyModel(
+      [mathematics],
+      [competency({ scoreInputs: [{ kind: "competency", id: "does.not.exist" }] })],
+    );
+    expect(result.errors).toContainEqual({
+      kind: "unknown-score-input-competency",
+      competencyId: "math.addition.mental",
+      inputId: "does.not.exist",
+    });
+  });
+
+  it("rejects a kind:'activity' scoreInput referencing a key absent from knownActivityKeys", () => {
+    const result = validateCompetencyModel(
+      [mathematics],
+      [competency({ scoreInputs: [{ kind: "activity", id: "unknown-activity" }] })],
+      ["addition", "subtraction"],
+    );
+    expect(result.errors).toContainEqual({
+      kind: "unknown-score-input-activity",
+      competencyId: "math.addition.mental",
+      inputId: "unknown-activity",
+    });
+  });
+
+  it("accepts a valid scoreInputs config (both kinds, valid ids, positive weights)", () => {
+    const prerequisite = competency({ id: "math.addition.baseline-concrete" });
+    const main = competency({
+      scoreInputs: [
+        { kind: "activity", id: "addition", weight: 2 },
+        { kind: "competency", id: "math.addition.baseline-concrete", weight: 1 },
+      ],
+    });
+    const result = validateCompetencyModel([mathematics], [prerequisite, main], ["addition"]);
+    expect(result.valid).toBe(true);
+    expect(result.errors).toEqual([]);
+  });
+});

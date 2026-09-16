@@ -40,7 +40,7 @@ describe("computeMathematicsAreaProgress", () => {
   });
 
   it("computes the real average mastery for an area with a matching competency at the current grade", () => {
-    const signals = signalsForGrade1(10, 8); // 80% accuracy over the last 10
+    const signals = signalsForGrade1(20, 16); // 80% accuracy over the last 20
     const result = computeMathematicsAreaProgress([additionG1], signals, 1);
     const addition = result.find((r) => r.areaKey === "addition");
     expect(addition?.status).toBe("tracked");
@@ -111,8 +111,8 @@ describe("computeMathematicsAreaProgress", () => {
 
     it("folds positional-language and shape-recognition into the same 'geometry' area (spec Clarifications)", () => {
       const signals = [
-        ...signalsFor(baselineShapes.id, 10, 10),
-        ...signalsFor(baselinePosition.id, 10, 0),
+        ...signalsFor(baselineShapes.id, 20, 20),
+        ...signalsFor(baselinePosition.id, 20, 0),
       ];
       const result = computeMathematicsAreaProgress(
         [baselineShapes, baselinePosition],

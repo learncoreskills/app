@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { appendMasterySignal } from "../../storage/masterySignals.js";
 import { AdvancementReport } from "./AdvancementReport.js";
 
-function recordSignals(childId: string, count = 5): void {
+function recordSignals(childId: string, count = 20): void {
   recordSignalsFor(childId, "math.addition.mental", 1, count, count);
 }
 
@@ -96,7 +96,7 @@ describe("AdvancementReport", () => {
     const child = createChildProfile(window.localStorage, "Alex");
     // mentalAdditionCompetency has 5 grades; recordSignals only exercises grade 1, so overall
     // competency mastery averages that grade's 100% against four untouched grades' 0% -> 20%.
-    recordSignals(child.id, 10);
+    recordSignals(child.id, 20);
     setChildGrade(window.localStorage, child.id, 1);
     const user = userEvent.setup();
 
@@ -123,7 +123,7 @@ describe("AdvancementReport", () => {
     // place-value-understanding competency (its own "place-value" area) — so both areas are now
     // tracked (at 0%), making six tracked areas total: (20 + 0 + 0 + 0 + 0 + 0) / 6 = 3.33%,
     // which rounds to 3%.
-    recordSignals(child.id, 10);
+    recordSignals(child.id, 20);
     setChildGrade(window.localStorage, child.id, 1);
 
     render(<AdvancementReport childId={child.id} />);
@@ -141,7 +141,7 @@ describe("AdvancementReport", () => {
   describe("skill mastery table (016-advancement-report-table)", () => {
     it("shows one row for the attempted skill, with only its attempted grade tier filled in", () => {
       const child = createChildProfile(window.localStorage, "Alex");
-      recordSignalsFor(child.id, "math.addition.mental", 1, 10, 8);
+      recordSignalsFor(child.id, "math.addition.mental", 1, 20, 16);
 
       render(<AdvancementReport childId={child.id} />);
 
@@ -153,8 +153,8 @@ describe("AdvancementReport", () => {
 
     it("shows an independent row per attempted skill and omits never-attempted skills", () => {
       const child = createChildProfile(window.localStorage, "Alex");
-      recordSignalsFor(child.id, "math.addition.mental", 1, 10, 8);
-      recordSignalsFor(child.id, "math.subtraction.mental", 1, 10, 5);
+      recordSignalsFor(child.id, "math.addition.mental", 1, 20, 16);
+      recordSignalsFor(child.id, "math.subtraction.mental", 1, 20, 10);
 
       render(<AdvancementReport childId={child.id} />);
 
@@ -166,7 +166,7 @@ describe("AdvancementReport", () => {
 
     it("shows the table for a child who has only practiced a non-addition skill", () => {
       const child = createChildProfile(window.localStorage, "Alex");
-      recordSignalsFor(child.id, "math.subtraction.mental", 1, 10, 6);
+      recordSignalsFor(child.id, "math.subtraction.mental", 1, 20, 12);
 
       render(<AdvancementReport childId={child.id} />);
 
@@ -179,9 +179,9 @@ describe("AdvancementReport", () => {
 
     it("renders a blank cell, never 0%, for a grade tier below the not-started threshold", () => {
       const child = createChildProfile(window.localStorage, "Alex");
-      // 5 attempts is the minimum for a percentage (mastery-engine); 3 stays "not-started".
-      recordSignalsFor(child.id, "math.addition.mental", 1, 5, 5);
-      recordSignalsFor(child.id, "math.addition.mental", 2, 3, 3);
+      // 20 attempts is the minimum for a percentage (FAST_PASS_ATTEMPTS); 19 stays "not-started".
+      recordSignalsFor(child.id, "math.addition.mental", 1, 20, 20);
+      recordSignalsFor(child.id, "math.addition.mental", 2, 19, 19);
 
       render(<AdvancementReport childId={child.id} />);
 
@@ -198,7 +198,7 @@ describe("AdvancementReport", () => {
 
     it("shows a row for an attempted number-sense competency (020-number-sense-g1-g5)", () => {
       const child = createChildProfile(window.localStorage, "Alex");
-      recordSignalsFor(child.id, "math.number-sense.counting-range", 1, 10, 7);
+      recordSignalsFor(child.id, "math.number-sense.counting-range", 1, 20, 14);
 
       render(<AdvancementReport childId={child.id} />);
 
@@ -210,7 +210,7 @@ describe("AdvancementReport", () => {
 
     it("shows a row for an attempted place-value competency (021-place-value-g1-g5)", () => {
       const child = createChildProfile(window.localStorage, "Alex");
-      recordSignalsFor(child.id, "math.place-value.understanding", 1, 10, 7);
+      recordSignalsFor(child.id, "math.place-value.understanding", 1, 20, 14);
 
       render(<AdvancementReport childId={child.id} />);
 
@@ -239,7 +239,7 @@ describe("AdvancementReport", () => {
 
     it("shows the mathematics radar and skill table rows for baseline competencies once attempted", async () => {
       const child = createChildProfile(window.localStorage, "Alex");
-      recordSignalsFor(child.id, "math.geometry.baseline-shapes", 1, 10, 8);
+      recordSignalsFor(child.id, "math.geometry.baseline-shapes", 1, 20, 16);
       setChildGrade(window.localStorage, child.id, "P");
 
       render(<AdvancementReport childId={child.id} />);
@@ -255,18 +255,19 @@ describe("AdvancementReport", () => {
     });
   });
 
-  it("the mastery text and mathematics radar both reflect the last-50 window, not last-10 (016 US2 AS-5)", async () => {
+  it("the mastery text and mathematics radar both reflect the rolling last-50 window, not just the most-recent-20 fast-pass window (024-syllabus-competency-score FR-004)", async () => {
     const child = createChildProfile(window.localStorage, "Alex");
-    // 20 attempts at math.addition.mental/grade 1: oldest 10 incorrect, most recent 10 correct.
-    // A last-10 window would show 100% for this grade; the last-50 window must show 50% instead
-    // (10 of 20 correct) — overall competency average across all 5 grades: (50+0+0+0+0)/5 = 10%.
-    recordSignalsFor(child.id, "math.addition.mental", 1, 10, 0);
-    recordSignalsFor(child.id, "math.addition.mental", 1, 10, 10);
+    // 50 attempts at math.addition.mental/grade 1: oldest 30 correct, most recent 20 at 40%
+    // (8/20) — the most-recent-20 fast-pass window fails (40% < 80%), so the rolling last-50
+    // average must decide instead: (30 + 8) of 50 = 76% — overall competency average across all
+    // 5 grades: (76+0+0+0+0)/5 = 15.2%, which rounds to 15%.
+    recordSignalsFor(child.id, "math.addition.mental", 1, 30, 30);
+    recordSignalsFor(child.id, "math.addition.mental", 1, 20, 8);
     setChildGrade(window.localStorage, child.id, 1);
 
     render(<AdvancementReport childId={child.id} />);
 
-    expect(screen.getByText(/Mental addition mastery/)).toHaveTextContent("10%");
-    expect(screen.getByText("Addition: 10% (target 100%)")).toBeInTheDocument();
+    expect(screen.getByText(/Mental addition mastery/)).toHaveTextContent("15%");
+    expect(screen.getByText("Addition: 15% (target 100%)")).toBeInTheDocument();
   });
 });

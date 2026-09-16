@@ -1,11 +1,11 @@
 export interface GradeMastery {
   competencyId: string;
   grade: number;
-  /** "not-started" when fewer than 5 attempts have been recorded at this grade. */
+  /** "not-started" when fewer than 20 attempts have been recorded at this grade. */
   percentage: number | "not-started";
-  /** min(10, total attempts recorded at this competency+grade). */
+  /** min(50, total attempts recorded at this competency+grade). */
   attemptsConsidered: number;
-  /** true iff percentage is a number >= 90. Always false when percentage is "not-started". */
+  /** true iff percentage is a number >= 80. Always false when percentage is "not-started". */
   mastered: boolean;
 }
 

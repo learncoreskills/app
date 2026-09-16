@@ -1,4 +1,4 @@
-export type { Subject, Competency } from "./types.js";
+export type { Subject, Competency, CompetencyScoreInput } from "./types.js";
 export type { ValidationResult, ValidationError } from "./validate.js";
 export {
   validateCompetencyModel,

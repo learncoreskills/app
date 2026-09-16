@@ -58,34 +58,40 @@ describe("App", () => {
     expect(screen.queryByText(/%|not enough attempts/i)).not.toBeInTheDocument();
 
     await goToMathematics(user);
-    await openActivityList(user);
-    await user.click(screen.getByLabelText("➕ Addition"));
-    await user.click(screen.getByRole("button", { name: "Start session" }));
-    expect(screen.getByText("Question 1 of 10")).toBeInTheDocument();
 
-    // Answer every question correctly (read the operands off the DOM) so the outcome is
-    // deterministic: 10/10 correct at Grade 1 is a "strong" session (>=90%, spec.md FR-006a),
-    // which moves Addition's derived current grade up to Grade 2 for the next session — with zero
-    // attempts recorded yet at that new grade, the tag now shows the *new* grade alongside a
-    // "not enough attempts yet" score, not a percentage carried over from Grade 1.
-    for (let i = 0; i < 10; i++) {
-      const equation = screen.getByText(/\+.*=/).textContent ?? "";
-      const digits = equation.match(/\d+/g)!.map(Number);
-      const sum = digits[0]! + digits[1]!;
-      await user.type(screen.getByLabelText("answer"), String(sum));
-      await user.click(screen.getByRole("button", { name: "Submit" }));
-      if (i < 9) {
-        await waitFor(
-          () => expect(screen.getByText(`Question ${i + 2} of 10`)).toBeInTheDocument(),
-          { timeout: 2000 },
-        );
+    // Answer every question correctly across two 10-question sessions (read the operands off the
+    // DOM) so the outcome is deterministic: 20/20 correct at Grade 1 crosses the new
+    // FAST_PASS_ATTEMPTS floor (024-syllabus-competency-score FR-004, 20 attempts minimum) at
+    // >=80%, a "strong" result that moves Addition's derived current grade up to Grade 2 for the
+    // next session — with zero attempts recorded yet at that new grade, the tag now shows the
+    // *new* grade alongside a "not enough attempts yet" score, not a percentage carried over from
+    // Grade 1.
+    for (let session = 0; session < 2; session++) {
+      await openActivityList(user);
+      await user.click(screen.getByLabelText("➕ Addition"));
+      await user.click(screen.getByRole("button", { name: "Start session" }));
+      expect(screen.getByText("Question 1 of 10")).toBeInTheDocument();
+
+      for (let i = 0; i < 10; i++) {
+        const equation = screen.getByText(/\+.*=/).textContent ?? "";
+        const digits = equation.match(/\d+/g)!.map(Number);
+        const sum = digits[0]! + digits[1]!;
+        await user.type(screen.getByLabelText("answer"), String(sum));
+        await user.click(screen.getByRole("button", { name: "Submit" }));
+        if (i < 9) {
+          await waitFor(
+            () => expect(screen.getByText(`Question ${i + 2} of 10`)).toBeInTheDocument(),
+            { timeout: 2000 },
+          );
+        }
       }
+
+      await waitFor(
+        () => expect(screen.getByRole("button", { name: "Start session" })).toBeInTheDocument(),
+        { timeout: 2000 },
+      );
     }
 
-    await waitFor(
-      () => expect(screen.getByRole("button", { name: "Start session" })).toBeInTheDocument(),
-      { timeout: 2000 },
-    );
     // Scoped to the tag's own classes — "Addition"/"G2" would otherwise also match the checkbox
     // label and the (always-rendered, per 019-per-topic-grade-progression) school-grade selector.
     expect(screen.getByText("Addition", { selector: ".topic-mastery-tag-label" })).toBeInTheDocument();

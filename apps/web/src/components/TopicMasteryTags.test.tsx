@@ -37,24 +37,26 @@ describe("TopicMasteryTags", () => {
 
   it("renders exactly one tag for a child who has practiced exactly one topic", () => {
     const child = createChildProfile(window.localStorage, "Alex");
-    recordSignals(child.id, "math.addition.mental", 1, 10, 8);
+    // 70% stays below MASTERY_THRESHOLD (80%), so the topic's derived grade stays at G1 — a
+    // mastered score would instead bump deriveTopicGrade to G2 (024-syllabus-competency-score).
+    recordSignals(child.id, "math.addition.mental", 1, 20, 14);
 
     render(<TopicMasteryTags childId={child.id} />);
 
     expect(screen.getByText("Addition")).toBeInTheDocument();
     expect(screen.getByText("G1")).toBeInTheDocument();
-    expect(screen.getByText("80%")).toBeInTheDocument();
+    expect(screen.getByText("70%")).toBeInTheDocument();
   });
 
   it("renders one independently-labeled tag per practiced topic when two topics are practiced (spec.md AS-2)", () => {
     const child = createChildProfile(window.localStorage, "Alex");
-    recordSignals(child.id, "math.addition.mental", 1, 10, 8);
-    recordSignals(child.id, "math.multiplication.mental", 1, 10, 3);
+    recordSignals(child.id, "math.addition.mental", 1, 20, 14);
+    recordSignals(child.id, "math.multiplication.mental", 1, 20, 6);
 
     render(<TopicMasteryTags childId={child.id} />);
 
     expect(screen.getByText("Addition")).toBeInTheDocument();
-    expect(screen.getByText("80%")).toBeInTheDocument();
+    expect(screen.getByText("70%")).toBeInTheDocument();
     expect(screen.getByText("Multiplication")).toBeInTheDocument();
     expect(screen.getByText("30%")).toBeInTheDocument();
   });

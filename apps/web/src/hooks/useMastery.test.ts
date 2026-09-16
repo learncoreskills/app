@@ -44,7 +44,7 @@ describe("useMastery", () => {
     });
     expect(result.current?.[0]?.percentage).toBe(0);
 
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 20; i++) {
       appendMasterySignal("alex", makeSignal({ questionId: `q${i}` }));
     }
     rerender({ token: 1 });
