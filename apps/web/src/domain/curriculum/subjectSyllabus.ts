@@ -1,7 +1,7 @@
 import type { Subject } from "@learncoreskills/competency-model";
 
 import { allSubjects, subjectLabels } from "./curriculum.js";
-import { exercises, type ExerciseDefinition } from "./exercises.js";
+import { exercises, type ExerciseDefinition } from "../session/exerciseRegistry.js";
 import { skillsFrameworkDomains, type SkillsFrameworkDomain } from "./skillsFramework.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "./skillsFrameworkSkills.js";
 

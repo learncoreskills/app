@@ -1,7 +1,7 @@
 import type { Competency } from "@learncoreskills/competency-model";
 import type { CompetencyMastery } from "@learncoreskills/mastery-engine";
 
-import { exercises } from "../exercises.js";
+import { exercises } from "../domain/session/exerciseRegistry.js";
 
 export interface SkillTableRow {
   competencyId: string;

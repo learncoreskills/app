@@ -49,7 +49,7 @@ import {
   placeValuePowersOfTenCompetency,
   placeValueRoundingCompetency,
   placeValueUnderstandingCompetency,
-} from "./curriculum.js";
+} from "../curriculum/curriculum.js";
 
 export const pluginRegistry = createRegistry(
   [

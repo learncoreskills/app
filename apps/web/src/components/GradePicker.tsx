@@ -2,8 +2,8 @@ import { deriveTopicGrade } from "@learncoreskills/mastery-engine";
 import { useState } from "react";
 
 import { useChildGrade } from "../hooks/useChildGrade.js";
-import { exercises, type Grade } from "../exercises.js";
-import type { PracticeSessionSelection } from "../mixedSession.js";
+import { exercises, type Grade } from "../domain/session/exerciseRegistry.js";
+import type { PracticeSessionSelection } from "../domain/session/mixedSession.js";
 import { readMasterySignals } from "../storage/masterySignals.js";
 
 export interface GradePickerProps {

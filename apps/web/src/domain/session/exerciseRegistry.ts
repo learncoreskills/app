@@ -116,7 +116,7 @@ import {
   placeValuePowersOfTenCompetency,
   placeValueRoundingCompetency,
   placeValueUnderstandingCompetency,
-} from "./curriculum.js";
+} from "../curriculum/curriculum.js";
 
 export type Grade = "P" | 1 | 2 | 3 | 4 | 5;
 

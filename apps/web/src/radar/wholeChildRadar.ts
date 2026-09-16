@@ -1,4 +1,4 @@
-import { skillsFrameworkDomains } from "../skillsFramework.js";
+import { skillsFrameworkDomains } from "../domain/curriculum/skillsFramework.js";
 import type { MathematicsAreaProgress } from "./mathematicsRadar.js";
 
 export interface WholeChildSkillMapEntry {

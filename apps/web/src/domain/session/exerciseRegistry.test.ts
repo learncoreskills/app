@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { getExerciseByKey } from "./exercises.js";
+import { getExerciseByKey } from "./exerciseRegistry.js";
 
 describe("getExerciseByKey", () => {
   it("throws for an unknown key", () => {

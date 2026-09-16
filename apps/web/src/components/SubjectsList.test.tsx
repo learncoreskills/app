@@ -2,8 +2,8 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 
-import { skillsFrameworkDomains } from "../skillsFramework.js";
-import { subjectLabelFor } from "../subjectSyllabus.js";
+import { skillsFrameworkDomains } from "../domain/curriculum/skillsFramework.js";
+import { subjectLabelFor } from "../domain/curriculum/subjectSyllabus.js";
 import { SubjectsList } from "./SubjectsList.js";
 
 describe("SubjectsList", () => {

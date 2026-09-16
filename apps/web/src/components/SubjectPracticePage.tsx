@@ -1,21 +1,21 @@
 import { useState } from "react";
 import { Navigate, useParams } from "react-router-dom";
 
-import { allCompetencies } from "../curriculum.js";
-import { exercises } from "../exercises.js";
+import { allCompetencies } from "../domain/curriculum/curriculum.js";
+import { exercises } from "../domain/session/exerciseRegistry.js";
 import { useChildGrade } from "../hooks/useChildGrade.js";
 import { useProfiles } from "../hooks/useProfiles.js";
-import type { PracticeSessionSelection } from "../mixedSession.js";
-import type { ExerciseDefinition } from "../exercises.js";
-import { skillsFrameworkSkillsByDomain, skillsFrameworkTierLabels } from "../skillsFrameworkSkills.js";
+import type { PracticeSessionSelection } from "../domain/session/mixedSession.js";
+import type { ExerciseDefinition } from "../domain/session/exerciseRegistry.js";
+import { skillsFrameworkSkillsByDomain, skillsFrameworkTierLabels } from "../domain/curriculum/skillsFrameworkSkills.js";
 import {
   buildReferenceSyllabusGrade,
   GRADE_TIER,
   resolveSubjectPage,
   type SyllabusRow,
-} from "../subjectSyllabus.js";
+} from "../domain/curriculum/subjectSyllabus.js";
 import { readMasterySignals } from "../storage/masterySignals.js";
-import { buildMathematicsSyllabusGrade } from "../syllabus.js";
+import { buildMathematicsSyllabusGrade } from "../domain/curriculum/syllabus.js";
 import { GradePicker } from "./GradePicker.js";
 import { PracticeSession } from "./PracticeSession.js";
 import { SyllabusView } from "./SyllabusView.js";

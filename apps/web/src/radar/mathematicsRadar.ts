@@ -2,7 +2,7 @@ import type { Competency } from "@learncoreskills/competency-model";
 import { computeCompetencyMastery } from "@learncoreskills/mastery-engine";
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
-import { getMathematicsAreaForCompetency, mathematicsAreas } from "../curriculum.js";
+import { getMathematicsAreaForCompetency, mathematicsAreas } from "../domain/curriculum/curriculum.js";
 
 export interface MathematicsAreaProgress {
   areaKey: string;

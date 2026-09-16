@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
-import { skillsFrameworkDomains } from "../skillsFramework.js";
-import { subjectLabelFor } from "../subjectSyllabus.js";
+import { skillsFrameworkDomains } from "../domain/curriculum/skillsFramework.js";
+import { subjectLabelFor } from "../domain/curriculum/subjectSyllabus.js";
 
 /** 022-home-subjects-navigation: home page's subject picker — data-driven so a future subject needs no structural change here, only a new curriculum.ts entry.
  *  025-subject-syllabus-pages: lists every skills-framework domain (not only Mathematics), since

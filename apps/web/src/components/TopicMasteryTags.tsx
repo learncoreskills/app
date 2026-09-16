@@ -1,6 +1,6 @@
 import { computeGradeMastery, deriveTopicGrade } from "@learncoreskills/mastery-engine";
 
-import { allCompetencies } from "../curriculum.js";
+import { allCompetencies } from "../domain/curriculum/curriculum.js";
 import { useChildGrade } from "../hooks/useChildGrade.js";
 import { skillLabelFor } from "../report/skillTable.js";
 import { readMasterySignals } from "../storage/masterySignals.js";

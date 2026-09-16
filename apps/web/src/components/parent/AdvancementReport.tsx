@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { allCompetencies, mentalAdditionCompetency } from "../../curriculum.js";
+import { allCompetencies, mentalAdditionCompetency } from "../../domain/curriculum/curriculum.js";
 import { useChildGrade } from "../../hooks/useChildGrade.js";
 import { useMastery } from "../../hooks/useMastery.js";
 import { computeMathematicsAreaProgress } from "../../radar/mathematicsRadar.js";

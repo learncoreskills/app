@@ -10,6 +10,15 @@ export interface PrintableQuestion {
   questionId: string;
 }
 
+/** A plugin's on-screen rendering of a Question, plus the correct-answer value the engine needs
+ *  for validation feedback display. Feeds apps/web's generic question-normalization step (026). */
+export interface QuestionPresentationResult {
+  presentation:
+    | { kind: "equation"; equation: string }
+    | { kind: "choice"; prompt: string; options: { id: string; label: string }[] };
+  correctAnswer: number | string;
+}
+
 /** The one shape every plugin's session output conforms to, regardless of which plugin produced it. */
 export interface MasterySignal {
   /** References a Competency.id from @learncoreskills/competency-model. */
@@ -48,4 +57,7 @@ export interface Plugin<TQuestion extends Question = Question, TAnswer = unknown
   validateAnswer(question: TQuestion, answer: TAnswer): { correct: boolean };
   /** Optional — feeds the printable-worksheets feature. A plugin without it just doesn't support it. */
   toPrintable?(question: TQuestion): PrintableQuestion;
+  /** Optional — feeds apps/web's generic question-normalization step (026). A plugin without it
+   *  simply lacks the capability, mirroring `toPrintable`. */
+  toPresentation?(question: TQuestion): QuestionPresentationResult;
 }

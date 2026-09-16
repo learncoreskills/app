@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 import { useProfiles } from "../../hooks/useProfiles.js";
-import { subjectLabelFor } from "../../subjectSyllabus.js";
+import { subjectLabelFor } from "../../domain/curriculum/subjectSyllabus.js";
 import { useLanguagePreference } from "./useLanguagePreference.js";
 
 function formatGrade(grade: ChildProfile["currentGrade"]): string {

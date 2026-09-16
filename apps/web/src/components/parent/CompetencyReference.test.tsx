@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 
-import { skillsFrameworkDomains } from "../../skillsFramework.js";
+import { skillsFrameworkDomains } from "../../domain/curriculum/skillsFramework.js";
 import { CompetencyReference } from "./CompetencyReference.js";
 
 function renderWithRouter() {

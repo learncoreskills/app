@@ -1,7 +1,7 @@
 import { computeCompetencyMastery, type CompetencyMastery } from "@learncoreskills/mastery-engine";
 import { useMemo } from "react";
 
-import { allCompetencies } from "../curriculum.js";
+import { allCompetencies } from "../domain/curriculum/curriculum.js";
 import { readMasterySignals } from "../storage/masterySignals.js";
 
 /**

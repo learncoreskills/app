@@ -2,7 +2,7 @@ import type { Competency } from "@learncoreskills/competency-model";
 import { computeGradeMastery } from "@learncoreskills/mastery-engine";
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
-import type { ExerciseDefinition } from "./exercises.js";
+import type { ExerciseDefinition } from "../session/exerciseRegistry.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "./skillsFrameworkSkills.js";
 import { activitiesForRow, type SyllabusRow } from "./subjectSyllabus.js";
 

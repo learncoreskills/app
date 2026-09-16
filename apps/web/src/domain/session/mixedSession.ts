@@ -1,4 +1,9 @@
-import { exercises, getExerciseByKey, type Grade, type NormalizedSession } from "./exercises.js";
+import {
+  exercises,
+  getExerciseByKey,
+  type Grade,
+  type NormalizedSession,
+} from "./exerciseRegistry.js";
 
 const SESSION_LENGTH = 10;
 

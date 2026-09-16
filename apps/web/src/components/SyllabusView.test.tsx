@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-import type { SyllabusRow } from "../subjectSyllabus.js";
+import type { SyllabusRow } from "../domain/curriculum/subjectSyllabus.js";
 import { SyllabusView } from "./SyllabusView.js";
 
 const navProps = {

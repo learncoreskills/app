@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-import { skillsFrameworkDomains } from "../../skillsFramework.js";
+import { skillsFrameworkDomains } from "../../domain/curriculum/skillsFramework.js";
 
 /**
  * Parent-facing "what your child will learn" intro (013-competency-reference). The

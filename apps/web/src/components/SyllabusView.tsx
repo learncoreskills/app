@@ -1,4 +1,4 @@
-import type { SyllabusRow } from "../subjectSyllabus.js";
+import type { SyllabusRow } from "../domain/curriculum/subjectSyllabus.js";
 
 export interface SyllabusViewProps {
   rows: SyllabusRow[];
