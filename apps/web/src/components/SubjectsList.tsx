@@ -11,20 +11,38 @@ import { useTranslation } from "../i18n/useTranslation.js";
 export function SubjectsList() {
   const { lang } = useTranslation();
 
+  const mathDomain = skillsFrameworkDomains.find((d) => d.domainKey === "mathematics");
+  const otherDomains = skillsFrameworkDomains.filter((d) => d.domainKey !== "mathematics");
+
   return (
-    <div className="card">
-      <h2 className="card-title">
-        <span aria-hidden="true">📚</span>Subjects
-      </h2>
-      <ul className="subject-list">
-        {skillsFrameworkDomains.map((domain) => (
-          <li key={domain.domainKey}>
-            <Link to={`/${lang}/subjects/${domain.domainKey}`} className="btn subject-link">
+    <div className="subjects-container">
+      {mathDomain && (
+        <div className="card">
+          <h2 className="card-title">
+            <span aria-hidden="true">📚</span>Subjects
+          </h2>
+          <ul className="subject-list">
+            <li key={mathDomain.domainKey}>
+              <Link to={`/${lang}/subjects/${mathDomain.domainKey}`} className="btn subject-link">
+                {subjectLabelFor(mathDomain.domainKey)}
+              </Link>
+            </li>
+          </ul>
+        </div>
+      )}
+      <div className="card">
+        <h2 className="card-title">
+          <span aria-hidden="true">⏳</span>Coming Soon
+        </h2>
+        <p className="coming-soon-message">More subjects are being prepared for launch.</p>
+        <ul className="subject-list subjects-preview">
+          {otherDomains.map((domain) => (
+            <li key={domain.domainKey} className="disabled-subject">
               {subjectLabelFor(domain.domainKey)}
-            </Link>
-          </li>
-        ))}
-      </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
