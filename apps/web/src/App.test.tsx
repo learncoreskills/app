@@ -114,8 +114,9 @@ describe("App", () => {
 
     // 20/20 correct at Grade 1 crosses the FAST_PASS_ATTEMPTS floor (024-syllabus-competency-score
     // FR-004, 20 attempts minimum) at >=80%, so Addition now shows Passed on the Grade 1 syllabus.
+    // Grade selection is shared across tabs (someimprovements.md #7), so it's still at Grade 1
+    // from earlier — no extra "Next grade" click needed here.
     await user.click(screen.getByRole("button", { name: "Syllabus" }));
-    await user.click(screen.getByRole("button", { name: /Next grade/ }));
     const additionRowAfter = screen
       .getByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" })
       .closest<HTMLElement>(".syllabus-entry")!;
