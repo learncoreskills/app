@@ -31,7 +31,13 @@ export async function loadMathExercisesForPrerender(baseUrl: string): Promise<Ex
       return [];
     }
 
-    const entryUrl = manifest.entryUrl.startsWith("http") ? manifest.entryUrl : `${baseUrl}${manifest.entryUrl}`;
+    // manifest.entryUrl is "root-relative or absolute" per SubjectManifest's own doc comment —
+    // an absolute URL has a scheme (http(s):, or data: in this file's own tests, standing in for
+    // a real deployed bundle URL without a network round-trip); anything else is root-relative and
+    // needs baseUrl prefixed, the same way a browser would resolve it against its own origin.
+    const entryUrl = /^[a-z][a-z0-9+.-]*:/i.test(manifest.entryUrl)
+      ? manifest.entryUrl
+      : `${baseUrl}${manifest.entryUrl}`;
     const imported = (await import(/* @vite-ignore */ entryUrl)) as {
       default: () => SubjectModule | Promise<SubjectModule>;
     };

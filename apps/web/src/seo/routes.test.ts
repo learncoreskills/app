@@ -1,10 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { blogPosts, documentationEntries, ensureBlogPostsLoaded } from "../content/index.js";
-import { resetMathExercisesForTests } from "../content/prerenderMathExercises.js";
+import { prerenderMathExercises, resetMathExercisesForTests } from "../content/prerenderMathExercises.js";
 import { allSubjects } from "../domain/curriculum/curriculum.js";
 import { skillsFrameworkDomains } from "../domain/curriculum/skillsFramework.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
+import { uniqueSlugFor } from "../domain/curriculum/subjectSyllabus.js";
 import { allRoutes } from "./routes.js";
 
 const FIXTURE_POSTS = [
@@ -108,5 +109,62 @@ describe("allRoutes", () => {
     const enPaths = new Set(routes.filter((r) => r.lang === "en").map((r) => r.path));
     const frPaths = new Set(routes.filter((r) => r.lang === "fr").map((r) => r.path));
     expect(frPaths).toEqual(enPaths);
+  });
+
+  // someimprovements.md (#8): per-syllabus-entry and per-activity crawlable URLs.
+  describe("syllabusEntry routes", () => {
+    it("produces one /subjects/:id/:slug.html route per skillsFrameworkSkillsByDomain label, for a tracked subject", () => {
+      const routes = allRoutes().filter(
+        (r) => r.kind === "syllabusEntry" && r.lang === "en" && r.path.startsWith("/subjects/mathematics/"),
+      );
+      const expectedLabels = skillsFrameworkSkillsByDomain["mathematics"]?.P ?? [];
+      const takenSlugs = new Set<string>();
+      const expectedPaths = expectedLabels.map((label) => `/subjects/mathematics/${uniqueSlugFor(label, takenSlugs)}.html`);
+      for (const path of expectedPaths) {
+        expect(routes.some((r) => r.path === path), `expected a route at ${path}`).toBe(true);
+      }
+    });
+
+    it("produces one /subjects/:id/:slug.html route per label for a reference-only domain too", () => {
+      const routes = allRoutes().filter(
+        (r) => r.kind === "syllabusEntry" && r.lang === "en" && r.path.startsWith("/subjects/science/"),
+      );
+      const expectedCount = (["P", "G1", "G2", "G3", "G4", "G5"] as const).reduce(
+        (sum, tier) => sum + (skillsFrameworkSkillsByDomain["science"]?.[tier]?.length ?? 0),
+        0,
+      );
+      expect(routes).toHaveLength(expectedCount);
+    });
+
+    it("never produces a path ending in .html for the /subjects/:id page itself (kind 'subject')", () => {
+      const subjectRoutes = allRoutes().filter((r) => r.kind === "subject");
+      expect(subjectRoutes.every((r) => !r.path.endsWith(".html"))).toBe(true);
+    });
+  });
+
+  describe("activity routes", () => {
+    afterEach(() => {
+      resetMathExercisesForTests();
+    });
+
+    it("produces no activity routes when prerenderMathExercises is empty", () => {
+      const routes = allRoutes().filter((r) => r.kind === "activity");
+      expect(routes).toEqual([]);
+    });
+
+    it("produces one /subjects/mathematics/activities/:key.html route per exercise, deduped by key", () => {
+      prerenderMathExercises.push(
+        { key: "addition", label: "Addition" } as (typeof prerenderMathExercises)[number],
+        { key: "addition", label: "Addition (duplicate reference)" } as (typeof prerenderMathExercises)[number],
+        { key: "subtraction", label: "Subtraction" } as (typeof prerenderMathExercises)[number],
+      );
+
+      const routes = allRoutes().filter((r) => r.kind === "activity" && r.lang === "en");
+
+      expect(routes.map((r) => r.path).sort()).toEqual([
+        "/subjects/mathematics/activities/addition.html",
+        "/subjects/mathematics/activities/subtraction.html",
+      ]);
+    });
   });
 });

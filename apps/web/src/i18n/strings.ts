@@ -23,6 +23,8 @@ export interface ParamsByKey {
   "practiceSession.incorrectFeedback": { correctAnswer: string };
   "advancementReport.masteryPercent": { percent: number };
   "syllabusView.passedTotal": { passed: number; total: number };
+  "syllabusView.openPageAriaLabel": { label: string };
+  "syllabusView.openActivityPageAriaLabel": { label: string };
   "appNav.languageAriaLabel": { languageLabel: string };
   "switchKidCard.switchTo": { alias: string };
   "radarChart.axisDescription": {
@@ -228,6 +230,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "syllabusView.comingSoon": "Coming soon",
     "syllabusView.random": "Random",
     "syllabusView.passedTotal": ({ passed, total }) => `${passed} of ${total} passed`,
+    "syllabusView.openPageAriaLabel": ({ label }) => `Open the "${label}" page`,
+    "syllabusView.openActivityPageAriaLabel": ({ label }) => `Open the "${label}" activity's page`,
 
     "topicMasteryTags.notEnoughAttempts": "Not enough attempts yet",
 
@@ -381,6 +385,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "syllabusView.comingSoon": "Bientôt disponible",
     "syllabusView.random": "Aléatoire",
     "syllabusView.passedTotal": ({ passed, total }) => `${passed} sur ${total} réussies`,
+    "syllabusView.openPageAriaLabel": ({ label }) => `Ouvrir la page « ${label} »`,
+    "syllabusView.openActivityPageAriaLabel": ({ label }) => `Ouvrir la page de l'activité « ${label} »`,
 
     "topicMasteryTags.notEnoughAttempts": "Pas encore assez d'essais",
 

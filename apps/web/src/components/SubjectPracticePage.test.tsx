@@ -36,6 +36,27 @@ function renderAtLang(lang: "en" | "fr", subjectId: string) {
   );
 }
 
+/** Renders under the real `/:lang/subjects/:subjectId/...` deep-link routes (App.tsx,
+ *  someimprovements.md #8) at `path` (already lang-prefixed, e.g.
+ *  "/en/subjects/mathematics/skip-counting.html"). */
+function renderAtDeepLink(path: string) {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <ProfilesProvider>
+        <Routes>
+          <Route path="/:lang/" element={<div>home page</div>} />
+          <Route path="/:lang/subjects/:subjectId" element={<SubjectPracticePage />} />
+          <Route
+            path="/:lang/subjects/:subjectId/activities/:activitySlug.html"
+            element={<SubjectPracticePage />}
+          />
+          <Route path="/:lang/subjects/:subjectId/:itemSlug.html" element={<SubjectPracticePage />} />
+        </Routes>
+      </ProfilesProvider>
+    </MemoryRouter>,
+  );
+}
+
 /** Answers every question in the currently-rendered addition session correctly. */
 async function completeAdditionSession(user: ReturnType<typeof userEvent.setup>): Promise<void> {
   for (let i = 0; i < 10; i++) {
@@ -290,6 +311,70 @@ describe("SubjectPracticePage", () => {
       expect(
         screen.getByText("Les activités pour cette matière arrivent bientôt."),
       ).toBeInTheDocument();
+    });
+  });
+
+  // someimprovements.md (#8): per-syllabus-entry / per-activity deep links.
+  describe("deep links (someimprovements.md #8)", () => {
+    it("opens the Syllabus tab at the grade containing the linked item, with it highlighted", () => {
+      createChildProfile(window.localStorage, "Alex");
+      // math.geometry.baseline-shapes ("Names circle, square, triangle, rectangle.") is a P-tier
+      // row — its URL slug is its competency id's last segment, "baseline-shapes".
+      renderAtDeepLink("/en/subjects/mathematics/baseline-shapes.html");
+
+      expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
+      const row = screen
+        .getByText("Names circle, square, triangle, rectangle.", { selector: ".syllabus-entry-label" })
+        .closest(".syllabus-entry");
+      expect(row).toHaveClass("syllabus-entry-highlighted");
+    });
+
+    it("falls back to the default grade for an unrecognized item slug, without crashing", () => {
+      createChildProfile(window.localStorage, "Alex");
+      renderAtDeepLink("/en/subjects/mathematics/not-a-real-slug.html");
+
+      expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
+    });
+
+    it("opens the Activity tab and highlights the matching activity for an activity deep link", () => {
+      createChildProfile(window.localStorage, "Alex");
+      renderAtDeepLink("/en/subjects/mathematics/activities/baseline-shape-recognition.html");
+
+      expect(screen.getByRole("button", { name: "Activity" })).toHaveClass("active");
+      const button = screen.getByRole("button", { name: /Shape Recognition/ });
+      expect(button).toHaveClass("activity-standalone-button-highlighted");
+    });
+
+    it("still redirects home for a deep link with no active child", () => {
+      renderAtDeepLink("/en/subjects/mathematics/baseline-shapes.html");
+      expect(screen.getByText("home page")).toBeInTheDocument();
+    });
+  });
+
+  // someimprovements.md (#8b): clickable titles linking to each item's own deep-link page.
+  describe("clickable titles (someimprovements.md #8b)", () => {
+    it("links a syllabus row's title to its own /subjects/:id/:slug.html page", () => {
+      createChildProfile(window.localStorage, "Alex");
+      renderAtLang("en", "mathematics");
+
+      const link = screen.getByRole("link", { name: /Names circle, square, triangle, rectangle\./ });
+      expect(link).toHaveAttribute("href", "/en/subjects/mathematics/baseline-shapes.html");
+    });
+
+    it("gives each Activity-tab tile a corner link to its own /activities/:key.html page", async () => {
+      createChildProfile(window.localStorage, "Alex");
+      const user = userEvent.setup();
+      renderAtLang("en", "mathematics");
+      await user.click(screen.getByRole("button", { name: "Activity" }));
+
+      const link = screen.getByRole("link", { name: /Shape Recognition/ });
+      expect(link).toHaveAttribute(
+        "href",
+        "/en/subjects/mathematics/activities/baseline-shape-recognition.html",
+      );
+      // The tile itself is a separate element that still starts a session on click (#11) — the
+      // link doesn't replace or wrap it.
+      expect(screen.getByRole("button", { name: /Shape Recognition/ })).toBeInTheDocument();
     });
   });
 });

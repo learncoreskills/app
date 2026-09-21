@@ -1,7 +1,10 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
+
+import type { Language } from "@learncoreskills/preferences";
 
 import { useTranslation } from "../i18n/useTranslation.js";
-import type { SyllabusRow } from "../domain/curriculum/subjectSyllabus.js";
+import { urlSlugForRow, type SyllabusRow } from "../domain/curriculum/subjectSyllabus.js";
 
 export interface SyllabusViewProps {
   rows: SyllabusRow[];
@@ -14,6 +17,11 @@ export interface SyllabusViewProps {
    *  full grade list, instead of landing on an identical-looking page with no indication their
    *  specific link was honored. */
   highlightedRowId?: string;
+  /** someimprovements.md (#8b): needed to build each row's own `/subjects/:id/:slug.html` link
+   *  (its title is now that link's text) — lang/subjectId aren't derivable from a `SyllabusRow`
+   *  itself. */
+  lang: Language;
+  subjectId: string;
 }
 
 /**
@@ -28,7 +36,7 @@ export interface SyllabusViewProps {
  * this view's own header now live once in SubjectPracticePage, above both tabs, since grade
  * selection now drives Activity too — this view keeps only the passedTotal subtitle.
  */
-export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRowId }: SyllabusViewProps) {
+export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRowId, lang, subjectId }: SyllabusViewProps) {
   const { t } = useTranslation();
 
   // someimprovements.md (#8): a /subjects/:id/:slug.html deep link should actually bring the
@@ -36,9 +44,12 @@ export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRow
   // the fold with no visible sign the link did anything.
   useEffect(() => {
     if (highlightedRowId === undefined) return;
-    document
-      .getElementById(`syllabus-entry-${highlightedRowId}`)
-      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const element = document.getElementById(`syllabus-entry-${highlightedRowId}`);
+    // jsdom (this component's own test environment) doesn't implement scrollIntoView at all —
+    // guard its presence rather than assume every DOM implementation has it.
+    if (typeof element?.scrollIntoView === "function") {
+      element.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
   }, [highlightedRowId]);
 
   return (
@@ -69,7 +80,13 @@ export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRow
                     {row.statusIcon}
                   </span>
                 )}
-                <span className="syllabus-entry-label">{row.label}</span>
+                <Link
+                  to={`/${lang}/subjects/${subjectId}/${urlSlugForRow(row)}.html`}
+                  className="syllabus-entry-label syllabus-entry-label-link"
+                  aria-label={t("syllabusView.openPageAriaLabel", { label: row.label })}
+                >
+                  {row.label}
+                </Link>
                 <span
                   className={`syllabus-entry-status syllabus-entry-status-${row.statusLabel === "Passed" ? "passed" : row.statusLabel === "Not yet" ? "not-yet" : "reference"}`}
                 >

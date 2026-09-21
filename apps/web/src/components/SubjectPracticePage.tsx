@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Navigate, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 
 import { allCompetencies } from "../domain/curriculum/curriculum.js";
 import { exercises } from "../domain/session/exerciseRegistry.js";
@@ -249,14 +249,26 @@ export function SubjectPracticePage() {
               ) : (
                 <div className="activity-button-grid">
                   {gradeActivities.map((activity) => (
-                    <button
-                      key={activity.key}
-                      type="button"
-                      className={`btn activity-standalone-button${activity.key === activitySlug ? " activity-standalone-button-highlighted" : ""}`}
-                      onClick={activity.onSelect}
-                    >
-                      <span aria-hidden="true">{activity.icon}</span> {activity.label}
-                    </button>
+                    <div key={activity.key} className="activity-standalone-tile">
+                      <button
+                        type="button"
+                        className={`btn activity-standalone-button${activity.key === activitySlug ? " activity-standalone-button-highlighted" : ""}`}
+                        onClick={activity.onSelect}
+                      >
+                        <span aria-hidden="true">{activity.icon}</span> {activity.label}
+                      </button>
+                      {/* someimprovements.md (#8b): the tile itself starts a session on click
+                       *  (item #11) — this separate corner link is the only way to reach the
+                       *  activity's own crawlable page (seo/routes.ts's activityRoutes()) without
+                       *  overloading that same click. */}
+                      <Link
+                        to={`/${lang}/subjects/mathematics/activities/${activity.key}.html`}
+                        className="activity-standalone-tile-link"
+                        aria-label={t("syllabusView.openActivityPageAriaLabel", { label: activity.label })}
+                      >
+                        ℹ
+                      </Link>
+                    </div>
                   ))}
                 </div>
               )}
@@ -271,6 +283,8 @@ export function SubjectPracticePage() {
           return (
             <SyllabusView
               rows={rows}
+              lang={lang}
+              subjectId={subjectId ?? ""}
               {...(passedTotal !== undefined ? { passedTotal } : {})}
               {...(highlightedRowId !== undefined ? { highlightedRowId } : {})}
               onRandomSelect={(row) => {

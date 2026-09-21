@@ -6,12 +6,21 @@ import { describe, expect, it, vi } from "vitest";
 import type { SyllabusRow } from "../domain/curriculum/subjectSyllabus.js";
 import { SyllabusView, type SyllabusViewProps } from "./SyllabusView.js";
 
-/** `SyllabusView` calls `useTranslation()` (needs router `:lang` context). */
-function renderView(props: SyllabusViewProps, lang: "en" | "fr" = "en") {
+/** `SyllabusView` calls `useTranslation()` (needs router `:lang` context) and, since
+ *  someimprovements.md (#8b), renders each row's label as a react-router `<Link>` — both need a
+ *  real Router ancestor, so every render in this file goes through this one helper rather than a
+ *  bare `render(<SyllabusView .../>)`. `lang`/`subjectId` default to values consistent with the
+ *  initial route unless a test overrides them. */
+function renderView(props: Omit<SyllabusViewProps, "lang" | "subjectId"> & Partial<Pick<SyllabusViewProps, "lang" | "subjectId">>, lang: "en" | "fr" = "en") {
+  const { lang: propsLang, subjectId = "mathematics", ...rest } = props;
+  const resolvedLang = propsLang ?? lang;
   return render(
-    <MemoryRouter initialEntries={[`/${lang}/subjects/mathematics`]}>
+    <MemoryRouter initialEntries={[`/${resolvedLang}/subjects/${subjectId}`]}>
       <Routes>
-        <Route path="/:lang/*" element={<SyllabusView {...props} />} />
+        <Route
+          path="/:lang/*"
+          element={<SyllabusView {...rest} lang={resolvedLang} subjectId={subjectId} />}
+        />
       </Routes>
     </MemoryRouter>,
   );
@@ -31,14 +40,12 @@ function row(overrides: Partial<SyllabusRow> = {}): SyllabusRow {
 
 describe("SyllabusView", () => {
   it("renders every row exactly once with the correct Passed/Not yet label (AS-1)", () => {
-    render(
-      <SyllabusView
-        rows={[
-          row({ id: "a", label: "Addition", statusLabel: "Passed", statusIcon: "✓" }),
-          row({ id: "m", label: "Multiplication", statusLabel: "Not yet", statusIcon: "○" }),
-        ]}
-      />,
-    );
+    renderView({
+      rows: [
+        row({ id: "a", label: "Addition", statusLabel: "Passed", statusIcon: "✓" }),
+        row({ id: "m", label: "Multiplication", statusLabel: "Not yet", statusIcon: "○" }),
+      ],
+    });
 
     const additionRow = screen
       .getByText("Addition", { selector: ".syllabus-entry-label" })
@@ -51,7 +58,7 @@ describe("SyllabusView", () => {
   });
 
   it("renders a never-practiced row as 'Not yet' (AS-2)", () => {
-    render(<SyllabusView rows={[row()]} />);
+    renderView({ rows: [row()] });
 
     const additionRow = screen
       .getByText("Addition", { selector: ".syllabus-entry-label" })
@@ -63,15 +70,13 @@ describe("SyllabusView", () => {
     const onSelect = vi.fn();
     const user = userEvent.setup();
 
-    render(
-      <SyllabusView
-        rows={[
-          row({
-            activities: [{ key: "addition", icon: "➕", label: "Addition", onSelect }],
-          }),
-        ]}
-      />,
-    );
+    renderView({
+      rows: [
+        row({
+          activities: [{ key: "addition", icon: "➕", label: "Addition", onSelect }],
+        }),
+      ],
+    });
     await user.click(screen.getByRole("button", { name: /Addition/ }));
 
     expect(onSelect).toHaveBeenCalledTimes(1);
@@ -88,36 +93,72 @@ describe("SyllabusView", () => {
       allowRandom: true,
     });
 
-    render(<SyllabusView rows={[testRow]} onRandomSelect={onRandomSelect} />);
+    renderView({ rows: [testRow], onRandomSelect });
     await user.click(screen.getByRole("button", { name: /Random/ }));
 
     expect(onRandomSelect).toHaveBeenCalledWith(testRow);
   });
 
   it('shows "Coming soon" when a row has no activities', () => {
-    render(<SyllabusView rows={[row({ activities: [] })]} />);
+    renderView({ rows: [row({ activities: [] })] });
     expect(screen.getByText("Coming soon")).toBeInTheDocument();
   });
 
   it("renders a clearly-labeled empty state, not an error, for a grade with zero rows", () => {
-    render(<SyllabusView rows={[]} />);
+    renderView({ rows: [] });
     expect(screen.getByText("No competencies defined for this grade yet.")).toBeInTheDocument();
   });
 
   it('omits the status icon and shows "Reference" for a reference-only row (FR-013)', () => {
-    const { container } = render(
-      <SyllabusView rows={[row({ statusLabel: "Reference", statusIcon: null })]} />,
-    );
+    const { container } = renderView({ rows: [row({ statusLabel: "Reference", statusIcon: null })] });
     expect(container.querySelector(".syllabus-entry-status-icon")).toBeNull();
     expect(screen.getByText("Reference")).toBeInTheDocument();
   });
 
   it("shows the passedTotal subtitle only when provided", () => {
-    const { rerender } = render(<SyllabusView rows={[row()]} />);
+    const { rerender } = render(
+      <MemoryRouter initialEntries={["/en/subjects/mathematics"]}>
+        <Routes>
+          <Route
+            path="/:lang/*"
+            element={<SyllabusView rows={[row()]} lang="en" subjectId="mathematics" />}
+          />
+        </Routes>
+      </MemoryRouter>,
+    );
     expect(screen.queryByText(/passed/)).not.toBeInTheDocument();
 
-    rerender(<SyllabusView rows={[row()]} passedTotal={{ passed: 1, total: 2 }} />);
+    rerender(
+      <MemoryRouter initialEntries={["/en/subjects/mathematics"]}>
+        <Routes>
+          <Route
+            path="/:lang/*"
+            element={
+              <SyllabusView
+                rows={[row()]}
+                lang="en"
+                subjectId="mathematics"
+                passedTotal={{ passed: 1, total: 2 }}
+              />
+            }
+          />
+        </Routes>
+      </MemoryRouter>,
+    );
     expect(screen.getByText("1 of 2 passed")).toBeInTheDocument();
+  });
+
+  // someimprovements.md (#8b): a row's title is now a link to its own crawlable page.
+  it("links each row's title to its own /subjects/:id/:slug.html page", () => {
+    renderView({ rows: [row({ id: "count-to-1000", label: "Count to 1000" })] }, "en");
+    const link = screen.getByRole("link", { name: /Count to 1000/ });
+    expect(link).toHaveAttribute("href", "/en/subjects/mathematics/count-to-1000.html");
+  });
+
+  it("uses the row's dotted id's last segment as the link slug for a tracked-competency row", () => {
+    renderView({ rows: [row({ id: "math.number-sense.skip-counting", label: "Skip counting" })] }, "en");
+    const link = screen.getByRole("link", { name: /Skip counting/ });
+    expect(link).toHaveAttribute("href", "/en/subjects/mathematics/skip-counting.html");
   });
 
   describe("French localization (028-french-localization)", () => {
@@ -153,6 +194,12 @@ describe("SyllabusView", () => {
       expect(screen.getByText("1 sur 2 réussies")).toBeInTheDocument();
       await user.click(screen.getByRole("button", { name: /Aléatoire/ }));
       expect(onRandomSelect).toHaveBeenCalledWith(testRow);
+    });
+
+    it("links each row's title to its /fr/... page in French", () => {
+      renderView({ rows: [row({ id: "count-to-1000", label: "Compter jusqu'à 1000" })] }, "fr");
+      const link = screen.getByRole("link", { name: /Compter jusqu'à 1000/ });
+      expect(link).toHaveAttribute("href", "/fr/subjects/mathematics/count-to-1000.html");
     });
   });
 });
