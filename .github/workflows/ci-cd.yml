@@ -89,7 +89,7 @@ jobs:
         with:
           repository: learncoreskills/specs
           path: specs
-          token: ${{ secrets.DISTRIB_DEPLOY_TOKEN }}
+          token: ${{ secrets.READ_TOKEN }}
 
       - uses: actions/setup-node@v4
         with:
