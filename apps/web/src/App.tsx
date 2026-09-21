@@ -2,7 +2,6 @@ import { BrowserRouter, Navigate, Route, Routes, useParams } from "react-router-
 
 import "./App.css";
 import "./components/nav/AppNav.css";
-import "./components/nav/SwitchPanels.css";
 import { BuildInfo } from "./components/BuildInfo.js";
 import { BlogIndex } from "./components/docs/BlogIndex.js";
 import { BlogPostPage } from "./components/docs/BlogPostPage.js";
@@ -10,11 +9,12 @@ import { DocPage } from "./components/docs/DocPage.js";
 import { DocsIndex } from "./components/docs/DocsIndex.js";
 import { DocsLayout } from "./components/docs/DocsLayout.js";
 import { AppNav } from "./components/nav/AppNav.js";
-import { SwitchPanels } from "./components/nav/SwitchPanels.js";
 import { useLanguagePreference } from "./components/nav/useLanguagePreference.js";
 import { ParentArea } from "./components/parent/ParentArea.js";
 import { SubjectPracticePage } from "./components/SubjectPracticePage.js";
 import { SubjectsList } from "./components/SubjectsList.js";
+import { SwitchKidCard } from "./components/SwitchKidCard.js";
+import { SwitchLanguageCard } from "./components/SwitchLanguageCard.js";
 import { ProfilesProvider, useProfiles } from "./hooks/useProfiles.js";
 
 /** 022-home-subjects-navigation: add-child + subjects list — the activity picker and practice
@@ -26,10 +26,18 @@ import { ProfilesProvider, useProfiles } from "./hooks/useProfiles.js";
  *  covers the "no child active yet" case itself (its own empty-state heading), so no separate
  *  conditional component is needed for that case anymore. */
 function HomePage() {
-  const { activeChildId } = useProfiles();
+  const { children, activeChildId, createProfile, switchProfile } = useProfiles();
+  const { language, setLanguage } = useLanguagePreference();
 
   return (
     <main className="app-shell">
+      <SwitchKidCard
+        profiles={children}
+        activeChildId={activeChildId}
+        onCreate={createProfile}
+        onSwitch={switchProfile}
+      />
+      <SwitchLanguageCard language={language} setLanguage={setLanguage} />
       {activeChildId !== null && <SubjectsList />}
       <BuildInfo />
     </main>
@@ -94,20 +102,9 @@ function LanguageRoutes() {
  *  027-seo-optimization: every page route now lives under `/:lang` (FR-010), with every
  *  pre-existing bare path redirecting to its "en" equivalent (FR-012) so old links keep working. */
 function AppShell() {
-  const { children, activeChildId, createProfile, switchProfile } = useProfiles();
-  const { language, setLanguage } = useLanguagePreference();
-
   return (
     <BrowserRouter>
       <AppNav />
-      <SwitchPanels
-        profiles={children}
-        activeChildId={activeChildId}
-        onSwitchKid={switchProfile}
-        onCreateKid={createProfile}
-        language={language}
-        setLanguage={setLanguage}
-      />
       <Routes>
         <Route path="/:lang/*" element={<LanguageRoutes />} />
         <Route path="/" element={<Navigate to="/en/" replace />} />

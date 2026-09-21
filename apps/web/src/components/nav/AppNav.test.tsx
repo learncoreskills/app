@@ -42,36 +42,38 @@ describe("AppNav current-page indicator", () => {
     expect(screen.getByText("Home", { selector: ".app-nav-current-page" })).toBeInTheDocument();
   });
 
-  it("shows the subject label at /subjects/:id", () => {
+  it("shows the subject label at /subjects/:id, prefixed with Home | (someimprovements.md #4)", () => {
     renderAt("/subjects/mathematics");
     expect(
-      screen.getByText("Mathematics", { selector: ".app-nav-current-page" }),
+      screen.getByText("Home | Mathematics", { selector: ".app-nav-current-page" }),
     ).toBeInTheDocument();
   });
 
   it("shows the fallback skills-framework label for a non-Mathematics subject (025-subject-syllabus-pages)", () => {
     renderAt("/subjects/science");
     expect(
-      screen.getByText("Science", { selector: ".app-nav-current-page" }),
+      screen.getByText("Home | Science", { selector: ".app-nav-current-page" }),
     ).toBeInTheDocument();
   });
 
-  it('shows "Documentation" at /docs and /docs/:id', () => {
+  it('shows "Home | Documentation" at /docs and /docs/:id', () => {
     renderAt("/docs");
     expect(
-      screen.getByText("Documentation", { selector: ".app-nav-current-page" }),
+      screen.getByText("Home | Documentation", { selector: ".app-nav-current-page" }),
     ).toBeInTheDocument();
   });
 
-  it('shows "Blog" at /blog and /blog/:id', () => {
+  it('shows "Home | Blog" at /blog and /blog/:id', () => {
     renderAt("/blog");
-    expect(screen.getByText("Blog", { selector: ".app-nav-current-page" })).toBeInTheDocument();
+    expect(
+      screen.getByText("Home | Blog", { selector: ".app-nav-current-page" }),
+    ).toBeInTheDocument();
   });
 
-  it('shows "Parent Area" at /parent', () => {
+  it('shows "Home | Parent Area" at /parent', () => {
     renderAt("/parent");
     expect(
-      screen.getByText("Parent Area", { selector: ".app-nav-current-page" }),
+      screen.getByText("Home | Parent Area", { selector: ".app-nav-current-page" }),
     ).toBeInTheDocument();
   });
 });
@@ -170,11 +172,13 @@ describe("French localization (028-french-localization)", () => {
     expect(screen.getByText("Accueil", { selector: ".app-nav-current-page" })).toBeInTheDocument();
 
     renderAtLang("fr", "/docs");
-    expect(screen.getByText("Docs", { selector: ".app-nav-current-page" })).toBeInTheDocument();
+    expect(
+      screen.getByText("Accueil | Docs", { selector: ".app-nav-current-page" }),
+    ).toBeInTheDocument();
 
     renderAtLang("fr", "/parent");
     expect(
-      screen.getByText("Espace parent", { selector: ".app-nav-current-page" }),
+      screen.getByText("Accueil | Espace parent", { selector: ".app-nav-current-page" }),
     ).toBeInTheDocument();
   });
 
@@ -231,7 +235,9 @@ describe("English/French round trip (028-french-localization, US2 FR-002/FR-007)
       </MemoryRouter>,
     );
 
-    expect(screen.getByText("Docs", { selector: ".app-nav-current-page" })).toBeInTheDocument();
+    expect(
+      screen.getByText("Accueil | Docs", { selector: ".app-nav-current-page" }),
+    ).toBeInTheDocument();
     expect(screen.getByText("Anglais")).toBeInTheDocument();
 
     act(() => {
@@ -239,7 +245,7 @@ describe("English/French round trip (028-french-localization, US2 FR-002/FR-007)
     });
 
     expect(
-      screen.getByText("Documentation", { selector: ".app-nav-current-page" }),
+      screen.getByText("Home | Documentation", { selector: ".app-nav-current-page" }),
     ).toBeInTheDocument();
     expect(screen.getByText("English")).toBeInTheDocument();
     expect(screen.queryByText("Anglais")).not.toBeInTheDocument();

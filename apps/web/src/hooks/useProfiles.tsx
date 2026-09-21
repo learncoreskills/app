@@ -17,7 +17,7 @@ export interface UseProfilesResult {
 
 /** Backing implementation for the provider below — do not call this directly from a component;
  *  every consumer must share the single instance ProfilesProvider creates, or a write made
- *  through one component's copy (e.g. adding a child in SwitchPanels) silently fails to reach
+ *  through one component's copy (e.g. adding a child in SwitchKidCard) silently fails to reach
  *  another's (e.g. AppNav's child-name display, or HomePage's subjects list) since each `useState`
  *  call would otherwise own an independent copy of the same localStorage-backed state. */
 function useProfilesState(): UseProfilesResult {
@@ -49,7 +49,7 @@ function useProfilesState(): UseProfilesResult {
 
 const ProfilesContext = createContext<UseProfilesResult | null>(null);
 
-/** Mounted once, above AppNav/SwitchPanels/the Routes, so every consumer of `useProfiles()`
+/** Mounted once, above AppNav/the Routes, so every consumer of `useProfiles()`
  *  reads and writes the same child-profile state instead of each holding its own out-of-sync copy. */
 export function ProfilesProvider({ children }: { children: ReactNode }) {
   const value = useProfilesState();

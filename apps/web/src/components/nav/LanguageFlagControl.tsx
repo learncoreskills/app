@@ -1,4 +1,5 @@
 import type { Language } from "@learncoreskills/preferences";
+import type { JSX } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 
 import { useTranslation } from "../../i18n/useTranslation.js";
@@ -9,9 +10,35 @@ export interface LanguageFlagControlProps {
   setLanguage: (language: Language) => void;
 }
 
-const LANGUAGES: { code: Language; flag: string; labelKey: PlainStringKey }[] = [
-  { code: "en", flag: "🇬🇧", labelKey: "languageFlagControl.english" },
-  { code: "fr", flag: "🇫🇷", labelKey: "languageFlagControl.french" },
+/** someimprovements.md #3: emoji regional-indicator flags (🇬🇧/🇫🇷) fall back to plain text
+ *  ("GB"/"FR") on Windows, which ships no default emoji font with flag glyphs — Twemoji-style
+ *  images would need a network fetch or bundled asset, so these are drawn as tiny inline SVGs
+ *  instead, which render identically on every OS. */
+export function FlagGB(): JSX.Element {
+  return (
+    <svg viewBox="0 0 60 30" width="20" height="14" role="presentation">
+      <rect width="60" height="30" fill="#00247d" />
+      <path d="M0,0 60,30M60,0 0,30" stroke="#fff" strokeWidth="6" />
+      <path d="M0,0 60,30M60,0 0,30" stroke="#cf142b" strokeWidth="2" />
+      <path d="M30,0 30,30M0,15 60,15" stroke="#fff" strokeWidth="10" />
+      <path d="M30,0 30,30M0,15 60,15" stroke="#cf142b" strokeWidth="6" />
+    </svg>
+  );
+}
+
+export function FlagFR(): JSX.Element {
+  return (
+    <svg viewBox="0 0 3 2" width="20" height="14" role="presentation">
+      <rect width="1" height="2" x="0" fill="#0055a4" />
+      <rect width="1" height="2" x="1" fill="#fff" />
+      <rect width="1" height="2" x="2" fill="#ef4135" />
+    </svg>
+  );
+}
+
+const LANGUAGES: { code: Language; Flag: () => JSX.Element; labelKey: PlainStringKey }[] = [
+  { code: "en", Flag: FlagGB, labelKey: "languageFlagControl.english" },
+  { code: "fr", Flag: FlagFR, labelKey: "languageFlagControl.french" },
 ];
 
 /** 027-seo-optimization (FR-013, contracts/language-routing.contract.md §2): the equivalent path
@@ -44,7 +71,7 @@ export function LanguageFlagControl({ language, setLanguage }: LanguageFlagContr
 
   return (
     <div className="language-flag-control" role="group" aria-label={t("languageFlagControl.ariaLabel")}>
-      {LANGUAGES.map(({ code, flag, labelKey }) => (
+      {LANGUAGES.map(({ code, Flag, labelKey }) => (
         <button
           key={code}
           type="button"
@@ -52,7 +79,10 @@ export function LanguageFlagControl({ language, setLanguage }: LanguageFlagContr
           aria-pressed={code === language}
           onClick={() => switchTo(code)}
         >
-          <span aria-hidden="true">{flag}</span> {t(labelKey)}
+          <span className="language-flag-icon" aria-hidden="true">
+            <Flag />
+          </span>{" "}
+          {t(labelKey)}
         </button>
       ))}
     </div>

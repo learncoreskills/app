@@ -89,6 +89,26 @@
   transition: background-color 0.2s;
 }
 
+/* someimprovements.md #5: .app-nav-child and .app-nav-language are links (to the
+   SwitchKidCard/SwitchLanguageCard on Home) rather than plain display text, so they need the
+   anchor defaults reset and a hover cue that says "clickable". */
+.app-nav-child,
+.app-nav-language {
+  text-decoration: none;
+  color: inherit;
+  border-radius: 0.4rem;
+  padding: 0.15rem 0.35rem;
+  margin: -0.15rem -0.35rem;
+  transition: background-color 0.2s;
+}
+
+.app-nav-child:hover,
+.app-nav-child:focus-visible,
+.app-nav-language:hover,
+.app-nav-language:focus-visible {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
 .app-nav-child {
   display: flex;
   align-items: center;
@@ -128,12 +148,24 @@
 }
 
 .language-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   border: 2px solid transparent;
   background: transparent;
   border-radius: 999px;
   padding: 0.3rem 0.6rem;
   cursor: pointer;
   font-size: 0.9rem;
+}
+
+/* someimprovements.md #3: SVG flag icon replacing the emoji, which rendered as plain "FR"/"GB"
+   text on Windows (no bundled flag glyphs in its default emoji font). */
+.language-flag-icon {
+  display: inline-flex;
+  border-radius: 2px;
+  overflow: hidden;
+  line-height: 0;
 }
 
 .language-flag.is-selected {

@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import { LanguageFlagControl, type LanguageFlagControlProps } from "./LanguageFlagControl.js";
 
 /** `LanguageFlagControl` calls `useNavigate`/`useLocation`/`useParams`/`useTranslation()`, all of
- *  which need router context, matching how it's actually mounted (SwitchLanguageCard, SwitchPanels). */
+ *  which need router context, matching how it's actually mounted (SwitchLanguageCard). */
 function renderControl(props: LanguageFlagControlProps, initialPath = "/en/") {
   return render(
     <MemoryRouter initialEntries={[initialPath]}>

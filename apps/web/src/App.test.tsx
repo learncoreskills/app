@@ -26,10 +26,8 @@ async function openActivityList(user: ReturnType<typeof userEvent.setup>): Promi
 
 describe("App", () => {
   it("prompts for a first child profile when none exist, with no payment prompt", async () => {
-    const user = userEvent.setup();
     render(<App />);
-    // Open the switch kid panel to find the form
-    await user.click(screen.getByRole("button", { name: "Switch child" }));
+    // SwitchKidCard is always visible inline on the home page (menu-restructure amendment).
     expect(screen.getByLabelText("Child's name")).toBeInTheDocument();
     expect(screen.queryByText(/pay|upgrade|subscri|premium|\$/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Tier/)).not.toBeInTheDocument();
@@ -48,23 +46,22 @@ describe("App", () => {
 
     await user.click(screen.getByRole("button", { name: "Toggle menu" }));
     await user.click(screen.getByRole("link", { name: "Parent Area" }));
-    expect(screen.getByText("Parent Area", { selector: ".app-nav-current-page" })).toBeInTheDocument();
+    expect(
+      screen.getByText("Home | Parent Area", { selector: ".app-nav-current-page" }),
+    ).toBeInTheDocument();
 
     // Return to "/" so BrowserRouter's shared history doesn't leak into later tests in this file.
     await user.click(screen.getByRole("button", { name: "Toggle menu" }));
     await user.click(screen.getByRole("link", { name: "Home" }));
-    // After going back to home, the switch kid panel button should be visible
-    expect(screen.getByRole("button", { name: "Switch child" })).toBeInTheDocument();
+    // After going back to home, the (always-visible) switch-kid form should be visible again
+    expect(screen.getByLabelText("Child's name")).toBeInTheDocument();
   });
 
   it("runs a full session end to end and marks the competency Passed on the Syllabus (024-syllabus-competency-score)", async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    // Open the switch kid panel to create a child
-    await user.click(screen.getByRole("button", { name: "Switch child" }));
-    // Wait for the panel to open
-    await waitFor(() => expect(screen.getByRole("heading", { name: /Add your first child|Switch kid/ })).toBeInTheDocument());
+    // SwitchKidCard is always visible inline on the home page.
     await user.type(screen.getByLabelText("Child's name"), "Alex");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
@@ -132,7 +129,6 @@ describe("App", () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole("button", { name: "Switch child" }));
     await user.type(screen.getByLabelText("Child's name"), "Alex");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
@@ -199,34 +195,22 @@ describe("App", () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole("button", { name: "Switch child" }));
     await user.type(screen.getByLabelText("Child's name"), "Alex");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
-    // Wait for the panel to close
-    await waitFor(() =>
-      expect(screen.queryByRole("heading", { name: "Switch kid" })).not.toBeInTheDocument(),
-    );
+    // Wait for Alex to appear as the active child before adding Sam.
+    await waitFor(() => expect(screen.getByText("Alex")).toBeInTheDocument());
 
-    // 023-persistent-nav-menu (menu-restructure amendment, FR-006/FR-016): once a child is
-    // active, add/switch happens via the Switch Kid panel at the top, not inline
-    // as part of the Subjects area and not behind a menu popover.
-    await user.click(screen.getByRole("button", { name: "Switch child" }));
+    // 023-persistent-nav-menu (menu-restructure amendment, FR-006/FR-016): add/switch happens via
+    // the always-visible SwitchKidCard on the home page, not a menu popover.
     await user.type(screen.getByLabelText("Child's name"), "Sam");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
-    // Wait for the panel to close
-    await waitFor(() =>
-      expect(screen.queryByRole("heading", { name: "Switch kid" })).not.toBeInTheDocument(),
-    );
-
     // Alex is active (auto-activated first); switch to Sam and back — neither has practiced
     // anything, so neither shows any mastery tag (spec.md FR-011), in either direction.
-    await user.click(screen.getByRole("button", { name: "Switch child" }));
     await user.click(screen.getByRole("button", { name: "Switch to Sam" }));
     expect(screen.queryByText(/%|not enough attempts/i)).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Switch child" }));
     await user.click(screen.getByRole("button", { name: "Switch to Alex" }));
     expect(screen.queryByText(/%|not enough attempts/i)).not.toBeInTheDocument();
   });
@@ -237,7 +221,6 @@ describe("App", () => {
 
     expect(screen.queryByRole("link", { name: "Mathematics" })).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Switch child" }));
     await user.type(screen.getByLabelText("Child's name"), "Alex");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
@@ -277,7 +260,6 @@ describe("App", () => {
 
       expect(screen.getByRole("button", { name: "Toggle menu" })).toBeInTheDocument();
 
-      await user.click(screen.getByRole("button", { name: "Switch child" }));
       expect(screen.getByLabelText("Child's name")).toBeInTheDocument();
       await user.type(screen.getByLabelText("Child's name"), "Alex");
       await user.click(screen.getByRole("button", { name: "Add child" }));
@@ -291,7 +273,9 @@ describe("App", () => {
 
       await user.click(screen.getByRole("button", { name: "Toggle menu" }));
       await user.click(screen.getByRole("link", { name: "Parent Area" }));
-      expect(screen.getByText("Parent Area", { selector: ".app-nav-current-page" })).toBeInTheDocument();
+      expect(
+        screen.getByText("Home | Parent Area", { selector: ".app-nav-current-page" }),
+      ).toBeInTheDocument();
     });
   });
 });

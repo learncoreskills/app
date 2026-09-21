@@ -71,7 +71,7 @@ export type PlainStringKey =
   | "subjectsList.comingSoonHeading"
   | "subjectsList.comingSoonMessage"
   | "subjectsList.noSubjectsAvailable"
-  // SwitchKidCard / SwitchPanels (shared)
+  // SwitchKidCard
   | "switchKidCard.addFirstChildHeading"
   | "switchKidCard.switchKidHeading"
   | "switchKidCard.activeLabel"
@@ -100,10 +100,6 @@ export type PlainStringKey =
   | "appNav.ariaLabel"
   | "appNav.addOrChooseChild"
   | "appNav.toggleMenu"
-  // nav/SwitchPanels
-  | "switchPanels.switchChildTitle"
-  | "switchPanels.switchLanguageTitle"
-  | "switchPanels.closePanel"
   // nav/LanguageFlagControl
   | "languageFlagControl.ariaLabel"
   | "languageFlagControl.english"
@@ -250,10 +246,6 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "appNav.addOrChooseChild": "Add or choose a child",
     "appNav.toggleMenu": "Toggle menu",
     "appNav.languageAriaLabel": ({ languageLabel }) => `Language: ${languageLabel}`,
-
-    "switchPanels.switchChildTitle": "Switch child",
-    "switchPanels.switchLanguageTitle": "Switch language",
-    "switchPanels.closePanel": "Close panel",
 
     "languageFlagControl.ariaLabel": "Language preference",
     "languageFlagControl.english": "English",
@@ -413,10 +405,6 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "appNav.addOrChooseChild": "Ajouter ou choisir un enfant",
     "appNav.toggleMenu": "Ouvrir le menu",
     "appNav.languageAriaLabel": ({ languageLabel }) => `Langue : ${languageLabel}`,
-
-    "switchPanels.switchChildTitle": "Changer d'enfant",
-    "switchPanels.switchLanguageTitle": "Changer de langue",
-    "switchPanels.closePanel": "Fermer le panneau",
 
     "languageFlagControl.ariaLabel": "Préférence de langue",
     "languageFlagControl.english": "Anglais",

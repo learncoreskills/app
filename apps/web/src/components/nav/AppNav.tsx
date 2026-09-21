@@ -1,5 +1,6 @@
 import type { ChildProfile } from "@learncoreskills/profiles";
 import type { Language } from "@learncoreskills/preferences";
+import type { JSX } from "react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
@@ -7,15 +8,18 @@ import { useProfiles } from "../../hooks/useProfiles.js";
 import { subjectLabelFor } from "../../domain/curriculum/subjectSyllabus.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import { useLanguagePreference } from "./useLanguagePreference.js";
+import { FlagGB, FlagFR } from "./LanguageFlagControl.js";
 
 function formatGrade(grade: ChildProfile["currentGrade"], noGradeSetLabel: string): string {
   if (grade === null || grade === undefined) return noGradeSetLabel;
   return grade === "P" ? "P" : `G${grade}`;
 }
 
-const FLAGS: Record<Language, { flag: string; labelKey: "languageFlagControl.english" | "languageFlagControl.french" }> = {
-  en: { flag: "🇬🇧", labelKey: "languageFlagControl.english" },
-  fr: { flag: "🇫🇷", labelKey: "languageFlagControl.french" },
+// someimprovements.md #3: reuses LanguageFlagControl's SVG flags instead of emoji, which render
+// as plain "FR"/"GB" text on Windows.
+const FLAGS: Record<Language, { Flag: () => JSX.Element; labelKey: "languageFlagControl.english" | "languageFlagControl.french" }> = {
+  en: { Flag: FlagGB, labelKey: "languageFlagControl.english" },
+  fr: { Flag: FlagFR, labelKey: "languageFlagControl.french" },
 };
 
 /** Strips a leading `/en` or `/fr` segment, if present, so the page-kind checks below work the
@@ -27,21 +31,24 @@ function pathWithoutLangPrefix(pathname: string): string {
 }
 
 /** Derives the current-page label and visual skin from the route, so every page automatically
- *  stays correct without each page remembering to announce itself (research.md item 2). */
+ *  stays correct without each page remembering to announce itself (research.md item 2).
+ *  someimprovements.md #4: the Home page shows just "Home"; every other page shows
+ *  "Home | <Page>" so the label also works as a lightweight breadcrumb back to Home. */
 function useCurrentPage(): { label: string; skin: "playful" | "professional" } {
   const { pathname } = useLocation();
   const { t } = useTranslation();
   const path = pathWithoutLangPrefix(pathname);
+  const home = t("nav.home");
 
-  if (path === "/") return { label: t("nav.home"), skin: "playful" };
+  if (path === "/") return { label: home, skin: "playful" };
   if (path.startsWith("/subjects/")) {
     const subjectId = path.split("/")[2] ?? "";
-    return { label: subjectLabelFor(subjectId), skin: "playful" };
+    return { label: `${home} | ${subjectLabelFor(subjectId)}`, skin: "playful" };
   }
-  if (path.startsWith("/docs")) return { label: t("nav.documentation"), skin: "professional" };
-  if (path.startsWith("/blog")) return { label: t("nav.blog"), skin: "professional" };
-  if (path === "/parent") return { label: t("nav.parentArea"), skin: "professional" };
-  return { label: t("nav.home"), skin: "playful" };
+  if (path.startsWith("/docs")) return { label: `${home} | ${t("nav.documentation")}`, skin: "professional" };
+  if (path.startsWith("/blog")) return { label: `${home} | ${t("nav.blog")}`, skin: "professional" };
+  if (path === "/parent") return { label: `${home} | ${t("nav.parentArea")}`, skin: "professional" };
+  return { label: home, skin: "playful" };
 }
 
 /** 023-persistent-nav-menu: the single shared persistent menu shown on every page, replacing the
@@ -51,7 +58,10 @@ function useCurrentPage(): { label: string; skin: "playful" | "professional" } {
  *  active child/grade and the selected language's flag now render unconditionally on the menu bar
  *  itself (not inside the collapsible Menu body), and "Switch kid"/"Switch language" are links to
  *  the SwitchKidCard/SwitchLanguageCard on the home page instead of in-menu popovers — the full
- *  language flag list only appears on that Switch Language card. */
+ *  language flag list only appears on that Switch Language card.
+ *  someimprovements.md #5: the child/grade display and the language flag are themselves the click
+ *  targets (links to #switch-kid/#switch-language on Home) — no separate profile/language icon
+ *  buttons. This also retires the floating SwitchPanels triggers that used to duplicate them. */
 export function AppNav() {
   const { label, skin } = useCurrentPage();
   const { children, activeChildId } = useProfiles();
@@ -62,6 +72,7 @@ export function AppNav() {
   const activeChild = children.find((c) => c.id === activeChildId) ?? null;
   const selectedFlag = FLAGS[language];
   const selectedFlagLabel = t(selectedFlag.labelKey);
+  const SelectedFlag = selectedFlag.Flag;
 
   function handleMenuToggle() {
     setMenuOpen(!menuOpen);
@@ -73,7 +84,7 @@ export function AppNav() {
         <span className="app-nav-current-page">{label}</span>
 
         <div className="app-nav-status">
-          <div className="app-nav-child">
+          <Link to={`/${lang}/#switch-kid`} className="app-nav-child">
             {activeChild !== null ? (
               <>
                 <span className="app-nav-child-name">{activeChild.alias}</span>
@@ -84,14 +95,18 @@ export function AppNav() {
             ) : (
               <span className="app-nav-child-invite">{t("appNav.addOrChooseChild")}</span>
             )}
-          </div>
+          </Link>
 
-          <span
+          <Link
+            to={`/${lang}/#switch-language`}
             className="app-nav-language"
             aria-label={t("appNav.languageAriaLabel", { languageLabel: selectedFlagLabel })}
           >
-            <span aria-hidden="true">{selectedFlag.flag}</span> {selectedFlagLabel}
-          </span>
+            <span className="language-flag-icon" aria-hidden="true">
+              <SelectedFlag />
+            </span>{" "}
+            {selectedFlagLabel}
+          </Link>
         </div>
 
         <button
