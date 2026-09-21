@@ -21,3 +21,10 @@ export function ensureMathExercisesLoadedForPrerender(baseUrl: string): Promise<
   }
   return loadPromise;
 }
+
+/** Test-only: clears the cached fetch and the shared array between test cases/files, mirroring
+ *  content/index.ts's resetBlogPostsForTests. */
+export function resetMathExercisesForTests(): void {
+  loadPromise = undefined;
+  prerenderMathExercises.splice(0, prerenderMathExercises.length);
+}

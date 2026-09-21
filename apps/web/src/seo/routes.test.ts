@@ -1,18 +1,40 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { blogPosts, documentationEntries, ensureBlogPostsLoaded } from "../content/index.js";
+import { resetMathExercisesForTests } from "../content/prerenderMathExercises.js";
 import { allSubjects } from "../domain/curriculum/curriculum.js";
 import { skillsFrameworkDomains } from "../domain/curriculum/skillsFramework.js";
+import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
 import { allRoutes } from "./routes.js";
 
 const FIXTURE_POSTS = [
   { id: "post-a", date: "2026-09-14", title: "Post A", summary: "Summary A", contentUrl: "post-a.md" },
 ];
 
+const GRADE_TIERS: SkillsFrameworkTier[] = ["P", "G1", "G2", "G3", "G4", "G5"];
+
+/** Total syllabusEntry routes (someimprovements.md #8): one per skillsFrameworkSkillsByDomain
+ *  label, across every subject (tracked ids plus reference-only domains) and every grade tier —
+ *  same source syllabusEntryRoutes() itself reads, so this stays correct as content grows. */
+function expectedSyllabusEntryCount(): number {
+  const trackedIds = allSubjects.map((s) => s.id);
+  const referenceIds = skillsFrameworkDomains.map((d) => d.domainKey).filter((id) => !trackedIds.includes(id));
+  const allIds = [...trackedIds, ...referenceIds];
+  return allIds.reduce(
+    (sum, id) =>
+      sum + GRADE_TIERS.reduce((tierSum, tier) => tierSum + (skillsFrameworkSkillsByDomain[id]?.[tier]?.length ?? 0), 0),
+    0,
+  );
+}
+
 describe("allRoutes", () => {
   // 029-independent-deployment: blogRoutes() now reads blogPosts, which is populated by a runtime
   // fetch (content/index.ts). test-setup.ts's own global beforeEach calls resetBlogPostsForTests()
   // before this one runs, so every test here re-populates it against a stubbed fetch.
+  // someimprovements.md (#8): prerenderMathExercises stays empty in every test here (no test seeds
+  // it) — activityRoutes() only ever contributes routes when the prerender script itself calls
+  // ensureMathExercisesLoadedForPrerender, so it's reset (not fetched) to keep these tests isolated
+  // from and unaffected by that separate, dedicated test file's own seeding.
   beforeEach(async () => {
     vi.stubGlobal(
       "fetch",
@@ -23,6 +45,7 @@ describe("allRoutes", () => {
       })),
     );
     await ensureBlogPostsLoaded();
+    resetMathExercisesForTests();
   });
 
   afterEach(() => {
@@ -51,18 +74,28 @@ describe("allRoutes", () => {
     ]).size;
     const docCount = documentationEntries.length;
     const blogPostCount = blogPosts.length;
-    const expected = (1 + subjectCount + 1 + docCount + 1 + blogPostCount + 1) * 2;
+    // someimprovements.md (#8): syllabusEntry routes (every subject/grade's framework bullets) and
+    // activity routes (real Mathematics exercises — empty here, see this file's beforeEach) join
+    // the existing per-page counts.
+    const syllabusEntryCount = expectedSyllabusEntryCount();
+    const activityCount = 0;
+    const expected =
+      (1 + subjectCount + 1 + docCount + 1 + blogPostCount + 1) * 2 + (syllabusEntryCount + activityCount) * 2;
     expect(routes).toHaveLength(expected);
   });
 
-  it("produces exactly one legacyRedirect descriptor per distinct path except '/' (the SPA shell, not a legacy redirect)", () => {
+  it("produces exactly one legacyRedirect descriptor per distinct non-.html path except '/' (the SPA shell, not a legacy redirect)", () => {
     const routes = allRoutes();
+    // someimprovements.md (#8): a syllabusEntry/activity route's path already ends in `.html` and
+    // has no bare-path predecessor to redirect from (routes.ts's legacyRedirectRoutes excludes
+    // them) — this invariant now only covers the pre-existing directory-style paths.
     const canonicalPaths = new Set(
-      routes.filter((r) => r.kind !== "legacyRedirect").map((r) => r.path),
+      routes.filter((r) => r.kind !== "legacyRedirect" && !r.path.endsWith(".html")).map((r) => r.path),
     );
     const legacyRoutes = routes.filter((r) => r.kind === "legacyRedirect");
     expect(legacyRoutes).toHaveLength(canonicalPaths.size - 1);
     expect(legacyRoutes.some((r) => r.path === "/")).toBe(false);
+    expect(legacyRoutes.some((r) => r.path.endsWith(".html"))).toBe(false);
     const legacyPaths = legacyRoutes.map((r) => r.path);
     expect(new Set(legacyPaths).size).toBe(legacyPaths.length);
     for (const route of legacyRoutes) {

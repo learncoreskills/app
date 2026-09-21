@@ -3,7 +3,13 @@ import { describe, expect, it } from "vitest";
 import { mathematicsSubject } from "./curriculum.js";
 import { skillsFrameworkDomains } from "./skillsFramework.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "./skillsFrameworkSkills.js";
-import { buildReferenceSyllabusGrade, resolveSubjectPage, subjectLabelFor } from "./subjectSyllabus.js";
+import {
+  buildReferenceSyllabusGrade,
+  resolveSubjectPage,
+  slugify,
+  subjectLabelFor,
+  uniqueSlugFor,
+} from "./subjectSyllabus.js";
 
 const TIERS: SkillsFrameworkTier[] = ["P", "G1", "G2", "G3", "G4", "G5"];
 
@@ -72,10 +78,45 @@ describe("buildReferenceSyllabusGrade", () => {
     expect(buildReferenceSyllabusGrade("digital-literacy", "P")).toEqual([]);
   });
 
-  it("assigns positional ids of the form domainKey.tier.index", () => {
+  // someimprovements.md (#8): row ids are now human-readable slugs (this row's own URL segment,
+  // seo/routes.ts), not a numeric domainKey.tier.index — never persisted anywhere, so safe to
+  // change (see subjectSyllabus.ts's uniqueSlugFor/slugify doc comments).
+  it("assigns a human-readable slug of each row's own label as its id", () => {
+    const source = skillsFrameworkSkillsByDomain["science"]?.P ?? [];
     const rows = buildReferenceSyllabusGrade("science", "P");
+    const takenSlugs = new Set<string>();
     rows.forEach((row, index) => {
-      expect(row.id).toBe(`science.P.${index}`);
+      expect(row.id).toBe(uniqueSlugFor(source[index] as string, takenSlugs));
     });
+  });
+
+  it("disambiguates two rows sharing the same slugified label within one grade", () => {
+    const rows = buildReferenceSyllabusGrade("science", "P");
+    const ids = rows.map((row) => row.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe("slugify", () => {
+  it("lowercases, strips accents, and hyphenates non-alphanumeric runs", () => {
+    expect(slugify("Compte jusqu'à 1 000")).toBe("compte-jusqu-a-1-000");
+  });
+
+  it("trims leading/trailing hyphens", () => {
+    expect(slugify("  Hello, World!  ")).toBe("hello-world");
+  });
+});
+
+describe("uniqueSlugFor", () => {
+  it("returns the plain slug the first time a label is seen", () => {
+    const taken = new Set<string>();
+    expect(uniqueSlugFor("Count to 1000", taken)).toBe("count-to-1000");
+  });
+
+  it("appends a numeric suffix on a repeat", () => {
+    const taken = new Set<string>();
+    uniqueSlugFor("Count to 1000", taken);
+    expect(uniqueSlugFor("Count to 1000", taken)).toBe("count-to-1000-2");
+    expect(uniqueSlugFor("Count to 1000", taken)).toBe("count-to-1000-3");
   });
 });
