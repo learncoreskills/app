@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes, useParams } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 
 import "./App.css";
 import "./components/nav/AppNav.css";
@@ -20,24 +20,34 @@ import { ProfilesProvider, useProfiles } from "./hooks/useProfiles.js";
 /** 022-home-subjects-navigation: add-child + subjects list — the activity picker and practice
  *  session live on each subject's own route (SubjectPracticePage).
  *  023-persistent-nav-menu (menu-restructure amendment, FR-006/FR-010/FR-011a/FR-016):
- *  SwitchKidCard and SwitchLanguageCard now render here unconditionally, the same way
- *  SubjectsList does once a child is active — replacing both the old ProfileManager (child
- *  creation/switching) and the in-menu SwitchKidPanel/LanguageFlagControl popovers. SwitchKidCard
- *  covers the "no child active yet" case itself (its own empty-state heading), so no separate
- *  conditional component is needed for that case anymore. */
+ *  SwitchKidCard and SwitchLanguageCard render here, the same way SubjectsList does once a child
+ *  is active — replacing both the old ProfileManager (child creation/switching) and the in-menu
+ *  SwitchKidPanel/LanguageFlagControl popovers.
+ *  someimprovements.md #14: neither card is shown unconditionally anymore. SwitchKidCard shows
+ *  whenever no kid is active yet (its own empty-state heading covers that case) OR the user asked
+ *  for it via AppNav's "Switch kid" link (`#switch-kid` hash) — once a kid is active it otherwise
+ *  stays out of the way. SwitchLanguageCard only ever shows on request, via the "Switch language"
+ *  link's `#switch-language` hash, since a language is always considered "selected" (the URL always
+ *  has one). */
 function HomePage() {
   const { children, activeChildId, createProfile, switchProfile } = useProfiles();
-  const { language, setLanguage } = useLanguagePreference();
+  const { setLanguage } = useLanguagePreference();
+  const { hash } = useLocation();
+
+  const showKidCard = activeChildId === null || hash === "#switch-kid";
+  const showLanguageCard = hash === "#switch-language";
 
   return (
     <main className="app-shell">
-      <SwitchKidCard
-        profiles={children}
-        activeChildId={activeChildId}
-        onCreate={createProfile}
-        onSwitch={switchProfile}
-      />
-      <SwitchLanguageCard language={language} setLanguage={setLanguage} />
+      {showKidCard && (
+        <SwitchKidCard
+          profiles={children}
+          activeChildId={activeChildId}
+          onCreate={createProfile}
+          onSwitch={switchProfile}
+        />
+      )}
+      {showLanguageCard && <SwitchLanguageCard setLanguage={setLanguage} />}
       {activeChildId !== null && <SubjectsList />}
       <BuildInfo />
     </main>

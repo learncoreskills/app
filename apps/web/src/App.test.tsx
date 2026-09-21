@@ -41,13 +41,18 @@ describe("App", () => {
 
     await user.click(screen.getByRole("button", { name: "Toggle menu" }));
     await user.click(screen.getByRole("link", { name: "Parent Area" }));
+    // The breadcrumb's "Home" and current-page segment are each their own <Link> (clickable
+    // breadcrumb, someimprovements.md follow-up to #4), so the text is split across elements —
+    // match on the container's combined textContent instead of an exact getByText string.
     expect(
-      screen.getByText("Home | Parent Area", { selector: ".app-nav-current-page" }),
-    ).toBeInTheDocument();
+      document.querySelector(".app-nav-current-page")?.textContent,
+    ).toBe("Home | Parent Area");
 
     // Return to "/" so BrowserRouter's shared history doesn't leak into later tests in this file.
+    // Now on /parent, the breadcrumb itself has its own "Home" link alongside the menu's, so pick
+    // the menu's one explicitly (it's last in DOM order, inside .app-nav-menu-panel).
     await user.click(screen.getByRole("button", { name: "Toggle menu" }));
-    await user.click(screen.getByRole("link", { name: "Home" }));
+    await user.click(screen.getAllByRole("link", { name: "Home" }).at(-1)!);
     // After going back to home, the (always-visible) switch-kid form should be visible again
     expect(screen.getByLabelText("Child's name")).toBeInTheDocument();
   });
@@ -201,8 +206,9 @@ describe("App", () => {
       expect(screen.getByText("Alex", { selector: ".app-nav-child-name" })).toBeInTheDocument(),
     );
 
-    // 023-persistent-nav-menu (menu-restructure amendment, FR-006/FR-016): add/switch happens via
-    // the always-visible SwitchKidCard on the home page, not a menu popover.
+    // someimprovements.md #14: once a kid is active, SwitchKidCard is hidden until the nav's
+    // "Switch kid" link is clicked (its #switch-kid hash) — reveal it again before adding Sam.
+    await user.click(screen.getByRole("link", { name: /Alex/ }));
     await user.type(screen.getByLabelText("Child's name"), "Sam");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
@@ -238,7 +244,9 @@ describe("App", () => {
     expect(screen.queryByLabelText("Child's name")).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Toggle menu" }));
-    await user.click(screen.getByRole("link", { name: "Home" }));
+    // Two "Home" links exist here (breadcrumb + menu) — pick the menu's one explicitly (last in
+    // DOM order, inside .app-nav-menu-panel).
+    await user.click(screen.getAllByRole("link", { name: "Home" }).at(-1)!);
     expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument();
   });
 
@@ -276,9 +284,10 @@ describe("App", () => {
 
       await user.click(screen.getByRole("button", { name: "Toggle menu" }));
       await user.click(screen.getByRole("link", { name: "Parent Area" }));
+      // See the other "Parent Area" test above: breadcrumb text is split across two <Link>s.
       expect(
-        screen.getByText("Home | Parent Area", { selector: ".app-nav-current-page" }),
-      ).toBeInTheDocument();
+        document.querySelector(".app-nav-current-page")?.textContent,
+      ).toBe("Home | Parent Area");
     });
   });
 });

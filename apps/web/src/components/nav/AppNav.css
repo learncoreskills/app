@@ -18,8 +18,46 @@
   padding: 0.75rem 1.25rem;
 }
 
+/* Logo, left of the current-page breadcrumb, linking back to Home on every page/skin. */
+.app-nav-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  border-radius: 0.4rem;
+  transition: background-color 0.2s;
+}
+
+.app-nav-logo:hover,
+.app-nav-logo:focus-visible {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.app-nav-logo img {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.4rem;
+}
+
 .app-nav-current-page {
   font-weight: 700;
+}
+
+/* someimprovements.md (follow-up to #4): both breadcrumb segments ("Home" and the current page)
+   are now real links; inherit the surrounding color/weight instead of the browser's default link
+   blue, and only hint clickability on hover/focus. */
+.app-nav-breadcrumb-home,
+.app-nav-breadcrumb-current {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+
+.app-nav-breadcrumb-home:hover,
+.app-nav-breadcrumb-home:focus-visible,
+.app-nav-breadcrumb-current:hover,
+.app-nav-breadcrumb-current:focus-visible {
+  text-decoration: underline;
 }
 
 .app-nav-menu-button {
@@ -210,16 +248,16 @@
 
 .app-nav--professional {
   background: var(--docs-color-surface, #ffffff);
-  border-bottom: 1px solid var(--docs-color-border, #e2e2df);
+  border-bottom: 1px solid var(--docs-color-border, #e3ddf0);
   font-family: var(--docs-font-ui, system-ui, sans-serif);
 }
 
 .app-nav--professional .app-nav-current-page {
-  color: var(--docs-color-accent, #2f5d8a);
+  color: var(--docs-color-accent, #5e35d8);
 }
 
 .app-nav--professional .app-nav-link {
-  color: var(--docs-color-accent, #2f5d8a);
+  color: var(--docs-color-accent, #5e35d8);
   text-decoration: none;
   font-weight: 600;
 }
@@ -233,7 +271,7 @@
 .app-nav--professional .app-nav-child-name,
 .app-nav--professional .app-nav-child-invite,
 .app-nav--professional .app-nav-language {
-  color: var(--docs-color-text, #2b2b2e);
+  color: var(--docs-color-text, #2b2632);
 }
 
 @media (max-width: 768px) {
@@ -266,6 +304,10 @@
   .app-nav-status {
     order: 2;
     width: 100%;
+  }
+
+  .app-nav-logo {
+    order: 0;
   }
 
   .app-nav-current-page {

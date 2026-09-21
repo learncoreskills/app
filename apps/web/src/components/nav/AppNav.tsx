@@ -7,7 +7,6 @@ import { Link, useLocation } from "react-router-dom";
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { subjectLabelFor } from "../../domain/curriculum/subjectSyllabus.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
-import { useLanguagePreference } from "./useLanguagePreference.js";
 import { FlagGB, FlagFR } from "./LanguageFlagControl.js";
 
 function formatGrade(grade: ChildProfile["currentGrade"], noGradeSetLabel: string): string {
@@ -30,25 +29,42 @@ function pathWithoutLangPrefix(pathname: string): string {
   return match ? (match[2] === "" ? "/" : match[2]!) : pathname;
 }
 
-/** Derives the current-page label and visual skin from the route, so every page automatically
+/** Derives the current-page breadcrumb and visual skin from the route, so every page automatically
  *  stays correct without each page remembering to announce itself (research.md item 2).
  *  someimprovements.md #4: the Home page shows just "Home"; every other page shows
- *  "Home | <Page>" so the label also works as a lightweight breadcrumb back to Home. */
-function useCurrentPage(): { label: string; skin: "playful" | "professional" } {
+ *  "Home | <Page>" so the label also works as a lightweight breadcrumb back to Home.
+ *  someimprovements.md (follow-up to #4): both "Home" and the trailing page segment are real
+ *  links (Home -> "/", the segment -> its own section root, e.g. "/docs" or
+ *  "/subjects/mathematics") so the whole breadcrumb is clickable, not just decorative text. */
+function useCurrentPage(): {
+  home: string;
+  current: { label: string; path: string } | null;
+  skin: "playful" | "professional";
+} {
   const { pathname } = useLocation();
   const { t } = useTranslation();
   const path = pathWithoutLangPrefix(pathname);
   const home = t("nav.home");
 
-  if (path === "/") return { label: home, skin: "playful" };
+  if (path === "/") return { home, current: null, skin: "playful" };
   if (path.startsWith("/subjects/")) {
     const subjectId = path.split("/")[2] ?? "";
-    return { label: `${home} | ${subjectLabelFor(subjectId)}`, skin: "playful" };
+    return {
+      home,
+      current: { label: subjectLabelFor(subjectId), path: `/subjects/${subjectId}` },
+      skin: "playful",
+    };
   }
-  if (path.startsWith("/docs")) return { label: `${home} | ${t("nav.documentation")}`, skin: "professional" };
-  if (path.startsWith("/blog")) return { label: `${home} | ${t("nav.blog")}`, skin: "professional" };
-  if (path === "/parent") return { label: `${home} | ${t("nav.parentArea")}`, skin: "professional" };
-  return { label: home, skin: "playful" };
+  if (path.startsWith("/docs")) {
+    return { home, current: { label: t("nav.documentation"), path: "/docs" }, skin: "professional" };
+  }
+  if (path.startsWith("/blog")) {
+    return { home, current: { label: t("nav.blog"), path: "/blog" }, skin: "professional" };
+  }
+  if (path === "/parent") {
+    return { home, current: { label: t("nav.parentArea"), path: "/parent" }, skin: "professional" };
+  }
+  return { home, current: null, skin: "playful" };
 }
 
 /** 023-persistent-nav-menu: the single shared persistent menu shown on every page, replacing the
@@ -61,16 +77,18 @@ function useCurrentPage(): { label: string; skin: "playful" | "professional" } {
  *  language flag list only appears on that Switch Language card.
  *  someimprovements.md #5: the child/grade display and the language flag are themselves the click
  *  targets (links to #switch-kid/#switch-language on Home) — no separate profile/language icon
- *  buttons. This also retires the floating SwitchPanels triggers that used to duplicate them. */
+ *  buttons. This also retires the floating SwitchPanels triggers that used to duplicate them.
+ *  someimprovements.md #15: the flag shown here follows `lang` (the URL's own `:lang` segment, via
+ *  useTranslation — URL-authoritative) instead of the stored language preference, so it can never
+ *  disagree with the language the page is actually rendering in. */
 export function AppNav() {
-  const { label, skin } = useCurrentPage();
+  const { home, current, skin } = useCurrentPage();
   const { children, activeChildId } = useProfiles();
-  const { language } = useLanguagePreference();
   const { lang, t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const activeChild = children.find((c) => c.id === activeChildId) ?? null;
-  const selectedFlag = FLAGS[language];
+  const selectedFlag = FLAGS[lang];
   const selectedFlagLabel = t(selectedFlag.labelKey);
   const SelectedFlag = selectedFlag.Flag;
 
@@ -81,7 +99,25 @@ export function AppNav() {
   return (
     <header className={`app-nav app-nav--${skin}`}>
       <nav className="app-nav-bar" aria-label={t("appNav.ariaLabel")}>
-        <span className="app-nav-current-page">{label}</span>
+        <Link to={`/${lang}/`} className="app-nav-logo" aria-label={home}>
+          <img src="/icon-192.png" alt="" width={32} height={32} />
+        </Link>
+
+        <span className="app-nav-current-page">
+          {current === null ? (
+            home
+          ) : (
+            <>
+              <Link to={`/${lang}/`} className="app-nav-breadcrumb-home">
+                {home}
+              </Link>
+              {" | "}
+              <Link to={`/${lang}${current.path}`} className="app-nav-breadcrumb-current">
+                {current.label}
+              </Link>
+            </>
+          )}
+        </span>
 
         <div className="app-nav-status">
           <Link to={`/${lang}/#switch-kid`} className="app-nav-child">

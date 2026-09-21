@@ -36,45 +36,56 @@ function renderAtLang(lang: "en" | "fr", path: string) {
   );
 }
 
+/** The breadcrumb text is now split across a `<Link>` ("Home"/"Accueil") and a plain text node
+ *  (the current page), so an exact-string getByText no longer matches (RTL's default text
+ *  matcher doesn't span element boundaries). This asserts on the combined textContent instead,
+ *  matching what someone reading the bar actually sees. Scoped to a container so it still works
+ *  when a test renders more than once (RTL doesn't auto-cleanup between renders in the same test,
+ *  only between separate `it()`s). */
+function getBreadcrumb(container: ParentNode = document): HTMLElement {
+  return container.querySelector(".app-nav-current-page") as HTMLElement;
+}
+
 describe("AppNav current-page indicator", () => {
   it('shows "Home" at /', () => {
     renderAt("/");
     expect(screen.getByText("Home", { selector: ".app-nav-current-page" })).toBeInTheDocument();
   });
 
-  it("shows the subject label at /subjects/:id, prefixed with Home | (someimprovements.md #4)", () => {
+  it("shows the subject label at /subjects/:id, prefixed with Home | (someimprovements.md #4), with both segments as links", () => {
     renderAt("/subjects/mathematics");
-    expect(
-      screen.getByText("Home | Mathematics", { selector: ".app-nav-current-page" }),
-    ).toBeInTheDocument();
+    expect(getBreadcrumb().textContent).toBe("Home | Mathematics");
+    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/en/");
+    expect(screen.getByRole("link", { name: "Mathematics" })).toHaveAttribute(
+      "href",
+      "/en/subjects/mathematics",
+    );
   });
 
   it("shows the fallback skills-framework label for a non-Mathematics subject (025-subject-syllabus-pages)", () => {
     renderAt("/subjects/science");
-    expect(
-      screen.getByText("Home | Science", { selector: ".app-nav-current-page" }),
-    ).toBeInTheDocument();
+    expect(getBreadcrumb().textContent).toBe("Home | Science");
   });
 
   it('shows "Home | Documentation" at /docs and /docs/:id', () => {
     renderAt("/docs");
-    expect(
-      screen.getByText("Home | Documentation", { selector: ".app-nav-current-page" }),
-    ).toBeInTheDocument();
+    expect(getBreadcrumb().textContent).toBe("Home | Documentation");
   });
 
   it('shows "Home | Blog" at /blog and /blog/:id', () => {
     renderAt("/blog");
-    expect(
-      screen.getByText("Home | Blog", { selector: ".app-nav-current-page" }),
-    ).toBeInTheDocument();
+    expect(getBreadcrumb().textContent).toBe("Home | Blog");
   });
 
   it('shows "Home | Parent Area" at /parent', () => {
     renderAt("/parent");
-    expect(
-      screen.getByText("Home | Parent Area", { selector: ".app-nav-current-page" }),
-    ).toBeInTheDocument();
+    expect(getBreadcrumb().textContent).toBe("Home | Parent Area");
+  });
+
+  it("does not render Home as a link when already on Home (nothing to click back to)", () => {
+    renderAt("/");
+    expect(getBreadcrumb().textContent).toBe("Home");
+    expect(screen.queryByRole("link", { name: "Home" })).not.toBeInTheDocument();
   });
 });
 
@@ -84,8 +95,14 @@ describe("AppNav links", () => {
     renderAt("/docs");
     await user.click(screen.getByRole("button", { name: "Toggle menu" }));
 
-    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/en/");
-    expect(screen.getByRole("link", { name: "Documentation" })).toHaveAttribute("href", "/en/docs");
+    // Two "Home" links exist at /docs: the breadcrumb and the menu link (both -> /en/).
+    const homeLinks = screen.getAllByRole("link", { name: "Home" });
+    expect(homeLinks.length).toBeGreaterThanOrEqual(2);
+    for (const homeLink of homeLinks) expect(homeLink).toHaveAttribute("href", "/en/");
+    // Two "Documentation" links exist too: the breadcrumb's current-page segment and the menu link.
+    const docsLinks = screen.getAllByRole("link", { name: "Documentation" });
+    expect(docsLinks.length).toBeGreaterThanOrEqual(2);
+    for (const docsLink of docsLinks) expect(docsLink).toHaveAttribute("href", "/en/docs");
     expect(screen.getByRole("link", { name: "Blog" })).toHaveAttribute("href", "/en/blog");
     expect(screen.getByRole("link", { name: "Parent Area" })).toHaveAttribute("href", "/en/parent");
   });
@@ -168,18 +185,14 @@ describe("AppNav language flag (menu-restructure amendment, FR-011/FR-011a)", ()
 
 describe("French localization (028-french-localization)", () => {
   it("renders every current-page label in French", () => {
-    renderAtLang("fr", "/");
-    expect(screen.getByText("Accueil", { selector: ".app-nav-current-page" })).toBeInTheDocument();
+    const { container: homeContainer } = renderAtLang("fr", "/");
+    expect(getBreadcrumb(homeContainer).textContent).toBe("Accueil");
 
-    renderAtLang("fr", "/docs");
-    expect(
-      screen.getByText("Accueil | Docs", { selector: ".app-nav-current-page" }),
-    ).toBeInTheDocument();
+    const { container: docsContainer } = renderAtLang("fr", "/docs");
+    expect(getBreadcrumb(docsContainer).textContent).toBe("Accueil | Docs");
 
-    renderAtLang("fr", "/parent");
-    expect(
-      screen.getByText("Accueil | Espace parent", { selector: ".app-nav-current-page" }),
-    ).toBeInTheDocument();
+    const { container: parentContainer } = renderAtLang("fr", "/parent");
+    expect(getBreadcrumb(parentContainer).textContent).toBe("Accueil | Espace parent");
   });
 
   it("renders the nav aria-label, toggle-menu button, and menu links in French", async () => {
@@ -189,8 +202,14 @@ describe("French localization (028-french-localization)", () => {
     expect(screen.getByRole("navigation", { name: "Navigation de l'application" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Ouvrir le menu" }));
 
-    expect(screen.getByRole("link", { name: "Accueil" })).toHaveAttribute("href", "/fr/");
-    expect(screen.getByRole("link", { name: "Docs" })).toHaveAttribute("href", "/fr/docs");
+    // Two "Accueil" links exist at /docs: the breadcrumb and the menu link (both -> /fr/).
+    const homeLinks = screen.getAllByRole("link", { name: "Accueil" });
+    expect(homeLinks.length).toBeGreaterThanOrEqual(2);
+    for (const homeLink of homeLinks) expect(homeLink).toHaveAttribute("href", "/fr/");
+    // Two "Docs" links exist too: the breadcrumb's current-page segment and the menu link.
+    const docsLinks = screen.getAllByRole("link", { name: "Docs" });
+    expect(docsLinks.length).toBeGreaterThanOrEqual(2);
+    for (const docsLink of docsLinks) expect(docsLink).toHaveAttribute("href", "/fr/docs");
     expect(screen.getByRole("link", { name: "Blogue" })).toHaveAttribute("href", "/fr/blog");
     expect(screen.getByRole("link", { name: "Espace parent" })).toHaveAttribute("href", "/fr/parent");
   });
@@ -204,11 +223,13 @@ describe("French localization (028-french-localization)", () => {
     expect(screen.getByText("Aucun niveau défini")).toBeInTheDocument();
   });
 
+  // someimprovements.md #15: the nav bar's flag now follows the URL's :lang segment (not the
+  // stored preference, which defaults to English), so /fr/ shows French selected.
   it("shows the selected language label and its aria-label in French", () => {
     renderAtLang("fr", "/");
 
-    expect(screen.getByText("Anglais")).toBeInTheDocument();
-    expect(screen.getByLabelText("Langue : Anglais")).toBeInTheDocument();
+    expect(screen.getByText("Français")).toBeInTheDocument();
+    expect(screen.getByLabelText("Langue : Français")).toBeInTheDocument();
   });
 });
 
@@ -235,19 +256,15 @@ describe("English/French round trip (028-french-localization, US2 FR-002/FR-007)
       </MemoryRouter>,
     );
 
-    expect(
-      screen.getByText("Accueil | Docs", { selector: ".app-nav-current-page" }),
-    ).toBeInTheDocument();
-    expect(screen.getByText("Anglais")).toBeInTheDocument();
+    expect(getBreadcrumb().textContent).toBe("Accueil | Docs");
+    expect(screen.getByText("Français")).toBeInTheDocument();
 
     act(() => {
       navigateTo("/en/docs");
     });
 
-    expect(
-      screen.getByText("Home | Documentation", { selector: ".app-nav-current-page" }),
-    ).toBeInTheDocument();
+    expect(getBreadcrumb().textContent).toBe("Home | Documentation");
     expect(screen.getByText("English")).toBeInTheDocument();
-    expect(screen.queryByText("Anglais")).not.toBeInTheDocument();
+    expect(screen.queryByText("Français")).not.toBeInTheDocument();
   });
 });

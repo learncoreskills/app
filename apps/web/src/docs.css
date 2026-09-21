@@ -1,6 +1,12 @@
 /*
   Professional/calm theme for the parent-/teacher-facing documentation & blog area (FR-007).
-  Deliberately distinct from App.css's playful child-facing look (SC-003).
+  Restrained rather than playful in execution, but shares brand identity (core color) with
+  App.css's child-facing look rather than an unrelated palette — same brand, two audiences
+  (SC-003; vision.md "Look & feel": "Same brand identity as the child-facing UI (shared
+  logo/name/core color) so both surfaces are recognizably one product, but restrained rather
+  than playful in execution"). someimprovements.md #12: the previous blue-gray accent
+  (#2f5d8a) read as an unrelated product; --docs-color-accent now derives from App.css's
+  --color-purple-dark so the two surfaces are recognizably one product.
 
   App.css sets `background`, `font-family`, and `color` on the global `body` element — those are
   inherited/cascading properties that would otherwise bleed into this area, so .docs-theme
@@ -9,13 +15,13 @@
 */
 
 .docs-theme {
-  --docs-color-bg: #f7f7f5;
+  --docs-color-bg: #f7f6fa;
   --docs-color-surface: #ffffff;
-  --docs-color-border: #e2e2df;
-  --docs-color-text: #2b2b2e;
-  --docs-color-text-muted: #5c5c62;
-  --docs-color-accent: #2f5d8a;
-  --docs-color-accent-soft: #eaf1f8;
+  --docs-color-border: #e3ddf0;
+  --docs-color-text: #2b2632;
+  --docs-color-text-muted: #675f78;
+  --docs-color-accent: #5e35d8;
+  --docs-color-accent-soft: #efe9fb;
   --docs-font: "Georgia", "Iowan Old Style", "Palatino Linotype", serif;
   --docs-font-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
 

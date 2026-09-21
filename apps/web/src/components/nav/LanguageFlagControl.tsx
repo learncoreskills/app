@@ -6,7 +6,6 @@ import { useTranslation } from "../../i18n/useTranslation.js";
 import type { PlainStringKey } from "../../i18n/strings.js";
 
 export interface LanguageFlagControlProps {
-  language: Language;
   setLanguage: (language: Language) => void;
 }
 
@@ -57,12 +56,17 @@ function pathWithLanguage(pathname: string, currentLang: string | undefined, nex
 /** Switches the language: navigates to the equivalent path under the new `:lang` segment (FR-013)
  *  and calls `setLanguage` to update the stored `localStorage` preference as a default-remembering
  *  convenience — the navigation is what actually changes rendered language, not the stored
- *  preference (research.md Decision 4). Does not translate any UI text itself. */
-export function LanguageFlagControl({ language, setLanguage }: LanguageFlagControlProps) {
+ *  preference (research.md Decision 4). Does not translate any UI text itself.
+ *  someimprovements.md #15: the URL's own `:lang` segment (not the `language` prop, which is only
+ *  the stored preference) decides which flag renders as "selected" here, so the flag stays in sync
+ *  with the URL even when it was reached by a direct/shared link or browser back/forward rather
+ *  than by clicking a flag. */
+export function LanguageFlagControl({ setLanguage }: LanguageFlagControlProps) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { lang } = useParams<{ lang: string }>();
   const { t } = useTranslation();
+  const currentLang: Language = lang === "fr" ? "fr" : "en";
 
   function switchTo(code: Language): void {
     navigate(pathWithLanguage(pathname, lang, code));
@@ -75,8 +79,8 @@ export function LanguageFlagControl({ language, setLanguage }: LanguageFlagContr
         <button
           key={code}
           type="button"
-          className={`language-flag${code === language ? " is-selected" : ""}`}
-          aria-pressed={code === language}
+          className={`language-flag${code === currentLang ? " is-selected" : ""}`}
+          aria-pressed={code === currentLang}
           onClick={() => switchTo(code)}
         >
           <span className="language-flag-icon" aria-hidden="true">
