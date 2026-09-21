@@ -72,15 +72,18 @@ describe("SubjectPracticePage", () => {
     createChildProfile(window.localStorage, "Alex");
     renderAt("/subjects/mathematics");
     expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
-    expect(screen.queryByText("Choose activities to practice")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Activity" })).not.toHaveClass("active");
+    expect(screen.queryByText("Activities for this subject are coming soon.")).not.toBeInTheDocument();
   });
 
-  it("shows the activity picker after switching to the Practice tab", async () => {
+  it("shows the grade-scoped activity buttons after switching to the Activity tab (someimprovements.md #7)", async () => {
     createChildProfile(window.localStorage, "Alex");
     const user = userEvent.setup();
     renderAt("/subjects/mathematics");
-    await user.click(screen.getByRole("button", { name: "Practice" }));
-    expect(screen.getByText("Choose activities to practice")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Activity" }));
+    // A new child with no school grade opens at the lowest available grade ("P") — Shape
+    // Recognition is a "P"-tier baseline module, so its button is visible immediately.
+    expect(screen.getByRole("button", { name: /Shape Recognition/ })).toBeInTheDocument();
   });
 
   describe("non-Mathematics reference subject pages (025-subject-syllabus-pages)", () => {
@@ -90,26 +93,23 @@ describe("SubjectPracticePage", () => {
       expect(screen.queryByText("home page")).not.toBeInTheDocument();
     });
 
-    it("shows a 'coming soon' placeholder on the Practice tab instead of the grade/activity picker (FR-009)", async () => {
+    it("shows a 'coming soon' placeholder on the Activity tab instead of the grade/activity picker (FR-009)", async () => {
       createChildProfile(window.localStorage, "Alex");
       const user = userEvent.setup();
       renderAt("/subjects/science");
-      await user.click(screen.getByRole("button", { name: "Practice" }));
-      expect(
-        screen.getByText("Practice activities for this subject are coming soon."),
-      ).toBeInTheDocument();
-      expect(screen.queryByText("Choose activities to practice")).not.toBeInTheDocument();
+      await user.click(screen.getByRole("button", { name: "Activity" }));
+      expect(screen.getByText("Activities for this subject are coming soon.")).toBeInTheDocument();
     });
 
-    it("Mathematics's Practice tab is unchanged (still renders the grade/activity picker)", async () => {
+    it("Mathematics's Activity tab is unchanged in kind (still renders real activity buttons)", async () => {
       createChildProfile(window.localStorage, "Alex");
       const user = userEvent.setup();
       renderAt("/subjects/mathematics");
-      await user.click(screen.getByRole("button", { name: "Practice" }));
+      await user.click(screen.getByRole("button", { name: "Activity" }));
       expect(
-        screen.queryByText("Practice activities for this subject are coming soon."),
+        screen.queryByText("Activities for this subject are coming soon."),
       ).not.toBeInTheDocument();
-      expect(screen.getByText("Choose activities to practice")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Shape Recognition/ })).toBeInTheDocument();
     });
 
     it("the Syllabus tab lists every item skillsFrameworkSkillsByDomain defines for the shown grade, with matching text and count (SC-002)", () => {
@@ -134,6 +134,24 @@ describe("SubjectPracticePage", () => {
 
       await user.click(screen.getByRole("button", { name: /Next grade/ }));
       expect(screen.getByRole("button", { name: /Previous grade/ })).toBeEnabled();
+    });
+  });
+
+  describe("shared grade selection (someimprovements.md #7)", () => {
+    it("keeps the same grade when switching between the Syllabus and Activity tabs", async () => {
+      createChildProfile(window.localStorage, "Alex");
+      const user = userEvent.setup();
+      renderAt("/subjects/mathematics");
+
+      // Starts at "P" (no school grade set) — advance to Grade 1 from the shared grade nav.
+      await user.click(screen.getByRole("button", { name: /Next grade/ }));
+      await user.click(screen.getByRole("button", { name: "Activity" }));
+      expect(screen.getByRole("button", { name: /Addition/ })).toBeInTheDocument();
+
+      await user.click(screen.getByRole("button", { name: "Syllabus" }));
+      expect(
+        screen.getByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" }),
+      ).toBeInTheDocument();
     });
   });
 
@@ -242,33 +260,35 @@ describe("SubjectPracticePage", () => {
   });
 
   describe("French localization (028-french-localization)", () => {
-    it("renders the Practice/Syllabus tab labels in French", () => {
+    it("renders the Syllabus/Activity tab labels in French", () => {
       createChildProfile(window.localStorage, "Alex");
       renderAtLang("fr", "mathematics");
 
       expect(screen.getByRole("button", { name: "Programme" })).toHaveClass("active");
-      expect(screen.getByRole("button", { name: "Pratique" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Activité" })).toBeInTheDocument();
     });
 
-    it("shows the activity picker's French chrome after switching to the Practice tab", async () => {
+    it("shows the (untranslated) activity buttons after switching to the Activity tab", async () => {
       createChildProfile(window.localStorage, "Alex");
       const user = userEvent.setup();
       renderAtLang("fr", "mathematics");
 
-      await user.click(screen.getByRole("button", { name: "Pratique" }));
+      await user.click(screen.getByRole("button", { name: "Activité" }));
 
-      expect(screen.getByText("Choisir des activités à pratiquer")).toBeInTheDocument();
+      // Exercise labels (exerciseRegistry.ts) are plain strings, not translated — same as the
+      // pre-existing Syllabus activity chips.
+      expect(screen.getByRole("button", { name: /Shape Recognition/ })).toBeInTheDocument();
     });
 
-    it("shows the French 'coming soon' placeholder for a reference-only subject's Practice tab", async () => {
+    it("shows the French 'coming soon' placeholder for a reference-only subject's Activity tab", async () => {
       createChildProfile(window.localStorage, "Alex");
       const user = userEvent.setup();
       renderAtLang("fr", "science");
 
-      await user.click(screen.getByRole("button", { name: "Pratique" }));
+      await user.click(screen.getByRole("button", { name: "Activité" }));
 
       expect(
-        screen.getByText("Les activités de pratique pour cette matière arrivent bientôt."),
+        screen.getByText("Les activités pour cette matière arrivent bientôt."),
       ).toBeInTheDocument();
     });
   });

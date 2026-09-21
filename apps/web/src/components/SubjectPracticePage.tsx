@@ -166,44 +166,46 @@ export function SubjectPracticePage() {
   return (
     <main className="app-shell">
       <section>
-        <div className="card grade-nav">
-          <button
-            type="button"
-            className="btn-ghost syllabus-nav-btn"
-            onClick={() => navigateGrade(-1)}
-            disabled={gradeIndex <= 0}
-          >
-            <span aria-hidden="true">◀</span> {t("syllabusView.previousGrade")}
-          </button>
-          <h2 className="card-title">
-            {screen.name === "tabs" ? skillsFrameworkTierLabels[GRADE_TIER[screen.grade]] : ""}
-          </h2>
-          <button
-            type="button"
-            className="btn-ghost syllabus-nav-btn"
-            onClick={() => navigateGrade(1)}
-            disabled={gradeIndex === -1 || gradeIndex >= AVAILABLE_GRADES.length - 1}
-          >
-            {t("syllabusView.nextGrade")} <span aria-hidden="true">▶</span>
-          </button>
-        </div>
+        {screen.name === "tabs" && (
+          <div className="card grade-nav">
+            <button
+              type="button"
+              className="btn-ghost syllabus-nav-btn"
+              onClick={() => navigateGrade(-1)}
+              disabled={gradeIndex <= 0}
+            >
+              <span aria-hidden="true">◀</span> {t("syllabusView.previousGrade")}
+            </button>
+            <h2 className="card-title">{skillsFrameworkTierLabels[GRADE_TIER[screen.grade]]}</h2>
+            <button
+              type="button"
+              className="btn-ghost syllabus-nav-btn"
+              onClick={() => navigateGrade(1)}
+              disabled={gradeIndex === -1 || gradeIndex >= AVAILABLE_GRADES.length - 1}
+            >
+              {t("syllabusView.nextGrade")} <span aria-hidden="true">▶</span>
+            </button>
+          </div>
+        )}
 
-        <div className="subject-practice-tabs">
-          <button
-            type="button"
-            className={screen.name === "tabs" && screen.tab === "syllabus" ? "active" : ""}
-            onClick={() => selectTab("syllabus")}
-          >
-            {t("subjectPage.syllabusTab")}
-          </button>
-          <button
-            type="button"
-            className={screen.name === "tabs" && screen.tab === "activity" ? "active" : ""}
-            onClick={() => selectTab("activity")}
-          >
-            {t("subjectPage.activityTab")}
-          </button>
-        </div>
+        {screen.name === "tabs" && (
+          <div className="subject-practice-tabs">
+            <button
+              type="button"
+              className={screen.tab === "syllabus" ? "active" : ""}
+              onClick={() => selectTab("syllabus")}
+            >
+              {t("subjectPage.syllabusTab")}
+            </button>
+            <button
+              type="button"
+              className={screen.tab === "activity" ? "active" : ""}
+              onClick={() => selectTab("activity")}
+            >
+              {t("subjectPage.activityTab")}
+            </button>
+          </div>
+        )}
 
         {screen.name === "tabs" && screen.tab === "activity" &&
           (hasAnyActivity ? (

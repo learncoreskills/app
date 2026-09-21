@@ -443,7 +443,21 @@ body {
   color: var(--color-ink-soft);
 }
 
-/* Subject page: Practice / Syllabus tabs (024-syllabus-competency-score) */
+/* Subject page: grade nav + Syllabus / Activity tabs (024-syllabus-competency-score;
+   someimprovements.md #7 moved grade selection above both tabs and renamed Practice to Activity) */
+
+.grade-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.grade-nav .card-title {
+  margin: 0;
+  justify-content: center;
+}
 
 .subject-practice-tabs {
   display: flex;
@@ -485,6 +499,27 @@ body {
   color: var(--color-ink-soft);
   text-align: center;
   padding: 1.5rem 0;
+}
+
+/* Activity tab (someimprovements.md #7/#11): one standalone-looking button per activity at the
+   selected grade, replacing GradePicker's checkbox list + "Start session" button. */
+
+.activity-button-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.75rem;
+}
+
+.activity-standalone-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 1.1rem 1rem;
+  text-align: center;
 }
 
 /* Syllabus view (024-syllabus-competency-score) */
