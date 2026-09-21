@@ -63,16 +63,16 @@ describe("buildMathematicsSyllabusGrade", () => {
     expect(result.rows[0]?.statusIcon).toBe("✓");
   });
 
-  it("computes passedTotal only over tracked rows, not Reference rows", () => {
+  it("computes passedTotal's total over every syllabus row in this grade, not only tracked rows (someimprovements.md #11)", () => {
     const a = competency({ id: "a", targetGrade: 1, frameworkSkillId: "mathematics.G1.0" });
     const signals = signalsFor("a", 1, 20, 18);
     const result = buildMathematicsSyllabusGrade(signals, [a], "G1", () => {});
-    expect(result.passedTotal).toEqual({ passed: 1, total: 1 });
+    expect(result.passedTotal).toEqual({ passed: 1, total: G1_SKILLS.length });
   });
 
-  it("returns passedTotal of 0/0 when no competency in this grade is tracked", () => {
+  it("returns passedTotal of 0/<syllabus entry count> when no competency in this grade is tracked", () => {
     const result = buildMathematicsSyllabusGrade([], [], "G2", () => {});
-    expect(result.passedTotal).toEqual({ passed: 0, total: 0 });
+    expect(result.passedTotal).toEqual({ passed: 0, total: G2_SKILLS.length });
   });
 
   it("returns an empty rows array for a tier with zero framework skills, no error", () => {

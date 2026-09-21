@@ -6,6 +6,7 @@ import { exercises } from "../domain/session/exerciseRegistry.js";
 import { useChildGrade } from "../hooks/useChildGrade.js";
 import { useMasterySignals } from "../hooks/useMasterySignals.js";
 import { useProfiles } from "../hooks/useProfiles.js";
+import { useSubjectLoadState } from "../hooks/useSubjectLoadState.js";
 import { useTranslation } from "../i18n/useTranslation.js";
 import type { PracticeSessionSelection } from "../domain/session/mixedSession.js";
 import type { ExerciseDefinition } from "../domain/session/exerciseRegistry.js";
@@ -108,6 +109,16 @@ export function SubjectPracticePage() {
   const { currentGrade: schoolGrade } = useChildGrade(activeChildId);
   const readMasterySignals = useMasterySignals();
   const { t, lang } = useTranslation();
+
+  // someimprovements.md (#9): `exercises`/`allCompetencies` (curriculum.ts) are empty until the
+  // mathematics subject module finishes its async load (029-independent-deployment's
+  // subjectLoader.ts) and are only kept in sync by mutation, not a live read — so without
+  // subscribing here, a page that mounts before that load resolves (the common case on a fresh
+  // load/deep link) renders once with an empty `exercises` and never re-renders once loading
+  // finishes, permanently stuck on the Activity tab's "coming soon" placeholder. Subscribing (and
+  // triggering the load, matching every other consumer of this hook) fixes that; the subjectId is
+  // the loader's own "math", not the route's "mathematics" domainKey.
+  useSubjectLoadState("math");
 
   const pageSource = resolveSubjectPage(subjectId ?? "");
   const AVAILABLE_GRADES = availableGradesFor(pageSource);

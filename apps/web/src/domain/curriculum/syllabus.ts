@@ -46,8 +46,14 @@ export function buildMathematicsSyllabusGrade(
   const skills = skillsFrameworkSkillsByDomain["mathematics"]?.[tier] ?? [];
   const takenSlugs = new Set<string>();
 
+  // someimprovements.md (#11): `total` counts every syllabus entry in this grade (each
+  // `skills` framework bullet — Reference rows included), not only the subset backed by a
+  // tracked Competency (activity coverage lags the full syllabus, so that undercounted total).
+  // `passed` still only ever credits a row with a real, tracked Passed status — a Reference row
+  // never contributes to either side of the ratio beyond swelling the denominator, since it has
+  // no status to pass (FR-013).
   let passed = 0;
-  let total = 0;
+  const total = skills.length;
   const rows: SyllabusRow[] = skills.map((label, index) => {
     const frameworkSkillId = `mathematics.${tier}.${index}`;
     const competency = trackedByFrameworkId.get(frameworkSkillId);
@@ -72,7 +78,6 @@ export function buildMathematicsSyllabusGrade(
     // human-readable — reserve its slug too so a later unbacked row in this grade can't collide
     // with it (both end up in the same /subjects/:id/:slug.html path space).
     takenSlugs.add(slugify(competency.id.split(".").pop() ?? competency.id));
-    total += 1;
     const passStatus: PassStatus = isPassed(signals, competency) ? "passed" : "not-yet";
     if (passStatus === "passed") passed += 1;
     const activities = activitiesForRow(competency.id, onSelectActivity);
