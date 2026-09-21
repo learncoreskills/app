@@ -34,14 +34,13 @@ jobs:
           path: app
 
       # learncoreskills/specs is a separate private repo, so the default GITHUB_TOKEN (scoped to
-      # only this repo) can't see it — actions/checkout would 404 resolving its default branch.
-      # Reusing DISTRIB_DEPLOY_TOKEN (a PAT that already reaches across repos, for the distrib
-      # push below) gives this checkout the cross-repo read access it needs.
+      # only this repo) can't see it — actions/checkout 404s resolving its default branch without
+      # cross-repo access. READ_TOKEN is a PAT scoped for read access to learncoreskills/specs.
       - uses: actions/checkout@v4
         with:
           repository: learncoreskills/specs
           path: specs
-          token: ${{ secrets.DISTRIB_DEPLOY_TOKEN }}
+          token: ${{ secrets.READ_TOKEN }}
 
       - uses: actions/setup-node@v4
         with:
@@ -83,8 +82,8 @@ jobs:
         with:
           path: app
 
-      # See the same checkout in the `quality` job above for why DISTRIB_DEPLOY_TOKEN is reused
-      # here as the cross-repo read token for the private learncoreskills/specs repo.
+      # See the same checkout in the `quality` job above for why READ_TOKEN is needed here for
+      # cross-repo read access to the private learncoreskills/specs repo.
       - uses: actions/checkout@v4
         with:
           repository: learncoreskills/specs
