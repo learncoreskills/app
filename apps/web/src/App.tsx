@@ -1,3 +1,4 @@
+import { getLanguagePreference, type Language } from "@learncoreskills/preferences";
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 
 import "./App.css";
@@ -111,35 +112,47 @@ function LanguageRoutes() {
   );
 }
 
+/** someimprovements.md #15: a bare/unprefixed path (no `:lang` segment yet) redirects to the
+ *  stored `localStorage` language preference rather than being hardcoded to "en" — otherwise a
+ *  visitor who already picked French keeps landing back on `/en/` every time they open a bare
+ *  link, which is exactly what looked like "the flag and the url prefix are not linked". Reads
+ *  the preference directly (not via `useLanguagePreference()`) since these redirects render
+ *  outside any language-aware context and only need the value once, synchronously. */
+function bareLanguagePrefix(): Language {
+  return getLanguagePreference(window.localStorage);
+}
+
 /** Renders the routes and the persistent chrome that reads/writes profile state — split out from
  *  App() so it can sit inside ProfilesProvider and share the one useProfiles() instance with
  *  every other consumer (AppNav, HomePage, SubjectPracticePage, ParentArea).
  *  027-seo-optimization: every page route now lives under `/:lang` (FR-010), with every
- *  pre-existing bare path redirecting to its "en" equivalent (FR-012) so old links keep working. */
+ *  pre-existing bare path redirecting to the preferred-language equivalent (FR-012, and
+ *  someimprovements.md #15) so old links keep working. */
 function AppShell() {
+  const lang = bareLanguagePrefix();
   return (
     <BrowserRouter>
       <AppNav />
       <Routes>
         <Route path="/:lang/*" element={<LanguageRoutes />} />
-        <Route path="/" element={<Navigate to="/en/" replace />} />
+        <Route path="/" element={<Navigate to={`/${lang}/`} replace />} />
         <Route path="/subjects/:subjectId" element={<BareRedirect prefix="/subjects" />} />
-        <Route path="/docs" element={<Navigate to="/en/docs" replace />} />
+        <Route path="/docs" element={<Navigate to={`/${lang}/docs`} replace />} />
         <Route path="/docs/:id" element={<BareRedirect prefix="/docs" />} />
-        <Route path="/blog" element={<Navigate to="/en/blog" replace />} />
+        <Route path="/blog" element={<Navigate to={`/${lang}/blog`} replace />} />
         <Route path="/blog/:id" element={<BareRedirect prefix="/blog" />} />
-        <Route path="/parent" element={<Navigate to="/en/parent" replace />} />
+        <Route path="/parent" element={<Navigate to={`/${lang}/parent`} replace />} />
       </Routes>
     </BrowserRouter>
   );
 }
 
 /** A bare legacy path with one dynamic segment (e.g. `/subjects/:subjectId`) redirects to its
- *  "en"-prefixed equivalent, preserving that segment (FR-012). */
+ *  preferred-language equivalent, preserving that segment (FR-012, someimprovements.md #15). */
 function BareRedirect({ prefix }: { prefix: string }) {
   const params = useParams();
   const segment = Object.values(params)[0] ?? "";
-  return <Navigate to={`/en${prefix}/${segment}`} replace />;
+  return <Navigate to={`/${bareLanguagePrefix()}${prefix}/${segment}`} replace />;
 }
 
 export function App() {

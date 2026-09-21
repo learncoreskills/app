@@ -34,7 +34,7 @@ export interface AdvancementReportProps {
  * explicit message instead of every area rendering a misleading 0%.
  */
 export function AdvancementReport({ childId }: AdvancementReportProps) {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const allMastery = useMastery(childId);
   // "math.addition.mental" is mentalAdditionCompetency's stable id (subjects/mathematics/src/
   // curriculum.ts) — referenced by its known string id rather than the competency object itself,
@@ -56,8 +56,8 @@ export function AdvancementReport({ childId }: AdvancementReportProps) {
   // stays scoped to that one competency) must show up whenever ANY competency has been attempted
   // — a child who has only practiced, say, subtraction still has real progress to show.
   const skillTableRows = useMemo(
-    () => deriveSkillTableRows(allCompetencies, allMastery ?? []),
-    [allMastery],
+    () => deriveSkillTableRows(allCompetencies, allMastery ?? [], lang),
+    [allMastery, lang],
   );
   const hasAnyProgress = skillTableRows.length > 0 || (mastery !== null && mastery.grades.some((grade) => grade.percentage !== "not-started"));
 

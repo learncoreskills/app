@@ -11,6 +11,7 @@ import { useTranslation } from "../i18n/useTranslation.js";
 import type { PracticeSessionSelection } from "../domain/session/mixedSession.js";
 import type { ExerciseDefinition } from "../domain/session/exerciseRegistry.js";
 import { skillsFrameworkSkillsByDomain, skillsFrameworkTierLabels } from "../domain/curriculum/skillsFrameworkSkills.js";
+import { resolveContent } from "../i18n/contentStrings.js";
 import {
   buildReferenceSyllabusGrade,
   GRADE_TIER,
@@ -62,6 +63,9 @@ function findGradeForItemSlug(
   itemSlug: string,
 ): Grade | undefined {
   for (const grade of availableGrades) {
+    // Only a row's slug matters here (for the `itemSlug` match below), not its displayed label —
+    // slugs are language-invariant (someimprovements.md #13's own translateFrameworkBullet
+    // comment), so this deliberately doesn't need `lang` and always builds with the "en" default.
     const rows =
       pageSource.kind === "tracked"
         ? buildMathematicsSyllabusGrade([], allCompetencies, GRADE_TIER[grade], () => {}).rows
@@ -192,11 +196,12 @@ export function SubjectPracticePage() {
         allCompetencies,
         GRADE_TIER[screen.grade],
         (exercise) => selectActivity(exercise, screen.grade),
+        lang,
       );
       rows = built.rows;
       passedTotal = built.passedTotal;
     } else if (pageSource.kind === "reference") {
-      rows = buildReferenceSyllabusGrade(pageSource.domain.domainKey, GRADE_TIER[screen.grade]);
+      rows = buildReferenceSyllabusGrade(pageSource.domain.domainKey, GRADE_TIER[screen.grade], lang);
     }
   }
 
@@ -221,7 +226,13 @@ export function SubjectPracticePage() {
             >
               <span aria-hidden="true">◀</span> {t("syllabusView.previousGrade")}
             </button>
-            <h2 className="card-title">{skillsFrameworkTierLabels[GRADE_TIER[screen.grade]]}</h2>
+            <h2 className="card-title">
+              {resolveContent(
+                `skillsFramework.tier.${GRADE_TIER[screen.grade]}`,
+                lang,
+                skillsFrameworkTierLabels[GRADE_TIER[screen.grade]],
+              )}
+            </h2>
             <button
               type="button"
               className="btn-ghost syllabus-nav-btn"

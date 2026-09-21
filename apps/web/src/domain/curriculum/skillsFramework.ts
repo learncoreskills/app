@@ -2,9 +2,10 @@ export interface SkillsFrameworkDomain {
   /** Stable key. "mathematics" is the one domain the whole-child radar ever computes a real value
    *  for (radar/wholeChildRadar.ts) — every other domain is a static, illustrative placeholder. */
   domainKey: string;
-  /** Translation key (Constitution Principle VII) — see curriculum.ts's MathematicsArea for why
-   *  `label` (not this) is what's actually rendered today. */
+  /** Translation key (Constitution Principle VII), resolved by `resolveContent()`
+   *  (i18n/contentStrings.ts, someimprovements.md #13). */
   nameKey: string;
+  /** English fallback, used when `nameKey` has no translation entry yet. */
   label: string;
 }
 

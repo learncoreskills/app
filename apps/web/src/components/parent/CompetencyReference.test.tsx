@@ -3,6 +3,7 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 
 import { skillsFrameworkDomains } from "../../domain/curriculum/skillsFramework.js";
+import { resolveContent } from "../../i18n/contentStrings.js";
 import { CompetencyReference } from "./CompetencyReference.js";
 
 function renderWithRouter() {
@@ -64,11 +65,14 @@ describe("CompetencyReference", () => {
       ).toBeInTheDocument();
     });
 
-    it("links to every subject's own /fr/subjects/:id page", () => {
+    // someimprovements.md #13: link text is now the *translated* domain name (previously always
+    // English `domain.label`, regardless of page language — the bug this test used to encode).
+    it("links to every subject's own /fr/subjects/:id page, with the translated subject name", () => {
       renderAtLang("fr");
 
       for (const domain of skillsFrameworkDomains) {
-        const link = screen.getByRole("link", { name: domain.label });
+        const translatedName = resolveContent(domain.nameKey, "fr", domain.label);
+        const link = screen.getByRole("link", { name: translatedName });
         expect(link).toHaveAttribute("href", `/fr/subjects/${domain.domainKey}`);
       }
     });

@@ -42,7 +42,7 @@ function useCurrentPage(): {
   skin: "playful" | "professional";
 } {
   const { pathname } = useLocation();
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const path = pathWithoutLangPrefix(pathname);
   const home = t("nav.home");
 
@@ -51,7 +51,7 @@ function useCurrentPage(): {
     const subjectId = path.split("/")[2] ?? "";
     return {
       home,
-      current: { label: subjectLabelFor(subjectId), path: `/subjects/${subjectId}` },
+      current: { label: subjectLabelFor(subjectId, lang), path: `/subjects/${subjectId}` },
       skin: "playful",
     };
   }

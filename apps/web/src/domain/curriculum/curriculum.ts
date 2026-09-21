@@ -16,7 +16,9 @@ export const mathematicsSubject: Subject = {
 /** 022-home-subjects-navigation: every subject offered on the home page's subjects list. */
 export const allSubjects: Subject[] = [mathematicsSubject];
 
-/** Hardcoded English display text, same pre-i18n convention as the rest of the app. */
+/** English fallback display text — `subjectLabelFor()` (subjectSyllabus.ts) resolves the actual
+ *  translated label via `mathematicsSubject.nameKey`/`resolveContent()`, falling back to this
+ *  value only if no translation entry exists yet (someimprovements.md #13). */
 export const subjectLabels: Record<string, string> = {
   mathematics: "Mathematics",
 };

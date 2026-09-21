@@ -42,7 +42,7 @@ export function SubjectsList() {
             <ul className="subject-list">
               <li key={mathDomain.domainKey}>
                 <Link to={`/${lang}/subjects/${mathDomain.domainKey}`} className="btn subject-link">
-                  {subjectLabelFor(mathDomain.domainKey)}
+                  {subjectLabelFor(mathDomain.domainKey, lang)}
                 </Link>
               </li>
             </ul>
@@ -62,7 +62,7 @@ export function SubjectsList() {
                 to={`/${lang}/subjects/${domain.domainKey}`}
                 className="btn subject-link disabled-subject"
               >
-                {subjectLabelFor(domain.domainKey)}
+                {subjectLabelFor(domain.domainKey, lang)}
               </Link>
             </li>
           ))}

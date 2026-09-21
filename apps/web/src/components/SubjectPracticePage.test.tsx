@@ -289,16 +289,17 @@ describe("SubjectPracticePage", () => {
       expect(screen.getByRole("button", { name: "Activité" })).toBeInTheDocument();
     });
 
-    it("shows the (untranslated) activity buttons after switching to the Activity tab", async () => {
+    // someimprovements.md #13: exercise labels are now translated via
+    // `activitiesForRow`/`resolveContent` (previously always English, the bug this test used to
+    // encode) — same as the pre-existing Syllabus activity chips.
+    it("shows the translated activity buttons after switching to the Activity tab", async () => {
       createChildProfile(window.localStorage, "Alex");
       const user = userEvent.setup();
       renderAtLang("fr", "mathematics");
 
       await user.click(screen.getByRole("button", { name: "Activité" }));
 
-      // Exercise labels (exerciseRegistry.ts) are plain strings, not translated — same as the
-      // pre-existing Syllabus activity chips.
-      expect(screen.getByRole("button", { name: /Shape Recognition/ })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Reconnaissance des formes/ })).toBeInTheDocument();
     });
 
     it("shows the French 'coming soon' placeholder for a reference-only subject's Activity tab", async () => {

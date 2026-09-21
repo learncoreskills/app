@@ -1,10 +1,17 @@
+import type { Language } from "@learncoreskills/preferences";
 import type { Competency } from "@learncoreskills/competency-model";
 import { computeGradeMastery } from "@learncoreskills/mastery-engine";
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
 import type { ExerciseDefinition } from "../session/exerciseRegistry.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "./skillsFrameworkSkills.js";
-import { activitiesForRow, slugify, uniqueSlugFor, type SyllabusRow } from "./subjectSyllabus.js";
+import {
+  activitiesForRow,
+  slugify,
+  translateFrameworkBullet,
+  uniqueSlugFor,
+  type SyllabusRow,
+} from "./subjectSyllabus.js";
 
 export type PassStatus = "passed" | "not-yet";
 
@@ -37,6 +44,7 @@ export function buildMathematicsSyllabusGrade(
   allCompetencies: Competency[],
   tier: SkillsFrameworkTier,
   onSelectActivity: (exercise: ExerciseDefinition) => void,
+  lang: Language = "en",
 ): { rows: SyllabusRow[]; passedTotal: { passed: number; total: number } } {
   const trackedByFrameworkId = new Map(
     allCompetencies
@@ -63,10 +71,10 @@ export function buildMathematicsSyllabusGrade(
       // ever used here, for the trackedByFrameworkId lookup, never as an activity-matching key for
       // an unbacked row (no exercise references it), so this is safe to swap.
       const id = uniqueSlugFor(label, takenSlugs);
-      const activities = activitiesForRow(id, onSelectActivity);
+      const activities = activitiesForRow(id, onSelectActivity, lang);
       return {
         id,
-        label,
+        label: translateFrameworkBullet(label, "mathematics", tier, lang),
         statusLabel: "Reference",
         statusIcon: null,
         activities,
@@ -80,10 +88,10 @@ export function buildMathematicsSyllabusGrade(
     takenSlugs.add(slugify(competency.id.split(".").pop() ?? competency.id));
     const passStatus: PassStatus = isPassed(signals, competency) ? "passed" : "not-yet";
     if (passStatus === "passed") passed += 1;
-    const activities = activitiesForRow(competency.id, onSelectActivity);
+    const activities = activitiesForRow(competency.id, onSelectActivity, lang);
     return {
       id: competency.id,
-      label,
+      label: translateFrameworkBullet(label, "mathematics", tier, lang),
       statusLabel: passStatus === "passed" ? "Passed" : "Not yet",
       statusIcon: passStatus === "passed" ? "✓" : "○",
       activities,

@@ -22,7 +22,7 @@ export function TopicMasteryTags({ childId }: TopicMasteryTagsProps) {
   const signals = readMasterySignals(childId);
   const { currentGrade: schoolGrade } = useChildGrade(childId);
   const schoolGradeFloor = schoolGrade === "P" || schoolGrade === null ? 1 : schoolGrade;
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
 
   const attemptedCompetencies = allCompetencies.filter((competency) =>
     signals.some((s) => s.competencyId === competency.id),
@@ -39,7 +39,7 @@ export function TopicMasteryTags({ childId }: TopicMasteryTagsProps) {
 
         return (
           <div className="topic-mastery-tag" key={competency.id}>
-            <span className="topic-mastery-tag-label">{skillLabelFor(competency.id)}</span>
+            <span className="topic-mastery-tag-label">{skillLabelFor(competency.id, lang)}</span>
             <span className="topic-mastery-tag-grade">{gradeLabel}</span>
             <span className="topic-mastery-tag-score">
               {gradeMastery.percentage === "not-started"

@@ -3,8 +3,23 @@ import { Link } from "react-router-dom";
 
 import type { Language } from "@learncoreskills/preferences";
 
+import { resolveContent } from "../i18n/contentStrings.js";
 import { useTranslation } from "../i18n/useTranslation.js";
 import { urlSlugForRow, type SyllabusRow } from "../domain/curriculum/subjectSyllabus.js";
+
+/** someimprovements.md #13: `SyllabusRow.statusLabel` is always the English literal
+ *  "Passed"/"Not yet"/"Reference" (a discriminant used elsewhere for its `statusIcon`/CSS-class
+ *  logic, e.g. `row.statusLabel === "Passed"` below) — translated only for display here, via the
+ *  `syllabusView.status.*` content keys. */
+function statusText(statusLabel: SyllabusRow["statusLabel"], lang: ReturnType<typeof useTranslation>["lang"]): string {
+  const key =
+    statusLabel === "Passed"
+      ? "syllabusView.status.passed"
+      : statusLabel === "Not yet"
+        ? "syllabusView.status.notYet"
+        : "syllabusView.status.reference";
+  return resolveContent(key, lang, statusLabel);
+}
 
 export interface SyllabusViewProps {
   rows: SyllabusRow[];
@@ -90,7 +105,7 @@ export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRow
                 <span
                   className={`syllabus-entry-status syllabus-entry-status-${row.statusLabel === "Passed" ? "passed" : row.statusLabel === "Not yet" ? "not-yet" : "reference"}`}
                 >
-                  {row.statusLabel}
+                  {statusText(row.statusLabel, lang)}
                 </span>
               </div>
               <div className="syllabus-entry-activities">

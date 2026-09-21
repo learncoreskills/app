@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 
+import { resolveContent } from "../../i18n/contentStrings.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import { computeWholeChildSkillMap } from "../../radar/wholeChildRadar.js";
 import type { MathematicsAreaProgress } from "../../radar/mathematicsRadar.js";
@@ -16,7 +17,7 @@ export interface WholeChildRadarProps {
  * comment for why that's a deliberate boundary, not an implementation detail.
  */
 export function WholeChildRadar({ mathematicsAreaProgress }: WholeChildRadarProps) {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const skillMap = useMemo(
     () => computeWholeChildSkillMap(mathematicsAreaProgress),
     [mathematicsAreaProgress],
@@ -24,7 +25,7 @@ export function WholeChildRadar({ mathematicsAreaProgress }: WholeChildRadarProp
 
   const axes: RadarChartAxis[] = skillMap.map((domain) => ({
     key: domain.domainKey,
-    label: domain.label,
+    label: resolveContent(domain.nameKey, lang, domain.label),
     current: domain.currentPercentage,
     target: domain.targetPercentage,
     state: domain.status,

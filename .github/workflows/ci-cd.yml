@@ -142,6 +142,11 @@ jobs:
       # into the published branch on every deploy — without it, each deploy force-pushes the
       # branch and silently drops the custom-domain config, since publish_dir
       # (app/apps/web/dist) never contains one itself.
+      #
+      # keep_files: true — without it, peaceiris/actions-gh-pages clears the whole publish branch
+      # before writing this job's files, which wipes out distrib/blog/ and distrib/subjects/math/
+      # (published independently by blog's and subject-math's own CI, not by this job) on every
+      # app deploy. This job only ever writes framework paths, so keeping other paths is safe.
       - name: Push build output to learncoreskills/distrib
         uses: peaceiris/actions-gh-pages@v4
         with:
@@ -150,6 +155,7 @@ jobs:
           publish_branch: main
           publish_dir: app/apps/web/dist
           cname: learncoreskills.com
+          keep_files: true
           user_name: "github-actions[bot]"
           user_email: "github-actions[bot]@users.noreply.github.com"
           commit_message: "Deploy ${{ github.repository }}@${{ github.sha }}"

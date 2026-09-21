@@ -1,9 +1,12 @@
+import type { Language } from "@learncoreskills/preferences";
 import type { Subject } from "@learncoreskills/competency-model";
 
 import { allSubjects, subjectLabels } from "./curriculum.js";
 import { exercises, type ExerciseDefinition } from "../session/exerciseRegistry.js";
+import { resolveContent } from "../../i18n/contentStrings.js";
 import { skillsFrameworkDomains, type SkillsFrameworkDomain } from "./skillsFramework.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "./skillsFrameworkSkills.js";
+import { skillsFrameworkSkillsByDomainFr } from "./skillsFrameworkSkills.fr.js";
 
 /**
  * What `/subjects/:id` resolves `subjectId` to (025-subject-syllabus-pages FR-001): a real,
@@ -31,13 +34,46 @@ export function resolveSubjectPage(subjectId: string): SubjectPageSource {
  * Single label source for both `SubjectsList.tsx` and `AppNav.tsx`'s `useCurrentPage()`
  * (research.md §1): the real `subjectLabels` map first, falling back to
  * `skillsFrameworkDomains` for the 19 non-Mathematics domains it doesn't cover.
+ * someimprovements.md #13: resolves through `resolveContent()` against
+ * `subject.<id>.name`/`skillsFramework.domain.<id>` so the label is actually translated instead
+ * of always being the hardcoded English `subjectLabels`/`domain.label` fallback — `lang` decides
+ * which language comes back (defaults to "en" so every existing English-only call site, and
+ * every non-UI caller like tests, keeps working unchanged).
  */
-export function subjectLabelFor(subjectId: string): string {
-  return (
+export function subjectLabelFor(subjectId: string, lang: Language = "en"): string {
+  const englishLabel =
     subjectLabels[subjectId] ??
     skillsFrameworkDomains.find((d) => d.domainKey === subjectId)?.label ??
-    subjectId
-  );
+    subjectId;
+  const key =
+    subjectId === "mathematics"
+      ? "subject.mathematics.name"
+      : `skillsFramework.domain.${subjectId}`;
+  return resolveContent(key, lang, englishLabel);
+}
+
+/**
+ * someimprovements.md #13: translates one framework bullet's English text (a `SyllabusRow.label`
+ * value, always sourced from `skillsFrameworkSkillsByDomain`) to French, by finding it in the
+ * English array for `domainKey` and reading the same index from the parallel
+ * `skillsFrameworkSkillsByDomainFr` array — the two are the same shape/order by construction
+ * (skillsFrameworkSkills.fr.ts is a hand-translated 1:1 copy of skillsFrameworkSkills.ts).
+ * Returns the English text unchanged for `lang === "en"`, or when no French entry is found yet
+ * (graceful fallback, same contract as `resolveContent`). Exported for `SyllabusView.tsx`/
+ * `SubjectPracticePage.tsx`, which have `lang` in scope but only ever see the already-built
+ * `SyllabusRow[]`/`SyllabusRowActivity[]`, not the domainKey+tier `buildMathematicsSyllabusGrade`/
+ * `buildReferenceSyllabusGrade` computed them from.
+ */
+export function translateFrameworkBullet(
+  englishLabel: string,
+  domainKey: string,
+  tier: SkillsFrameworkTier,
+  lang: Language,
+): string {
+  if (lang !== "fr") return englishLabel;
+  const index = skillsFrameworkSkillsByDomain[domainKey]?.[tier]?.indexOf(englishLabel) ?? -1;
+  if (index === -1) return englishLabel;
+  return skillsFrameworkSkillsByDomainFr[domainKey]?.[tier]?.[index] ?? englishLabel;
 }
 
 /**
@@ -126,15 +162,23 @@ export const GRADE_TIER: Record<"P" | 1 | 2 | 3 | 4 | 5, SkillsFrameworkTier> = 
 export function activitiesForRow(
   rowId: string,
   onSelect: (exercise: ExerciseDefinition) => void,
+  lang: Language = "en",
 ): SyllabusRowActivity[] {
   return exercises
     .filter((exercise) => exercise.competencies.some((c) => c.id === rowId))
-    .map((exercise) => ({
-      key: exercise.key,
-      icon: exercise.icon,
-      label: exercise.competencyLabels?.[rowId] ?? exercise.label,
-      onSelect: () => onSelect(exercise),
-    }));
+    .map((exercise) => {
+      const englishLabel = exercise.competencyLabels?.[rowId] ?? exercise.label;
+      const key =
+        exercise.competencyLabels?.[rowId] !== undefined
+          ? `exercise.${exercise.key}.competency.${rowId}`
+          : `exercise.${exercise.key}.label`;
+      return {
+        key: exercise.key,
+        icon: exercise.icon,
+        label: resolveContent(key, lang, englishLabel),
+        onSelect: () => onSelect(exercise),
+      };
+    });
 }
 
 /**
@@ -144,17 +188,24 @@ export function activitiesForRow(
  * construction. No exercise references a non-Mathematics id today, so `activities` is always `[]`,
  * but the lookup itself isn't hardcoded to assume that (spec Edge Cases).
  */
-export function buildReferenceSyllabusGrade(domainKey: string, tier: SkillsFrameworkTier): SyllabusRow[] {
+export function buildReferenceSyllabusGrade(
+  domainKey: string,
+  tier: SkillsFrameworkTier,
+  lang: Language = "en",
+): SyllabusRow[] {
   const skills = skillsFrameworkSkillsByDomain[domainKey]?.[tier] ?? [];
   const takenSlugs = new Set<string>();
   return skills.map((label) => {
     // someimprovements.md (#8): id is now a human-readable slug (e.g. "count-to-1000"), not a
     // numeric index — never persisted anywhere, so safe to change; also doubles as this row's URL.
+    // Slugged from the English label even when `lang` is "fr" — the URL itself stays
+    // language-invariant (someimprovements.md #13/contracts/language-routing.contract.md §2), only
+    // the *displayed* `label` below is translated.
     const id = uniqueSlugFor(label, takenSlugs);
-    const activities = activitiesForRow(id, () => {});
+    const activities = activitiesForRow(id, () => {}, lang);
     return {
       id,
-      label,
+      label: translateFrameworkBullet(label, domainKey, tier, lang),
       statusLabel: "Reference",
       statusIcon: null,
       activities,

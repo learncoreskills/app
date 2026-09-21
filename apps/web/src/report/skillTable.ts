@@ -1,7 +1,9 @@
+import type { Language } from "@learncoreskills/preferences";
 import type { Competency } from "@learncoreskills/competency-model";
 import type { CompetencyMastery } from "@learncoreskills/mastery-engine";
 
 import { exercises } from "../domain/session/exerciseRegistry.js";
+import { resolveContent } from "../i18n/contentStrings.js";
 
 export interface SkillTableRow {
   competencyId: string;
@@ -10,11 +12,18 @@ export interface SkillTableRow {
   grades: Array<{ grade: number; percentage: number | null }>;
 }
 
-/** Exported for reuse by TopicMasteryTags (019-per-topic-grade-progression). */
-export function skillLabelFor(competencyId: string): string {
+/** Exported for reuse by TopicMasteryTags (019-per-topic-grade-progression).
+ *  someimprovements.md #13: resolves the translated exercise/competency label via
+ *  `resolveContent` (defaults to "en" so every existing non-UI caller keeps working unchanged). */
+export function skillLabelFor(competencyId: string, lang: Language = "en"): string {
   const exercise = exercises.find((e) => e.competencies.some((c) => c.id === competencyId));
   if (!exercise) return competencyId;
-  return exercise.competencyLabels?.[competencyId] ?? exercise.label;
+  const englishLabel = exercise.competencyLabels?.[competencyId] ?? exercise.label;
+  const key =
+    exercise.competencyLabels?.[competencyId] !== undefined
+      ? `exercise.${exercise.key}.competency.${competencyId}`
+      : `exercise.${exercise.key}.label`;
+  return resolveContent(key, lang, englishLabel);
 }
 
 /**
@@ -26,8 +35,10 @@ export function skillLabelFor(competencyId: string): string {
 export function deriveSkillTableRows(
   competencies: Competency[],
   mastery: CompetencyMastery[],
+  lang: Language = "en",
 ): SkillTableRow[] {
   const rows: SkillTableRow[] = [];
+  const subjectLabel = resolveContent("subject.mathematics.name", lang, "Mathematics");
 
   for (const competency of competencies) {
     const competencyMastery = mastery.find((m) => m.competencyId === competency.id);
@@ -43,8 +54,8 @@ export function deriveSkillTableRows(
 
     rows.push({
       competencyId: competency.id,
-      subjectLabel: "Mathematics",
-      skillLabel: skillLabelFor(competency.id),
+      subjectLabel,
+      skillLabel: skillLabelFor(competency.id, lang),
       grades,
     });
   }

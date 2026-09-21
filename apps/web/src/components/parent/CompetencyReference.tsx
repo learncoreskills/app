@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
 import { skillsFrameworkDomains } from "../../domain/curriculum/skillsFramework.js";
+import { resolveContent } from "../../i18n/contentStrings.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 
 /**
@@ -19,7 +20,9 @@ export function CompetencyReference() {
       <ul className="competency-subject-links">
         {skillsFrameworkDomains.map((domain) => (
           <li key={domain.domainKey}>
-            <Link to={`/${lang}/subjects/${domain.domainKey}`}>{domain.label}</Link>
+            <Link to={`/${lang}/subjects/${domain.domainKey}`}>
+              {resolveContent(domain.nameKey, lang, domain.label)}
+            </Link>
           </li>
         ))}
       </ul>

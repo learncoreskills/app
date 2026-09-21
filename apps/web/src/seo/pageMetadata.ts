@@ -9,6 +9,9 @@ import {
   skillsFrameworkTierLabels,
   type SkillsFrameworkTier,
 } from "../domain/curriculum/skillsFrameworkSkills.js";
+import { skillsFrameworkSkillsByDomainFr } from "../domain/curriculum/skillsFrameworkSkills.fr.js";
+import { prerenderMathExercises } from "../content/prerenderMathExercises.js";
+import { resolveContent } from "../i18n/contentStrings.js";
 import type { PageMetadata, RouteDescriptor, SyllabusItemRouteDescriptor } from "./types.js";
 
 const SITE_ORIGIN = "https://learncoreskills.com";
@@ -68,7 +71,10 @@ const GRADE_TIERS: SkillsFrameworkTier[] = ["P", "G1", "G2", "G3", "G4", "G5"];
 /** Lowest/highest grade tier this domain's syllabus covers, and its total bullet count across all
  *  tiers — built from the same `skillsFrameworkSkillsByDomain` data the syllabus page itself
  *  renders (research.md Decision 6), never a separate hand-written per-subject blurb. */
-function syllabusScopeFor(domainKey: string): { lowest: string; highest: string; count: number } | null {
+function syllabusScopeFor(
+  domainKey: string,
+  lang: Language,
+): { lowest: string; highest: string; count: number } | null {
   const byTier = skillsFrameworkSkillsByDomain[domainKey];
   if (byTier === undefined) return null;
 
@@ -76,15 +82,17 @@ function syllabusScopeFor(domainKey: string): { lowest: string; highest: string;
   if (tiersWithContent.length === 0) return null;
 
   const count = tiersWithContent.reduce((sum, tier) => sum + (byTier[tier]?.length ?? 0), 0);
+  const tierLabel = (tier: SkillsFrameworkTier) =>
+    resolveContent(`skillsFramework.tier.${tier}`, lang, skillsFrameworkTierLabels[tier]);
   return {
-    lowest: skillsFrameworkTierLabels[tiersWithContent[0]!],
-    highest: skillsFrameworkTierLabels[tiersWithContent[tiersWithContent.length - 1]!],
+    lowest: tierLabel(tiersWithContent[0]!),
+    highest: tierLabel(tiersWithContent[tiersWithContent.length - 1]!),
     count,
   };
 }
 
 function subjectDescriptionFor(subjectId: string, label: string, lang: Language): string {
-  const scope = syllabusScopeFor(subjectId);
+  const scope = syllabusScopeFor(subjectId, lang);
   if (scope === null) {
     return fallbackDescription(label, lang);
   }
@@ -113,6 +121,39 @@ function fallbackDescription(title: string, lang: Language): string {
  *  honest, while still making every URL's metadata distinct. */
 function localizedLeadIn(lang: Language): string {
   return lang === "fr" ? "En anglais : " : "";
+}
+
+/**
+ * someimprovements.md #13: `itemLabel` on a syllabus-entry/activity route (routes.ts) is always
+ * the English source text (a `skillsFrameworkSkillsByDomain` bullet, or an exercise's own
+ * `label`) — the URL slug it's derived from is deliberately language-invariant (routes.ts's own
+ * comment: "the path after it is identical across languages"), but that means the *display* text
+ * baked into `itemLabel` needs its own translation for an "fr" route's title/description.
+ * First tries an exact English-text match against the parallel French bullet array at the same
+ * index (skillsFrameworkSkillsByDomainFr, same shape/order as skillsFrameworkSkillsByDomain by
+ * construction — both built from the same source list); falls back to `resolveContent`'s
+ * `exercise.<key>.label` keys for an activity route (subjectId is always "mathematics" there);
+ * falls back to the English `itemLabel` itself if neither matches (never blocks rendering on a
+ * translation gap, same contract as `resolveContent`). */
+function translateItemLabel(itemLabel: string, subjectId: string, lang: Language): string {
+  if (lang !== "fr") return itemLabel;
+
+  const byTier = skillsFrameworkSkillsByDomain[subjectId];
+  const byTierFr = skillsFrameworkSkillsByDomainFr[subjectId];
+  if (byTier !== undefined && byTierFr !== undefined) {
+    for (const tier of GRADE_TIERS) {
+      const index = byTier[tier]?.indexOf(itemLabel) ?? -1;
+      if (index !== -1) {
+        const translated = byTierFr[tier]?.[index];
+        if (translated !== undefined) return translated;
+      }
+    }
+  }
+
+  const exercise = prerenderMathExercises.find((e) => e.label === itemLabel);
+  if (exercise !== undefined) return resolveContent(`exercise.${exercise.key}.label`, lang, itemLabel);
+
+  return itemLabel;
 }
 
 function canonicalUrlFor(route: RouteDescriptor): string {
@@ -193,19 +234,20 @@ export function pageMetadataFor(route: RouteDescriptor): PageMetadata {
     }
 
     case "subject": {
-      const label = subjectLabelFor(route.sourceId ?? "");
+      const label = subjectLabelFor(route.sourceId ?? "", route.lang);
       const description = subjectDescriptionFor(route.sourceId ?? "", label, route.lang);
       return buildMetadata(route, label, description, { type: "website" });
     }
 
     case "syllabusEntry": {
       const { itemLabel, subjectId } = route as SyllabusItemRouteDescriptor;
-      const subjectLabel = subjectLabelFor(subjectId);
-      const title = `${itemLabel} — ${subjectLabel}`;
+      const subjectLabel = subjectLabelFor(subjectId, route.lang);
+      const translatedItemLabel = translateItemLabel(itemLabel, subjectId, route.lang);
+      const title = `${translatedItemLabel} — ${subjectLabel}`;
       const description =
         route.lang === "fr"
-          ? `Compétence du programme de ${subjectLabel} : ${itemLabel}`
-          : `${subjectLabel} syllabus skill: ${itemLabel}`;
+          ? `Compétence du programme de ${subjectLabel} : ${translatedItemLabel}`
+          : `${subjectLabel} syllabus skill: ${translatedItemLabel}`;
       return buildMetadata(route, title, truncateForMeta(description), {
         type: "article",
         structuredData: {
@@ -219,18 +261,19 @@ export function pageMetadataFor(route: RouteDescriptor): PageMetadata {
 
     case "activity": {
       const { itemLabel, subjectId } = route as SyllabusItemRouteDescriptor;
-      const subjectLabel = subjectLabelFor(subjectId);
-      const title = `${itemLabel} — ${subjectLabel} ${route.lang === "fr" ? "Activité" : "Activity"}`;
+      const subjectLabel = subjectLabelFor(subjectId, route.lang);
+      const translatedItemLabel = translateItemLabel(itemLabel, subjectId, route.lang);
+      const title = `${translatedItemLabel} — ${subjectLabel} ${route.lang === "fr" ? "Activité" : "Activity"}`;
       const description =
         route.lang === "fr"
-          ? `Activité de pratique « ${itemLabel} » en ${subjectLabel}, avec suivi de la maîtrise.`
-          : `A mastery-tracked "${itemLabel}" practice activity in ${subjectLabel}.`;
+          ? `Activité de pratique « ${translatedItemLabel} » en ${subjectLabel}, avec suivi de la maîtrise.`
+          : `A mastery-tracked "${translatedItemLabel}" practice activity in ${subjectLabel}.`;
       return buildMetadata(route, title, truncateForMeta(description), {
         type: "article",
         structuredData: {
           "@context": "https://schema.org",
           "@type": "LearningResource",
-          name: itemLabel,
+          name: translatedItemLabel,
           about: subjectLabel,
           learningResourceType: "Exercise",
         },
