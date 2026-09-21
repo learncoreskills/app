@@ -14,7 +14,10 @@ import { useTranslation } from "../i18n/useTranslation.js";
  *  here rather than silently showing an empty "Subjects" card. Mathematics's own link continues
  *  to come from `skillsFrameworkDomains`/`subjectLabelFor` (its illustrative-framework entry),
  *  unaffected when the index is loading/unavailable, since FR-010 requires no visible behavior
- *  change to today's mathematics experience. */
+ *  change to today's mathematics experience.
+ *  someimprovements.md (#6): "coming soon" domains stay visually grayed out but are now real
+ *  links to their subject page, which already renders its own "coming soon" state
+ *  (SubjectPracticePage) — so they're clickable instead of inert text. */
 export function SubjectsList() {
   const { t, lang } = useTranslation();
   const subjectsIndexState = useSubjectsIndex();
@@ -54,8 +57,13 @@ export function SubjectsList() {
         <p className="coming-soon-message">{t("subjectsList.comingSoonMessage")}</p>
         <ul className="subject-list subjects-preview">
           {otherDomains.map((domain) => (
-            <li key={domain.domainKey} className="disabled-subject">
-              {subjectLabelFor(domain.domainKey)}
+            <li key={domain.domainKey}>
+              <Link
+                to={`/${lang}/subjects/${domain.domainKey}`}
+                className="btn subject-link disabled-subject"
+              >
+                {subjectLabelFor(domain.domainKey)}
+              </Link>
             </li>
           ))}
         </ul>

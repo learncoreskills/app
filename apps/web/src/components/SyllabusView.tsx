@@ -3,13 +3,8 @@ import type { SyllabusRow } from "../domain/curriculum/subjectSyllabus.js";
 
 export interface SyllabusViewProps {
   rows: SyllabusRow[];
-  gradeLabel: string;
-  onPrevGrade: () => void;
-  onNextGrade: () => void;
-  hasPrevGrade: boolean;
-  hasNextGrade: boolean;
   onRandomSelect?: (row: SyllabusRow) => void;
-  /** Shown in the header subtitle only when present — Mathematics passes it, reference pages
+  /** Shown as a subtitle only when present — Mathematics passes it, reference pages
    *  don't, since "Reference" rows have no Passed/Not-yet count to show (025-subject-syllabus-pages). */
   passedTotal?: { passed: number; total: number };
 }
@@ -21,48 +16,22 @@ export interface SyllabusViewProps {
  * markup/CSS). Each row is a non-interactive summary (label + status/summary line) with a
  * sub-line of clickable activity chips underneath — clicking a chip, or the Random chip when a
  * row has more than one activity, opens the existing practice/session flow. A row with no
- * matching exercise shows "Coming soon" instead of any chip. Previous/next grade controls are
- * disabled (not hidden) at the lowest/highest defined grade, keeping the layout consistent.
+ * matching exercise shows "Coming soon" instead of any chip.
+ * someimprovements.md (#7): the grade label + previous/next grade controls that used to live in
+ * this view's own header now live once in SubjectPracticePage, above both tabs, since grade
+ * selection now drives Activity too — this view keeps only the passedTotal subtitle.
  */
-export function SyllabusView({
-  rows,
-  gradeLabel,
-  onPrevGrade,
-  onNextGrade,
-  hasPrevGrade,
-  hasNextGrade,
-  onRandomSelect,
-  passedTotal,
-}: SyllabusViewProps) {
+export function SyllabusView({ rows, passedTotal, onRandomSelect }: SyllabusViewProps) {
   const { t } = useTranslation();
   return (
     <div className="card syllabus-view">
-      <div className="syllabus-view-header">
-        <button
-          type="button"
-          className="btn-ghost syllabus-nav-btn"
-          onClick={onPrevGrade}
-          disabled={!hasPrevGrade}
-        >
-          <span aria-hidden="true">◀</span> {t("syllabusView.previousGrade")}
-        </button>
-        <div className="syllabus-view-title">
-          <h2 className="card-title">{gradeLabel}</h2>
-          {passedTotal !== undefined && (
-            <span className="syllabus-view-subtitle">
-              {t("syllabusView.passedTotal", { passed: passedTotal.passed, total: passedTotal.total })}
-            </span>
-          )}
+      {passedTotal !== undefined && (
+        <div className="syllabus-view-header">
+          <span className="syllabus-view-subtitle">
+            {t("syllabusView.passedTotal", { passed: passedTotal.passed, total: passedTotal.total })}
+          </span>
         </div>
-        <button
-          type="button"
-          className="btn-ghost syllabus-nav-btn"
-          onClick={onNextGrade}
-          disabled={!hasNextGrade}
-        >
-          {t("syllabusView.nextGrade")} <span aria-hidden="true">▶</span>
-        </button>
-      </div>
+      )}
       {rows.length === 0 ? (
         <p className="syllabus-empty-state">{t("syllabusView.emptyState")}</p>
       ) : (

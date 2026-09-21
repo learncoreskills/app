@@ -14,14 +14,9 @@ beforeEach(() => {
   window.localStorage.clear();
 });
 
-/** Navigates from the home page to the Mathematics subject page, where the activity picker lives (022-home-subjects-navigation). */
+/** Navigates from the home page to the Mathematics subject page, where the activity tab lives (022-home-subjects-navigation). */
 async function goToMathematics(user: ReturnType<typeof userEvent.setup>): Promise<void> {
   await user.click(screen.getByRole("link", { name: "Mathematics" }));
-}
-
-/** Opens GradePicker's collapsed activity list — a real user must do this before any checkbox is reachable. */
-async function openActivityList(user: ReturnType<typeof userEvent.setup>): Promise<void> {
-  await user.click(screen.getByText("Choose activities to practice"));
 }
 
 describe("App", () => {
@@ -65,8 +60,12 @@ describe("App", () => {
     await user.type(screen.getByLabelText("Child's name"), "Alex");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
-    // Wait for Alex to appear in the nav bar
-    await waitFor(() => expect(screen.getByText("Alex")).toBeInTheDocument(), { timeout: 5000 });
+    // Wait for Alex to appear as the active child in the nav bar (SwitchKidCard on Home also
+    // shows "Alex" once created, so this is scoped to AppNav's own child-name element).
+    await waitFor(
+      () => expect(screen.getByText("Alex", { selector: ".app-nav-child-name" })).toBeInTheDocument(),
+      { timeout: 5000 },
+    );
 
     // Wait for the subjects list to appear
     await waitFor(() => expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument(), { timeout: 5000 });
@@ -80,7 +79,7 @@ describe("App", () => {
       .getByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" })
       .closest<HTMLElement>(".syllabus-entry")!;
     expect(within(additionRowBefore).getByText("Not yet")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Practice" }));
+    await user.click(screen.getByRole("button", { name: "Activity" }));
 
     // Answer every question correctly across two 10-question sessions (read the operands off the
     // DOM) so the outcome is deterministic: 20/20 correct at Grade 1 crosses the new
@@ -90,9 +89,7 @@ describe("App", () => {
     // *new* grade alongside a "not enough attempts yet" score, not a percentage carried over from
     // Grade 1.
     for (let session = 0; session < 2; session++) {
-      await openActivityList(user);
-      await user.click(screen.getByLabelText("➕ Addition"));
-      await user.click(screen.getByRole("button", { name: "Start session" }));
+      await user.click(screen.getByRole("button", { name: "➕ Addition" }));
       expect(screen.getByText("Question 1 of 10")).toBeInTheDocument();
 
       for (let i = 0; i < 10; i++) {
@@ -110,7 +107,7 @@ describe("App", () => {
       }
 
       await waitFor(
-        () => expect(screen.getByRole("button", { name: "Start session" })).toBeInTheDocument(),
+        () => expect(screen.getByRole("button", { name: "➕ Addition" })).toBeInTheDocument(),
         { timeout: 2000 },
       );
     }
@@ -199,7 +196,9 @@ describe("App", () => {
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
     // Wait for Alex to appear as the active child before adding Sam.
-    await waitFor(() => expect(screen.getByText("Alex")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByText("Alex", { selector: ".app-nav-child-name" })).toBeInTheDocument(),
+    );
 
     // 023-persistent-nav-menu (menu-restructure amendment, FR-006/FR-016): add/switch happens via
     // the always-visible SwitchKidCard on the home page, not a menu popover.
@@ -264,7 +263,9 @@ describe("App", () => {
       await user.type(screen.getByLabelText("Child's name"), "Alex");
       await user.click(screen.getByRole("button", { name: "Add child" }));
 
-      await waitFor(() => expect(screen.getByText("Alex")).toBeInTheDocument());
+      await waitFor(() =>
+        expect(screen.getByText("Alex", { selector: ".app-nav-child-name" })).toBeInTheDocument(),
+      );
     });
 
     it("renders the Parent Area route with no subject loaded", async () => {

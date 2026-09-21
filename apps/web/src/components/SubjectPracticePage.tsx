@@ -17,15 +17,15 @@ import {
   type SyllabusRow,
 } from "../domain/curriculum/subjectSyllabus.js";
 import { buildMathematicsSyllabusGrade } from "../domain/curriculum/syllabus.js";
-import { GradePicker } from "./GradePicker.js";
 import { PracticeSession } from "./PracticeSession.js";
 import { SyllabusView } from "./SyllabusView.js";
 
 type Grade = "P" | 1 | 2 | 3 | 4 | 5;
 
+type Tab = "syllabus" | "activity";
+
 type Screen =
-  | { name: "picker" }
-  | { name: "syllabus"; grade: Grade }
+  | { name: "tabs"; tab: Tab; grade: Grade }
   | { name: "session"; selections: PracticeSessionSelection[]; returnTo: Screen | null };
 
 const GRADE_ORDER: Grade[] = ["P", 1, 2, 3, 4, 5];
@@ -66,7 +66,15 @@ function availableGradesFor(pageSource: ReturnType<typeof resolveSubjectPage>): 
  *  025-subject-syllabus-pages (amendment 2, FR-008a): the page now opens on the Syllabus screen by
  *  default (superseding 022-home-subjects-navigation's original "opens on the picker" default) —
  *  Practice is reached from there as the second tab. Returning from a completed practice session
- *  still lands back on Practice (022's FR-007), unaffected by this change. */
+ *  still lands back on Practice (022's FR-007), unaffected by this change.
+ *  someimprovements.md (#7): grade selection now lives above both tabs (previously only inside the
+ *  Syllabus tab's own SyllabusView header) and drives both — Syllabus and Activity always show the
+ *  same grade. Tab order is now Syllabus first, Activity second (renamed from "Practice"). The
+ *  Activity tab no longer uses GradePicker's checkbox-list-plus-"Start session" flow (retired): it
+ *  now lists one button per activity available at the selected grade — the same
+ *  buildMathematicsSyllabusGrade/activitiesForRow data the Syllabus tab already computes per row —
+ *  so both tabs share one grade-scoped activity set instead of GradePicker's own
+ *  auto-derive-grade-per-exercise logic across every grade. */
 export function SubjectPracticePage() {
   const { subjectId } = useParams<{ subjectId: string }>();
   const { activeChildId } = useProfiles();
@@ -81,25 +89,27 @@ export function SubjectPracticePage() {
     return AVAILABLE_GRADES[0] ?? 1;
   }
 
-  function defaultSyllabusGrade(): Grade {
+  function defaultGrade(): Grade {
     return schoolGrade !== null && AVAILABLE_GRADES.includes(schoolGrade)
       ? schoolGrade
       : lowestAvailableGrade();
   }
 
-  // 025-subject-syllabus-pages (amendment 2): a subject page opens on its Syllabus tab by
-  // default, at the child's current grade — Practice is reached from there as the second tab.
+  // someimprovements.md (#7): a subject page opens on its Syllabus tab by default, at the child's
+  // current grade — Activity is reached from there as the second tab (superseding
+  // 025-subject-syllabus-pages amendment 2's tab order). Grade selection is shared by both tabs.
   const [screen, setScreen] = useState<Screen>(() => ({
-    name: "syllabus",
-    grade: defaultSyllabusGrade(),
+    name: "tabs",
+    tab: "syllabus",
+    grade: defaultGrade(),
   }));
 
   if (activeChildId === null || pageSource.kind === "not-found") {
     return <Navigate to={`/${lang}/`} replace />;
   }
 
-  function openSyllabus(): void {
-    setScreen({ name: "syllabus", grade: defaultSyllabusGrade() });
+  function selectTab(tab: Tab): void {
+    setScreen((current) => ({ name: "tabs", tab, grade: current.name === "tabs" ? current.grade : defaultGrade() }));
   }
 
   function selectActivity(exercise: ExerciseDefinition, grade: Grade): void {
@@ -111,15 +121,15 @@ export function SubjectPracticePage() {
   }
 
   function navigateGrade(direction: -1 | 1): void {
-    if (screen.name !== "syllabus") return;
+    if (screen.name !== "tabs") return;
     const index = AVAILABLE_GRADES.indexOf(screen.grade);
     const nextGrade = AVAILABLE_GRADES[index + direction];
     if (nextGrade !== undefined) {
-      setScreen({ name: "syllabus", grade: nextGrade });
+      setScreen({ name: "tabs", tab: screen.tab, grade: nextGrade });
     }
   }
 
-  const gradeIndex = screen.name === "syllabus" ? AVAILABLE_GRADES.indexOf(screen.grade) : -1;
+  const gradeIndex = screen.name === "tabs" ? AVAILABLE_GRADES.indexOf(screen.grade) : -1;
 
   const hasAnyActivity = exercises.some((e) =>
     e.competencies.some((c) =>
@@ -129,7 +139,7 @@ export function SubjectPracticePage() {
 
   let rows: SyllabusRow[] = [];
   let passedTotal: { passed: number; total: number } | undefined;
-  if (screen.name === "syllabus") {
+  if (screen.name === "tabs") {
     if (pageSource.kind === "tracked") {
       const signals = readMasterySignals(activeChildId);
       const built = buildMathematicsSyllabusGrade(
@@ -145,44 +155,83 @@ export function SubjectPracticePage() {
     }
   }
 
+  // someimprovements.md (#7/#11): one button per activity available at the selected grade, deduped
+  // by exercise key since the same exercise can back more than one syllabus row — replacing
+  // GradePicker's checkbox-list-plus-"Start session" flow with a direct per-activity start,
+  // reusing the exact activities each row already computed for Syllabus.
+  const gradeActivities = Array.from(
+    new Map(rows.flatMap((row) => row.activities.map((activity) => [activity.key, activity]))).values(),
+  );
+
   return (
     <main className="app-shell">
       <section>
-        <div className="subject-practice-tabs">
+        <div className="card grade-nav">
           <button
             type="button"
-            className={screen.name === "picker" ? "active" : ""}
-            onClick={() => setScreen({ name: "picker" })}
+            className="btn-ghost syllabus-nav-btn"
+            onClick={() => navigateGrade(-1)}
+            disabled={gradeIndex <= 0}
           >
-            {t("subjectPage.practiceTab")}
+            <span aria-hidden="true">◀</span> {t("syllabusView.previousGrade")}
           </button>
+          <h2 className="card-title">
+            {screen.name === "tabs" ? skillsFrameworkTierLabels[GRADE_TIER[screen.grade]] : ""}
+          </h2>
           <button
             type="button"
-            className={screen.name === "syllabus" ? "active" : ""}
-            onClick={openSyllabus}
+            className="btn-ghost syllabus-nav-btn"
+            onClick={() => navigateGrade(1)}
+            disabled={gradeIndex === -1 || gradeIndex >= AVAILABLE_GRADES.length - 1}
           >
-            {t("subjectPage.syllabusTab")}
+            {t("syllabusView.nextGrade")} <span aria-hidden="true">▶</span>
           </button>
         </div>
 
-        {screen.name === "picker" &&
+        <div className="subject-practice-tabs">
+          <button
+            type="button"
+            className={screen.name === "tabs" && screen.tab === "syllabus" ? "active" : ""}
+            onClick={() => selectTab("syllabus")}
+          >
+            {t("subjectPage.syllabusTab")}
+          </button>
+          <button
+            type="button"
+            className={screen.name === "tabs" && screen.tab === "activity" ? "active" : ""}
+            onClick={() => selectTab("activity")}
+          >
+            {t("subjectPage.activityTab")}
+          </button>
+        </div>
+
+        {screen.name === "tabs" && screen.tab === "activity" &&
           (hasAnyActivity ? (
-            <GradePicker
-              childId={activeChildId}
-              onStart={(selections) => setScreen({ name: "session", selections, returnTo: null })}
-            />
+            <div className="card activity-tab">
+              {gradeActivities.length === 0 ? (
+                <p className="syllabus-empty-state">{t("syllabusView.emptyState")}</p>
+              ) : (
+                <div className="activity-button-grid">
+                  {gradeActivities.map((activity) => (
+                    <button
+                      key={activity.key}
+                      type="button"
+                      className="btn activity-standalone-button"
+                      onClick={activity.onSelect}
+                    >
+                      <span aria-hidden="true">{activity.icon}</span> {activity.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           ) : (
             <p className="practice-tab-coming-soon">{t("subjectPage.comingSoon")}</p>
           ))}
 
-        {screen.name === "syllabus" && (
+        {screen.name === "tabs" && screen.tab === "syllabus" && (
           <SyllabusView
             rows={rows}
-            gradeLabel={skillsFrameworkTierLabels[GRADE_TIER[screen.grade]]}
-            onPrevGrade={() => navigateGrade(-1)}
-            onNextGrade={() => navigateGrade(1)}
-            hasPrevGrade={gradeIndex > 0}
-            hasNextGrade={gradeIndex !== -1 && gradeIndex < AVAILABLE_GRADES.length - 1}
             {...(passedTotal !== undefined ? { passedTotal } : {})}
             onRandomSelect={(row) => {
               const activity = row.activities[Math.floor(Math.random() * row.activities.length)];
@@ -196,7 +245,7 @@ export function SubjectPracticePage() {
             key={`${activeChildId}-${screen.selections.map((s) => `${s.exerciseKey}-${s.grade}`).join(",")}`}
             childId={activeChildId}
             selections={screen.selections}
-            onComplete={() => setScreen(screen.returnTo ?? { name: "picker" })}
+            onComplete={() => setScreen(screen.returnTo ?? { name: "tabs", tab: "activity", grade: defaultGrade() })}
           />
         )}
       </section>

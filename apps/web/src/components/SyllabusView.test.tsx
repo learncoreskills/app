@@ -6,14 +6,6 @@ import { describe, expect, it, vi } from "vitest";
 import type { SyllabusRow } from "../domain/curriculum/subjectSyllabus.js";
 import { SyllabusView, type SyllabusViewProps } from "./SyllabusView.js";
 
-const navProps = {
-  gradeLabel: "Grade 1",
-  onPrevGrade: vi.fn(),
-  onNextGrade: vi.fn(),
-  hasPrevGrade: true,
-  hasNextGrade: true,
-};
-
 /** `SyllabusView` calls `useTranslation()` (needs router `:lang` context). */
 function renderView(props: SyllabusViewProps, lang: "en" | "fr" = "en") {
   return render(
@@ -45,7 +37,6 @@ describe("SyllabusView", () => {
           row({ id: "a", label: "Addition", statusLabel: "Passed", statusIcon: "✓" }),
           row({ id: "m", label: "Multiplication", statusLabel: "Not yet", statusIcon: "○" }),
         ]}
-        {...navProps}
       />,
     );
 
@@ -60,7 +51,7 @@ describe("SyllabusView", () => {
   });
 
   it("renders a never-practiced row as 'Not yet' (AS-2)", () => {
-    render(<SyllabusView rows={[row()]} {...navProps} />);
+    render(<SyllabusView rows={[row()]} />);
 
     const additionRow = screen
       .getByText("Addition", { selector: ".syllabus-entry-label" })
@@ -79,7 +70,6 @@ describe("SyllabusView", () => {
             activities: [{ key: "addition", icon: "➕", label: "Addition", onSelect }],
           }),
         ]}
-        {...navProps}
       />,
     );
     await user.click(screen.getByRole("button", { name: /Addition/ }));
@@ -98,88 +88,47 @@ describe("SyllabusView", () => {
       allowRandom: true,
     });
 
-    render(<SyllabusView rows={[testRow]} {...navProps} onRandomSelect={onRandomSelect} />);
+    render(<SyllabusView rows={[testRow]} onRandomSelect={onRandomSelect} />);
     await user.click(screen.getByRole("button", { name: /Random/ }));
 
     expect(onRandomSelect).toHaveBeenCalledWith(testRow);
   });
 
   it('shows "Coming soon" when a row has no activities', () => {
-    render(<SyllabusView rows={[row({ activities: [] })]} {...navProps} />);
+    render(<SyllabusView rows={[row({ activities: [] })]} />);
     expect(screen.getByText("Coming soon")).toBeInTheDocument();
   });
 
   it("renders a clearly-labeled empty state, not an error, for a grade with zero rows", () => {
-    render(<SyllabusView rows={[]} {...navProps} />);
+    render(<SyllabusView rows={[]} />);
     expect(screen.getByText("No competencies defined for this grade yet.")).toBeInTheDocument();
   });
 
   it('omits the status icon and shows "Reference" for a reference-only row (FR-013)', () => {
     const { container } = render(
-      <SyllabusView
-        rows={[row({ statusLabel: "Reference", statusIcon: null })]}
-        {...navProps}
-      />,
+      <SyllabusView rows={[row({ statusLabel: "Reference", statusIcon: null })]} />,
     );
     expect(container.querySelector(".syllabus-entry-status-icon")).toBeNull();
     expect(screen.getByText("Reference")).toBeInTheDocument();
   });
 
   it("shows the passedTotal subtitle only when provided", () => {
-    const { rerender } = render(<SyllabusView rows={[row()]} {...navProps} />);
+    const { rerender } = render(<SyllabusView rows={[row()]} />);
     expect(screen.queryByText(/passed/)).not.toBeInTheDocument();
 
-    rerender(
-      <SyllabusView rows={[row()]} {...navProps} passedTotal={{ passed: 1, total: 2 }} />,
-    );
+    rerender(<SyllabusView rows={[row()]} passedTotal={{ passed: 1, total: 2 }} />);
     expect(screen.getByText("1 of 2 passed")).toBeInTheDocument();
   });
 
-  describe("grade navigation (024-syllabus-competency-score US2)", () => {
-    it("disables 'Previous grade' when hasPrevGrade is false (AS-2)", () => {
-      render(<SyllabusView rows={[row()]} {...navProps} hasPrevGrade={false} />);
-      expect(screen.getByRole("button", { name: /Previous grade/ })).toBeDisabled();
-      expect(screen.getByRole("button", { name: /Next grade/ })).toBeEnabled();
-    });
-
-    it("disables 'Next grade' when hasNextGrade is false (AS-3)", () => {
-      render(<SyllabusView rows={[row()]} {...navProps} hasNextGrade={false} />);
-      expect(screen.getByRole("button", { name: /Next grade/ })).toBeDisabled();
-      expect(screen.getByRole("button", { name: /Previous grade/ })).toBeEnabled();
-    });
-
-    it("invokes onPrevGrade/onNextGrade when their enabled buttons are clicked", async () => {
-      const onPrevGrade = vi.fn();
-      const onNextGrade = vi.fn();
-      const user = userEvent.setup();
-
-      render(
-        <SyllabusView
-          rows={[row()]}
-          {...navProps}
-          onPrevGrade={onPrevGrade}
-          onNextGrade={onNextGrade}
-        />,
-      );
-      await user.click(screen.getByRole("button", { name: /Previous grade/ }));
-      await user.click(screen.getByRole("button", { name: /Next grade/ }));
-
-      expect(onPrevGrade).toHaveBeenCalledTimes(1);
-      expect(onNextGrade).toHaveBeenCalledTimes(1);
-    });
-  });
-
   describe("French localization (028-french-localization)", () => {
-    it("renders Previous/Next grade, the empty state, the coming-soon tag, and the Random chip label in French", () => {
-      renderView({ rows: [row({ activities: [] })], ...navProps }, "fr");
+    it("renders the empty state, the coming-soon tag, and the Random chip label in French", () => {
+      renderView({ rows: [row({ activities: [] })] }, "fr");
 
-      expect(screen.getByRole("button", { name: /Niveau précédent/ })).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: /Niveau suivant/ })).toBeInTheDocument();
       expect(screen.getByText("Bientôt disponible")).toBeInTheDocument();
     });
 
     it("renders the empty state in French for a grade with zero rows", () => {
-      renderView({ rows: [], ...navProps }, "fr");
+      renderView({ rows: [] }, "fr");
       expect(
         screen.getByText("Aucune compétence définie pour ce niveau pour le moment."),
       ).toBeInTheDocument();
@@ -197,7 +146,7 @@ describe("SyllabusView", () => {
       });
 
       renderView(
-        { rows: [testRow], ...navProps, onRandomSelect, passedTotal: { passed: 1, total: 2 } },
+        { rows: [testRow], onRandomSelect, passedTotal: { passed: 1, total: 2 } },
         "fr",
       );
 

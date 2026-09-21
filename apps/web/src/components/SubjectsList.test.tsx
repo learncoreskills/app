@@ -11,13 +11,10 @@ function jsonResponse(body: unknown): Response {
 }
 
 describe("SubjectsList", () => {
-  // Pre-existing/unrelated to 028-french-localization: SubjectsList.tsx renders only Mathematics
-  // (the one tracked domain) as an actual <Link>; every other skills-framework domain renders as
-  // plain <li> "coming soon" preview text, not a link — this test's original "every domain is a
-  // link" premise predates that split and no longer matches the component. Fixed here (assertion
-  // only, no component behavior change) so the repo-wide test suite is green; not otherwise this
-  // feature's concern.
-  it("shows a link for the one tracked (Mathematics) domain, and lists every other domain as preview text (025-subject-syllabus-pages)", () => {
+  // someimprovements.md (#6): the "coming soon" card is grayed out but every domain in it is now
+  // a real, clickable link to its subject page (which itself shows a "coming soon" state) rather
+  // than inert preview text.
+  it("shows a link for Mathematics and a clickable (grayed-out) link for every other domain (someimprovements.md #6)", () => {
     render(
       <MemoryRouter>
         <SubjectsList />
@@ -27,12 +24,14 @@ describe("SubjectsList", () => {
     const mathDomain = skillsFrameworkDomains.find((d) => d.domainKey === "mathematics")!;
     const otherDomains = skillsFrameworkDomains.filter((d) => d.domainKey !== "mathematics");
 
-    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(screen.getAllByRole("link")).toHaveLength(1 + otherDomains.length);
     const link = screen.getByRole("link", { name: subjectLabelFor(mathDomain.domainKey) });
     expect(link).toHaveAttribute("href", `/en/subjects/${mathDomain.domainKey}`);
 
     for (const domain of otherDomains) {
-      expect(screen.getByText(subjectLabelFor(domain.domainKey))).toBeInTheDocument();
+      const domainLink = screen.getByRole("link", { name: subjectLabelFor(domain.domainKey) });
+      expect(domainLink).toHaveAttribute("href", `/en/subjects/${domain.domainKey}`);
+      expect(domainLink).toHaveClass("disabled-subject");
     }
   });
 

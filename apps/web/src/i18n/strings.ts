@@ -21,7 +21,6 @@ export interface ParamsByKey {
   "practiceSession.secondsRemainingAriaLabel": { seconds: number };
   "practiceSession.timeoutFeedback": { correctAnswer: string };
   "practiceSession.incorrectFeedback": { correctAnswer: string };
-  "gradePicker.activitiesSelected": { count: number };
   "advancementReport.masteryPercent": { percent: number };
   "syllabusView.passedTotal": { passed: number; total: number };
   "appNav.languageAriaLabel": { languageLabel: string };
@@ -54,17 +53,13 @@ export type PlainStringKey =
   | "practiceSession.answerOptionsAriaLabel"
   | "practiceSession.submit"
   | "practiceSession.correctFeedback"
-  // GradePicker
-  | "gradePicker.heading"
-  | "gradePicker.chooseActivities"
-  | "gradePicker.startSession"
   // GradeSelector
   | "gradeSelector.unsetPrompt"
   | "gradeSelector.currentGradeLabel"
   | "gradeSelector.currentGradeAriaLabel"
   | "gradeSelector.gradeRadiogroupAriaLabel"
   // SubjectPracticePage
-  | "subjectPage.practiceTab"
+  | "subjectPage.activityTab"
   | "subjectPage.syllabusTab"
   // SubjectsList
   | "subjectsList.heading"
@@ -182,7 +177,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
       "Every specification and reference document behind this product, shipped and planned.",
     "blogIndex.heading": "Blog",
     "blogIndex.intro": "The story of this project, one post per day, newest first.",
-    "subjectPage.comingSoon": "Practice activities for this subject are coming soon.",
+    "subjectPage.comingSoon": "Activities for this subject are coming soon.",
 
     "practiceSession.answerAriaLabel": "answer",
     "practiceSession.answerOptionsAriaLabel": "answer options",
@@ -196,18 +191,12 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "practiceSession.incorrectFeedback": ({ correctAnswer }) =>
       `Not quite — the answer was ${correctAnswer}.`,
 
-    "gradePicker.heading": "Practice session",
-    "gradePicker.chooseActivities": "Choose activities to practice",
-    "gradePicker.startSession": "Start session",
-    "gradePicker.activitiesSelected": ({ count }) =>
-      `${count} ${count === 1 ? "activity" : "activities"} selected`,
-
     "gradeSelector.unsetPrompt": "Set your child's current grade to see their progression chart:",
     "gradeSelector.currentGradeLabel": "Current grade:",
     "gradeSelector.currentGradeAriaLabel": "Current grade",
     "gradeSelector.gradeRadiogroupAriaLabel": "Grade",
 
-    "subjectPage.practiceTab": "Practice",
+    "subjectPage.activityTab": "Activity",
     "subjectPage.syllabusTab": "Syllabus",
 
     "subjectsList.heading": "Subjects",
@@ -339,7 +328,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
       "Chaque spécification et document de référence derrière ce produit, publié ou prévu.",
     "blogIndex.heading": "Blogue",
     "blogIndex.intro": "L'histoire de ce projet, un article par jour, du plus récent au plus ancien.",
-    "subjectPage.comingSoon": "Les activités de pratique pour cette matière arrivent bientôt.",
+    "subjectPage.comingSoon": "Les activités pour cette matière arrivent bientôt.",
 
     "practiceSession.answerAriaLabel": "réponse",
     "practiceSession.answerOptionsAriaLabel": "options de réponse",
@@ -354,19 +343,13 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "practiceSession.incorrectFeedback": ({ correctAnswer }) =>
       `Pas tout à fait — la réponse était ${correctAnswer}.`,
 
-    "gradePicker.heading": "Séance de pratique",
-    "gradePicker.chooseActivities": "Choisir des activités à pratiquer",
-    "gradePicker.startSession": "Démarrer la séance",
-    "gradePicker.activitiesSelected": ({ count }) =>
-      `${count} activité${count === 1 ? "" : "s"} sélectionnée${count === 1 ? "" : "s"}`,
-
     "gradeSelector.unsetPrompt":
       "Indiquez le niveau scolaire actuel de votre enfant pour voir son graphique de progression :",
     "gradeSelector.currentGradeLabel": "Niveau actuel :",
     "gradeSelector.currentGradeAriaLabel": "Niveau actuel",
     "gradeSelector.gradeRadiogroupAriaLabel": "Niveau",
 
-    "subjectPage.practiceTab": "Pratique",
+    "subjectPage.activityTab": "Activité",
     "subjectPage.syllabusTab": "Programme",
 
     "subjectsList.heading": "Matières",
