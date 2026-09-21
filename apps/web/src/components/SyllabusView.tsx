@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+
 import { useTranslation } from "../i18n/useTranslation.js";
 import type { SyllabusRow } from "../domain/curriculum/subjectSyllabus.js";
 
@@ -7,6 +9,11 @@ export interface SyllabusViewProps {
   /** Shown as a subtitle only when present — Mathematics passes it, reference pages
    *  don't, since "Reference" rows have no Passed/Not-yet count to show (025-subject-syllabus-pages). */
   passedTotal?: { passed: number; total: number };
+  /** someimprovements.md (#8): the row whose own crawlable URL (`/subjects/:id/:slug.html`) opened
+   *  this page — visually distinguished so a visitor arriving from that link can find it in the
+   *  full grade list, instead of landing on an identical-looking page with no indication their
+   *  specific link was honored. */
+  highlightedRowId?: string;
 }
 
 /**
@@ -21,8 +28,19 @@ export interface SyllabusViewProps {
  * this view's own header now live once in SubjectPracticePage, above both tabs, since grade
  * selection now drives Activity too — this view keeps only the passedTotal subtitle.
  */
-export function SyllabusView({ rows, passedTotal, onRandomSelect }: SyllabusViewProps) {
+export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRowId }: SyllabusViewProps) {
   const { t } = useTranslation();
+
+  // someimprovements.md (#8): a /subjects/:id/:slug.html deep link should actually bring the
+  // linked row into view, not just color it — otherwise a long grade list could leave it below
+  // the fold with no visible sign the link did anything.
+  useEffect(() => {
+    if (highlightedRowId === undefined) return;
+    document
+      .getElementById(`syllabus-entry-${highlightedRowId}`)
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [highlightedRowId]);
+
   return (
     <div className="card syllabus-view">
       {passedTotal !== undefined && (
@@ -37,7 +55,11 @@ export function SyllabusView({ rows, passedTotal, onRandomSelect }: SyllabusView
       ) : (
         <ul className="syllabus-entry-list">
           {rows.map((row) => (
-            <li key={row.id} className="syllabus-entry">
+            <li
+              key={row.id}
+              id={`syllabus-entry-${row.id}`}
+              className={`syllabus-entry${row.id === highlightedRowId ? " syllabus-entry-highlighted" : ""}`}
+            >
               <div className="syllabus-entry-summary">
                 {row.statusIcon !== null && (
                   <span

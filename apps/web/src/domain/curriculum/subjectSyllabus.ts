@@ -40,6 +40,43 @@ export function subjectLabelFor(subjectId: string): string {
   );
 }
 
+/**
+ * someimprovements.md (#8): a URL-safe, human-readable slug for one syllabus row's label — used as
+ * both the row's `id` (for reference rows, which otherwise have no id at all beyond a synthetic
+ * numeric index) and the last path segment of that row's crawlable URL
+ * (`/subjects/:id/:slug.html`, seo/routes.ts). Lowercased, accents stripped (French labels),
+ * non-alphanumeric runs collapsed to a single hyphen, no leading/trailing hyphen. Not guaranteed
+ * globally unique on its own — callers combining several rows into one path space (routes.ts)
+ * dedupe by appending a counter to a repeat.
+ */
+export function slugify(label: string): string {
+  return label
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/**
+ * Slugifies `label`, then disambiguates against every slug already taken in this grade
+ * (`takenSlugs`, mutated as each row is assigned one) by appending `-2`, `-3`, etc. — two
+ * framework bullets in the same subject/grade rendering the same label is possible in principle
+ * (e.g. a domain repeating a phrase across tiers is fine since tiers are separate spaces, but two
+ * rows in the *same* tier are not), and every row must resolve to its own URL.
+ */
+export function uniqueSlugFor(label: string, takenSlugs: Set<string>): string {
+  const base = slugify(label) || "item";
+  let candidate = base;
+  let suffix = 2;
+  while (takenSlugs.has(candidate)) {
+    candidate = `${base}-${suffix}`;
+    suffix += 1;
+  }
+  takenSlugs.add(candidate);
+  return candidate;
+}
+
 export interface SyllabusRowActivity {
   key: string;
   icon: string;
@@ -54,6 +91,20 @@ export interface SyllabusRow {
   statusIcon: "✓" | "○" | null;
   activities: SyllabusRowActivity[];
   allowRandom: boolean;
+}
+
+/**
+ * someimprovements.md (#8): the URL segment for one row's syllabus page
+ * (`/subjects/:id/:slug.html`). A reference row's `id` is already a bare slug
+ * (`buildReferenceSyllabusGrade`/`buildMathematicsSyllabusGrade`'s unbacked branch). A tracked
+ * Mathematics competency's `id` is a dotted path (`math.number-sense.skip-counting`) — its last
+ * segment is already human-readable and unique within its own dotted namespace, so it's reused
+ * as-is rather than re-slugifying the whole id (which would turn the dots into hyphens and lose
+ * nothing, but the last segment alone is shorter and matches the id's own "what this skill is
+ * called" convention).
+ */
+export function urlSlugForRow(row: Pick<SyllabusRow, "id">): string {
+  return row.id.includes(".") ? (row.id.split(".").pop() as string) : row.id;
 }
 
 /** Grade tier <-> internal `Grade` mapping shared by `SubjectPracticePage.tsx` and `SyllabusView.tsx`. */
@@ -95,8 +146,11 @@ export function activitiesForRow(
  */
 export function buildReferenceSyllabusGrade(domainKey: string, tier: SkillsFrameworkTier): SyllabusRow[] {
   const skills = skillsFrameworkSkillsByDomain[domainKey]?.[tier] ?? [];
-  return skills.map((label, index) => {
-    const id = `${domainKey}.${tier}.${index}`;
+  const takenSlugs = new Set<string>();
+  return skills.map((label) => {
+    // someimprovements.md (#8): id is now a human-readable slug (e.g. "count-to-1000"), not a
+    // numeric index — never persisted anywhere, so safe to change; also doubles as this row's URL.
+    const id = uniqueSlugFor(label, takenSlugs);
     const activities = activitiesForRow(id, () => {});
     return {
       id,

@@ -9,7 +9,7 @@ import {
   skillsFrameworkTierLabels,
   type SkillsFrameworkTier,
 } from "../domain/curriculum/skillsFrameworkSkills.js";
-import type { PageMetadata, RouteDescriptor } from "./types.js";
+import type { PageMetadata, RouteDescriptor, SyllabusItemRouteDescriptor } from "./types.js";
 
 const SITE_ORIGIN = "https://learncoreskills.com";
 const SITE_NAME = "Learn Core Skills";
@@ -196,6 +196,45 @@ export function pageMetadataFor(route: RouteDescriptor): PageMetadata {
       const label = subjectLabelFor(route.sourceId ?? "");
       const description = subjectDescriptionFor(route.sourceId ?? "", label, route.lang);
       return buildMetadata(route, label, description, { type: "website" });
+    }
+
+    case "syllabusEntry": {
+      const { itemLabel, subjectId } = route as SyllabusItemRouteDescriptor;
+      const subjectLabel = subjectLabelFor(subjectId);
+      const title = `${itemLabel} — ${subjectLabel}`;
+      const description =
+        route.lang === "fr"
+          ? `Compétence du programme de ${subjectLabel} : ${itemLabel}`
+          : `${subjectLabel} syllabus skill: ${itemLabel}`;
+      return buildMetadata(route, title, truncateForMeta(description), {
+        type: "article",
+        structuredData: {
+          "@context": "https://schema.org",
+          "@type": "LearningResource",
+          name: itemLabel,
+          about: subjectLabel,
+        },
+      });
+    }
+
+    case "activity": {
+      const { itemLabel, subjectId } = route as SyllabusItemRouteDescriptor;
+      const subjectLabel = subjectLabelFor(subjectId);
+      const title = `${itemLabel} — ${subjectLabel} ${route.lang === "fr" ? "Activité" : "Activity"}`;
+      const description =
+        route.lang === "fr"
+          ? `Activité de pratique « ${itemLabel} » en ${subjectLabel}, avec suivi de la maîtrise.`
+          : `A mastery-tracked "${itemLabel}" practice activity in ${subjectLabel}.`;
+      return buildMetadata(route, title, truncateForMeta(description), {
+        type: "article",
+        structuredData: {
+          "@context": "https://schema.org",
+          "@type": "LearningResource",
+          name: itemLabel,
+          about: subjectLabel,
+          learningResourceType: "Exercise",
+        },
+      });
     }
 
     case "doc": {

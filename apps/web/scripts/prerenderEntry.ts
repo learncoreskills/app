@@ -8,6 +8,7 @@ import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 import { ensureBlogPostsLoaded } from "../src/content/index.js";
+import { ensureMathExercisesLoadedForPrerender } from "../src/content/prerenderMathExercises.js";
 import { pageMetadataFor } from "../src/seo/pageMetadata.js";
 import { allRoutes } from "../src/seo/routes.js";
 import { buildRobotsTxt } from "../src/seo/robots.js";
@@ -21,8 +22,15 @@ function writeFile(path: string, content: string): void {
   writeFileSync(path, content, "utf-8");
 }
 
-/** `/subjects/mathematics` -> `<distDir>/en/subjects/mathematics/index.html`; `/` -> `<distDir>/en/index.html`. */
+/** `/subjects/mathematics` -> `<distDir>/en/subjects/mathematics/index.html`; `/` ->
+ *  `<distDir>/en/index.html`; a path already ending in `.html` (someimprovements.md #8's
+ *  per-syllabus-entry/per-activity URLs, e.g. `/subjects/mathematics/count-to-1000.html`) is
+ *  written at that exact filename instead of nested under its own `index.html` — it's already a
+ *  concrete file path, not a directory to serve one from. */
 function outputPathFor(distDir: string, lang: string, path: string): string {
+  if (path.endsWith(".html")) {
+    return join(distDir, lang, path);
+  }
   const segment = path === "/" ? "" : path;
   return join(distDir, lang, segment, "index.html");
 }
@@ -114,6 +122,11 @@ export async function runPrerender(distDir: string): Promise<void> {
   // routes rather than failing this build — consistent with contracts/content-index-contract.md
   // §3's "unavailable, don't crash" — app's own deploy stays independent of blog's (Decision 5).
   await ensureBlogPostsLoaded(SITE_ORIGIN);
+  // someimprovements.md (#8): mathematics's real exercise list, needed by seo/routes.ts's
+  // activityRoutes() — same "fetch the deployed content before generating routes" shape as blog
+  // above; a fetch failure resolves to zero activity routes rather than failing this build
+  // (content/loadMathExercisesForPrerender.ts).
+  await ensureMathExercisesLoadedForPrerender(SITE_ORIGIN);
 
   const routes = allRoutes();
   const canonicalRoutes = routes.filter(

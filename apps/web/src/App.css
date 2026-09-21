@@ -522,6 +522,13 @@ body {
   text-align: center;
 }
 
+/* someimprovements.md (#8): the activity a /subjects/:id/activities/:slug.html deep link opened
+   this page to. */
+.activity-standalone-button-highlighted {
+  outline: 3px solid var(--color-purple);
+  outline-offset: 2px;
+}
+
 /* Syllabus view (024-syllabus-competency-score) */
 
 .syllabus-view-header {
@@ -586,6 +593,12 @@ body {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+}
+
+/* someimprovements.md (#8): the row a /subjects/:id/:slug.html deep link opened this page to. */
+.syllabus-entry-highlighted {
+  border-color: var(--color-purple);
+  background: #f2edff;
 }
 
 .syllabus-entry-activities {

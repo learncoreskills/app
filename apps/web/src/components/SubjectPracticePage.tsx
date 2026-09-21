@@ -14,6 +14,7 @@ import {
   buildReferenceSyllabusGrade,
   GRADE_TIER,
   resolveSubjectPage,
+  urlSlugForRow,
   type SyllabusRow,
 } from "../domain/curriculum/subjectSyllabus.js";
 import { buildMathematicsSyllabusGrade } from "../domain/curriculum/syllabus.js";
@@ -49,6 +50,28 @@ function availableGradesFor(pageSource: ReturnType<typeof resolveSubjectPage>): 
   return [];
 }
 
+/** someimprovements.md (#8): the grade (if any) whose rows include a row with this exact URL
+ *  slug, for a `/subjects/:id/:itemSlug.html` deep link — computed with no mastery signals (`[]`),
+ *  since only a row's existence/label/id matters here, not its Passed/Not-yet status, and no
+ *  onSelectActivity callback is ever invoked from this scan. Returns undefined for an unknown slug
+ *  (component falls back to the normal default grade). */
+function findGradeForItemSlug(
+  pageSource: ReturnType<typeof resolveSubjectPage>,
+  availableGrades: Grade[],
+  itemSlug: string,
+): Grade | undefined {
+  for (const grade of availableGrades) {
+    const rows =
+      pageSource.kind === "tracked"
+        ? buildMathematicsSyllabusGrade([], allCompetencies, GRADE_TIER[grade], () => {}).rows
+        : pageSource.kind === "reference"
+          ? buildReferenceSyllabusGrade(pageSource.domain.domainKey, GRADE_TIER[grade])
+          : [];
+    if (rows.some((row) => urlSlugForRow(row) === itemSlug)) return grade;
+  }
+  return undefined;
+}
+
 /** 022-home-subjects-navigation: the activity picker + practice session, ported unchanged from the former single-page PracticeApp, now scoped to one subject's own route.
  *  023-persistent-nav-menu: the page's own header (mascot/title/"Back to home") is removed — the
  *  persistent AppNav (mounted in App.tsx) now shows the subject name and a Home link.
@@ -76,7 +99,11 @@ function availableGradesFor(pageSource: ReturnType<typeof resolveSubjectPage>): 
  *  so both tabs share one grade-scoped activity set instead of GradePicker's own
  *  auto-derive-grade-per-exercise logic across every grade. */
 export function SubjectPracticePage() {
-  const { subjectId } = useParams<{ subjectId: string }>();
+  const { subjectId, itemSlug, activitySlug } = useParams<{
+    subjectId: string;
+    itemSlug?: string;
+    activitySlug?: string;
+  }>();
   const { activeChildId } = useProfiles();
   const { currentGrade: schoolGrade } = useChildGrade(activeChildId);
   const readMasterySignals = useMasterySignals();
@@ -95,14 +122,21 @@ export function SubjectPracticePage() {
       : lowestAvailableGrade();
   }
 
-  // someimprovements.md (#7): a subject page opens on its Syllabus tab by default, at the child's
-  // current grade — Activity is reached from there as the second tab (superseding
-  // 025-subject-syllabus-pages amendment 2's tab order). Grade selection is shared by both tabs.
-  const [screen, setScreen] = useState<Screen>(() => ({
-    name: "tabs",
-    tab: "syllabus",
-    grade: defaultGrade(),
-  }));
+  // someimprovements.md (#8): a `/subjects/:id/:itemSlug.html` or `/subjects/:id/activities/
+  // :activitySlug.html` deep link opens straight to the tab/grade that item lives on — a
+  // syllabus-entry link finds and lands on its own grade (falling back to the usual default grade
+  // for an unrecognized slug); an activity link opens the Activity tab at the default grade (an
+  // activity's own URL isn't grade-scoped, see seo/routes.ts's activityRoutes()).
+  const [screen, setScreen] = useState<Screen>(() => {
+    if (activitySlug !== undefined) {
+      return { name: "tabs", tab: "activity", grade: defaultGrade() };
+    }
+    if (itemSlug !== undefined) {
+      const grade = findGradeForItemSlug(pageSource, AVAILABLE_GRADES, itemSlug) ?? defaultGrade();
+      return { name: "tabs", tab: "syllabus", grade };
+    }
+    return { name: "tabs", tab: "syllabus", grade: defaultGrade() };
+  });
 
   if (activeChildId === null || pageSource.kind === "not-found") {
     return <Navigate to={`/${lang}/`} replace />;
@@ -218,7 +252,7 @@ export function SubjectPracticePage() {
                     <button
                       key={activity.key}
                       type="button"
-                      className="btn activity-standalone-button"
+                      className={`btn activity-standalone-button${activity.key === activitySlug ? " activity-standalone-button-highlighted" : ""}`}
                       onClick={activity.onSelect}
                     >
                       <span aria-hidden="true">{activity.icon}</span> {activity.label}
@@ -231,16 +265,21 @@ export function SubjectPracticePage() {
             <p className="practice-tab-coming-soon">{t("subjectPage.comingSoon")}</p>
           ))}
 
-        {screen.name === "tabs" && screen.tab === "syllabus" && (
-          <SyllabusView
-            rows={rows}
-            {...(passedTotal !== undefined ? { passedTotal } : {})}
-            onRandomSelect={(row) => {
-              const activity = row.activities[Math.floor(Math.random() * row.activities.length)];
-              activity?.onSelect();
-            }}
-          />
-        )}
+        {screen.name === "tabs" && screen.tab === "syllabus" && (() => {
+          const highlightedRowId =
+            itemSlug !== undefined ? rows.find((row) => urlSlugForRow(row) === itemSlug)?.id : undefined;
+          return (
+            <SyllabusView
+              rows={rows}
+              {...(passedTotal !== undefined ? { passedTotal } : {})}
+              {...(highlightedRowId !== undefined ? { highlightedRowId } : {})}
+              onRandomSelect={(row) => {
+                const activity = row.activities[Math.floor(Math.random() * row.activities.length)];
+                activity?.onSelect();
+              }}
+            />
+          );
+        })()}
 
         {screen.name === "session" && (
           <PracticeSession

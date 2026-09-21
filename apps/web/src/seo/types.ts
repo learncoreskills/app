@@ -13,6 +13,8 @@ export interface RouteDescriptor {
   kind:
     | "home"
     | "subject"
+    | "syllabusEntry"
+    | "activity"
     | "docsIndex"
     | "doc"
     | "blogIndex"
@@ -20,6 +22,16 @@ export interface RouteDescriptor {
     | "parent"
     | "legacyRedirect";
   sourceId: string | null;
+}
+
+/** someimprovements.md (#8): `syllabusEntry`/`activity` routes need both their subject id and
+ *  their own item slug to build a path/URL/label — `sourceId` alone (one string) isn't enough, so
+ *  these two kinds also carry `subjectId` and `itemLabel` (the row/activity's display text, for
+ *  `pageMetadataFor`). Every other kind leaves these undefined. */
+export interface SyllabusItemRouteDescriptor extends RouteDescriptor {
+  kind: "syllabusEntry" | "activity";
+  subjectId: string;
+  itemLabel: string;
 }
 
 /**

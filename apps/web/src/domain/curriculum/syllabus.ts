@@ -4,7 +4,7 @@ import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
 import type { ExerciseDefinition } from "../session/exerciseRegistry.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "./skillsFrameworkSkills.js";
-import { activitiesForRow, type SyllabusRow } from "./subjectSyllabus.js";
+import { activitiesForRow, slugify, uniqueSlugFor, type SyllabusRow } from "./subjectSyllabus.js";
 
 export type PassStatus = "passed" | "not-yet";
 
@@ -44,6 +44,7 @@ export function buildMathematicsSyllabusGrade(
       .map((c) => [c.frameworkSkillId as string, c]),
   );
   const skills = skillsFrameworkSkillsByDomain["mathematics"]?.[tier] ?? [];
+  const takenSlugs = new Set<string>();
 
   let passed = 0;
   let total = 0;
@@ -51,9 +52,14 @@ export function buildMathematicsSyllabusGrade(
     const frameworkSkillId = `mathematics.${tier}.${index}`;
     const competency = trackedByFrameworkId.get(frameworkSkillId);
     if (competency === undefined) {
-      const activities = activitiesForRow(frameworkSkillId, onSelectActivity);
+      // someimprovements.md (#8): the row's exposed id is a human-readable slug (e.g.
+      // "count-to-1000"), not the internal numeric frameworkSkillId — that internal id is only
+      // ever used here, for the trackedByFrameworkId lookup, never as an activity-matching key for
+      // an unbacked row (no exercise references it), so this is safe to swap.
+      const id = uniqueSlugFor(label, takenSlugs);
+      const activities = activitiesForRow(id, onSelectActivity);
       return {
-        id: frameworkSkillId,
+        id,
         label,
         statusLabel: "Reference",
         statusIcon: null,
@@ -62,6 +68,10 @@ export function buildMathematicsSyllabusGrade(
       };
     }
 
+    // A tracked competency's own id (e.g. "math.number-sense.skip-counting") is already
+    // human-readable — reserve its slug too so a later unbacked row in this grade can't collide
+    // with it (both end up in the same /subjects/:id/:slug.html path space).
+    takenSlugs.add(slugify(competency.id.split(".").pop() ?? competency.id));
     total += 1;
     const passStatus: PassStatus = isPassed(signals, competency) ? "passed" : "not-yet";
     if (passStatus === "passed") passed += 1;

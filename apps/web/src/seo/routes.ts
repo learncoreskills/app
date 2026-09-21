@@ -1,20 +1,34 @@
 import type { Language } from "@learncoreskills/preferences";
 
 import { blogPosts, documentationEntries } from "../content/index.js";
+import { prerenderMathExercises } from "../content/prerenderMathExercises.js";
 import { allSubjects } from "../domain/curriculum/curriculum.js";
 import { skillsFrameworkDomains } from "../domain/curriculum/skillsFramework.js";
-import type { RouteDescriptor } from "./types.js";
+import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
+import { uniqueSlugFor } from "../domain/curriculum/subjectSyllabus.js";
+import type { RouteDescriptor, SyllabusItemRouteDescriptor } from "./types.js";
 
 const LANGUAGES: Language[] = ["en", "fr"];
+const GRADE_TIERS: SkillsFrameworkTier[] = ["P", "G1", "G2", "G3", "G4", "G5"];
 
 /** One `RouteDescriptor` per language for the same logical page (data-model.md validation rule:
  *  every route MUST have both an "en" and an "fr" entry). */
 function pair(
   path: string,
-  kind: Exclude<RouteDescriptor["kind"], "legacyRedirect">,
+  kind: Exclude<RouteDescriptor["kind"], "legacyRedirect" | "syllabusEntry" | "activity">,
   sourceId: string | null,
 ): RouteDescriptor[] {
   return LANGUAGES.map((lang) => ({ path, lang, kind, sourceId }));
+}
+
+/** Same as `pair`, for the two kinds that need `subjectId`/`itemLabel` alongside `path`. */
+function syllabusItemPair(
+  path: string,
+  kind: "syllabusEntry" | "activity",
+  subjectId: string,
+  itemLabel: string,
+): SyllabusItemRouteDescriptor[] {
+  return LANGUAGES.map((lang) => ({ path, lang, kind, sourceId: path, subjectId, itemLabel }));
 }
 
 function homeAndParentRoutes(): RouteDescriptor[] {
@@ -33,6 +47,59 @@ function subjectRoutes(): RouteDescriptor[] {
     .filter((id) => !trackedIds.includes(id));
   const allIds = [...trackedIds, ...referenceIds];
   return allIds.flatMap((id) => pair(`/subjects/${id}`, "subject", id));
+}
+
+/**
+ * someimprovements.md (#8): one crawlable `/subjects/:id/:slug.html` per syllabus row, every
+ * subject and grade — sourced from `skillsFrameworkSkillsByDomain`, the same static reference list
+ * every subject's Syllabus tab already renders from (025-subject-syllabus-pages), including
+ * Mathematics: every Mathematics row (tracked or reference) corresponds 1:1 to one bullet there
+ * (parity amendment, FR-004/SC-002), so this needs no live subject-math data — unlike activities,
+ * a syllabus row's existence, label and slug never depend on which competencies are actually
+ * tracked, only on which framework bullet it renders.
+ */
+function syllabusEntryRoutes(): RouteDescriptor[] {
+  const trackedIds = allSubjects.map((s) => s.id);
+  const referenceIds = skillsFrameworkDomains.map((d) => d.domainKey).filter((id) => !trackedIds.includes(id));
+  const allIds = [...trackedIds, ...referenceIds];
+
+  return allIds.flatMap((subjectId) => {
+    const byTier = skillsFrameworkSkillsByDomain[subjectId];
+    if (byTier === undefined) return [];
+
+    return GRADE_TIERS.flatMap((tier) => {
+      const labels = byTier[tier] ?? [];
+      const takenSlugs = new Set<string>();
+      return labels.flatMap((label) => {
+        const slug = uniqueSlugFor(label, takenSlugs);
+        return syllabusItemPair(`/subjects/${subjectId}/${slug}.html`, "syllabusEntry", subjectId, label);
+      });
+    });
+  });
+}
+
+/**
+ * someimprovements.md (#8): one crawlable `/subjects/mathematics/activities/:slug.html` per real
+ * Mathematics exercise (the only subject with any today) — sourced from `prerenderMathExercises`
+ * (populated only during prerender; see content/prerenderMathExercises.ts), deduped by `key` since
+ * the same exercise can back more than one syllabus row. Deliberately not grade-scoped: an
+ * exercise's own applicable grades are a runtime `createSession(grade, …)` concern, not a fixed
+ * property on `ExerciseDefinition` (subject-math's exercises.ts), and the app itself exposes one
+ * button per activity per subject regardless of which grade surfaced it — so one canonical page per
+ * activity, matching the URL shape someimprovements.md asked for (no grade segment).
+ */
+function activityRoutes(): RouteDescriptor[] {
+  const seenKeys = new Set<string>();
+  return prerenderMathExercises.flatMap((exercise) => {
+    if (seenKeys.has(exercise.key)) return [];
+    seenKeys.add(exercise.key);
+    return syllabusItemPair(
+      `/subjects/mathematics/activities/${exercise.key}.html`,
+      "activity",
+      "mathematics",
+      exercise.label,
+    );
+  });
 }
 
 function docsRoutes(): RouteDescriptor[] {
@@ -55,11 +122,15 @@ function blogRoutes(): RouteDescriptor[] {
  *  `pageMetadataFor` in its normal per-language form. Excludes `path === "/"` — the bare site root
  *  is `dist/index.html`, the actual SPA shell (which itself redirects client-side to `/en/`), not
  *  a legacy path needing its own separate redirect page; giving it one here would overwrite that
- *  shell file. */
+ *  shell file. Also excludes any `.html`-suffixed path (someimprovements.md #8's per-syllabus-
+ *  entry/per-activity URLs): those are new URLs introduced directly under `/:lang/...` with no
+ *  bare-path predecessor to redirect from, and the writer below assumes a directory-style path
+ *  (`<path>/index.html`) — appending that to an already-concrete `.html` filename would produce a
+ *  nonsensical nested path. */
 function legacyRedirectRoutes(canonical: RouteDescriptor[]): RouteDescriptor[] {
   const seen = new Map<string, RouteDescriptor>();
   for (const route of canonical) {
-    if (route.path !== "/" && !seen.has(route.path)) {
+    if (route.path !== "/" && !route.path.endsWith(".html") && !seen.has(route.path)) {
       seen.set(route.path, route);
     }
   }
@@ -78,6 +149,8 @@ export function allRoutes(): RouteDescriptor[] {
   const canonical = [
     ...homeAndParentRoutes(),
     ...subjectRoutes(),
+    ...syllabusEntryRoutes(),
+    ...activityRoutes(),
     ...docsRoutes(),
     ...blogRoutes(),
   ];
