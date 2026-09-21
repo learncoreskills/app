@@ -2,17 +2,28 @@ import { Link } from "react-router-dom";
 
 import { skillsFrameworkDomains } from "../domain/curriculum/skillsFramework.js";
 import { subjectLabelFor } from "../domain/curriculum/subjectSyllabus.js";
+import { useSubjectsIndex } from "../hooks/useSubjectsIndex.js";
 import { useTranslation } from "../i18n/useTranslation.js";
 
 /** 022-home-subjects-navigation: home page's subject picker — data-driven so a future subject needs no structural change here, only a new curriculum.ts entry.
  *  025-subject-syllabus-pages: lists every skills-framework domain (not only Mathematics), since
  *  every domain now has its own reachable subject page.
- *  027-seo-optimization: links now carry the current `:lang` segment. */
+ *  027-seo-optimization: links now carry the current `:lang` segment.
+ *  029-independent-deployment (T023): also consults the runtime `SubjectsIndex` — zero
+ *  independently-deployed subjects is valid, not an error (User Story 1), and is communicated
+ *  here rather than silently showing an empty "Subjects" card. Mathematics's own link continues
+ *  to come from `skillsFrameworkDomains`/`subjectLabelFor` (its illustrative-framework entry),
+ *  unaffected when the index is loading/unavailable, since FR-010 requires no visible behavior
+ *  change to today's mathematics experience. */
 export function SubjectsList() {
   const { t, lang } = useTranslation();
+  const subjectsIndexState = useSubjectsIndex();
 
   const mathDomain = skillsFrameworkDomains.find((d) => d.domainKey === "mathematics");
   const otherDomains = skillsFrameworkDomains.filter((d) => d.domainKey !== "mathematics");
+
+  const noSubjectsAvailable =
+    subjectsIndexState.status === "loaded" && subjectsIndexState.index.subjects.length === 0;
 
   return (
     <div className="subjects-container">
@@ -22,13 +33,17 @@ export function SubjectsList() {
             <span aria-hidden="true">📚</span>
             {t("subjectsList.heading")}
           </h2>
-          <ul className="subject-list">
-            <li key={mathDomain.domainKey}>
-              <Link to={`/${lang}/subjects/${mathDomain.domainKey}`} className="btn subject-link">
-                {subjectLabelFor(mathDomain.domainKey)}
-              </Link>
-            </li>
-          </ul>
+          {noSubjectsAvailable ? (
+            <p className="no-subjects-available">{t("subjectsList.noSubjectsAvailable")}</p>
+          ) : (
+            <ul className="subject-list">
+              <li key={mathDomain.domainKey}>
+                <Link to={`/${lang}/subjects/${mathDomain.domainKey}`} className="btn subject-link">
+                  {subjectLabelFor(mathDomain.domainKey)}
+                </Link>
+              </li>
+            </ul>
+          )}
         </div>
       )}
       <div className="card">

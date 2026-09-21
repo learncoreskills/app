@@ -1,10 +1,14 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { skillsFrameworkDomains } from "../domain/curriculum/skillsFramework.js";
 import { subjectLabelFor } from "../domain/curriculum/subjectSyllabus.js";
 import { SubjectsList } from "./SubjectsList.js";
+
+function jsonResponse(body: unknown): Response {
+  return { ok: true, status: 200, json: async () => body } as Response;
+}
 
 describe("SubjectsList", () => {
   // Pre-existing/unrelated to 028-french-localization: SubjectsList.tsx renders only Mathematics
@@ -47,6 +51,49 @@ describe("SubjectsList", () => {
       expect(
         screen.getByText("D'autres matières sont en préparation pour le lancement."),
       ).toBeInTheDocument();
+    });
+  });
+
+  describe("runtime SubjectsIndex (029-independent-deployment, T023)", () => {
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    it('shows "no subjects available" when the SubjectsIndex loads with zero entries, without treating it as an error', async () => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async () => jsonResponse({ subjects: [], generatedAt: new Date().toISOString() })),
+      );
+
+      render(
+        <MemoryRouter>
+          <SubjectsList />
+        </MemoryRouter>,
+      );
+
+      await waitFor(() =>
+        expect(screen.getByText("No subjects available yet.")).toBeInTheDocument(),
+      );
+      expect(screen.queryByRole("link", { name: "Mathematics" })).not.toBeInTheDocument();
+      expect(screen.queryByText(/error/i)).not.toBeInTheDocument();
+    });
+
+    it("keeps showing the Mathematics link when the SubjectsIndex fetch is unavailable (no visible behavior change, FR-010)", async () => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async () => {
+          throw new Error("network error");
+        }),
+      );
+
+      render(
+        <MemoryRouter>
+          <SubjectsList />
+        </MemoryRouter>,
+      );
+
+      expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument();
+      expect(screen.queryByText("No subjects available yet.")).not.toBeInTheDocument();
     });
   });
 });

@@ -1,6 +1,30 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
-import { afterEach } from "vitest";
+import { afterEach, beforeEach } from "vitest";
+
+import mathSubjectEntry from "@learncoreskills/subject-math";
+
+import { seedSubjectForTests } from "./domain/session/subjectLoader.js";
+
+/**
+ * Seeds every test with the real mathematics subject (029-independent-deployment) — most existing
+ * tests (practiceSession.test.ts, mixedSession's non-loader-focused suites, component tests
+ * exercising the GradePicker/skillTable/AdvancementReport/CompetencyReference, etc.) were written
+ * before subjects were runtime-loaded and expect `exercises`/`allCompetencies` to already be
+ * populated, with no explicit seeding call of their own. Sourced from the
+ * `@learncoreskills/subject-math` devDependency (vendored tarball — see apps/web/vendor/, no live
+ * registry exists yet) rather than a hand-written fake, so these tests exercise the framework
+ * against its real, current mathematics content instead of a stand-in (SC-004: no weakened
+ * coverage). A test suite that specifically exercises the loader's own `loading`/`unavailable`
+ * states or a fake/empty subject (subjectLoader.test.ts, exerciseRegistry.test.ts,
+ * mixedSession.test.ts) calls `resetSubjectLoaderForTests()`/`seedFakeMathSubject()` itself in its
+ * own `beforeEach`, which runs after this one and so overrides it for that test.
+ */
+beforeEach(async () => {
+  const mod = await mathSubjectEntry();
+  await mod.register();
+  seedSubjectForTests("math", mod);
+});
 
 afterEach(() => {
   cleanup();

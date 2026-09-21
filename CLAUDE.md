@@ -1,13 +1,8 @@
 # CLAUDE.md
 
-## Feature completion checklist — do not skip the blog step
+## Feature completion: specs → app → blog
 
-This repo is the `app` leg of a mandatory three-repo sequence defined in the project constitution
-(`../specs/.specify/memory/constitution.md`, "Development Workflow"): every feature needs a spec
-in `../specs`, an implementation here, **and** a write-up in `../blog` before it's considered
-complete.
-
-**Before telling the user an implementation here is finished**, check: does `../blog/` have a
-`YYYY-MM-DD-<slug>-plan-and-implementation.md` entry for this feature? If not, write one — match
-the existing posts' format (see any file in `../blog/`). This step has been forgotten before on
-this project; none of the `/speckit-*` skills check for it automatically.
+Canonical rule lives in `blog/CLAUDE.md` (sibling repo) — read it there, don't duplicate it here.
+Summary: a feature isn't done until spec.md (`../specs`), this implementation, and a blog
+write-up (`../blog`) all exist. No `/speckit-*` skill checks the blog step — verify it yourself
+before reporting a feature finished.

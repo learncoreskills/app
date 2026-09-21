@@ -70,6 +70,17 @@ export function composeMixedSession(
     .map((e) => selections.find((s) => s.exerciseKey === e.key))
     .filter((s): s is PracticeSessionSelection => s !== undefined);
 
+  // 029-independent-deployment: `exercises` is now a runtime-loaded live view (subjectLoader.ts)
+  // rather than a static import, so it can legitimately be empty (subject not yet loaded) even
+  // when `selections` is non-empty. allocateCounts' round-robin loop assumes at least one matched
+  // selection to make progress each pass — failing fast here turns "would hang forever" into a
+  // clear, immediate error instead.
+  if (orderedSelections.length === 0) {
+    throw new Error(
+      "composeMixedSession: none of the given selections matched a currently-loaded exercise",
+    );
+  }
+
   const counts = allocateCounts(orderedSelections);
 
   const slices = orderedSelections.flatMap((selection) => {

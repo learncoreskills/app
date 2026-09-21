@@ -4,7 +4,6 @@
   "type": "module",
   "workspaces": [
     "packages/core/*",
-    "packages/exercises/*",
     "apps/*"
   ],
   "scripts": {
