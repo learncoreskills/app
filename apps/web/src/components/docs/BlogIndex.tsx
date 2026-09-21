@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-import { blogPosts } from "../../content/index.js";
+import { useBlogIndex } from "../../hooks/useBlogIndex.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 
 const POSTS_PER_PAGE = 5;
@@ -9,13 +9,22 @@ const POSTS_PER_PAGE = 5;
 export function BlogIndex() {
   const { t, lang } = useTranslation();
   const [page, setPage] = useState(0);
-  const pageCount = Math.max(1, Math.ceil(blogPosts.length / POSTS_PER_PAGE));
-  const currentPosts = blogPosts.slice(page * POSTS_PER_PAGE, (page + 1) * POSTS_PER_PAGE);
+  const blogState = useBlogIndex();
+
+  // 029-independent-deployment: the blog index is now fetched at runtime (contracts/
+  // content-index-contract.md §3). `not-yet-fetched`/`loading` render the same shell as `loaded`
+  // with zero posts (no separate spinner) — the list is simply empty until the fetch resolves,
+  // consistent with FR-002-style "shell renders immediately" and avoiding layout flash for the
+  // common case where the fetch resolves in well under a render cycle.
+  const posts = blogState.status === "loaded" ? blogState.posts : [];
+  const pageCount = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
+  const currentPosts = posts.slice(page * POSTS_PER_PAGE, (page + 1) * POSTS_PER_PAGE);
 
   return (
     <div>
       <h1>{t("blogIndex.heading")}</h1>
       <p>{t("blogIndex.intro")}</p>
+      {blogState.status === "unavailable" && <p role="alert">{t("blogIndex.unavailable")}</p>}
       <ul className="docs-entry-list">
         {currentPosts.map((post) => (
           <li key={post.id}>

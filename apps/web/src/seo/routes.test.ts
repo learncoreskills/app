@@ -1,11 +1,34 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { blogPosts, documentationEntries } from "../content/index.js";
+import { blogPosts, documentationEntries, ensureBlogPostsLoaded } from "../content/index.js";
 import { allSubjects } from "../domain/curriculum/curriculum.js";
 import { skillsFrameworkDomains } from "../domain/curriculum/skillsFramework.js";
 import { allRoutes } from "./routes.js";
 
+const FIXTURE_POSTS = [
+  { id: "post-a", date: "2026-09-14", title: "Post A", summary: "Summary A", contentUrl: "post-a.md" },
+];
+
 describe("allRoutes", () => {
+  // 029-independent-deployment: blogRoutes() now reads blogPosts, which is populated by a runtime
+  // fetch (content/index.ts). test-setup.ts's own global beforeEach calls resetBlogPostsForTests()
+  // before this one runs, so every test here re-populates it against a stubbed fetch.
+  beforeEach(async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: true,
+        status: 200,
+        json: async () => ({ entries: FIXTURE_POSTS, generatedAt: new Date().toISOString() }),
+      })),
+    );
+    await ensureBlogPostsLoaded();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   it("produces both an en and an fr descriptor for every non-legacyRedirect path", () => {
     const routes = allRoutes().filter((r) => r.kind !== "legacyRedirect");
     const byPath = new Map<string, Set<string>>();

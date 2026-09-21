@@ -160,9 +160,11 @@ export type PlainStringKey =
   | "blogIndex.paginationAriaLabel"
   | "blogIndex.previous"
   | "blogIndex.next"
+  | "blogIndex.unavailable"
   // docs/BlogPostPage
   | "blogPostPage.notFound"
   | "blogPostPage.backToBlog"
+  | "blogPostPage.unavailable"
   // docs/MarkdownContent
   | "markdownContent.displayError";
 
@@ -327,7 +329,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "blogIndex.previous": "Previous",
     "blogIndex.next": "Next",
     "blogIndex.pageOf": ({ page, pageCount }) => `Page ${page} of ${pageCount}`,
+    "blogIndex.unavailable": "The blog is temporarily unavailable. Please try again later.",
 
+    "blogPostPage.unavailable": "This post is temporarily unavailable. Please try again later.",
     "blogPostPage.notFound": "This post couldn't be found.",
     "blogPostPage.backToBlog": "Back to blog",
 
@@ -490,7 +494,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "blogIndex.previous": "Précédent",
     "blogIndex.next": "Suivant",
     "blogIndex.pageOf": ({ page, pageCount }) => `Page ${page} sur ${pageCount}`,
+    "blogIndex.unavailable": "Le blog est temporairement indisponible. Veuillez réessayer plus tard.",
 
+    "blogPostPage.unavailable": "Cet article est temporairement indisponible. Veuillez réessayer plus tard.",
     "blogPostPage.notFound": "Cet article est introuvable.",
     "blogPostPage.backToBlog": "Retour au blog",
 

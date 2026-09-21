@@ -2,12 +2,15 @@
  * Post-`vite build` prerender step (research.md Decision 1, plan.md Project Structure). Run as
  * `node scripts/prerender.ts` after `vite build` (see package.json's "build" script).
  *
- * `src/content/index.ts` (and everything under `src/seo/` that imports it transitively) uses
- * `import.meta.glob`, a Vite-only syntax that plain Node cannot resolve on its own. So rather than
- * importing `prerenderEntry.ts` directly under Node, this script uses Vite's own programmatic
- * build API to bundle it into a single plain-JS module first (the same transform `vite build`
- * already applies to the app itself), then dynamically imports *that* bundle and runs it. No new
- * runtime dependency (no `tsx`/`vite-node`) is needed — `vite` is already a devDependency.
+ * `src/content/index.ts` (and everything under `src/seo/` that imports it transitively) still uses
+ * `import.meta.glob` for the docs pipeline (loadSpecs.ts/loadNarrativeDocs.ts, US4 — blog's own
+ * equivalent was replaced by a runtime fetch in 029-independent-deployment US3), a Vite-only
+ * syntax plain Node cannot resolve on its own. So rather than importing `prerenderEntry.ts`
+ * directly under Node, this script uses Vite's own programmatic build API to bundle it into a
+ * single plain-JS module first (the same transform `vite build` already applies to the app
+ * itself), then dynamically imports *that* bundle and runs it (now async — it fetches blog's
+ * deployed index.json before generating routes/sitemap). No new runtime dependency (no `tsx`/
+ * `vite-node`) is needed — `vite` is already a devDependency.
  */
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -52,9 +55,9 @@ async function main(): Promise<void> {
   try {
     const bundlePath = await bundlePrerenderEntry(bundleDir);
     const { runPrerender } = (await import(pathToFileURL(bundlePath).href)) as {
-      runPrerender: (distDir: string) => void;
+      runPrerender: (distDir: string) => Promise<void>;
     };
-    runPrerender(distDir);
+    await runPrerender(distDir);
   } finally {
     rmSync(bundleDir, { recursive: true, force: true });
   }

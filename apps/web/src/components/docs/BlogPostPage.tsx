@@ -1,15 +1,32 @@
 import { Link, useParams } from "react-router-dom";
 
-import { blogPosts } from "../../content/index.js";
+import { useBlogIndex } from "../../hooks/useBlogIndex.js";
+import { useBlogPostContent } from "../../hooks/useBlogPostContent.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import { MarkdownContent } from "./MarkdownContent.js";
 
 export function BlogPostPage() {
   const { id } = useParams<{ id: string }>();
   const { t, lang } = useTranslation();
-  const post = blogPosts.find((p) => p.id === id);
+  const blogState = useBlogIndex();
+  const post = blogState.status === "loaded" ? blogState.posts.find((p) => p.id === id) : undefined;
 
-  if (post === undefined) {
+  // A post's contentUrl is fetched on demand once the index has resolved it (contracts/
+  // content-index-contract.md §3: a per-entry fetch failure is scoped to this one post). The hook
+  // is called unconditionally (rules of hooks) with an empty contentUrl until `post` resolves;
+  // fetchBlogPostContent("") 404s harmlessly and is replaced the moment `post` is found.
+  const contentState = useBlogPostContent(post?.contentUrl ?? "");
+
+  if (blogState.status === "unavailable") {
+    return (
+      <div>
+        <p role="alert">{t("blogPostPage.unavailable")}</p>
+        <Link to={`/${lang}/blog`}>{t("blogPostPage.backToBlog")}</Link>
+      </div>
+    );
+  }
+
+  if (blogState.status === "loaded" && post === undefined) {
     return (
       <div>
         <p>{t("blogPostPage.notFound")}</p>
@@ -18,10 +35,26 @@ export function BlogPostPage() {
     );
   }
 
+  if (post === undefined) {
+    // `not-yet-fetched` / `loading`: index still in flight, so we don't yet know if this id
+    // exists — render nothing rather than a premature "not found" (avoids a loading-state flash
+    // of the wrong message).
+    return null;
+  }
+
+  if (contentState.status === "unavailable") {
+    return (
+      <div>
+        <p role="alert">{t("blogPostPage.unavailable")}</p>
+        <Link to={`/${lang}/blog`}>{t("blogPostPage.backToBlog")}</Link>
+      </div>
+    );
+  }
+
   return (
     <div>
       <p className="docs-entry-meta">{post.date}</p>
-      <MarkdownContent content={post.content} />
+      <MarkdownContent content={contentState.status === "loaded" ? contentState.content : ""} />
     </div>
   );
 }

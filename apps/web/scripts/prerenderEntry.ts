@@ -7,6 +7,7 @@
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
+import { ensureBlogPostsLoaded } from "../src/content/index.js";
 import { pageMetadataFor } from "../src/seo/pageMetadata.js";
 import { allRoutes } from "../src/seo/routes.js";
 import { buildRobotsTxt } from "../src/seo/robots.js";
@@ -99,12 +100,20 @@ function redirectHtmlFor(targetPath: string): string {
 `;
 }
 
-export function runPrerender(distDir: string): void {
+export async function runPrerender(distDir: string): Promise<void> {
   const shellPath = join(distDir, "index.html");
   if (!existsSync(shellPath)) {
     throw new Error(`prerender: ${shellPath} not found — run vite build first`);
   }
   const shellHtml = readFileSync(shellPath, "utf-8");
+
+  // 029-independent-deployment (US3, Decision 6): blog content is no longer inlined at build
+  // time — fetch the deployed distrib/blog/index.json so sitemap.xml/robots.txt and every blog
+  // post's prerendered <head> (title/description/OG/JSON-LD) reflect real posts. A fetch failure
+  // here (e.g. blog's own deploy hasn't landed yet, or is mid-rollout) resolves to zero blog
+  // routes rather than failing this build — consistent with contracts/content-index-contract.md
+  // §3's "unavailable, don't crash" — app's own deploy stays independent of blog's (Decision 5).
+  await ensureBlogPostsLoaded(SITE_ORIGIN);
 
   const routes = allRoutes();
   const canonicalRoutes = routes.filter(

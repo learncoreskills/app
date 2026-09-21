@@ -4,6 +4,7 @@ import { afterEach, beforeEach } from "vitest";
 
 import mathSubjectEntry from "@learncoreskills/subject-math";
 
+import { resetBlogPostsForTests } from "./content/index.js";
 import { seedSubjectForTests } from "./domain/session/subjectLoader.js";
 
 /**
@@ -24,6 +25,11 @@ beforeEach(async () => {
   const mod = await mathSubjectEntry();
   await mod.register();
   seedSubjectForTests("math", mod);
+  // 029-independent-deployment (US3): blogPosts is now fetched at runtime and cached (see
+  // content/index.ts). Reset it before every test so a fetch mock stubbed in one test can't leak
+  // its result into the next; a suite that specifically exercises the blog loader stubs
+  // `global.fetch` itself in its own test body, after this runs.
+  resetBlogPostsForTests();
 });
 
 afterEach(() => {
