@@ -5,8 +5,15 @@ import { describe, expect, it } from "vitest";
 import { skillsFrameworkSkillsByDomain } from "./skillsFrameworkSkills.js";
 import { buildMathematicsSyllabusGrade } from "./syllabus.js";
 
-const G1_SKILLS = skillsFrameworkSkillsByDomain["mathematics"]?.["G1"] ?? [];
-const G2_SKILLS = skillsFrameworkSkillsByDomain["mathematics"]?.["G2"] ?? [];
+// 030-math-skills-reference-migration: mathematics is now read live from the loaded subject
+// module (test-setup.ts's beforeEach seeds it), so these must be read lazily per-test, not
+// captured once at module-import time (which would run before that seeding).
+function g1Skills(): string[] {
+  return skillsFrameworkSkillsByDomain["mathematics"]?.["G1"] ?? [];
+}
+function g2Skills(): string[] {
+  return skillsFrameworkSkillsByDomain["mathematics"]?.["G2"] ?? [];
+}
 
 function competency(overrides: Partial<Competency> = {}): Competency {
   return {
@@ -36,8 +43,8 @@ function signalsFor(competencyId: string, grade: number, count: number, correctC
 describe("buildMathematicsSyllabusGrade", () => {
   it("returns one row per skillsFrameworkSkillsByDomain['mathematics'][tier] entry, matching parent-page reference counts (FR-004/SC-002)", () => {
     const result = buildMathematicsSyllabusGrade([], [], "G2", () => {});
-    expect(result.rows).toHaveLength(G2_SKILLS.length);
-    expect(result.rows.map((r) => r.label)).toEqual(G2_SKILLS);
+    expect(result.rows).toHaveLength(g2Skills().length);
+    expect(result.rows.map((r) => r.label)).toEqual(g2Skills());
   });
 
   it("renders a framework bullet with no matching tracked competency as a 'Reference' row with no fabricated status (FR-013)", () => {
@@ -50,7 +57,7 @@ describe("buildMathematicsSyllabusGrade", () => {
     const result = buildMathematicsSyllabusGrade([], [a], "G1", () => {});
     const row = result.rows[0];
     expect(row?.id).toBe("a");
-    expect(row?.label).toBe(G1_SKILLS[0]);
+    expect(row?.label).toBe(g1Skills()[0]);
     expect(row?.statusLabel).toBe("Not yet");
     expect(row?.statusIcon).toBe("○");
   });
@@ -67,12 +74,12 @@ describe("buildMathematicsSyllabusGrade", () => {
     const a = competency({ id: "a", targetGrade: 1, frameworkSkillId: "mathematics.G1.0" });
     const signals = signalsFor("a", 1, 20, 18);
     const result = buildMathematicsSyllabusGrade(signals, [a], "G1", () => {});
-    expect(result.passedTotal).toEqual({ passed: 1, total: G1_SKILLS.length });
+    expect(result.passedTotal).toEqual({ passed: 1, total: g1Skills().length });
   });
 
   it("returns passedTotal of 0/<syllabus entry count> when no competency in this grade is tracked", () => {
     const result = buildMathematicsSyllabusGrade([], [], "G2", () => {});
-    expect(result.passedTotal).toEqual({ passed: 0, total: G2_SKILLS.length });
+    expect(result.passedTotal).toEqual({ passed: 0, total: g2Skills().length });
   });
 
   it("returns an empty rows array for a tier with zero framework skills, no error", () => {

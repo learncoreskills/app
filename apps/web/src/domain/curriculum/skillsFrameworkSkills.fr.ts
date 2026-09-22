@@ -4,6 +4,7 @@
  * Static reference content only — kept in sync by hand alongside the English file.
  */
 import type { SkillsFrameworkTier } from "./skillsFrameworkSkills.js";
+import { getLoadedSubjectModule, subscribeToSubjectLoader } from "../session/subjectLoader.js";
 
 export const skillsFrameworkSkillsByDomainFr: Record<string, Partial<Record<SkillsFrameworkTier, string[]>>> = {
   "language-literacy": {
@@ -140,182 +141,7 @@ export const skillsFrameworkSkillsByDomainFr: Record<string, Partial<Record<Skil
       "Reconnaît quand un texte cherche à lui faire ressentir quelque chose, et comment il s'y prend.",
     ],
   },
-  "mathematics": {
-    P: [
-      "Compte des objets avec exactitude jusqu'à 20, un nombre par objet.",
-      "Reconnaît des quantités jusqu'à 5 d'un coup d'œil, sans compter.",
-      "Compare deux groupes et dit lequel en a le plus.",
-      "Reconnaît les chiffres écrits de 0 à 9.",
-      "Additionne et soustrait de petites quantités avec des objets devant lui.",
-      "Compare des objets directement : plus long/plus court, plus lourd/plus léger, contient plus/moins.",
-      "Connaît l'ordre du jour : matin, après-midi, soir, nuit.",
-      "Nomme les jours de la semaine.",
-      "Nomme le cercle, le carré, le triangle, le rectangle.",
-      "Utilise le vocabulaire de position : sur, sous, derrière, entre, à côté de.",
-    ],
-    G1: [
-      "Compte en avant et en arrière jusqu'à 100 à partir de n'importe quel nombre de départ.",
-      "Lit et écrit les nombres jusqu'à 100 en chiffres.",
-      "Compte de 2 en 2, de 5 en 5 et de 10 en 10.",
-      "Connaît les nombres pairs et impairs, et peut tester un nombre.",
-      "Utilise les nombres ordinaux (premier, deuxième, dixième).",
-      "Comprend un nombre à deux chiffres comme des dizaines et des unités.",
-      "Connaît par cœur tous les compléments à 10.",
-      "Additionne et soustrait dans la limite de 20.",
-      "Comprend la soustraction à la fois comme « enlever » et comme « différence entre ».",
-      "Comprend la multiplication comme une addition répétée et comme un tableau (matrice).",
-      "Partage une quantité également entre 2 et entre 4.",
-      "Additionne et soustrait mentalement dans la limite de 20, sans les doigts.",
-      "Reconnaît et trouve la moitié et le quart d'une forme et d'une petite quantité.",
-      "Mesure une longueur en centimètres entiers avec une règle, en partant de zéro.",
-      "Utilise correctement le vocabulaire de la mesure pour la longueur, la masse, la contenance et le temps.",
-      "Lit l'heure juste et la demi-heure sur une horloge à aiguilles.",
-      "Nomme les mois et les saisons, dans l'ordre.",
-      "Nomme les formes 2D et 3D courantes : cercle, triangle, carré, rectangle, cube, sphère, cylindre, cône.",
-      "Reconnaît une forme quelle que soit son orientation ou sa taille.",
-      "Décrit un trajet en utilisant gauche, droite, tout droit et les virages.",
-      "Trie des objets selon un critère choisi et explique la règle utilisée.",
-      "Lit un pictogramme simple.",
-      "Poursuit une suite répétitive et en décrit la règle.",
-      "Détermine si un problème en une étape nécessite une addition ou une soustraction.",
-    ],
-    G2: [
-      "Compte jusqu'à 1 000 ; lit et écrit les nombres jusqu'à 1 000.",
-      "Ordonne un ensemble de nombres jusqu'à 1 000 et les place sur une droite numérique.",
-      "Comprend les centaines, les dizaines et les unités ; décompose et recompose n'importe quel nombre à trois chiffres.",
-      "Dit la valeur de chaque chiffre dans un nombre à trois chiffres.",
-      "Connaît par cœur tous les compléments à 20.",
-      "Additionne et soustrait des nombres à deux chiffres avec retenue, à l'écrit.",
-      "Sait que l'addition est commutative et que la soustraction ne l'est pas.",
-      "Connaît par cœur les tables de 2, de 5 et de 10, dans les deux sens.",
-      "Comprend la division à la fois comme un partage et comme un groupement, et rencontre la notion de reste.",
-      "Additionne et soustrait mentalement un nombre à un chiffre à n'importe quel nombre à deux chiffres.",
-      "Double et calcule la moitié mentalement de n'importe quel nombre jusqu'à 50.",
-      "Reconnaît les tiers, les quarts et les cinquièmes ; sait que 2/4 = 1/2.",
-      "Mesure une masse avec une balance et une contenance avec un récipient gradué, en lisant les graduations.",
-      "Connaît les unités métriques et leurs relations : mm, cm, m, km ; g, kg ; ml, l.",
-      "Lit l'heure à cinq minutes près, et au quart d'heure.",
-      "Sait combien il y a de jours dans une semaine, de semaines dans une année, de jours dans chaque mois.",
-      "Compte les côtés, les sommets, les arêtes et les faces ; trie les formes selon leurs propriétés.",
-      "Reconnaît un axe de symétrie et complète une figure symétrique.",
-      "Décrit une position sur une grille avec des lettres et des nombres (B4).",
-      "Collecte des données avec un tableau de pointage et en tire un diagramme en barres.",
-      "Trouve le nombre manquant dans une équation simple (7 + ? = 12).",
-      "Résout un problème en une étape avec l'une des quatre opérations et écrit l'opération correspondante.",
-    ],
-    G3: [
-      "Lit, écrit et ordonne les nombres jusqu'à 10 000.",
-      "Étend la valeur de position aux milliers ; additionne et soustrait instantanément 1, 10, 100, 1 000 à n'importe quel nombre.",
-      "Additionne et soustrait des nombres à trois chiffres en colonnes, avec fluidité et exactitude.",
-      "Vérifie une soustraction par l'addition inverse.",
-      "Connaît par cœur les tables de 3, de 4 et de 8.",
-      "Multiplie un nombre à deux chiffres par un nombre à un chiffre, à l'écrit.",
-      "Sait que la multiplication est commutative et que la division ne l'est pas.",
-      "Additionne et soustrait mentalement deux nombres à deux chiffres.",
-      "Passe par 10 et par 100 comme stratégie délibérée.",
-      "Comprend une fraction comme un nombre sur la droite numérique, pas seulement comme une part de gâteau.",
-      "Trouve des fractions équivalentes et simplifie une fraction simple.",
-      "Additionne et soustrait des fractions de même dénominateur.",
-      "Lit un nombre décimal dans un prix et dans une mesure.",
-      "Convertit entre unités métriques voisines (cm↔m, g↔kg, ml↔l).",
-      "Mesure et calcule le périmètre d'un rectangle et d'une forme composée.",
-      "Lit l'heure à la minute près, en analogique et en numérique, et convertit entre les formats 12 et 24 heures.",
-      "Calcule une durée entre deux heures à l'intérieur d'une même heure.",
-      "Classe les triangles (équilatéral, isocèle, scalène, rectangle).",
-      "Classe les quadrilatères et sait pourquoi un carré est aussi un rectangle.",
-      "Identifie les angles droits, et les angles plus grands ou plus petits qu'un angle droit.",
-      "Utilise les quatre points cardinaux, et les quarts et demi-tours comme 90° et 180°.",
-      "Lit un diagramme en barres et un pictogramme avec une échelle (un symbole = 5).",
-      "Répond à des questions de comparaison à partir d'un tableau de données.",
-      "Poursuit une suite de nombres et en énonce la règle avec des mots.",
-      "Résout un problème en deux étapes, en effectuant les étapes dans le bon ordre.",
-      "Dessine une image, un schéma en barres ou un diagramme pour représenter un problème.",
-    ],
-    G4: [
-      "Lit, écrit et ordonne les nombres jusqu'à 1 000 000.",
-      "Comprend les nombres négatifs sur une droite numérique, et les utilise pour la température et les dettes.",
-      "Étend la valeur de position aux millions.",
-      "Arrondit n'importe quel nombre à la dizaine, à la centaine ou au millier le plus proche.",
-      "Additionne et soustrait des nombres à quatre chiffres, y compris à travers des zéros.",
-      "Connaît par cœur toutes les tables de multiplication jusqu'à 12×12, et les faits de division correspondants.",
-      "Multiplie un nombre à trois chiffres par un nombre à un chiffre.",
-      "Divise un nombre à trois chiffres par un nombre à un chiffre avec un reste, et dit ce que ce reste signifie dans le contexte.",
-      "Utilise mentalement l'arrondi et la compensation (+99 comme +100−1).",
-      "Donne instantanément n'importe quel résultat de table, en moins de trois secondes.",
-      "Compare et ordonne des fractions de dénominateurs différents.",
-      "Convertit entre fractions impropres et nombres fractionnaires.",
-      "Trouve une fraction d'une quantité (3/5 de 40).",
-      "Comprend les dixièmes et les centièmes comme des nombres décimaux ; place des décimaux sur une droite numérique.",
-      "Additionne et soustrait des décimaux à deux chiffres après la virgule.",
-      "Comprend le pourcentage comme « sur 100 ».",
-      "Calcule l'aire d'un rectangle, et d'une forme composée de rectangles.",
-      "Estime une longueur, une masse et un volume avant de mesurer, et se trompe peu.",
-      "Lit une échelle graduée dont les divisions intermédiaires ne sont pas indiquées.",
-      "Calcule des durées à cheval sur plusieurs heures et sur minuit ; lit un horaire et planifie un trajet avec.",
-      "Utilise un calendrier pour déterminer une date plusieurs semaines à l'avance.",
-      "Mesure et trace un angle avec un rapporteur, au degré près.",
-      "Sait que les angles sur une droite totalisent 180° et autour d'un point 360°, et l'utilise.",
-      "Sait que les angles d'un triangle totalisent 180°.",
-      "Place et lit des coordonnées dans le premier quadrant.",
-      "Translate et réfléchit une forme sur une grille.",
-      "Trace et lit un graphique linéaire, et décrit la tendance qu'il montre.",
-      "Trouve le mode et l'étendue d'un ensemble de données.",
-      "Utilise un symbole ou une case pour une inconnue et la résout.",
-      "Décrit la relation entre deux colonnes d'un tableau sous forme de règle.",
-      "Résout des problèmes à plusieurs étapes mêlant opérations et unités.",
-      "Travaille méthodiquement pour trouver *toutes* les solutions d'un problème, pas seulement une.",
-      "Explique sa méthode à voix haute de sorte qu'un autre enfant puisse la suivre.",
-    ],
-    G5: [
-      "Sait ce qu'est un nombre premier et identifie les nombres premiers inférieurs à 50.",
-      "Trouve tous les diviseurs d'un nombre inférieur à 100, et les multiples communs de deux petits nombres.",
-      "Reconnaît les carrés parfaits et connaît les carrés jusqu'à 12×12.",
-      "Lit et écrit les chiffres romains jusqu'à 1 000.",
-      "Étend la valeur de position à droite de la virgule : dixièmes, centièmes, millièmes.",
-      "Arrondit des nombres décimaux à un nombre donné de décimales.",
-      "Multiplie et divise par 10, 100 et 1 000 et explique ce qui arrive aux chiffres.",
-      "Additionne et soustrait n'importe quels nombres entiers et décimaux, avec fluidité, en colonnes.",
-      "Multiplie un nombre à quatre chiffres par un nombre à deux chiffres (multiplication posée).",
-      "Divise par un nombre à deux chiffres (division posée), en exprimant le reste comme un nombre entier, une fraction ou un décimal selon la situation.",
-      "Connaît les critères de divisibilité par 2, 3, 4, 5, 9 et 10.",
-      "Applique correctement l'ordre des opérations, y compris les parenthèses.",
-      "Multiplie mentalement un nombre à deux chiffres par un nombre à un chiffre.",
-      "Trouve mentalement 10 %, 25 %, 50 % et 75 % d'une quantité.",
-      "Estime un résultat avant de calculer, et remarque quand le résultat calculé est impossible.",
-      "Additionne et soustrait des fractions de dénominateurs différents.",
-      "Multiplie une fraction par un nombre entier, et par une autre fraction.",
-      "Convertit couramment entre fractions, décimaux et pourcentages pour les valeurs usuelles.",
-      "Multiplie et divise des décimaux par des nombres entiers.",
-      "Trouve n'importe quel pourcentage d'une quantité.",
-      "Calcule une augmentation et une diminution en pourcentage (une remise, une hausse de prix).",
-      "Comprend le rapport et partage une quantité selon un rapport donné (partager 20 en 3:1).",
-      "Résout des problèmes simples de proportionnalité (si 3 articles coûtent 12, combien coûtent 7 ?).",
-      "Calcule le volume d'un parallélépipède rectangle, et sait que 1 litre = 1 000 cm³.",
-      "Convertit entre unités métriques en deux étapes (mm→m, ml→l→cl).",
-      "Sait approximativement ce que vaut une unité impériale/coutumière en unités métriques, quand le contexte local en utilise une.",
-      "A une « règle corporelle » fiable : connaît sa propre taille, l'envergure de sa main, la longueur de son pas, et les utilise pour estimer.",
-      "Convertit avec aisance entre secondes, minutes, heures, jours et années.",
-      "Gère les décalages horaires assez bien pour organiser un appel avec un autre pays.",
-      "Trace une forme avec précision à partir d'un cahier des charges, avec règle, rapporteur et compas.",
-      "Nomme les parties d'un cercle : centre, rayon, diamètre, circonférence ; sait que le diamètre vaut deux fois le rayon.",
-      "Identifie le patron (développement) d'un cube et d'autres solides simples.",
-      "Place des coordonnées dans les quatre quadrants, avec des nombres négatifs.",
-      "Fait tourner une forme autour d'un point, et décrit la rotation.",
-      "Utilise et comprend une échelle sur un plan ou une carte (1 cm : 100 m).",
-      "Calcule la moyenne, et dit quand elle est ou n'est pas un résumé utile.",
-      "Lit un diagramme circulaire et relie ses secteurs à des fractions et des pourcentages.",
-      "Utilise le vocabulaire du hasard (impossible, improbable, une chance sur deux, probable, certain) et place des événements simples sur une échelle de 0 à 1.",
-      "Repère un graphique trompeur — un axe tronqué, une échelle absente, des années choisies pour arranger le résultat.",
-      "Utilise une lettre pour une inconnue ; remplace une valeur dans une formule simple.",
-      "Résout une équation à une étape et vérifie la solution en la substituant.",
-      "Exprime une règle générale d'une suite en fonction de la position d'un terme.",
-      "Juge si un résultat est raisonnable, en estimant d'abord et en vérifiant par rapport à la question.",
-      "Trouve sa propre erreur dans une réponse fausse, plutôt que de tout recommencer à l'aveugle.",
-      "Résout un problème comportant des informations manquantes ou superflues, et dit lesquelles.",
-      "Aborde un problème inconnu sans méthode enseignée, et avance en essayant, vérifiant et ajustant.",
-      "Utilise une calculatrice correctement *et* sait quand ne pas s'en servir — vérifie son résultat par rapport à une estimation mentale.",
-    ],
-  },
+  "mathematics": {},
   "science": {
     P: [
       "Demande « pourquoi ? » et « qu'est-ce qui se passe si ? » à propos du monde physique.",
@@ -1247,6 +1073,37 @@ export const skillsFrameworkSkillsByDomainFr: Record<string, Partial<Record<Skil
     ],
   },
 };
+
+interface MathSubjectModuleShape {
+  skillsReference?: {
+    en: Partial<Record<SkillsFrameworkTier, string[]>>;
+    fr: Partial<Record<SkillsFrameworkTier, string[]>>;
+  };
+}
+
+function loadedMathModule(): MathSubjectModuleShape | undefined {
+  return getLoadedSubjectModule("math") as (MathSubjectModuleShape & { subjectId: string }) | undefined;
+}
+
+/**
+ * Keeps `skillsFrameworkSkillsByDomainFr["mathematics"]` in sync with the loaded mathematics
+ * subject module's `skillsReference.fr` (030-math-skills-reference-migration) — same shape as
+ * `skillsFrameworkSkills.ts`'s `syncMathSkillsReferenceFromLoader`, including tolerating a
+ * loaded module that predates this feature and carries no `skillsReference` field.
+ */
+function syncMathSkillsReferenceFromLoader(): void {
+  const fr = loadedMathModule()?.skillsReference?.fr ?? {};
+  const tiers = skillsFrameworkSkillsByDomainFr["mathematics"]!;
+  for (const key of Object.keys(tiers)) {
+    delete tiers[key as SkillsFrameworkTier];
+  }
+  Object.assign(tiers, fr);
+}
+
+subscribeToSubjectLoader(() => {
+  syncMathSkillsReferenceFromLoader();
+});
+syncMathSkillsReferenceFromLoader();
 
 export const skillsFrameworkTierLabelsFr: Record<SkillsFrameworkTier, string> = {
   P: "Maternelle",
