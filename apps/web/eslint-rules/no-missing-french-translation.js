@@ -11,7 +11,15 @@
  * Does NOT flag a wholly-missing key — that is a `tsc` compile error by construction (rule 4).
  * Reports as an error (this rule is always registered with severity "error" in eslint.config.js;
  * the rule itself has no `warn` path — rule 5).
+ *
+ * Exemption: a fixed set of keys (BRAND_NAME_KEYS below) are proper nouns that are intentionally
+ * identical across locales (e.g. the product brand name is not translated into French). These are
+ * still checked for the empty-string case, just not for the identical-to-English case.
  */
+
+/** StringKeys whose EN/FR values are allowed to be byte-for-byte identical because the value is a
+ *  proper noun (brand name) that is not translated, rather than a forgotten translation. */
+const BRAND_NAME_KEYS = new Set(["appNav.brandName"]);
 
 /** @type {import('eslint').Rule.RuleModule} */
 export default {
@@ -102,7 +110,7 @@ export default {
             continue;
           }
 
-          if (frenchEntry.text === englishEntry.text) {
+          if (frenchEntry.text === englishEntry.text && !BRAND_NAME_KEYS.has(key)) {
             context.report({
               node: frenchEntry.property,
               messageId: "identicalToEnglish",

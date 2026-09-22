@@ -45,6 +45,16 @@ describe("no-missing-french-translation", () => {
             };
           `,
         },
+        {
+          // "appNav.brandName" is an allowlisted proper noun: identical EN/FR is intentional, not
+          // a forgotten translation.
+          code: `
+            export const strings = {
+              en: { "appNav.brandName": "Learn Core Skills" },
+              fr: { "appNav.brandName": "Learn Core Skills" },
+            };
+          `,
+        },
       ],
       invalid: [
         {
@@ -73,6 +83,17 @@ describe("no-missing-french-translation", () => {
             };
           `,
           errors: [{ messageId: "identicalToEnglish" }],
+        },
+        {
+          // The brand-name allowlist only exempts the identical-to-English check; an empty
+          // French value for the same key is still flagged.
+          code: `
+            export const strings = {
+              en: { "appNav.brandName": "Learn Core Skills" },
+              fr: { "appNav.brandName": "" },
+            };
+          `,
+          errors: [{ messageId: "emptyFrench" }],
         },
       ],
     });
