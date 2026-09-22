@@ -39,6 +39,12 @@
   border-radius: 0.4rem;
 }
 
+.app-nav-brand {
+  margin-left: 0.5rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .app-nav-current-page {
   font-weight: 700;
 }

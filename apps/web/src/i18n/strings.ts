@@ -98,6 +98,7 @@ export type PlainStringKey =
   | "appNav.addOrChooseChild"
   | "appNav.toggleMenu"
   | "appNav.logoAriaLabel"
+  | "appNav.brandName"
   // nav/LanguageFlagControl
   | "languageFlagControl.ariaLabel"
   | "languageFlagControl.english"
@@ -240,6 +241,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "appNav.addOrChooseChild": "Add or choose a child",
     "appNav.toggleMenu": "Toggle menu",
     "appNav.logoAriaLabel": "Learn Core Skills — go to Home",
+    "appNav.brandName": "Learn Core Skills",
     "appNav.languageAriaLabel": ({ languageLabel }) => `Language: ${languageLabel}`,
 
     "languageFlagControl.ariaLabel": "Language preference",
@@ -396,6 +398,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "appNav.addOrChooseChild": "Ajouter ou choisir un enfant",
     "appNav.toggleMenu": "Ouvrir le menu",
     "appNav.logoAriaLabel": "Learn Core Skills — retour à l'accueil",
+    "appNav.brandName": "Learn Core Skills",
     "appNav.languageAriaLabel": ({ languageLabel }) => `Langue : ${languageLabel}`,
 
     "languageFlagControl.ariaLabel": "Préférence de langue",

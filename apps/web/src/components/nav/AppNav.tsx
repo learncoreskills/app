@@ -101,6 +101,7 @@ export function AppNav() {
       <nav className="app-nav-bar" aria-label={t("appNav.ariaLabel")}>
         <Link to={`/${lang}/`} className="app-nav-logo" aria-label={t("appNav.logoAriaLabel")}>
           <img src="/icon-192.png" alt="" width={32} height={32} />
+          <span className="app-nav-brand">{t("appNav.brandName")}</span>
         </Link>
 
         <span className="app-nav-current-page">
