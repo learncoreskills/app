@@ -77,6 +77,15 @@ jobs:
         with:
           path: app
 
+      # apps/web/src/content/loadSpecs.ts and loadNarrativeDocs.ts build-time-glob the sibling
+      # specs repo (see the `quality` job above) — DocsIndex/DocPage tests need this checked out
+      # too, or documentationEntries is empty and French DocsIndex assertions fail.
+      - uses: actions/checkout@v4
+        with:
+          repository: learncoreskills/specs
+          path: specs
+          token: ${{ secrets.READ_TOKEN }}
+
       - uses: actions/setup-node@v4
         with:
           node-version-file: "app/.nvmrc"
