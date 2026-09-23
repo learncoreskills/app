@@ -26,6 +26,8 @@
  * Keep in sync with `skillsFrameworkDomains` (domain identity/order) and with the source
  * markdown by hand; this is a point-in-time snapshot, not a generated-at-build artifact.
  */
+import { getLoadedSubjectModule, subscribeToSubjectLoader } from "../session/subjectLoader.js";
+
 export type SkillsFrameworkTier = "P" | "G1" | "G2" | "G3" | "G4" | "G5";
 
 export const skillsFrameworkTierLabels: Record<SkillsFrameworkTier, string> = {
@@ -172,182 +174,7 @@ export const skillsFrameworkSkillsByDomain: Record<string, Partial<Record<Skills
       "Recognises when a text is trying to make them feel something, and how it does it.",
     ],
   },
-  "mathematics": {
-    P: [
-      "Counts objects accurately to 20, one number per object.",
-      "Recognises quantities up to 5 at a glance, without counting.",
-      "Compares two groups and says which has more.",
-      "Recognises written digits 0–9.",
-      "Adds and subtracts small quantities with objects in front of them.",
-      "Compares objects directly: longer/shorter, heavier/lighter, holds more/less.",
-      "Knows the order of the day: morning, afternoon, evening, night.",
-      "Names the days of the week.",
-      "Names circle, square, triangle, rectangle.",
-      "Uses positional language: on, under, behind, between, next to.",
-    ],
-    G1: [
-      "Counts forwards and backwards to 100 from any starting number.",
-      "Reads and writes numbers to 100 in digits.",
-      "Counts in 2s, 5s and 10s.",
-      "Knows odd and even, and can test a number.",
-      "Uses ordinal numbers (first, second, tenth).",
-      "Understands a two-digit number as tens and units.",
-      "Knows all number bonds within 10 by heart.",
-      "Adds and subtracts within 20.",
-      "Understands subtraction as both \"take away\" and \"difference between\".",
-      "Understands multiplication as repeated addition and as an array.",
-      "Shares a quantity equally between 2 and between 4.",
-      "Adds and subtracts within 20 mentally, without fingers.",
-      "Recognises and finds a half and a quarter of a shape and of a small quantity.",
-      "Measures length in whole centimetres with a ruler, starting from zero.",
-      "Uses the vocabulary of measure correctly across length, mass, capacity and time.",
-      "Tells the time to the hour and half-hour on an analogue clock.",
-      "Names the months and the seasons, in order.",
-      "Names common 2D and 3D shapes: circle, triangle, square, rectangle, cube, sphere, cylinder, cone.",
-      "Recognises a shape whatever its orientation or size.",
-      "Describes a route using left, right, forward and turns.",
-      "Sorts objects by a chosen criterion and explains the rule used.",
-      "Reads a simple pictogram.",
-      "Continues a repeating pattern and describes its rule.",
-      "Chooses whether a one-step word problem needs addition or subtraction.",
-    ],
-    G2: [
-      "Counts to 1,000; reads and writes numbers to 1,000.",
-      "Orders any set of numbers to 1,000 and places them on a number line.",
-      "Understands hundreds, tens and units; partitions and recombines any three-digit number.",
-      "Says what each digit is worth in a three-digit number.",
-      "Knows all number bonds within 20 by heart.",
-      "Adds and subtracts two-digit numbers with regrouping, written down.",
-      "Knows that addition is commutative and subtraction is not.",
-      "Knows the 2, 5 and 10 times tables by heart, both ways.",
-      "Understands division as both sharing and grouping, and meets remainders.",
-      "Adds and subtracts a one-digit number to any two-digit number mentally.",
-      "Doubles and halves any number to 50 mentally.",
-      "Recognises thirds, quarters and fifths; knows 2/4 = 1/2.",
-      "Measures mass on a scale and capacity in a jug, reading the graduations.",
-      "Knows the metric units and their relationships: mm, cm, m, km; g, kg; ml, l.",
-      "Tells the time to five minutes, and to the quarter hour.",
-      "Knows how many days in a week, weeks in a year, days in each month.",
-      "Counts sides, vertices, edges and faces; sorts shapes by their properties.",
-      "Recognises a line of symmetry and completes a symmetrical figure.",
-      "Describes a position on a grid with letters and numbers (B4).",
-      "Collects data with a tally chart and draws a bar chart from it.",
-      "Finds the missing number in a simple equation (7 + ? = 12).",
-      "Solves a one-step word problem in any of the four operations and writes the number sentence.",
-    ],
-    G3: [
-      "Reads, writes and orders numbers to 10,000.",
-      "Extends place value to thousands; adds and subtracts 1, 10, 100, 1,000 to any number instantly.",
-      "Adds and subtracts three-digit numbers in columns, fluently and accurately.",
-      "Checks a subtraction with the inverse addition.",
-      "Knows the 3, 4 and 8 times tables by heart.",
-      "Multiplies a two-digit number by a one-digit number, written down.",
-      "Knows that multiplication is commutative and division is not.",
-      "Adds and subtracts two two-digit numbers mentally.",
-      "Bridges through 10 and through 100 as a deliberate strategy.",
-      "Understands a fraction as a number on the number line, not only as part of a cake.",
-      "Finds equivalent fractions and simplifies a simple fraction.",
-      "Adds and subtracts fractions with the same denominator.",
-      "Reads a decimal in a price and in a measurement.",
-      "Converts between adjacent metric units (cm↔m, g↔kg, ml↔l).",
-      "Measures and calculates the perimeter of a rectangle and of a compound shape.",
-      "Tells the time to the minute, analogue and digital, and converts between 12- and 24-hour clocks.",
-      "Calculates a duration between two times within the hour.",
-      "Classifies triangles (equilateral, isosceles, scalene, right-angled).",
-      "Classifies quadrilaterals and knows why a square is also a rectangle.",
-      "Identifies right angles, and angles greater and smaller than a right angle.",
-      "Uses the four compass directions, and quarter/half turns as 90° and 180°.",
-      "Reads a bar chart and a pictogram with a scale (one symbol = 5).",
-      "Answers comparison questions from a table of data.",
-      "Continues a number sequence and states its rule in words.",
-      "Solves a two-step word problem, doing the steps in the right order.",
-      "Draws a picture, bar model or diagram to represent a problem.",
-    ],
-    G4: [
-      "Reads, writes and orders numbers to 1,000,000.",
-      "Understands negative numbers on a number line, and uses them for temperature and debt.",
-      "Extends place value to millions.",
-      "Rounds any number to the nearest 10, 100 or 1,000.",
-      "Adds and subtracts four-digit numbers, including across zeros.",
-      "Knows all multiplication tables to 12×12 by heart, and the matching division facts.",
-      "Multiplies a three-digit number by a one-digit number.",
-      "Divides a three-digit number by a one-digit number with a remainder, and says what the remainder means in context.",
-      "Uses rounding and compensation mentally (+99 as +100−1).",
-      "Multiplies any table fact instantly, in under three seconds.",
-      "Compares and orders fractions with different denominators.",
-      "Converts between improper fractions and mixed numbers.",
-      "Finds a fraction of a quantity (3/5 of 40).",
-      "Understands tenths and hundredths as decimals; places decimals on a number line.",
-      "Adds and subtracts decimals to two places.",
-      "Understands percentage as \"out of 100\".",
-      "Calculates the area of a rectangle, and of a shape made of rectangles.",
-      "Estimates a length, a mass and a volume before measuring, and is roughly right.",
-      "Reads a scale with unlabelled intermediate divisions.",
-      "Calculates durations crossing hours and midnight; reads a timetable and plans a journey with it.",
-      "Uses a calendar to work out a date some weeks ahead.",
-      "Measures and draws an angle with a protractor, to the nearest degree.",
-      "Knows that angles on a straight line total 180° and around a point 360°, and uses it.",
-      "Knows the angles of a triangle sum to 180°.",
-      "Plots and reads coordinates in the first quadrant.",
-      "Translates and reflects a shape on a grid.",
-      "Draws and reads a line graph, and describes the trend it shows.",
-      "Finds the mode and the range of a data set.",
-      "Uses a symbol or a box for an unknown and solves for it.",
-      "Describes the relationship between two columns of a table as a rule.",
-      "Solves multi-step problems mixing operations and units.",
-      "Works systematically to find *all* the solutions to a problem, not just one.",
-      "Explains their method aloud so another child can follow it.",
-    ],
-    G5: [
-      "Knows what a prime number is and identifies the primes below 50.",
-      "Finds all factors of a number below 100, and common multiples of two small numbers.",
-      "Recognises square numbers and knows the squares to 12×12.",
-      "Reads and writes Roman numerals to 1,000.",
-      "Extends place value to the right of the decimal point: tenths, hundredths, thousandths.",
-      "Rounds decimals to a given number of decimal places.",
-      "Multiplies and divides by 10, 100 and 1,000 and explains what happens to the digits.",
-      "Adds and subtracts any whole numbers and decimals, fluently, in columns.",
-      "Multiplies a four-digit number by a two-digit number (long multiplication).",
-      "Divides by a two-digit number (long or short division), expressing the remainder as a whole number, a fraction or a decimal as the situation demands.",
-      "Knows the divisibility tests for 2, 3, 4, 5, 9 and 10.",
-      "Applies the order of operations correctly, including brackets.",
-      "Multiplies a two-digit number by a one-digit number mentally.",
-      "Finds 10%, 25%, 50% and 75% of a quantity mentally.",
-      "Estimates an answer before calculating, and notices when the calculated answer is impossible.",
-      "Adds and subtracts fractions with different denominators.",
-      "Multiplies a fraction by a whole number, and by another fraction.",
-      "Converts fluently between fractions, decimals and percentages for the common values.",
-      "Multiplies and divides decimals by whole numbers.",
-      "Finds any percentage of a quantity.",
-      "Calculates a percentage increase and a percentage decrease (a discount, a price rise).",
-      "Understands ratio and shares a quantity in a given ratio (share 20 in 3:1).",
-      "Solves simple scaling problems (if 3 items cost 12, what do 7 cost).",
-      "Calculates the volume of a cuboid, and knows that 1 litre = 1,000 cm³.",
-      "Converts between metric units across two steps (mm→m, ml→l→cl).",
-      "Knows roughly what an imperial/customary unit is worth in metric, when the local context uses one.",
-      "Has a reliable body-ruler: knows their own height, hand span, pace length, and uses them to estimate.",
-      "Converts between seconds, minutes, hours, days and years fluently.",
-      "Handles time-zone differences well enough to schedule a call to another country.",
-      "Draws a shape accurately from a specification, with ruler, protractor and compasses.",
-      "Names the parts of a circle: centre, radius, diameter, circumference; knows the diameter is twice the radius.",
-      "Identifies the net of a cube and of other simple solids.",
-      "Plots coordinates in all four quadrants, with negatives.",
-      "Rotates a shape about a point, and describes the rotation.",
-      "Uses and understands a scale on a plan or map (1 cm : 100 m).",
-      "Calculates the mean, and says when it is and is not a useful summary.",
-      "Reads a pie chart and relates its sectors to fractions and percentages.",
-      "Uses the language of chance (impossible, unlikely, even chance, likely, certain) and places simple events on a 0–1 scale.",
-      "Spots a misleading graph — a truncated axis, a missing scale, cherry-picked years.",
-      "Uses a letter for an unknown; substitutes a value into a simple formula.",
-      "Solves a one-step equation and checks the solution by substituting it back.",
-      "Expresses a general rule for a sequence in terms of its position.",
-      "Judges whether an answer is reasonable, by estimating first and by checking against the question.",
-      "Finds their own mistake in a wrong answer, rather than starting over blindly.",
-      "Solves a problem with missing or surplus information, and says which is which.",
-      "Tackles an unfamiliar problem with no taught method, and gets somewhere by trying, checking and adjusting.",
-      "Uses a calculator correctly *and* knows when not to — checks its output against a mental estimate.",
-    ],
-  },
+  "mathematics": {},
   "science": {
     P: [
       "Asks \"why?\" and \"what happens if?\" about the physical world.",
@@ -1279,4 +1106,37 @@ export const skillsFrameworkSkillsByDomain: Record<string, Partial<Record<Skills
     ],
   },
 };
+
+interface MathSubjectModuleShape {
+  skillsReference?: {
+    en: Partial<Record<SkillsFrameworkTier, string[]>>;
+    fr: Partial<Record<SkillsFrameworkTier, string[]>>;
+  };
+}
+
+function loadedMathModule(): MathSubjectModuleShape | undefined {
+  return getLoadedSubjectModule("math") as (MathSubjectModuleShape & { subjectId: string }) | undefined;
+}
+
+/**
+ * Keeps `skillsFrameworkSkillsByDomain["mathematics"]` in sync with the loaded mathematics
+ * subject module's `skillsReference.en` (030-math-skills-reference-migration) — mirrors
+ * `curriculum.ts`'s `syncCurriculumFromLoader`. The `"mathematics"` key itself always stays
+ * present (possibly `{}` before the subject loads, or if the loaded module predates this
+ * feature and carries no `skillsReference` field) so every other domain-key invariant
+ * (skillsFrameworkSkills.test.ts) keeps holding regardless of load state.
+ */
+function syncMathSkillsReferenceFromLoader(): void {
+  const en = loadedMathModule()?.skillsReference?.en ?? {};
+  const tiers = skillsFrameworkSkillsByDomain["mathematics"]!;
+  for (const key of Object.keys(tiers)) {
+    delete tiers[key as SkillsFrameworkTier];
+  }
+  Object.assign(tiers, en);
+}
+
+subscribeToSubjectLoader(() => {
+  syncMathSkillsReferenceFromLoader();
+});
+syncMathSkillsReferenceFromLoader();
 
