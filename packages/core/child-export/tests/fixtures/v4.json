@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 4,
+  "exportedAt": 1758009600000,
+  "profile": {
+    "id": "fixture-child-4",
+    "alias": "Sample Child Four",
+    "createdAt": 1757923200000,
+    "currentGrade": 4
+  },
+  "recentAnswers": [
+    {
+      "id": "fixture-child-4:number-sense:1758009540000:q2",
+      "childId": "fixture-child-4",
+      "subjectId": "number-sense",
+      "competencyId": "math.addition.mental",
+      "grade": 2,
+      "questionId": "q2",
+      "correctAnswer": 9,
+      "submittedAnswer": 9,
+      "correct": true,
+      "timestamp": 1758009540000
+    },
+    {
+      "id": "fixture-child-4:number-sense:1757923260000:q1",
+      "childId": "fixture-child-4",
+      "subjectId": "number-sense",
+      "competencyId": "math.addition.mental",
+      "grade": 1,
+      "questionId": "q1",
+      "correctAnswer": 7,
+      "submittedAnswer": 8,
+      "correct": false,
+      "timestamp": 1757923260000
+    }
+  ],
+  "monthlyScores": [
+    {
+      "id": "fixture-child-4:number-sense:2025-09",
+      "childId": "fixture-child-4",
+      "subjectId": "number-sense",
+      "yearMonth": "2025-09",
+      "attemptsCount": 2,
+      "correctCount": 1,
+      "isFrozen": false,
+      "lastUpdatedAt": 1758009540000
+    }
+  ]
+}

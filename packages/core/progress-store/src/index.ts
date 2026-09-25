@@ -7,6 +7,7 @@ import {
 } from "./database.js";
 import { migrateFromLocalStorageIfNeeded } from "./migrate-from-local-storage.js";
 import { getCurrentMonthScore, getMonthlyScores, putMonthlyScoreForAnswer } from "./monthly-scores.js";
+import { restoreProgress } from "./restore.js";
 import type { AnsweredQuestionEntry } from "./types.js";
 
 export interface RecordAnswerInput {
@@ -94,5 +95,39 @@ export async function isStorageAvailable(): Promise<boolean> {
   }
 }
 
-export { getRecentAnswers, getMonthlyScores, getCurrentMonthScore, migrateFromLocalStorageIfNeeded };
+/**
+ * Deletes every `answeredQuestions` and `monthlyScores` row for `childId`, in one transaction
+ * (FR-016, data-model.md "Deletion cascade"). Called alongside profile removal so deleting a
+ * child's profile also deletes its progress data.
+ */
+export async function deleteChildProgress(childId: string): Promise<void> {
+  const db = await openDatabase();
+  const tx = db.transaction([ANSWERED_QUESTIONS_STORE, MONTHLY_SCORES_STORE], "readwrite");
+
+  for (const storeName of [ANSWERED_QUESTIONS_STORE, MONTHLY_SCORES_STORE]) {
+    const store = tx.objectStore(storeName);
+    const index = store.index(CHILD_SUBJECT_INDEX);
+    const range = IDBKeyRange.bound([childId, ""], [childId, "￿"]);
+    const request = index.openCursor(range);
+    request.onsuccess = () => {
+      const cursor = request.result;
+      if (!cursor) return;
+      cursor.delete();
+      cursor.continue();
+    };
+  }
+
+  await new Promise<void>((resolve, reject) => {
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+export {
+  getRecentAnswers,
+  getMonthlyScores,
+  getCurrentMonthScore,
+  migrateFromLocalStorageIfNeeded,
+  restoreProgress,
+};
 export type { AnsweredQuestionEntry, MonthlyScore } from "./types.js";

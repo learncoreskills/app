@@ -17,7 +17,7 @@ describe("ExportChildButton", () => {
   });
 
   it("calls exportChild with the active child's id when clicked", async () => {
-    const spy = vi.spyOn(exportChildModule, "exportChild").mockImplementation(() => {});
+    const spy = vi.spyOn(exportChildModule, "exportChild").mockResolvedValue(undefined);
     const user = userEvent.setup();
 
     render(<ExportChildButton childId="child-1" />);

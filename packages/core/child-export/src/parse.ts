@@ -1,11 +1,14 @@
-import type { MasterySignal } from "@learncoreskills/plugin-engine";
+import type { AnsweredQuestionEntry, MonthlyScore } from "@learncoreskills/progress-store";
 
-import { migrations, OLDEST_SUPPORTED_SCHEMA_VERSION } from "./migrations.js";
-import { CURRENT_SCHEMA_VERSION, type ChildExportFileV3 } from "./types.js";
+import { migrations, OLDEST_SUPPORTED_SCHEMA_VERSION, type MigrationContext } from "./migrations.js";
+import { CURRENT_SCHEMA_VERSION, type ChildExportFileV4 } from "./types.js";
 
 export interface ParsedChildExport {
-  profile: ChildExportFileV3["profile"];
-  masterySignals: MasterySignal[];
+  profile: ChildExportFileV4["profile"];
+  /** Up to 50 most recent per subject (contracts/progress-store.md) — the caller restores these
+   *  into `progress-store` (e.g. via its insert functions), `parseChildExport` itself does no I/O. */
+  recentAnswers: AnsweredQuestionEntry[];
+  monthlyScores: MonthlyScore[];
 }
 
 export type ParseResult =
@@ -26,7 +29,7 @@ function isValidCurrentGrade(value: unknown): value is "P" | 1 | 2 | 3 | 4 | 5 |
 
 function isValidShape(
   data: unknown,
-): data is Omit<ChildExportFileV3, "schemaVersion" | "exportedAt"> {
+): data is Omit<ChildExportFileV4, "schemaVersion" | "exportedAt"> {
   // Defensive: `data` here is always `migrated`, which is always a non-null object by the time
   // parseChildExport calls this (either `raw` itself, already checked, or this file's own
   // migrate() output, which always spreads into an object). Guards against a future migration
@@ -43,7 +46,7 @@ function isValidShape(
   if (typeof p.createdAt !== "number") return false;
   if (!isValidCurrentGrade(p.currentGrade)) return false;
 
-  return Array.isArray(candidate.masterySignals);
+  return Array.isArray(candidate.recentAnswers) && Array.isArray(candidate.monthlyScores);
 }
 
 /**
@@ -51,9 +54,16 @@ function isValidShape(
  * contracts/child-export-file.md's "Consumer side". Never throws — every failure path is a
  * returned `ok: false`. Reading the file and JSON.parse-ing its text is the caller's job
  * (apps/web/src/io/importChild.ts), which is why "unreadable" is not one of the reasons returned
- * here.
+ * here. `resolveSubjectId` is only consulted when migrating a pre-v4 file (whose signals only
+ * carry `competencyId`, not `subjectId` — migrations.ts's `3 -> 4` step); it is unused when
+ * `raw` is already schema v4. Defaults to resolving nothing, matching
+ * `progress-store`'s `migrateFromLocalStorageIfNeeded` default (a signal that can't be resolved
+ * is dropped, never guessed).
  */
-export function parseChildExport(raw: unknown): ParseResult {
+export function parseChildExport(
+  raw: unknown,
+  resolveSubjectId: MigrationContext["resolveSubjectId"] = () => undefined,
+): ParseResult {
   if (typeof raw !== "object" || raw === null) {
     return { ok: false, reason: "invalid-shape" };
   }
@@ -85,7 +95,7 @@ export function parseChildExport(raw: unknown): ParseResult {
       /* v8 ignore next 2 */
       return { ok: false, reason: "unsupported-older-version" };
     }
-    migrated = step.migrate(migrated);
+    migrated = step.migrate(migrated, { resolveSubjectId });
     version += 1;
   }
 
@@ -102,7 +112,8 @@ export function parseChildExport(raw: unknown): ParseResult {
         createdAt: migrated.profile.createdAt,
         currentGrade: migrated.profile.currentGrade,
       },
-      masterySignals: migrated.masterySignals as MasterySignal[],
+      recentAnswers: migrated.recentAnswers as AnsweredQuestionEntry[],
+      monthlyScores: migrated.monthlyScores as MonthlyScore[],
     },
   };
 }

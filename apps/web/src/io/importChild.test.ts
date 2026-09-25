@@ -1,15 +1,28 @@
 import { getActiveChildId, listChildProfiles } from "@learncoreskills/profiles";
+import { getRecentAnswers } from "@learncoreskills/progress-store";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { readMasterySignals } from "../storage/masterySignals.js";
-import {
-  importAsNewProfile,
-  importChild,
-  importReplacingExisting,
-} from "./importChild.js";
+import { importAsNewProfile, importChild, importReplacingExisting } from "./importChild.js";
+
+function jsonResponse(body: unknown): Response {
+  return { ok: true, status: 200, json: async () => body } as Response;
+}
+
+function stubSubjectsIndex(): void {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () =>
+      jsonResponse({
+        subjects: [{ subjectId: "number-sense", displayName: "Number Sense", competencyIds: ["math.addition.mental"] }],
+        generatedAt: "2026-09-25T00:00:00.000Z",
+      }),
+    ),
+  );
+}
 
 beforeEach(() => {
   window.localStorage.clear();
+  stubSubjectsIndex();
 });
 
 afterEach(() => {
@@ -17,17 +30,33 @@ afterEach(() => {
 });
 
 const validExportContent = JSON.stringify({
-  schemaVersion: 1,
+  schemaVersion: 4,
   exportedAt: 1000,
-  profile: { id: "child-1", alias: "Alex", createdAt: 500 },
-  masterySignals: [
+  profile: { id: "child-1", alias: "Alex", createdAt: 500, currentGrade: null },
+  recentAnswers: [
     {
+      id: "child-1:number-sense:999:q1",
+      childId: "child-1",
+      subjectId: "number-sense",
       competencyId: "math.addition.mental",
-      tier: 1,
-      correct: true,
-      timeMs: 1000,
-      timestamp: 999,
+      grade: 1,
       questionId: "q1",
+      correctAnswer: 7,
+      submittedAnswer: 7,
+      correct: true,
+      timestamp: 999,
+    },
+  ],
+  monthlyScores: [
+    {
+      id: "child-1:number-sense:1970-01",
+      childId: "child-1",
+      subjectId: "number-sense",
+      yearMonth: "1970-01",
+      attemptsCount: 1,
+      correctCount: 1,
+      isFrozen: false,
+      lastUpdatedAt: 999,
     },
   ],
 });
@@ -37,14 +66,14 @@ function jsonFile(content: string, name = "export.json"): File {
 }
 
 describe("importChild", () => {
-  it("creates a matching profile and signal log on a clean import", async () => {
+  it("creates a matching profile and progress history on a clean import", async () => {
     const result = await importChild(jsonFile(validExportContent));
 
     expect(result).toEqual({ status: "imported", childId: "child-1" });
     expect(listChildProfiles(window.localStorage)).toEqual([
       { id: "child-1", alias: "Alex", createdAt: 500, currentGrade: null },
     ]);
-    expect(readMasterySignals("child-1")).toHaveLength(1);
+    expect(await getRecentAnswers("child-1", "number-sense")).toHaveLength(1);
     expect(getActiveChildId(window.localStorage)).toBe("child-1");
   });
 
@@ -96,7 +125,7 @@ describe("importAsNewProfile", () => {
     expect(second.status).toBe("conflict");
     if (second.status !== "conflict") throw new Error("expected conflict");
 
-    const newId = importAsNewProfile(second.parsed);
+    const newId = await importAsNewProfile(second.parsed);
 
     expect(newId).not.toBe("child-1");
     const profiles = listChildProfiles(window.localStorage);
@@ -108,7 +137,7 @@ describe("importAsNewProfile", () => {
       createdAt: 500,
       currentGrade: null,
     });
-    expect(readMasterySignals(newId)).toHaveLength(1);
+    expect(await getRecentAnswers(newId, "number-sense")).toHaveLength(1);
   });
 });
 
@@ -119,12 +148,12 @@ describe("importReplacingExisting", () => {
     expect(second.status).toBe("conflict");
     if (second.status !== "conflict") throw new Error("expected conflict");
 
-    const id = importReplacingExisting(second.parsed);
+    const id = await importReplacingExisting(second.parsed);
 
     expect(id).toBe("child-1");
     expect(listChildProfiles(window.localStorage)).toEqual([
       { id: "child-1", alias: "Alex", createdAt: 500, currentGrade: null },
     ]);
-    expect(readMasterySignals("child-1")).toHaveLength(1);
+    expect(await getRecentAnswers("child-1", "number-sense")).toHaveLength(1);
   });
 });

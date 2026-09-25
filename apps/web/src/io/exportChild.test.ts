@@ -1,7 +1,7 @@
 import { createChildProfile, upsertChildProfile } from "@learncoreskills/profiles";
+import { recordAnswer } from "@learncoreskills/progress-store";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { appendMasterySignal } from "../storage/masterySignals.js";
 import { exportChild } from "./exportChild.js";
 
 // jsdom's Blob polyfill has no .text()/.arrayBuffer() — FileReader is the one API this jsdom
@@ -25,17 +25,18 @@ beforeEach(() => {
 });
 
 describe("exportChild", () => {
-  it("downloads a file whose content matches the child's profile and full signal log", async () => {
+  it("downloads a file whose content matches the child's profile and recent history", async () => {
     const child = createChildProfile(window.localStorage, "Alex");
-    appendMasterySignal(child.id, {
+    await recordAnswer({
+      childId: child.id,
+      subjectId: "number-sense",
       competencyId: "math.addition.mental",
       grade: 1,
-      correct: true,
-      timeMs: 1000,
-      timestamp: 123,
       questionId: "q1",
       correctAnswer: 7,
       submittedAnswer: 7,
+      correct: true,
+      timestamp: 123,
     });
 
     let capturedBlob: Blob | undefined;
@@ -44,32 +45,33 @@ describe("exportChild", () => {
       return "blob:mock-url";
     });
 
-    exportChild(child.id);
+    await exportChild(child.id);
 
     expect(URL.createObjectURL).toHaveBeenCalledTimes(1);
     expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:mock-url");
 
     const parsed = JSON.parse(await readBlobText(capturedBlob!));
-    expect(parsed.schemaVersion).toBe(3);
+    expect(parsed.schemaVersion).toBe(4);
     expect(parsed.profile).toEqual({
       id: child.id,
       alias: "Alex",
       createdAt: child.createdAt,
       currentGrade: null,
     });
-    expect(parsed.masterySignals).toHaveLength(1);
-    expect(parsed.masterySignals[0]).toMatchObject({ questionId: "q1" });
+    expect(parsed.recentAnswers).toHaveLength(1);
+    expect(parsed.recentAnswers[0]).toMatchObject({ questionId: "q1" });
+    expect(parsed.monthlyScores).toHaveLength(1);
   });
 
-  it("throws for a childId with no matching local profile", () => {
-    expect(() => exportChild("does-not-exist")).toThrow(/no such child profile/);
+  it("throws for a childId with no matching local profile", async () => {
+    await expect(exportChild("does-not-exist")).rejects.toThrow(/no such child profile/);
   });
 
-  it("falls back to a generic filename for a child with no alias set", () => {
+  it("falls back to a generic filename for a child with no alias set", async () => {
     upsertChildProfile(window.localStorage, { id: "child-1", alias: "", createdAt: 1 });
     const appendChild = vi.spyOn(document.body, "appendChild");
 
-    exportChild("child-1");
+    await exportChild("child-1");
 
     const downloadedAnchor = appendChild.mock.calls[0]?.[0] as HTMLAnchorElement;
     expect(downloadedAnchor.download).toBe("child-export.json");

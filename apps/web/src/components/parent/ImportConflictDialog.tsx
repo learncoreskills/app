@@ -19,10 +19,10 @@ export function ImportConflictDialog({ parsed, onResolved, onCancel }: ImportCon
   return (
     <div role="dialog" aria-label={t("importConflictDialog.ariaLabel")}>
       <p>{t("importConflictDialog.conflictMessage", { alias: parsed.profile.alias })}</p>
-      <button type="button" onClick={() => onResolved(importAsNewProfile(parsed))}>
+      <button type="button" onClick={() => void importAsNewProfile(parsed).then(onResolved)}>
         {t("importConflictDialog.importAsNew")}
       </button>
-      <button type="button" onClick={() => onResolved(importReplacingExisting(parsed))}>
+      <button type="button" onClick={() => void importReplacingExisting(parsed).then(onResolved)}>
         {t("importConflictDialog.replaceExisting")}
       </button>
       <button type="button" onClick={onCancel}>

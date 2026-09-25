@@ -1,9 +1,38 @@
 import { parseChildExport, type ParsedChildExport, type ParseResult } from "@learncoreskills/child-export";
 import { listChildProfiles, upsertChildProfile } from "@learncoreskills/profiles";
+import { restoreProgress } from "@learncoreskills/progress-store";
 
-import { writeMasterySignals } from "../storage/masterySignals.js";
+import { fetchSubjectsIndex } from "../domain/session/subjectsIndex.js";
 
 type ParseFailureReason = Extract<ParseResult, { ok: false }>["reason"];
+
+/**
+ * Builds the `competencyId -> subjectId` resolver `parseChildExport` needs to migrate a pre-v4
+ * file's unbounded `masterySignals` into bounded `recentAnswers`/`monthlyScores`
+ * (`@learncoreskills/child-export`'s `MigrationContext`) — mirrors
+ * `../storage/progressMigration.ts`'s identical resolver for `progress-store`'s own
+ * localStorage migration.
+ */
+async function resolveSubjectIdFromIndex(): Promise<(competencyId: string) => string | undefined> {
+  const indexState = await fetchSubjectsIndex();
+  const competencyToSubject = new Map<string, string>();
+  if (indexState.status === "loaded") {
+    for (const subject of indexState.index.subjects) {
+      for (const competencyId of subject.competencyIds) {
+        competencyToSubject.set(competencyId, subject.subjectId);
+      }
+    }
+  }
+  return (competencyId) => competencyToSubject.get(competencyId);
+}
+
+/** Writes a parsed export's recent-history and monthly-score rows into `progress-store` verbatim
+ *  for `childId` (contracts/progress-store.md "restore ... into progress-store"). */
+function restoreParsedProgress(childId: string, parsed: ParsedChildExport): Promise<void> {
+  const recentAnswers = parsed.recentAnswers.map((entry) => ({ ...entry, childId }));
+  const monthlyScores = parsed.monthlyScores.map((score) => ({ ...score, childId }));
+  return restoreProgress(childId, recentAnswers, monthlyScores);
+}
 
 export type ImportResult =
   | { status: "imported"; childId: string }
@@ -42,7 +71,8 @@ export async function importChild(file: File): Promise<ImportResult> {
     return { status: "error", reason: "unreadable" };
   }
 
-  const result = parseChildExport(raw);
+  const resolveSubjectId = await resolveSubjectIdFromIndex();
+  const result = parseChildExport(raw, resolveSubjectId);
   if (!result.ok) {
     return { status: "error", reason: result.reason };
   }
@@ -55,21 +85,21 @@ export async function importChild(file: File): Promise<ImportResult> {
   }
 
   upsertChildProfile(window.localStorage, result.data.profile);
-  writeMasterySignals(result.data.profile.id, result.data.masterySignals);
+  await restoreParsedProgress(result.data.profile.id, result.data);
   return { status: "imported", childId: result.data.profile.id };
 }
 
 /** Resolves an import conflict by writing the parsed data as a brand-new profile (fresh id), leaving the existing profile with the colliding id untouched. */
-export function importAsNewProfile(parsed: ParsedChildExport): string {
+export async function importAsNewProfile(parsed: ParsedChildExport): Promise<string> {
   const newId = crypto.randomUUID();
   upsertChildProfile(window.localStorage, { ...parsed.profile, id: newId });
-  writeMasterySignals(newId, parsed.masterySignals);
+  await restoreParsedProgress(newId, parsed);
   return newId;
 }
 
 /** Resolves an import conflict by overwriting the existing profile that shares the parsed data's id. */
-export function importReplacingExisting(parsed: ParsedChildExport): string {
+export async function importReplacingExisting(parsed: ParsedChildExport): Promise<string> {
   upsertChildProfile(window.localStorage, parsed.profile);
-  writeMasterySignals(parsed.profile.id, parsed.masterySignals);
+  await restoreParsedProgress(parsed.profile.id, parsed);
   return parsed.profile.id;
 }

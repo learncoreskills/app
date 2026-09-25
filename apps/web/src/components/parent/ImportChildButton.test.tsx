@@ -1,5 +1,5 @@
 import { listChildProfiles, upsertChildProfile } from "@learncoreskills/profiles";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -55,7 +55,7 @@ describe("ImportChildButton", () => {
 
     await user.click(screen.getByRole("button", { name: "Replace this profile's data" }));
 
-    expect(onImported).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(onImported).toHaveBeenCalledTimes(1));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 

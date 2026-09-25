@@ -1,11 +1,11 @@
 import type { ParsedChildExport } from "@learncoreskills/child-export";
 import { listChildProfiles, upsertChildProfile } from "@learncoreskills/profiles";
-import { render, screen } from "@testing-library/react";
+import { getRecentAnswers } from "@learncoreskills/progress-store";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { readMasterySignals } from "../../storage/masterySignals.js";
 import { ImportConflictDialog } from "./ImportConflictDialog.js";
 
 beforeEach(() => {
@@ -14,16 +14,30 @@ beforeEach(() => {
 
 const parsed: ParsedChildExport = {
   profile: { id: "child-1", alias: "Riley", createdAt: 500, currentGrade: null },
-  masterySignals: [
+  recentAnswers: [
     {
+      id: "child-1:number-sense:999:q1",
+      childId: "child-1",
+      subjectId: "number-sense",
       competencyId: "math.addition.mental",
       grade: 1,
-      correct: true,
-      timeMs: 1000,
-      timestamp: 999,
       questionId: "q1",
       correctAnswer: 7,
       submittedAnswer: 7,
+      correct: true,
+      timestamp: 999,
+    },
+  ],
+  monthlyScores: [
+    {
+      id: "child-1:number-sense:1970-01",
+      childId: "child-1",
+      subjectId: "number-sense",
+      yearMonth: "1970-01",
+      attemptsCount: 1,
+      correctCount: 1,
+      isFrozen: false,
+      lastUpdatedAt: 999,
     },
   ],
 };
@@ -37,7 +51,7 @@ describe("ImportConflictDialog", () => {
     render(<ImportConflictDialog parsed={parsed} onResolved={onResolved} onCancel={vi.fn()} />);
     await user.click(screen.getByRole("button", { name: "Import as a new profile" }));
 
-    expect(onResolved).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(onResolved).toHaveBeenCalledTimes(1));
     const newId = onResolved.mock.calls[0]?.[0] as string;
     expect(newId).not.toBe("child-1");
 
@@ -48,7 +62,7 @@ describe("ImportConflictDialog", () => {
       alias: "Old Alias",
       createdAt: 1,
     });
-    expect(readMasterySignals(newId)).toHaveLength(1);
+    expect(await getRecentAnswers(newId, "number-sense")).toHaveLength(1);
   });
 
   it("replacing the existing profile overwrites it in place", async () => {
@@ -59,11 +73,11 @@ describe("ImportConflictDialog", () => {
     render(<ImportConflictDialog parsed={parsed} onResolved={onResolved} onCancel={vi.fn()} />);
     await user.click(screen.getByRole("button", { name: "Replace this profile's data" }));
 
-    expect(onResolved).toHaveBeenCalledWith("child-1");
+    await waitFor(() => expect(onResolved).toHaveBeenCalledWith("child-1"));
     expect(listChildProfiles(window.localStorage)).toEqual([
       { id: "child-1", alias: "Riley", createdAt: 500, currentGrade: null },
     ]);
-    expect(readMasterySignals("child-1")).toHaveLength(1);
+    expect(await getRecentAnswers("child-1", "number-sense")).toHaveLength(1);
   });
 
   it("cancel writes nothing and calls onCancel", async () => {

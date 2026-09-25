@@ -1,56 +1,82 @@
-import type { MasterySignal } from "@learncoreskills/plugin-engine";
+import { recordAnswer } from "@learncoreskills/progress-store";
 import { describe, expect, it } from "vitest";
 
 import { serializeChildExport } from "./serialize.js";
 import { CURRENT_SCHEMA_VERSION, type ChildExportProfile } from "./types.js";
 
-const profile: ChildExportProfile = { id: "child-1", alias: "Alex", createdAt: 1000, currentGrade: 3 };
-
-const signals: MasterySignal[] = [
-  {
+function baseAnswerInput(overrides: Partial<Parameters<typeof recordAnswer>[0]> = {}) {
+  return {
+    childId: "child-1",
+    subjectId: "number-sense",
     competencyId: "math.addition.mental",
     grade: 1,
-    correct: true,
-    timeMs: 1500,
-    timestamp: 2000,
     questionId: "q1",
     correctAnswer: 7,
     submittedAnswer: 7,
-  },
-];
+    correct: true,
+    timestamp: 2000,
+    ...overrides,
+  };
+}
 
 describe("serializeChildExport", () => {
-  it("always writes the current schema version", () => {
-    const result = serializeChildExport(profile, signals);
+  it("always writes the current schema version", async () => {
+    const profile: ChildExportProfile = { id: "child-schema", alias: "Alex", createdAt: 1000, currentGrade: 3 };
+    const result = await serializeChildExport(profile);
     expect(result.schemaVersion).toBe(CURRENT_SCHEMA_VERSION);
   });
 
-  it("copies the profile fields verbatim", () => {
-    const result = serializeChildExport(profile, signals);
-    expect(result.profile).toEqual({ id: "child-1", alias: "Alex", createdAt: 1000, currentGrade: 3 });
+  it("copies the profile fields verbatim", async () => {
+    const profile: ChildExportProfile = { id: "child-profile", alias: "Alex", createdAt: 1000, currentGrade: 3 };
+    const result = await serializeChildExport(profile);
+    expect(result.profile).toEqual({ id: "child-profile", alias: "Alex", createdAt: 1000, currentGrade: 3 });
   });
 
-  it("normalizes a missing currentGrade to null", () => {
-    const profileWithoutGrade: ChildExportProfile = { id: "child-2", alias: "Sam", createdAt: 2000 };
-    const result = serializeChildExport(profileWithoutGrade, signals);
+  it("normalizes a missing currentGrade to null", async () => {
+    const profileWithoutGrade: ChildExportProfile = { id: "child-no-grade", alias: "Sam", createdAt: 2000 };
+    const result = await serializeChildExport(profileWithoutGrade);
     expect(result.profile.currentGrade).toBeNull();
   });
 
-  it("copies the mastery signal log verbatim, unfiltered", () => {
-    const result = serializeChildExport(profile, signals);
-    expect(result.masterySignals).toEqual(signals);
+  it("succeeds for a child with no recorded history yet", async () => {
+    const profile: ChildExportProfile = { id: "child-empty", alias: "Sam", createdAt: 2000, currentGrade: null };
+    const result = await serializeChildExport(profile);
+    expect(result.recentAnswers).toEqual([]);
+    expect(result.monthlyScores).toEqual([]);
   });
 
-  it("succeeds for a child with no recorded signals yet", () => {
-    const result = serializeChildExport(profile, []);
-    expect(result.masterySignals).toEqual([]);
-  });
-
-  it("stamps exportedAt with the current time", () => {
+  it("stamps exportedAt with the current time", async () => {
+    const profile: ChildExportProfile = { id: "child-timestamp", alias: "Alex", createdAt: 1000, currentGrade: 3 };
     const before = Date.now();
-    const result = serializeChildExport(profile, signals);
+    const result = await serializeChildExport(profile);
     const after = Date.now();
     expect(result.exportedAt).toBeGreaterThanOrEqual(before);
     expect(result.exportedAt).toBeLessThanOrEqual(after);
+  });
+
+  it("includes recent answers and monthly scores across every subject the child has history in", async () => {
+    const childId = "child-multi-subject";
+    await recordAnswer(baseAnswerInput({ childId, subjectId: "number-sense", questionId: "q1", timestamp: 1000 }));
+    await recordAnswer(
+      baseAnswerInput({ childId, subjectId: "shapes-space", questionId: "q2", timestamp: 2000, correct: false }),
+    );
+
+    const profile: ChildExportProfile = { id: childId, alias: "Robin", createdAt: 500, currentGrade: 2 };
+    const result = await serializeChildExport(profile);
+
+    expect(result.recentAnswers).toHaveLength(2);
+    expect(result.recentAnswers.map((entry) => entry.subjectId).sort()).toEqual(["number-sense", "shapes-space"]);
+    expect(result.monthlyScores).toHaveLength(2);
+    expect(result.monthlyScores.map((score) => score.subjectId).sort()).toEqual(["number-sense", "shapes-space"]);
+  });
+
+  it("never includes another child's history", async () => {
+    await recordAnswer(baseAnswerInput({ childId: "child-other", subjectId: "number-sense", timestamp: 1000 }));
+
+    const profile: ChildExportProfile = { id: "child-isolated", alias: "Robin", createdAt: 500, currentGrade: 2 };
+    const result = await serializeChildExport(profile);
+
+    expect(result.recentAnswers).toEqual([]);
+    expect(result.monthlyScores).toEqual([]);
   });
 });

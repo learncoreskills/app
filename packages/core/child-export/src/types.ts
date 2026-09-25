@@ -1,4 +1,5 @@
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
+import type { AnsweredQuestionEntry, MonthlyScore } from "@learncoreskills/progress-store";
 
 /**
  * The current, in-memory shape any supported schema version is migrated up to on parse.
@@ -54,5 +55,21 @@ export interface ChildExportFileV3 {
   masterySignals: MasterySignal[];
 }
 
+/**
+ * Schema v4 (032-indexeddb-persistence): replaces the unbounded `masterySignals` array with
+ * `progress-store`-sourced data — `recentAnswers` (up to 50 most recent per subject, across every
+ * subject the child has history in) and `monthlyScores` (one row per calendar month with
+ * activity, across every subject). A v1-v3 file's `masterySignals` becomes the seed for both,
+ * migrated up via the same bounded-per-subject/monthly-bucketing rules `progress-store` itself
+ * applies (`migrations.ts`).
+ */
+export interface ChildExportFileV4 {
+  schemaVersion: 4;
+  exportedAt: number;
+  profile: ChildExportProfile & { currentGrade: "P" | 1 | 2 | 3 | 4 | 5 | null };
+  recentAnswers: AnsweredQuestionEntry[];
+  monthlyScores: MonthlyScore[];
+}
+
 /** The current schema version this app's exporter always writes. */
-export const CURRENT_SCHEMA_VERSION = 3;
+export const CURRENT_SCHEMA_VERSION = 4;

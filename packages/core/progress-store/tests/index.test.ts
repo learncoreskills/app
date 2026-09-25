@@ -1,7 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 
 import {
+  deleteChildProgress,
   getCurrentMonthScore,
+  getMonthlyScores,
   getRecentAnswers,
   getSubjectsWithHistory,
   recordAnswer,
@@ -153,6 +155,46 @@ describe("recordAnswer", () => {
     const current = await getCurrentMonthScore(childId, subjectId, "2026-09");
     expect(recent).toEqual([]);
     expect(current).toBeUndefined();
+  });
+});
+
+describe("deleteChildProgress", () => {
+  it("removes all of one child's rows and leaves another child's rows untouched", async () => {
+    const childId = "polish-delete-child";
+    const otherChildId = "polish-delete-other-child";
+    const subjectId = "number-sense";
+    const timestamp = 1_790_208_000_000; // 2026-09-24
+
+    await recordAnswer({
+      childId,
+      subjectId,
+      competencyId: "addition",
+      grade: 2,
+      questionId: "q1",
+      correctAnswer: 4,
+      submittedAnswer: 4,
+      correct: true,
+      timestamp,
+    });
+    await recordAnswer({
+      childId: otherChildId,
+      subjectId,
+      competencyId: "addition",
+      grade: 2,
+      questionId: "q1",
+      correctAnswer: 4,
+      submittedAnswer: 4,
+      correct: true,
+      timestamp,
+    });
+
+    await deleteChildProgress(childId);
+
+    expect(await getRecentAnswers(childId, subjectId)).toEqual([]);
+    expect(await getMonthlyScores(childId, subjectId)).toEqual([]);
+
+    expect(await getRecentAnswers(otherChildId, subjectId)).toHaveLength(1);
+    expect(await getMonthlyScores(otherChildId, subjectId)).toHaveLength(1);
   });
 });
 
