@@ -37,6 +37,11 @@ export function openDatabase(): Promise<IDBDatabase> {
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(request.error);
     });
+    // A failed open (e.g. quota/private-mode) must not permanently poison every future call —
+    // clear the cache so a later retry can succeed once the underlying condition clears (FR-015).
+    openPromise.catch(() => {
+      openPromise = undefined;
+    });
   }
   return openPromise;
 }

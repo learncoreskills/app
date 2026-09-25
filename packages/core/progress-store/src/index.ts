@@ -5,6 +5,7 @@ import {
   MONTHLY_SCORES_STORE,
   openDatabase,
 } from "./database.js";
+import { migrateFromLocalStorageIfNeeded } from "./migrate-from-local-storage.js";
 import { getCurrentMonthScore, getMonthlyScores, putMonthlyScoreForAnswer } from "./monthly-scores.js";
 import type { AnsweredQuestionEntry } from "./types.js";
 
@@ -79,5 +80,19 @@ export async function getSubjectsWithHistory(childId: string): Promise<string[]>
   return [...subjectIds];
 }
 
-export { getRecentAnswers, getMonthlyScores, getCurrentMonthScore };
+/**
+ * True if IndexedDB is reachable and writable in the current environment (FR-015, contracts).
+ * `apps/web` calls this once at startup; when false, the practice loop continues but the UI must
+ * surface that progress is not being saved rather than silently failing on first write.
+ */
+export async function isStorageAvailable(): Promise<boolean> {
+  try {
+    await openDatabase();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export { getRecentAnswers, getMonthlyScores, getCurrentMonthScore, migrateFromLocalStorageIfNeeded };
 export type { AnsweredQuestionEntry, MonthlyScore } from "./types.js";

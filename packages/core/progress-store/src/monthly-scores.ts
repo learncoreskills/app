@@ -71,8 +71,6 @@ export async function putMonthlyScoreForAnswer(
       correctCount: base.correctCount + (correct ? 1 : 0),
       lastUpdatedAt: timestamp,
     });
-  } else if (!current) {
-    store.put(base);
   }
 }
 

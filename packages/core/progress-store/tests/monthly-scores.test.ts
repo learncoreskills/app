@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
+import { openDatabase } from "../src/database.js";
 import {
   getCurrentMonthScore,
   getMonthlyScores,
@@ -91,5 +92,51 @@ describe("upsertMonthlyScoreForAnswer", () => {
       "2026-09",
     );
     expect(current).toBeUndefined();
+  });
+});
+
+describe("error paths", () => {
+  it("rejects getMonthlyScores when the underlying getAll request errors", async () => {
+    const getAllSpy = vi.spyOn(IDBIndex.prototype, "getAll").mockImplementation(function () {
+      const request = {} as IDBRequest;
+      queueMicrotask(() => {
+        Object.defineProperty(request, "error", { value: new Error("getAll boom"), configurable: true });
+        request.onerror?.(new Event("error"));
+      });
+      return request;
+    });
+
+    await expect(getMonthlyScores("err-child", "err-subject")).rejects.toThrow("getAll boom");
+
+    getAllSpy.mockRestore();
+  });
+
+  it("rejects upsertMonthlyScoreForAnswer when the transaction errors", async () => {
+    const db = await openDatabase();
+    const transactionSpy = vi.spyOn(db, "transaction").mockImplementation(() => {
+      const store = {
+        put: vi.fn(),
+        index: () => ({
+          getAll: () => {
+            const request = {} as IDBRequest<unknown[]>;
+            queueMicrotask(() => {
+              Object.defineProperty(request, "result", { value: [], configurable: true });
+              request.onsuccess?.(new Event("success"));
+            });
+            return request;
+          },
+        }),
+      };
+      const tx = { objectStore: () => store } as unknown as IDBTransaction;
+      Object.defineProperty(tx, "error", { value: new Error("tx boom"), configurable: true });
+      setTimeout(() => tx.onerror?.(new Event("error")), 0);
+      return tx;
+    });
+
+    await expect(
+      upsertMonthlyScoreForAnswer("err-tx-child", "err-subject", SEPTEMBER, true),
+    ).rejects.toThrow("tx boom");
+
+    transactionSpy.mockRestore();
   });
 });

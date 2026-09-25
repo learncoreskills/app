@@ -12,11 +12,19 @@ import { DocsLayout } from "./components/docs/DocsLayout.js";
 import { AppNav } from "./components/nav/AppNav.js";
 import { useLanguagePreference } from "./components/nav/useLanguagePreference.js";
 import { ParentArea } from "./components/parent/ParentArea.js";
+import { StorageUnavailableNotice } from "./components/StorageUnavailableNotice.js";
 import { SubjectPracticePage } from "./components/SubjectPracticePage.js";
 import { SubjectsList } from "./components/SubjectsList.js";
 import { SwitchKidCard } from "./components/SwitchKidCard.js";
 import { SwitchLanguageCard } from "./components/SwitchLanguageCard.js";
 import { ProfilesProvider, useProfiles } from "./hooks/useProfiles.js";
+import { runProgressMigration } from "./storage/progressMigration.js";
+
+// FR-009/FR-010: fires once, at module load (app startup), never blocking the shell's first
+// render — mirrors exerciseRegistry.ts's module-scope self-init. A rejection here (e.g. storage
+// unavailable) must not surface as an unhandled rejection; isStorageAvailable/StorageUnavailableNotice
+// is the app's own signal to the user for that case.
+void runProgressMigration().catch(() => {});
 
 /** 022-home-subjects-navigation: add-child + subjects list — the activity picker and practice
  *  session live on each subject's own route (SubjectPracticePage).
@@ -133,6 +141,7 @@ function AppShell() {
   return (
     <BrowserRouter>
       <AppNav />
+      <StorageUnavailableNotice />
       <Routes>
         <Route path="/:lang/*" element={<LanguageRoutes />} />
         <Route path="/" element={<Navigate to={`/${lang}/`} replace />} />

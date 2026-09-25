@@ -155,3 +155,44 @@ describe("recordAnswer", () => {
     expect(current).toBeUndefined();
   });
 });
+
+describe("isStorageAvailable / storage-unavailable fallback (FR-015)", () => {
+  it("resolves false without throwing, and recordAnswer does not throw uncaught, when indexedDB.open fails", async () => {
+    // A fresh module instance is required: `openDatabase`'s cached promise is already resolved
+    // from earlier tests in this file, so a spy installed now would never be consulted otherwise
+    // (mirrors database.test.ts's "rejects when the underlying indexedDB.open request errors").
+    vi.resetModules();
+    const openSpy = vi.spyOn(indexedDB, "open").mockImplementation(() => {
+      const request = {} as IDBOpenDBRequest;
+      queueMicrotask(() => {
+        Object.defineProperty(request, "error", { value: new Error("open boom"), configurable: true });
+        request.onerror?.(new Event("error"));
+      });
+      return request;
+    });
+
+    const fresh = await import("../src/index.js");
+
+    await expect(fresh.isStorageAvailable()).resolves.toBe(false);
+
+    await expect(
+      fresh.recordAnswer({
+        childId: "us3-storage-unavailable",
+        subjectId: "number-sense",
+        competencyId: "addition",
+        grade: 2,
+        questionId: "q1",
+        correctAnswer: 4,
+        submittedAnswer: 4,
+        correct: true,
+        timestamp: 1_790_208_000_000,
+      }),
+    ).rejects.toBeDefined();
+
+    openSpy.mockRestore();
+
+    // The failed open must not permanently poison the shared database promise — a later call
+    // (once the underlying condition clears) succeeds normally.
+    await expect(fresh.isStorageAvailable()).resolves.toBe(true);
+  });
+});

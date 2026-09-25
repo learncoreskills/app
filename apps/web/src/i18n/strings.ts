@@ -50,6 +50,8 @@ export type PlainStringKey =
   | "blogIndex.heading"
   | "blogIndex.intro"
   | "subjectPage.comingSoon"
+  // Storage-unavailable notice
+  | "storageUnavailable.notice"
   // PracticeSession
   | "practiceSession.answerAriaLabel"
   | "practiceSession.answerOptionsAriaLabel"
@@ -182,6 +184,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "blogIndex.heading": "Blog",
     "blogIndex.intro": "The story of this project, one post per day, newest first.",
     "subjectPage.comingSoon": "Activities for this subject are coming soon.",
+
+    "storageUnavailable.notice":
+      "Progress may not be saved on this device right now.",
 
     "practiceSession.answerAriaLabel": "answer",
     "practiceSession.answerOptionsAriaLabel": "answer options",
@@ -337,6 +342,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "blogIndex.heading": "Blogue",
     "blogIndex.intro": "L'histoire de ce projet, un article par jour, du plus récent au plus ancien.",
     "subjectPage.comingSoon": "Les activités pour cette matière arrivent bientôt.",
+
+    "storageUnavailable.notice":
+      "La progression pourrait ne pas être enregistrée sur cet appareil pour le moment.",
 
     "practiceSession.answerAriaLabel": "réponse",
     "practiceSession.answerOptionsAriaLabel": "options de réponse",

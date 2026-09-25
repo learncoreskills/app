@@ -72,7 +72,7 @@ function advanceState(state: PracticeSessionState): PracticeSessionAdvance {
  */
 function persistSignal(childId: string, subjectId: string, signal: MasterySignal): void {
   appendMasterySignal(childId, signal);
-  void recordAnswer({
+  recordAnswer({
     childId,
     subjectId,
     competencyId: signal.competencyId,
@@ -82,6 +82,9 @@ function persistSignal(childId: string, subjectId: string, signal: MasterySignal
     submittedAnswer: signal.submittedAnswer,
     correct: signal.correct,
     timestamp: signal.timestamp,
+  }).catch(() => {
+    // Storage unavailable/quota exceeded (FR-015) — the practice loop must never block or crash
+    // on a progress-store write failure; isStorageAvailable() is the app's own signal to the user.
   });
 }
 
