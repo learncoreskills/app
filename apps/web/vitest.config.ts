@@ -20,6 +20,20 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test-setup.ts"],
+    server: {
+      deps: {
+        // @learncoreskills/subject-math (vendor/*.tgz, per its own README's vendoring
+        // instructions) is a packed npm package under node_modules, not a workspace symlink like
+        // every other @learncoreskills/* dep — Vitest's default externalization heuristic loads
+        // real node_modules packages via plain Node resolution to save time. But its build
+        // externalizes the framework's own contract packages (vite.config.ts's rollupOptions) as
+        // bare re-exports back into this workspace's TS source (`main: "./src/index.ts"`), whose
+        // own relative ".js" imports resolve to sibling ".ts" files — a TS/Vite-only resolution
+        // trick plain Node import() doesn't support. Inlining forces Vite's transform pipeline
+        // (which does support it) for this one package instead.
+        inline: [/@learncoreskills\/subject-math/],
+      },
+    },
     coverage: {
       provider: "v8",
       reporter: ["text", "html"],

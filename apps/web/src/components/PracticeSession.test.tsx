@@ -1,10 +1,21 @@
+import { getRecentAnswers } from "@learncoreskills/progress-store";
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes, useNavigate } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { readMasterySignals } from "../storage/masterySignals.js";
+import { getExerciseByKey } from "../domain/session/exerciseRegistry.js";
 import { PracticeSession, type PracticeSessionProps } from "./PracticeSession.js";
+
+// submitAnswer persists via progress-store's recordAnswer fire-and-forget (FR-015) — tests await
+// one microtask turn (after any `waitFor`) so the write lands before asserting against it.
+function flushMicrotasks(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+function subjectIdFor(exerciseKey: string): string {
+  return getExerciseByKey(exerciseKey).competency.subjectId;
+}
 
 /** `PracticeSession` calls `useTranslation()` (needs router `:lang` context) — renders under
  *  `/:lang/*` like the real app, defaulting to English unless a test asks for French. */
@@ -37,8 +48,9 @@ describe("PracticeSession", () => {
 
   it("shows correct feedback and advances after a correct answer", async () => {
     const user = userEvent.setup();
+    const childId = "practice-correct-child";
     renderSession({
-      childId: "alex",
+      childId,
       selections: [{ exerciseKey: "addition", grade: 1 }],
       onComplete: vi.fn(),
       feedbackDelayMs: 50,
@@ -54,14 +66,17 @@ describe("PracticeSession", () => {
     expect(screen.getByText("Correct!")).toBeInTheDocument();
 
     await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
-    expect(readMasterySignals("alex")).toHaveLength(1);
-    expect(readMasterySignals("alex")[0]?.correct).toBe(true);
+    await flushMicrotasks();
+    const answers = await getRecentAnswers(childId, subjectIdFor("addition"));
+    expect(answers).toHaveLength(1);
+    expect(answers[0]?.correct).toBe(true);
   });
 
   it("reveals the correct answer and advances after a wrong answer", async () => {
     const user = userEvent.setup();
+    const childId = "practice-wrong-child";
     renderSession({
-      childId: "alex",
+      childId,
       selections: [{ exerciseKey: "addition", grade: 1 }],
       onComplete: vi.fn(),
       feedbackDelayMs: 50,
@@ -74,14 +89,17 @@ describe("PracticeSession", () => {
     expect(screen.getByText(/Not quite/)).toBeInTheDocument();
 
     await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
-    expect(readMasterySignals("alex")[0]?.correct).toBe(false);
+    await flushMicrotasks();
+    const answers = await getRecentAnswers(childId, subjectIdFor("addition"));
+    expect(answers[0]?.correct).toBe(false);
   });
 
   it("calls onComplete exactly once after all 10 questions are answered", async () => {
     const onComplete = vi.fn();
     const user = userEvent.setup();
+    const childId = "practice-complete-child";
     renderSession({
-      childId: "alex",
+      childId,
       selections: [{ exerciseKey: "addition", grade: 1 }],
       onComplete: onComplete,
       feedbackDelayMs: 0,
@@ -97,7 +115,8 @@ describe("PracticeSession", () => {
     }
 
     await waitFor(() => expect(onComplete).toHaveBeenCalledTimes(1));
-    expect(readMasterySignals("alex")).toHaveLength(10);
+    await flushMicrotasks();
+    expect(await getRecentAnswers(childId, subjectIdFor("addition"))).toHaveLength(10);
   });
 
   it.each([
@@ -112,8 +131,9 @@ describe("PracticeSession", () => {
     "supports the $exerciseKey operation end to end",
     async ({ exerciseKey, equationPattern, competencyId }) => {
       const user = userEvent.setup();
+      const childId = `practice-${exerciseKey}-child`;
       renderSession({
-      childId: "alex",
+      childId,
       selections: [{ exerciseKey, grade: 1 }],
       onComplete: vi.fn(),
       feedbackDelayMs: 50,
@@ -133,15 +153,18 @@ describe("PracticeSession", () => {
 
       expect(screen.getByText("Correct!")).toBeInTheDocument();
       await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
-      expect(readMasterySignals("alex")[0]?.competencyId).toBe(competencyId);
-      expect(readMasterySignals("alex")[0]?.correct).toBe(true);
+      await flushMicrotasks();
+      const answers = await getRecentAnswers(childId, subjectIdFor(exerciseKey));
+      expect(answers[0]?.competencyId).toBe(competencyId);
+      expect(answers[0]?.correct).toBe(true);
     },
   );
 
   it("mixes operations in one session, recording each answered question under its own competencyId", async () => {
     const user = userEvent.setup();
+    const childId = "practice-mixed-child";
     renderSession({
-      childId: "alex",
+      childId,
       selections: [
         { exerciseKey: "addition", grade: 1 },
         { exerciseKey: "subtraction", grade: 1 },
@@ -150,7 +173,6 @@ describe("PracticeSession", () => {
       feedbackDelayMs: 0,
     });
 
-    const seenCompetencyIds = new Set<string>();
     for (let i = 0; i < 10; i++) {
       const equationText = screen.getByText(/=/).textContent ?? "";
       const isAddition = equationText.includes("+");
@@ -164,11 +186,13 @@ describe("PracticeSession", () => {
       }
     }
 
-    const signals = readMasterySignals("alex");
-    expect(signals).toHaveLength(10);
-    for (const signal of signals) {
-      expect(signal.correct).toBe(true);
-      seenCompetencyIds.add(signal.competencyId);
+    await flushMicrotasks();
+    const answers = await getRecentAnswers(childId, subjectIdFor("addition"));
+    expect(answers).toHaveLength(10);
+    const seenCompetencyIds = new Set<string>();
+    for (const answer of answers) {
+      expect(answer.correct).toBe(true);
+      seenCompetencyIds.add(answer.competencyId);
     }
     expect(seenCompetencyIds).toEqual(
       new Set(["math.addition.mental", "math.subtraction.mental"]),
@@ -177,9 +201,11 @@ describe("PracticeSession", () => {
 
   it("supports a baseline 'equation'-kind question end to end (concrete-addition-subtraction)", async () => {
     const user = userEvent.setup();
+    const childId = "practice-baseline-equation-child";
+    const exerciseKey = "baseline-concrete-addition-subtraction";
     renderSession({
-      childId: "alex",
-      selections: [{ exerciseKey: "baseline-concrete-addition-subtraction", grade: 1 }],
+      childId,
+      selections: [{ exerciseKey, grade: 1 }],
       onComplete: vi.fn(),
       feedbackDelayMs: 50,
     });
@@ -196,15 +222,19 @@ describe("PracticeSession", () => {
 
     expect(screen.getByText("Correct!")).toBeInTheDocument();
     await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
-    expect(readMasterySignals("alex")[0]?.competencyId).toBe("math.addition.baseline-concrete");
-    expect(readMasterySignals("alex")[0]?.correct).toBe(true);
+    await flushMicrotasks();
+    const answers = await getRecentAnswers(childId, subjectIdFor(exerciseKey));
+    expect(answers[0]?.competencyId).toBe("math.addition.baseline-concrete");
+    expect(answers[0]?.correct).toBe(true);
   });
 
   it("supports a baseline 'choice'-kind question end to end (shape-recognition), never revealing a raw option id", async () => {
     const user = userEvent.setup();
+    const childId = "practice-baseline-choice-child";
+    const exerciseKey = "baseline-shape-recognition";
     renderSession({
-      childId: "alex",
-      selections: [{ exerciseKey: "baseline-shape-recognition", grade: 1 }],
+      childId,
+      selections: [{ exerciseKey, grade: 1 }],
       onComplete: vi.fn(),
       feedbackDelayMs: 50,
     });
@@ -230,7 +260,9 @@ describe("PracticeSession", () => {
     }
 
     await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
-    expect(readMasterySignals("alex")[0]?.competencyId).toBe("math.geometry.baseline-shapes");
+    await flushMicrotasks();
+    const answers = await getRecentAnswers(childId, subjectIdFor(exerciseKey));
+    expect(answers[0]?.competencyId).toBe("math.geometry.baseline-shapes");
   });
 
   it("supports a number-sense 'equation'-kind question end to end (counting-range), whichever of its randomly-drawn question kinds appears first", async () => {
@@ -240,9 +272,11 @@ describe("PracticeSession", () => {
     // here — branch on whichever presentation actually renders (mirrors how the existing
     // 'choice'-kind test below doesn't know the correct answer in advance either).
     const user = userEvent.setup();
+    const childId = "practice-number-sense-equation-child";
+    const exerciseKey = "number-sense-counting-range";
     renderSession({
-      childId: "alex",
-      selections: [{ exerciseKey: "number-sense-counting-range", grade: 1 }],
+      childId,
+      selections: [{ exerciseKey, grade: 1 }],
       onComplete: vi.fn(),
       feedbackDelayMs: 50,
     });
@@ -269,14 +303,18 @@ describe("PracticeSession", () => {
       screen.queryByText("Correct!") ?? screen.getByText(/Not quite/),
     ).toBeInTheDocument();
     await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
-    expect(readMasterySignals("alex")[0]?.competencyId).toBe("math.number-sense.counting-range");
+    await flushMicrotasks();
+    const answers = await getRecentAnswers(childId, subjectIdFor(exerciseKey));
+    expect(answers[0]?.competencyId).toBe("math.number-sense.counting-range");
   });
 
   it("supports a number-sense 'choice'-kind question end to end (odd-even), never revealing a raw option id", async () => {
     const user = userEvent.setup();
+    const childId = "practice-number-sense-choice-child";
+    const exerciseKey = "number-sense-odd-even";
     renderSession({
-      childId: "alex",
-      selections: [{ exerciseKey: "number-sense-odd-even", grade: 1 }],
+      childId,
+      selections: [{ exerciseKey, grade: 1 }],
       onComplete: vi.fn(),
       feedbackDelayMs: 50,
     });
@@ -300,14 +338,18 @@ describe("PracticeSession", () => {
     }
 
     await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
-    expect(readMasterySignals("alex")[0]?.competencyId).toBe("math.number-sense.odd-even");
+    await flushMicrotasks();
+    const answers = await getRecentAnswers(childId, subjectIdFor(exerciseKey));
+    expect(answers[0]?.competencyId).toBe("math.number-sense.odd-even");
   });
 
   it("supports a place-value 'choice'-kind question end to end (rounding), never revealing a raw option id", async () => {
     const user = userEvent.setup();
+    const childId = "practice-place-value-choice-child";
+    const exerciseKey = "place-value-rounding";
     renderSession({
-      childId: "alex",
-      selections: [{ exerciseKey: "place-value-rounding", grade: 1 }],
+      childId,
+      selections: [{ exerciseKey, grade: 1 }],
       onComplete: vi.fn(),
       feedbackDelayMs: 50,
     });
@@ -331,14 +373,18 @@ describe("PracticeSession", () => {
     }
 
     await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
-    expect(readMasterySignals("alex")[0]?.competencyId).toBe("math.place-value.rounding");
+    await flushMicrotasks();
+    const answers = await getRecentAnswers(childId, subjectIdFor(exerciseKey));
+    expect(answers[0]?.competencyId).toBe("math.place-value.rounding");
   });
 
   it("supports a place-value 'equation'-kind question end to end (powers-of-ten)", async () => {
     const user = userEvent.setup();
+    const childId = "practice-place-value-equation-child";
+    const exerciseKey = "place-value-powers-of-ten";
     renderSession({
-      childId: "alex",
-      selections: [{ exerciseKey: "place-value-powers-of-ten", grade: 1 }],
+      childId,
+      selections: [{ exerciseKey, grade: 1 }],
       onComplete: vi.fn(),
       feedbackDelayMs: 50,
     });
@@ -357,9 +403,11 @@ describe("PracticeSession", () => {
     expect(screen.getByText("Correct!")).toBeInTheDocument();
 
     await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
-    expect(readMasterySignals("alex")).toHaveLength(1);
-    expect(readMasterySignals("alex")[0]?.correct).toBe(true);
-    expect(readMasterySignals("alex")[0]?.competencyId).toBe("math.place-value.powers-of-ten");
+    await flushMicrotasks();
+    const answers = await getRecentAnswers(childId, subjectIdFor(exerciseKey));
+    expect(answers).toHaveLength(1);
+    expect(answers[0]?.correct).toBe(true);
+    expect(answers[0]?.competencyId).toBe("math.place-value.powers-of-ten");
   });
 
   it("shows the topic name and grade alongside every question in a single-topic session (019-per-topic-grade-progression User Story 5)", async () => {

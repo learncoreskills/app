@@ -34,6 +34,8 @@ describe("exportChild", () => {
       timeMs: 1000,
       timestamp: 123,
       questionId: "q1",
+      correctAnswer: 7,
+      submittedAnswer: 7,
     });
 
     let capturedBlob: Blob | undefined;

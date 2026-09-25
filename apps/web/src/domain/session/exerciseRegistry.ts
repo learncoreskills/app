@@ -76,6 +76,7 @@ export interface ExerciseDefinition {
     correct: boolean,
     timeMs: number,
     timestamp: number,
+    submittedAnswer: number | string,
     endReason?: "correct" | "wrong-answer" | "timeout",
   ) => MasterySignal;
 }

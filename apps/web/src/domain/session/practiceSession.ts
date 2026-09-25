@@ -1,4 +1,5 @@
-import type { Question } from "@learncoreskills/plugin-engine";
+import { recordAnswer } from "@learncoreskills/progress-store";
+import type { MasterySignal, Question } from "@learncoreskills/plugin-engine";
 
 import { appendMasterySignal } from "../../storage/masterySignals.js";
 import { getExerciseByKey, type ExerciseDefinition, type NormalizedSession } from "./exerciseRegistry.js";
@@ -61,6 +62,30 @@ function advanceState(state: PracticeSessionState): PracticeSessionAdvance {
 }
 
 /**
+ * Persists one mastery signal to both the existing localStorage log (`masterySignals.ts` —
+ * unrelated 012-progression-radar-chart mastery/syllabus computation, still live and out of this
+ * feature's scope) and, additively, `progress-store`'s `recordAnswer` (FR-003, this feature's
+ * per-subject recent-history + monthly-score tracking). The `recordAnswer` write is
+ * fire-and-forget so a slow/unavailable store never blocks the practice loop (FR-015). `subjectId`
+ * comes from the exercise's primary competency, since `MasterySignal` itself only carries
+ * `competencyId` (data-model.md "Design note: subjectId is denormalized onto stored records").
+ */
+function persistSignal(childId: string, subjectId: string, signal: MasterySignal): void {
+  appendMasterySignal(childId, signal);
+  void recordAnswer({
+    childId,
+    subjectId,
+    competencyId: signal.competencyId,
+    grade: signal.grade,
+    questionId: signal.questionId,
+    correctAnswer: signal.correctAnswer,
+    submittedAnswer: signal.submittedAnswer,
+    correct: signal.correct,
+    timestamp: signal.timestamp,
+  });
+}
+
+/**
  * Validates `rawAnswer` via the question's originating plugin, records a "correct"/"wrong-answer"
  * mastery signal via the domain layer (the one caller storage boundary permits, FR-003), and
  * returns the feedback state to show (contract rule 4).
@@ -78,13 +103,15 @@ export function submitAnswer(
   const { correct } = plugin.validateAnswer(question.raw as Question, rawAnswer);
   const timeMs = Date.now() - state.questionStartedAt;
 
-  appendMasterySignal(
+  persistSignal(
     childId,
+    exercise.competency.subjectId,
     exercise.createMasterySignal(
       question.raw,
       correct,
       timeMs,
       Date.now(),
+      rawAnswer,
       correct ? "correct" : "wrong-answer",
     ),
   );
@@ -104,9 +131,12 @@ export function recordTimeout(
   const question = state.session.questions[state.currentIndex]!;
   const exercise = resolveExerciseForQuestion(question.raw, selections);
 
-  appendMasterySignal(
+  persistSignal(
     childId,
-    exercise.createMasterySignal(question.raw, false, QUESTION_TIMEOUT_MS, Date.now(), "timeout"),
+    exercise.competency.subjectId,
+    // No answer was submitted before the timeout — "" distinguishes this from any real answer
+    // value (numeric or option-id) in submittedAnswer.
+    exercise.createMasterySignal(question.raw, false, QUESTION_TIMEOUT_MS, Date.now(), "", "timeout"),
   );
 
   return { correct: false, reason: "timeout" };

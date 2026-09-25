@@ -1,13 +1,22 @@
+import { getRecentAnswers } from "@learncoreskills/progress-store";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { readMasterySignals } from "../storage/masterySignals.js";
+import { getExerciseByKey } from "../domain/session/exerciseRegistry.js";
 import type { PracticeSessionSelection } from "../domain/session/mixedSession.js";
 import { usePracticeSession } from "./usePracticeSession.js";
 
 beforeEach(() => {
   window.localStorage.clear();
 });
+
+const additionSubjectId = () => getExerciseByKey("addition").competency.subjectId;
+
+// submitAnswer persists via progress-store's recordAnswer fire-and-forget (FR-015) — tests await
+// one microtask turn so the write lands before asserting against it.
+function flushMicrotasks(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
 
 describe("usePracticeSession", () => {
   it("composes exactly one session on mount, returning the first question at index 0", () => {
@@ -35,7 +44,12 @@ describe("usePracticeSession", () => {
   it("submitAnswer sets feedback, then after feedbackDelayMs clears it and advances to the next question", async () => {
     const selections: PracticeSessionSelection[] = [{ exerciseKey: "addition", grade: 1 }];
     const { result } = renderHook(() =>
-      usePracticeSession({ childId: "alex", selections, onComplete: vi.fn(), feedbackDelayMs: 20 }),
+      usePracticeSession({
+        childId: "hook-advance-child",
+        selections,
+        onComplete: vi.fn(),
+        feedbackDelayMs: 20,
+      }),
     );
 
     const correctAnswer = result.current.question!.correctAnswer as number;
@@ -47,7 +61,8 @@ describe("usePracticeSession", () => {
 
     await waitFor(() => expect(result.current.currentIndex).toBe(1));
     expect(result.current.feedback).toBeNull();
-    expect(readMasterySignals("alex")).toHaveLength(1);
+    await flushMicrotasks();
+    expect(await getRecentAnswers("hook-advance-child", additionSubjectId())).toHaveLength(1);
   });
 
   it("fires onComplete after the last question is answered instead of advancing further", async () => {
@@ -73,7 +88,12 @@ describe("usePracticeSession", () => {
   it("submitAnswer is a no-op while feedback is already showing", async () => {
     const selections: PracticeSessionSelection[] = [{ exerciseKey: "addition", grade: 1 }];
     const { result } = renderHook(() =>
-      usePracticeSession({ childId: "alex", selections, onComplete: vi.fn(), feedbackDelayMs: 100 }),
+      usePracticeSession({
+        childId: "hook-noop-child",
+        selections,
+        onComplete: vi.fn(),
+        feedbackDelayMs: 100,
+      }),
     );
 
     const correctAnswer = result.current.question!.correctAnswer as number;
@@ -84,6 +104,7 @@ describe("usePracticeSession", () => {
       result.current.submitAnswer(correctAnswer);
     });
 
-    expect(readMasterySignals("alex")).toHaveLength(1);
+    await flushMicrotasks();
+    expect(await getRecentAnswers("hook-noop-child", additionSubjectId())).toHaveLength(1);
   });
 });

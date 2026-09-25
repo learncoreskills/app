@@ -6,3 +6,8 @@ Canonical rule lives in `blog/CLAUDE.md` (sibling repo) — read it there, don't
 Summary: a feature isn't done until spec.md (`../specs`), this implementation, and a blog
 write-up (`../blog`) all exist. No `/speckit-*` skill checks the blog step — verify it yourself
 before reporting a feature finished.
+
+## Branching
+
+Work directly on `main`. Do not create per-feature branches unless the user explicitly asks for
+one.

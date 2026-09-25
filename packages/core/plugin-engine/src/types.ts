@@ -35,6 +35,10 @@ export interface MasterySignal {
   questionId: string;
   /** How the question ended: 'correct' for correct answers, 'wrong-answer' for incorrect submissions, 'timeout' if time ran out (spec 018). */
   endReason?: "correct" | "wrong-answer" | "timeout";
+  /** The correct answer value for the question this signal is about (032-indexeddb-persistence). */
+  correctAnswer: number | string;
+  /** The value the child actually submitted (032-indexeddb-persistence). */
+  submittedAnswer: number | string;
 }
 
 /**

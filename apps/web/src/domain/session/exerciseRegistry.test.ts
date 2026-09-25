@@ -38,13 +38,15 @@ const fakeExercise: ExerciseDefinition = {
       },
     ],
   }),
-  createMasterySignal: (raw, correct, timeMs, timestamp, endReason) => ({
+  createMasterySignal: (raw, correct, timeMs, timestamp, submittedAnswer, endReason) => ({
     competencyId: fakeCompetency.id,
     grade: (raw as { grade: number }).grade,
     correct,
     timeMs,
     timestamp,
     questionId: (raw as { id: string }).id,
+    correctAnswer: 2,
+    submittedAnswer,
     ...(endReason && { endReason }),
   }),
 };

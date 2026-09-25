@@ -37,6 +37,8 @@ function signalsFor(competencyId: string, grade: number, count: number, correctC
     timeMs: 1000,
     timestamp: i,
     questionId: `${competencyId}-${grade}-${i}`,
+    correctAnswer: 1,
+    submittedAnswer: i < correctCount ? 1 : 0,
   }));
 }
 

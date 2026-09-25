@@ -46,13 +46,15 @@ function makeFakeExercise(key: string, pluginId: string, competencyId: string): 
       });
       return { grade, questions };
     },
-    createMasterySignal: (raw, correct, timeMs, timestamp, endReason) => ({
+    createMasterySignal: (raw, correct, timeMs, timestamp, submittedAnswer, endReason) => ({
       competencyId,
       grade: (raw as { grade: number }).grade,
       correct,
       timeMs,
       timestamp,
       questionId: (raw as { id: string }).id,
+      correctAnswer: (raw as { value: number }).value + 1,
+      submittedAnswer,
       ...(endReason && { endReason }),
     }),
   };

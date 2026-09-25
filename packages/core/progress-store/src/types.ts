@@ -1,0 +1,36 @@
+/** One answered question, per child per subject — capped at the 50 most recent per
+ *  (childId, subjectId) pair (data-model.md "answeredQuestions", FR-002). */
+export interface AnsweredQuestionEntry {
+  /** Primary key: `${childId}:${subjectId}:${timestamp}:${questionId}`. */
+  id: string;
+  childId: string;
+  subjectId: string;
+  competencyId: string;
+  grade: number;
+  questionId: string;
+  correctAnswer: string | number;
+  submittedAnswer: string | number;
+  correct: boolean;
+  timestamp: number;
+}
+
+/** One calendar month's score for a child+subject (data-model.md "monthlyScores", FR-004-FR-006). */
+export interface MonthlyScore {
+  /** Primary key: `${childId}:${subjectId}:${yearMonth}`. */
+  id: string;
+  childId: string;
+  subjectId: string;
+  /** `YYYY-MM`, device-local calendar month. */
+  yearMonth: string;
+  attemptsCount: number;
+  correctCount: number;
+  isFrozen: boolean;
+  lastUpdatedAt: number;
+}
+
+/** The single `meta` store row tracking one-time localStorage migration (data-model.md "meta"). */
+export interface MetaMigrationRow {
+  /** Fixed key `"localStorageMigration"`. */
+  id: "localStorageMigration";
+  completedAt: number;
+}

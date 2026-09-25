@@ -18,6 +18,8 @@ const validFile: ChildExportFileV3 = {
       timeMs: 1500,
       timestamp: 2000,
       questionId: "q1",
+      correctAnswer: 7,
+      submittedAnswer: 7,
     },
   ],
 };

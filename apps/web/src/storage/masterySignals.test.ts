@@ -12,6 +12,8 @@ function makeSignal(overrides: Partial<MasterySignal> = {}): MasterySignal {
     timeMs: 1000,
     timestamp: Date.now(),
     questionId: "q1",
+    correctAnswer: 7,
+    submittedAnswer: 7,
     ...overrides,
   };
 }

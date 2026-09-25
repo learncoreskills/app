@@ -56,7 +56,16 @@ function toMasterySignal(
   correct: boolean,
   timeMs: number,
 ): MasterySignal {
-  return { competencyId, grade, correct, timeMs, timestamp: Date.now(), questionId: question.id };
+  return {
+    competencyId,
+    grade,
+    correct,
+    timeMs,
+    timestamp: Date.now(),
+    questionId: question.id,
+    correctAnswer: 1,
+    submittedAnswer: correct ? 1 : 0,
+  };
 }
 
 describe("echo plugin registers and runs end-to-end (US1)", () => {
@@ -77,7 +86,16 @@ describe("echo plugin registers and runs end-to-end (US1)", () => {
     const doubleResult = doublePlugin.validateAnswer(doubleQuestion, 84);
     const doubleSignal = toMasterySignal(mentalAddition.id, 2, doubleQuestion, doubleResult.correct, 900);
 
-    const expectedKeys = ["competencyId", "grade", "correct", "timeMs", "timestamp", "questionId"].sort();
+    const expectedKeys = [
+      "competencyId",
+      "grade",
+      "correct",
+      "timeMs",
+      "timestamp",
+      "questionId",
+      "correctAnswer",
+      "submittedAnswer",
+    ].sort();
     expect(Object.keys(echoSignal).sort()).toEqual(expectedKeys);
     expect(Object.keys(doubleSignal).sort()).toEqual(expectedKeys);
     expect(echoSignal.correct).toBe(true);

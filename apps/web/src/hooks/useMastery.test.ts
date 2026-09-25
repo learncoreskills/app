@@ -2,6 +2,7 @@ import type { MasterySignal } from "@learncoreskills/plugin-engine";
 import { renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 
+import { allCompetencies } from "../domain/curriculum/curriculum.js";
 import { appendMasterySignal } from "../storage/masterySignals.js";
 import { useMastery } from "./useMastery.js";
 
@@ -13,6 +14,8 @@ function makeSignal(overrides: Partial<MasterySignal> = {}): MasterySignal {
     timeMs: 1000,
     timestamp: Date.now(),
     questionId: "q1",
+    correctAnswer: 7,
+    submittedAnswer: 7,
     ...overrides,
   };
 }
@@ -29,12 +32,9 @@ describe("useMastery", () => {
 
   it("returns 0% for every known competency when no signals have been recorded", () => {
     const { result } = renderHook(() => useMastery("alex"));
-    // One entry per competency in curriculum.ts's allCompetencies: 4 math.*.mental competencies
-    // (addition, subtraction, multiplication, division — 014-mental-subtraction-multiplication-
-    // division-exercise) + 10 baseline "P" competencies (017-baseline-mastery-tracking) + 8
-    // number-sense Grade 1-5 competencies (020-number-sense-g1-g5) + 4 place-value Grade 1-5
-    // competencies (021-place-value-g1-g5).
-    expect(result.current).toHaveLength(26);
+    // One entry per competency in curriculum.ts's allCompetencies — read live from the loaded
+    // mathematics subject rather than a hardcoded count, since that content grows independently.
+    expect(result.current).toHaveLength(allCompetencies.length);
     expect(result.current?.every((m) => m.percentage === 0)).toBe(true);
   });
 

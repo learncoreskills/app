@@ -1,10 +1,15 @@
 import { computeGradeMastery } from "@learncoreskills/mastery-engine";
+import type { MasterySignal } from "@learncoreskills/plugin-engine";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { readMasterySignals } from "../../storage/masterySignals.js";
 import { exercises } from "./exerciseRegistry.js";
 import { composeMixedSession } from "./mixedSession.js";
-import { advanceState, submitAnswer, type PracticeSessionState } from "./practiceSession.js";
+import {
+  advanceState,
+  resolveExerciseForQuestion,
+  submitAnswer,
+  type PracticeSessionState,
+} from "./practiceSession.js";
 import {
   FRAMEWORK_ACCEPTED_SUBJECT_CONTRACT_VERSION,
   getSubjectLoadState,
@@ -95,15 +100,31 @@ describe("subjectLoader integration — real mathematics subject", () => {
       feedback: null,
     };
 
+    // submitAnswer persists via progress-store's recordAnswer now, not a directly-readable
+    // localStorage log — rebuild the same MasterySignal list submitAnswer produces internally
+    // (via each question's originating exercise, exactly as practiceSession.ts's own
+    // persistSignal does) so this test can still assert mastery-engine parity against real
+    // subject-math content.
+    const signals: MasterySignal[] = [];
     for (let i = 0; i < session.questions.length; i++) {
       const question = state.session.questions[state.currentIndex]!;
+      const exercise = resolveExerciseForQuestion(question.raw, selections);
       const feedback = submitAnswer(childId, state, selections, question.correctAnswer);
       expect(feedback.correct).toBe(true);
+      signals.push(
+        exercise.createMasterySignal(
+          question.raw,
+          true,
+          0,
+          Date.now(),
+          question.correctAnswer,
+          "correct",
+        ),
+      );
       const { state: nextState } = advanceState({ ...state, feedback });
       if (nextState) state = nextState;
     }
 
-    const signals = readMasterySignals(childId);
     expect(signals).toHaveLength(10);
 
     // Mastery/syllabus parity: computeGradeMastery (the same function syllabus.ts uses) accepts

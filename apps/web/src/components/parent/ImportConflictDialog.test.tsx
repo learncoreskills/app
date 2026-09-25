@@ -22,6 +22,8 @@ const parsed: ParsedChildExport = {
       timeMs: 1000,
       timestamp: 999,
       questionId: "q1",
+      correctAnswer: 7,
+      submittedAnswer: 7,
     },
   ],
 };

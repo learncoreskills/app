@@ -167,7 +167,7 @@ describe("SubjectPracticePage", () => {
       // Starts at "P" (no school grade set) — advance to Grade 1 from the shared grade nav.
       await user.click(screen.getByRole("button", { name: /Next grade/ }));
       await user.click(screen.getByRole("button", { name: "Activity" }));
-      expect(screen.getByRole("button", { name: /Addition/ })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Addition" })).toBeInTheDocument();
 
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
       expect(
@@ -264,7 +264,7 @@ describe("SubjectPracticePage", () => {
       // Two 10-question sessions (20 correct answers total) cross FAST_PASS_ATTEMPTS at 100%,
       // moving Addition's status from "Not yet" to "Passed".
       for (let session = 0; session < 2; session++) {
-        await user.click(screen.getByRole("button", { name: /Addition/ }));
+        await user.click(screen.getByRole("button", { name: "Addition" }));
         await completeAdditionSession(user);
         await waitFor(
           () => expect(screen.getByRole("button", { name: /Next grade/ })).toBeInTheDocument(),

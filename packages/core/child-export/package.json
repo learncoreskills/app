@@ -12,7 +12,8 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@learncoreskills/plugin-engine": "*"
+    "@learncoreskills/plugin-engine": "*",
+    "@learncoreskills/progress-store": "*"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^5.0.0",

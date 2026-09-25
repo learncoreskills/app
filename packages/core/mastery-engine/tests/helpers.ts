@@ -15,5 +15,7 @@ export function makeSignals(options: {
     timeMs: 1000,
     timestamp: startTimestamp + i,
     questionId: `${competencyId}-${grade}-${startTimestamp + i}`,
+    correctAnswer: 1,
+    submittedAnswer: i < correct ? 1 : 0,
   }));
 }

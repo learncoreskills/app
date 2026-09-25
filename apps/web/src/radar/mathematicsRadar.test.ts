@@ -22,6 +22,8 @@ function signalsForGrade1(count: number, correctCount: number): MasterySignal[] 
     timeMs: 1000,
     timestamp: i,
     questionId: `q${i}`,
+    correctAnswer: 1,
+    submittedAnswer: i < correctCount ? 1 : 0,
   }));
 }
 
@@ -98,6 +100,8 @@ describe("computeMathematicsAreaProgress", () => {
         timeMs: 1000,
         timestamp: i,
         questionId: `${competencyId}-q${i}`,
+        correctAnswer: 1,
+        submittedAnswer: i < correctCount ? 1 : 0,
       }));
     }
 
