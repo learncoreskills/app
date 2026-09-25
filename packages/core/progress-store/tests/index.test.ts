@@ -1,6 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { getRecentAnswers, getSubjectsWithHistory, recordAnswer } from "../src/index.js";
+import {
+  getCurrentMonthScore,
+  getRecentAnswers,
+  getSubjectsWithHistory,
+  recordAnswer,
+} from "../src/index.js";
 
 describe("getSubjectsWithHistory", () => {
   it("returns both subject ids for a child with entries in two subjects", async () => {
@@ -39,13 +44,14 @@ describe("getSubjectsWithHistory", () => {
   });
 
   it("rejects when the underlying cursor request errors", async () => {
-    const openCursorSpy = vi
-      .spyOn(IDBIndex.prototype, "openCursor")
-      .mockImplementation(function (this: IDBIndex) {
-        const request = { error: new Error("cursor boom") } as unknown as IDBRequest;
-        queueMicrotask(() => (request as { onerror?: () => void }).onerror?.());
-        return request;
+    const openCursorSpy = vi.spyOn(IDBIndex.prototype, "openCursor").mockImplementation(() => {
+      const request = {} as IDBRequest;
+      queueMicrotask(() => {
+        Object.defineProperty(request, "error", { value: new Error("cursor boom"), configurable: true });
+        request.onerror?.(new Event("error"));
       });
+      return request;
+    });
 
     await expect(getSubjectsWithHistory("us1-index-cursor-error-child")).rejects.toThrow(
       "cursor boom",
@@ -87,5 +93,65 @@ describe("recordAnswer", () => {
         timestamp: 1_700_000_000_500,
       },
     ]);
+  });
+
+  it("also updates the current month's score in the same call (US2)", async () => {
+    const childId = "us2-index-record";
+    const subjectId = "number-sense";
+    const timestamp = 1_790_208_000_000; // 2026-09-24
+
+    await recordAnswer({
+      childId,
+      subjectId,
+      competencyId: "addition",
+      grade: 3,
+      questionId: "q1",
+      correctAnswer: 7,
+      submittedAnswer: 7,
+      correct: true,
+      timestamp,
+    });
+
+    const current = await getCurrentMonthScore(childId, subjectId, "2026-09");
+    expect(current).toMatchObject({ attemptsCount: 1, correctCount: 1, isFrozen: false });
+  });
+
+  it("is atomic: a failure partway through leaves neither the answeredQuestions insert nor the monthlyScores update applied", async () => {
+    const childId = "us2-index-atomic";
+    const subjectId = "number-sense";
+    const timestamp = 1_790_208_000_000;
+
+    const putSpy = vi
+      .spyOn(IDBObjectStore.prototype, "put")
+      .mockImplementationOnce(function (this: IDBObjectStore) {
+        // First put() call is the answeredQuestions insert; let it queue, then abort the shared
+        // transaction so neither store's write commits.
+        const request = {} as IDBRequest;
+        queueMicrotask(() => {
+          this.transaction.abort();
+        });
+        return request;
+      });
+
+    await expect(
+      recordAnswer({
+        childId,
+        subjectId,
+        competencyId: "addition",
+        grade: 3,
+        questionId: "q1",
+        correctAnswer: 7,
+        submittedAnswer: 7,
+        correct: true,
+        timestamp,
+      }),
+    ).rejects.toBeDefined();
+
+    putSpy.mockRestore();
+
+    const recent = await getRecentAnswers(childId, subjectId);
+    const current = await getCurrentMonthScore(childId, subjectId, "2026-09");
+    expect(recent).toEqual([]);
+    expect(current).toBeUndefined();
   });
 });

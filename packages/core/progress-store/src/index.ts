@@ -1,5 +1,11 @@
-import { getRecentAnswers, insertAnsweredQuestion } from "./answered-questions.js";
-import { ANSWERED_QUESTIONS_STORE, CHILD_SUBJECT_INDEX, openDatabase } from "./database.js";
+import { getRecentAnswers, putAnsweredQuestion } from "./answered-questions.js";
+import {
+  ANSWERED_QUESTIONS_STORE,
+  CHILD_SUBJECT_INDEX,
+  MONTHLY_SCORES_STORE,
+  openDatabase,
+} from "./database.js";
+import { getCurrentMonthScore, getMonthlyScores, putMonthlyScoreForAnswer } from "./monthly-scores.js";
 import type { AnsweredQuestionEntry } from "./types.js";
 
 export interface RecordAnswerInput {
@@ -16,8 +22,10 @@ export interface RecordAnswerInput {
 
 /**
  * Appends one answered-question entry for `(childId, subjectId)`, trimming to the 50 most recent
- * (FR-002). For now (Phase 3/US1) this only records the answer; Phase 4 (US2) extends this to also
- * update the current-month score in the same transaction (contracts/progress-store.md).
+ * (FR-002), and updates that child/subject's current-month score (FR-004), freezing the previous
+ * month's row first if the calendar month has rolled over (FR-005). Both effects happen in one
+ * shared IndexedDB transaction — a caller never observes one without the other
+ * (contracts/progress-store.md).
  */
 export async function recordAnswer(input: RecordAnswerInput): Promise<void> {
   const entry: AnsweredQuestionEntry = {
@@ -32,7 +40,17 @@ export async function recordAnswer(input: RecordAnswerInput): Promise<void> {
     correct: input.correct,
     timestamp: input.timestamp,
   };
-  await insertAnsweredQuestion(entry);
+
+  const db = await openDatabase();
+  const tx = db.transaction([ANSWERED_QUESTIONS_STORE, MONTHLY_SCORES_STORE], "readwrite");
+
+  await putAnsweredQuestion(tx, entry);
+  await putMonthlyScoreForAnswer(tx, input.childId, input.subjectId, input.timestamp, input.correct);
+
+  await new Promise<void>((resolve, reject) => {
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
 }
 
 /** Distinct `subjectId` values `childId` has any `answeredQuestions` history in. */
@@ -61,5 +79,5 @@ export async function getSubjectsWithHistory(childId: string): Promise<string[]>
   return [...subjectIds];
 }
 
-export { getRecentAnswers };
-export type { AnsweredQuestionEntry };
+export { getRecentAnswers, getMonthlyScores, getCurrentMonthScore };
+export type { AnsweredQuestionEntry, MonthlyScore } from "./types.js";

@@ -112,8 +112,11 @@ describe("error paths", () => {
   it("rejects getRecentAnswers when the underlying getAll request errors", async () => {
     const db = await openDatabase();
     const getAllSpy = vi.spyOn(IDBIndex.prototype, "getAll").mockImplementation(function () {
-      const request = { error: new Error("getAll boom") } as unknown as IDBRequest;
-      queueMicrotask(() => (request as { onerror?: () => void }).onerror?.());
+      const request = {} as IDBRequest;
+      queueMicrotask(() => {
+        Object.defineProperty(request, "error", { value: new Error("getAll boom"), configurable: true });
+        request.onerror?.(new Event("error"));
+      });
       return request;
     });
 
@@ -134,17 +137,15 @@ describe("error paths", () => {
             const request = {} as IDBRequest<AnsweredQuestionEntry[]>;
             queueMicrotask(() => {
               Object.defineProperty(request, "result", { value: [], configurable: true });
-              (request as { onsuccess?: () => void }).onsuccess?.();
+              request.onsuccess?.(new Event("success"));
             });
             return request;
           },
         }),
       };
-      const tx = {
-        objectStore: () => store,
-        error: new Error("tx boom"),
-      } as unknown as IDBTransaction;
-      setTimeout(() => (tx as { onerror?: () => void }).onerror?.(), 0);
+      const tx = { objectStore: () => store } as unknown as IDBTransaction;
+      Object.defineProperty(tx, "error", { value: new Error("tx boom"), configurable: true });
+      setTimeout(() => tx.onerror?.(new Event("error")), 0);
       return tx;
     });
 

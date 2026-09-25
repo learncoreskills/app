@@ -17,13 +17,17 @@ export function byOldestFirst(a: AnsweredQuestionEntry, b: AnsweredQuestionEntry
 }
 
 /**
- * Inserts `entry` into `answeredQuestions` and, in the same transaction, deletes the oldest entry
- * for `(entry.childId, entry.subjectId)` if the count now exceeds 50 (data-model.md "Retention
- * rule", FR-002). Oldest is determined by `timestamp`, tie-broken by `id` (data-model.md).
+ * Puts `entry` into `answeredQuestions` and deletes the oldest entry for
+ * `(entry.childId, entry.subjectId)` if the count now exceeds 50 (data-model.md "Retention rule",
+ * FR-002). Oldest is determined by `timestamp`, tie-broken by `id` (data-model.md). Operates
+ * within `tx`, an already-open transaction covering `answeredQuestions` — the caller controls
+ * commit/rollback, so this can share a transaction with a `monthlyScores` write
+ * (contracts/progress-store.md "Both effects happen atomically").
  */
-export async function insertAnsweredQuestion(entry: AnsweredQuestionEntry): Promise<void> {
-  const db = await openDatabase();
-  const tx = db.transaction(ANSWERED_QUESTIONS_STORE, "readwrite");
+export async function putAnsweredQuestion(
+  tx: IDBTransaction,
+  entry: AnsweredQuestionEntry,
+): Promise<void> {
   const store = tx.objectStore(ANSWERED_QUESTIONS_STORE);
 
   store.put(entry);
@@ -40,7 +44,16 @@ export async function insertAnsweredQuestion(entry: AnsweredQuestionEntry): Prom
       store.delete(stale.id);
     }
   }
+}
 
+/**
+ * Inserts `entry` into `answeredQuestions` in its own transaction, trimming to the 50 most recent
+ * for `(entry.childId, entry.subjectId)` (data-model.md "Retention rule", FR-002).
+ */
+export async function insertAnsweredQuestion(entry: AnsweredQuestionEntry): Promise<void> {
+  const db = await openDatabase();
+  const tx = db.transaction(ANSWERED_QUESTIONS_STORE, "readwrite");
+  await putAnsweredQuestion(tx, entry);
   await new Promise<void>((resolve, reject) => {
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
