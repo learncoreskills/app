@@ -4,6 +4,7 @@ import {
   deleteChildProfile,
   getActiveChildId,
   listChildProfiles,
+  setChildAvatar,
   switchActiveChild,
   type ChildProfile,
 } from "@learncoreskills/profiles";
@@ -15,6 +16,7 @@ export interface UseProfilesResult {
   activeChildId: string | null;
   createProfile: (alias: string, birthYear?: number) => void;
   switchProfile: (childId: string) => void;
+  setAvatar: (childId: string, avatar: string) => void;
   deleteProfile: (childId: string) => Promise<void>;
   refresh: () => void;
 }
@@ -48,6 +50,11 @@ function useProfilesState(): UseProfilesResult {
     setActiveChildId(getActiveChildId(window.localStorage));
   }
 
+  function setAvatar(childId: string, avatar: string): void {
+    setChildAvatar(window.localStorage, childId, avatar);
+    refresh();
+  }
+
   /** Deletes the profile, its IndexedDB progress and its legacy localStorage signals (043-delete-child-profile). */
   async function deleteProfile(childId: string): Promise<void> {
     await deleteChildProgress(childId);
@@ -61,6 +68,7 @@ function useProfilesState(): UseProfilesResult {
     activeChildId,
     createProfile,
     switchProfile,
+    setAvatar,
     deleteProfile,
     refresh,
   };

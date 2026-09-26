@@ -41,7 +41,7 @@ void runProgressMigration().catch(() => {});
  *  link's `#switch-language` hash, since a language is always considered "selected" (the URL always
  *  has one). */
 function HomePage() {
-  const { children, activeChildId, createProfile, switchProfile } = useProfiles();
+  const { children, activeChildId, createProfile, switchProfile, setAvatar } = useProfiles();
   const { setLanguage } = useLanguagePreference();
   const { hash } = useLocation();
 
@@ -70,6 +70,7 @@ function HomePage() {
           activeChildId={activeChildId}
           onCreate={createProfile}
           onSwitch={switchProfile}
+          onSetAvatar={setAvatar}
         />
       )}
       {activeChildId !== null && <SubjectsList />}

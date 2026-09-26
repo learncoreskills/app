@@ -35,6 +35,18 @@ describe("SubjectsList", () => {
     }
   });
 
+  it("describes the Mathematics subject (intro + description text) for first-time visitors and SEO", () => {
+    render(
+      <MemoryRouter>
+        <SubjectsList />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText(/grade-by-grade syllabus/)).toBeInTheDocument();
+    expect(screen.getByText(/Build solid maths foundations/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "Mathematics" })).toBeInTheDocument();
+  });
+
   describe("French localization (028-french-localization)", () => {
     it("renders the Subjects and Coming Soon headings, and the coming-soon message, in French", () => {
       render(
@@ -48,7 +60,7 @@ describe("SubjectsList", () => {
       expect(screen.getByText("Matières")).toBeInTheDocument();
       expect(screen.getByText("Bientôt disponible")).toBeInTheDocument();
       expect(
-        screen.getByText("D'autres matières sont en préparation pour le lancement."),
+        screen.getByText(/Le programme de chacune des matières/),
       ).toBeInTheDocument();
     });
   });

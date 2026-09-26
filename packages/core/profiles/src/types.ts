@@ -17,6 +17,8 @@ export interface ChildProfile {
    * legacy fallback (`resolveSchoolGrade`).
    */
   birthYear?: number | null;
+  /** The picture (an emoji) the child picked for their profile; when absent a default is derived from `id`. */
+  avatar?: string | null;
 }
 
 export type SchoolGrade = "P" | 1 | 2 | 3 | 4 | 5;

@@ -36,6 +36,23 @@ describe("SwitchKidCard", () => {
     expect(root).toHaveClass("card");
   });
 
+  it("lets the kid pick a picture by clicking their icon", async () => {
+    const onSetAvatar = vi.fn();
+    renderCard({
+      profiles: [makeChild("1", "Alex")],
+      activeChildId: "1",
+      onCreate: vi.fn(),
+      onSwitch: vi.fn(),
+      onSetAvatar,
+    });
+
+    await userEvent.click(screen.getByRole("button", { name: "Change Alex's picture" }));
+    await userEvent.click(screen.getByRole("button", { name: "🦊" }));
+
+    expect(onSetAvatar).toHaveBeenCalledWith("1", "🦊");
+    expect(screen.queryByRole("group", { name: "Choose a picture" })).not.toBeInTheDocument();
+  });
+
   it('shows "Add your first child" when no profiles exist yet', () => {
     renderCard({ profiles: [], activeChildId: null, onCreate: vi.fn(), onSwitch: vi.fn() });
     expect(screen.getByText("Add your first child")).toBeInTheDocument();

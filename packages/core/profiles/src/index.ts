@@ -7,6 +7,7 @@ export {
   upsertChildProfile,
   setChildGrade,
   setChildBirthYear,
+  setChildAvatar,
   deriveSchoolGrade,
   isValidBirthYear,
   resolveSchoolGrade,

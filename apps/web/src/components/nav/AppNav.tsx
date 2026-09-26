@@ -7,6 +7,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { subjectLabelFor } from "../../domain/curriculum/subjectSyllabus.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
+import { AVATAR_COLORS, avatarFor, pickFor } from "../avatar.js";
 import { FlagGB, FlagFR } from "./LanguageFlagControl.js";
 
 function formatGrade(child: ChildProfile, noGradeSetLabel: string): string {
@@ -111,6 +112,13 @@ export function AppNav() {
           <Link to={`/${lang}/#switch-kid`} className="app-nav-child">
             {activeChild !== null ? (
               <>
+                <span
+                  className="avatar-circle app-nav-child-avatar"
+                  style={{ background: pickFor(activeChild.id, AVATAR_COLORS) }}
+                  aria-hidden="true"
+                >
+                  {avatarFor(activeChild)}
+                </span>
                 <span className="app-nav-child-name">{activeChild.alias}</span>
                 <span className="profile-grade-badge">
                   {formatGrade(activeChild,t("switchKidCard.noGradeSet"))}

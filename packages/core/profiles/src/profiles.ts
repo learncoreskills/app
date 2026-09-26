@@ -157,6 +157,17 @@ export function setChildBirthYear(store: KeyValueStore, childId: string, birthYe
   writeState(store, { ...state, children });
 }
 
+/** Sets the picture (emoji) the given child chose for their profile. Throws if childId is unknown. */
+export function setChildAvatar(store: KeyValueStore, childId: string, avatar: string): void {
+  const state = readState(store);
+  const index = state.children.findIndex((c) => c.id === childId);
+  if (index === -1) {
+    throw new Error(`no such child profile: ${childId}`);
+  }
+  const children = state.children.map((c, i) => (i === index ? { ...c, avatar } : c));
+  writeState(store, { ...state, children });
+}
+
 /**
  * Removes the given child's profile (043-delete-child-profile). If it was the active profile, the
  * first remaining child becomes active, or none if it was the last. Throws if childId does not

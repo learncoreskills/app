@@ -27,6 +27,7 @@ export interface ParamsByKey {
   "syllabusView.openActivityPageAriaLabel": { label: string };
   "appNav.languageAriaLabel": { languageLabel: string };
   "switchKidCard.switchTo": { alias: string };
+  "switchKidCard.pickPicture": { alias: string };
   "radarChart.axisDescription": {
     label: string;
     state: "tracked" | "not-applicable-at-grade" | "not-tracked-yet";
@@ -73,6 +74,12 @@ export type PlainStringKey =
   | "subjectsList.comingSoonHeading"
   | "subjectsList.comingSoonMessage"
   | "subjectsList.noSubjectsAvailable"
+  | "subjectsList.intro"
+  | "subjectsList.mathematics.description"
+  | "subjectsList.mathematics.topics"
+  | "subjectsList.open"
+  | "subjectsList.syllabusAvailable"
+  | "subjectsList.activitiesSoon"
   // HomeIntro (040-homepage-firstvisit-content)
   | "homeIntro.headline"
   | "homeIntro.subheadline"
@@ -94,6 +101,7 @@ export type PlainStringKey =
   | "switchKidCard.birthYearHint"
   | "switchKidCard.addChild"
   | "switchKidCard.noGradeSet"
+  | "switchKidCard.choosePicture"
   // SwitchLanguageCard
   | "switchLanguageCard.heading"
   // SyllabusView
@@ -228,8 +236,17 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
 
     "subjectsList.heading": "Subjects",
     "subjectsList.comingSoonHeading": "Coming Soon",
-    "subjectsList.comingSoonMessage": "More subjects are being prepared for launch.",
+    "subjectsList.comingSoonMessage":
+      "The syllabus of each subject below is already available to browse. Interactive activities are on their way.",
     "subjectsList.noSubjectsAvailable": "No subjects available yet.",
+    "subjectsList.intro":
+      "Pick a subject to practise. Every subject follows a grade-by-grade syllabus, with playful activities that adapt to each child's level.",
+    "subjectsList.mathematics.description":
+      "Build solid maths foundations, grade by grade, through short playful activities with instant feedback and a syllabus parents can follow.",
+    "subjectsList.mathematics.topics": "Numbers · Operations · Geometry · Measurement · Problem solving",
+    "subjectsList.open": "Start practising",
+    "subjectsList.syllabusAvailable": "Syllabus available",
+    "subjectsList.activitiesSoon": "Activities coming soon",
 
     "homeIntro.headline": "Free practice for every core skill before middle school",
     "homeIntro.subheadline":
@@ -257,6 +274,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "switchKidCard.birthYearHint": "e.g. 2019",
     "switchKidCard.addChild": "Add child",
     "switchKidCard.noGradeSet": "No grade set",
+    "switchKidCard.pickPicture": ({ alias }) => `Change ${alias}'s picture`,
+    "switchKidCard.choosePicture": "Choose a picture",
     "switchKidCard.switchTo": ({ alias }) => `Switch to ${alias}`,
 
     "switchLanguageCard.heading": "Switch language",
@@ -412,8 +431,18 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
 
     "subjectsList.heading": "Matières",
     "subjectsList.comingSoonHeading": "Bientôt disponible",
-    "subjectsList.comingSoonMessage": "D'autres matières sont en préparation pour le lancement.",
+    "subjectsList.comingSoonMessage":
+      "Le programme de chacune des matières ci-dessous est déjà consultable. Les activités interactives arrivent bientôt.",
     "subjectsList.noSubjectsAvailable": "Aucune matière disponible pour le moment.",
+    "subjectsList.intro":
+      "Choisissez une matière à pratiquer. Chaque matière suit un programme niveau par niveau, avec des activités ludiques qui s'adaptent au niveau de chaque enfant.",
+    "subjectsList.mathematics.description":
+      "Construisez de solides bases en mathématiques, niveau par niveau, grâce à de courtes activités ludiques avec retour immédiat et un programme que les parents peuvent suivre.",
+    "subjectsList.mathematics.topics":
+      "Nombres · Opérations · Géométrie · Mesures · Résolution de problèmes",
+    "subjectsList.open": "Commencer à s'entraîner",
+    "subjectsList.syllabusAvailable": "Programme disponible",
+    "subjectsList.activitiesSoon": "Activités bientôt disponibles",
 
     "homeIntro.headline": "Pratique gratuite de toutes les compétences de base avant le collège",
     "homeIntro.subheadline":
@@ -442,6 +471,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "switchKidCard.birthYearHint": "ex. 2019",
     "switchKidCard.addChild": "Ajouter l'enfant",
     "switchKidCard.noGradeSet": "Aucun niveau défini",
+    "switchKidCard.pickPicture": ({ alias }) => `Changer l'image de ${alias}`,
+    "switchKidCard.choosePicture": "Choisis une image",
     "switchKidCard.switchTo": ({ alias }) => `Passer à ${alias}`,
 
     "switchLanguageCard.heading": "Changer de langue",

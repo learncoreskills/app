@@ -2,29 +2,14 @@ import { isValidBirthYear, resolveSchoolGrade, type ChildProfile } from "@learnc
 import { useState } from "react";
 
 import { useTranslation } from "../i18n/useTranslation.js";
+import { AVATARS, AVATAR_COLORS, avatarFor, pickFor } from "./avatar.js";
 
 export interface SwitchKidCardProps {
   profiles: ChildProfile[];
   activeChildId: string | null;
   onCreate: (alias: string, birthYear?: number) => void;
   onSwitch: (childId: string) => void;
-}
-
-const AVATARS = ["🐵", "🐸", "🦊", "🐼", "🐯", "🐨", "🐰", "🦁", "🐷", "🐙"];
-const AVATAR_COLORS = [
-  "#ff8a3d",
-  "#3fa9f5",
-  "#3ecf6e",
-  "#ff6f9c",
-  "#7c4dff",
-  "#00c2a8",
-  "#ffc93c",
-];
-
-function pickFor(id: string, palette: string[]): string {
-  let hash = 0;
-  for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) % 997;
-  return palette[hash % palette.length]!;
+  onSetAvatar?: (childId: string, avatar: string) => void;
 }
 
 function formatGrade(child: ChildProfile, noGradeSetLabel: string): string {
@@ -40,7 +25,14 @@ function formatGrade(child: ChildProfile, noGradeSetLabel: string): string {
  *  that logic"), styled like the existing Subjects card (`.card`/`.card-title`) instead of a
  *  `role="dialog"` popover, and always rendered inline on the home page rather than conditionally
  *  opened. */
-export function SwitchKidCard({ profiles, activeChildId, onCreate, onSwitch }: SwitchKidCardProps) {
+export function SwitchKidCard({
+  profiles,
+  activeChildId,
+  onCreate,
+  onSwitch,
+  onSetAvatar,
+}: SwitchKidCardProps) {
+  const [pickerChildId, setPickerChildId] = useState<string | null>(null);
   const [alias, setAlias] = useState("");
   const [birthYear, setBirthYear] = useState("");
   const [birthYearInvalid, setBirthYearInvalid] = useState(false);
@@ -80,13 +72,17 @@ export function SwitchKidCard({ profiles, activeChildId, onCreate, onSwitch }: S
             const isActive = child.id === activeChildId;
             return (
               <li key={child.id} className={`profile-chip${isActive ? " is-active" : ""}`}>
-                <span
-                  className="avatar-circle"
+                <button
+                  type="button"
+                  className="avatar-circle avatar-button"
                   style={{ background: pickFor(child.id, AVATAR_COLORS) }}
-                  aria-hidden="true"
+                  aria-label={t("switchKidCard.pickPicture", { alias: child.alias })}
+                  aria-expanded={pickerChildId === child.id}
+                  disabled={onSetAvatar === undefined}
+                  onClick={() => setPickerChildId(pickerChildId === child.id ? null : child.id)}
                 >
-                  {pickFor(child.id, AVATARS)}
-                </span>
+                  <span aria-hidden="true">{avatarFor(child)}</span>
+                </button>
                 <span className="profile-name">{child.alias}</span>
                 <span className="profile-grade-badge">
                   {formatGrade(child,t("switchKidCard.noGradeSet"))}
@@ -104,6 +100,24 @@ export function SwitchKidCard({ profiles, activeChildId, onCreate, onSwitch }: S
             );
           })}
         </ul>
+      )}
+      {pickerChildId !== null && onSetAvatar !== undefined && (
+        <div className="avatar-picker" role="group" aria-label={t("switchKidCard.choosePicture")}>
+          {AVATARS.map((emoji) => (
+            <button
+              key={emoji}
+              type="button"
+              className="avatar-option"
+              aria-label={emoji}
+              onClick={() => {
+                onSetAvatar(pickerChildId, emoji);
+                setPickerChildId(null);
+              }}
+            >
+              {emoji}
+            </button>
+          ))}
+        </div>
       )}
       <form onSubmit={handleSubmit} className="form-row">
         <div className="field">
