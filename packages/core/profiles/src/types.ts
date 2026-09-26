@@ -11,7 +11,15 @@ export interface ChildProfile {
    * way (never an error, never a fabricated value).
    */
   currentGrade?: "P" | 1 | 2 | 3 | 4 | 5 | null;
+  /**
+   * Year of birth (044-birth-year-grade). When set, the school grade is derived from it on demand
+   * (`deriveSchoolGrade`) and `currentGrade` is ignored; when absent, `currentGrade` remains the
+   * legacy fallback (`resolveSchoolGrade`).
+   */
+  birthYear?: number | null;
 }
+
+export type SchoolGrade = "P" | 1 | 2 | 3 | 4 | 5;
 
 export interface ProfilesState {
   children: ChildProfile[];

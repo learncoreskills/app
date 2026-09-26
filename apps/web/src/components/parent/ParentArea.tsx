@@ -6,6 +6,7 @@ import { useTranslation } from "../../i18n/useTranslation.js";
 import { BuildInfo } from "../BuildInfo.js";
 import { AdvancementReport } from "./AdvancementReport.js";
 import { CompetencyReference } from "./CompetencyReference.js";
+import { DeleteChildButton } from "./DeleteChildButton.js";
 import { ExportChildButton } from "./ExportChildButton.js";
 import { ImportChildButton } from "./ImportChildButton.js";
 
@@ -40,6 +41,7 @@ export function ParentArea() {
           <section aria-label={t("parentArea.activeChildAriaLabel")}>
             <AdvancementReport childId={activeChildId} />
             <ExportChildButton childId={activeChildId} />
+            <DeleteChildButton childId={activeChildId} />
             <ImportChildButton onImported={refresh} />
           </section>
         )}

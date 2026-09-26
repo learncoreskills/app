@@ -16,6 +16,7 @@ import { ParentArea } from "./components/parent/ParentArea.js";
 import { StorageUnavailableNotice } from "./components/StorageUnavailableNotice.js";
 import { SubjectPracticePage } from "./components/SubjectPracticePage.js";
 import { SubjectsList } from "./components/SubjectsList.js";
+import { useEffect } from "react";
 import { SwitchKidCard } from "./components/SwitchKidCard.js";
 import { SwitchLanguageCard } from "./components/SwitchLanguageCard.js";
 import { ProfilesProvider, useProfiles } from "./hooks/useProfiles.js";
@@ -47,8 +48,21 @@ function HomePage() {
   const showKidCard = activeChildId === null || hash === "#switch-kid";
   const showLanguageCard = hash === "#switch-language";
 
+  // The nav's "Who's learning?" link targets #switch-kid; react-router doesn't scroll to hashes
+  // itself, so bring the alias input into view (and focus it) once the card has rendered.
+  useEffect(() => {
+    if (hash === "#switch-kid") {
+      const input = document.getElementById("switch-kid-alias-input");
+      input?.scrollIntoView?.({ block: "center" });
+      input?.focus({ preventScroll: true });
+    } else if (hash === "#switch-language") {
+      document.getElementById("switch-language")?.scrollIntoView?.({ block: "start" });
+    }
+  }, [hash]);
+
   return (
     <main className="app-shell">
+      {showLanguageCard && <SwitchLanguageCard setLanguage={setLanguage} />}
       {activeChildId === null && <HomeIntro />}
       {showKidCard && (
         <SwitchKidCard
@@ -58,7 +72,6 @@ function HomePage() {
           onSwitch={switchProfile}
         />
       )}
-      {showLanguageCard && <SwitchLanguageCard setLanguage={setLanguage} />}
       {activeChildId !== null && <SubjectsList />}
       <BuildInfo subjectId="math" />
     </main>

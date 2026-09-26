@@ -1,4 +1,4 @@
-import type { ChildProfile } from "@learncoreskills/profiles";
+import { isValidBirthYear, resolveSchoolGrade, type ChildProfile } from "@learncoreskills/profiles";
 import { useState } from "react";
 
 import { useTranslation } from "../i18n/useTranslation.js";
@@ -6,7 +6,7 @@ import { useTranslation } from "../i18n/useTranslation.js";
 export interface SwitchKidCardProps {
   profiles: ChildProfile[];
   activeChildId: string | null;
-  onCreate: (alias: string, grade?: "P" | 1 | 2 | 3 | 4 | 5) => void;
+  onCreate: (alias: string, birthYear?: number) => void;
   onSwitch: (childId: string) => void;
 }
 
@@ -27,7 +27,9 @@ function pickFor(id: string, palette: string[]): string {
   return palette[hash % palette.length]!;
 }
 
-function formatGrade(grade: ChildProfile["currentGrade"], noGradeSetLabel: string): string {
+function formatGrade(child: ChildProfile, noGradeSetLabel: string): string {
+  if (child.birthYear != null) return String(child.birthYear);
+  const grade = resolveSchoolGrade(child);
   if (grade === null || grade === undefined) return noGradeSetLabel;
   return grade === "P" ? "P" : `G${grade}`;
 }
@@ -40,19 +42,27 @@ function formatGrade(grade: ChildProfile["currentGrade"], noGradeSetLabel: strin
  *  opened. */
 export function SwitchKidCard({ profiles, activeChildId, onCreate, onSwitch }: SwitchKidCardProps) {
   const [alias, setAlias] = useState("");
-  const [newChildGrade, setNewChildGrade] = useState<"P" | 1 | 2 | 3 | 4 | 5 | null>(null);
+  const [birthYear, setBirthYear] = useState("");
+  const [birthYearInvalid, setBirthYearInvalid] = useState(false);
   const { t } = useTranslation();
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (alias.trim().length === 0) return;
-    if (newChildGrade === null) {
+    const trimmedYear = birthYear.trim();
+    if (trimmedYear === "") {
       onCreate(alias);
     } else {
-      onCreate(alias, newChildGrade);
+      const year = Number(trimmedYear);
+      if (!isValidBirthYear(year)) {
+        setBirthYearInvalid(true);
+        return;
+      }
+      onCreate(alias, year);
     }
     setAlias("");
-    setNewChildGrade(null);
+    setBirthYear("");
+    setBirthYearInvalid(false);
   }
 
   return (
@@ -79,7 +89,7 @@ export function SwitchKidCard({ profiles, activeChildId, onCreate, onSwitch }: S
                 </span>
                 <span className="profile-name">{child.alias}</span>
                 <span className="profile-grade-badge">
-                  {formatGrade(child.currentGrade, t("switchKidCard.noGradeSet"))}
+                  {formatGrade(child,t("switchKidCard.noGradeSet"))}
                 </span>
                 {isActive ? (
                   <span className="active-badge">
@@ -109,30 +119,20 @@ export function SwitchKidCard({ profiles, activeChildId, onCreate, onSwitch }: S
           />
         </div>
         <div className="field">
-          <label htmlFor="switch-kid-grade-select" className="field-label">
-            {t("switchKidCard.gradeLabel")}
+          <label htmlFor="switch-kid-birth-year-input" className="field-label">
+            {t("switchKidCard.birthYearLabel")}
           </label>
-          <select
-            id="switch-kid-grade-select"
+          <input
+            id="switch-kid-birth-year-input"
+            type="text"
+            inputMode="numeric"
             className="text-input"
-            value={newChildGrade ?? ""}
-            onChange={(e) => {
-              const value = e.target.value;
-              if (value === "") {
-                setNewChildGrade(null);
-              } else {
-                setNewChildGrade((value === "P" ? "P" : parseInt(value)) as "P" | 1 | 2 | 3 | 4 | 5);
-              }
-            }}
-          >
-            <option value="">{t("switchKidCard.selectGradePlaceholder")}</option>
-            <option value="P">{t("switchKidCard.gradePreK")}</option>
-            <option value="1">{t("switchKidCard.grade1")}</option>
-            <option value="2">{t("switchKidCard.grade2")}</option>
-            <option value="3">{t("switchKidCard.grade3")}</option>
-            <option value="4">{t("switchKidCard.grade4")}</option>
-            <option value="5">{t("switchKidCard.grade5")}</option>
-          </select>
+            placeholder={t("switchKidCard.birthYearHint")}
+            value={birthYear}
+            aria-invalid={birthYearInvalid}
+            onChange={(e) => setBirthYear(e.target.value)}
+          />
+          {birthYearInvalid && <p role="alert">{t("birthYearInput.invalidYear")}</p>}
         </div>
         <button type="submit" className="btn">
           <span aria-hidden="true">➕ </span>

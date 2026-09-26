@@ -27,9 +27,31 @@
   transition: background-color 0.2s;
 }
 
+.app-nav-logo,
+.app-nav-logo:hover,
+.app-nav-logo:focus,
+.app-nav-logo:active,
+.app-nav-logo:visited {
+  text-decoration: none;
+  color: inherit;
+}
+
 .app-nav-logo:hover,
 .app-nav-logo:focus-visible {
   background-color: rgba(0, 0, 0, 0.06);
+}
+
+/* Breadcrumb ("Home | Mathematics") sits in a slim card under the menu bar. */
+.app-nav-breadcrumb-card {
+  width: fit-content;
+  max-width: calc(100% - 2.5rem);
+  margin: 0.75rem 1.25rem 0.5rem;
+  padding: 0.15rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--color-card, #fff);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  font-size: 0.85rem;
+  line-height: 1.4;
 }
 
 .app-nav-logo img {
@@ -161,7 +183,15 @@
 }
 
 .app-nav-child-invite {
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 2px solid currentColor;
 }
 
 /* menu-restructure amendment: the child/grade block and the single selected-language flag now
@@ -224,7 +254,7 @@
   box-shadow: var(--shadow-soft);
 }
 
-.app-nav--playful .app-nav-current-page {
+.app-nav-breadcrumb-card--playful .app-nav-current-page {
   font-family: var(--font-display);
   color: var(--color-purple-dark);
 }
@@ -258,7 +288,7 @@
   font-family: var(--docs-font-ui, system-ui, sans-serif);
 }
 
-.app-nav--professional .app-nav-current-page {
+.app-nav-breadcrumb-card--professional .app-nav-current-page {
   color: var(--docs-color-accent, #5e35d8);
 }
 

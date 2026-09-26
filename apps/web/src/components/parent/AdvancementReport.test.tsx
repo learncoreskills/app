@@ -5,7 +5,19 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { getSubjectLoadState, getLoadedSubjectModule } from "../../domain/session/subjectLoader.js";
 import { appendMasterySignal } from "../../storage/masterySignals.js";
+import { birthYearForGrade } from "../../testBirthYear.js";
 import { AdvancementReport } from "./AdvancementReport.js";
+
+/** Enters the birth year that derives to `grade` and saves it (044-birth-year-grade). */
+async function enterGrade(
+  user: ReturnType<typeof userEvent.setup>,
+  grade: "P" | 1 | 2 | 3 | 4 | 5,
+): Promise<void> {
+  const input = screen.getByLabelText("Year of birth");
+  await user.clear(input);
+  await user.type(input, String(birthYearForGrade(grade)));
+  await user.click(screen.getByRole("button", { name: "Save" }));
+}
 
 function recordSignals(childId: string, count = 20): void {
   recordSignalsFor(childId, "math.addition.mental", 1, count, count);
@@ -60,7 +72,7 @@ describe("AdvancementReport", () => {
 
     render(<AdvancementReport childId={child.id} />);
 
-    expect(screen.getByText(/Set your child's current grade/)).toBeInTheDocument();
+    expect(screen.getByText(/Enter your child's year of birth/)).toBeInTheDocument();
   });
 
   it("setting a grade removes the prompt and persists the value", async () => {
@@ -69,10 +81,10 @@ describe("AdvancementReport", () => {
     const user = userEvent.setup();
 
     render(<AdvancementReport childId={child.id} />);
-    await user.click(screen.getByRole("radio", { name: "G2" }));
+    await enterGrade(user, 2);
 
-    expect(screen.queryByText(/Set your child's current grade/)).not.toBeInTheDocument();
-    expect(listChildProfiles(window.localStorage).find((c) => c.id === child.id)?.currentGrade).toBe(2);
+    expect(screen.queryByText(/Enter your child's year of birth/)).not.toBeInTheDocument();
+    expect(listChildProfiles(window.localStorage).find((c) => c.id === child.id)?.birthYear).toBe(birthYearForGrade(2));
   });
 
   it("shows a previously-set grade as selected on a fresh mount (survives a reload)", () => {
@@ -82,8 +94,8 @@ describe("AdvancementReport", () => {
 
     render(<AdvancementReport childId={child.id} />);
 
-    expect(screen.queryByText(/Set your child's current grade/)).not.toBeInTheDocument();
-    expect(screen.getByRole("radio", { name: "G3" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.queryByText(/Enter your child's year of birth/)).not.toBeInTheDocument();
+    expect(screen.getByText("Current grade: G3")).toBeInTheDocument();
   });
 
   it("does not render the mathematics radar until a grade is set", () => {
@@ -115,7 +127,7 @@ describe("AdvancementReport", () => {
     // (031-syllabus-activities-coverage), so it stays untracked at this grade.
     expect(screen.getByText(/Comparing & ordering: not yet applicable at this grade/)).toBeInTheDocument();
 
-    await user.click(screen.getByRole("radio", { name: "G2" }));
+    await enterGrade(user, 2);
 
     // math.addition.mental has target grade 1, so it's no longer applicable at grade 2 — but the
     // real mathematics content now also tracks other grade-2 competencies (number-sense,
@@ -241,7 +253,7 @@ describe("AdvancementReport", () => {
       const user = userEvent.setup();
 
       render(<AdvancementReport childId={child.id} />);
-      await user.click(screen.getByRole("radio", { name: "P" }));
+      await enterGrade(user, "P");
 
       expect(screen.getByText("No progress recorded yet for this tier.")).toBeInTheDocument();
       expect(screen.queryByRole("heading", { name: "Mathematics" })).not.toBeInTheDocument();

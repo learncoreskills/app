@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 
+import { birthYearForGrade } from "../testBirthYear.js";
 import { SwitchKidCard, type SwitchKidCardProps } from "./SwitchKidCard.js";
 
 function makeChild(id: string, alias: string): ChildProfile {
@@ -95,16 +96,29 @@ describe("SwitchKidCard", () => {
     expect(onCreate).not.toHaveBeenCalled();
   });
 
-  it("selecting a grade in the creation form includes it in onCreate", async () => {
+  it("rejects an invalid birth year with a message and does not call onCreate", async () => {
+    const user = userEvent.setup();
+    const onCreate = vi.fn();
+    renderCard({ profiles: [], activeChildId: null, onCreate, onSwitch: vi.fn() });
+
+    await user.type(screen.getByLabelText("Child's name"), "Riley");
+    await user.type(screen.getByLabelText("Year of birth"), "1850");
+    await user.click(screen.getByRole("button", { name: "Add child" }));
+
+    expect(onCreate).not.toHaveBeenCalled();
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+  });
+
+  it("typing a birth year in the creation form includes it in onCreate", async () => {
     const user = userEvent.setup();
     const onCreate = vi.fn();
     renderCard({ profiles: [makeChild("1", "Alex")], activeChildId: "1", onCreate: onCreate, onSwitch: vi.fn() });
 
     await user.type(screen.getByLabelText("Child's name"), "Riley");
-    await user.selectOptions(screen.getByLabelText("Grade"), "3");
+    await user.type(screen.getByLabelText("Year of birth"), String(birthYearForGrade(3)));
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
-    expect(onCreate).toHaveBeenCalledWith("Riley", 3);
+    expect(onCreate).toHaveBeenCalledWith("Riley", birthYearForGrade(3));
   });
 
   it("shows each child's current grade badge, with a fallback for no grade set", () => {
@@ -156,7 +170,7 @@ describe("SwitchKidCard", () => {
       expect(screen.getByText("Ajoutez votre premier enfant")).toBeInTheDocument();
     });
 
-    it("renders the switch-kid heading, form labels, grade options, active badge, and switch-to button in French", () => {
+    it("renders the switch-kid heading, form labels, active badge, and switch-to button in French", () => {
       renderCard(
         {
           profiles: [makeChild("1", "Alex"), makeChild("2", "Sam")],
@@ -171,13 +185,8 @@ describe("SwitchKidCard", () => {
       expect(screen.getByText("(actif)")).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Passer à Sam" })).toBeInTheDocument();
       expect(screen.getByLabelText("Prénom de l'enfant")).toBeInTheDocument();
-      expect(screen.getByLabelText("Niveau")).toBeInTheDocument();
+      expect(screen.getByLabelText("Année de naissance")).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Ajouter l'enfant" })).toBeInTheDocument();
-      expect(
-        screen.getByRole("option", { name: "Choisir un niveau..." }),
-      ).toBeInTheDocument();
-      expect(screen.getByRole("option", { name: "M (Maternelle)" })).toBeInTheDocument();
-      expect(screen.getByRole("option", { name: "1re année" })).toBeInTheDocument();
     });
 
     it("shows the French no-grade-set fallback badge", () => {

@@ -1,39 +1,49 @@
-import { listChildProfiles, setChildGrade } from "@learncoreskills/profiles";
+import {
+  listChildProfiles,
+  resolveSchoolGrade,
+  setChildBirthYear,
+  type SchoolGrade,
+} from "@learncoreskills/profiles";
 import { useEffect, useState } from "react";
 
 export interface UseChildGradeResult {
-  /** null when no profile matches childId, or when the matching profile has no grade set yet. */
-  currentGrade: "P" | 1 | 2 | 3 | 4 | 5 | null;
-  setGrade: (grade: "P" | 1 | 2 | 3 | 4 | 5) => void;
+  /** null when no profile matches childId, or when the matching profile has neither a birth year nor a legacy grade. */
+  currentGrade: SchoolGrade | null;
+  birthYear: number | null;
+  setBirthYear: (birthYear: number) => void;
 }
 
-function readGrade(childId: string | null): "P" | 1 | 2 | 3 | 4 | 5 | null {
-  if (childId === null) return null;
+interface GradeState {
+  currentGrade: SchoolGrade | null;
+  birthYear: number | null;
+}
+
+function readState(childId: string | null): GradeState {
+  if (childId === null) return { currentGrade: null, birthYear: null };
   const profile = listChildProfiles(window.localStorage).find((c) => c.id === childId);
-  return profile?.currentGrade ?? null;
+  if (!profile) return { currentGrade: null, birthYear: null };
+  return { currentGrade: resolveSchoolGrade(profile), birthYear: profile.birthYear ?? null };
 }
 
 /**
- * Reads and writes the given child's current grade (012-progression-radar-chart FR-001/FR-002;
- * "P" added by 017-baseline-mastery-tracking for the pre-school baseline tier). Mirrors
- * `useProfiles`'s local-state-plus-storage-write shape.
+ * Reads the given child's school grade — derived from their birth year, falling back to a legacy
+ * stored grade (044-birth-year-grade) — and writes their birth year. Mirrors `useProfiles`'s
+ * local-state-plus-storage-write shape.
  */
 export function useChildGrade(childId: string | null): UseChildGradeResult {
-  const [currentGrade, setCurrentGrade] = useState<"P" | 1 | 2 | 3 | 4 | 5 | null>(() =>
-    readGrade(childId),
-  );
+  const [state, setState] = useState<GradeState>(() => readState(childId));
 
   // Re-reads whenever the active child changes (e.g. a parent switches profiles) — the initial
   // useState above only covers first mount.
   useEffect(() => {
-    setCurrentGrade(readGrade(childId));
+    setState(readState(childId));
   }, [childId]);
 
-  function setGrade(grade: "P" | 1 | 2 | 3 | 4 | 5): void {
+  function setBirthYear(birthYear: number): void {
     if (childId === null) return;
-    setChildGrade(window.localStorage, childId, grade);
-    setCurrentGrade(grade);
+    setChildBirthYear(window.localStorage, childId, birthYear);
+    setState(readState(childId));
   }
 
-  return { currentGrade, setGrade };
+  return { ...state, setBirthYear };
 }

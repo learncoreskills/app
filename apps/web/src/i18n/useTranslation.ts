@@ -1,5 +1,5 @@
 import type { Language } from "@learncoreskills/preferences";
-import { useParams } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 
 import { strings, type ParamKey, type ParamsByKey, type PlainStringKey } from "./strings.js";
 
@@ -20,7 +20,11 @@ export interface UseTranslationResult {
  *  French entry could be resolvable-but-absent at runtime. In that case, fall back to the English
  *  value/function result rather than returning `undefined`, an empty string, or throwing. */
 export function useTranslation(): UseTranslationResult {
-  const { lang } = useParams<{ lang: Language }>();
+  const { lang: paramLang } = useParams<{ lang: Language }>();
+  const { pathname } = useLocation();
+  // Components mounted outside <Routes> (e.g. AppNav) get no `:lang` param, so also read the
+  // leading URL segment directly — otherwise they always render English on /fr/.
+  const lang = paramLang ?? /^\/(en|fr)(\/|$)/.exec(pathname)?.[1];
   const resolvedLang: Language = lang === "fr" ? "fr" : "en";
 
   function t(key: StringKeyArg, params?: unknown): string {

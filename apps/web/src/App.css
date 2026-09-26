@@ -948,3 +948,209 @@ body {
   font-size: 0.85rem;
   padding: 0.5rem 1rem;
 }
+
+/* Home intro (first-visit welcome) */
+
+.home-intro-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 2rem 1.75rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--color-purple) 0%, var(--color-purple-dark) 60%, #3f2a9c 100%);
+  color: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.home-intro-headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+}
+
+.home-intro-subheadline {
+  margin: 0 0 1.1rem;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.home-intro-free-statement {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 1.4rem;
+  padding: 0.4rem 0.9rem 0.4rem 0.6rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-teal-dark);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.home-intro-sync-note {
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.home-intro-check {
+  width: 1.3rem;
+  height: 1.3rem;
+  flex: none;
+}
+
+.home-intro-cta {
+  display: block;
+  max-width: 16rem;
+  text-align: center;
+  text-decoration: none;
+  background: var(--color-yellow);
+  color: var(--color-ink);
+  box-shadow: 0 6px 0 #d9a520;
+}
+
+.home-intro-cta:active {
+  box-shadow: 0 3px 0 #d9a520;
+}
+
+.home-intro-illustration {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.25));
+}
+
+.home-intro-card {
+  border-top: 6px solid var(--color-purple);
+}
+
+.home-intro-topics-card {
+  border-top-color: var(--color-blue);
+}
+
+.home-intro-steps {
+  list-style: none;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+  counter-reset: step;
+}
+
+.home-intro-step {
+  counter-increment: step;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.4rem 0.7rem 1rem;
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.25;
+  background: var(--step-tint);
+  border: 2px solid var(--step-color);
+}
+
+.home-intro-step-1 {
+  --step-color: var(--color-blue);
+  --step-tint: rgba(63, 169, 245, 0.1);
+}
+
+.home-intro-step-2 {
+  --step-color: var(--color-orange);
+  --step-tint: rgba(255, 138, 61, 0.1);
+}
+
+.home-intro-step-3 {
+  --step-color: var(--color-green);
+  --step-tint: rgba(62, 207, 110, 0.12);
+}
+
+.home-intro-step::before {
+  content: counter(step);
+  position: absolute;
+  top: -0.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--step-color);
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 1.7rem;
+}
+
+.home-intro-step-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--step-color);
+}
+
+.home-intro-step-icon svg {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.home-intro-body {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+}
+
+.home-intro-teaser-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.home-intro-teaser-list li {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(63, 169, 245, 0.12);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.home-intro-teaser-grade {
+  color: var(--color-purple-dark);
+}
+
+@media (max-width: 640px) {
+  .home-intro-hero {
+    grid-template-columns: 1fr;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .home-intro-illustration {
+    max-width: 18rem;
+    margin: 0 auto;
+    order: -1;
+  }
+
+  .home-intro-cta {
+    max-width: none;
+  }
+
+  .home-intro-steps {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+}

@@ -5,6 +5,7 @@ import { MemoryRouter, Route, Routes, useNavigate } from "react-router-dom";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { ProfilesProvider } from "../../hooks/useProfiles.js";
+import { birthYearForGrade } from "../../testBirthYear.js";
 import { AppNav } from "./AppNav.js";
 
 beforeEach(() => {
@@ -111,15 +112,15 @@ describe("AppNav links", () => {
 describe("AppNav active child display (menu-restructure amendment, FR-004)", () => {
   it("shows an invitation to add or choose a child when none is active, without opening the menu", () => {
     renderAt("/");
-    expect(screen.getByText("Add or choose a child")).toBeInTheDocument();
+    expect(screen.getByText("Who's learning?")).toBeInTheDocument();
   });
 
-  it("shows the active child's name and grade when one is active, without opening the menu", () => {
-    createChildProfile(window.localStorage, "Alex", 3);
+  it("shows the active child's name and birth year when one is active, without opening the menu", () => {
+    createChildProfile(window.localStorage, "Alex", birthYearForGrade(3));
     renderAt("/");
 
     expect(screen.getByText("Alex")).toBeInTheDocument();
-    expect(screen.getByText("G3")).toBeInTheDocument();
+    expect(screen.getByText(String(birthYearForGrade(3)))).toBeInTheDocument();
   });
 
   it('shows "No grade set" when the active child has no grade', () => {
@@ -133,7 +134,7 @@ describe("AppNav active child display (menu-restructure amendment, FR-004)", () 
 
 describe("AppNav narrow-screen reachability (FR-015, menu-restructure amendment)", () => {
   it("keeps the child/grade display and the language flag on the bar (never collapsed) and navigation links reachable via the menu button", () => {
-    createChildProfile(window.localStorage, "Alex", 2);
+    createChildProfile(window.localStorage, "Alex", birthYearForGrade(2));
     renderAt("/");
 
     // Child/grade and the selected flag are always visible on the bar
@@ -158,7 +159,7 @@ describe("AppNav active-child-removed edge case", () => {
     );
     renderAt("/");
 
-    expect(screen.getByText("Add or choose a child")).toBeInTheDocument();
+    expect(screen.getByText("Who's learning?")).toBeInTheDocument();
     expect(screen.queryByText("Alex")).not.toBeInTheDocument();
   });
 });
@@ -216,7 +217,7 @@ describe("French localization (028-french-localization)", () => {
 
   it("shows the French add-or-choose-a-child invitation and no-grade-set fallback", () => {
     renderAtLang("fr", "/");
-    expect(screen.getByText("Ajouter ou choisir un enfant")).toBeInTheDocument();
+    expect(screen.getByText("Qui apprend ?")).toBeInTheDocument();
 
     createChildProfile(window.localStorage, "Alex");
     renderAtLang("fr", "/");
@@ -235,7 +236,7 @@ describe("French localization (028-french-localization)", () => {
 
 describe("English/French round trip (028-french-localization, US2 FR-002/FR-007)", () => {
   it("re-rendering the same AppNav instance with :lang switched to 'en' after French shows every string in English again, with no leftover French text", () => {
-    createChildProfile(window.localStorage, "Alex", 3);
+    createChildProfile(window.localStorage, "Alex", birthYearForGrade(3));
 
     let navigateTo: (path: string) => void = () => {
       throw new Error("navigate() called before router mounted");

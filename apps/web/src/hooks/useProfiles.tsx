@@ -1,17 +1,21 @@
 import {
+  childStorageKey,
   createChildProfile,
+  deleteChildProfile,
   getActiveChildId,
   listChildProfiles,
   switchActiveChild,
   type ChildProfile,
 } from "@learncoreskills/profiles";
+import { deleteChildProgress } from "@learncoreskills/progress-store";
 import { createContext, useContext, useState, type ReactNode } from "react";
 
 export interface UseProfilesResult {
   children: ChildProfile[];
   activeChildId: string | null;
-  createProfile: (alias: string, grade?: "P" | 1 | 2 | 3 | 4 | 5) => void;
+  createProfile: (alias: string, birthYear?: number) => void;
   switchProfile: (childId: string) => void;
+  deleteProfile: (childId: string) => Promise<void>;
   refresh: () => void;
 }
 
@@ -34,8 +38,8 @@ function useProfilesState(): UseProfilesResult {
     setActiveChildId(getActiveChildId(window.localStorage));
   }
 
-  function createProfile(alias: string, grade?: "P" | 1 | 2 | 3 | 4 | 5): void {
-    createChildProfile(window.localStorage, alias, grade);
+  function createProfile(alias: string, birthYear?: number): void {
+    createChildProfile(window.localStorage, alias, birthYear);
     refresh();
   }
 
@@ -44,7 +48,22 @@ function useProfilesState(): UseProfilesResult {
     setActiveChildId(getActiveChildId(window.localStorage));
   }
 
-  return { children: profileChildren, activeChildId, createProfile, switchProfile, refresh };
+  /** Deletes the profile, its IndexedDB progress and its legacy localStorage signals (043-delete-child-profile). */
+  async function deleteProfile(childId: string): Promise<void> {
+    await deleteChildProgress(childId);
+    window.localStorage.removeItem(childStorageKey(childId, "mastery-signals"));
+    deleteChildProfile(window.localStorage, childId);
+    refresh();
+  }
+
+  return {
+    children: profileChildren,
+    activeChildId,
+    createProfile,
+    switchProfile,
+    deleteProfile,
+    refresh,
+  };
 }
 
 const ProfilesContext = createContext<UseProfilesResult | null>(null);

@@ -34,6 +34,7 @@ export interface ParamsByKey {
     target: number;
   };
   "importConflictDialog.conflictMessage": { alias: string };
+  "deleteChildButton.confirmMessage": { alias: string };
   "blogIndex.pageOf": { page: number; pageCount: number };
 }
 
@@ -57,11 +58,13 @@ export type PlainStringKey =
   | "practiceSession.answerOptionsAriaLabel"
   | "practiceSession.submit"
   | "practiceSession.correctFeedback"
-  // GradeSelector
-  | "gradeSelector.unsetPrompt"
-  | "gradeSelector.currentGradeLabel"
-  | "gradeSelector.currentGradeAriaLabel"
-  | "gradeSelector.gradeRadiogroupAriaLabel"
+  // BirthYearInput (044-birth-year-grade)
+  | "birthYearInput.unsetPrompt"
+  | "birthYearInput.currentGradeLabel"
+  | "birthYearInput.ariaLabel"
+  | "birthYearInput.yearLabel"
+  | "birthYearInput.save"
+  | "birthYearInput.invalidYear"
   // SubjectPracticePage
   | "subjectPage.activityTab"
   | "subjectPage.syllabusTab"
@@ -74,22 +77,21 @@ export type PlainStringKey =
   | "homeIntro.headline"
   | "homeIntro.subheadline"
   | "homeIntro.freeStatement"
+  | "homeIntro.syncNote"
   | "homeIntro.howItWorksHeading"
   | "homeIntro.howItWorksBody"
   | "homeIntro.teaserHeading"
+  | "homeIntro.cta"
+  | "homeIntro.step1Title"
+  | "homeIntro.step2Title"
+  | "homeIntro.step3Title"
   // SwitchKidCard
   | "switchKidCard.addFirstChildHeading"
   | "switchKidCard.switchKidHeading"
   | "switchKidCard.activeLabel"
   | "switchKidCard.childNameLabel"
-  | "switchKidCard.gradeLabel"
-  | "switchKidCard.selectGradePlaceholder"
-  | "switchKidCard.gradePreK"
-  | "switchKidCard.grade1"
-  | "switchKidCard.grade2"
-  | "switchKidCard.grade3"
-  | "switchKidCard.grade4"
-  | "switchKidCard.grade5"
+  | "switchKidCard.birthYearLabel"
+  | "switchKidCard.birthYearHint"
   | "switchKidCard.addChild"
   | "switchKidCard.noGradeSet"
   // SwitchLanguageCard
@@ -117,6 +119,11 @@ export type PlainStringKey =
   | "parentArea.createProfileFirstLink"
   | "parentArea.importBelowSuffix"
   | "parentArea.activeChildAriaLabel"
+  // parent/DeleteChildButton
+  | "deleteChildButton.label"
+  | "deleteChildButton.dialogAriaLabel"
+  | "deleteChildButton.confirm"
+  | "deleteChildButton.cancel"
   // parent/ExportChildButton
   | "exportChildButton.label"
   // parent/ImportChildButton
@@ -209,10 +216,12 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "practiceSession.incorrectFeedback": ({ correctAnswer }) =>
       `Not quite — the answer was ${correctAnswer}.`,
 
-    "gradeSelector.unsetPrompt": "Set your child's current grade to see their progression chart:",
-    "gradeSelector.currentGradeLabel": "Current grade:",
-    "gradeSelector.currentGradeAriaLabel": "Current grade",
-    "gradeSelector.gradeRadiogroupAriaLabel": "Grade",
+    "birthYearInput.unsetPrompt": "Enter your child's year of birth to see their progression chart:",
+    "birthYearInput.currentGradeLabel": "Current grade:",
+    "birthYearInput.ariaLabel": "Child birth year form",
+    "birthYearInput.yearLabel": "Year of birth",
+    "birthYearInput.save": "Save",
+    "birthYearInput.invalidYear": "Enter a valid four-digit year of birth (not in the future, at most 20 years ago).",
 
     "subjectPage.activityTab": "Activity",
     "subjectPage.syllabusTab": "Syllabus",
@@ -222,29 +231,30 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "subjectsList.comingSoonMessage": "More subjects are being prepared for launch.",
     "subjectsList.noSubjectsAvailable": "No subjects available yet.",
 
-    "homeIntro.headline": "Free math practice for grades Pre-K through 5",
+    "homeIntro.headline": "Free practice for every core skill before middle school",
     "homeIntro.subheadline":
-      "Learn Core Skills gives your child bite-sized mathematics practice mapped to a real school syllabus, right in the browser.",
+      "Learn Core Skills gives your child bite-sized practice in the core skills to master before middle school, mapped to a real school syllabus, right in the browser. Mathematics is available now, with more subjects on the way.",
     "homeIntro.freeStatement": "It's completely free — no signup and no payment required.",
+    "homeIntro.syncNote":
+      "Progress is saved on this device, and you can move it to another one anytime with export and import, for free. " +
+      "One optional extra may be offered later for a fee: automatic syncing of progress across devices.",
     "homeIntro.howItWorksHeading": "How it works",
     "homeIntro.howItWorksBody":
       "Add a child below (just a name, no account needed), pick a grade, and start practicing. " +
       "Every activity tracks progress against a real syllabus, so you can see what's mastered and " +
-      "what's next — at home, for any child from Pre-K to Grade 5.",
-    "homeIntro.teaserHeading": "A few topics your child can practice",
+      "what's next — at home, through the end of elementary school.",
+    "homeIntro.teaserHeading": "A few of the math topics available now",
+    "homeIntro.cta": "Get started",
+    "homeIntro.step1Title": "Add your child",
+    "homeIntro.step2Title": "Pick a grade",
+    "homeIntro.step3Title": "Practice and track progress",
 
     "switchKidCard.addFirstChildHeading": "Add your first child",
     "switchKidCard.switchKidHeading": "Switch kid",
     "switchKidCard.activeLabel": "(active)",
     "switchKidCard.childNameLabel": "Child's name",
-    "switchKidCard.gradeLabel": "Grade",
-    "switchKidCard.selectGradePlaceholder": "Select grade...",
-    "switchKidCard.gradePreK": "P (Pre-K)",
-    "switchKidCard.grade1": "Grade 1",
-    "switchKidCard.grade2": "Grade 2",
-    "switchKidCard.grade3": "Grade 3",
-    "switchKidCard.grade4": "Grade 4",
-    "switchKidCard.grade5": "Grade 5",
+    "switchKidCard.birthYearLabel": "Year of birth",
+    "switchKidCard.birthYearHint": "e.g. 2019",
     "switchKidCard.addChild": "Add child",
     "switchKidCard.noGradeSet": "No grade set",
     "switchKidCard.switchTo": ({ alias }) => `Switch to ${alias}`,
@@ -263,7 +273,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "topicMasteryTags.notEnoughAttempts": "Not enough attempts yet",
 
     "appNav.ariaLabel": "App navigation",
-    "appNav.addOrChooseChild": "Add or choose a child",
+    "appNav.addOrChooseChild": "Who's learning?",
     "appNav.toggleMenu": "Toggle menu",
     "appNav.logoAriaLabel": "Learn Core Skills — go to Home",
     "appNav.brandName": "Learn Core Skills",
@@ -277,6 +287,13 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "parentArea.createProfileFirstLink": "Create a child profile first",
     "parentArea.importBelowSuffix": ", or import a previously exported child below.",
     "parentArea.activeChildAriaLabel": "Active child",
+
+    "deleteChildButton.label": "Delete this child",
+    "deleteChildButton.dialogAriaLabel": "Confirm child deletion",
+    "deleteChildButton.confirmMessage": ({ alias }) =>
+      `Delete ${alias} and all of their progress? This can't be undone — consider exporting their data first.`,
+    "deleteChildButton.confirm": "Yes, delete permanently",
+    "deleteChildButton.cancel": "Cancel",
 
     "exportChildButton.label": "Export this child's data",
 
@@ -381,11 +398,14 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "practiceSession.incorrectFeedback": ({ correctAnswer }) =>
       `Pas tout à fait — la réponse était ${correctAnswer}.`,
 
-    "gradeSelector.unsetPrompt":
-      "Indiquez le niveau scolaire actuel de votre enfant pour voir son graphique de progression :",
-    "gradeSelector.currentGradeLabel": "Niveau actuel :",
-    "gradeSelector.currentGradeAriaLabel": "Niveau actuel",
-    "gradeSelector.gradeRadiogroupAriaLabel": "Niveau",
+    "birthYearInput.unsetPrompt":
+      "Indiquez l'année de naissance de votre enfant pour voir son graphique de progression :",
+    "birthYearInput.currentGradeLabel": "Niveau actuel :",
+    "birthYearInput.ariaLabel": "Formulaire de l'année de naissance de l'enfant",
+    "birthYearInput.yearLabel": "Année de naissance",
+    "birthYearInput.save": "Enregistrer",
+    "birthYearInput.invalidYear":
+      "Saisissez une année de naissance valide à quatre chiffres (pas dans le futur, au plus 20 ans en arrière).",
 
     "subjectPage.activityTab": "Activité",
     "subjectPage.syllabusTab": "Programme",
@@ -395,30 +415,31 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "subjectsList.comingSoonMessage": "D'autres matières sont en préparation pour le lancement.",
     "subjectsList.noSubjectsAvailable": "Aucune matière disponible pour le moment.",
 
-    "homeIntro.headline": "Pratique gratuite de mathématiques pour la maternelle à la 5e année",
+    "homeIntro.headline": "Pratique gratuite de toutes les compétences de base avant le collège",
     "homeIntro.subheadline":
-      "Learn Core Skills propose à votre enfant des exercices de mathématiques courts, alignés sur un vrai programme scolaire, directement dans le navigateur.",
+      "Learn Core Skills propose à votre enfant des exercices courts pour maîtriser les compétences de base avant l'entrée au collège, alignés sur un vrai programme scolaire, directement dans le navigateur. Les mathématiques sont disponibles dès maintenant, d'autres matières suivront.",
     "homeIntro.freeStatement": "C'est entièrement gratuit — aucune inscription, aucun paiement requis.",
+    "homeIntro.syncNote":
+      "La progression est enregistrée sur cet appareil, et vous pouvez la transférer vers un autre à tout moment par export et import, gratuitement. " +
+      "Une option supplémentaire pourrait être proposée plus tard, moyennant un coût : la synchronisation automatique de la progression entre appareils.",
     "homeIntro.howItWorksHeading": "Comment ça marche",
     "homeIntro.howItWorksBody":
       "Ajoutez un enfant ci-dessous (juste un prénom, aucun compte requis), choisissez un niveau, " +
       "et commencez à pratiquer. Chaque activité suit la progression par rapport à un vrai " +
-      "programme, pour voir ce qui est maîtrisé et ce qui suit — à la maison, de la maternelle à " +
-      "la 5e année.",
-    "homeIntro.teaserHeading": "Quelques sujets que votre enfant peut pratiquer",
+      "programme, pour voir ce qui est maîtrisé et ce qui suit — à la maison, jusqu'à la fin de " +
+      "l'école primaire.",
+    "homeIntro.teaserHeading": "Quelques sujets de mathématiques disponibles maintenant",
+    "homeIntro.cta": "Commencer",
+    "homeIntro.step1Title": "Ajoutez votre enfant",
+    "homeIntro.step2Title": "Choisissez un niveau",
+    "homeIntro.step3Title": "Pratiquez et suivez les progrès",
 
     "switchKidCard.addFirstChildHeading": "Ajoutez votre premier enfant",
     "switchKidCard.switchKidHeading": "Changer d'enfant",
     "switchKidCard.activeLabel": "(actif)",
     "switchKidCard.childNameLabel": "Prénom de l'enfant",
-    "switchKidCard.gradeLabel": "Niveau",
-    "switchKidCard.selectGradePlaceholder": "Choisir un niveau...",
-    "switchKidCard.gradePreK": "M (Maternelle)",
-    "switchKidCard.grade1": "1re année",
-    "switchKidCard.grade2": "2e année",
-    "switchKidCard.grade3": "3e année",
-    "switchKidCard.grade4": "4e année",
-    "switchKidCard.grade5": "5e année",
+    "switchKidCard.birthYearLabel": "Année de naissance",
+    "switchKidCard.birthYearHint": "ex. 2019",
     "switchKidCard.addChild": "Ajouter l'enfant",
     "switchKidCard.noGradeSet": "Aucun niveau défini",
     "switchKidCard.switchTo": ({ alias }) => `Passer à ${alias}`,
@@ -437,7 +458,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "topicMasteryTags.notEnoughAttempts": "Pas encore assez d'essais",
 
     "appNav.ariaLabel": "Navigation de l'application",
-    "appNav.addOrChooseChild": "Ajouter ou choisir un enfant",
+    "appNav.addOrChooseChild": "Qui apprend ?",
     "appNav.toggleMenu": "Ouvrir le menu",
     "appNav.logoAriaLabel": "Learn Core Skills — retour à l'accueil",
     "appNav.brandName": "Learn Core Skills",
@@ -451,6 +472,13 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "parentArea.createProfileFirstLink": "Créez d'abord un profil d'enfant",
     "parentArea.importBelowSuffix": ", ou importez ci-dessous un enfant précédemment exporté.",
     "parentArea.activeChildAriaLabel": "Enfant actif",
+
+    "deleteChildButton.label": "Supprimer cet enfant",
+    "deleteChildButton.dialogAriaLabel": "Confirmer la suppression de l'enfant",
+    "deleteChildButton.confirmMessage": ({ alias }) =>
+      `Supprimer ${alias} et toute sa progression ? Cette action est irréversible — pensez à exporter ses données d'abord.`,
+    "deleteChildButton.confirm": "Oui, supprimer définitivement",
+    "deleteChildButton.cancel": "Annuler",
 
     "exportChildButton.label": "Exporter les données de cet enfant",
 

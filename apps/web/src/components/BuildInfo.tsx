@@ -25,11 +25,11 @@ export function BuildInfo({ subjectId }: BuildInfoProps = {}) {
   );
 }
 
-/** `module: {displayName} {builtAt}  build: {builtAt}`, or `module: {displayName}` (no date, no
- *  `build:` segment) when `builtAt` is missing/unparseable — spec.md's Edge Cases fallback. */
+/** `module: {displayName} {builtAt}`, or `module: {displayName}` (no date) when `builtAt` is
+ *  missing/unparseable — spec.md's Edge Cases fallback. */
 function formatModuleLine(manifest: SubjectManifest): string {
   const formatted = formatBuildDate(manifest.builtAt);
   return formatted === undefined
     ? `module: ${manifest.displayName}`
-    : `module: ${manifest.displayName} ${formatted}  build: ${formatted}`;
+    : `module: ${manifest.displayName} ${formatted}`;
 }

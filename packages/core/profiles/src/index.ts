@@ -1,4 +1,4 @@
-export type { ChildProfile, ProfilesState, KeyValueStore } from "./types.js";
+export type { ChildProfile, ProfilesState, KeyValueStore, SchoolGrade } from "./types.js";
 export {
   createChildProfile,
   listChildProfiles,
@@ -6,5 +6,10 @@ export {
   switchActiveChild,
   upsertChildProfile,
   setChildGrade,
+  setChildBirthYear,
+  deriveSchoolGrade,
+  isValidBirthYear,
+  resolveSchoolGrade,
+  deleteChildProfile,
 } from "./profiles.js";
 export { childStorageKey } from "./namespace.js";

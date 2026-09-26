@@ -23,8 +23,8 @@ describe("HomeIntro", () => {
 
       const headline =
         lang === "en"
-          ? "Free math practice for grades Pre-K through 5"
-          : "Pratique gratuite de mathématiques pour la maternelle à la 5e année";
+          ? "Free practice for every core skill before middle school"
+          : "Pratique gratuite de toutes les compétences de base avant le collège";
       const freeStatement =
         lang === "en"
           ? "It's completely free — no signup and no payment required."
@@ -36,6 +36,17 @@ describe("HomeIntro", () => {
       // No raw translation-key strings should ever appear as literal rendered text.
       expect(screen.queryByText("homeIntro.headline", { exact: false })).not.toBeInTheDocument();
       expect(screen.queryByText(/homeIntro\./)).not.toBeInTheDocument();
+    },
+  );
+
+  it.each(["en", "fr"] as const)(
+    "clarifies that only cross-device sync may be paid later (%s)",
+    (lang) => {
+      renderIntro(lang);
+      const note = document.querySelector(".home-intro-sync-note");
+      expect(note).toBeInTheDocument();
+      expect(note?.textContent).toMatch(lang === "en" ? /export and import/ : /export et import/);
+      expect(note?.textContent).not.toMatch(/homeIntro\./);
     },
   );
 

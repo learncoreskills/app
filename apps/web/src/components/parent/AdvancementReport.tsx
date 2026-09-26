@@ -7,7 +7,7 @@ import { useMasterySignals } from "../../hooks/useMasterySignals.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import { computeMathematicsAreaProgress } from "../../radar/mathematicsRadar.js";
 import { deriveSkillTableRows } from "../../report/skillTable.js";
-import { GradeSelector } from "../GradeSelector.js";
+import { BirthYearInput } from "../BirthYearInput.js";
 import { MathematicsRadar } from "./MathematicsRadar.js";
 import { SkillMasteryTable } from "./SkillMasteryTable.js";
 import { WholeChildRadar } from "./WholeChildRadar.js";
@@ -41,7 +41,7 @@ export function AdvancementReport({ childId }: AdvancementReportProps) {
   // since the framework no longer statically imports mathematics-specific competency constants
   // (029-independent-deployment: mathematics is now an independently-loaded subject).
   const mastery = allMastery?.find((m) => m.competencyId === "math.addition.mental") ?? null;
-  const { currentGrade, setGrade } = useChildGrade(childId);
+  const { currentGrade, birthYear, setBirthYear } = useChildGrade(childId);
   const readMasterySignals = useMasterySignals();
 
   // Shared with WholeChildRadar below (data-model.md: the whole-child map's mathematics axis
@@ -98,7 +98,7 @@ export function AdvancementReport({ childId }: AdvancementReportProps) {
       {mastery !== null && mastery.grades.some((grade) => grade.percentage !== "not-started") && (
         <p>{t("advancementReport.masteryPercent", { percent: Math.round(mastery.percentage) })}</p>
       )}
-      <GradeSelector currentGrade={currentGrade} onSelect={setGrade} />
+      <BirthYearInput currentGrade={currentGrade} birthYear={birthYear} onSave={setBirthYear} />
       {mathematicsAreaProgress !== null &&
         (shouldShowNoBaselineDataMessage ? (
           <p>{t("advancementReport.noBaselineData")}</p>

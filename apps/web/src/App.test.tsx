@@ -27,9 +27,13 @@ describe("App", () => {
     // 040-homepage-firstvisit-content adds a truthful "it's free, no payment required" statement
     // (HomeIntro's own free-statement element) — this guard is scoped to exclude that element so
     // it still catches an actual upsell/paywall prompt appearing anywhere else on the page.
-    const freeStatementEl = document.querySelector(".home-intro-free-statement");
-    for (const el of screen.queryAllByText(/pay|upgrade|subscri|premium|\$/i)) {
-      expect(el === freeStatementEl || freeStatementEl?.contains(el)).toBe(true);
+    // The sync note (future optional cross-device sync fee) is the other allowed pricing mention.
+    const allowedEls = [
+      document.querySelector(".home-intro-free-statement"),
+      document.querySelector(".home-intro-sync-note"),
+    ];
+    for (const el of screen.queryAllByText(/pay|upgrade|subscri|premium|fee|\$/i)) {
+      expect(allowedEls.some((allowed) => el === allowed || allowed?.contains(el))).toBe(true);
     }
     expect(screen.queryByText(/Tier/)).not.toBeInTheDocument();
   });
@@ -37,7 +41,7 @@ describe("App", () => {
   it("shows HomeIntro's explanatory content when no child profile is active (040-homepage-firstvisit-content FR-001/FR-002)", () => {
     render(<App />);
     expect(
-      screen.getByText("Free math practice for grades Pre-K through 5"),
+      screen.getByText("Free practice for every core skill before middle school"),
     ).toBeInTheDocument();
     expect(
       screen.getByText("It's completely free — no signup and no payment required."),
@@ -53,7 +57,7 @@ describe("App", () => {
 
     await waitFor(() => expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument());
     expect(
-      screen.queryByText("Free math practice for grades Pre-K through 5"),
+      screen.queryByText("Free practice for every core skill before middle school"),
     ).not.toBeInTheDocument();
   });
 

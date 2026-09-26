@@ -3,6 +3,7 @@ import { act, renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it } from "vitest";
 
+import { birthYearForGrade } from "../testBirthYear.js";
 import { ProfilesProvider, useProfiles } from "./useProfiles.js";
 
 beforeEach(() => {
@@ -30,12 +31,12 @@ describe("useProfiles", () => {
     expect(result.current.activeChildId).toBe(result.current.children[0]?.id);
   });
 
-  it("createProfile sets the given grade at creation time", () => {
+  it("createProfile sets the given birth year at creation time", () => {
     const { result } = renderHook(() => useProfiles(), { wrapper });
 
-    act(() => result.current.createProfile("Alex", 2));
+    act(() => result.current.createProfile("Alex", birthYearForGrade(2)));
 
-    expect(result.current.children[0]?.currentGrade).toBe(2);
+    expect(result.current.children[0]?.birthYear).toBe(birthYearForGrade(2));
   });
 
   it("createProfile for a second child does not change the active child", () => {

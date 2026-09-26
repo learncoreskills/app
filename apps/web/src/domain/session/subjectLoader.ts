@@ -70,8 +70,12 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   });
 }
 
+// Subject ids (e.g. "math", the competency-id prefix) can differ from the published folder name.
+const SUBJECT_PUBLISH_FOLDER: Record<string, string> = { math: "mathematics" };
+
 async function fetchManifest(subjectId: string): Promise<SubjectManifest> {
-  const response = await fetch(`/subjects/${subjectId}/manifest.json`);
+  const folder = SUBJECT_PUBLISH_FOLDER[subjectId] ?? subjectId;
+  const response = await fetch(`/subjects/${folder}/manifest.json`);
   if (!response.ok) {
     throw new Error(`manifest fetch failed for subject "${subjectId}": ${response.status}`);
   }

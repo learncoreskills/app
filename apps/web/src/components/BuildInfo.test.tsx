@@ -57,13 +57,13 @@ describe("BuildInfo", () => {
     expect(screen.getByText(`Build ${__BUILD_DATE__}`)).toBeInTheDocument();
     expect(
       screen.getByText(
-        (text) => text === "module: Ready Subject 20260912  build: 20260912",
+        (text) => text === "module: Ready Subject 20260912",
         { normalizer: (s) => s },
       ),
     ).toBeInTheDocument();
   });
 
-  it("renders module line with display name only (no date, no build: segment) when builtAt is malformed", async () => {
+  it("renders module line with display name only (no date) when builtAt is malformed", async () => {
     const manifest = {
       subjectId: "malformed-date-subject",
       contractVersion: "0.1.0",

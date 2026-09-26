@@ -1,4 +1,4 @@
-import type { ChildProfile } from "@learncoreskills/profiles";
+import { resolveSchoolGrade, type ChildProfile } from "@learncoreskills/profiles";
 import type { Language } from "@learncoreskills/preferences";
 import type { JSX } from "react";
 import { useState } from "react";
@@ -9,7 +9,9 @@ import { subjectLabelFor } from "../../domain/curriculum/subjectSyllabus.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import { FlagGB, FlagFR } from "./LanguageFlagControl.js";
 
-function formatGrade(grade: ChildProfile["currentGrade"], noGradeSetLabel: string): string {
+function formatGrade(child: ChildProfile, noGradeSetLabel: string): string {
+  if (child.birthYear != null) return String(child.birthYear);
+  const grade = resolveSchoolGrade(child);
   if (grade === null || grade === undefined) return noGradeSetLabel;
   return grade === "P" ? "P" : `G${grade}`;
 }
@@ -97,6 +99,7 @@ export function AppNav() {
   }
 
   return (
+    <>
     <header className={`app-nav app-nav--${skin}`}>
       <nav className="app-nav-bar" aria-label={t("appNav.ariaLabel")}>
         <Link to={`/${lang}/`} className="app-nav-logo" aria-label={t("appNav.logoAriaLabel")}>
@@ -104,33 +107,34 @@ export function AppNav() {
           <span className="app-nav-brand">{t("appNav.brandName")}</span>
         </Link>
 
-        <span className="app-nav-current-page">
-          {current === null ? (
-            home
-          ) : (
-            <>
-              <Link to={`/${lang}/`} className="app-nav-breadcrumb-home">
-                {home}
-              </Link>
-              {" | "}
-              <Link to={`/${lang}${current.path}`} className="app-nav-breadcrumb-current">
-                {current.label}
-              </Link>
-            </>
-          )}
-        </span>
-
         <div className="app-nav-status">
           <Link to={`/${lang}/#switch-kid`} className="app-nav-child">
             {activeChild !== null ? (
               <>
                 <span className="app-nav-child-name">{activeChild.alias}</span>
                 <span className="profile-grade-badge">
-                  {formatGrade(activeChild.currentGrade, t("switchKidCard.noGradeSet"))}
+                  {formatGrade(activeChild,t("switchKidCard.noGradeSet"))}
                 </span>
               </>
             ) : (
-              <span className="app-nav-child-invite">{t("appNav.addOrChooseChild")}</span>
+              <span className="app-nav-child-invite">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+                </svg>
+                {t("appNav.addOrChooseChild")}
+              </span>
             )}
           </Link>
 
@@ -175,5 +179,24 @@ export function AppNav() {
         )}
       </nav>
     </header>
+
+    <div className={`app-nav-breadcrumb-card app-nav-breadcrumb-card--${skin}`}>
+        <span className="app-nav-current-page">
+          {current === null ? (
+            home
+          ) : (
+            <>
+              <Link to={`/${lang}/`} className="app-nav-breadcrumb-home">
+                {home}
+              </Link>
+              {" | "}
+              <Link to={`/${lang}${current.path}`} className="app-nav-breadcrumb-current">
+                {current.label}
+              </Link>
+            </>
+          )}
+        </span>
+    </div>
+    </>
   );
 }
