@@ -685,21 +685,60 @@ body {
 
 .activity-button-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.85rem;
 }
 
+/* Card-style tile: icon badge + left-aligned label, equal height across the row. */
 .activity-standalone-button {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
+  justify-content: flex-start;
+  gap: 0.75rem;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1rem;
-  padding: 1.1rem 1rem;
-  text-align: center;
+  line-height: 1.25;
+  padding: 0.8rem 2.6rem 0.8rem 0.8rem; /* right padding reserves room for the info button */
+  min-height: 4.5rem;
+  text-align: left;
   width: 100%;
+  height: 100%;
+  color: var(--color-ink);
+  background: #fff;
+  border: 2px solid rgba(124, 77, 255, 0.18);
+  border-radius: var(--radius-md);
+  box-shadow: 0 3px 0 rgba(124, 77, 255, 0.18);
+  transition:
+    transform 0.12s ease,
+    border-color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.activity-standalone-button:hover:not(:disabled) {
+  border-color: var(--color-purple);
+  box-shadow: 0 5px 0 rgba(124, 77, 255, 0.3);
+}
+
+.activity-standalone-button:active:not(:disabled) {
+  box-shadow: 0 1px 0 rgba(124, 77, 255, 0.3);
+}
+
+.activity-standalone-button:focus-visible {
+  outline: 3px solid var(--color-purple);
+  outline-offset: 2px;
+}
+
+.activity-standalone-button > span[aria-hidden="true"] {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 12px;
+  background: rgba(124, 77, 255, 0.1);
+  font-size: 1.35rem;
 }
 
 /* someimprovements.md (#8): the activity a /subjects/:id/activities/:slug.html deep link opened
@@ -759,11 +798,107 @@ body {
   justify-content: center;
 }
 
+.syllabus-view-header {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
 .syllabus-view-subtitle {
   display: block;
-  font-size: 0.9rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
   color: var(--color-ink-soft);
-  margin-top: 0.15rem;
+}
+
+.syllabus-progress {
+  display: block;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: #eee6ff;
+  overflow: hidden;
+}
+
+.syllabus-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-teal), var(--color-green));
+  transition: width 0.3s ease;
+}
+
+/* Search box + status filter above the Syllabus / Activity lists. */
+.list-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.list-toolbar-search {
+  position: relative;
+  flex: 1 1 200px;
+}
+
+.list-toolbar-search-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.list-toolbar-search input {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.6rem 1rem 0.6rem 2.5rem;
+  border: 2px solid rgba(124, 77, 255, 0.2);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-ink);
+}
+
+.list-toolbar-search input:focus {
+  outline: none;
+  border-color: var(--color-purple);
+  box-shadow: 0 0 0 3px rgba(124, 77, 255, 0.15);
+}
+
+.list-toolbar-filters {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: #f1ecff;
+}
+
+.list-toolbar-filters button {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.85rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+}
+
+.list-toolbar-filters button.active {
+  background: #fff;
+  color: var(--color-purple-dark);
+  box-shadow: 0 1px 4px rgba(124, 77, 255, 0.25);
+}
+
+.list-toolbar-filters button:focus-visible {
+  outline: 3px solid var(--color-purple);
+  outline-offset: 1px;
 }
 
 .syllabus-nav-btn {
@@ -795,15 +930,25 @@ body {
   text-align: left;
   padding: 0.85rem 1.1rem;
   border-radius: var(--radius-md);
-  border: 3px solid rgba(124, 77, 255, 0.1);
-  background: #fbfaff;
+  border: 1px solid rgba(124, 77, 255, 0.14);
+  border-left: 5px solid rgba(124, 77, 255, 0.25);
+  background: #fff;
   color: var(--color-ink);
+  box-shadow: 0 1px 3px rgba(124, 77, 255, 0.08);
+}
+
+.syllabus-entry:has(.syllabus-entry-status-passed) {
+  border-left-color: var(--color-green);
 }
 
 .syllabus-entry-summary {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.75rem;
+}
+
+.syllabus-entry-summary .syllabus-entry-status {
+  align-self: flex-start;
 }
 
 /* someimprovements.md (#8): the row a /subjects/:id/:slug.html deep link opened this page to. */
@@ -818,6 +963,10 @@ body {
   align-items: center;
   gap: 0.5rem;
   padding-left: 2.35rem;
+}
+
+.syllabus-entry-activities:empty {
+  display: none;
 }
 
 .syllabus-activity-chip {
@@ -881,6 +1030,8 @@ body {
 .syllabus-entry-label {
   flex: 1;
   font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.4;
 }
 
 /* someimprovements.md (#8b): a row's title is now a link to its own crawlable page — same look as

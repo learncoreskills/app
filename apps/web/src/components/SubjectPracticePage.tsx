@@ -23,6 +23,7 @@ import {
 import { buildMathematicsSyllabusGrade } from "../domain/curriculum/syllabus.js";
 import { BuildInfo } from "./BuildInfo.js";
 import { PracticeSession } from "./PracticeSession.js";
+import { ListToolbar, type StatusFilter } from "./ListToolbar.js";
 import { SyllabusView } from "./SyllabusView.js";
 
 type Grade = "P" | 1 | 2 | 3 | 4 | 5;
@@ -175,6 +176,9 @@ export function SubjectPracticePage() {
     return { name: "tabs", tab: "syllabus", grade: defaultGrade() };
   });
 
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+
   if (activeChildId === null || pageSource.kind === "not-found") {
     return <Navigate to={`/${lang}/`} replace />;
   }
@@ -235,6 +239,19 @@ export function SubjectPracticePage() {
     new Map(rows.flatMap((row) => row.activities.map((activity) => [activity.key, activity]))).values(),
   );
 
+  const needle = query.trim().toLowerCase();
+  const matches = (text: string): boolean => text.toLowerCase().includes(needle);
+  // The status filter only applies to rows carrying a Passed/Not-yet status (Mathematics); a
+  // reference row has neither, so it is hidden under a specific status filter.
+  const filteredRows = rows.filter(
+    (row) =>
+      (statusFilter === "all" ||
+        (statusFilter === "passed" ? row.statusLabel === "Passed" : row.statusLabel === "Not yet")) &&
+      (needle === "" || matches(row.label) || row.activities.some((activity) => matches(activity.label))),
+  );
+  const filteredActivities = gradeActivities.filter((activity) => needle === "" || matches(activity.label));
+  const showStatusFilter = passedTotal !== undefined;
+
   return (
     <main className="app-shell">
       <section>
@@ -288,11 +305,14 @@ export function SubjectPracticePage() {
         {screen.name === "tabs" && screen.tab === "activity" &&
           (hasAnyActivity ? (
             <div className="card activity-tab">
-              {gradeActivities.length === 0 ? (
-                <p className="syllabus-empty-state">{t("syllabusView.emptyState")}</p>
+              <ListToolbar query={query} onQueryChange={setQuery} />
+              {filteredActivities.length === 0 ? (
+                <p className="syllabus-empty-state">
+                  {gradeActivities.length === 0 ? t("syllabusView.emptyState") : t("subjectPage.noResults")}
+                </p>
               ) : (
                 <div className="activity-button-grid">
-                  {gradeActivities.map((activity) => (
+                  {filteredActivities.map((activity) => (
                     <div key={activity.key} className="activity-standalone-tile">
                       <button
                         type="button"
@@ -326,7 +346,15 @@ export function SubjectPracticePage() {
             itemSlug !== undefined ? rows.find((row) => urlSlugForRow(row) === itemSlug)?.id : undefined;
           return (
             <SyllabusView
-              rows={rows}
+              rows={filteredRows}
+              filtered={filteredRows.length !== rows.length}
+              toolbar={
+                <ListToolbar
+                  query={query}
+                  onQueryChange={setQuery}
+                  {...(showStatusFilter ? { statusFilter, onStatusFilterChange: setStatusFilter } : {})}
+                />
+              }
               lang={lang}
               subjectId={subjectId ?? ""}
               {...(passedTotal !== undefined ? { passedTotal } : {})}

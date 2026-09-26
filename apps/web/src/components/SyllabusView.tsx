@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 
 import type { Language } from "@learncoreskills/preferences";
@@ -37,6 +37,11 @@ export interface SyllabusViewProps {
    *  itself. */
   lang: Language;
   subjectId: string;
+  /** Search/filter controls rendered between the progress header and the list. */
+  toolbar?: ReactNode;
+  /** True when `rows` was narrowed by a search/filter, so an empty list reads "no matches"
+   *  rather than "no competencies defined". */
+  filtered?: boolean;
 }
 
 /**
@@ -51,7 +56,7 @@ export interface SyllabusViewProps {
  * this view's own header now live once in SubjectPracticePage, above both tabs, since grade
  * selection now drives Activity too — this view keeps only the passedTotal subtitle.
  */
-export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRowId, lang, subjectId }: SyllabusViewProps) {
+export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRowId, lang, subjectId, toolbar, filtered }: SyllabusViewProps) {
   const { t } = useTranslation();
 
   // someimprovements.md (#8): a /subjects/:id/:slug.html deep link should actually bring the
@@ -74,10 +79,19 @@ export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRow
           <span className="syllabus-view-subtitle">
             {t("syllabusView.passedTotal", { passed: passedTotal.passed, total: passedTotal.total })}
           </span>
+          <span className="syllabus-progress" aria-hidden="true">
+            <span
+              className="syllabus-progress-fill"
+              style={{ width: `${passedTotal.total === 0 ? 0 : (passedTotal.passed / passedTotal.total) * 100}%` }}
+            />
+          </span>
         </div>
       )}
+      {toolbar}
       {rows.length === 0 ? (
-        <p className="syllabus-empty-state">{t("syllabusView.emptyState")}</p>
+        <p className="syllabus-empty-state">
+          {filtered === true ? t("subjectPage.noResults") : t("syllabusView.emptyState")}
+        </p>
       ) : (
         <ul className="syllabus-entry-list">
           {rows.map((row) => (

@@ -69,6 +69,13 @@ export type PlainStringKey =
   // SubjectPracticePage
   | "subjectPage.activityTab"
   | "subjectPage.syllabusTab"
+  | "subjectPage.searchPlaceholder"
+  | "subjectPage.searchAriaLabel"
+  | "subjectPage.filterAriaLabel"
+  | "subjectPage.filterAll"
+  | "subjectPage.filterPassed"
+  | "subjectPage.filterNotYet"
+  | "subjectPage.noResults"
   // SubjectsList
   | "subjectsList.heading"
   | "subjectsList.comingSoonHeading"
@@ -233,6 +240,13 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
 
     "subjectPage.activityTab": "Activity",
     "subjectPage.syllabusTab": "Syllabus",
+    "subjectPage.searchPlaceholder": "Search…",
+    "subjectPage.searchAriaLabel": "Search this grade",
+    "subjectPage.filterAriaLabel": "Filter by status",
+    "subjectPage.filterAll": "All",
+    "subjectPage.filterPassed": "Passed",
+    "subjectPage.filterNotYet": "Not yet",
+    "subjectPage.noResults": "No matches — try a different search or filter.",
 
     "subjectsList.heading": "Subjects",
     "subjectsList.comingSoonHeading": "Coming Soon",
@@ -428,6 +442,13 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
 
     "subjectPage.activityTab": "Activité",
     "subjectPage.syllabusTab": "Programme",
+    "subjectPage.searchPlaceholder": "Rechercher…",
+    "subjectPage.searchAriaLabel": "Rechercher dans ce niveau",
+    "subjectPage.filterAriaLabel": "Filtrer par statut",
+    "subjectPage.filterAll": "Tous",
+    "subjectPage.filterPassed": "Réussis",
+    "subjectPage.filterNotYet": "Pas encore",
+    "subjectPage.noResults": "Aucun résultat — essayez une autre recherche ou un autre filtre.",
 
     "subjectsList.heading": "Matières",
     "subjectsList.comingSoonHeading": "Bientôt disponible",
