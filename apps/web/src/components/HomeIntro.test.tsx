@@ -95,7 +95,8 @@ describe("HomeIntro", () => {
 
       expect(screen.getByText(howItWorksHeading)).toBeInTheDocument();
       expect(screen.getByText((_, element) => {
-        const text = element?.textContent ?? "";
+        if (element?.tagName.toLowerCase() !== "p") return false;
+        const text = element.textContent ?? "";
         return text.includes(howItWorksBody);
       })).toBeInTheDocument();
 
