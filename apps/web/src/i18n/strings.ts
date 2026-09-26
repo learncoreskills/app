@@ -70,6 +70,13 @@ export type PlainStringKey =
   | "subjectsList.comingSoonHeading"
   | "subjectsList.comingSoonMessage"
   | "subjectsList.noSubjectsAvailable"
+  // HomeIntro (040-homepage-firstvisit-content)
+  | "homeIntro.headline"
+  | "homeIntro.subheadline"
+  | "homeIntro.freeStatement"
+  | "homeIntro.howItWorksHeading"
+  | "homeIntro.howItWorksBody"
+  | "homeIntro.teaserHeading"
   // SwitchKidCard
   | "switchKidCard.addFirstChildHeading"
   | "switchKidCard.switchKidHeading"
@@ -212,6 +219,17 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "subjectsList.comingSoonHeading": "Coming Soon",
     "subjectsList.comingSoonMessage": "More subjects are being prepared for launch.",
     "subjectsList.noSubjectsAvailable": "No subjects available yet.",
+
+    "homeIntro.headline": "Free math practice for grades Pre-K through 5",
+    "homeIntro.subheadline":
+      "Learn Core Skills gives your child bite-sized mathematics practice mapped to a real school syllabus, right in the browser.",
+    "homeIntro.freeStatement": "It's completely free — no signup and no payment required.",
+    "homeIntro.howItWorksHeading": "How it works",
+    "homeIntro.howItWorksBody":
+      "Add a child below (just a name, no account needed), pick a grade, and start practicing. " +
+      "Every activity tracks progress against a real syllabus, so you can see what's mastered and " +
+      "what's next — at home, for any child from Pre-K to Grade 5.",
+    "homeIntro.teaserHeading": "A few topics your child can practice",
 
     "switchKidCard.addFirstChildHeading": "Add your first child",
     "switchKidCard.switchKidHeading": "Switch kid",
@@ -372,6 +390,18 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "subjectsList.comingSoonHeading": "Bientôt disponible",
     "subjectsList.comingSoonMessage": "D'autres matières sont en préparation pour le lancement.",
     "subjectsList.noSubjectsAvailable": "Aucune matière disponible pour le moment.",
+
+    "homeIntro.headline": "Pratique gratuite de mathématiques pour la maternelle à la 5e année",
+    "homeIntro.subheadline":
+      "Learn Core Skills propose à votre enfant des exercices de mathématiques courts, alignés sur un vrai programme scolaire, directement dans le navigateur.",
+    "homeIntro.freeStatement": "C'est entièrement gratuit — aucune inscription, aucun paiement requis.",
+    "homeIntro.howItWorksHeading": "Comment ça marche",
+    "homeIntro.howItWorksBody":
+      "Ajoutez un enfant ci-dessous (juste un prénom, aucun compte requis), choisissez un niveau, " +
+      "et commencez à pratiquer. Chaque activité suit la progression par rapport à un vrai " +
+      "programme, pour voir ce qui est maîtrisé et ce qui suit — à la maison, de la maternelle à " +
+      "la 5e année.",
+    "homeIntro.teaserHeading": "Quelques sujets que votre enfant peut pratiquer",
 
     "switchKidCard.addFirstChildHeading": "Ajoutez votre premier enfant",
     "switchKidCard.switchKidHeading": "Changer d'enfant",

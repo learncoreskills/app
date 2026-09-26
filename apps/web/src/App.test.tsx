@@ -24,8 +24,37 @@ describe("App", () => {
     render(<App />);
     // SwitchKidCard is always visible inline on the home page (menu-restructure amendment).
     expect(screen.getByLabelText("Child's name")).toBeInTheDocument();
-    expect(screen.queryByText(/pay|upgrade|subscri|premium|\$/i)).not.toBeInTheDocument();
+    // 040-homepage-firstvisit-content adds a truthful "it's free, no payment required" statement
+    // (HomeIntro's own free-statement element) — this guard is scoped to exclude that element so
+    // it still catches an actual upsell/paywall prompt appearing anywhere else on the page.
+    const freeStatementEl = document.querySelector(".home-intro-free-statement");
+    for (const el of screen.queryAllByText(/pay|upgrade|subscri|premium|\$/i)) {
+      expect(el === freeStatementEl || freeStatementEl?.contains(el)).toBe(true);
+    }
     expect(screen.queryByText(/Tier/)).not.toBeInTheDocument();
+  });
+
+  it("shows HomeIntro's explanatory content when no child profile is active (040-homepage-firstvisit-content FR-001/FR-002)", () => {
+    render(<App />);
+    expect(
+      screen.getByText("Free math practice for grades Pre-K through 5"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("It's completely free — no signup and no payment required."),
+    ).toBeInTheDocument();
+  });
+
+  it("hides HomeIntro and leaves SubjectsList unchanged once a child profile is active (040-homepage-firstvisit-content FR-007)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.type(screen.getByLabelText("Child's name"), "Alex");
+    await user.click(screen.getByRole("button", { name: "Add child" }));
+
+    await waitFor(() => expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument());
+    expect(
+      screen.queryByText("Free math practice for grades Pre-K through 5"),
+    ).not.toBeInTheDocument();
   });
 
   it("shows a Documentation link even before any child profile exists (FR-011)", async () => {

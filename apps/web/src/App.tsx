@@ -9,6 +9,7 @@ import { BlogPostPage } from "./components/docs/BlogPostPage.js";
 import { DocPage } from "./components/docs/DocPage.js";
 import { DocsIndex } from "./components/docs/DocsIndex.js";
 import { DocsLayout } from "./components/docs/DocsLayout.js";
+import { HomeIntro } from "./components/HomeIntro.js";
 import { AppNav } from "./components/nav/AppNav.js";
 import { useLanguagePreference } from "./components/nav/useLanguagePreference.js";
 import { ParentArea } from "./components/parent/ParentArea.js";
@@ -48,6 +49,7 @@ function HomePage() {
 
   return (
     <main className="app-shell">
+      {activeChildId === null && <HomeIntro />}
       {showKidCard && (
         <SwitchKidCard
           profiles={children}
