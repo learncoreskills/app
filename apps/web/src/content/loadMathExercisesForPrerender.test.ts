@@ -46,7 +46,7 @@ describe("loadMathExercisesForPrerender (someimprovements.md #8)", () => {
 
     const exercises = await loadMathExercisesForPrerender("https://learncoreskills.com");
 
-    expect(fetchMock).toHaveBeenCalledWith("https://learncoreskills.com/subjects/math/manifest.json");
+    expect(fetchMock).toHaveBeenCalledWith("https://learncoreskills.com/subjects/mathematics/manifest.json");
     expect(exercises.map((e) => e.key)).toEqual(["addition", "subtraction"]);
   });
 
@@ -63,17 +63,17 @@ describe("loadMathExercisesForPrerender (someimprovements.md #8)", () => {
       }
     `;
     const fetchMock = vi.fn(async (url: string) => {
-      if (url === "https://learncoreskills.com/subjects/math/manifest.json") {
+      if (url === "https://learncoreskills.com/subjects/mathematics/manifest.json") {
         return jsonResponse({
           subjectId: "math",
           contractVersion: "0.1.0",
-          entryUrl: "/subjects/math/subject-math.js",
+          entryUrl: "/subjects/mathematics/subject-math.js",
           displayName: "Mathematics",
           competencyIds: [],
           builtAt: "2026-09-21",
         });
       }
-      if (url === "https://learncoreskills.com/subjects/math/subject-math.js") {
+      if (url === "https://learncoreskills.com/subjects/mathematics/subject-math.js") {
         return { ok: true, status: 200, text: async () => source } as Response;
       }
       throw new Error(`unexpected fetch: ${url}`);
