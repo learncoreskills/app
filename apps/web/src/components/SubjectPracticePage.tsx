@@ -21,6 +21,7 @@ import {
   type SyllabusRow,
 } from "../domain/curriculum/subjectSyllabus.js";
 import { buildMathematicsSyllabusGrade } from "../domain/curriculum/syllabus.js";
+import { BuildInfo } from "./BuildInfo.js";
 import { PracticeSession } from "./PracticeSession.js";
 import { SyllabusView } from "./SyllabusView.js";
 
@@ -347,6 +348,7 @@ export function SubjectPracticePage() {
           />
         )}
       </section>
+      <BuildInfo />
     </main>
   );
 }
