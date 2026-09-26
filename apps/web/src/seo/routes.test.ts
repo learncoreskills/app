@@ -179,6 +179,32 @@ describe("allRoutes", () => {
       const subjectRoutes = allRoutes().filter((r) => r.kind === "subject");
       expect(subjectRoutes.every((r) => !r.path.endsWith(".html"))).toBe(true);
     });
+
+    // 041-syllabus-grade-url-structure (T017): pins that subjectRoutes()'s own output — the
+    // `/subjects/:subjectId` overview page — is untouched by this feature's grade-scoping of
+    // syllabus/activity routes: same count, same flat (grade-less, extension-less) path shape,
+    // one per subject id per language, no legacyRedirect siblings of its own.
+    it("regression: /subjects/:subjectId overview route count and shape are unaffected by grade-scoped syllabus/activity routes", () => {
+      const subjectRoutes = allRoutes().filter((r) => r.kind === "subject");
+      const trackedIds = allSubjects.map((s) => s.id);
+      const referenceIds = skillsFrameworkDomains.map((d) => d.domainKey).filter((id) => !trackedIds.includes(id));
+      const expectedSubjectCount = new Set([...trackedIds, ...referenceIds]).size;
+
+      expect(subjectRoutes).toHaveLength(expectedSubjectCount * 2); // en + fr
+      for (const route of subjectRoutes) {
+        expect(route.path).toMatch(/^\/subjects\/[^/]+$/);
+        expect(route.path.endsWith(".html")).toBe(false);
+      }
+      // No legacyRedirect descriptor targets a bare /subjects/:id path — subjectRoutes() paths
+      // have no extension, so legacyRedirectRoutes()'s own bare-path mechanism (routes.ts) would
+      // ordinarily cover them, same as before this feature; this just pins that grade-scoping
+      // syllabus/activity didn't accidentally suppress or duplicate that.
+      const subjectPaths = new Set(subjectRoutes.map((r) => r.path));
+      const legacyForSubjects = allRoutes().filter(
+        (r) => r.kind === "legacyRedirect" && subjectPaths.has(r.path),
+      );
+      expect(legacyForSubjects).toHaveLength(expectedSubjectCount); // one per id, "en" only
+    });
   });
 
   describe("activity routes", () => {
@@ -186,24 +212,74 @@ describe("allRoutes", () => {
       resetMathExercisesForTests();
     });
 
+    // 041-syllabus-grade-url-structure: an exercise's applicable grade(s) come from its
+    // `competencies`' own `targetGrade` — no other field on ExerciseDefinition carries this.
+    function competencyAt(id: string, targetGrade: 1 | 2 | 3 | 4 | 5 | "P"): (typeof prerenderMathExercises)[number]["competencies"][number] {
+      return {
+        id,
+        nameKey: `competency.${id}.name`,
+        descriptionKey: `competency.${id}.description`,
+        subjectId: "mathematics",
+        targetGrade,
+        gradeCount: 1,
+        prerequisiteIds: [],
+      };
+    }
+
     it("produces no activity routes when prerenderMathExercises is empty", () => {
       const routes = allRoutes().filter((r) => r.kind === "activity");
       expect(routes).toEqual([]);
     });
 
-    it("produces one /subjects/mathematics/activities/:key.html route per exercise, deduped by key", () => {
+    it("produces one /subjects/mathematics/:grade/activity/:key.html route per exercise per applicable grade, deduped by key", () => {
+      const addition = competencyAt("addition", 1);
+      const subtraction = competencyAt("subtraction", 2);
       prerenderMathExercises.push(
-        { key: "addition", label: "Addition" } as (typeof prerenderMathExercises)[number],
-        { key: "addition", label: "Addition (duplicate reference)" } as (typeof prerenderMathExercises)[number],
-        { key: "subtraction", label: "Subtraction" } as (typeof prerenderMathExercises)[number],
+        { key: "addition", label: "Addition", competencies: [addition] } as (typeof prerenderMathExercises)[number],
+        {
+          key: "addition",
+          label: "Addition (duplicate reference)",
+          competencies: [addition],
+        } as (typeof prerenderMathExercises)[number],
+        { key: "subtraction", label: "Subtraction", competencies: [subtraction] } as (typeof prerenderMathExercises)[number],
       );
 
       const routes = allRoutes().filter((r) => r.kind === "activity" && r.lang === "en");
 
       expect(routes.map((r) => r.path).sort()).toEqual([
-        "/subjects/mathematics/activities/addition.html",
-        "/subjects/mathematics/activities/subtraction.html",
+        "/subjects/mathematics/G1/activity/addition.html",
+        "/subjects/mathematics/G2/activity/subtraction.html",
       ]);
+    });
+
+    it("populates the grade field, one route per distinct targetGrade across an exercise's competencies", () => {
+      prerenderMathExercises.push({
+        key: "mixed",
+        label: "Mixed",
+        competencies: [competencyAt("mixed-a", 1), competencyAt("mixed-b", 2), competencyAt("mixed-c", 1)],
+      } as (typeof prerenderMathExercises)[number]);
+
+      const routes = allRoutes().filter((r) => r.kind === "activity" && r.lang === "en" && r.sourceId?.includes("mixed"));
+
+      expect(routes.map((r) => (r as { grade?: string }).grade).sort()).toEqual(["G1", "G2"]);
+    });
+
+    it("emits exactly one legacyRedirect at the old flat activity path, pointing at the lowest applicable grade", () => {
+      prerenderMathExercises.push({
+        key: "multi-grade",
+        label: "Multi Grade",
+        competencies: [competencyAt("mg-a", 3), competencyAt("mg-b", 1)],
+      } as (typeof prerenderMathExercises)[number]);
+
+      const routes = allRoutes();
+      const oldPath = "/subjects/mathematics/activities/multi-grade.html";
+      const legacyRoutes = routes.filter((r) => r.kind === "legacyRedirect" && r.path === oldPath);
+
+      expect(legacyRoutes).toHaveLength(2); // en + fr
+      for (const lang of ["en", "fr"] as const) {
+        const legacy = legacyRoutes.find((r) => r.lang === lang);
+        expect(legacy?.redirectTo).toBe(`/${lang}/subjects/mathematics/G1/activity/multi-grade.html`);
+      }
     });
   });
 });

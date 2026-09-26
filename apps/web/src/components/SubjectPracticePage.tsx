@@ -14,6 +14,7 @@ import { skillsFrameworkSkillsByDomain, skillsFrameworkTierLabels } from "../dom
 import { resolveContent } from "../i18n/contentStrings.js";
 import {
   buildReferenceSyllabusGrade,
+  GRADE_FROM_TIER,
   GRADE_TIER,
   resolveSubjectPage,
   urlSlugForRow,
@@ -52,11 +53,24 @@ function availableGradesFor(pageSource: ReturnType<typeof resolveSubjectPage>): 
   return [];
 }
 
+/** 041-syllabus-grade-url-structure (T019): validates the URL's own `:grade` param (a
+ *  `SkillsFrameworkTier` string, e.g. "G1" — routes.ts's own URL vocabulary, research.md
+ *  Decision 2) and converts it to the internal `Grade` value via `GRADE_FROM_TIER`. Returns
+ *  undefined for a missing or unrecognized value (component falls back to the old flat-route
+ *  inference path in that case). */
+function gradeFromRouteParam(grade: string | undefined): Grade | undefined {
+  if (grade === undefined) return undefined;
+  return (GRADE_FROM_TIER as Record<string, Grade | undefined>)[grade];
+}
+
 /** someimprovements.md (#8): the grade (if any) whose rows include a row with this exact URL
  *  slug, for a `/subjects/:id/:itemSlug.html` deep link — computed with no mastery signals (`[]`),
  *  since only a row's existence/label/id matters here, not its Passed/Not-yet status, and no
  *  onSelectActivity callback is ever invoked from this scan. Returns undefined for an unknown slug
- *  (component falls back to the normal default grade). */
+ *  (component falls back to the normal default grade).
+ *  041-syllabus-grade-url-structure (T019): only used as the fallback path now, for the OLD flat
+ *  route (no `:grade` param) — a grade-scoped route reads its grade directly from the URL via
+ *  `gradeFromRouteParam` instead, needing no all-grades search. */
 function findGradeForItemSlug(
   pageSource: ReturnType<typeof resolveSubjectPage>,
   availableGrades: Grade[],
@@ -104,8 +118,9 @@ function findGradeForItemSlug(
  *  so both tabs share one grade-scoped activity set instead of GradePicker's own
  *  auto-derive-grade-per-exercise logic across every grade. */
 export function SubjectPracticePage() {
-  const { subjectId, itemSlug, activitySlug } = useParams<{
+  const { subjectId, grade: gradeParam, itemSlug, activitySlug } = useParams<{
     subjectId: string;
+    grade?: string;
     itemSlug?: string;
     activitySlug?: string;
   }>();
@@ -142,12 +157,18 @@ export function SubjectPracticePage() {
   // syllabus-entry link finds and lands on its own grade (falling back to the usual default grade
   // for an unrecognized slug); an activity link opens the Activity tab at the default grade (an
   // activity's own URL isn't grade-scoped, see seo/routes.ts's activityRoutes()).
+  // 041-syllabus-grade-url-structure (T019): when the new grade-scoped route matched
+  // (`/subjects/:id/:grade/syllabus|activity/:slug.html`), `gradeParam` is present and used
+  // directly — no all-grades search needed. The old flat route (no `:grade` param) keeps using
+  // `findGradeForItemSlug`'s inference as the fallback, unchanged, per FR-005/US3 back-compat.
   const [screen, setScreen] = useState<Screen>(() => {
+    const routeGrade = gradeFromRouteParam(gradeParam);
     if (activitySlug !== undefined) {
-      return { name: "tabs", tab: "activity", grade: defaultGrade() };
+      return { name: "tabs", tab: "activity", grade: routeGrade ?? defaultGrade() };
     }
     if (itemSlug !== undefined) {
-      const grade = findGradeForItemSlug(pageSource, AVAILABLE_GRADES, itemSlug) ?? defaultGrade();
+      const grade =
+        routeGrade ?? findGradeForItemSlug(pageSource, AVAILABLE_GRADES, itemSlug) ?? defaultGrade();
       return { name: "tabs", tab: "syllabus", grade };
     }
     return { name: "tabs", tab: "syllabus", grade: defaultGrade() };

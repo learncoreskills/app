@@ -50,6 +50,41 @@ describe("loadMathExercisesForPrerender (someimprovements.md #8)", () => {
     expect(exercises.map((e) => e.key)).toEqual(["addition", "subtraction"]);
   });
 
+  it("imports a root-relative entryUrl by fetching it as text and re-importing it as a data: URL — Node's default ESM loader rejects http(s): import() specifiers outright, so this is the real production path (entryUrl is never already a data: URL outside tests)", async () => {
+    const source = `
+      export default function mathSubjectEntry() {
+        return {
+          subjectId: "math",
+          exercises: [{ key: "division", label: "division", icon: "🔢" }],
+          competencies: [],
+          plugins: [],
+          register() {},
+        };
+      }
+    `;
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url === "https://learncoreskills.com/subjects/math/manifest.json") {
+        return jsonResponse({
+          subjectId: "math",
+          contractVersion: "0.1.0",
+          entryUrl: "/subjects/math/subject-math.js",
+          displayName: "Mathematics",
+          competencyIds: [],
+          builtAt: "2026-09-21",
+        });
+      }
+      if (url === "https://learncoreskills.com/subjects/math/subject-math.js") {
+        return { ok: true, status: 200, text: async () => source } as Response;
+      }
+      throw new Error(`unexpected fetch: ${url}`);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const exercises = await loadMathExercisesForPrerender("https://learncoreskills.com");
+
+    expect(exercises.map((e) => e.key)).toEqual(["division"]);
+  });
+
   it("returns an empty array when the manifest fetch fails (non-2xx)", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => ({ ok: false, status: 404 }) as Response));
 

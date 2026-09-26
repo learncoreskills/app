@@ -1,4 +1,5 @@
 import type { Language } from "@learncoreskills/preferences";
+import type { Competency } from "@learncoreskills/competency-model";
 
 import { blogPosts, documentationEntries } from "../content/index.js";
 import { prerenderMathExercises } from "../content/prerenderMathExercises.js";
@@ -105,27 +106,54 @@ function legacySyllabusOrActivityRedirects(oldPath: string, newPath: string): Ro
   }));
 }
 
+/** `Competency.targetGrade` ("P" | 1-5) to this codebase's `SkillsFrameworkTier` URL vocabulary —
+ *  same mapping `HomeIntro.tsx`'s `gradeLabelKey` already uses (research.md Decision 2: no second,
+ *  parallel grade-naming scheme). */
+function tierForTargetGrade(targetGrade: Competency["targetGrade"]): SkillsFrameworkTier {
+  return targetGrade === "P" ? "P" : (`G${targetGrade}` as SkillsFrameworkTier);
+}
+
 /**
- * someimprovements.md (#8): one crawlable `/subjects/mathematics/activities/:slug.html` per real
- * Mathematics exercise (the only subject with any today) — sourced from `prerenderMathExercises`
- * (populated only during prerender; see content/prerenderMathExercises.ts), deduped by `key` since
- * the same exercise can back more than one syllabus row. Deliberately not grade-scoped: an
- * exercise's own applicable grades are a runtime `createSession(grade, …)` concern, not a fixed
- * property on `ExerciseDefinition` (subject-math's exercises.ts), and the app itself exposes one
- * button per activity per subject regardless of which grade surfaced it — so one canonical page per
- * activity, matching the URL shape someimprovements.md asked for (no grade segment).
+ * someimprovements.md (#8) / 041-syllabus-grade-url-structure: one crawlable
+ * `/subjects/mathematics/:grade/activity/:slug.html` per real Mathematics exercise (the only
+ * subject with any today) per grade it applies at — sourced from `prerenderMathExercises`
+ * (populated only during prerender; see content/prerenderMathExercises.ts), deduped by
+ * `key`+`grade` since the same exercise can back more than one syllabus row/grade.
+ * `ExerciseDefinition` carries no direct "applicable grades" field, but each of its `competencies`
+ * already carries a `targetGrade` (the grade that competency's syllabus row lives at) — the same
+ * source `syllabus.ts`'s `activitiesForRow` uses to link an exercise to a syllabus row, and the
+ * same source GradePicker-adjacent UI (`HomeIntro.tsx`) uses to label a competency's grade. This
+ * feature makes that existing "which grades is this exercise applicable at" concern a build-time
+ * one too: the exercise's applicable grades are the distinct `targetGrade`s across its
+ * `competencies`, not a runtime-only concern as before.
  */
 function activityRoutes(): RouteDescriptor[] {
   const seenKeys = new Set<string>();
   return prerenderMathExercises.flatMap((exercise) => {
     if (seenKeys.has(exercise.key)) return [];
     seenKeys.add(exercise.key);
-    return syllabusItemPair(
-      `/subjects/mathematics/activities/${exercise.key}.html`,
-      "activity",
-      "mathematics",
-      exercise.label,
+
+    const tiers = [...new Set(exercise.competencies.map((c) => tierForTargetGrade(c.targetGrade)))].sort(
+      (a, b) => GRADE_TIERS.indexOf(a) - GRADE_TIERS.indexOf(b),
     );
+    const canonicalRoutes = tiers.flatMap((tier) =>
+      syllabusItemPair(
+        `/subjects/mathematics/${tier}/activity/${exercise.key}.html`,
+        "activity",
+        "mathematics",
+        exercise.label,
+        tier,
+      ),
+    );
+
+    // Tie-break for the OLD flat URL's single redirect target when an activity is applicable at
+    // more than one grade: the lowest applicable tier (GRADE_TIERS order, "P" first) — the spec
+    // doesn't mandate a specific choice, and "earliest grade a child meets this activity" is the
+    // most natural default landing page (research.md Decision 1/3).
+    const lowestTier = tiers[0];
+    const oldPath = `/subjects/mathematics/activities/${exercise.key}.html`;
+    const newPath = `/subjects/mathematics/${lowestTier}/activity/${exercise.key}.html`;
+    return [...canonicalRoutes, ...legacySyllabusOrActivityRedirects(oldPath, newPath)];
   });
 }
 

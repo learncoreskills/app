@@ -153,6 +153,19 @@ export const GRADE_TIER: Record<"P" | 1 | 2 | 3 | 4 | 5, SkillsFrameworkTier> = 
   5: "G5",
 };
 
+/** Reverse of `GRADE_TIER` — 041-syllabus-grade-url-structure (T019): a grade-scoped deep-link
+ *  URL's `:grade` param is a `SkillsFrameworkTier` string (the same vocabulary `routes.ts` emits,
+ *  research.md Decision 2); `SubjectPracticePage` needs the internal `Grade` value back from it
+ *  to read `grade` from the URL directly instead of inferring it via `findGradeForItemSlug`. */
+export const GRADE_FROM_TIER: Record<SkillsFrameworkTier, "P" | 1 | 2 | 3 | 4 | 5> = {
+  P: "P",
+  G1: 1,
+  G2: 2,
+  G3: 3,
+  G4: 4,
+  G5: 5,
+};
+
 /**
  * Every activity already configured to match `rowId` (same `exercises.some(e =>
  * e.competencies…)`-style lookup Mathematics's syllabus already uses) — reused verbatim for

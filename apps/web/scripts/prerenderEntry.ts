@@ -41,7 +41,7 @@ function outputPathFor(distDir: string, lang: string, path: string): string {
  *  `index.html` would create an unservable directory named `<slug>.html`. A path with no
  *  extension (today's existing bare-language-redirect case) keeps the current
  *  `<path>/index.html` behavior, unchanged. */
-function legacyOutputPathFor(distDir: string, path: string): string {
+export function legacyOutputPathFor(distDir: string, path: string): string {
   if (path.endsWith(".html")) {
     return join(distDir, path);
   }
@@ -106,7 +106,7 @@ function splitOnce(source: string, marker: string): [string, string] {
  *  (041-syllabus-grade-url-structure: no longer assumes "add `/en`" — callers pass their own
  *  fully-formed target, e.g. `/en${path}` for the bare-language case, `redirectTo` for the
  *  syllabus/activity legacy case). */
-function redirectHtmlFor(targetUrl: string): string {
+export function redirectHtmlFor(targetUrl: string): string {
   const canonicalUrl = `${SITE_ORIGIN}${targetUrl}`;
   return `<!doctype html>
 <html lang="en">

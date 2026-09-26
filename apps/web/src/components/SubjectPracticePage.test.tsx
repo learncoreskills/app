@@ -46,6 +46,16 @@ function renderAtDeepLink(path: string) {
         <Routes>
           <Route path="/:lang/" element={<div>home page</div>} />
           <Route path="/:lang/subjects/:subjectId" element={<SubjectPracticePage />} />
+          {/* 041-syllabus-grade-url-structure (T018/T020): the new grade-scoped deep-link routes,
+           *  alongside the old flat ones below (App.tsx's real route tree). */}
+          <Route
+            path="/:lang/subjects/:subjectId/:grade/syllabus/:itemSlug.html"
+            element={<SubjectPracticePage />}
+          />
+          <Route
+            path="/:lang/subjects/:subjectId/:grade/activity/:activitySlug.html"
+            element={<SubjectPracticePage />}
+          />
           <Route
             path="/:lang/subjects/:subjectId/activities/:activitySlug.html"
             element={<SubjectPracticePage />}
@@ -349,6 +359,64 @@ describe("SubjectPracticePage", () => {
     it("still redirects home for a deep link with no active child", () => {
       renderAtDeepLink("/en/subjects/mathematics/baseline-shapes.html");
       expect(screen.getByText("home page")).toBeInTheDocument();
+    });
+  });
+
+  // 041-syllabus-grade-url-structure (T020): (a) the new grade-scoped route renders using the
+  // URL's own `:grade` param directly, with no need for findGradeForItemSlug's all-grades search;
+  // (b) the old flat route (no `:grade` param) still renders correctly via that same
+  // grade-inference fallback — regression guard for FR-005/US3 back-compat.
+  describe("grade-scoped deep links (041-syllabus-grade-url-structure)", () => {
+    it("(a) opens the Syllabus tab at the URL's own :grade param, with the item highlighted, for the new grade-scoped route", () => {
+      createChildProfile(window.localStorage, "Alex");
+      // math.geometry.baseline-shapes is a P-tier row; the grade-scoped URL states that grade
+      // directly rather than relying on a same-slug search across every grade.
+      renderAtDeepLink("/en/subjects/mathematics/P/syllabus/baseline-shapes.html");
+
+      expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
+      const row = screen
+        .getByText("Names circle, square, triangle, rectangle.", { selector: ".syllabus-entry-label" })
+        .closest(".syllabus-entry");
+      expect(row).toHaveClass("syllabus-entry-highlighted");
+    });
+
+    it("(a) opens the Activity tab at the URL's own :grade param for the new grade-scoped activity route", () => {
+      createChildProfile(window.localStorage, "Alex");
+      renderAtDeepLink("/en/subjects/mathematics/P/activity/baseline-shape-recognition.html");
+
+      expect(screen.getByRole("button", { name: "Activity" })).toHaveClass("active");
+      const button = screen.getByRole("button", { name: /Shape Recognition/ });
+      expect(button).toHaveClass("activity-standalone-button-highlighted");
+    });
+
+    it("(a) lands on Grade 1 (not the default P grade) when the URL's own :grade param says G1", () => {
+      createChildProfile(window.localStorage, "Alex");
+      // math.addition.mental ("Adds and subtracts within 20.") is a G1-tier row — a new child
+      // with no school grade would otherwise default to "P"; the grade-scoped URL overrides that
+      // default via the param alone, its slug being the competency id's last segment, "mental".
+      renderAtDeepLink("/en/subjects/mathematics/G1/syllabus/mental.html");
+
+      expect(
+        screen.queryByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" }),
+      ).toBeInTheDocument();
+    });
+
+    it("(b) the old flat route still renders correctly via the existing grade-inference fallback (regression guard)", () => {
+      createChildProfile(window.localStorage, "Alex");
+      renderAtDeepLink("/en/subjects/mathematics/baseline-shapes.html");
+
+      expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
+      const row = screen
+        .getByText("Names circle, square, triangle, rectangle.", { selector: ".syllabus-entry-label" })
+        .closest(".syllabus-entry");
+      expect(row).toHaveClass("syllabus-entry-highlighted");
+    });
+
+    it("falls back to the default grade for a grade-scoped route with an unrecognized :grade value, without crashing", () => {
+      createChildProfile(window.localStorage, "Alex");
+      renderAtDeepLink("/en/subjects/mathematics/not-a-real-grade/syllabus/baseline-shapes.html");
+
+      expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
     });
   });
 

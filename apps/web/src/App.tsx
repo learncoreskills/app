@@ -82,7 +82,20 @@ function LanguageRoutes() {
       <Route path="/subjects/:subjectId" element={<SubjectPracticePage />} />
       {/* someimprovements.md (#8): deep links into the same subject page, opened to a specific
        *  syllabus row or activity — SubjectPracticePage reads the extra param via useParams and
-       *  picks the matching tab/grade/row itself; no separate page template. */}
+       *  picks the matching tab/grade/row itself; no separate page template.
+       *  041-syllabus-grade-url-structure (T018, research.md Decision 4): the new grade-scoped
+       *  deep-link routes are added ALONGSIDE the old flat ones below, not in their place — the
+       *  static redirect page (prerenderEntry.ts) only helps a fresh load/crawler fetch of an old
+       *  URL; an in-app client-side navigation to an old link is handled entirely by react-router
+       *  and never touches that static file, so the old routes must keep resolving here too. */}
+      <Route
+        path="/subjects/:subjectId/:grade/syllabus/:itemSlug.html"
+        element={<SubjectPracticePage />}
+      />
+      <Route
+        path="/subjects/:subjectId/:grade/activity/:activitySlug.html"
+        element={<SubjectPracticePage />}
+      />
       <Route path="/subjects/:subjectId/activities/:activitySlug.html" element={<SubjectPracticePage />} />
       <Route path="/subjects/:subjectId/:itemSlug.html" element={<SubjectPracticePage />} />
       <Route

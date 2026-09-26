@@ -23,6 +23,27 @@ const FIXTURE_ROUTES: RouteDescriptor[] = [
 ];
 
 describe("sitemapEntriesFrom", () => {
+  // 041-syllabus-grade-url-structure (T015): the old flat syllabus/activity URLs are also
+  // `legacyRedirect`-kind descriptors (routes.ts's legacySyllabusOrActivityRedirects) — same kind
+  // as the pre-existing bare-language-redirect case, so the existing `kind !== "legacyRedirect"`
+  // filter already excludes them with no code change; this test pins that with a fixture carrying
+  // a `redirectTo` field (the new one this feature adds), rather than merely assuming it holds.
+  it("excludes a syllabus/activity legacyRedirect (with redirectTo) the same way it excludes any other legacyRedirect", () => {
+    const routesWithSyllabusRedirect: RouteDescriptor[] = [
+      ...FIXTURE_ROUTES,
+      {
+        path: "/subjects/mathematics/count-to-20.html",
+        lang: "en",
+        kind: "legacyRedirect",
+        sourceId: "/subjects/mathematics/count-to-20.html",
+        redirectTo: "/en/subjects/mathematics/G1/syllabus/count-to-20.html",
+      },
+    ];
+    const entries = sitemapEntriesFrom(routesWithSyllabusRedirect);
+    expect(entries).toHaveLength(sitemapEntriesFrom(FIXTURE_ROUTES).length);
+    expect(entries.some((e) => e.loc.includes("count-to-20"))).toBe(false);
+  });
+
   it("returns 1:1 output length excluding legacyRedirect, with correct lang/loc per entry", () => {
     const entries = sitemapEntriesFrom(FIXTURE_ROUTES);
     const nonRedirect = FIXTURE_ROUTES.filter((r) => r.kind !== "legacyRedirect");
