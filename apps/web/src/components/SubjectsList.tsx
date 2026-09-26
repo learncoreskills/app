@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { skillsFrameworkDomains } from "../domain/curriculum/skillsFramework.js";
 import { subjectLabelFor } from "../domain/curriculum/subjectSyllabus.js";
 import { useSubjectsIndex } from "../hooks/useSubjectsIndex.js";
+import type { PlainStringKey } from "../i18n/strings.js";
 import { useTranslation } from "../i18n/useTranslation.js";
 
 /** Presentational emoji per framework domain (decorative, aria-hidden). */
@@ -159,8 +160,7 @@ export function SubjectsList() {
                 {subjectLabelFor(domain.domainKey, lang)}
               </Link>
               <span className="subject-tile-status">
-                {t("subjectsList.syllabusAvailable")}
-                <span className="subject-tile-soon">{t("subjectsList.activitiesSoon")}</span>
+                {t(`subjectsList.desc.${domain.domainKey}` as PlainStringKey)}
               </span>
             </li>
           ))}

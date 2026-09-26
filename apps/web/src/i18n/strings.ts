@@ -85,8 +85,25 @@ export type PlainStringKey =
   | "subjectsList.mathematics.description"
   | "subjectsList.mathematics.topics"
   | "subjectsList.open"
-  | "subjectsList.syllabusAvailable"
-  | "subjectsList.activitiesSoon"
+  | "subjectsList.desc.language-literacy"
+  | "subjectsList.desc.science"
+  | "subjectsList.desc.geography"
+  | "subjectsList.desc.history"
+  | "subjectsList.desc.civics-ethics"
+  | "subjectsList.desc.money-financial-literacy"
+  | "subjectsList.desc.digital-literacy"
+  | "subjectsList.desc.physical-skills-sport"
+  | "subjectsList.desc.health-safety-first-aid"
+  | "subjectsList.desc.music"
+  | "subjectsList.desc.visual-arts"
+  | "subjectsList.desc.dance-drama-performance"
+  | "subjectsList.desc.practical-life"
+  | "subjectsList.desc.outdoors-nature"
+  | "subjectsList.desc.social-emotional"
+  | "subjectsList.desc.learning-how-to-learn"
+  | "subjectsList.desc.second-language"
+  | "subjectsList.desc.games-logic-strategy"
+  | "subjectsList.desc.general-knowledge"
   // HomeIntro (040-homepage-firstvisit-content)
   | "homeIntro.headline"
   | "homeIntro.subheadline"
@@ -259,8 +276,44 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
       "Build solid maths foundations, grade by grade, through short playful activities with instant feedback and a syllabus parents can follow.",
     "subjectsList.mathematics.topics": "Numbers · Operations · Geometry · Measurement · Problem solving",
     "subjectsList.open": "Start practising",
-    "subjectsList.syllabusAvailable": "Syllabus available",
-    "subjectsList.activitiesSoon": "Activities coming soon",
+    "subjectsList.desc.language-literacy":
+      "Reading, writing, vocabulary and grammar: understand stories and express your ideas clearly.",
+    "subjectsList.desc.science":
+      "Explore how living things, materials, forces and the Earth work through curiosity and simple experiments.",
+    "subjectsList.desc.geography":
+      "Discover maps, countries, landscapes and climates, and how people live around the world.",
+    "subjectsList.desc.history":
+      "Travel through time to meet key events, people and civilisations that shaped our world.",
+    "subjectsList.desc.civics-ethics":
+      "Learn about rules, rights and respect, and how to live well together in a community.",
+    "subjectsList.desc.money-financial-literacy":
+      "Recognise coins and notes, count change, and learn the basics of saving and spending wisely.",
+    "subjectsList.desc.digital-literacy":
+      "Use computers and tablets confidently and safely: typing, searching, and staying safe online.",
+    "subjectsList.desc.physical-skills-sport":
+      "Build coordination, balance and strength through movement, games and sport.",
+    "subjectsList.desc.health-safety-first-aid":
+      "Learn healthy habits, stay safe at home and outside, and know what to do in an emergency.",
+    "subjectsList.desc.music":
+      "Listen, keep the rhythm, sing and recognise instruments, notes and melodies.",
+    "subjectsList.desc.visual-arts":
+      "Draw, paint and create: colours, shapes and techniques, and discovering famous artworks.",
+    "subjectsList.desc.dance-drama-performance":
+      "Express yourself with your body and voice through movement, mime, role play and stage performance.",
+    "subjectsList.desc.practical-life":
+      "Everyday skills for independence: tidying, cooking, dressing and looking after your things.",
+    "subjectsList.desc.outdoors-nature":
+      "Observe plants, animals and habitats, and learn to explore and respect the natural world.",
+    "subjectsList.desc.social-emotional":
+      "Understand your emotions, be kind to others, and learn to cooperate and solve conflicts.",
+    "subjectsList.desc.learning-how-to-learn":
+      "Learn how to learn: focus, memory, organisation and persistence, plus how to grow from mistakes.",
+    "subjectsList.desc.second-language":
+      "Take your first steps in another language: greetings, everyday words and simple phrases.",
+    "subjectsList.desc.games-logic-strategy":
+      "Sharpen your mind with puzzles, patterns, strategy games and logical reasoning.",
+    "subjectsList.desc.general-knowledge":
+      "Fun facts and everyday knowledge about the world that every curious child should know.",
 
     "homeIntro.headline": "Free practice for every core skill before middle school",
     "homeIntro.subheadline":
@@ -462,8 +515,44 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "subjectsList.mathematics.topics":
       "Nombres · Opérations · Géométrie · Mesures · Résolution de problèmes",
     "subjectsList.open": "Commencer à s'entraîner",
-    "subjectsList.syllabusAvailable": "Programme disponible",
-    "subjectsList.activitiesSoon": "Activités bientôt disponibles",
+    "subjectsList.desc.language-literacy":
+      "Lecture, écriture, vocabulaire et grammaire : comprendre des histoires et exprimer clairement ses idées.",
+    "subjectsList.desc.science":
+      "Explorer le vivant, la matière, les forces et la Terre grâce à la curiosité et à de simples expériences.",
+    "subjectsList.desc.geography":
+      "Découvrir les cartes, les pays, les paysages et les climats, et la façon dont on vit dans le monde.",
+    "subjectsList.desc.history":
+      "Voyager dans le temps à la rencontre des événements, des personnages et des civilisations qui ont façonné notre monde.",
+    "subjectsList.desc.civics-ethics":
+      "Comprendre les règles, les droits et le respect, et apprendre à bien vivre ensemble.",
+    "subjectsList.desc.money-financial-literacy":
+      "Reconnaître les pièces et les billets, rendre la monnaie et découvrir les bases de l'épargne et des achats réfléchis.",
+    "subjectsList.desc.digital-literacy":
+      "Utiliser ordinateurs et tablettes avec assurance et en sécurité : clavier, recherche et vigilance en ligne.",
+    "subjectsList.desc.physical-skills-sport":
+      "Développer coordination, équilibre et force grâce au mouvement, aux jeux et au sport.",
+    "subjectsList.desc.health-safety-first-aid":
+      "Adopter de bonnes habitudes de santé, rester en sécurité à la maison et dehors, et savoir réagir en cas d'urgence.",
+    "subjectsList.desc.music":
+      "Écouter, tenir le rythme, chanter et reconnaître les instruments, les notes et les mélodies.",
+    "subjectsList.desc.visual-arts":
+      "Dessiner, peindre et créer : couleurs, formes et techniques, et découverte d'œuvres célèbres.",
+    "subjectsList.desc.dance-drama-performance":
+      "S'exprimer avec son corps et sa voix : mouvement, mime, jeux de rôle et spectacle.",
+    "subjectsList.desc.practical-life":
+      "Les gestes du quotidien pour gagner en autonomie : ranger, cuisiner, s'habiller et prendre soin de ses affaires.",
+    "subjectsList.desc.outdoors-nature":
+      "Observer les plantes, les animaux et leurs milieux, et apprendre à explorer et respecter la nature.",
+    "subjectsList.desc.social-emotional":
+      "Comprendre ses émotions, être bienveillant avec les autres, coopérer et résoudre les conflits.",
+    "subjectsList.desc.learning-how-to-learn":
+      "Apprendre à apprendre : concentration, mémoire, organisation et persévérance, et savoir progresser grâce à ses erreurs.",
+    "subjectsList.desc.second-language":
+      "Faire ses premiers pas dans une autre langue : salutations, mots du quotidien et phrases simples.",
+    "subjectsList.desc.games-logic-strategy":
+      "Aiguiser son esprit avec des énigmes, des suites logiques, des jeux de stratégie et du raisonnement.",
+    "subjectsList.desc.general-knowledge":
+      "Des anecdotes et des connaissances du quotidien que tout enfant curieux devrait connaître.",
 
     "homeIntro.headline": "Pratique gratuite de toutes les compétences de base avant le collège",
     "homeIntro.subheadline":
