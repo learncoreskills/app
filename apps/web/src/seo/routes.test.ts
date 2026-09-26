@@ -87,20 +87,23 @@ describe("allRoutes", () => {
 
   it("produces exactly one legacyRedirect descriptor per distinct non-.html path except '/' (the SPA shell, not a legacy redirect)", () => {
     const routes = allRoutes();
-    // someimprovements.md (#8): a syllabusEntry/activity route's path already ends in `.html` and
-    // has no bare-path predecessor to redirect from (routes.ts's legacyRedirectRoutes excludes
-    // them) — this invariant now only covers the pre-existing directory-style paths.
+    // someimprovements.md (#8) / 041-syllabus-grade-url-structure: a syllabusEntry/activity route's
+    // (new, grade-scoped) path already ends in `.html` and has no bare-path predecessor to redirect
+    // from via the generic bare-language mechanism (routes.ts's legacyRedirectRoutes excludes
+    // them) — this invariant now only covers the pre-existing directory-style paths. The old flat
+    // syllabus/activity `.html` paths get their own dedicated legacyRedirect descriptors instead
+    // (asserted separately below), each carrying an explicit `redirectTo`.
     const canonicalPaths = new Set(
       routes.filter((r) => r.kind !== "legacyRedirect" && !r.path.endsWith(".html")).map((r) => r.path),
     );
-    const legacyRoutes = routes.filter((r) => r.kind === "legacyRedirect");
-    expect(legacyRoutes).toHaveLength(canonicalPaths.size - 1);
-    expect(legacyRoutes.some((r) => r.path === "/")).toBe(false);
-    expect(legacyRoutes.some((r) => r.path.endsWith(".html"))).toBe(false);
-    const legacyPaths = legacyRoutes.map((r) => r.path);
+    const bareLegacyRoutes = routes.filter((r) => r.kind === "legacyRedirect" && !r.path.endsWith(".html"));
+    expect(bareLegacyRoutes).toHaveLength(canonicalPaths.size - 1);
+    expect(bareLegacyRoutes.some((r) => r.path === "/")).toBe(false);
+    const legacyPaths = bareLegacyRoutes.map((r) => r.path);
     expect(new Set(legacyPaths).size).toBe(legacyPaths.length);
-    for (const route of legacyRoutes) {
+    for (const route of bareLegacyRoutes) {
       expect(route.lang).toBe("en");
+      expect(route.redirectTo).toBe(`/en${route.path}`);
     }
   });
 
@@ -112,20 +115,38 @@ describe("allRoutes", () => {
   });
 
   // someimprovements.md (#8): per-syllabus-entry and per-activity crawlable URLs.
+  // 041-syllabus-grade-url-structure: syllabus paths now carry a grade segment, each with a
+  // `grade` field and a matching legacyRedirect descriptor at the old flat path.
   describe("syllabusEntry routes", () => {
-    it("produces one /subjects/:id/:slug.html route per skillsFrameworkSkillsByDomain label, for a tracked subject", () => {
+    it("produces one /subjects/:id/:grade/syllabus/:slug.html route per skillsFrameworkSkillsByDomain label, for a tracked subject", () => {
       const routes = allRoutes().filter(
         (r) => r.kind === "syllabusEntry" && r.lang === "en" && r.path.startsWith("/subjects/mathematics/"),
       );
       const expectedLabels = skillsFrameworkSkillsByDomain["mathematics"]?.P ?? [];
       const takenSlugs = new Set<string>();
-      const expectedPaths = expectedLabels.map((label) => `/subjects/mathematics/${uniqueSlugFor(label, takenSlugs)}.html`);
+      const expectedPaths = expectedLabels.map(
+        (label) => `/subjects/mathematics/P/syllabus/${uniqueSlugFor(label, takenSlugs)}.html`,
+      );
       for (const path of expectedPaths) {
         expect(routes.some((r) => r.path === path), `expected a route at ${path}`).toBe(true);
       }
     });
 
-    it("produces one /subjects/:id/:slug.html route per label for a reference-only domain too", () => {
+    it("populates the grade field with the tier the label was sourced from", () => {
+      const routes = allRoutes().filter(
+        (r) => r.kind === "syllabusEntry" && r.lang === "en" && r.path.startsWith("/subjects/mathematics/"),
+      );
+      for (const tier of GRADE_TIERS) {
+        const tierRoutes = routes.filter((r) => r.path.startsWith(`/subjects/mathematics/${tier}/syllabus/`));
+        const expectedCount = skillsFrameworkSkillsByDomain["mathematics"]?.[tier]?.length ?? 0;
+        expect(tierRoutes).toHaveLength(expectedCount);
+        for (const route of tierRoutes) {
+          expect((route as { grade?: string }).grade).toBe(tier);
+        }
+      }
+    });
+
+    it("produces one /subjects/:id/:grade/syllabus/:slug.html route per label for a reference-only domain too", () => {
       const routes = allRoutes().filter(
         (r) => r.kind === "syllabusEntry" && r.lang === "en" && r.path.startsWith("/subjects/science/"),
       );
@@ -134,6 +155,24 @@ describe("allRoutes", () => {
         0,
       );
       expect(routes).toHaveLength(expectedCount);
+    });
+
+    it("emits a legacyRedirect descriptor at the old flat path for each syllabus entry, pointing at the new grade-scoped path", () => {
+      const routes = allRoutes();
+      const expectedLabels = skillsFrameworkSkillsByDomain["mathematics"]?.P ?? [];
+      const takenSlugs = new Set<string>();
+      for (const label of expectedLabels) {
+        const slug = uniqueSlugFor(label, takenSlugs);
+        const oldPath = `/subjects/mathematics/${slug}.html`;
+        const newPath = `/subjects/mathematics/P/syllabus/${slug}.html`;
+        for (const lang of ["en", "fr"] as const) {
+          const legacy = routes.find(
+            (r) => r.kind === "legacyRedirect" && r.path === oldPath && r.lang === lang,
+          );
+          expect(legacy, `expected a ${lang} legacyRedirect at ${oldPath}`).toBeDefined();
+          expect(legacy?.redirectTo).toBe(`/${lang}${newPath}`);
+        }
+      }
     });
 
     it("never produces a path ending in .html for the /subjects/:id page itself (kind 'subject')", () => {

@@ -35,6 +35,19 @@ function outputPathFor(distDir: string, lang: string, path: string): string {
   return join(distDir, lang, segment, "index.html");
 }
 
+/** Output path for a `legacyRedirect` descriptor's own (bare, unprefixed) `path` — data-model.md
+ *  "Derived value" / research.md Decision 1: a path ending in `.html` (041's old flat syllabus/
+ *  activity URLs) is written as a literal file at that exact path — nesting it under a further
+ *  `index.html` would create an unservable directory named `<slug>.html`. A path with no
+ *  extension (today's existing bare-language-redirect case) keeps the current
+ *  `<path>/index.html` behavior, unchanged. */
+function legacyOutputPathFor(distDir: string, path: string): string {
+  if (path.endsWith(".html")) {
+    return join(distDir, path);
+  }
+  return join(distDir, path === "/" ? "" : path, "index.html");
+}
+
 function escapeHtml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -86,12 +99,14 @@ function splitOnce(source: string, marker: string): [string, string] {
   return [source.slice(0, index), source.slice(index + marker.length)];
 }
 
-/** A static meta-refresh redirect page for a legacy bare path (research.md Decision 3): resolves
- *  for anyone with an old link, while `rel="canonical"` tells search engines the `en` URL is
- *  authoritative — both needed because a crawler fetching the static file never executes the
- *  live SPA's `<Navigate>` component. */
-function redirectHtmlFor(targetPath: string): string {
-  const targetUrl = `/en${targetPath === "/" ? "" : targetPath}`;
+/** A static meta-refresh redirect page pointing at `targetUrl` (research.md Decision 1):
+ *  resolves for anyone with an old link, while `rel="canonical"` tells search engines the target
+ *  URL is authoritative — both needed because a crawler fetching the static file never executes
+ *  the live SPA's `<Navigate>` component. `targetUrl` is the caller's responsibility to compute
+ *  (041-syllabus-grade-url-structure: no longer assumes "add `/en`" — callers pass their own
+ *  fully-formed target, e.g. `/en${path}` for the bare-language case, `redirectTo` for the
+ *  syllabus/activity legacy case). */
+function redirectHtmlFor(targetUrl: string): string {
   const canonicalUrl = `${SITE_ORIGIN}${targetUrl}`;
   return `<!doctype html>
 <html lang="en">
@@ -142,7 +157,13 @@ export async function runPrerender(distDir: string): Promise<void> {
   }
 
   for (const route of legacyRoutes) {
-    writeFile(join(distDir, route.path === "/" ? "" : route.path, "index.html"), redirectHtmlFor(route.path));
+    if (route.redirectTo === undefined) {
+      throw new Error(`prerender: legacyRedirect route "${route.path}" is missing redirectTo`);
+    }
+    writeFile(
+      legacyOutputPathFor(distDir, route.path),
+      redirectHtmlFor(route.redirectTo),
+    );
   }
 
   const sitemapEntries = sitemapEntriesFrom(routes);

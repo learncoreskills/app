@@ -21,14 +21,15 @@ function pair(
   return LANGUAGES.map((lang) => ({ path, lang, kind, sourceId }));
 }
 
-/** Same as `pair`, for the two kinds that need `subjectId`/`itemLabel` alongside `path`. */
+/** Same as `pair`, for the two kinds that need `subjectId`/`itemLabel`/`grade` alongside `path`. */
 function syllabusItemPair(
   path: string,
   kind: "syllabusEntry" | "activity",
   subjectId: string,
   itemLabel: string,
+  grade: SkillsFrameworkTier,
 ): SyllabusItemRouteDescriptor[] {
-  return LANGUAGES.map((lang) => ({ path, lang, kind, sourceId: path, subjectId, itemLabel }));
+  return LANGUAGES.map((lang) => ({ path, lang, kind, sourceId: path, subjectId, itemLabel, grade }));
 }
 
 function homeAndParentRoutes(): RouteDescriptor[] {
@@ -50,13 +51,18 @@ function subjectRoutes(): RouteDescriptor[] {
 }
 
 /**
- * someimprovements.md (#8): one crawlable `/subjects/:id/:slug.html` per syllabus row, every
- * subject and grade — sourced from `skillsFrameworkSkillsByDomain`, the same static reference list
- * every subject's Syllabus tab already renders from (025-subject-syllabus-pages), including
- * Mathematics: every Mathematics row (tracked or reference) corresponds 1:1 to one bullet there
- * (parity amendment, FR-004/SC-002), so this needs no live subject-math data — unlike activities,
- * a syllabus row's existence, label and slug never depend on which competencies are actually
- * tracked, only on which framework bullet it renders.
+ * someimprovements.md (#8): one crawlable `/subjects/:id/:grade/syllabus/:slug.html` per syllabus
+ * row, every subject and grade — sourced from `skillsFrameworkSkillsByDomain`, the same static
+ * reference list every subject's Syllabus tab already renders from (025-subject-syllabus-pages),
+ * including Mathematics: every Mathematics row (tracked or reference) corresponds 1:1 to one
+ * bullet there (parity amendment, FR-004/SC-002), so this needs no live subject-math data — unlike
+ * activities, a syllabus row's existence, label and slug never depend on which competencies are
+ * actually tracked, only on which framework bullet it renders.
+ * 041-syllabus-grade-url-structure: the path now carries an explicit grade segment (previously
+ * grade-less — the same slug/label could be reachable at only one flat URL regardless of tier);
+ * each new canonical descriptor is paired with a `legacyRedirect` descriptor at the old flat path
+ * (`legacySyllabusRedirects`) so previously-published links keep resolving (research.md
+ * Decision 1/3).
  */
 function syllabusEntryRoutes(): RouteDescriptor[] {
   const trackedIds = allSubjects.map((s) => s.id);
@@ -72,10 +78,31 @@ function syllabusEntryRoutes(): RouteDescriptor[] {
       const takenSlugs = new Set<string>();
       return labels.flatMap((label) => {
         const slug = uniqueSlugFor(label, takenSlugs);
-        return syllabusItemPair(`/subjects/${subjectId}/${slug}.html`, "syllabusEntry", subjectId, label);
+        const newPath = `/subjects/${subjectId}/${tier}/syllabus/${slug}.html`;
+        const oldPath = `/subjects/${subjectId}/${slug}.html`;
+        return [
+          ...syllabusItemPair(newPath, "syllabusEntry", subjectId, label, tier),
+          ...legacySyllabusOrActivityRedirects(oldPath, newPath),
+        ];
       });
     });
   });
+}
+
+/** One `legacyRedirect`-kind descriptor per language pointing the OLD flat syllabus/activity path
+ *  at its new grade-scoped replacement (research.md Decision 1/3, data-model.md `redirectTo`).
+ *  Unlike `legacyRedirectRoutes` below (bare-path -> `/en`-prefixed same path), these two paths
+ *  differ in shape entirely, so the target must be precomputed and stored per descriptor rather
+ *  than derived by the generic bare-language redirect logic. Mirrors `pair`'s per-language
+ *  fan-out. */
+function legacySyllabusOrActivityRedirects(oldPath: string, newPath: string): RouteDescriptor[] {
+  return LANGUAGES.map((lang) => ({
+    path: oldPath,
+    lang,
+    kind: "legacyRedirect",
+    sourceId: oldPath,
+    redirectTo: `/${lang}${newPath}`,
+  }));
 }
 
 /**
@@ -139,6 +166,7 @@ function legacyRedirectRoutes(canonical: RouteDescriptor[]): RouteDescriptor[] {
     lang: "en",
     kind: "legacyRedirect",
     sourceId: route.sourceId,
+    redirectTo: `/en${route.path === "/" ? "" : route.path}`,
   }));
 }
 

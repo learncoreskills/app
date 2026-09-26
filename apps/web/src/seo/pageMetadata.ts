@@ -240,14 +240,15 @@ export function pageMetadataFor(route: RouteDescriptor): PageMetadata {
     }
 
     case "syllabusEntry": {
-      const { itemLabel, subjectId } = route as SyllabusItemRouteDescriptor;
+      const { itemLabel, subjectId, grade } = route as SyllabusItemRouteDescriptor;
       const subjectLabel = subjectLabelFor(subjectId, route.lang);
       const translatedItemLabel = translateItemLabel(itemLabel, subjectId, route.lang);
-      const title = `${translatedItemLabel} — ${subjectLabel}`;
+      const gradeLabel = resolveContent(`skillsFramework.tier.${grade}`, route.lang, skillsFrameworkTierLabels[grade]);
+      const title = `${translatedItemLabel} — ${subjectLabel} (${gradeLabel})`;
       const description =
         route.lang === "fr"
-          ? `Compétence du programme de ${subjectLabel} : ${translatedItemLabel}`
-          : `${subjectLabel} syllabus skill: ${translatedItemLabel}`;
+          ? `Compétence du programme de ${subjectLabel} (${gradeLabel}) : ${translatedItemLabel}`
+          : `${subjectLabel} syllabus skill (${gradeLabel}): ${translatedItemLabel}`;
       return buildMetadata(route, title, truncateForMeta(description), {
         type: "article",
         structuredData: {

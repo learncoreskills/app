@@ -1,4 +1,5 @@
 import type { Language } from "@learncoreskills/preferences";
+import type { SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
 
 /**
  * One crawlable URL, before metadata is computed for it (data-model.md `RouteDescriptor`).
@@ -22,16 +23,24 @@ export interface RouteDescriptor {
     | "parent"
     | "legacyRedirect";
   sourceId: string | null;
+  /** 041-syllabus-grade-url-structure (data-model.md): present only when `kind ===
+   *  "legacyRedirect"` — the new canonical path this old URL should redirect to. Required for
+   *  every `legacyRedirect`-kind descriptor (validation rule); absent for every other kind. */
+  redirectTo?: string;
 }
 
 /** someimprovements.md (#8): `syllabusEntry`/`activity` routes need both their subject id and
  *  their own item slug to build a path/URL/label — `sourceId` alone (one string) isn't enough, so
  *  these two kinds also carry `subjectId` and `itemLabel` (the row/activity's display text, for
- *  `pageMetadataFor`). Every other kind leaves these undefined. */
+ *  `pageMetadataFor`). Every other kind leaves these undefined.
+ *  041-syllabus-grade-url-structure (data-model.md): also carries `grade` — every syllabus row/
+ *  activity descriptor now originates from a per-tier loop, so the tier is always known at
+ *  construction time, never inferred later. */
 export interface SyllabusItemRouteDescriptor extends RouteDescriptor {
   kind: "syllabusEntry" | "activity";
   subjectId: string;
   itemLabel: string;
+  grade: SkillsFrameworkTier;
 }
 
 /**
