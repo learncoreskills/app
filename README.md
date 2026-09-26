@@ -22,3 +22,38 @@ npm test        # run all package test suites
 npm run coverage # coverage report (core packages require 95%+ per ADR-0004)
 npm run lint
 ```
+
+## This repo's independent publish step (029-independent-deployment)
+
+Per [research.md Decision 5](../specs/specs/029-independent-deployment/research.md) and
+[FR-015](../specs/specs/029-independent-deployment/spec.md), this repo builds and deploys **only
+framework code** — `apps/web`'s navigation, practice-session engine, mastery tracking,
+profiles/preferences, and parent-area chrome, with zero subject/blog/docs content compiled in.
+Publishing a change here never requires publishing the mathematics subject
+([`subject-math`](../subject-math)), the [`blog`](../blog), or the docs area
+([`specs`](../specs)) — and publishing any of those never requires rebuilding or redeploying this
+repo. Concretely (see `.github/workflows/ci-cd.yml`):
+
+1. **`quality` job** — `npm install`, `npm run lint`, `npm run typecheck`, `npm run test`, then a
+   production build of `apps/web`. Runs on every push/PR.
+2. **`coverage` job** — the 95%+/70% coverage gate (ADR-0004), on a daily schedule rather than
+   every push (expensive to run on every commit).
+3. **`deploy` job** (main branch only, after `quality` passes) — rebuilds `apps/web`, adds the
+   GitHub Pages SPA fallback (`404.html`), and pushes the build output to
+   `learncoreskills/distrib`'s root paths (`/`, `/en/`, `/fr/`) via `peaceiris/actions-gh-pages`,
+   using `DISTRIB_DEPLOY_TOKEN` with `keep_files: true` — that flag is what keeps this deploy from
+   clobbering `distrib/subjects/math/`, `distrib/blog/`, and `distrib/docs/`, each published
+   independently by its own repo's own workflow.
+
+At runtime, the deployed framework shell renders immediately and discovers subjects/blog/docs
+content over HTTP: `/subjects/index.json` (subject manifests, dynamically `import()`-ed once
+compatible), `/blog/index.json`, and `/docs/index.json` — none of that content is bundled into
+this repo's own build. See each sibling repo's own README for its independent publish step:
+[`subject-math`](../subject-math/README.md#this-repos-independent-publish-step),
+[`blog`](../blog/README.md#this-repos-independent-publish-step),
+[`specs`](../specs/README.md#this-repos-independent-publish-step-docs).
+
+The sibling `specs` repo is still checked out in this repo's CI (see the `quality`/`deploy` jobs'
+own inline comments) — but only for `loadSpecs.ts`'s spec-status feature tracker (`specs/specs/*/
+spec.md`, `tasks.md`), a separate, still-build-time-inlined pipeline out of this feature's scope.
+Product/architecture docs (`specs/docs/**`) are on the same runtime-fetch path as blog/subjects.

@@ -2,7 +2,6 @@ import type { Language } from "@learncoreskills/preferences";
 
 import { blogPosts, documentationEntries } from "../content/index.js";
 import { extractSummary } from "../content/extractSummary.js";
-import { extractTitle } from "../content/extractTitle.js";
 import { subjectLabelFor } from "../domain/curriculum/subjectSyllabus.js";
 import {
   skillsFrameworkSkillsByDomain,
@@ -284,7 +283,11 @@ export function pageMetadataFor(route: RouteDescriptor): PageMetadata {
 
     case "doc": {
       const entry = documentationEntries.find((e) => e.id === route.sourceId);
-      const title = entry !== undefined ? extractTitle(entry.content, entry.id) : (route.sourceId ?? "Document");
+      // 029-independent-deployment (US4): entry.title is already computed at publish time
+      // (specs/scripts/buildDocsIndex.ts's extractTitle call, or loadSpecs.ts for "spec" entries)
+      // — no need to re-derive it from entry.content here (which is empty for product/
+      // architecture entries unless prerenderEntry.ts's eager content fill has already run).
+      const title = entry?.title ?? route.sourceId ?? "Document";
       const summary = entry !== undefined ? extractSummary(entry.content) : "";
       const description =
         summary.length > 0

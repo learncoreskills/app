@@ -51,9 +51,11 @@ export default defineConfig(() => ({
       //
       // 029-independent-deployment (T048): the `blog` entry is removed now that loadBlog.ts
       // fetches /blog/index.json at runtime instead of import.meta.glob-ing ../../../blog at
-      // build time (US3). `specs` stays — loadNarrativeDocs.ts/loadSpecs.ts still glob
-      // ../../../specs until US4's equivalent runtime-fetch rewrite (T054/T056) lands; remove that
-      // entry too once it does.
+      // build time (US3). `specs` stays — loadSpecs.ts still globs ../../../specs/specs/*/
+      // spec.md and tasks.md for the spec-status feature tracker (out of this feature's scope,
+      // per spec.md Assumptions/plan.md). loadNarrativeDocs.ts (US4, T054/T056) no longer needs
+      // it: product/architecture docs are now fetched at runtime from /docs/index.json instead of
+      // import.meta.glob-ing ../../../specs/docs/*.
       allow: ["../../../specs", "."],
     },
   },

@@ -1,7 +1,7 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createChildProfile } from "@learncoreskills/profiles";
 
@@ -335,6 +335,128 @@ function renderSubjectAt(path: string) {
     </MemoryRouter>,
   );
 }
+
+describe("existing URLs still resolve after the independent-deployment restructure (029-independent-deployment T058, SC-006)", () => {
+  const BLOG_ENTRIES = [
+    {
+      id: "kicking-off-the-project",
+      date: "2026-09-12",
+      title: "Day 1: kicking off",
+      summary: "We started building today.",
+      contentUrl: "kicking-off-the-project.md",
+    },
+  ];
+  const DOCS_ENTRIES = [
+    { id: "product-vision", title: "Primary Learning Platform", contentUrl: "product-vision.md" },
+  ];
+
+  function stubContentFetch(): void {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url === "/blog/index.json") {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({ entries: BLOG_ENTRIES, generatedAt: new Date().toISOString() }),
+          } as Response;
+        }
+        if (url === "/blog/kicking-off-the-project.md") {
+          return { ok: true, status: 200, text: async () => "# Day 1: kicking off\n\nBody.\n" } as Response;
+        }
+        if (url === "/docs/index.json") {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({ entries: DOCS_ENTRIES, generatedAt: new Date().toISOString() }),
+          } as Response;
+        }
+        if (url === "/docs/product-vision.md") {
+          return { ok: true, status: 200, text: async () => "# Primary Learning Platform\n\nBody.\n" } as Response;
+        }
+        return { ok: false, status: 404, text: async () => "" } as Response;
+      }),
+    );
+  }
+
+  beforeEach(() => {
+    window.localStorage.clear();
+    stubContentFetch();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  function renderAppAt(path: string) {
+    window.history.pushState({}, "", path);
+    return render(<App />);
+  }
+
+  it.each(["en", "fr"] as const)(
+    "resolves a subject practice route at /%s/subjects/mathematics",
+    async (lang) => {
+      createChildProfile(window.localStorage, "Alex");
+      renderAppAt(`/${lang}/subjects/mathematics`);
+
+      await waitFor(() =>
+        expect(
+          screen.getByRole("button", { name: lang === "en" ? "Syllabus" : "Programme" }),
+        ).toBeInTheDocument(),
+      );
+    },
+  );
+
+  it.each(["en", "fr"] as const)(
+    "resolves a specific blog post route at /%s/blog/:id",
+    async (lang) => {
+      renderAppAt(`/${lang}/blog/kicking-off-the-project`);
+
+      expect(
+        await screen.findByRole("heading", { name: /day 1: kicking off/i }),
+      ).toBeInTheDocument();
+    },
+  );
+
+  it.each(["en", "fr"] as const)(
+    "resolves a specific docs page route at /%s/docs/:id",
+    async (lang) => {
+      renderAppAt(`/${lang}/docs/product-vision`);
+
+      expect(
+        await screen.findByRole("heading", { name: /primary learning platform/i }),
+      ).toBeInTheDocument();
+    },
+  );
+
+  it.each(["en", "fr"] as const)("resolves the parent-area route at /%s/parent", async (lang) => {
+    createChildProfile(window.localStorage, "Alex");
+    renderAppAt(`/${lang}/parent`);
+
+    await waitFor(() =>
+      expect(document.querySelector(".app-nav-current-page")).toBeInTheDocument(),
+    );
+  });
+
+  it("redirects the bare legacy blog-post path (/blog/:id) to its preferred-language equivalent (FR-012)", async () => {
+    renderAppAt("/blog/kicking-off-the-project");
+
+    await waitFor(() => expect(window.location.pathname).toBe("/en/blog/kicking-off-the-project"));
+    expect(
+      await screen.findByRole("heading", { name: /day 1: kicking off/i }),
+    ).toBeInTheDocument();
+  });
+
+  it("redirects the bare legacy docs path (/docs/:id) to its preferred-language equivalent (FR-012)", async () => {
+    renderAppAt("/docs/product-vision");
+
+    await waitFor(() => expect(window.location.pathname).toBe("/en/docs/product-vision"));
+    expect(
+      await screen.findByRole("heading", { name: /primary learning platform/i }),
+    ).toBeInTheDocument();
+  });
+});
 
 describe("URL-based language routing (027-seo-optimization)", () => {
   beforeEach(() => {

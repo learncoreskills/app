@@ -7,7 +7,7 @@
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-import { ensureBlogPostsLoaded } from "../src/content/index.js";
+import { ensureBlogPostsLoaded, ensureNarrativeDocsLoadedForPrerender } from "../src/content/index.js";
 import { ensureMathExercisesLoadedForPrerender } from "../src/content/prerenderMathExercises.js";
 import { pageMetadataFor } from "../src/seo/pageMetadata.js";
 import { allRoutes } from "../src/seo/routes.js";
@@ -137,6 +137,12 @@ export async function runPrerender(distDir: string): Promise<void> {
   // routes rather than failing this build — consistent with contracts/content-index-contract.md
   // §3's "unavailable, don't crash" — app's own deploy stays independent of blog's (Decision 5).
   await ensureBlogPostsLoaded(SITE_ORIGIN);
+  // 029-independent-deployment (US4, Decision 6): product/architecture docs are likewise no
+  // longer inlined at build time — fetch the deployed distrib/docs/index.json so sitemap.xml/
+  // robots.txt and every doc's prerendered <head> reflect real content. A fetch failure here
+  // resolves to just the (still build-time) spec entries rather than failing this build, same
+  // "unavailable, don't crash" contract as blog above.
+  await ensureNarrativeDocsLoadedForPrerender(SITE_ORIGIN);
   // someimprovements.md (#8): mathematics's real exercise list, needed by seo/routes.ts's
   // activityRoutes() — same "fetch the deployed content before generating routes" shape as blog
   // above; a fetch failure resolves to zero activity routes rather than failing this build

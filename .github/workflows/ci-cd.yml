@@ -27,14 +27,13 @@ jobs:
       run:
         working-directory: app
     steps:
-      # 029-independent-deployment (Decision 6): subjects (subject-math) and blog publish
-      # independently from their own repos/workflows and are fetched by the framework at runtime
-      # (SubjectsIndex/ContentIndex). Docs, however, are NOT yet migrated to runtime fetch —
-      # apps/web/src/content/loadSpecs.ts and loadNarrativeDocs.ts still build-time-glob the
-      # sibling specs repo's specs/*/spec.md, tasks.md, and docs/**/*.md (DocsIndex/DocPage
-      # render from that data), so the sibling specs repo is still checked out here for that.
-      # See specs/029-independent-deployment/someimprovements.md for the follow-up to finish
-      # migrating docs to runtime fetch like blog/subjects, at which point this checkout can go.
+      # 029-independent-deployment (Decision 6): subjects (subject-math), blog, and (US4) docs
+      # (product/architecture) now all publish independently from their own repos/workflows and
+      # are fetched by the framework at runtime (SubjectsIndex/ContentIndex). Only
+      # apps/web/src/content/loadSpecs.ts still build-time-globs the sibling specs repo's own
+      # specs/*/spec.md and tasks.md — the spec-status feature tracker (DocsIndex's "spec"
+      # category), which is a separate, out-of-scope pipeline per this feature's spec.md
+      # Assumptions/plan.md — so the sibling specs repo is still checked out here for that alone.
       - uses: actions/checkout@v4
         with:
           path: app
@@ -77,9 +76,9 @@ jobs:
         with:
           path: app
 
-      # apps/web/src/content/loadSpecs.ts and loadNarrativeDocs.ts build-time-glob the sibling
-      # specs repo (see the `quality` job above) — DocsIndex/DocPage tests need this checked out
-      # too, or documentationEntries is empty and French DocsIndex assertions fail.
+      # apps/web/src/content/loadSpecs.ts build-time-globs the sibling specs repo (see the
+      # `quality` job above) — the spec-status feature tracker's tests need this checked out too,
+      # or its slice of documentationEntries is empty.
       - uses: actions/checkout@v4
         with:
           repository: learncoreskills/specs
@@ -98,14 +97,15 @@ jobs:
 
   deploy:
     # 029-independent-deployment (Decision 5/Decision 6): this job builds and deploys ONLY
-    # framework code (apps/web) — no subject or blog content is checked out or inlined here.
-    # subject-math and blog each run their own independent CI workflow that publishes straight
-    # to its own path under learncoreskills/distrib (subjects/math/, blog/); neither publish
-    # triggers this workflow, and this workflow never triggers theirs. The framework's own
-    # published root paths (/, /en/, /fr/) are unchanged (FR-012 URL stability) — only where
-    # subject/blog content now comes from (runtime fetch instead of build-time inlining) has
-    # changed. Docs are NOT yet on that runtime-fetch path (see the `quality` job above), so the
-    # sibling specs repo is still checked out here too, or the deployed build ships with no docs.
+    # framework code (apps/web) — no subject, blog, or docs content is checked out or inlined
+    # here. subject-math, blog, and specs (docs) each run their own independent CI workflow that
+    # publishes straight to its own path under learncoreskills/distrib (subjects/math/, blog/,
+    # docs/); none of those publishes triggers this workflow, and this workflow never triggers
+    # theirs. The framework's own published root paths (/, /en/, /fr/) are unchanged (FR-012 URL
+    # stability) — only where subject/blog/docs content now comes from (runtime fetch instead of
+    # build-time inlining) has changed. The sibling specs repo is still checked out here, but only
+    # for loadSpecs.ts's still-build-time spec-status feature tracker (see the `quality` job
+    # above) — not for docs/product or docs/architecture content anymore.
     name: Publish apps/web build to learncoreskills/distrib (GitHub Pages)
     needs: quality
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'

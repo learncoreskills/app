@@ -3,6 +3,7 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 
 import { skillsFrameworkDomains } from "../../domain/curriculum/skillsFramework.js";
+import { getLoadedSubjectModule, getSubjectLoadState } from "../../domain/session/subjectLoader.js";
 import { resolveContent } from "../../i18n/contentStrings.js";
 import { CompetencyReference } from "./CompetencyReference.js";
 
@@ -48,6 +49,18 @@ describe("CompetencyReference", () => {
       const link = screen.getByRole("link", { name: domain.label });
       expect(link).toHaveAttribute("href", `/en/subjects/${domain.domainKey}`);
     }
+  });
+
+  it("links to /subjects/mathematics — the same subjectId real, runtime-loaded via subjectLoader.ts, not a static import (029-independent-deployment T039)", () => {
+    renderWithRouter();
+
+    expect(getSubjectLoadState("math")).toBe("ready");
+    const mod = getLoadedSubjectModule("math");
+    expect(mod?.subjectId).toBe("math");
+    expect(mod?.competencies.length).toBeGreaterThan(0);
+
+    const link = screen.getByRole("link", { name: "Mathematics" });
+    expect(link).toHaveAttribute("href", "/en/subjects/mathematics");
   });
 
   describe("French localization (028-french-localization)", () => {

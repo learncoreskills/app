@@ -5,7 +5,7 @@ import { afterEach, beforeEach } from "vitest";
 
 import mathSubjectEntry from "@learncoreskills/subject-math";
 
-import { resetBlogPostsForTests } from "./content/index.js";
+import { resetBlogPostsForTests, resetNarrativeDocsForTests } from "./content/index.js";
 import { seedSubjectForTests } from "./domain/session/subjectLoader.js";
 
 /**
@@ -31,6 +31,10 @@ beforeEach(async () => {
   // its result into the next; a suite that specifically exercises the blog loader stubs
   // `global.fetch` itself in its own test body, after this runs.
   resetBlogPostsForTests();
+  // 029-independent-deployment (US4): same reasoning for documentationEntries' product/
+  // architecture entries (loadNarrativeDocs.ts) — reset to just the spec entries before every
+  // test.
+  resetNarrativeDocsForTests();
 });
 
 afterEach(() => {

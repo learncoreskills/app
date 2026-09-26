@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 
+import { getSubjectLoadState, getLoadedSubjectModule } from "../../domain/session/subjectLoader.js";
 import { appendMasterySignal } from "../../storage/masterySignals.js";
 import { AdvancementReport } from "./AdvancementReport.js";
 
@@ -281,5 +282,31 @@ describe("AdvancementReport", () => {
     // maps to that area at this grade, not just this one — assert against the app's own live
     // computation rather than a hand-derived number (031-syllabus-activities-coverage).
     expect(screen.getByText(/^Addition: \d+% \(target 100%\)$/)).toBeInTheDocument();
+  });
+
+  describe("mathematics loaded via subjectLoader.ts, not a static import (029-independent-deployment T039)", () => {
+    it("has 'math' ready via the runtime subjectLoader before every test (test-setup.ts's seeded beforeEach), proving the report above reads real, runtime-loaded content, not a static import", () => {
+      expect(getSubjectLoadState("math")).toBe("ready");
+      const mod = getLoadedSubjectModule("math");
+      expect(mod?.subjectId).toBe("math");
+      expect(mod?.plugins.length).toBeGreaterThan(0);
+      expect(mod?.competencies.length).toBeGreaterThan(0);
+    });
+
+    it("renders identical advancement-report output (heading, mastery text, skill table row) whether the child's grade/mastery data comes from the same runtime-loaded module used across every test above", () => {
+      const child = createChildProfile(window.localStorage, "Alex");
+      recordSignalsFor(child.id, "math.addition.mental", 1, 20, 16);
+      setChildGrade(window.localStorage, child.id, 1);
+
+      render(<AdvancementReport childId={child.id} />);
+
+      // Same assertions as the pre-restructure (static-import) suite's own skill-table tests
+      // above — parity confirmation per SC-004/quickstart.md Scenario 2 step 3, now explicitly
+      // tied to the loader being in the "ready" state rather than merely assumed.
+      expect(getSubjectLoadState("math")).toBe("ready");
+      expect(screen.getByRole("heading", { name: "Mathematics" })).toBeInTheDocument();
+      expect(screen.getByRole("row", { name: /Mathematics.*Addition/ })).toBeInTheDocument();
+      expect(screen.getByText("80%")).toBeInTheDocument();
+    });
   });
 });

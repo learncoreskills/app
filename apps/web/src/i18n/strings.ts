@@ -157,9 +157,11 @@ export type PlainStringKey =
   | "docsIndex.statusShipped"
   | "docsIndex.statusInProgress"
   | "docsIndex.statusPlanned"
+  | "docsIndex.unavailable"
   // docs/DocPage
   | "docPage.notFound"
   | "docPage.backToDocumentation"
+  | "docPage.unavailable"
   // docs/BlogIndex
   | "blogIndex.paginationAriaLabel"
   | "blogIndex.previous"
@@ -333,9 +335,11 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "docsIndex.statusShipped": "Shipped",
     "docsIndex.statusInProgress": "In Progress",
     "docsIndex.statusPlanned": "Planned",
+    "docsIndex.unavailable": "Documentation is temporarily unavailable. Please try again later.",
 
     "docPage.notFound": "This document couldn't be found.",
     "docPage.backToDocumentation": "Back to documentation",
+    "docPage.unavailable": "This document is temporarily unavailable. Please try again later.",
 
     "blogIndex.paginationAriaLabel": "Blog pages",
     "blogIndex.previous": "Previous",
@@ -507,9 +511,11 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "docsIndex.statusShipped": "Publié",
     "docsIndex.statusInProgress": "En cours",
     "docsIndex.statusPlanned": "Prévu",
+    "docsIndex.unavailable": "La documentation est temporairement indisponible. Veuillez réessayer plus tard.",
 
     "docPage.notFound": "Ce document est introuvable.",
     "docPage.backToDocumentation": "Retour à la documentation",
+    "docPage.unavailable": "Ce document est temporairement indisponible. Veuillez réessayer plus tard.",
 
     "blogIndex.paginationAriaLabel": "Pages du blog",
     "blogIndex.previous": "Précédent",
