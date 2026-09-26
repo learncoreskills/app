@@ -19,6 +19,7 @@ const FETCH_TIMEOUT_MS = 10_000;
 interface SubjectRecord {
   state: SubjectLoadState;
   module: SubjectModule | undefined;
+  manifest: SubjectManifest | undefined;
   promise: Promise<SubjectModule | undefined> | undefined;
 }
 
@@ -44,6 +45,13 @@ export function getSubjectLoadState(subjectId: string): SubjectLoadState {
  *  otherwise. */
 export function getLoadedSubjectModule(subjectId: string): SubjectModule | undefined {
   return subjectRecords.get(subjectId)?.module;
+}
+
+/** The manifest fetched to load a subject once `getSubjectLoadState(subjectId) === "ready"`;
+ *  undefined otherwise (loading, unavailable, or unknown subjectId) — mirrors
+ *  `getLoadedSubjectModule`'s contract (contracts/subject-load-state-contract.md, 042). */
+export function getLoadedSubjectManifest(subjectId: string): SubjectManifest | undefined {
+  return subjectRecords.get(subjectId)?.manifest;
 }
 
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
@@ -110,17 +118,25 @@ export function loadSubject(subjectId: string): Promise<SubjectModule | undefine
     return existing.promise ?? Promise.resolve(existing.module);
   }
 
-  const record: SubjectRecord = { state: "loading", module: undefined, promise: undefined };
+  const record: SubjectRecord = {
+    state: "loading",
+    module: undefined,
+    manifest: undefined,
+    promise: undefined,
+  };
   subjectRecords.set(subjectId, record);
   notify();
 
   const promise = withTimeout(
-    fetchManifest(subjectId).then((manifest) => loadSubjectModule(subjectId, manifest)),
+    fetchManifest(subjectId).then((manifest) =>
+      loadSubjectModule(subjectId, manifest).then((mod) => ({ mod, manifest })),
+    ),
     FETCH_TIMEOUT_MS,
   )
-    .then((mod) => {
+    .then(({ mod, manifest }) => {
       record.state = "ready";
       record.module = mod;
+      record.manifest = manifest;
       record.promise = undefined;
       notify();
       return mod;
@@ -128,6 +144,7 @@ export function loadSubject(subjectId: string): Promise<SubjectModule | undefine
     .catch(() => {
       record.state = "unavailable";
       record.module = undefined;
+      record.manifest = undefined;
       record.promise = undefined;
       notify();
       return undefined;
@@ -168,6 +185,11 @@ export function resetSubjectLoaderForTests(): void {
  *  fetch/import() path entirely — used by tests that need a real subject's module (e.g.
  *  mathematics, via the @learncoreskills/subject-math devDependency) without a network stub. */
 export function seedSubjectForTests(subjectId: string, mod: SubjectModule): void {
-  subjectRecords.set(subjectId, { state: "ready", module: mod, promise: undefined });
+  subjectRecords.set(subjectId, {
+    state: "ready",
+    module: mod,
+    manifest: undefined,
+    promise: undefined,
+  });
   notify();
 }

@@ -60,7 +60,7 @@ function HomePage() {
       )}
       {showLanguageCard && <SwitchLanguageCard setLanguage={setLanguage} />}
       {activeChildId !== null && <SubjectsList />}
-      <BuildInfo />
+      <BuildInfo subjectId="math" />
     </main>
   );
 }

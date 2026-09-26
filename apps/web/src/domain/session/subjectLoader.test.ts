@@ -2,10 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   FRAMEWORK_ACCEPTED_SUBJECT_CONTRACT_VERSION,
+  getLoadedSubjectManifest,
   getLoadedSubjectModule,
   getSubjectLoadState,
   loadSubject,
   resetSubjectLoaderForTests,
+  seedSubjectForTests,
 } from "./subjectLoader.js";
 
 function jsonResponse(body: unknown, ok = true, status = 200): Response {
@@ -138,5 +140,67 @@ describe("subjectLoader", () => {
 
     expect(first).toBe(second);
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  describe("getLoadedSubjectManifest", () => {
+    it("returns the fetched manifest once ready", async () => {
+      const manifest = {
+        subjectId: "manifest-subject",
+        contractVersion: FRAMEWORK_ACCEPTED_SUBJECT_CONTRACT_VERSION,
+        entryUrl:
+          "data:text/javascript,export default () => ({ subjectId: 'manifest-subject', competencies: [], plugins: [], register: () => {} })",
+        displayName: "Manifest Subject",
+        competencyIds: [],
+        builtAt: new Date().toISOString(),
+      };
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async () => jsonResponse(manifest)),
+      );
+
+      await loadSubject("manifest-subject");
+
+      expect(getLoadedSubjectManifest("manifest-subject")).toEqual(manifest);
+    });
+
+    it("returns undefined while loading", () => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(() => new Promise<Response>(() => {})),
+      );
+
+      void loadSubject("loading-subject");
+
+      expect(getSubjectLoadState("loading-subject")).toBe("loading");
+      expect(getLoadedSubjectManifest("loading-subject")).toBeUndefined();
+    });
+
+    it("returns undefined when unavailable", async () => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async () => jsonResponse(null, false, 404)),
+      );
+
+      await loadSubject("unavailable-subject");
+
+      expect(getSubjectLoadState("unavailable-subject")).toBe("unavailable");
+      expect(getLoadedSubjectManifest("unavailable-subject")).toBeUndefined();
+    });
+
+    it("returns undefined for an unknown subjectId", () => {
+      expect(getLoadedSubjectManifest("never-loaded-subject")).toBeUndefined();
+    });
+
+    it("returns undefined for a subject seeded via seedSubjectForTests (no manifest attached)", () => {
+      seedSubjectForTests("seeded-subject", {
+        subjectId: "seeded-subject",
+        competencies: [],
+        plugins: [],
+        register: () => {},
+      });
+
+      expect(getSubjectLoadState("seeded-subject")).toBe("ready");
+      expect(getLoadedSubjectManifest("seeded-subject")).toBeUndefined();
+    });
   });
 });

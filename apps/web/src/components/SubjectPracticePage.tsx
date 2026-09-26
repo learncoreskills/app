@@ -348,7 +348,7 @@ export function SubjectPracticePage() {
           />
         )}
       </section>
-      <BuildInfo />
+      <BuildInfo subjectId="math" />
     </main>
   );
 }
