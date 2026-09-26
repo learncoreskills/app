@@ -4,6 +4,10 @@ import { FRAMEWORK_ACCEPTED_SUBJECT_CONTRACT_VERSION } from "../domain/session/s
 import type { ExerciseDefinition } from "../domain/session/exerciseRegistry.js";
 
 const MATH_SUBJECT_ID = "math";
+// distrib/subjects/<this>/ — the deploy path mathematics's CI publishes to, kept distinct from
+// MATH_SUBJECT_ID (the manifest's own subjectId field, checked below): the two happen to differ
+// ("mathematics" vs "math") for naming-consistency reasons unrelated to the subject's identity.
+const MATH_SUBJECT_DISTRIB_PATH = "mathematics";
 
 interface MathSubjectModuleShape extends SubjectModule {
   exercises: ExerciseDefinition[];
@@ -33,7 +37,7 @@ async function fetchAsDataUrl(url: string): Promise<string> {
  *  with "unavailable, don't crash the build" — the same failure contract as ensureBlogPostsLoaded. */
 export async function loadMathExercisesForPrerender(baseUrl: string): Promise<ExerciseDefinition[]> {
   try {
-    const manifestResponse = await fetch(`${baseUrl}/subjects/${MATH_SUBJECT_ID}/manifest.json`);
+    const manifestResponse = await fetch(`${baseUrl}/subjects/${MATH_SUBJECT_DISTRIB_PATH}/manifest.json`);
     if (!manifestResponse.ok) return [];
     const manifest = (await manifestResponse.json()) as SubjectManifest;
 
