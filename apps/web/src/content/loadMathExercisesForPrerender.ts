@@ -3,10 +3,10 @@ import { isCompatible, type SubjectManifest, type SubjectModule } from "@learnco
 import { FRAMEWORK_ACCEPTED_SUBJECT_CONTRACT_VERSION } from "../domain/session/subjectLoader.js";
 import type { ExerciseDefinition } from "../domain/session/exerciseRegistry.js";
 
-const MATH_SUBJECT_ID = "math";
-// distrib/subjects/<this>/ — the deploy path mathematics's CI publishes to, kept distinct from
-// MATH_SUBJECT_ID (the manifest's own subjectId field, checked below): the two happen to differ
-// ("mathematics" vs "math") for naming-consistency reasons unrelated to the subject's identity.
+// distrib/subjects/<this>/ — the deploy path mathematics's CI publishes to. Deliberately not the
+// manifest's own subjectId ("math", checked against manifest.subjectId below): the two happen to
+// differ ("mathematics" vs "math") for naming-consistency reasons unrelated to the subject's
+// identity.
 const MATH_SUBJECT_DISTRIB_PATH = "mathematics";
 
 interface MathSubjectModuleShape extends SubjectModule {
