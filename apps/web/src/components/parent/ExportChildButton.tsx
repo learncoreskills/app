@@ -9,7 +9,7 @@ export interface ExportChildButtonProps {
 export function ExportChildButton({ childId }: ExportChildButtonProps) {
   const { t } = useTranslation();
   return (
-    <button type="button" disabled={childId === null} onClick={() => childId !== null && void exportChild(childId)}>
+    <button type="button" className="btn btn-teal" disabled={childId === null} onClick={() => childId !== null && void exportChild(childId)}>
       {t("exportChildButton.label")}
     </button>
   );

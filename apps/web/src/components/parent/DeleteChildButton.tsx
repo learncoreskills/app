@@ -20,16 +20,16 @@ export function DeleteChildButton({ childId }: DeleteChildButtonProps) {
 
   return (
     <>
-      <button type="button" onClick={() => setConfirming(true)}>
+      <button type="button" className="btn btn-danger" onClick={() => setConfirming(true)}>
         {t("deleteChildButton.label")}
       </button>
       {confirming && (
         <div role="dialog" aria-label={t("deleteChildButton.dialogAriaLabel")}>
           <p>{t("deleteChildButton.confirmMessage", { alias })}</p>
-          <button type="button" onClick={() => void deleteProfile(childId)}>
+          <button type="button" className="btn btn-danger" onClick={() => void deleteProfile(childId)}>
             {t("deleteChildButton.confirm")}
           </button>
-          <button type="button" onClick={() => setConfirming(false)}>
+          <button type="button" className="btn btn-ghost" onClick={() => setConfirming(false)}>
             {t("deleteChildButton.cancel")}
           </button>
         </div>

@@ -1481,3 +1481,12 @@ body {
     gap: 1.1rem;
   }
 }
+
+.btn-danger {
+  background: var(--color-red);
+  box-shadow: 0 6px 0 #d63e4e;
+}
+
+.btn-danger:active:not(:disabled) {
+  box-shadow: 0 3px 0 #d63e4e;
+}

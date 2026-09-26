@@ -286,26 +286,30 @@
   color: var(--color-ink);
 }
 
-/* Professional skin (docs / blog / parent area) — reuses docs.css's tokens */
+/* Professional skin (docs / blog / parent area) — now identical to the playful skin so every
+   page shares the main page's look. Kept as a separate class so AppNav's skin logic is unchanged. */
 
 .app-nav--professional {
-  background: var(--docs-color-surface, #ffffff);
-  border-bottom: 1px solid var(--docs-color-border, #e3ddf0);
-  font-family: var(--docs-font-ui, system-ui, sans-serif);
+  background: var(--color-card);
+  box-shadow: var(--shadow-soft);
 }
 
 .app-nav-breadcrumb-card--professional .app-nav-current-page {
-  color: var(--docs-color-accent, #5e35d8);
+  font-family: var(--font-display);
+  color: var(--color-purple-dark);
 }
 
 .app-nav--professional .app-nav-link {
-  color: var(--docs-color-accent, #5e35d8);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-ink-soft);
   text-decoration: none;
-  font-weight: 600;
 }
 
 .app-nav--professional .app-nav-link:hover,
 .app-nav--professional .app-nav-link:focus-visible {
+  color: var(--color-purple-dark);
   text-decoration: underline;
 }
 
@@ -313,7 +317,7 @@
 .app-nav--professional .app-nav-child-name,
 .app-nav--professional .app-nav-child-invite,
 .app-nav--professional .app-nav-language {
-  color: var(--docs-color-text, #2b2632);
+  color: var(--color-ink);
 }
 
 @media (max-width: 768px) {

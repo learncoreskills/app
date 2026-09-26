@@ -15,19 +15,20 @@
 */
 
 .docs-theme {
-  --docs-color-bg: #f7f6fa;
-  --docs-color-surface: #ffffff;
-  --docs-color-border: #e3ddf0;
-  --docs-color-text: #2b2632;
-  --docs-color-text-muted: #675f78;
-  --docs-color-accent: #5e35d8;
-  --docs-color-accent-soft: #efe9fb;
-  --docs-font: "Georgia", "Iowan Old Style", "Palatino Linotype", serif;
-  --docs-font-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Aliased to App.css's tokens so the docs/blog/parent area looks like the main page. */
+  --docs-color-bg: transparent;
+  --docs-color-surface: var(--color-card);
+  --docs-color-border: rgba(124, 77, 255, 0.15);
+  --docs-color-text: var(--color-ink);
+  --docs-color-text-muted: var(--color-ink-soft);
+  --docs-color-accent: var(--color-purple-dark);
+  --docs-color-accent-soft: rgba(124, 77, 255, 0.1);
+  --docs-font: var(--font-body);
+  --docs-font-ui: var(--font-body);
 
   min-height: 100vh;
-  background: var(--docs-color-bg);
-  background-attachment: initial;
+  /* body's playful gradient shows through — no background override here. */
+  background: none;
   font-family: var(--docs-font);
   color: var(--docs-color-text);
   line-height: 1.6;
@@ -62,9 +63,19 @@
 }
 
 .docs-main {
-  max-width: 46rem;
-  margin: 0 auto;
-  padding: 2rem 1.5rem 4rem;
+  max-width: 720px;
+  margin: 1.5rem auto;
+  padding: 1.5rem 1.5rem 2rem;
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  border: 3px solid rgba(124, 77, 255, 0.08);
+}
+
+@media (max-width: 760px) {
+  .docs-main {
+    margin: 1rem 0.75rem;
+  }
 }
 
 .docs-badge {
@@ -79,7 +90,7 @@
 }
 
 .docs-theme .build-info {
-  max-width: 46rem;
+  max-width: 720px;
   margin: 0 auto;
   padding: 0 1.5rem 2rem;
   text-align: center;
@@ -184,9 +195,11 @@
 
 .docs-markdown h1,
 .docs-markdown h2,
-.docs-markdown h3 {
-  font-family: var(--docs-font-ui);
-  color: var(--docs-color-text);
+.docs-markdown h3,
+.docs-main h1,
+.docs-main h2 {
+  font-family: var(--font-display);
+  color: var(--color-purple-dark);
 }
 
 .docs-markdown table {
@@ -350,4 +363,13 @@
   background: var(--docs-color-surface);
   color: var(--docs-color-text-muted);
   font-weight: 600;
+}
+
+/* Parent-area action buttons (export / import / delete) use App.css's .btn styles; just space them. */
+.docs-main .btn {
+  margin: 0.5rem 0.5rem 0.5rem 0;
+}
+
+.docs-main .btn-lg {
+  margin-right: 0;
 }

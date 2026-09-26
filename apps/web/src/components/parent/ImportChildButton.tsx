@@ -60,7 +60,7 @@ export function ImportChildButton({ onImported }: ImportChildButtonProps) {
 
   return (
     <div>
-      <button type="button" onClick={() => inputRef.current?.click()}>
+      <button type="button" className="btn btn-ghost" onClick={() => inputRef.current?.click()}>
         {t("importChildButton.label")}
       </button>
       <input

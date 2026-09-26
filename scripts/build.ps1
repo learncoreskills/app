@@ -117,4 +117,28 @@ if (Test-Path $mathSubjectsIndex) {
     exit 1
 }
 
+# blog and specs/docs are separate repos that deploy to learncoreskills/distrib's blog/ and docs/
+# via their own CI (029-independent-deployment); the app fetches /blog/index.json and
+# /docs/index.json at runtime. Replicate those two deploy steps locally, or the Blog page (and the
+# narrative docs) come up empty. Both index builders are dependency-free, so no npm install.
+$contentRepos = @(
+    @{ Name = "blog";  Root = "C:\Dev\learnCoreSkills\blog";  Script = "scripts/buildIndex.ts";     Target = "blog" },
+    @{ Name = "docs";  Root = "C:\Dev\learnCoreSkills\specs"; Script = "scripts/buildDocsIndex.ts"; Target = "docs" }
+)
+foreach ($repo in $contentRepos) {
+    Write-Status "Building $($repo.Name) index..." "Yellow"
+    Push-Location $repo.Root
+    node --experimental-strip-types $repo.Script
+    $ok = ($LASTEXITCODE -eq 0)
+    Pop-Location
+    if (-not $ok) {
+        Write-Status "$($repo.Name) index build failed!" "Red"
+        exit 1
+    }
+    $target = Join-Path $DistribLocal $repo.Target
+    New-Item -ItemType Directory -Path $target -Force | Out-Null
+    Copy-Item -Path (Join-Path $repo.Root "dist\*") -Destination $target -Recurse -Force
+    Write-Status "Copied $($repo.Name) content to distrib-local/$($repo.Target)" "Green"
+}
+
 Write-Status "Done! Files copied to distrib-local" "Green"
