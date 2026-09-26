@@ -1,5 +1,6 @@
 import type { Language } from "@learncoreskills/preferences";
-import { useLocation, useParams } from "react-router-dom";
+import { useContext } from "react";
+import { UNSAFE_LocationContext, useParams } from "react-router-dom";
 
 import { strings, type ParamKey, type ParamsByKey, type PlainStringKey } from "./strings.js";
 
@@ -21,7 +22,9 @@ export interface UseTranslationResult {
  *  value/function result rather than returning `undefined`, an empty string, or throwing. */
 export function useTranslation(): UseTranslationResult {
   const { lang: paramLang } = useParams<{ lang: Language }>();
-  const { pathname } = useLocation();
+  // Read the location context directly (null outside a <Router>) instead of `useLocation()`, which
+  // throws there — components rendered without a router fall back to English.
+  const pathname = useContext(UNSAFE_LocationContext)?.location.pathname ?? "";
   // Components mounted outside <Routes> (e.g. AppNav) get no `:lang` param, so also read the
   // leading URL segment directly — otherwise they always render English on /fr/.
   const lang = paramLang ?? /^\/(en|fr)(\/|$)/.exec(pathname)?.[1];
