@@ -79,4 +79,28 @@ describe("HomeIntro", () => {
       }
     },
   );
+
+  // 040-homepage-firstvisit-content User Story 3: a short how-it-works/FAQ block is visible,
+  // answering what the site is / how to start, in both languages.
+  it.each(["en", "fr"] as const)(
+    "renders the how-it-works/FAQ block as visible text (%s)",
+    (lang) => {
+      renderIntro(lang);
+
+      const howItWorksHeading = lang === "en" ? "How it works" : "Comment ça marche";
+      const howItWorksBody =
+        lang === "en"
+          ? "Add a child below (just a name, no account needed), pick a grade, and start practicing."
+          : "Ajoutez un enfant ci-dessous (juste un prénom, aucun compte requis), choisissez un niveau,";
+
+      expect(screen.getByText(howItWorksHeading)).toBeInTheDocument();
+      expect(screen.getByText((_, element) => {
+        const text = element?.textContent ?? "";
+        return text.includes(howItWorksBody);
+      })).toBeInTheDocument();
+
+      // No raw translation-key strings should ever appear as literal rendered text.
+      expect(screen.queryByText(/homeIntro\./)).not.toBeInTheDocument();
+    },
+  );
 });
