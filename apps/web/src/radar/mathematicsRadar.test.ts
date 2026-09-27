@@ -57,6 +57,18 @@ describe("computeMathematicsAreaProgress", () => {
     expect(addition?.currentPercentage).toBe(0);
   });
 
+  describe("unknown grade (046-parent-progression-overview)", () => {
+    it("returns every area tracked at 0% with no expected shape", () => {
+      const result = computeMathematicsAreaProgress([additionG1], signalsForGrade1(20, 16), null);
+      expect(result.length).toBeGreaterThan(0);
+      for (const area of result) {
+        expect(area.status).toBe("tracked");
+        expect(area.currentPercentage).toBe(0);
+        expect(area.targetPercentage).toBeNull();
+      }
+    });
+  });
+
   it("changing currentGrade changes which competencies are included", () => {
     const signals = signalsForGrade1(10, 10);
     const atG1 = computeMathematicsAreaProgress([additionG1], signals, 1);

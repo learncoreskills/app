@@ -62,7 +62,7 @@ export function RadarChart({ axes }: RadarChartProps) {
       label: axis.label,
       state: axis.state,
       current: Math.round(axis.current ?? 0),
-      target: axis.target ?? 100,
+      target: axis.target,
     });
 
   if (axes.length < 3) {
@@ -82,9 +82,12 @@ export function RadarChart({ axes }: RadarChartProps) {
   const currentPoints = trackedIndexes.map(({ axis, index }) =>
     pointAt(angleFor(index, axes.length), (Math.max(0, Math.min(100, axis.current ?? 0)) / 100) * RADIUS),
   );
-  const targetPoints = trackedIndexes.map(({ axis, index }) =>
-    pointAt(angleFor(index, axes.length), (Math.max(0, Math.min(100, axis.target ?? 100)) / 100) * RADIUS),
-  );
+  // 046: a tracked axis with a null target (unknown grade) contributes no expected-shape vertex.
+  const targetPoints = trackedIndexes
+    .filter(({ axis }) => axis.target !== null)
+    .map(({ axis, index }) =>
+      pointAt(angleFor(index, axes.length), (Math.max(0, Math.min(100, axis.target ?? 0)) / 100) * RADIUS),
+    );
 
   const toPointsAttr = (points: { x: number; y: number }[]): string =>
     points.map((p) => `${p.x},${p.y}`).join(" ");

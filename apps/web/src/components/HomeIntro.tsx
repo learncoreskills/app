@@ -123,7 +123,7 @@ export function HomeIntro() {
 
   // allCompetencies is a live view synced from the (background-loading) subject module —
   // may be empty on a very early render before the mathematics subject finishes loading, same as
-  // every other existing consumer of this array (e.g. CompetencyReference, MathematicsRadar).
+  // every other existing consumer of this array (e.g. MathematicsRadar).
   const teaserTopics = TEASER_COMPETENCY_IDS.map((id) =>
     allCompetencies.find((competency) => competency.id === id),
   ).filter((competency): competency is NonNullable<typeof competency> => competency !== undefined);

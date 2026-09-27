@@ -70,6 +70,22 @@ describe("RadarChart", () => {
     expect(screen.queryByText(/Science.*\d+%/)).not.toBeInTheDocument();
   });
 
+  it("draws no expected shape and no target text for tracked axes with a null target (046)", () => {
+    const noTarget = (key: string, label: string): RadarChartAxis => ({
+      key,
+      label,
+      current: 0,
+      target: null,
+      state: "tracked",
+    });
+    const { container } = render(
+      <RadarChart axes={[noTarget("a", "Addition"), noTarget("b", "Geometry"), noTarget("c", "Fractions")]} />,
+    );
+    expect(container.querySelector(".radar-chart-target-shape")).toBeNull();
+    expect(container.querySelector(".radar-chart-current-shape")).not.toBeNull();
+    expect(screen.getByText("Addition: 0%")).toBeInTheDocument();
+  });
+
   it("falls back to a plain list without throwing when there are fewer than 3 axes", () => {
     expect(() => render(<RadarChart axes={[trackedAxis, notApplicableAxis]} />)).not.toThrow();
     expect(screen.getByText("Addition: 80% (target 100%)")).toBeInTheDocument();

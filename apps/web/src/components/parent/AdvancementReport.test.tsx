@@ -53,7 +53,7 @@ describe("AdvancementReport", () => {
     const child = createChildProfile(window.localStorage, "Alex");
     render(<AdvancementReport childId={child.id} />);
 
-    expect(screen.getByText(/No progress yet/)).toBeInTheDocument();
+    expect(screen.getByText(/Nothing practised yet/)).toBeInTheDocument();
   });
 
   it("shows real per-competency mastery for a child with recorded signals", () => {
@@ -62,7 +62,7 @@ describe("AdvancementReport", () => {
 
     render(<AdvancementReport childId={child.id} />);
 
-    expect(screen.queryByText(/No progress yet/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Nothing practised yet/)).not.toBeInTheDocument();
     expect(screen.getByText(/Mental addition mastery/)).toBeInTheDocument();
   });
 
@@ -98,13 +98,31 @@ describe("AdvancementReport", () => {
     expect(screen.getByText("Current grade: G3")).toBeInTheDocument();
   });
 
-  it("does not render the mathematics radar until a grade is set", () => {
+  it("renders both webs at zero with no target shape, plus the birth-year prompt, when the grade is unknown (046 FR-008)", () => {
     const child = createChildProfile(window.localStorage, "Alex");
     recordSignals(child.id);
 
     render(<AdvancementReport childId={child.id} />);
 
-    expect(screen.queryByRole("heading", { name: "Mathematics" })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Mathematics" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Whole-child skill map" })).toBeInTheDocument();
+    expect(screen.getByText(/^Addition: 0%$/)).toBeInTheDocument();
+    expect(screen.queryByText(/target 100%/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Enter your child's year of birth/)).toBeInTheDocument();
+  });
+
+  it("renders the overall and mathematics webs with the target shape and a hint for a graded child with zero practice (046 US1)", () => {
+    const child = createChildProfile(window.localStorage, "Alex");
+    setChildGrade(window.localStorage, child.id, 1);
+
+    render(<AdvancementReport childId={child.id} />);
+
+    expect(screen.getByText(/Nothing practised yet/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Mathematics" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Whole-child skill map" })).toBeInTheDocument();
+    expect(screen.getByText(/^Addition: 0% \(target 100%\)$/)).toBeInTheDocument();
+    expect(screen.getByText(/^Mathematics: 0% \(target 100%\)$/)).toBeInTheDocument();
+    expect(screen.queryByRole("table", { name: "Skill mastery by grade" })).not.toBeInTheDocument();
   });
 
   it("renders the mathematics radar with the correct area once a grade is set, and updates when the grade changes", async () => {
@@ -131,10 +149,47 @@ describe("AdvancementReport", () => {
 
     // math.addition.mental has target grade 1, so it's no longer applicable at grade 2 — but the
     // real mathematics content now also tracks other grade-2 competencies (number-sense,
-    // place-value, 031-syllabus-activities-coverage) that haven't been attempted, so the whole
-    // radar defers to the "no baseline data" message (017-baseline-mastery-tracking FR-009/FR-010)
-    // instead of rendering a per-area breakdown.
-    expect(screen.getByText("No progress recorded yet for this tier.")).toBeInTheDocument();
+    // place-value, 031-syllabus-activities-coverage) that haven't been attempted — those axes
+    // render at 0% against the new grade's target (046) rather than hiding the web.
+    expect(screen.getByRole("heading", { name: "Mathematics" })).toBeInTheDocument();
+    expect(screen.getByText(/^Number sense: 0% \(target 100%\)$/i)).toBeInTheDocument();
+  });
+
+  describe("one web per subject (046 US2)", () => {
+    it("renders the mathematics web in its own subject section at zero data", () => {
+      const child = createChildProfile(window.localStorage, "Alex");
+      setChildGrade(window.localStorage, child.id, 1);
+
+      const { container } = render(<AdvancementReport childId={child.id} />);
+
+      const section = container.querySelector('section[data-subject="math"]');
+      expect(section).not.toBeNull();
+      expect(section?.querySelector("h3")?.textContent).toBe("Mathematics");
+      expect(container.querySelectorAll("section.subject-web")).toHaveLength(1);
+    });
+
+    it("shows an area with no skills at the grade as not applicable", () => {
+      const child = createChildProfile(window.localStorage, "Alex");
+      setChildGrade(window.localStorage, child.id, 1);
+
+      render(<AdvancementReport childId={child.id} />);
+
+      expect(screen.getByText(/Comparing & ordering: not yet applicable at this grade/)).toBeInTheDocument();
+    });
+
+    it("changing the birth year updates the expected shape and values", async () => {
+      const child = createChildProfile(window.localStorage, "Alex");
+      const user = userEvent.setup();
+
+      render(<AdvancementReport childId={child.id} />);
+      expect(screen.queryByText(/^Number sense: 0% \(target 100%\)$/i)).not.toBeInTheDocument();
+      expect(screen.getByText(/^Number sense: 0%$/i)).toBeInTheDocument();
+
+      await enterGrade(user, 2);
+
+      expect(screen.getByText(/^Number sense: 0% \(target 100%\)$/i)).toBeInTheDocument();
+      expect(screen.queryByText(/^Number sense: 0%$/i)).not.toBeInTheDocument();
+    });
   });
 
   it("renders the whole-child radar with exactly one real (mathematics) axis, per FR-007/FR-008", () => {
@@ -192,7 +247,7 @@ describe("AdvancementReport", () => {
 
       render(<AdvancementReport childId={child.id} />);
 
-      expect(screen.queryByText(/No progress yet/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Nothing practised yet/)).not.toBeInTheDocument();
       expect(screen.getByRole("row", { name: /Mathematics.*Subtraction/ })).toBeInTheDocument();
       // The addition-specific text stays scoped to addition (unchanged from before this feature)
       // and is correctly absent since addition itself was never attempted.
@@ -244,7 +299,7 @@ describe("AdvancementReport", () => {
   });
 
   describe('baseline "P" tier (017-baseline-mastery-tracking)', () => {
-    it("shows an explicit no-data message, not a false 0%, when 'P' is selected with no baseline attempts yet", async () => {
+    it("still shows the mathematics web (zero-state, with target) when 'P' is selected with no baseline attempts yet", async () => {
       const child = createChildProfile(window.localStorage, "Alex");
       // Any progress at all (e.g. Grade 1 addition) is enough to pass the top-level
       // hasAnyProgress gate — the point here is the *baseline* tier specifically has zero
@@ -255,8 +310,8 @@ describe("AdvancementReport", () => {
       render(<AdvancementReport childId={child.id} />);
       await enterGrade(user, "P");
 
-      expect(screen.getByText("No progress recorded yet for this tier.")).toBeInTheDocument();
-      expect(screen.queryByRole("heading", { name: "Mathematics" })).not.toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Mathematics" })).toBeInTheDocument();
+      expect(screen.getAllByText(/target 100%/).length).toBeGreaterThan(0);
     });
 
     it("shows the mathematics radar and skill table rows for baseline competencies once attempted", async () => {
@@ -266,9 +321,6 @@ describe("AdvancementReport", () => {
 
       render(<AdvancementReport childId={child.id} />);
 
-      expect(
-        screen.queryByText("No progress recorded yet for this tier."),
-      ).not.toBeInTheDocument();
       expect(screen.getByRole("heading", { name: "Mathematics" })).toBeInTheDocument();
       expect(
         screen.getByRole("row", { name: /Mathematics.*Shape Recognition/ }),

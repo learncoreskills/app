@@ -267,6 +267,14 @@
   height: auto;
 }
 
+/* 046 US2: stacked per-subject webs stay within the viewport (viewBox already includes a
+   horizontal label margin, so scaling to 100% width at 360px does not clip labels). */
+.subject-web {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
 .radar-chart-spoke {
   stroke: var(--docs-color-text-muted);
 }
@@ -312,33 +320,6 @@
   height: 1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
-}
-
-/* 013-competency-reference: "What your child will learn" intro.
-   025-subject-syllabus-pages: the expandable per-subject grade breakdown formerly here moved to
-   each subject's own page — this section is now just the heading, intro paragraph, and a plain
-   list of links to each subject's page. */
-
-.competency-reference {
-  margin-top: 2rem;
-}
-
-.competency-reference-intro {
-  color: var(--docs-color-text-muted);
-  font-size: 0.95rem;
-  max-width: 42rem;
-}
-
-.competency-subject-links {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  margin: 0.75rem 0 0;
-  padding-left: 1.3rem;
-}
-
-.competency-subject-links li {
-  font-size: 0.95rem;
 }
 
 /* 016-advancement-report-table: SkillMasteryTable, kept within the same calm/professional

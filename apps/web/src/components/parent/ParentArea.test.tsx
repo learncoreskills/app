@@ -65,6 +65,41 @@ describe("ParentArea", () => {
     expect(screen.queryByText(/No active child profile yet/)).not.toBeInTheDocument();
   });
 
+  it("shows the overall and mathematics webs plus the birth-year prompt for a new child with no practice or grade (046 US1)", () => {
+    createChildProfile(window.localStorage, "Alex");
+    render(
+      <MemoryRouter>
+        <ProfilesProvider>
+          <ParentArea />
+        </ProfilesProvider>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole("heading", { name: "Whole-child skill map" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Mathematics" })).toBeInTheDocument();
+    expect(screen.getByText(/Enter your child's year of birth/)).toBeInTheDocument();
+  });
+
+  it("does not show the 'What your child will learn' reference with or without an active child (046 US3)", () => {
+    const renderArea = () =>
+      render(
+        <MemoryRouter>
+          <ProfilesProvider>
+            <ParentArea />
+          </ProfilesProvider>
+        </MemoryRouter>,
+      );
+
+    const { unmount } = renderArea();
+    expect(screen.queryByRole("heading", { name: "What your child will learn" })).not.toBeInTheDocument();
+    unmount();
+
+    createChildProfile(window.localStorage, "Alex");
+    renderArea();
+    expect(screen.queryByRole("heading", { name: "What your child will learn" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("list", { name: /subject/i })).not.toBeInTheDocument();
+  });
+
   describe("French localization (028-french-localization)", () => {
     it("shows the create-a-profile-first sentence, the link text, and the import button aria-label in French", () => {
       renderAtLang("fr");

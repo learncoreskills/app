@@ -22,6 +22,8 @@ export interface ParamsByKey {
   "practiceSession.timeoutFeedback": { correctAnswer: string };
   "practiceSession.incorrectFeedback": { correctAnswer: string };
   "advancementReport.masteryPercent": { percent: number };
+  "progressReport.subtitle": { grade: string; date: string };
+  "progressReport.overall": { percent: number };
   "syllabusView.passedTotal": { passed: number; total: number };
   "syllabusView.openPageAriaLabel": { label: string };
   "syllabusView.openActivityPageAriaLabel": { label: string };
@@ -32,7 +34,7 @@ export interface ParamsByKey {
     label: string;
     state: "tracked" | "not-applicable-at-grade" | "not-tracked-yet";
     current: number;
-    target: number;
+    target: number | null;
   };
   "importConflictDialog.conflictMessage": { alias: string };
   "deleteChildButton.confirmMessage": { alias: string };
@@ -174,10 +176,6 @@ export type PlainStringKey =
   | "skillMasteryTable.ariaLabel"
   | "skillMasteryTable.subjectHeader"
   | "skillMasteryTable.skillHeader"
-  // parent/CompetencyReference
-  | "competencyReference.heading"
-  | "competencyReference.ariaLabel"
-  | "competencyReference.intro"
   // parent/MathematicsRadar
   | "mathematicsRadar.heading"
   // parent/WholeChildRadar
@@ -188,7 +186,13 @@ export type PlainStringKey =
   // parent/AdvancementReport
   | "advancementReport.heading"
   | "advancementReport.noProgressYet"
-  | "advancementReport.noBaselineData"
+  // parent/ProgressReport
+  | "progressReport.heading"
+  | "progressReport.gradeUnknown"
+  | "progressReport.noResults"
+  | "progressReport.strengthsHeading"
+  | "progressReport.workOnHeading"
+  | "progressReport.noneYet"
   // docs/DocsIndex
   | "docsIndex.categorySpec"
   | "docsIndex.categoryProduct"
@@ -404,14 +408,6 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "skillMasteryTable.subjectHeader": "Subject",
     "skillMasteryTable.skillHeader": "Skill",
 
-    "competencyReference.heading": "What your child will learn",
-    "competencyReference.ariaLabel": "What your child will learn",
-    "competencyReference.intro":
-      "A subject-by-subject, grade-by-grade reference of the skills a child is typically expected " +
-      "to master by the end of primary school. Expand a subject to see its grade breakdown. " +
-      "Mathematics is the only subject this app currently tracks real progress for — every other " +
-      "subject below is general reference material, not this child’s measured progress.",
-
     "mathematicsRadar.heading": "Mathematics",
 
     "wholeChildRadar.heading": "Whole-child skill map",
@@ -423,14 +419,23 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "radarChart.axisDescription": ({ label, state, current, target }) => {
       if (state === "not-applicable-at-grade") return `${label}: not yet applicable at this grade`;
       if (state === "not-tracked-yet") return `${label}: not tracked yet`;
+      if (target === null) return `${label}: ${current}%`;
       return `${label}: ${current}% (target ${target}%)`;
     },
 
     "advancementReport.heading": "Advancement Report",
     "advancementReport.noProgressYet":
-      "No progress yet — mastery will show up here once practice sessions are completed.",
-    "advancementReport.noBaselineData": "No progress recorded yet for this tier.",
+      "Nothing practised yet — the webs below fill in as practice sessions are completed.",
     "advancementReport.masteryPercent": ({ percent }) => `Mental addition mastery: ${percent}%`,
+
+    "progressReport.heading": "Progress report",
+    "progressReport.subtitle": ({ grade, date }) => `${grade} · ${date}`,
+    "progressReport.gradeUnknown": "Grade not set",
+    "progressReport.noResults": "No results yet — a summary appears once practice sessions are completed.",
+    "progressReport.overall": ({ percent }) => `Overall: ${percent}%`,
+    "progressReport.strengthsHeading": "Doing well",
+    "progressReport.workOnHeading": "Needs more practice",
+    "progressReport.noneYet": "Nothing to report here yet.",
 
     "docsIndex.categorySpec": "Specifications",
     "docsIndex.categoryProduct": "Product",
@@ -644,15 +649,6 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "skillMasteryTable.subjectHeader": "Matière",
     "skillMasteryTable.skillHeader": "Compétence",
 
-    "competencyReference.heading": "Ce que votre enfant va apprendre",
-    "competencyReference.ariaLabel": "Ce que votre enfant va apprendre",
-    "competencyReference.intro":
-      "Une référence matière par matière, niveau par niveau, des compétences qu'un enfant est " +
-      "généralement censé maîtriser d'ici la fin du primaire. Développez une matière pour voir sa " +
-      "répartition par niveau. Les mathématiques sont la seule matière pour laquelle cette " +
-      "application suit une progression réelle aujourd'hui — toute autre matière ci-dessous est un " +
-      "contenu de référence général, pas la progression mesurée de cet enfant.",
-
     "mathematicsRadar.heading": "Mathématiques",
 
     "wholeChildRadar.heading": "Carte des compétences de l'enfant",
@@ -665,14 +661,24 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "radarChart.axisDescription": ({ label, state, current, target }) => {
       if (state === "not-applicable-at-grade") return `${label} : pas encore applicable à ce niveau`;
       if (state === "not-tracked-yet") return `${label} : pas encore suivi`;
+      if (target === null) return `${label} : ${current} %`;
       return `${label} : ${current} % (objectif ${target} %)`;
     },
 
     "advancementReport.heading": "Rapport de progression",
     "advancementReport.noProgressYet":
-      "Pas encore de progression — la maîtrise apparaîtra ici une fois des séances de pratique terminées.",
-    "advancementReport.noBaselineData": "Aucune progression enregistrée pour ce niveau pour le moment.",
+      "Rien n'a encore été pratiqué — les toiles ci-dessous se remplissent au fil des séances de pratique.",
     "advancementReport.masteryPercent": ({ percent }) => `Maîtrise de l'addition mentale : ${percent} %`,
+
+    "progressReport.heading": "Bulletin de progression",
+    "progressReport.subtitle": ({ grade, date }) => `${grade} · ${date}`,
+    "progressReport.gradeUnknown": "Année non définie",
+    "progressReport.noResults":
+      "Pas encore de résultats — un résumé apparaît dès que des séances de pratique sont terminées.",
+    "progressReport.overall": ({ percent }) => `Global : ${percent} %`,
+    "progressReport.strengthsHeading": "Points forts",
+    "progressReport.workOnHeading": "À pratiquer davantage",
+    "progressReport.noneYet": "Rien à signaler pour le moment.",
 
     "docsIndex.categorySpec": "Spécifications",
     "docsIndex.categoryProduct": "Produit",

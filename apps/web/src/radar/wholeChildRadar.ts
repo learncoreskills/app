@@ -7,6 +7,7 @@ export interface WholeChildSkillMapEntry {
   label: string;
   status: "tracked" | "not-tracked-yet";
   currentPercentage: number | null;
+  /** 100 for a tracked domain once the grade is known; null otherwise (046: unknown grade). */
   targetPercentage: 100 | null;
 }
 
@@ -29,6 +30,9 @@ export function computeWholeChildSkillMap(
       : trackedMathAreas.reduce((sum, area) => sum + (area.currentPercentage ?? 0), 0) /
         trackedMathAreas.length;
 
+  // 046: with an unknown grade every math area carries a null target, so no expected shape either.
+  const gradeKnown = mathematicsAreaProgress.some((area) => area.targetPercentage !== null);
+
   return skillsFrameworkDomains.map((domain) => {
     if (domain.domainKey === "mathematics") {
       return {
@@ -37,7 +41,7 @@ export function computeWholeChildSkillMap(
         label: domain.label,
         status: "tracked",
         currentPercentage: overallMathematicsPercentage,
-        targetPercentage: 100,
+        targetPercentage: gradeKnown ? 100 : null,
       };
     }
 

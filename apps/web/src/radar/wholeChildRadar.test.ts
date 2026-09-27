@@ -51,6 +51,14 @@ describe("computeWholeChildSkillMap", () => {
     }
   });
 
+  it("drops the mathematics target when the grade is unknown (046)", () => {
+    const noGrade: MathematicsAreaProgress = { ...trackedArea(0), targetPercentage: null };
+    const mathematics = computeWholeChildSkillMap([noGrade]).find((r) => r.domainKey === "mathematics");
+    expect(mathematics?.status).toBe("tracked");
+    expect(mathematics?.currentPercentage).toBe(0);
+    expect(mathematics?.targetPercentage).toBeNull();
+  });
+
   it("returns 0 (not NaN) for the mathematics domain when zero areas are tracked", () => {
     const result = computeWholeChildSkillMap([notApplicableArea()]);
     const mathematics = result.find((r) => r.domainKey === "mathematics");
