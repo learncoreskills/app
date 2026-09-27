@@ -9,17 +9,17 @@ import { SyllabusView, type SyllabusViewProps } from "./SyllabusView.js";
 /** `SyllabusView` calls `useTranslation()` (needs router `:lang` context) and, since
  *  someimprovements.md (#8b), renders each row's label as a react-router `<Link>` — both need a
  *  real Router ancestor, so every render in this file goes through this one helper rather than a
- *  bare `render(<SyllabusView .../>)`. `lang`/`subjectId` default to values consistent with the
- *  initial route unless a test overrides them. */
-function renderView(props: Omit<SyllabusViewProps, "lang" | "subjectId"> & Partial<Pick<SyllabusViewProps, "lang" | "subjectId">>, lang: "en" | "fr" = "en") {
-  const { lang: propsLang, subjectId = "mathematics", ...rest } = props;
+ *  bare `render(<SyllabusView .../>)`. `lang`/`subjectId`/`grade` default to values consistent with
+ *  the initial route unless a test overrides them. */
+function renderView(props: Omit<SyllabusViewProps, "lang" | "subjectId" | "grade"> & Partial<Pick<SyllabusViewProps, "lang" | "subjectId" | "grade">>, lang: "en" | "fr" = "en") {
+  const { lang: propsLang, subjectId = "mathematics", grade = "P", ...rest } = props;
   const resolvedLang = propsLang ?? lang;
   return render(
     <MemoryRouter initialEntries={[`/${resolvedLang}/${subjectId}`]}>
       <Routes>
         <Route
           path="/:lang/*"
-          element={<SyllabusView {...rest} lang={resolvedLang} subjectId={subjectId} />}
+          element={<SyllabusView {...rest} lang={resolvedLang} subjectId={subjectId} grade={grade} />}
         />
       </Routes>
     </MemoryRouter>,
@@ -121,7 +121,7 @@ describe("SyllabusView", () => {
         <Routes>
           <Route
             path="/:lang/*"
-            element={<SyllabusView rows={[row()]} lang="en" subjectId="mathematics" />}
+            element={<SyllabusView rows={[row()]} lang="en" subjectId="mathematics" grade="P" />}
           />
         </Routes>
       </MemoryRouter>,
@@ -138,6 +138,7 @@ describe("SyllabusView", () => {
                 rows={[row()]}
                 lang="en"
                 subjectId="mathematics"
+                grade="P"
                 passedTotal={{ passed: 1, total: 2 }}
               />
             }
@@ -148,17 +149,24 @@ describe("SyllabusView", () => {
     expect(screen.getByText("1 of 2 passed")).toBeInTheDocument();
   });
 
-  // someimprovements.md (#8b): a row's title is now a link to its own crawlable page.
-  it("links each row's title to its own /:id/:slug.html page", () => {
+  // someimprovements.md (#8b) / 041-syllabus-grade-url-structure: a row's title is now a link to
+  // its own grade-scoped crawlable page (lowercase :grade segment).
+  it("links each row's title to its own grade-scoped /:id/:grade/syllabus/:slug.html page", () => {
     renderView({ rows: [row({ id: "count-to-1000", label: "Count to 1000" })] }, "en");
     const link = screen.getByRole("link", { name: /Count to 1000/ });
-    expect(link).toHaveAttribute("href", "/en/mathematics/count-to-1000.html");
+    expect(link).toHaveAttribute("href", "/en/mathematics/p/syllabus/count-to-1000.html");
   });
 
   it("uses the row's dotted id's last segment as the link slug for a tracked-competency row", () => {
     renderView({ rows: [row({ id: "math.number-sense.skip-counting", label: "Skip counting" })] }, "en");
     const link = screen.getByRole("link", { name: /Skip counting/ });
-    expect(link).toHaveAttribute("href", "/en/mathematics/skip-counting.html");
+    expect(link).toHaveAttribute("href", "/en/mathematics/p/syllabus/skip-counting.html");
+  });
+
+  it("lowercases a non-P grade tier in the link too", () => {
+    renderView({ rows: [row({ id: "count-to-1000", label: "Count to 1000" })], grade: "G2" }, "en");
+    const link = screen.getByRole("link", { name: /Count to 1000/ });
+    expect(link).toHaveAttribute("href", "/en/mathematics/g2/syllabus/count-to-1000.html");
   });
 
   describe("French localization (028-french-localization)", () => {
@@ -199,7 +207,7 @@ describe("SyllabusView", () => {
     it("links each row's title to its /fr/... page in French", () => {
       renderView({ rows: [row({ id: "count-to-1000", label: "Compter jusqu'à 1000" })] }, "fr");
       const link = screen.getByRole("link", { name: /Compter jusqu'à 1000/ });
-      expect(link).toHaveAttribute("href", "/fr/mathematics/count-to-1000.html");
+      expect(link).toHaveAttribute("href", "/fr/mathematics/p/syllabus/count-to-1000.html");
     });
   });
 });

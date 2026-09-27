@@ -3,9 +3,10 @@ import { Link } from "react-router-dom";
 
 import type { Language } from "@learncoreskills/preferences";
 
+import type { SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
 import { resolveContent } from "../i18n/contentStrings.js";
 import { useTranslation } from "../i18n/useTranslation.js";
-import { urlSlugForRow, type SyllabusRow } from "../domain/curriculum/subjectSyllabus.js";
+import { tierUrlSegment, urlSlugForRow, type SyllabusRow } from "../domain/curriculum/subjectSyllabus.js";
 
 /** someimprovements.md #13: `SyllabusRow.statusLabel` is always the English literal
  *  "Passed"/"Not yet"/"Reference" (a discriminant used elsewhere for its `statusIcon`/CSS-class
@@ -32,11 +33,12 @@ export interface SyllabusViewProps {
    *  full grade list, instead of landing on an identical-looking page with no indication their
    *  specific link was honored. */
   highlightedRowId?: string;
-  /** someimprovements.md (#8b): needed to build each row's own `/subjects/:id/:slug.html` link
-   *  (its title is now that link's text) — lang/subjectId aren't derivable from a `SyllabusRow`
-   *  itself. */
+  /** someimprovements.md (#8b) / 041-syllabus-grade-url-structure: needed to build each row's own
+   *  grade-scoped `/:id/:grade/syllabus/:slug.html` link (its title is now that link's text) —
+   *  lang/subjectId/grade aren't derivable from a `SyllabusRow` itself. */
   lang: Language;
   subjectId: string;
+  grade: SkillsFrameworkTier;
   /** Search/filter controls rendered between the progress header and the list. */
   toolbar?: ReactNode;
   /** True when `rows` was narrowed by a search/filter, so an empty list reads "no matches"
@@ -56,7 +58,7 @@ export interface SyllabusViewProps {
  * this view's own header now live once in SubjectPracticePage, above both tabs, since grade
  * selection now drives Activity too — this view keeps only the passedTotal subtitle.
  */
-export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRowId, lang, subjectId, toolbar, filtered }: SyllabusViewProps) {
+export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRowId, lang, subjectId, grade, toolbar, filtered }: SyllabusViewProps) {
   const { t } = useTranslation();
 
   // someimprovements.md (#8): a /subjects/:id/:slug.html deep link should actually bring the
@@ -110,7 +112,7 @@ export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRow
                   </span>
                 )}
                 <Link
-                  to={`/${lang}/${subjectId}/${urlSlugForRow(row)}.html`}
+                  to={`/${lang}/${subjectId}/${tierUrlSegment(grade)}/syllabus/${urlSlugForRow(row)}.html`}
                   className="syllabus-entry-label syllabus-entry-label-link"
                   aria-label={t("syllabusView.openPageAriaLabel", { label: row.label })}
                 >

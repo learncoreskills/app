@@ -429,12 +429,12 @@ describe("SubjectPracticePage", () => {
 
   // someimprovements.md (#8b): clickable titles linking to each item's own deep-link page.
   describe("clickable titles (someimprovements.md #8b)", () => {
-    it("links a syllabus row's title to its own /:id/:slug.html page", () => {
+    it("links a syllabus row's title to its own grade-scoped /:id/:grade/syllabus/:slug.html page", () => {
       createChildProfile(window.localStorage, "Alex");
       renderAtLang("en", "mathematics");
 
       const link = screen.getByRole("link", { name: /Names circle, square, triangle, rectangle\./ });
-      expect(link).toHaveAttribute("href", "/en/mathematics/baseline-shapes.html");
+      expect(link).toHaveAttribute("href", "/en/mathematics/p/syllabus/baseline-shapes.html");
     });
 
     it("gives each Activity-tab tile a corner link to its own grade-scoped /:grade/activity/:key.html page", async () => {
@@ -446,7 +446,7 @@ describe("SubjectPracticePage", () => {
       const link = screen.getByRole("link", { name: /Shape Recognition/ });
       expect(link).toHaveAttribute(
         "href",
-        "/en/mathematics/P/activity/baseline-shape-recognition.html",
+        "/en/mathematics/p/activity/baseline-shape-recognition.html",
       );
       // The tile itself is a separate element that still starts a session on click (#11) — the
       // link doesn't replace or wrap it.

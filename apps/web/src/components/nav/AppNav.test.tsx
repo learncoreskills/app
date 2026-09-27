@@ -68,14 +68,45 @@ describe("AppNav current-page indicator", () => {
     expect(getBreadcrumb().textContent).toBe("Home | Science");
   });
 
-  it("extends the trail with 'activity | <name>' for a grade-scoped activity deep link", () => {
-    renderAt("/mathematics/P/activity/baseline-shape-recognition.html");
+  it("extends the trail with 'Grade | Activity | <name>' for a grade-scoped activity deep link (lowercase :grade segment)", () => {
+    renderAt("/mathematics/p/activity/baseline-shape-recognition.html");
+    expect(getBreadcrumb().textContent).toBe(
+      "Home | Mathematics | Pre-school baseline | Activity | Shape Recognition",
+    );
+  });
+
+  it("still resolves the grade label for an already-indexed uppercase :grade segment", () => {
+    renderAt("/mathematics/G1/activity/baseline-shape-recognition.html");
+    expect(getBreadcrumb().textContent).toBe(
+      "Home | Mathematics | Grade 1 | Activity | Shape Recognition",
+    );
+  });
+
+  it("extends the trail with 'activity | <name>' (no grade) for the older flat /activities/:key.html link", () => {
+    renderAt("/mathematics/activities/baseline-shape-recognition.html");
     expect(getBreadcrumb().textContent).toBe("Home | Mathematics | Activity | Shape Recognition");
   });
 
-  it("extends the trail with 'activity | <name>' for the older flat /activities/:key.html link too", () => {
-    renderAt("/mathematics/activities/baseline-shape-recognition.html");
-    expect(getBreadcrumb().textContent).toBe("Home | Mathematics | Activity | Shape Recognition");
+  it("extends the trail with 'Grade | Syllabus | <item name>' for a grade-scoped syllabus item deep link", () => {
+    renderAt("/mathematics/p/syllabus/baseline-shapes.html");
+    expect(getBreadcrumb().textContent).toBe(
+      "Home | Mathematics | Pre-school baseline | Syllabus | Names circle, square, triangle, rectangle.",
+    );
+  });
+
+  it("falls back to the raw slug when the syllabus item's own row can't be found", () => {
+    renderAt("/mathematics/p/syllabus/not-a-real-slug.html");
+    expect(getBreadcrumb().textContent).toBe(
+      "Home | Mathematics | Pre-school baseline | Syllabus | not-a-real-slug",
+    );
+  });
+
+  it("points the Grade and Activity crumbs back at the subject page, not the current page", () => {
+    renderAt("/mathematics/p/activity/baseline-shape-recognition.html");
+    const gradeLink = screen.getByRole("link", { name: "Pre-school baseline" });
+    expect(gradeLink).toHaveAttribute("href", "/en/mathematics");
+    const activityTabLink = screen.getByRole("link", { name: "Activity" });
+    expect(activityTabLink).toHaveAttribute("href", "/en/mathematics");
   });
 
   it('shows "Home | Documentation" at /docs and /docs/:id', () => {

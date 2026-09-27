@@ -9,8 +9,6 @@ declare global {
 }
 
 const AD_CLIENT = "ca-pub-2503112416832365";
-// Moved from index.html's static post-#root placement (see index.html's page-level ad config
-// comment) — same slot, now sized as a fixed 200x200 "Square" unit instead of auto/full-width.
 const AD_SLOT = "9683901947";
 
 /** Ad card sitting between the Subjects and Coming Soon cards on the home page.
@@ -43,6 +41,7 @@ export function AdSquareCard() {
           style={{ display: "inline-block", width: 200, height: 200 }}
           data-ad-client={AD_CLIENT}
           data-ad-slot={AD_SLOT}
+          data-tag-for-age-treatment="1"
         />
       )}
     </div>

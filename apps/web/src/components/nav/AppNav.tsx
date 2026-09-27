@@ -5,8 +5,17 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 import { useProfiles } from "../../hooks/useProfiles.js";
-import { subjectLabelFor } from "../../domain/curriculum/subjectSyllabus.js";
+import { allCompetencies } from "../../domain/curriculum/curriculum.js";
+import {
+  buildReferenceSyllabusGrade,
+  resolveSubjectPage,
+  subjectLabelFor,
+  tierFromUrlSegment,
+  urlSlugForRow,
+} from "../../domain/curriculum/subjectSyllabus.js";
+import { buildMathematicsSyllabusGrade } from "../../domain/curriculum/syllabus.js";
 import { exercises } from "../../domain/session/exerciseRegistry.js";
+import { skillsFrameworkTierLabels, type SkillsFrameworkTier } from "../../domain/curriculum/skillsFrameworkSkills.js";
 import { resolveContent } from "../../i18n/contentStrings.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import { AVATAR_COLORS, avatarFor, pickFor } from "../avatar.js";
@@ -45,6 +54,31 @@ function activityLabelFor(key: string, lang: Language): string {
   return resolveContent(`exercise.${key}.label`, lang, exercise.label);
 }
 
+/** The grade tier's display label for a breadcrumb crumb (e.g. "g1" -> "Grade 1"), from the same
+ *  `:grade` URL segment SubjectPracticePage reads — case-insensitive (tierFromUrlSegment
+ *  uppercases first) so this also labels an already-indexed uppercase URL correctly. */
+function gradeLabelFor(segment: string, lang: Language): string {
+  const tier = tierFromUrlSegment(segment);
+  const fallback = skillsFrameworkTierLabels[tier] ?? segment;
+  return resolveContent(`skillsFramework.tier.${tier}`, lang, fallback);
+}
+
+/** A syllabus row's display label for a breadcrumb crumb, found the same way
+ *  SubjectPracticePage.tsx's findGradeForItemSlug matches a row by its URL slug — except the tier
+ *  is already known here (it's the URL's own `:grade` segment), so this only needs one grade's
+ *  rows, not a search across every grade. Falls back to the raw slug if the subject module hasn't
+ *  finished its async load yet (same caveat as `activityLabelFor` above) or the slug is unknown. */
+function syllabusItemLabelFor(subjectId: string, tier: SkillsFrameworkTier, itemSlug: string, lang: Language): string {
+  const pageSource = resolveSubjectPage(subjectId);
+  const rows =
+    pageSource.kind === "tracked"
+      ? buildMathematicsSyllabusGrade([], allCompetencies, tier, () => {}, lang).rows
+      : pageSource.kind === "reference"
+        ? buildReferenceSyllabusGrade(pageSource.domain.domainKey, tier, lang)
+        : [];
+  return rows.find((row) => urlSlugForRow(row) === itemSlug)?.label ?? itemSlug;
+}
+
 /** Derives the current-page breadcrumb and visual skin from the route, so every page automatically
  *  stays correct without each page remembering to announce itself (research.md item 2).
  *  someimprovements.md #4: the Home page shows just "Home"; every other page shows
@@ -52,9 +86,14 @@ function activityLabelFor(key: string, lang: Language): string {
  *  someimprovements.md (follow-up to #4): both "Home" and the trailing page segment are real
  *  links (Home -> "/", the segment -> its own section root, e.g. "/docs" or
  *  "/subjects/mathematics") so the whole breadcrumb is clickable, not just decorative text.
- *  Extends past the subject segment for an activity deep link (grade-scoped
- *  `/:subjectId/:grade/activity/:slug.html`, or the older flat `/:subjectId/activities/:slug.html`)
- *  so the trail reads Home | Subject | activity | activity-name instead of stopping at Subject. */
+ *  Extends past the subject segment for a grade-scoped deep link
+ *  (`/:subjectId/:grade/activity|syllabus/:slug.html`, or the older flat, grade-less
+ *  `/:subjectId/activities/:slug.html`) so the trail reads Home | Subject | Grade | Activity |
+ *  activity-name (or | Syllabus | item-name) instead of stopping at Subject. The grade and
+ *  "activity"/"syllabus" crumbs both link back to the subject's own page (`/:subjectId`) rather
+ *  than to themselves — there's no separate URL for "this subject at this grade" or "this
+ *  subject's activity/syllabus list" alone, and linking to the current page would make them look
+ *  clickable while doing nothing. */
 function useCurrentPage(): {
   home: string;
   crumbs: { label: string; path: string }[];
@@ -80,18 +119,37 @@ function useCurrentPage(): {
   const subjectId = segments[0];
   if (!subjectId) return { home, crumbs: [], skin: "playful" };
 
-  const crumbs = [{ label: subjectLabelFor(subjectId, lang), path: `/${subjectId}` }];
+  const subjectPath = `/${subjectId}`;
+  const crumbs = [{ label: subjectLabelFor(subjectId, lang), path: subjectPath }];
 
-  const isGradeScopedActivity = GRADE_TIERS.has(segments[1] ?? "") && segments[2] === "activity";
-  const activitySlug = isGradeScopedActivity
-    ? segments[3]?.replace(/\.html$/, "")
-    : segments[1] === "activities"
-      ? segments[2]?.replace(/\.html$/, "")
-      : undefined;
+  const gradeSegment = segments[1];
+  const isGradeScoped = gradeSegment !== undefined && GRADE_TIERS.has(gradeSegment.toUpperCase());
+  const kindSegment = isGradeScoped ? segments[2] : undefined;
+  if (isGradeScoped && (kindSegment === "activity" || kindSegment === "syllabus")) {
+    crumbs.push({ label: gradeLabelFor(gradeSegment, lang), path: subjectPath });
+  }
+
+  const activitySlug =
+    isGradeScoped && kindSegment === "activity"
+      ? segments[3]?.replace(/\.html$/, "")
+      : segments[1] === "activities"
+        ? segments[2]?.replace(/\.html$/, "")
+        : undefined;
 
   if (activitySlug !== undefined) {
-    crumbs.push({ label: t("subjectPage.activityTab"), path });
+    crumbs.push({ label: t("subjectPage.activityTab"), path: subjectPath });
     crumbs.push({ label: activityLabelFor(activitySlug, lang), path });
+  }
+
+  if (isGradeScoped && kindSegment === "syllabus") {
+    const itemSlug = segments[3]?.replace(/\.html$/, "");
+    if (itemSlug !== undefined) {
+      crumbs.push({ label: t("subjectPage.syllabusTab"), path: subjectPath });
+      crumbs.push({
+        label: syllabusItemLabelFor(subjectId, tierFromUrlSegment(gradeSegment), itemSlug, lang),
+        path,
+      });
+    }
   }
 
   return { home, crumbs, skin: "playful" };

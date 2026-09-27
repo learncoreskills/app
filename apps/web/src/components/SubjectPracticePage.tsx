@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 
 import { allCompetencies } from "../domain/curriculum/curriculum.js";
@@ -17,6 +17,7 @@ import {
   GRADE_FROM_TIER,
   GRADE_TIER,
   resolveSubjectPage,
+  tierUrlSegment,
   urlSlugForRow,
   type SyllabusRow,
 } from "../domain/curriculum/subjectSyllabus.js";
@@ -33,7 +34,13 @@ type Tab = "syllabus" | "activity";
 
 type Screen =
   | { name: "tabs"; tab: Tab; grade: Grade }
-  | { name: "session"; selections: PracticeSessionSelection[]; returnTo: Screen | null; returnPath: string };
+  | {
+      name: "session";
+      selections: PracticeSessionSelection[];
+      returnTo: Screen | null;
+      returnPath: string;
+      returnParamsKey: string;
+    };
 
 const GRADE_ORDER: Grade[] = ["P", 1, 2, 3, 4, 5];
 
@@ -57,13 +64,28 @@ function availableGradesFor(pageSource: ReturnType<typeof resolveSubjectPage>): 
 }
 
 /** 041-syllabus-grade-url-structure (T019): validates the URL's own `:grade` param (a
- *  `SkillsFrameworkTier` string, e.g. "G1" — routes.ts's own URL vocabulary, research.md
- *  Decision 2) and converts it to the internal `Grade` value via `GRADE_FROM_TIER`. Returns
+ *  `SkillsFrameworkTier` string, e.g. "g1" — lowercase in the address bar, per `tierUrlSegment`)
+ *  and converts it to the internal `Grade` value via `GRADE_FROM_TIER`. Uppercases first so an
+ *  already-indexed uppercase URL (from before the lowercase-URL change) still resolves. Returns
  *  undefined for a missing or unrecognized value (component falls back to the old flat-route
  *  inference path in that case). */
 function gradeFromRouteParam(grade: string | undefined): Grade | undefined {
   if (grade === undefined) return undefined;
-  return (GRADE_FROM_TIER as Record<string, Grade | undefined>)[grade];
+  return (GRADE_FROM_TIER as Record<string, Grade | undefined>)[grade.toUpperCase()];
+}
+
+/** Identifies which deep-link "position" within a subject page a set of URL params represents,
+ *  so a resync effect (below) can tell a real navigation (Link click, browser back/forward) apart
+ *  from a no-op re-render. Built from the same params `useParams()` returns, in whichever casing
+ *  they actually appear in the URL — comparisons only ever happen against another call to this
+ *  same function, so casing just needs to be consistent, not normalized. */
+function paramsKey(
+  subjectId: string | undefined,
+  grade: string | undefined,
+  itemSlug: string | undefined,
+  activitySlug: string | undefined,
+): string {
+  return `${subjectId ?? ""}|${grade ?? ""}|${itemSlug ?? ""}|${activitySlug ?? ""}`;
 }
 
 /** someimprovements.md (#8): the grade (if any) whose rows include a row with this exact URL
@@ -166,7 +188,7 @@ export function SubjectPracticePage() {
   // (`/subjects/:id/:grade/syllabus|activity/:slug.html`), `gradeParam` is present and used
   // directly — no all-grades search needed. The old flat route (no `:grade` param) keeps using
   // `findGradeForItemSlug`'s inference as the fallback, unchanged, per FR-005/US3 back-compat.
-  const [screen, setScreen] = useState<Screen>(() => {
+  function computeScreenFromParams(): Screen {
     const routeGrade = gradeFromRouteParam(gradeParam);
     if (activitySlug !== undefined) {
       return { name: "tabs", tab: "activity", grade: routeGrade ?? defaultGrade() };
@@ -177,7 +199,27 @@ export function SubjectPracticePage() {
       return { name: "tabs", tab: "syllabus", grade };
     }
     return { name: "tabs", tab: "syllabus", grade: defaultGrade() };
-  });
+  }
+
+  const [screen, setScreen] = useState<Screen>(computeScreenFromParams);
+
+  // React Router doesn't remount SubjectPracticePage when navigating between its own sibling deep-
+  // link routes (bare /:subjectId, grade-scoped .../:grade/syllabus|activity/:slug.html, the older
+  // flat forms) — they all render this same component instance, so `screen` (state, computed only
+  // once above) would otherwise go stale the moment a Link takes the user from one of those shapes
+  // to another (e.g. AppNav's breadcrumb, or the syllabus row/activity tile's own info links):
+  // the address bar updates but the page keeps showing whatever it showed before. This resyncs
+  // `screen` from the URL whenever these params actually change to a value this render cycle
+  // hasn't already accounted for. `syncedParamsKey` is pre-set by `selectActivity`/the session's
+  // `onComplete` below (which change the URL *and* `screen` manually, together) so this effect
+  // doesn't immediately stomp their own manual state right back to the params-derived default.
+  const syncedParamsKey = useRef(paramsKey(subjectId, gradeParam, itemSlug, activitySlug));
+  useEffect(() => {
+    const nextKey = paramsKey(subjectId, gradeParam, itemSlug, activitySlug);
+    if (nextKey === syncedParamsKey.current) return;
+    syncedParamsKey.current = nextKey;
+    setScreen(computeScreenFromParams());
+  }, [subjectId, gradeParam, itemSlug, activitySlug]);
 
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
@@ -197,12 +239,16 @@ export function SubjectPracticePage() {
   // question progress is persisted — returnPath (captured before navigating) is what restores the
   // exact prior tab/grade on completion.
   function selectActivity(exercise: ExerciseDefinition, grade: Grade): void {
-    navigate(`/${lang}/${subjectId ?? ""}/${GRADE_TIER[grade]}/activity/${exercise.key}.html`);
+    const tierSegment = tierUrlSegment(GRADE_TIER[grade]);
+    const returnParamsKey = syncedParamsKey.current;
+    syncedParamsKey.current = paramsKey(subjectId, tierSegment, undefined, exercise.key);
+    navigate(`/${lang}/${subjectId ?? ""}/${tierSegment}/activity/${exercise.key}.html`);
     setScreen({
       name: "session",
       selections: [{ exerciseKey: exercise.key, grade }],
       returnTo: screen,
       returnPath: location.pathname,
+      returnParamsKey,
     });
   }
 
@@ -337,7 +383,7 @@ export function SubjectPracticePage() {
                        *  activity's own crawlable page (seo/routes.ts's activityRoutes()) without
                        *  overloading that same click. */}
                       <Link
-                        to={`/${lang}/${subjectId ?? ""}/${GRADE_TIER[screen.grade]}/activity/${activity.key}.html`}
+                        to={`/${lang}/${subjectId ?? ""}/${tierUrlSegment(GRADE_TIER[screen.grade])}/activity/${activity.key}.html`}
                         className="activity-standalone-tile-link"
                         aria-label={t("syllabusView.openActivityPageAriaLabel", { label: activity.label })}
                       >
@@ -368,6 +414,7 @@ export function SubjectPracticePage() {
               }
               lang={lang}
               subjectId={subjectId ?? ""}
+              grade={GRADE_TIER[screen.grade]}
               {...(passedTotal !== undefined ? { passedTotal } : {})}
               {...(highlightedRowId !== undefined ? { highlightedRowId } : {})}
               onRandomSelect={(row) => {
@@ -386,6 +433,7 @@ export function SubjectPracticePage() {
             childId={activeChildId}
             selections={screen.selections}
             onComplete={() => {
+              syncedParamsKey.current = screen.returnParamsKey;
               navigate(screen.returnPath, { replace: true });
               setScreen(screen.returnTo ?? { name: "tabs", tab: "activity", grade: defaultGrade() });
             }}

@@ -35,6 +35,7 @@ describe("SyllabusView (row with more than one matching activity)", () => {
                 rows={[multiActivityRow]}
                 lang="en"
                 subjectId="mathematics"
+                grade="P"
                 onRandomSelect={onRandomSelect}
               />
             }
