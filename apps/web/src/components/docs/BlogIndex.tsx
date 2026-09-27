@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
+import { AdSquareCard } from "../AdSquareCard.js";
 import { useBlogIndex } from "../../hooks/useBlogIndex.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 
@@ -22,35 +23,40 @@ export function BlogIndex() {
 
   return (
     <div>
-      <h1>{t("blogIndex.heading")}</h1>
-      <p>{t("blogIndex.intro")}</p>
-      {blogState.status === "unavailable" && <p role="alert">{t("blogIndex.unavailable")}</p>}
-      <ul className="docs-entry-list">
-        {currentPosts.map((post) => (
-          <li key={post.id}>
-            <Link to={`/${lang}/blog/${post.id}`}>{post.title}</Link>
-            <div className="docs-entry-meta">{post.date}</div>
-            {post.summary.length > 0 && <p className="docs-entry-summary">{post.summary}</p>}
-          </li>
-        ))}
-      </ul>
-      {pageCount > 1 && (
-        <nav className="docs-pagination" aria-label={t("blogIndex.paginationAriaLabel")}>
-          <button type="button" onClick={() => setPage((p) => p - 1)} disabled={page === 0}>
-            {t("blogIndex.previous")}
-          </button>
-          <span className="docs-entry-meta">
-            {t("blogIndex.pageOf", { page: page + 1, pageCount })}
-          </span>
-          <button
-            type="button"
-            onClick={() => setPage((p) => p + 1)}
-            disabled={page >= pageCount - 1}
-          >
-            {t("blogIndex.next")}
-          </button>
-        </nav>
-      )}
+      <div className="card">
+        <h1>{t("blogIndex.heading")}</h1>
+        <p>{t("blogIndex.intro")}</p>
+      </div>
+      <AdSquareCard />
+      <div className="card">
+        {blogState.status === "unavailable" && <p role="alert">{t("blogIndex.unavailable")}</p>}
+        <ul className="docs-entry-list">
+          {currentPosts.map((post) => (
+            <li key={post.id}>
+              <Link to={`/${lang}/blog/${post.id}`}>{post.title}</Link>
+              <div className="docs-entry-meta">{post.date}</div>
+              {post.summary.length > 0 && <p className="docs-entry-summary">{post.summary}</p>}
+            </li>
+          ))}
+        </ul>
+        {pageCount > 1 && (
+          <nav className="docs-pagination" aria-label={t("blogIndex.paginationAriaLabel")}>
+            <button type="button" onClick={() => setPage((p) => p - 1)} disabled={page === 0}>
+              {t("blogIndex.previous")}
+            </button>
+            <span className="docs-entry-meta">
+              {t("blogIndex.pageOf", { page: page + 1, pageCount })}
+            </span>
+            <button
+              type="button"
+              onClick={() => setPage((p) => p + 1)}
+              disabled={page >= pageCount - 1}
+            >
+              {t("blogIndex.next")}
+            </button>
+          </nav>
+        )}
+      </div>
     </div>
   );
 }

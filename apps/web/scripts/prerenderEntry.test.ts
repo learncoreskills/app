@@ -5,20 +5,24 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { legacyOutputPathFor, redirectHtmlFor } from "./prerenderEntry.js";
 
-// 041-syllabus-grade-url-structure (T016): a legacy descriptor's `path` for the old flat
-// syllabus/activity URLs ends in `.html` (unlike the pre-existing bare-language-redirect case,
-// which never has an extension) — research.md Decision 1 / data-model.md's "Derived value"
-// section requires this to be written as a literal file at that exact path, never nested under a
-// further `index.html` (which would create an unservable directory literally named
-// `<slug>.html`).
+// 041-syllabus-grade-url-structure: a legacy descriptor's `path` ending in `.html` (unlike the
+// pre-existing bare-language-redirect case, which never has an extension) requires this to be
+// written as a literal file at that exact path, never nested under a further `index.html` (which
+// would create an unservable directory literally named `<slug>.html`) — research.md Decision 1 /
+// data-model.md's "Derived value" section. `legacyOutputPathFor`/`redirectHtmlFor` remain generic,
+// exported utilities exercised here directly; 047-flatten-subject-urls (research.md Decision 4)
+// removed the app's own `subjects`-shaped syllabus/activity legacy-redirect descriptors that used
+// to be this mechanism's only real caller (routes.ts no longer produces any `.html`-suffixed
+// `legacyRedirect` descriptor), so the example paths below use the current flat shape rather than
+// a live route.
 
 describe("legacyOutputPathFor", () => {
   it("writes a .html-suffixed legacy path as a literal file, not nested under index.html", () => {
     const path = legacyOutputPathFor(
       "/dist",
-      "/subjects/mathematics/count-to-20.html",
+      "/mathematics/count-to-20.html",
     );
-    expect(path).toBe(join("/dist", "/subjects/mathematics/count-to-20.html"));
+    expect(path).toBe(join("/dist", "/mathematics/count-to-20.html"));
     expect(path.endsWith("index.html")).toBe(false);
   });
 
@@ -43,11 +47,11 @@ describe("legacy .html redirect file on real disk", () => {
 
   it("lands as a real file at the exact old path, containing a redirect to redirectTo — not a directory", () => {
     tmpDir = mkdtempSync(join(tmpdir(), "prerender-test-"));
-    const legacyPath = "/subjects/mathematics/count-to-20.html";
-    const redirectTo = "/en/subjects/mathematics/G1/syllabus/count-to-20.html";
+    const legacyPath = "/mathematics/count-to-20.html";
+    const redirectTo = "/en/mathematics/G1/syllabus/count-to-20.html";
 
     const outputPath = legacyOutputPathFor(tmpDir, legacyPath);
-    mkdirSync(join(tmpDir, "subjects", "mathematics"), { recursive: true });
+    mkdirSync(join(tmpDir, "mathematics"), { recursive: true });
     writeFileSync(outputPath, redirectHtmlFor(redirectTo), "utf-8");
 
     const stat = statSync(outputPath);
@@ -62,12 +66,12 @@ describe("legacy .html redirect file on real disk", () => {
 
 describe("redirectHtmlFor", () => {
   it("uses the caller-supplied target verbatim (no hardcoded /en prefix assumption)", () => {
-    const html = redirectHtmlFor("/en/subjects/mathematics/G1/syllabus/count-to-20.html");
+    const html = redirectHtmlFor("/en/mathematics/G1/syllabus/count-to-20.html");
     expect(html).toContain(
-      'content="0;url=/en/subjects/mathematics/G1/syllabus/count-to-20.html"',
+      'content="0;url=/en/mathematics/G1/syllabus/count-to-20.html"',
     );
     expect(html).toContain(
-      'href="/en/subjects/mathematics/G1/syllabus/count-to-20.html"',
+      'href="/en/mathematics/G1/syllabus/count-to-20.html"',
     );
   });
 });

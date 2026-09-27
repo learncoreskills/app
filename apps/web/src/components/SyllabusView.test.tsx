@@ -15,7 +15,7 @@ function renderView(props: Omit<SyllabusViewProps, "lang" | "subjectId"> & Parti
   const { lang: propsLang, subjectId = "mathematics", ...rest } = props;
   const resolvedLang = propsLang ?? lang;
   return render(
-    <MemoryRouter initialEntries={[`/${resolvedLang}/subjects/${subjectId}`]}>
+    <MemoryRouter initialEntries={[`/${resolvedLang}/${subjectId}`]}>
       <Routes>
         <Route
           path="/:lang/*"
@@ -117,7 +117,7 @@ describe("SyllabusView", () => {
 
   it("shows the passedTotal subtitle only when provided", () => {
     const { rerender } = render(
-      <MemoryRouter initialEntries={["/en/subjects/mathematics"]}>
+      <MemoryRouter initialEntries={["/en/mathematics"]}>
         <Routes>
           <Route
             path="/:lang/*"
@@ -129,7 +129,7 @@ describe("SyllabusView", () => {
     expect(screen.queryByText(/passed/)).not.toBeInTheDocument();
 
     rerender(
-      <MemoryRouter initialEntries={["/en/subjects/mathematics"]}>
+      <MemoryRouter initialEntries={["/en/mathematics"]}>
         <Routes>
           <Route
             path="/:lang/*"
@@ -149,16 +149,16 @@ describe("SyllabusView", () => {
   });
 
   // someimprovements.md (#8b): a row's title is now a link to its own crawlable page.
-  it("links each row's title to its own /subjects/:id/:slug.html page", () => {
+  it("links each row's title to its own /:id/:slug.html page", () => {
     renderView({ rows: [row({ id: "count-to-1000", label: "Count to 1000" })] }, "en");
     const link = screen.getByRole("link", { name: /Count to 1000/ });
-    expect(link).toHaveAttribute("href", "/en/subjects/mathematics/count-to-1000.html");
+    expect(link).toHaveAttribute("href", "/en/mathematics/count-to-1000.html");
   });
 
   it("uses the row's dotted id's last segment as the link slug for a tracked-competency row", () => {
     renderView({ rows: [row({ id: "math.number-sense.skip-counting", label: "Skip counting" })] }, "en");
     const link = screen.getByRole("link", { name: /Skip counting/ });
-    expect(link).toHaveAttribute("href", "/en/subjects/mathematics/skip-counting.html");
+    expect(link).toHaveAttribute("href", "/en/mathematics/skip-counting.html");
   });
 
   describe("French localization (028-french-localization)", () => {
@@ -199,7 +199,7 @@ describe("SyllabusView", () => {
     it("links each row's title to its /fr/... page in French", () => {
       renderView({ rows: [row({ id: "count-to-1000", label: "Compter jusqu'à 1000" })] }, "fr");
       const link = screen.getByRole("link", { name: /Compter jusqu'à 1000/ });
-      expect(link).toHaveAttribute("href", "/fr/subjects/mathematics/count-to-1000.html");
+      expect(link).toHaveAttribute("href", "/fr/mathematics/count-to-1000.html");
     });
   });
 });

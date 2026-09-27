@@ -148,7 +148,9 @@
 }
 
 .app-nav-link {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   padding: 0.5rem 0.75rem;
   border-radius: 4px;
   text-decoration: none;

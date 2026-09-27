@@ -14,53 +14,53 @@ function renderAt(path: string) {
       <ProfilesProvider>
         <Routes>
           <Route path="/en/" element={<div>home page</div>} />
-          <Route path="/subjects/:subjectId" element={<SubjectPracticePage />} />
+          <Route path="/:subjectId" element={<SubjectPracticePage />} />
         </Routes>
       </ProfilesProvider>
     </MemoryRouter>,
   );
 }
 
-/** Renders under a real `/:lang/subjects/:subjectId` route so `useTranslation()` resolves French,
+/** Renders under a real `/:lang/:subjectId` route so `useTranslation()` resolves French,
  *  matching how the app actually mounts this page (028-french-localization). */
 function renderAtLang(lang: "en" | "fr", subjectId: string) {
   render(
-    <MemoryRouter initialEntries={[`/${lang}/subjects/${subjectId}`]}>
+    <MemoryRouter initialEntries={[`/${lang}/${subjectId}`]}>
       <ProfilesProvider>
         <Routes>
           <Route path="/:lang/" element={<div>home page</div>} />
-          <Route path="/:lang/subjects/:subjectId" element={<SubjectPracticePage />} />
+          <Route path="/:lang/:subjectId" element={<SubjectPracticePage />} />
         </Routes>
       </ProfilesProvider>
     </MemoryRouter>,
   );
 }
 
-/** Renders under the real `/:lang/subjects/:subjectId/...` deep-link routes (App.tsx,
+/** Renders under the real `/:lang/:subjectId/...` deep-link routes (App.tsx,
  *  someimprovements.md #8) at `path` (already lang-prefixed, e.g.
- *  "/en/subjects/mathematics/skip-counting.html"). */
+ *  "/en/mathematics/skip-counting.html"). */
 function renderAtDeepLink(path: string) {
   render(
     <MemoryRouter initialEntries={[path]}>
       <ProfilesProvider>
         <Routes>
           <Route path="/:lang/" element={<div>home page</div>} />
-          <Route path="/:lang/subjects/:subjectId" element={<SubjectPracticePage />} />
+          <Route path="/:lang/:subjectId" element={<SubjectPracticePage />} />
           {/* 041-syllabus-grade-url-structure (T018/T020): the new grade-scoped deep-link routes,
            *  alongside the old flat ones below (App.tsx's real route tree). */}
           <Route
-            path="/:lang/subjects/:subjectId/:grade/syllabus/:itemSlug.html"
+            path="/:lang/:subjectId/:grade/syllabus/:itemSlug.html"
             element={<SubjectPracticePage />}
           />
           <Route
-            path="/:lang/subjects/:subjectId/:grade/activity/:activitySlug.html"
+            path="/:lang/:subjectId/:grade/activity/:activitySlug.html"
             element={<SubjectPracticePage />}
           />
           <Route
-            path="/:lang/subjects/:subjectId/activities/:activitySlug.html"
+            path="/:lang/:subjectId/activities/:activitySlug.html"
             element={<SubjectPracticePage />}
           />
-          <Route path="/:lang/subjects/:subjectId/:itemSlug.html" element={<SubjectPracticePage />} />
+          <Route path="/:lang/:subjectId/:itemSlug.html" element={<SubjectPracticePage />} />
         </Routes>
       </ProfilesProvider>
     </MemoryRouter>,
@@ -89,19 +89,19 @@ beforeEach(() => {
 
 describe("SubjectPracticePage", () => {
   it("redirects to home when there is no active child (022-home-subjects-navigation FR-008)", () => {
-    renderAt("/subjects/mathematics");
+    renderAt("/mathematics");
     expect(screen.getByText("home page")).toBeInTheDocument();
   });
 
   it("redirects to home for a truly unknown subject id, even with an active child (FR-009)", () => {
     createChildProfile(window.localStorage, "Alex");
-    renderAt("/subjects/not-a-real-subject");
+    renderAt("/not-a-real-subject");
     expect(screen.getByText("home page")).toBeInTheDocument();
   });
 
   it("opens on the Syllabus tab by default for a known subject with an active child (025-subject-syllabus-pages amendment 2, FR-008a)", () => {
     createChildProfile(window.localStorage, "Alex");
-    renderAt("/subjects/mathematics");
+    renderAt("/mathematics");
     expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
     expect(screen.getByRole("button", { name: "Activity" })).not.toHaveClass("active");
     expect(screen.queryByText("Activities for this subject are coming soon.")).not.toBeInTheDocument();
@@ -110,7 +110,7 @@ describe("SubjectPracticePage", () => {
   it("shows the grade-scoped activity buttons after switching to the Activity tab (someimprovements.md #7)", async () => {
     createChildProfile(window.localStorage, "Alex");
     const user = userEvent.setup();
-    renderAt("/subjects/mathematics");
+    renderAt("/mathematics");
     await user.click(screen.getByRole("button", { name: "Activity" }));
     // A new child with no school grade opens at the lowest available grade ("P") — Shape
     // Recognition is a "P"-tier baseline module, so its button is visible immediately.
@@ -120,14 +120,14 @@ describe("SubjectPracticePage", () => {
   describe("non-Mathematics reference subject pages (025-subject-syllabus-pages)", () => {
     it("no longer redirects to home for a reference-only subject id (FR-001)", () => {
       createChildProfile(window.localStorage, "Alex");
-      renderAt("/subjects/science");
+      renderAt("/science");
       expect(screen.queryByText("home page")).not.toBeInTheDocument();
     });
 
     it("shows a 'coming soon' placeholder on the Activity tab instead of the grade/activity picker (FR-009)", async () => {
       createChildProfile(window.localStorage, "Alex");
       const user = userEvent.setup();
-      renderAt("/subjects/science");
+      renderAt("/science");
       await user.click(screen.getByRole("button", { name: "Activity" }));
       expect(screen.getByText("Activities for this subject are coming soon.")).toBeInTheDocument();
     });
@@ -135,7 +135,7 @@ describe("SubjectPracticePage", () => {
     it("Mathematics's Activity tab is unchanged in kind (still renders real activity buttons)", async () => {
       createChildProfile(window.localStorage, "Alex");
       const user = userEvent.setup();
-      renderAt("/subjects/mathematics");
+      renderAt("/mathematics");
       await user.click(screen.getByRole("button", { name: "Activity" }));
       expect(
         screen.queryByText("Activities for this subject are coming soon."),
@@ -145,7 +145,7 @@ describe("SubjectPracticePage", () => {
 
     it("the Syllabus tab lists every item skillsFrameworkSkillsByDomain defines for the shown grade, with matching text and count (SC-002)", () => {
       createChildProfile(window.localStorage, "Alex");
-      renderAt("/subjects/science");
+      renderAt("/science");
 
       const expectedSkills = skillsFrameworkSkillsByDomain["science"]?.P ?? [];
       expect(expectedSkills.length).toBeGreaterThan(0);
@@ -158,7 +158,7 @@ describe("SubjectPracticePage", () => {
     it("previous/next grade navigation works across available tiers and is disabled at both ends", async () => {
       createChildProfile(window.localStorage, "Alex");
       const user = userEvent.setup();
-      renderAt("/subjects/science");
+      renderAt("/science");
 
       // Science's lowest defined tier is "P" (Pre-school baseline) - previous should be disabled.
       expect(screen.getByRole("button", { name: /Previous grade/ })).toBeDisabled();
@@ -172,7 +172,7 @@ describe("SubjectPracticePage", () => {
     it("keeps the same grade when switching between the Syllabus and Activity tabs", async () => {
       createChildProfile(window.localStorage, "Alex");
       const user = userEvent.setup();
-      renderAt("/subjects/mathematics");
+      renderAt("/mathematics");
 
       // Starts at "P" (no school grade set) — advance to Grade 1 from the shared grade nav.
       await user.click(screen.getByRole("button", { name: /Next grade/ }));
@@ -191,7 +191,7 @@ describe("SubjectPracticePage", () => {
       const child = createChildProfile(window.localStorage, "Alex");
       setChildGrade(window.localStorage, child.id, 1);
       const user = userEvent.setup();
-      renderAt("/subjects/mathematics");
+      renderAt("/mathematics");
 
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
 
@@ -203,7 +203,7 @@ describe("SubjectPracticePage", () => {
     it("opens the syllabus at the lowest available grade when schoolGrade is null (Edge Cases, FR-003)", async () => {
       createChildProfile(window.localStorage, "Alex");
       const user = userEvent.setup();
-      renderAt("/subjects/mathematics");
+      renderAt("/mathematics");
 
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
 
@@ -219,7 +219,7 @@ describe("SubjectPracticePage", () => {
       const child = createChildProfile(window.localStorage, "Alex");
       setChildGrade(window.localStorage, child.id, 1);
       const user = userEvent.setup();
-      renderAt("/subjects/mathematics");
+      renderAt("/mathematics");
 
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
       expect(
@@ -245,7 +245,7 @@ describe("SubjectPracticePage", () => {
       const child = createChildProfile(window.localStorage, "Alex");
       setChildGrade(window.localStorage, child.id, 1);
       const user = userEvent.setup();
-      renderAt("/subjects/mathematics");
+      renderAt("/mathematics");
 
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
       await user.click(screen.getByRole("button", { name: /Previous grade/ })); // -> "P" tier
@@ -262,7 +262,7 @@ describe("SubjectPracticePage", () => {
       const child = createChildProfile(window.localStorage, "Alex");
       setChildGrade(window.localStorage, child.id, 1);
       const user = userEvent.setup();
-      renderAt("/subjects/mathematics");
+      renderAt("/mathematics");
 
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
       expect(
@@ -331,7 +331,7 @@ describe("SubjectPracticePage", () => {
       createChildProfile(window.localStorage, "Alex");
       // math.geometry.baseline-shapes ("Names circle, square, triangle, rectangle.") is a P-tier
       // row — its URL slug is its competency id's last segment, "baseline-shapes".
-      renderAtDeepLink("/en/subjects/mathematics/baseline-shapes.html");
+      renderAtDeepLink("/en/mathematics/baseline-shapes.html");
 
       expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
       const row = screen
@@ -342,14 +342,14 @@ describe("SubjectPracticePage", () => {
 
     it("falls back to the default grade for an unrecognized item slug, without crashing", () => {
       createChildProfile(window.localStorage, "Alex");
-      renderAtDeepLink("/en/subjects/mathematics/not-a-real-slug.html");
+      renderAtDeepLink("/en/mathematics/not-a-real-slug.html");
 
       expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
     });
 
     it("opens the Activity tab and highlights the matching activity for an activity deep link", () => {
       createChildProfile(window.localStorage, "Alex");
-      renderAtDeepLink("/en/subjects/mathematics/activities/baseline-shape-recognition.html");
+      renderAtDeepLink("/en/mathematics/activities/baseline-shape-recognition.html");
 
       expect(screen.getByRole("button", { name: "Activity" })).toHaveClass("active");
       const button = screen.getByRole("button", { name: /Shape Recognition/ });
@@ -357,7 +357,7 @@ describe("SubjectPracticePage", () => {
     });
 
     it("still redirects home for a deep link with no active child", () => {
-      renderAtDeepLink("/en/subjects/mathematics/baseline-shapes.html");
+      renderAtDeepLink("/en/mathematics/baseline-shapes.html");
       expect(screen.getByText("home page")).toBeInTheDocument();
     });
   });
@@ -371,7 +371,7 @@ describe("SubjectPracticePage", () => {
       createChildProfile(window.localStorage, "Alex");
       // math.geometry.baseline-shapes is a P-tier row; the grade-scoped URL states that grade
       // directly rather than relying on a same-slug search across every grade.
-      renderAtDeepLink("/en/subjects/mathematics/P/syllabus/baseline-shapes.html");
+      renderAtDeepLink("/en/mathematics/P/syllabus/baseline-shapes.html");
 
       expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
       const row = screen
@@ -382,7 +382,7 @@ describe("SubjectPracticePage", () => {
 
     it("(a) opens the Activity tab at the URL's own :grade param for the new grade-scoped activity route", () => {
       createChildProfile(window.localStorage, "Alex");
-      renderAtDeepLink("/en/subjects/mathematics/P/activity/baseline-shape-recognition.html");
+      renderAtDeepLink("/en/mathematics/P/activity/baseline-shape-recognition.html");
 
       expect(screen.getByRole("button", { name: "Activity" })).toHaveClass("active");
       const button = screen.getByRole("button", { name: /Shape Recognition/ });
@@ -394,7 +394,7 @@ describe("SubjectPracticePage", () => {
       // math.addition.mental ("Adds and subtracts within 20.") is a G1-tier row — a new child
       // with no school grade would otherwise default to "P"; the grade-scoped URL overrides that
       // default via the param alone, its slug being the competency id's last segment, "mental".
-      renderAtDeepLink("/en/subjects/mathematics/G1/syllabus/mental.html");
+      renderAtDeepLink("/en/mathematics/G1/syllabus/mental.html");
 
       expect(
         screen.queryByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" }),
@@ -403,7 +403,7 @@ describe("SubjectPracticePage", () => {
 
     it("(b) the old flat route still renders correctly via the existing grade-inference fallback (regression guard)", () => {
       createChildProfile(window.localStorage, "Alex");
-      renderAtDeepLink("/en/subjects/mathematics/baseline-shapes.html");
+      renderAtDeepLink("/en/mathematics/baseline-shapes.html");
 
       expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
       const row = screen
@@ -414,7 +414,7 @@ describe("SubjectPracticePage", () => {
 
     it("falls back to the default grade for a grade-scoped route with an unrecognized :grade value, without crashing", () => {
       createChildProfile(window.localStorage, "Alex");
-      renderAtDeepLink("/en/subjects/mathematics/not-a-real-grade/syllabus/baseline-shapes.html");
+      renderAtDeepLink("/en/mathematics/not-a-real-grade/syllabus/baseline-shapes.html");
 
       expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
     });
@@ -422,12 +422,12 @@ describe("SubjectPracticePage", () => {
 
   // someimprovements.md (#8b): clickable titles linking to each item's own deep-link page.
   describe("clickable titles (someimprovements.md #8b)", () => {
-    it("links a syllabus row's title to its own /subjects/:id/:slug.html page", () => {
+    it("links a syllabus row's title to its own /:id/:slug.html page", () => {
       createChildProfile(window.localStorage, "Alex");
       renderAtLang("en", "mathematics");
 
       const link = screen.getByRole("link", { name: /Names circle, square, triangle, rectangle\./ });
-      expect(link).toHaveAttribute("href", "/en/subjects/mathematics/baseline-shapes.html");
+      expect(link).toHaveAttribute("href", "/en/mathematics/baseline-shapes.html");
     });
 
     it("gives each Activity-tab tile a corner link to its own /activities/:key.html page", async () => {
@@ -439,7 +439,7 @@ describe("SubjectPracticePage", () => {
       const link = screen.getByRole("link", { name: /Shape Recognition/ });
       expect(link).toHaveAttribute(
         "href",
-        "/en/subjects/mathematics/activities/baseline-shape-recognition.html",
+        "/en/mathematics/activities/baseline-shape-recognition.html",
       );
       // The tile itself is a separate element that still starts a session on click (#11) — the
       // link doesn't replace or wrap it.

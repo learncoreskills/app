@@ -5,6 +5,7 @@ import { subjectLabelFor } from "../domain/curriculum/subjectSyllabus.js";
 import { useSubjectsIndex } from "../hooks/useSubjectsIndex.js";
 import type { PlainStringKey } from "../i18n/strings.js";
 import { useTranslation } from "../i18n/useTranslation.js";
+import { AdSquareCard } from "./AdSquareCard.js";
 
 /** Presentational emoji per framework domain (decorative, aria-hidden). */
 const DOMAIN_ICONS: Record<string, string> = {
@@ -124,7 +125,7 @@ export function SubjectsList() {
                 <MathIllustration />
                 <div className="subject-card-body">
                   <h3 className="subject-card-title">
-                    <Link to={`/${lang}/subjects/${mathDomain.domainKey}`} className="subject-card-link">
+                    <Link to={`/${lang}/${mathDomain.domainKey}`} className="subject-card-link">
                       {subjectLabelFor(mathDomain.domainKey, lang)}
                     </Link>
                   </h3>
@@ -141,6 +142,7 @@ export function SubjectsList() {
           )}
         </div>
       )}
+      <AdSquareCard />
       <div className="card">
         <h2 className="card-title">
           <span aria-hidden="true">⏳</span>
@@ -154,7 +156,7 @@ export function SubjectsList() {
                 {DOMAIN_ICONS[domain.domainKey] ?? "📖"}
               </span>
               <Link
-                to={`/${lang}/subjects/${domain.domainKey}`}
+                to={`/${lang}/${domain.domainKey}`}
                 className="subject-tile-link disabled-subject"
               >
                 {subjectLabelFor(domain.domainKey, lang)}

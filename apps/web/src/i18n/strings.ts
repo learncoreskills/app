@@ -54,6 +54,9 @@ export type PlainStringKey =
   | "blogIndex.heading"
   | "blogIndex.intro"
   | "subjectPage.comingSoon"
+  // NotFoundPage (047-flatten-subject-urls)
+  | "notFoundPage.heading"
+  | "notFoundPage.message"
   // Storage-unavailable notice
   | "storageUnavailable.notice"
   // PracticeSession
@@ -78,6 +81,9 @@ export type PlainStringKey =
   | "subjectPage.filterPassed"
   | "subjectPage.filterNotYet"
   | "subjectPage.noResults"
+  // AdSquareCard
+  | "adCard.label"
+  | "adCard.devPlaceholder"
   // SubjectsList
   | "subjectsList.heading"
   | "subjectsList.comingSoonHeading"
@@ -149,6 +155,8 @@ export type PlainStringKey =
   | "languageFlagControl.english"
   | "languageFlagControl.french"
   // parent/ParentArea
+  | "parentArea.heading"
+  | "parentArea.intro"
   | "parentArea.noActiveChild"
   | "parentArea.createProfileFirstLink"
   | "parentArea.importBelowSuffix"
@@ -269,6 +277,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "subjectPage.filterNotYet": "Not yet",
     "subjectPage.noResults": "No matches — try a different search or filter.",
 
+    "adCard.label": "Advertisement",
+    "adCard.devPlaceholder": "Ad preview (square, 200×200) — shown here instead of a live ad while running locally",
+
     "subjectsList.heading": "Subjects",
     "subjectsList.comingSoonHeading": "Coming Soon",
     "subjectsList.comingSoonMessage":
@@ -373,6 +384,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "languageFlagControl.english": "English",
     "languageFlagControl.french": "French",
 
+    "parentArea.heading": "Parent Area",
+    "parentArea.intro": "Track your child's progress and manage their profile.",
     "parentArea.noActiveChild": "No active child profile yet.",
     "parentArea.createProfileFirstLink": "Create a child profile first",
     "parentArea.importBelowSuffix": ", or import a previously exported child below.",
@@ -460,6 +473,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "blogPostPage.backToBlog": "Back to blog",
 
     "markdownContent.displayError": "This document couldn't be displayed.",
+
+    "notFoundPage.heading": "Page not found",
+    "notFoundPage.message": "The page you're looking for doesn't exist or may have moved.",
   },
   fr: {
     "nav.home": "Accueil",
@@ -507,6 +523,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "subjectPage.filterPassed": "Réussis",
     "subjectPage.filterNotYet": "Pas encore",
     "subjectPage.noResults": "Aucun résultat — essayez une autre recherche ou un autre filtre.",
+
+    "adCard.label": "Publicité",
+    "adCard.devPlaceholder": "Aperçu de la publicité (carré, 200×200) — affiché ici au lieu d'une vraie publicité en local",
 
     "subjectsList.heading": "Matières",
     "subjectsList.comingSoonHeading": "Bientôt disponible",
@@ -592,8 +611,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
 
     "switchLanguageCard.heading": "Changer de langue",
 
-    "syllabusView.previousGrade": "Niveau précédent",
-    "syllabusView.nextGrade": "Niveau suivant",
+    "syllabusView.previousGrade": "Précédent",
+    "syllabusView.nextGrade": "Suivant",
     "syllabusView.emptyState": "Aucune compétence définie pour ce niveau pour le moment.",
     "syllabusView.comingSoon": "Bientôt disponible",
     "syllabusView.random": "Aléatoire",
@@ -614,6 +633,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "languageFlagControl.english": "Anglais",
     "languageFlagControl.french": "Français",
 
+    "parentArea.heading": "Espace parent",
+    "parentArea.intro": "Suivez les progrès de votre enfant et gérez son profil.",
     "parentArea.noActiveChild": "Aucun profil d'enfant actif pour le moment.",
     "parentArea.createProfileFirstLink": "Créez d'abord un profil d'enfant",
     "parentArea.importBelowSuffix": ", ou importez ci-dessous un enfant précédemment exporté.",
@@ -703,5 +724,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "blogPostPage.backToBlog": "Retour au blog",
 
     "markdownContent.displayError": "Ce document n'a pas pu être affiché.",
+
+    "notFoundPage.heading": "Page introuvable",
+    "notFoundPage.message": "La page que vous cherchez n'existe pas ou a peut-être été déplacée.",
   },
 };

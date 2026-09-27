@@ -17,16 +17,38 @@ import type { PageMetadata, RouteDescriptor } from "../src/seo/types.js";
 
 const SITE_ORIGIN = "https://learncoreskills.com";
 
+/** 047-flatten-subject-urls (FR-009, research.md Decision 2): these top-level segments always
+ *  out-rank `/:lang/:subjectId` in react-router's route scoring, so a subject registered under one
+ *  of these ids would be silently unreachable at its own overview page. Checked at build time,
+ *  where the subject registry is already enumerated to generate static pages, rather than at
+ *  runtime. */
+const RESERVED_SUBJECT_IDS = new Set(["docs", "blog", "parent"]);
+
+/** Throws if any subject route's id collides with a reserved top-level segment (see
+ *  `RESERVED_SUBJECT_IDS`). */
+export function assertNoReservedSubjectIds(routes: RouteDescriptor[]): void {
+  const subjectIds = new Set(
+    routes.filter((r) => r.kind === "subject" && r.sourceId !== null).map((r) => r.sourceId as string),
+  );
+  for (const id of subjectIds) {
+    if (RESERVED_SUBJECT_IDS.has(id)) {
+      throw new Error(
+        `prerender: subject id "${id}" collides with a reserved top-level route segment (${[...RESERVED_SUBJECT_IDS].join(", ")}) — rename the subject.`,
+      );
+    }
+  }
+}
+
 function writeFile(path: string, content: string): void {
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, content, "utf-8");
 }
 
-/** `/subjects/mathematics` -> `<distDir>/en/subjects/mathematics/index.html`; `/` ->
- *  `<distDir>/en/index.html`; a path already ending in `.html` (someimprovements.md #8's
- *  per-syllabus-entry/per-activity URLs, e.g. `/subjects/mathematics/count-to-1000.html`) is
- *  written at that exact filename instead of nested under its own `index.html` — it's already a
- *  concrete file path, not a directory to serve one from. */
+/** `/mathematics` -> `<distDir>/en/mathematics/index.html`; `/` -> `<distDir>/en/index.html`; a
+ *  path already ending in `.html` (someimprovements.md #8's per-syllabus-entry/per-activity URLs,
+ *  e.g. `/mathematics/count-to-1000.html`) is written at that exact filename instead of nested
+ *  under its own `index.html` — it's already a concrete file path, not a directory to serve one
+ *  from. */
 function outputPathFor(distDir: string, lang: string, path: string): string {
   if (path.endsWith(".html")) {
     return join(distDir, lang, path);
@@ -150,6 +172,7 @@ export async function runPrerender(distDir: string): Promise<void> {
   await ensureMathExercisesLoadedForPrerender(SITE_ORIGIN);
 
   const routes = allRoutes();
+  assertNoReservedSubjectIds(routes);
   const canonicalRoutes = routes.filter(
     (r): r is RouteDescriptor & { kind: Exclude<RouteDescriptor["kind"], "legacyRedirect"> } =>
       r.kind !== "legacyRedirect",

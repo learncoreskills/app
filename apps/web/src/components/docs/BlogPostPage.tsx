@@ -19,7 +19,7 @@ export function BlogPostPage() {
 
   if (blogState.status === "unavailable") {
     return (
-      <div>
+      <div className="card">
         <p role="alert">{t("blogPostPage.unavailable")}</p>
         <Link to={`/${lang}/blog`}>{t("blogPostPage.backToBlog")}</Link>
       </div>
@@ -28,7 +28,7 @@ export function BlogPostPage() {
 
   if (blogState.status === "loaded" && post === undefined) {
     return (
-      <div>
+      <div className="card">
         <p>{t("blogPostPage.notFound")}</p>
         <Link to={`/${lang}/blog`}>{t("blogPostPage.backToBlog")}</Link>
       </div>
@@ -44,7 +44,7 @@ export function BlogPostPage() {
 
   if (contentState.status === "unavailable") {
     return (
-      <div>
+      <div className="card">
         <p role="alert">{t("blogPostPage.unavailable")}</p>
         <Link to={`/${lang}/blog`}>{t("blogPostPage.backToBlog")}</Link>
       </div>
@@ -52,7 +52,7 @@ export function BlogPostPage() {
   }
 
   return (
-    <div>
+    <div className="card">
       <p className="docs-entry-meta">{post.date}</p>
       <MarkdownContent content={contentState.status === "loaded" ? contentState.content : ""} />
     </div>

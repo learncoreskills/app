@@ -10,6 +10,7 @@ import { DocPage } from "./components/docs/DocPage.js";
 import { DocsIndex } from "./components/docs/DocsIndex.js";
 import { DocsLayout } from "./components/docs/DocsLayout.js";
 import { HomeIntro } from "./components/HomeIntro.js";
+import { NotFoundPage } from "./components/NotFoundPage.js";
 import { AppNav } from "./components/nav/AppNav.js";
 import { useLanguagePreference } from "./components/nav/useLanguagePreference.js";
 import { ParentArea } from "./components/parent/ParentArea.js";
@@ -93,7 +94,7 @@ function LanguageRoutes() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
-      <Route path="/subjects/:subjectId" element={<SubjectPracticePage />} />
+      <Route path="/:subjectId" element={<SubjectPracticePage />} />
       {/* someimprovements.md (#8): deep links into the same subject page, opened to a specific
        *  syllabus row or activity — SubjectPracticePage reads the extra param via useParams and
        *  picks the matching tab/grade/row itself; no separate page template.
@@ -103,15 +104,15 @@ function LanguageRoutes() {
        *  URL; an in-app client-side navigation to an old link is handled entirely by react-router
        *  and never touches that static file, so the old routes must keep resolving here too. */}
       <Route
-        path="/subjects/:subjectId/:grade/syllabus/:itemSlug.html"
+        path="/:subjectId/:grade/syllabus/:itemSlug.html"
         element={<SubjectPracticePage />}
       />
       <Route
-        path="/subjects/:subjectId/:grade/activity/:activitySlug.html"
+        path="/:subjectId/:grade/activity/:activitySlug.html"
         element={<SubjectPracticePage />}
       />
-      <Route path="/subjects/:subjectId/activities/:activitySlug.html" element={<SubjectPracticePage />} />
-      <Route path="/subjects/:subjectId/:itemSlug.html" element={<SubjectPracticePage />} />
+      <Route path="/:subjectId/activities/:activitySlug.html" element={<SubjectPracticePage />} />
+      <Route path="/:subjectId/:itemSlug.html" element={<SubjectPracticePage />} />
       <Route
         path="/docs"
         element={
@@ -145,6 +146,11 @@ function LanguageRoutes() {
         }
       />
       <Route path="/parent" element={<ParentArea />} />
+      {/* 047-flatten-subject-urls (FR-006, research.md Decision 3): any unmatched path under
+       *  `/:lang` — including the removed `/subjects/...` shape — 404s cleanly here instead of
+       *  rendering blank, while staying inside the language chrome (AppNav keeps showing, the
+       *  `:lang` segment stays in the address bar). */}
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }
@@ -174,12 +180,14 @@ function AppShell() {
       <Routes>
         <Route path="/:lang/*" element={<LanguageRoutes />} />
         <Route path="/" element={<Navigate to={`/${lang}/`} replace />} />
-        <Route path="/subjects/:subjectId" element={<BareRedirect prefix="/subjects" />} />
         <Route path="/docs" element={<Navigate to={`/${lang}/docs`} replace />} />
         <Route path="/docs/:id" element={<BareRedirect prefix="/docs" />} />
         <Route path="/blog" element={<Navigate to={`/${lang}/blog`} replace />} />
         <Route path="/blog/:id" element={<BareRedirect prefix="/blog" />} />
         <Route path="/parent" element={<Navigate to={`/${lang}/parent`} replace />} />
+        {/* 047-flatten-subject-urls (FR-006, research.md Decision 3): a bare unmatched path with
+         *  no recognizable `:lang` segment gets the same 404 treatment rather than staying blank. */}
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   );

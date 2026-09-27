@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 
+import { AdSquareCard } from "../AdSquareCard.js";
 import { documentationEntries } from "../../content/index.js";
 import { useNarrativeDocsIndex } from "../../hooks/useNarrativeDocsIndex.js";
 import type { DocStatus, DocumentationEntry } from "../../content/types.js";
@@ -39,32 +40,37 @@ export function DocsIndex() {
 
   return (
     <div>
-      <h1>{t("docsIndex.heading")}</h1>
-      <p>{t("docsIndex.intro")}</p>
-      {docsState.status === "unavailable" && <p role="alert">{t("docsIndex.unavailable")}</p>}
-      {categories.map((category) => {
-        const categoryEntries = documentationEntries.filter((e) => e.category === category);
-        if (categoryEntries.length === 0) {
-          return null;
-        }
-        return (
-          <div key={category}>
-            <h2 className="docs-category-heading">{t(CATEGORY_LABEL_KEYS[category])}</h2>
-            <ul className="docs-entry-list">
-              {categoryEntries.map((entry) => (
-                <li key={entry.id}>
-                  <Link to={`/${lang}/docs/${entry.id}`}>{entry.title}</Link>
-                  {entry.status !== undefined && (
-                    <div className="docs-entry-meta">
-                      <StatusBadge status={entry.status} />
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        );
-      })}
+      <div className="card">
+        <h1>{t("docsIndex.heading")}</h1>
+        <p>{t("docsIndex.intro")}</p>
+      </div>
+      <AdSquareCard />
+      <div className="card">
+        {docsState.status === "unavailable" && <p role="alert">{t("docsIndex.unavailable")}</p>}
+        {categories.map((category) => {
+          const categoryEntries = documentationEntries.filter((e) => e.category === category);
+          if (categoryEntries.length === 0) {
+            return null;
+          }
+          return (
+            <div key={category}>
+              <h2 className="docs-category-heading">{t(CATEGORY_LABEL_KEYS[category])}</h2>
+              <ul className="docs-entry-list">
+                {categoryEntries.map((entry) => (
+                  <li key={entry.id}>
+                    <Link to={`/${lang}/docs/${entry.id}`}>{entry.title}</Link>
+                    {entry.status !== undefined && (
+                      <div className="docs-entry-meta">
+                        <StatusBadge status={entry.status} />
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

@@ -50,14 +50,6 @@ function useCurrentPage(): {
   const home = t("nav.home");
 
   if (path === "/") return { home, current: null, skin: "playful" };
-  if (path.startsWith("/subjects/")) {
-    const subjectId = path.split("/")[2] ?? "";
-    return {
-      home,
-      current: { label: subjectLabelFor(subjectId, lang), path: `/subjects/${subjectId}` },
-      skin: "playful",
-    };
-  }
   if (path.startsWith("/docs")) {
     return { home, current: { label: t("nav.documentation"), path: "/docs" }, skin: "professional" };
   }
@@ -66,6 +58,14 @@ function useCurrentPage(): {
   }
   if (path === "/parent") {
     return { home, current: { label: t("nav.parentArea"), path: "/parent" }, skin: "professional" };
+  }
+  const subjectId = path.split("/")[1];
+  if (subjectId) {
+    return {
+      home,
+      current: { label: subjectLabelFor(subjectId, lang), path: `/${subjectId}` },
+      skin: "playful",
+    };
   }
   return { home, current: null, skin: "playful" };
 }
@@ -171,16 +171,16 @@ export function AppNav() {
           <div className="app-nav-menu-panel">
             <div className="app-nav-links">
               <Link to={`/${lang}/`} className="app-nav-link" onClick={() => setMenuOpen(false)}>
-                {t("nav.home")}
+                <span aria-hidden="true">🏠</span> {t("nav.home")}
               </Link>
               <Link to={`/${lang}/docs`} className="app-nav-link" onClick={() => setMenuOpen(false)}>
-                {t("nav.documentation")}
+                <span aria-hidden="true">📖</span> {t("nav.documentation")}
               </Link>
               <Link to={`/${lang}/blog`} className="app-nav-link" onClick={() => setMenuOpen(false)}>
-                {t("nav.blog")}
+                <span aria-hidden="true">📰</span> {t("nav.blog")}
               </Link>
               <Link to={`/${lang}/parent`} className="app-nav-link" onClick={() => setMenuOpen(false)}>
-                {t("nav.parentArea")}
+                <span aria-hidden="true">👪</span> {t("nav.parentArea")}
               </Link>
             </div>
           </div>

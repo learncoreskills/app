@@ -48,22 +48,21 @@ function subjectRoutes(): RouteDescriptor[] {
     .map((d) => d.domainKey)
     .filter((id) => !trackedIds.includes(id));
   const allIds = [...trackedIds, ...referenceIds];
-  return allIds.flatMap((id) => pair(`/subjects/${id}`, "subject", id));
+  return allIds.flatMap((id) => pair(`/${id}`, "subject", id));
 }
 
 /**
- * someimprovements.md (#8): one crawlable `/subjects/:id/:grade/syllabus/:slug.html` per syllabus
- * row, every subject and grade — sourced from `skillsFrameworkSkillsByDomain`, the same static
+ * someimprovements.md (#8): one crawlable `/:id/:grade/syllabus/:slug.html` per syllabus row,
+ * every subject and grade — sourced from `skillsFrameworkSkillsByDomain`, the same static
  * reference list every subject's Syllabus tab already renders from (025-subject-syllabus-pages),
  * including Mathematics: every Mathematics row (tracked or reference) corresponds 1:1 to one
  * bullet there (parity amendment, FR-004/SC-002), so this needs no live subject-math data — unlike
  * activities, a syllabus row's existence, label and slug never depend on which competencies are
  * actually tracked, only on which framework bullet it renders.
- * 041-syllabus-grade-url-structure: the path now carries an explicit grade segment (previously
- * grade-less — the same slug/label could be reachable at only one flat URL regardless of tier);
- * each new canonical descriptor is paired with a `legacyRedirect` descriptor at the old flat path
- * (`legacySyllabusRedirects`) so previously-published links keep resolving (research.md
- * Decision 1/3).
+ * 041-syllabus-grade-url-structure: the path carries an explicit grade segment (previously
+ * grade-less). 047-flatten-subject-urls: the old grade-less flat path is no longer given a
+ * `legacyRedirect` descriptor — it contained the now-removed `subjects` segment, and per FR-006
+ * any URL containing that segment must 404, not redirect (research.md Decision 4).
  */
 function syllabusEntryRoutes(): RouteDescriptor[] {
   const trackedIds = allSubjects.map((s) => s.id);
@@ -79,31 +78,11 @@ function syllabusEntryRoutes(): RouteDescriptor[] {
       const takenSlugs = new Set<string>();
       return labels.flatMap((label) => {
         const slug = uniqueSlugFor(label, takenSlugs);
-        const newPath = `/subjects/${subjectId}/${tier}/syllabus/${slug}.html`;
-        const oldPath = `/subjects/${subjectId}/${slug}.html`;
-        return [
-          ...syllabusItemPair(newPath, "syllabusEntry", subjectId, label, tier),
-          ...legacySyllabusOrActivityRedirects(oldPath, newPath),
-        ];
+        const newPath = `/${subjectId}/${tier}/syllabus/${slug}.html`;
+        return syllabusItemPair(newPath, "syllabusEntry", subjectId, label, tier);
       });
     });
   });
-}
-
-/** One `legacyRedirect`-kind descriptor per language pointing the OLD flat syllabus/activity path
- *  at its new grade-scoped replacement (research.md Decision 1/3, data-model.md `redirectTo`).
- *  Unlike `legacyRedirectRoutes` below (bare-path -> `/en`-prefixed same path), these two paths
- *  differ in shape entirely, so the target must be precomputed and stored per descriptor rather
- *  than derived by the generic bare-language redirect logic. Mirrors `pair`'s per-language
- *  fan-out. */
-function legacySyllabusOrActivityRedirects(oldPath: string, newPath: string): RouteDescriptor[] {
-  return LANGUAGES.map((lang) => ({
-    path: oldPath,
-    lang,
-    kind: "legacyRedirect",
-    sourceId: oldPath,
-    redirectTo: `/${lang}${newPath}`,
-  }));
 }
 
 /** `Competency.targetGrade` ("P" | 1-5) to this codebase's `SkillsFrameworkTier` URL vocabulary —
@@ -115,10 +94,10 @@ function tierForTargetGrade(targetGrade: Competency["targetGrade"]): SkillsFrame
 
 /**
  * someimprovements.md (#8) / 041-syllabus-grade-url-structure: one crawlable
- * `/subjects/mathematics/:grade/activity/:slug.html` per real Mathematics exercise (the only
- * subject with any today) per grade it applies at — sourced from `prerenderMathExercises`
- * (populated only during prerender; see content/prerenderMathExercises.ts), deduped by
- * `key`+`grade` since the same exercise can back more than one syllabus row/grade.
+ * `/mathematics/:grade/activity/:slug.html` per real Mathematics exercise (the only subject with
+ * any today) per grade it applies at — sourced from `prerenderMathExercises` (populated only
+ * during prerender; see content/prerenderMathExercises.ts), deduped by `key`+`grade` since the
+ * same exercise can back more than one syllabus row/grade.
  * `ExerciseDefinition` carries no direct "applicable grades" field, but each of its `competencies`
  * already carries a `targetGrade` (the grade that competency's syllabus row lives at) — the same
  * source `syllabus.ts`'s `activitiesForRow` uses to link an exercise to a syllabus row, and the
@@ -126,6 +105,8 @@ function tierForTargetGrade(targetGrade: Competency["targetGrade"]): SkillsFrame
  * feature makes that existing "which grades is this exercise applicable at" concern a build-time
  * one too: the exercise's applicable grades are the distinct `targetGrade`s across its
  * `competencies`, not a runtime-only concern as before.
+ * 047-flatten-subject-urls: the old grade-less flat activity path is no longer given a
+ * `legacyRedirect` descriptor, for the same reason as `syllabusEntryRoutes` above.
  */
 function activityRoutes(): RouteDescriptor[] {
   const seenKeys = new Set<string>();
@@ -136,24 +117,15 @@ function activityRoutes(): RouteDescriptor[] {
     const tiers = [...new Set(exercise.competencies.map((c) => tierForTargetGrade(c.targetGrade)))].sort(
       (a, b) => GRADE_TIERS.indexOf(a) - GRADE_TIERS.indexOf(b),
     );
-    const canonicalRoutes = tiers.flatMap((tier) =>
+    return tiers.flatMap((tier) =>
       syllabusItemPair(
-        `/subjects/mathematics/${tier}/activity/${exercise.key}.html`,
+        `/mathematics/${tier}/activity/${exercise.key}.html`,
         "activity",
         "mathematics",
         exercise.label,
         tier,
       ),
     );
-
-    // Tie-break for the OLD flat URL's single redirect target when an activity is applicable at
-    // more than one grade: the lowest applicable tier (GRADE_TIERS order, "P" first) — the spec
-    // doesn't mandate a specific choice, and "earliest grade a child meets this activity" is the
-    // most natural default landing page (research.md Decision 1/3).
-    const lowestTier = tiers[0];
-    const oldPath = `/subjects/mathematics/activities/${exercise.key}.html`;
-    const newPath = `/subjects/mathematics/${lowestTier}/activity/${exercise.key}.html`;
-    return [...canonicalRoutes, ...legacySyllabusOrActivityRedirects(oldPath, newPath)];
   });
 }
 

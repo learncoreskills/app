@@ -27,7 +27,7 @@ export function DocPage() {
 
   if (entry === undefined && docsState.status === "unavailable") {
     return (
-      <div>
+      <div className="card">
         <p role="alert">{t("docPage.unavailable")}</p>
         <Link to={`/${lang}/docs`}>{t("docPage.backToDocumentation")}</Link>
       </div>
@@ -39,7 +39,7 @@ export function DocPage() {
     // always contains those), so any id still unmatched once the narrative-docs fetch has
     // resolved can only be a genuinely-missing product/architecture id.
     return (
-      <div>
+      <div className="card">
         <p>{t("docPage.notFound")}</p>
         <Link to={`/${lang}/docs`}>{t("docPage.backToDocumentation")}</Link>
       </div>
@@ -55,7 +55,7 @@ export function DocPage() {
 
   if (needsContentFetch && contentState.status === "unavailable") {
     return (
-      <div>
+      <div className="card">
         <p role="alert">{t("docPage.unavailable")}</p>
         <Link to={`/${lang}/docs`}>{t("docPage.backToDocumentation")}</Link>
       </div>
@@ -68,5 +68,9 @@ export function DocPage() {
       : ""
     : entry.content;
 
-  return <MarkdownContent content={content} />;
+  return (
+    <div className="card">
+      <MarkdownContent content={content} />
+    </div>
+  );
 }

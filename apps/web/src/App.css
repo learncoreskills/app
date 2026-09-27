@@ -119,6 +119,48 @@ body {
   gap: 0.5rem;
 }
 
+/* Ad card (between Subjects and Coming Soon on the home page) */
+
+.ad-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ad-card-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.ad-card-placeholder {
+  width: 200px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed rgba(124, 77, 255, 0.35);
+  border-radius: var(--radius-sm);
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(124, 77, 255, 0.05),
+    rgba(124, 77, 255, 0.05) 10px,
+    rgba(124, 77, 255, 0.09) 10px,
+    rgba(124, 77, 255, 0.09) 20px
+  );
+  color: var(--color-ink-soft);
+}
+
+.ad-card-placeholder-size {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
 /* Buttons */
 
 .btn {
@@ -738,7 +780,7 @@ body {
   font-size: 1.35rem;
 }
 
-/* someimprovements.md (#8): the activity a /subjects/:id/activities/:slug.html deep link opened
+/* someimprovements.md (#8): the activity a /:id/activities/:slug.html deep link opened
    this page to. */
 .activity-standalone-button-highlighted {
   outline: 3px solid var(--color-purple);
@@ -948,7 +990,7 @@ body {
   align-self: flex-start;
 }
 
-/* someimprovements.md (#8): the row a /subjects/:id/:slug.html deep link opened this page to. */
+/* someimprovements.md (#8): the row a /:id/:slug.html deep link opened this page to. */
 .syllabus-entry-highlighted {
   border-color: var(--color-purple);
   background: #f2edff;

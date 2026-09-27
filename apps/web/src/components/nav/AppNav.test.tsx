@@ -53,18 +53,18 @@ describe("AppNav current-page indicator", () => {
     expect(screen.getByText("Home", { selector: ".app-nav-current-page" })).toBeInTheDocument();
   });
 
-  it("shows the subject label at /subjects/:id, prefixed with Home | (someimprovements.md #4), with both segments as links", () => {
-    renderAt("/subjects/mathematics");
+  it("shows the subject label at /:id, prefixed with Home | (someimprovements.md #4), with both segments as links", () => {
+    renderAt("/mathematics");
     expect(getBreadcrumb().textContent).toBe("Home | Mathematics");
     expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/en/");
     expect(screen.getByRole("link", { name: "Mathematics" })).toHaveAttribute(
       "href",
-      "/en/subjects/mathematics",
+      "/en/mathematics",
     );
   });
 
   it("shows the fallback skills-framework label for a non-Mathematics subject (025-subject-syllabus-pages)", () => {
-    renderAt("/subjects/science");
+    renderAt("/science");
     expect(getBreadcrumb().textContent).toBe("Home | Science");
   });
 

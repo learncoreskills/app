@@ -62,20 +62,13 @@
   font-weight: 400;
 }
 
+/* Bare layout column, same footprint as App.css's .app-shell — the card look now comes from
+   individual .card sections stacked inside (docs/blog index pages) or a single .card the page
+   component renders itself (DocPage/BlogPostPage's reading pane), not from this wrapper. */
 .docs-main {
   max-width: 720px;
-  margin: 1.5rem auto;
-  padding: 1.5rem 1.5rem 2rem;
-  background: var(--color-card);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-soft);
-  border: 3px solid rgba(124, 77, 255, 0.08);
-}
-
-@media (max-width: 760px) {
-  .docs-main {
-    margin: 1rem 0.75rem;
-  }
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
 }
 
 .docs-badge {

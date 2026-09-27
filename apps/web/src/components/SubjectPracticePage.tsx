@@ -21,6 +21,7 @@ import {
   type SyllabusRow,
 } from "../domain/curriculum/subjectSyllabus.js";
 import { buildMathematicsSyllabusGrade } from "../domain/curriculum/syllabus.js";
+import { AdSquareCard } from "./AdSquareCard.js";
 import { BuildInfo } from "./BuildInfo.js";
 import { PracticeSession } from "./PracticeSession.js";
 import { ListToolbar, type StatusFilter } from "./ListToolbar.js";
@@ -326,7 +327,7 @@ export function SubjectPracticePage() {
                        *  activity's own crawlable page (seo/routes.ts's activityRoutes()) without
                        *  overloading that same click. */}
                       <Link
-                        to={`/${lang}/subjects/mathematics/activities/${activity.key}.html`}
+                        to={`/${lang}/mathematics/activities/${activity.key}.html`}
                         className="activity-standalone-tile-link"
                         aria-label={t("syllabusView.openActivityPageAriaLabel", { label: activity.label })}
                       >
@@ -366,6 +367,8 @@ export function SubjectPracticePage() {
             />
           );
         })()}
+
+        {screen.name === "tabs" && <AdSquareCard />}
 
         {screen.name === "session" && (
           <PracticeSession

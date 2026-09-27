@@ -333,7 +333,7 @@ function renderSubjectAt(path: string) {
     <MemoryRouter initialEntries={[path]}>
       <ProfilesProvider>
         <Routes>
-          <Route path="/:lang/subjects/:subjectId" element={<SubjectPracticePage />} />
+          <Route path="/:lang/:subjectId" element={<SubjectPracticePage />} />
         </Routes>
       </ProfilesProvider>
     </MemoryRouter>,
@@ -399,10 +399,10 @@ describe("existing URLs still resolve after the independent-deployment restructu
   }
 
   it.each(["en", "fr"] as const)(
-    "resolves a subject practice route at /%s/subjects/mathematics",
+    "resolves a subject practice route at /%s/mathematics",
     async (lang) => {
       createChildProfile(window.localStorage, "Alex");
-      renderAppAt(`/${lang}/subjects/mathematics`);
+      renderAppAt(`/${lang}/mathematics`);
 
       await waitFor(() =>
         expect(
@@ -468,31 +468,44 @@ describe("URL-based language routing (027-seo-optimization)", () => {
     createChildProfile(window.localStorage, "Alex");
   });
 
-  it("renders SubjectPracticePage at both /en/subjects/mathematics and /fr/subjects/mathematics", () => {
-    const en = renderSubjectAt("/en/subjects/mathematics");
+  it("renders SubjectPracticePage at both /en/mathematics and /fr/mathematics", () => {
+    const en = renderSubjectAt("/en/mathematics");
     expect(screen.getByRole("button", { name: "Syllabus" })).toBeInTheDocument();
     en.unmount();
 
     // 028-french-localization: the Syllabus tab's chrome text is now genuinely translated
     // ("Programme"), superseding this test's original 027-era assumption that French reused the
     // English tab label verbatim.
-    renderSubjectAt("/fr/subjects/mathematics");
+    renderSubjectAt("/fr/mathematics");
     expect(screen.getByRole("button", { name: "Programme" })).toBeInTheDocument();
   });
 
-  it("renders /fr/subjects/mathematics successfully with its chrome text now in French (028-french-localization; no 404, spec Edge Case)", () => {
-    renderSubjectAt("/fr/subjects/mathematics");
+  it("renders /fr/mathematics successfully with its chrome text now in French (028-french-localization; no 404, spec Edge Case)", () => {
+    renderSubjectAt("/fr/mathematics");
     expect(screen.queryByText(/couldn't be found/i)).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Programme" })).toBeInTheDocument();
   });
 
-  it("redirects a bare legacy path (/subjects/mathematics) to /en/subjects/mathematics, rendering the real page there (FR-012)", async () => {
-    window.history.pushState({}, "", "/subjects/mathematics");
+  // 047-flatten-subject-urls: the bare `/subjects/:subjectId` redirect route this test covered is
+  // deleted by T004 (FR-006 — the old shape must not redirect); replacement not-found coverage is
+  // the it.each below (US3/T023).
+});
+
+describe("old subjects-shaped URLs 404 cleanly (047-flatten-subject-urls US3, FR-006)", () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
+  it.each([
+    ["/en/subjects/mathematics", "Page not found"],
+    ["/en/subjects/mathematics/3/syllabus/some-item.html", "Page not found"],
+    ["/en/subjects/mathematics/activities/some-activity.html", "Page not found"],
+    ["/fr/subjects/mathematics", "Page introuvable"],
+  ] as const)("renders NotFoundPage for %s with no redirect", async (path, heading) => {
+    window.history.pushState({}, "", path);
     render(<App />);
 
-    // <BareRedirect> issues a client-side <Navigate>, landing on the real /en/subjects/mathematics
-    // route — SubjectPracticePage renders there exactly as it would from a direct visit.
-    await waitFor(() => expect(window.location.pathname).toBe("/en/subjects/mathematics"));
-    expect(screen.getByRole("button", { name: "Syllabus" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: heading })).toBeInTheDocument();
+    expect(window.location.pathname).toBe(path);
   });
 });

@@ -26,11 +26,11 @@ describe("SubjectsList", () => {
 
     expect(screen.getAllByRole("link")).toHaveLength(1 + otherDomains.length);
     const link = screen.getByRole("link", { name: subjectLabelFor(mathDomain.domainKey) });
-    expect(link).toHaveAttribute("href", `/en/subjects/${mathDomain.domainKey}`);
+    expect(link).toHaveAttribute("href", `/en/${mathDomain.domainKey}`);
 
     for (const domain of otherDomains) {
       const domainLink = screen.getByRole("link", { name: subjectLabelFor(domain.domainKey) });
-      expect(domainLink).toHaveAttribute("href", `/en/subjects/${domain.domainKey}`);
+      expect(domainLink).toHaveAttribute("href", `/en/${domain.domainKey}`);
       expect(domainLink).toHaveClass("disabled-subject");
     }
   });
