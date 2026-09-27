@@ -6,6 +6,8 @@ import { Link, useLocation } from "react-router-dom";
 
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { subjectLabelFor } from "../../domain/curriculum/subjectSyllabus.js";
+import { exercises } from "../../domain/session/exerciseRegistry.js";
+import { resolveContent } from "../../i18n/contentStrings.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import { AVATAR_COLORS, avatarFor, pickFor } from "../avatar.js";
 import { FlagGB, FlagFR } from "./LanguageFlagControl.js";
@@ -32,16 +34,30 @@ function pathWithoutLangPrefix(pathname: string): string {
   return match ? (match[2] === "" ? "/" : match[2]!) : pathname;
 }
 
+const GRADE_TIERS = new Set(["P", "G1", "G2", "G3", "G4", "G5"]);
+
+/** The activity's display label for a breadcrumb crumb, resolved the same way
+ *  activitiesForRow (subjectSyllabus.ts) resolves it for the activity tiles themselves — falls
+ *  back to the raw key if the exercise registry hasn't loaded yet (029-independent-deployment). */
+function activityLabelFor(key: string, lang: Language): string {
+  const exercise = exercises.find((e) => e.key === key);
+  if (!exercise) return key;
+  return resolveContent(`exercise.${key}.label`, lang, exercise.label);
+}
+
 /** Derives the current-page breadcrumb and visual skin from the route, so every page automatically
  *  stays correct without each page remembering to announce itself (research.md item 2).
  *  someimprovements.md #4: the Home page shows just "Home"; every other page shows
  *  "Home | <Page>" so the label also works as a lightweight breadcrumb back to Home.
  *  someimprovements.md (follow-up to #4): both "Home" and the trailing page segment are real
  *  links (Home -> "/", the segment -> its own section root, e.g. "/docs" or
- *  "/subjects/mathematics") so the whole breadcrumb is clickable, not just decorative text. */
+ *  "/subjects/mathematics") so the whole breadcrumb is clickable, not just decorative text.
+ *  Extends past the subject segment for an activity deep link (grade-scoped
+ *  `/:subjectId/:grade/activity/:slug.html`, or the older flat `/:subjectId/activities/:slug.html`)
+ *  so the trail reads Home | Subject | activity | activity-name instead of stopping at Subject. */
 function useCurrentPage(): {
   home: string;
-  current: { label: string; path: string } | null;
+  crumbs: { label: string; path: string }[];
   skin: "playful" | "professional";
 } {
   const { pathname } = useLocation();
@@ -49,25 +65,36 @@ function useCurrentPage(): {
   const path = pathWithoutLangPrefix(pathname);
   const home = t("nav.home");
 
-  if (path === "/") return { home, current: null, skin: "playful" };
+  if (path === "/") return { home, crumbs: [], skin: "playful" };
   if (path.startsWith("/docs")) {
-    return { home, current: { label: t("nav.documentation"), path: "/docs" }, skin: "professional" };
+    return { home, crumbs: [{ label: t("nav.documentation"), path: "/docs" }], skin: "professional" };
   }
   if (path.startsWith("/blog")) {
-    return { home, current: { label: t("nav.blog"), path: "/blog" }, skin: "professional" };
+    return { home, crumbs: [{ label: t("nav.blog"), path: "/blog" }], skin: "professional" };
   }
   if (path === "/parent") {
-    return { home, current: { label: t("nav.parentArea"), path: "/parent" }, skin: "professional" };
+    return { home, crumbs: [{ label: t("nav.parentArea"), path: "/parent" }], skin: "professional" };
   }
-  const subjectId = path.split("/")[1];
-  if (subjectId) {
-    return {
-      home,
-      current: { label: subjectLabelFor(subjectId, lang), path: `/${subjectId}` },
-      skin: "playful",
-    };
+
+  const segments = path.split("/").filter((segment) => segment.length > 0);
+  const subjectId = segments[0];
+  if (!subjectId) return { home, crumbs: [], skin: "playful" };
+
+  const crumbs = [{ label: subjectLabelFor(subjectId, lang), path: `/${subjectId}` }];
+
+  const isGradeScopedActivity = GRADE_TIERS.has(segments[1] ?? "") && segments[2] === "activity";
+  const activitySlug = isGradeScopedActivity
+    ? segments[3]?.replace(/\.html$/, "")
+    : segments[1] === "activities"
+      ? segments[2]?.replace(/\.html$/, "")
+      : undefined;
+
+  if (activitySlug !== undefined) {
+    crumbs.push({ label: t("subjectPage.activityTab"), path });
+    crumbs.push({ label: activityLabelFor(activitySlug, lang), path });
   }
-  return { home, current: null, skin: "playful" };
+
+  return { home, crumbs, skin: "playful" };
 }
 
 /** 023-persistent-nav-menu: the single shared persistent menu shown on every page, replacing the
@@ -85,7 +112,7 @@ function useCurrentPage(): {
  *  useTranslation — URL-authoritative) instead of the stored language preference, so it can never
  *  disagree with the language the page is actually rendering in. */
 export function AppNav() {
-  const { home, current, skin } = useCurrentPage();
+  const { home, crumbs, skin } = useCurrentPage();
   const { children, activeChildId } = useProfiles();
   const { lang, t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -190,17 +217,21 @@ export function AppNav() {
 
     <div className={`app-nav-breadcrumb-card app-nav-breadcrumb-card--${skin}`}>
         <span className="app-nav-current-page">
-          {current === null ? (
+          {crumbs.length === 0 ? (
             home
           ) : (
             <>
               <Link to={`/${lang}/`} className="app-nav-breadcrumb-home">
                 {home}
               </Link>
-              {" | "}
-              <Link to={`/${lang}${current.path}`} className="app-nav-breadcrumb-current">
-                {current.label}
-              </Link>
+              {crumbs.map((crumb, index) => (
+                <span key={`${crumb.path}-${index}`}>
+                  {" | "}
+                  <Link to={`/${lang}${crumb.path}`} className="app-nav-breadcrumb-current">
+                    {crumb.label}
+                  </Link>
+                </span>
+              ))}
             </>
           )}
         </span>

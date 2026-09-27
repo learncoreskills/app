@@ -138,7 +138,7 @@ describe("allRoutes", () => {
       const expectedLabels = skillsFrameworkSkillsByDomain["mathematics"]?.P ?? [];
       const takenSlugs = new Set<string>();
       const expectedPaths = expectedLabels.map(
-        (label) => `/mathematics/P/syllabus/${uniqueSlugFor(label, takenSlugs)}.html`,
+        (label) => `/mathematics/p/syllabus/${uniqueSlugFor(label, takenSlugs)}.html`,
       );
       for (const path of expectedPaths) {
         expect(routes.some((r) => r.path === path), `expected a route at ${path}`).toBe(true);
@@ -150,7 +150,7 @@ describe("allRoutes", () => {
         (r) => r.kind === "syllabusEntry" && r.lang === "en" && r.path.startsWith("/mathematics/"),
       );
       for (const tier of GRADE_TIERS) {
-        const tierRoutes = routes.filter((r) => r.path.startsWith(`/mathematics/${tier}/syllabus/`));
+        const tierRoutes = routes.filter((r) => r.path.startsWith(`/mathematics/${tier.toLowerCase()}/syllabus/`));
         const expectedCount = skillsFrameworkSkillsByDomain["mathematics"]?.[tier]?.length ?? 0;
         expect(tierRoutes).toHaveLength(expectedCount);
         for (const route of tierRoutes) {
@@ -258,8 +258,8 @@ describe("allRoutes", () => {
       const routes = allRoutes().filter((r) => r.kind === "activity" && r.lang === "en");
 
       expect(routes.map((r) => r.path).sort()).toEqual([
-        "/mathematics/G1/activity/addition.html",
-        "/mathematics/G2/activity/subtraction.html",
+        "/mathematics/g1/activity/addition.html",
+        "/mathematics/g2/activity/subtraction.html",
       ]);
     });
 

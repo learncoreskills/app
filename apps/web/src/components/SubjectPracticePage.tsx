@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 
 import { allCompetencies } from "../domain/curriculum/curriculum.js";
 import { exercises } from "../domain/session/exerciseRegistry.js";
@@ -33,7 +33,7 @@ type Tab = "syllabus" | "activity";
 
 type Screen =
   | { name: "tabs"; tab: Tab; grade: Grade }
-  | { name: "session"; selections: PracticeSessionSelection[]; returnTo: Screen | null };
+  | { name: "session"; selections: PracticeSessionSelection[]; returnTo: Screen | null; returnPath: string };
 
 const GRADE_ORDER: Grade[] = ["P", 1, 2, 3, 4, 5];
 
@@ -131,6 +131,8 @@ export function SubjectPracticePage() {
   const { currentGrade: schoolGrade } = useChildGrade(activeChildId);
   const readMasterySignals = useMasterySignals();
   const { t, lang } = useTranslation();
+  const location = useLocation();
+  const navigate = useNavigate();
 
   // someimprovements.md (#9): `exercises`/`allCompetencies` (curriculum.ts) are empty until the
   // mathematics subject module finishes its async load (029-independent-deployment's
@@ -188,11 +190,19 @@ export function SubjectPracticePage() {
     setScreen((current) => ({ name: "tabs", tab, grade: current.name === "tabs" ? current.grade : defaultGrade() }));
   }
 
+  // Pushes the activity's own grade-scoped URL (seo/routes.ts's activityRoutes() shape) so the
+  // address bar and breadcrumb (AppNav's useCurrentPage) reflect the activity in progress, not just
+  // the subject page it was launched from. Reloading that URL re-lands on the Activity tab (the
+  // info/landing view, same as the tile's own ℹ link) rather than resuming the session, since no
+  // question progress is persisted — returnPath (captured before navigating) is what restores the
+  // exact prior tab/grade on completion.
   function selectActivity(exercise: ExerciseDefinition, grade: Grade): void {
+    navigate(`/${lang}/${subjectId ?? ""}/${GRADE_TIER[grade]}/activity/${exercise.key}.html`);
     setScreen({
       name: "session",
       selections: [{ exerciseKey: exercise.key, grade }],
       returnTo: screen,
+      returnPath: location.pathname,
     });
   }
 
@@ -327,7 +337,7 @@ export function SubjectPracticePage() {
                        *  activity's own crawlable page (seo/routes.ts's activityRoutes()) without
                        *  overloading that same click. */}
                       <Link
-                        to={`/${lang}/mathematics/activities/${activity.key}.html`}
+                        to={`/${lang}/${subjectId ?? ""}/${GRADE_TIER[screen.grade]}/activity/${activity.key}.html`}
                         className="activity-standalone-tile-link"
                         aria-label={t("syllabusView.openActivityPageAriaLabel", { label: activity.label })}
                       >
@@ -375,7 +385,10 @@ export function SubjectPracticePage() {
             key={`${activeChildId}-${screen.selections.map((s) => `${s.exerciseKey}-${s.grade}`).join(",")}`}
             childId={activeChildId}
             selections={screen.selections}
-            onComplete={() => setScreen(screen.returnTo ?? { name: "tabs", tab: "activity", grade: defaultGrade() })}
+            onComplete={() => {
+              navigate(screen.returnPath, { replace: true });
+              setScreen(screen.returnTo ?? { name: "tabs", tab: "activity", grade: defaultGrade() });
+            }}
           />
         )}
       </section>

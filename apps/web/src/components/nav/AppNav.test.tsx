@@ -68,6 +68,16 @@ describe("AppNav current-page indicator", () => {
     expect(getBreadcrumb().textContent).toBe("Home | Science");
   });
 
+  it("extends the trail with 'activity | <name>' for a grade-scoped activity deep link", () => {
+    renderAt("/mathematics/P/activity/baseline-shape-recognition.html");
+    expect(getBreadcrumb().textContent).toBe("Home | Mathematics | Activity | Shape Recognition");
+  });
+
+  it("extends the trail with 'activity | <name>' for the older flat /activities/:key.html link too", () => {
+    renderAt("/mathematics/activities/baseline-shape-recognition.html");
+    expect(getBreadcrumb().textContent).toBe("Home | Mathematics | Activity | Shape Recognition");
+  });
+
   it('shows "Home | Documentation" at /docs and /docs/:id', () => {
     renderAt("/docs");
     expect(getBreadcrumb().textContent).toBe("Home | Documentation");

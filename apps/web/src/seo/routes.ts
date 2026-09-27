@@ -6,7 +6,7 @@ import { prerenderMathExercises } from "../content/prerenderMathExercises.js";
 import { allSubjects } from "../domain/curriculum/curriculum.js";
 import { skillsFrameworkDomains } from "../domain/curriculum/skillsFramework.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
-import { uniqueSlugFor } from "../domain/curriculum/subjectSyllabus.js";
+import { tierUrlSegment, uniqueSlugFor } from "../domain/curriculum/subjectSyllabus.js";
 import type { RouteDescriptor, SyllabusItemRouteDescriptor } from "./types.js";
 
 const LANGUAGES: Language[] = ["en", "fr"];
@@ -78,7 +78,7 @@ function syllabusEntryRoutes(): RouteDescriptor[] {
       const takenSlugs = new Set<string>();
       return labels.flatMap((label) => {
         const slug = uniqueSlugFor(label, takenSlugs);
-        const newPath = `/${subjectId}/${tier}/syllabus/${slug}.html`;
+        const newPath = `/${subjectId}/${tierUrlSegment(tier)}/syllabus/${slug}.html`;
         return syllabusItemPair(newPath, "syllabusEntry", subjectId, label, tier);
       });
     });
@@ -119,7 +119,7 @@ function activityRoutes(): RouteDescriptor[] {
     );
     return tiers.flatMap((tier) =>
       syllabusItemPair(
-        `/mathematics/${tier}/activity/${exercise.key}.html`,
+        `/mathematics/${tierUrlSegment(tier)}/activity/${exercise.key}.html`,
         "activity",
         "mathematics",
         exercise.label,

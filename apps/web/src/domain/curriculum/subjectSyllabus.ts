@@ -166,6 +166,22 @@ export const GRADE_FROM_TIER: Record<SkillsFrameworkTier, "P" | 1 | 2 | 3 | 4 | 
   G5: 5,
 };
 
+/** URL-facing casing for a grade tier segment: lowercase, for consistency with every other path
+ *  segment (subjectId, "syllabus"/"activity", slugs — none of which are ever uppercase). The
+ *  internal `SkillsFrameworkTier` vocabulary itself stays uppercase everywhere else
+ *  (skillsFrameworkSkillsByDomain keys, tier labels, `GRADE_TIER`/`GRADE_FROM_TIER` above) — only
+ *  routes.ts (building a path) and the client's own Link/navigate targets go through this. */
+export function tierUrlSegment(tier: SkillsFrameworkTier): string {
+  return tier.toLowerCase();
+}
+
+/** Reverse of `tierUrlSegment` — recovers the internal uppercase tier from a URL's `:grade`
+ *  segment, case-insensitively (so an already-indexed uppercase URL, if one was ever crawled,
+ *  still resolves instead of silently falling through to the default grade). */
+export function tierFromUrlSegment(segment: string): SkillsFrameworkTier {
+  return segment.toUpperCase() as SkillsFrameworkTier;
+}
+
 /**
  * Every activity already configured to match `rowId` (same `exercises.some(e =>
  * e.competencies…)`-style lookup Mathematics's syllabus already uses) — reused verbatim for
