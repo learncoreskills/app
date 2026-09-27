@@ -818,6 +818,29 @@ body {
   color: var(--color-purple);
 }
 
+/* 048-syllabus-progress-score (US2): same status+score readout as .syllabus-entry-status/-score,
+   positioned under the tile's button instead of inline with a label. */
+.activity-standalone-status {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.activity-standalone-status-passed {
+  color: #1f8f47;
+}
+
+.activity-standalone-status-not-yet {
+  color: var(--color-ink-soft);
+}
+
+.activity-standalone-score {
+  font-weight: 400;
+  color: var(--color-ink-soft);
+}
+
 /* Syllabus view (024-syllabus-competency-score) */
 
 .syllabus-view-header {
@@ -1101,6 +1124,13 @@ body {
 
 .syllabus-entry-status-not-yet {
   background: rgba(124, 77, 255, 0.1);
+  color: var(--color-ink-soft);
+}
+
+.syllabus-entry-score {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
   color: var(--color-ink-soft);
 }
 

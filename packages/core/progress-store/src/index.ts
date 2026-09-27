@@ -20,6 +20,7 @@ export interface RecordAnswerInput {
   submittedAnswer: string | number;
   correct: boolean;
   timestamp: number;
+  timeTakenMs?: number;
 }
 
 /**
@@ -41,6 +42,7 @@ export async function recordAnswer(input: RecordAnswerInput): Promise<void> {
     submittedAnswer: input.submittedAnswer,
     correct: input.correct,
     timestamp: input.timestamp,
+    ...(input.timeTakenMs !== undefined ? { timeTakenMs: input.timeTakenMs } : {}),
   };
 
   const db = await openDatabase();

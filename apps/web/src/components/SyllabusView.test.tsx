@@ -115,6 +115,16 @@ describe("SyllabusView", () => {
     expect(screen.getByText("Reference")).toBeInTheDocument();
   });
 
+  it("renders the score fraction next to a row's status when score is present (048-syllabus-progress-score)", () => {
+    renderView({ rows: [row({ score: { correct: 7, total: 10 } })] });
+    expect(screen.getByText("7/10")).toBeInTheDocument();
+  });
+
+  it("renders no score fraction when a row's score is undefined (048-syllabus-progress-score)", () => {
+    const { container } = renderView({ rows: [row()] });
+    expect(container.querySelector(".syllabus-entry-score")).toBeNull();
+  });
+
   it("shows the passedTotal subtitle only when provided", () => {
     const { rerender } = render(
       <MemoryRouter initialEntries={["/en/mathematics"]}>
@@ -208,6 +218,11 @@ describe("SyllabusView", () => {
       renderView({ rows: [row({ id: "count-to-1000", label: "Compter jusqu'à 1000" })] }, "fr");
       const link = screen.getByRole("link", { name: /Compter jusqu'à 1000/ });
       expect(link).toHaveAttribute("href", "/fr/mathematics/p/syllabus/count-to-1000.html");
+    });
+
+    it("renders the score fraction in French too, using the same digits-only format (048-syllabus-progress-score)", () => {
+      renderView({ rows: [row({ score: { correct: 7, total: 10 } })] }, "fr");
+      expect(screen.getByText("7/10")).toBeInTheDocument();
     });
   });
 });

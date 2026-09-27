@@ -12,6 +12,8 @@ export interface AnsweredQuestionEntry {
   submittedAnswer: string | number;
   correct: boolean;
   timestamp: number;
+  /** Milliseconds elapsed between the question becoming visible and its answer/timeout. */
+  timeTakenMs?: number;
 }
 
 /** One calendar month's score for a child+subject (data-model.md "monthlyScores", FR-004-FR-006). */

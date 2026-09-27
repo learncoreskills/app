@@ -97,6 +97,29 @@ describe("recordAnswer", () => {
     ]);
   });
 
+  it("round-trips timeTakenMs via getRecentAnswers when the caller supplies it (FR-009)", async () => {
+    const childId = "us4-index-record-time-taken";
+    const subjectId = "number-sense";
+
+    await recordAnswer({
+      childId,
+      subjectId,
+      competencyId: "addition",
+      grade: 3,
+      questionId: "q1",
+      correctAnswer: 7,
+      submittedAnswer: 7,
+      correct: true,
+      timestamp: 1_700_000_000_600,
+      timeTakenMs: 4200,
+    });
+
+    const recent = await getRecentAnswers(childId, subjectId);
+    expect(recent).toEqual([
+      expect.objectContaining({ questionId: "q1", timeTakenMs: 4200 }),
+    ]);
+  });
+
   it("also updates the current month's score in the same call (US2)", async () => {
     const childId = "us2-index-record";
     const subjectId = "number-sense";

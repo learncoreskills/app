@@ -26,7 +26,7 @@ import { AdSquareCard } from "./AdSquareCard.js";
 import { BuildInfo } from "./BuildInfo.js";
 import { PracticeSession } from "./PracticeSession.js";
 import { ListToolbar, type StatusFilter } from "./ListToolbar.js";
-import { SyllabusView } from "./SyllabusView.js";
+import { statusText, SyllabusView } from "./SyllabusView.js";
 
 type Grade = "P" | 1 | 2 | 3 | 4 | 5;
 
@@ -378,6 +378,29 @@ export function SubjectPracticePage() {
                       >
                         <span aria-hidden="true">{activity.icon}</span> {activity.label}
                       </button>
+                      {/* 048-syllabus-progress-score (US2): the same status+score the Syllabus
+                       *  tab shows for the backing competency, threaded through via
+                       *  activitiesForRow's rowStatus rather than recomputed here — omitted
+                       *  entirely for a "Reference" (untracked) activity, matching that tab. */}
+                      {activity.statusLabel !== undefined && activity.statusLabel !== "Reference" && (
+                        <span
+                          className={`activity-standalone-status activity-standalone-status-${activity.statusLabel === "Passed" ? "passed" : "not-yet"}`}
+                        >
+                          {activity.statusIcon !== null && activity.statusIcon !== undefined && (
+                            <span aria-hidden="true">{activity.statusIcon}</span>
+                          )}{" "}
+                          {statusText(activity.statusLabel, lang)}
+                          {activity.score !== undefined && (
+                            <span className="activity-standalone-score">
+                              {" "}
+                              {t("syllabusView.scoreFraction", {
+                                correct: activity.score.correct,
+                                total: activity.score.total,
+                              })}
+                            </span>
+                          )}
+                        </span>
+                      )}
                       {/* someimprovements.md (#8b): the tile itself starts a session on click
                        *  (item #11) — this separate corner link is the only way to reach the
                        *  activity's own crawlable page (seo/routes.ts's activityRoutes()) without

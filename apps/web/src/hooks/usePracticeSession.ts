@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+
+import { computeMasteryFraction, type MasteryFraction } from "@learncoreskills/mastery-engine";
 
 import {
   advanceState,
@@ -12,6 +14,7 @@ import {
 } from "../domain/session/practiceSession.js";
 import { composeMixedSession, type PracticeSessionSelection } from "../domain/session/mixedSession.js";
 import type { NormalizedQuestion } from "../domain/session/exerciseRegistry.js";
+import { useMasterySignals } from "./useMasterySignals.js";
 
 const DEFAULT_FEEDBACK_DELAY_MS = 1200;
 
@@ -23,6 +26,9 @@ export interface UsePracticeSessionResult {
   secondsRemaining: number;
   feedback: PracticeSessionFeedback | null;
   correctAnswerDisplay: string;
+  /** The current question's competency score (048-syllabus-progress-score US3), `undefined` when
+   *  no attempts have been recorded yet. Recomputed after every submitAnswer/recordTimeout call. */
+  score: MasteryFraction | undefined;
   submitAnswer: (rawAnswer: number | string) => void;
 }
 
@@ -50,6 +56,8 @@ export function usePracticeSession({
   }));
   const [secondsRemaining, setSecondsRemaining] = useState(30);
   const [timedOut, setTimedOut] = useState(false);
+  const [signalVersion, setSignalVersion] = useState(0);
+  const readMasterySignals = useMasterySignals();
 
   const question = state.session.questions[state.currentIndex];
 
@@ -78,6 +86,7 @@ export function usePracticeSession({
 
     const feedback = recordTimeout(childId, state, selections);
     setState((s) => ({ ...s, feedback }));
+    setSignalVersion((v) => v + 1);
 
     const timeout = setTimeout(() => {
       setTimedOut(false);
@@ -101,6 +110,7 @@ export function usePracticeSession({
 
     const feedback = submitAnswer(childId, state, selections, rawAnswer);
     setState((s) => ({ ...s, feedback }));
+    setSignalVersion((v) => v + 1);
     setTimedOut(false);
 
     setTimeout(() => {
@@ -117,6 +127,15 @@ export function usePracticeSession({
   const exerciseLabel = question
     ? resolveExerciseForQuestion(question.raw, selections).label
     : "";
+
+  // Recomputed whenever signalVersion bumps (every submitAnswer/recordTimeout call persists a new
+  // signal synchronously, per storage/masterySignals.ts's appendMasterySignal), so the displayed
+  // score stays live within the session (048-syllabus-progress-score FR-006).
+  const score = useMemo(() => {
+    if (!question) return undefined;
+    const exercise = resolveExerciseForQuestion(question.raw, selections);
+    return computeMasteryFraction(readMasterySignals(childId), exercise.competency);
+  }, [question, selections, childId, signalVersion]);
 
   // The correct answer's display text — the raw value itself for an "equation" question, or the
   // matching option's label for a "choice" one (never a bare option id, hook contract).
@@ -135,6 +154,7 @@ export function usePracticeSession({
     secondsRemaining,
     feedback: state.feedback,
     correctAnswerDisplay,
+    score,
     submitAnswer: handleSubmitAnswer,
   };
 }

@@ -72,6 +72,23 @@ describe("buildMathematicsSyllabusGrade", () => {
     expect(result.rows[0]?.statusIcon).toBe("✓");
   });
 
+  it("carries the expected score fraction on a tracked row with recorded signals (048-syllabus-progress-score)", () => {
+    const a = competency({ id: "a", targetGrade: 1, frameworkSkillId: "mathematics.G1.0" });
+    const signals = signalsFor("a", 1, 20, 18); // 90% >= 80%, fast pass at 20 attempts
+    const result = buildMathematicsSyllabusGrade(signals, [a], "G1", () => {});
+    expect(result.rows[0]?.score).toEqual({ correct: 18, total: 20 });
+  });
+
+  it("leaves score undefined for a Reference row and for a tracked row with zero attempts (048-syllabus-progress-score)", () => {
+    const a = competency({ id: "a", targetGrade: 1, frameworkSkillId: "mathematics.G1.0" });
+    const result = buildMathematicsSyllabusGrade([], [a], "G1", () => {});
+    expect(result.rows[0]?.score).toBeUndefined();
+    expect(result.rows[0]?.statusLabel).toBe("Not yet");
+
+    const referenceOnly = buildMathematicsSyllabusGrade([], [], "G2", () => {});
+    expect(referenceOnly.rows.every((r) => r.score === undefined)).toBe(true);
+  });
+
   it("computes passedTotal's total over every syllabus row in this grade, not only tracked rows (someimprovements.md #11)", () => {
     const a = competency({ id: "a", targetGrade: 1, frameworkSkillId: "mathematics.G1.0" });
     const signals = signalsFor("a", 1, 20, 18);

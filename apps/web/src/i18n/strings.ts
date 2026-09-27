@@ -25,6 +25,7 @@ export interface ParamsByKey {
   "progressReport.subtitle": { grade: string; date: string };
   "progressReport.overall": { percent: number };
   "syllabusView.passedTotal": { passed: number; total: number };
+  "syllabusView.scoreFraction": { correct: number; total: number };
   "syllabusView.openPageAriaLabel": { label: string };
   "syllabusView.openActivityPageAriaLabel": { label: string };
   "appNav.languageAriaLabel": { languageLabel: string };
@@ -368,6 +369,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "syllabusView.comingSoon": "Coming soon",
     "syllabusView.random": "Random",
     "syllabusView.passedTotal": ({ passed, total }) => `${passed} of ${total} passed`,
+    "syllabusView.scoreFraction": ({ correct, total }) => `${correct}/${total}`,
     "syllabusView.openPageAriaLabel": ({ label }) => `Open the "${label}" page`,
     "syllabusView.openActivityPageAriaLabel": ({ label }) => `Open the "${label}" activity's page`,
 
@@ -617,6 +619,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "syllabusView.comingSoon": "Bientôt disponible",
     "syllabusView.random": "Aléatoire",
     "syllabusView.passedTotal": ({ passed, total }) => `${passed} sur ${total} réussies`,
+    "syllabusView.scoreFraction": ({ correct, total }) => `${correct}/${total}`,
     "syllabusView.openPageAriaLabel": ({ label }) => `Ouvrir la page « ${label} »`,
     "syllabusView.openActivityPageAriaLabel": ({ label }) => `Ouvrir la page de l'activité « ${label} »`,
 

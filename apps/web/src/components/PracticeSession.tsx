@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import { usePracticeSession } from "../hooks/usePracticeSession.js";
 import { useTranslation } from "../i18n/useTranslation.js";
+import { statusText } from "./SyllabusView.js";
 import type { PracticeSessionSelection } from "../domain/session/mixedSession.js";
 
 export interface PracticeSessionProps {
@@ -22,7 +23,7 @@ export function PracticeSession({
   feedbackDelayMs = DEFAULT_FEEDBACK_DELAY_MS,
 }: PracticeSessionProps) {
   const [answer, setAnswer] = useState("");
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const {
     question,
     exerciseLabel,
@@ -31,6 +32,7 @@ export function PracticeSession({
     secondsRemaining,
     feedback,
     correctAnswerDisplay,
+    score,
     submitAnswer,
   } = usePracticeSession({ childId, selections, onComplete, feedbackDelayMs });
 
@@ -71,6 +73,15 @@ export function PracticeSession({
       </div>
       <p className="question-topic-indicator">
         {exerciseLabel} · {t("practiceSession.gradeIndicator", { grade: String(question.grade) })}
+        {score !== undefined && (
+          <span
+            className={`practice-session-status practice-session-status-${score.status === "passed" ? "passed" : "not-yet"}`}
+          >
+            {" "}
+            {statusText(score.status === "passed" ? "Passed" : "Not yet", lang)}{" "}
+            {t("syllabusView.scoreFraction", { correct: score.correct, total: score.total })}
+          </span>
+        )}
       </p>
       {question.presentation.kind === "equation" ? (
         <>

@@ -12,7 +12,7 @@ import { tierUrlSegment, urlSlugForRow, type SyllabusRow } from "../domain/curri
  *  "Passed"/"Not yet"/"Reference" (a discriminant used elsewhere for its `statusIcon`/CSS-class
  *  logic, e.g. `row.statusLabel === "Passed"` below) — translated only for display here, via the
  *  `syllabusView.status.*` content keys. */
-function statusText(statusLabel: SyllabusRow["statusLabel"], lang: ReturnType<typeof useTranslation>["lang"]): string {
+export function statusText(statusLabel: SyllabusRow["statusLabel"], lang: ReturnType<typeof useTranslation>["lang"]): string {
   const key =
     statusLabel === "Passed"
       ? "syllabusView.status.passed"
@@ -123,6 +123,11 @@ export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRow
                 >
                   {statusText(row.statusLabel, lang)}
                 </span>
+                {row.score !== undefined && (
+                  <span className="syllabus-entry-score">
+                    {t("syllabusView.scoreFraction", { correct: row.score.correct, total: row.score.total })}
+                  </span>
+                )}
               </div>
               <div className="syllabus-entry-activities">
                 {row.activities.length === 0 ? (

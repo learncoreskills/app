@@ -118,6 +118,14 @@ export interface SyllabusRowActivity {
   icon: string;
   label: string;
   onSelect: () => void;
+  /** The backing row's own status+score (048-syllabus-progress-score, US2) — set by
+   *  `activitiesForRow`'s `rowStatus` argument so the Activities tab can render the identical
+   *  status/score the Syllabus tab shows for the same competency, without recomputing anything.
+   *  Undefined for a "Reference" row's activities (kept unset, matching `SyllabusRow.score`'s own
+   *  tracked-vs-reference split). */
+  statusLabel?: SyllabusRow["statusLabel"];
+  statusIcon?: SyllabusRow["statusIcon"];
+  score?: { correct: number; total: number };
 }
 
 export interface SyllabusRow {
@@ -125,6 +133,11 @@ export interface SyllabusRow {
   label: string;
   statusLabel: "Passed" | "Not yet" | "Reference";
   statusIcon: "✓" | "○" | null;
+  /** The score fraction shown next to `statusLabel` (048-syllabus-progress-score). Present only
+   *  for a tracked row with a `MasteryFraction` — `undefined` for a "Reference" row or a tracked
+   *  row with no attempts considered yet, matching `statusLabel`/`statusIcon`'s existing
+   *  tracked-vs-reference split. */
+  score?: { correct: number; total: number };
   activities: SyllabusRowActivity[];
   allowRandom: boolean;
 }
@@ -192,6 +205,7 @@ export function activitiesForRow(
   rowId: string,
   onSelect: (exercise: ExerciseDefinition) => void,
   lang: Language = "en",
+  rowStatus?: Pick<SyllabusRow, "statusLabel" | "statusIcon" | "score">,
 ): SyllabusRowActivity[] {
   return exercises
     .filter((exercise) => exercise.competencies.some((c) => c.id === rowId))
@@ -206,6 +220,9 @@ export function activitiesForRow(
         icon: exercise.icon,
         label: resolveContent(key, lang, englishLabel),
         onSelect: () => onSelect(exercise),
+        ...(rowStatus !== undefined
+          ? { statusLabel: rowStatus.statusLabel, statusIcon: rowStatus.statusIcon, ...(rowStatus.score !== undefined ? { score: rowStatus.score } : {}) }
+          : {}),
       };
     });
 }

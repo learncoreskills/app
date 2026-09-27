@@ -1,9 +1,11 @@
 import { getRecentAnswers } from "@learncoreskills/progress-store";
+import type { MasterySignal } from "@learncoreskills/plugin-engine";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getExerciseByKey } from "../domain/session/exerciseRegistry.js";
 import type { PracticeSessionSelection } from "../domain/session/mixedSession.js";
+import { appendMasterySignal } from "../storage/masterySignals.js";
 import { usePracticeSession } from "./usePracticeSession.js";
 
 beforeEach(() => {
@@ -11,6 +13,21 @@ beforeEach(() => {
 });
 
 const additionSubjectId = () => getExerciseByKey("addition").competency.subjectId;
+const additionCompetencyId = () => getExerciseByKey("addition").competency.id;
+
+function makeSignal(overrides: Partial<MasterySignal> = {}): MasterySignal {
+  return {
+    competencyId: additionCompetencyId(),
+    grade: 1,
+    correct: true,
+    timeMs: 1000,
+    timestamp: Date.now(),
+    questionId: "seed-q1",
+    correctAnswer: 7,
+    submittedAnswer: 7,
+    ...overrides,
+  };
+}
 
 // submitAnswer persists via progress-store's recordAnswer fire-and-forget (FR-015) — tests await
 // one microtask turn so the write lands before asserting against it.
@@ -106,5 +123,49 @@ describe("usePracticeSession", () => {
 
     await flushMicrotasks();
     expect(await getRecentAnswers("hook-noop-child", additionSubjectId())).toHaveLength(1);
+  });
+
+  it("score is undefined with no prior signals, then reflects fixture signals once 20+ are recorded", () => {
+    const selections: PracticeSessionSelection[] = [{ exerciseKey: "addition", grade: 1 }];
+    const { result } = renderHook(() =>
+      usePracticeSession({ childId: "score-fixture-child", selections, onComplete: vi.fn(), feedbackDelayMs: 0 }),
+    );
+    expect(result.current.score).toBeUndefined();
+
+    for (let i = 0; i < 20; i++) {
+      appendMasterySignal(
+        "score-fixture-child",
+        makeSignal({ questionId: `seed-q${i}`, correct: i < 15 }),
+      );
+    }
+    const { result: seeded } = renderHook(() =>
+      usePracticeSession({ childId: "score-fixture-child", selections, onComplete: vi.fn(), feedbackDelayMs: 0 }),
+    );
+
+    expect(seeded.current.score).toEqual({ grade: 1, status: "not-yet", correct: 15, total: 20 });
+  });
+
+  it("score updates after one more answer is submitted", async () => {
+    const childId = "score-update-child";
+    for (let i = 0; i < 20; i++) {
+      appendMasterySignal(childId, makeSignal({ questionId: `seed-q${i}`, correct: true }));
+    }
+    const selections: PracticeSessionSelection[] = [{ exerciseKey: "addition", grade: 1 }];
+    const { result } = renderHook(() =>
+      usePracticeSession({ childId, selections, onComplete: vi.fn(), feedbackDelayMs: 0 }),
+    );
+
+    expect(result.current.score).toEqual({ grade: 1, status: "passed", correct: 20, total: 20 });
+
+    const wrongAnswer = (result.current.question!.correctAnswer as number) + 1000;
+    act(() => {
+      result.current.submitAnswer(wrongAnswer);
+    });
+
+    // One more (wrong) attempt shifts the 20-wide fast-pass window by one: the oldest correct
+    // signal drops out and the new wrong one enters, so correct falls from 20 to 19 (still /20)
+    // while remaining "passed" (19/20 = 95% is still >= the 80% threshold).
+    await waitFor(() => expect(result.current.score?.correct).toBe(19));
+    expect(result.current.score).toEqual({ grade: 1, status: "passed", correct: 19, total: 20 });
   });
 });

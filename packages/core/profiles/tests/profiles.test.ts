@@ -8,6 +8,7 @@ import {
   isValidBirthYear,
   listChildProfiles,
   resolveSchoolGrade,
+  setChildAvatar,
   setChildBirthYear,
   setChildGrade,
   switchActiveChild,
@@ -255,6 +256,40 @@ describe("setChildGrade", () => {
     upsertChildProfile(store, { id: "legacy-1", alias: "Legacy", createdAt: 1 });
     const legacy = listChildProfiles(store).find((c) => c.id === "legacy-1");
     expect(legacy?.currentGrade ?? null).toBeNull();
+  });
+});
+
+describe("setChildAvatar", () => {
+  it("sets the given child's avatar", () => {
+    const alex = createChildProfile(store, "Alex");
+    setChildAvatar(store, alex.id, "🐱");
+
+    const updated = listChildProfiles(store).find((c) => c.id === alex.id);
+    expect(updated?.avatar).toBe("🐱");
+  });
+
+  it("persists a changed avatar, overwriting the previous value", () => {
+    const alex = createChildProfile(store, "Alex");
+    setChildAvatar(store, alex.id, "🐱");
+    setChildAvatar(store, alex.id, "🐶");
+
+    const updated = listChildProfiles(store).find((c) => c.id === alex.id);
+    expect(updated?.avatar).toBe("🐶");
+  });
+
+  it("does not affect other profiles' avatars", () => {
+    const alex = createChildProfile(store, "Alex");
+    const sam = createChildProfile(store, "Sam");
+    setChildAvatar(store, alex.id, "🐱");
+
+    const profiles = listChildProfiles(store);
+    expect(profiles.find((c) => c.id === alex.id)?.avatar).toBe("🐱");
+    expect(profiles.find((c) => c.id === sam.id)?.avatar).toBe(sam.avatar);
+  });
+
+  it("throws for a non-existent profile, without changing any stored state", () => {
+    createChildProfile(store, "Alex");
+    expect(() => setChildAvatar(store, "does-not-exist", "🐱")).toThrow(/no such child profile/);
   });
 });
 

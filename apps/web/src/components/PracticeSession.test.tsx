@@ -1,10 +1,12 @@
 import { getRecentAnswers } from "@learncoreskills/progress-store";
+import type { MasterySignal } from "@learncoreskills/plugin-engine";
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes, useNavigate } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getExerciseByKey } from "../domain/session/exerciseRegistry.js";
+import { appendMasterySignal } from "../storage/masterySignals.js";
 import { PracticeSession, type PracticeSessionProps } from "./PracticeSession.js";
 
 // submitAnswer persists via progress-store's recordAnswer fire-and-forget (FR-015) — tests await
@@ -15,6 +17,20 @@ function flushMicrotasks(): Promise<void> {
 
 function subjectIdFor(exerciseKey: string): string {
   return getExerciseByKey(exerciseKey).competency.subjectId;
+}
+
+function makeAdditionSignal(overrides: Partial<MasterySignal> = {}): MasterySignal {
+  return {
+    competencyId: getExerciseByKey("addition").competency.id,
+    grade: 1,
+    correct: true,
+    timeMs: 1000,
+    timestamp: Date.now(),
+    questionId: "seed-q1",
+    correctAnswer: 7,
+    submittedAnswer: 7,
+    ...overrides,
+  };
 }
 
 /** `PracticeSession` calls `useTranslation()` (needs router `:lang` context) — renders under
@@ -44,6 +60,59 @@ describe("PracticeSession", () => {
     expect(screen.getByText("Question 1 of 10")).toBeInTheDocument();
     expect(screen.queryByText(/timer/i)).not.toBeInTheDocument();
     expect(screen.queryByRole("timer")).not.toBeInTheDocument();
+  });
+
+  it("shows no score when no attempts have been recorded yet (048-syllabus-progress-score US3)", () => {
+    renderSession({
+      childId: "practice-no-score-child",
+      selections: [{ exerciseKey: "addition", grade: 1 }],
+      onComplete: vi.fn(),
+      feedbackDelayMs: 0,
+    });
+    expect(screen.queryByText("Passed")).not.toBeInTheDocument();
+    expect(screen.queryByText("Not yet")).not.toBeInTheDocument();
+  });
+
+  it("shows the current competency's status+score once 20+ attempts are recorded (048-syllabus-progress-score US3)", () => {
+    const childId = "practice-score-fixture-child";
+    for (let i = 0; i < 20; i++) {
+      appendMasterySignal(childId, makeAdditionSignal({ questionId: `seed-q${i}`, correct: i < 15 }));
+    }
+    renderSession({
+      childId,
+      selections: [{ exerciseKey: "addition", grade: 1 }],
+      onComplete: vi.fn(),
+      feedbackDelayMs: 0,
+    });
+
+    expect(screen.getByText(/Not yet/)).toBeInTheDocument();
+    expect(screen.getByText(/15\/20/)).toBeInTheDocument();
+  });
+
+  it("updates the displayed score after one more answer is submitted (048-syllabus-progress-score US3)", async () => {
+    const user = userEvent.setup();
+    const childId = "practice-score-update-child";
+    for (let i = 0; i < 20; i++) {
+      appendMasterySignal(childId, makeAdditionSignal({ questionId: `seed-q${i}`, correct: true }));
+    }
+    renderSession({
+      childId,
+      selections: [{ exerciseKey: "addition", grade: 1 }],
+      onComplete: vi.fn(),
+      feedbackDelayMs: 50,
+    });
+
+    expect(screen.getByText(/Passed/)).toBeInTheDocument();
+    expect(screen.getByText(/20\/20/)).toBeInTheDocument();
+
+    await user.type(screen.getByLabelText("answer"), "-99999");
+    await user.click(screen.getByRole("button", { name: "Submit" }));
+
+    // Same fast-pass-window shift as usePracticeSession.test.tsx's equivalent case: one wrong
+    // answer drops the oldest correct signal from the 20-wide window, so correct falls to 19/20
+    // while remaining "passed" (95% is still >= the 80% threshold).
+    await waitFor(() => expect(screen.getByText(/19\/20/)).toBeInTheDocument());
+    expect(screen.getByText(/Passed/)).toBeInTheDocument();
   });
 
   it("shows correct feedback and advances after a correct answer", async () => {

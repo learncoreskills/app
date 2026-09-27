@@ -82,6 +82,7 @@ function persistSignal(childId: string, subjectId: string, signal: MasterySignal
     submittedAnswer: signal.submittedAnswer,
     correct: signal.correct,
     timestamp: signal.timestamp,
+    timeTakenMs: signal.timeMs,
   }).catch(() => {
     // Storage unavailable/quota exceeded (FR-015) — the practice loop must never block or crash
     // on a progress-store write failure; isStorageAvailable() is the app's own signal to the user.

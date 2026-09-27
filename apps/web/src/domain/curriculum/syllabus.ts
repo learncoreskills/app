@@ -1,6 +1,6 @@
 import type { Language } from "@learncoreskills/preferences";
 import type { Competency } from "@learncoreskills/competency-model";
-import { computeGradeMastery } from "@learncoreskills/mastery-engine";
+import { computeMasteryFraction } from "@learncoreskills/mastery-engine";
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
 import type { ExerciseDefinition } from "../session/exerciseRegistry.js";
@@ -14,21 +14,6 @@ import {
 } from "./subjectSyllabus.js";
 
 export type PassStatus = "passed" | "not-yet";
-
-/**
- * "Passed" iff computeGradeMastery reports mastered at ANY of the competency's internal grades
- * (1..gradeCount) — not just at deriveTopicGrade's *next* grade. deriveTopicGrade advances the
- * internal grade the moment mastery is reached at the current one (that's its purpose: picking
- * the grade for the *next* session), so checking mastery only at its returned grade would find
- * zero signals there and misreport a just-graduated competency as "not-yet". A competency mastered
- * at any internal tier has genuinely met the bar, regardless of which tier practice has since
- * moved on to.
- */
-function isPassed(signals: MasterySignal[], competency: Competency): boolean {
-  return Array.from({ length: competency.gradeCount }, (_, i) => i + 1).some(
-    (internalGrade) => computeGradeMastery(signals, competency.id, internalGrade).mastered,
-  );
-}
 
 /**
  * Every syllabus row for Mathematics at `tier`, merging the full curriculum-framework reference
@@ -71,7 +56,10 @@ export function buildMathematicsSyllabusGrade(
       // ever used here, for the trackedByFrameworkId lookup, never as an activity-matching key for
       // an unbacked row (no exercise references it), so this is safe to swap.
       const id = uniqueSlugFor(label, takenSlugs);
-      const activities = activitiesForRow(id, onSelectActivity, lang);
+      const activities = activitiesForRow(id, onSelectActivity, lang, {
+        statusLabel: "Reference",
+        statusIcon: null,
+      });
       return {
         id,
         label: translateFrameworkBullet(label, "mathematics", tier, lang),
@@ -86,14 +74,23 @@ export function buildMathematicsSyllabusGrade(
     // human-readable — reserve its slug too so a later unbacked row in this grade can't collide
     // with it (both end up in the same /subjects/:id/:slug.html path space).
     takenSlugs.add(slugify(competency.id.split(".").pop() ?? competency.id));
-    const passStatus: PassStatus = isPassed(signals, competency) ? "passed" : "not-yet";
+    const fraction = computeMasteryFraction(signals, competency);
+    const passStatus: PassStatus = fraction?.status === "passed" ? "passed" : "not-yet";
     if (passStatus === "passed") passed += 1;
-    const activities = activitiesForRow(competency.id, onSelectActivity, lang);
+    const statusLabel: SyllabusRow["statusLabel"] = passStatus === "passed" ? "Passed" : "Not yet";
+    const statusIcon: SyllabusRow["statusIcon"] = passStatus === "passed" ? "✓" : "○";
+    const score = fraction !== undefined ? { correct: fraction.correct, total: fraction.total } : undefined;
+    const activities = activitiesForRow(competency.id, onSelectActivity, lang, {
+      statusLabel,
+      statusIcon,
+      ...(score !== undefined ? { score } : {}),
+    });
     return {
       id: competency.id,
       label: translateFrameworkBullet(label, "mathematics", tier, lang),
-      statusLabel: passStatus === "passed" ? "Passed" : "Not yet",
-      statusIcon: passStatus === "passed" ? "✓" : "○",
+      statusLabel,
+      statusIcon,
+      ...(score !== undefined ? { score } : {}),
       activities,
       allowRandom: activities.length > 1,
     };

@@ -297,6 +297,59 @@ describe("SubjectPracticePage", () => {
     }, 30000);
   });
 
+  describe("Activities tab status+score (048-syllabus-progress-score, US2)", () => {
+    it("shows the identical status+score fraction as the Syllabus tab for a shared fixture competency (AS-1)", async () => {
+      const child = createChildProfile(window.localStorage, "Alex");
+      setChildGrade(window.localStorage, child.id, 1);
+      const user = userEvent.setup();
+      renderAt("/mathematics");
+
+      await user.click(screen.getByRole("button", { name: "Syllabus" }));
+      // Two 10-question sessions (20 correct answers total) cross FAST_PASS_ATTEMPTS at 100%,
+      // giving Addition ("math.addition.mental") a defined score fraction and "Passed" status
+      // (same fixture as the "returns to the syllabus..." test above).
+      for (let session = 0; session < 2; session++) {
+        await user.click(screen.getByRole("button", { name: "Addition" }));
+        await completeAdditionSession(user);
+        await waitFor(
+          () => expect(screen.getByRole("button", { name: /Next grade/ })).toBeInTheDocument(),
+          { timeout: 2000 },
+        );
+      }
+
+      const syllabusEntry = screen
+        .getByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" })
+        .closest(".syllabus-entry");
+      expect(syllabusEntry).toHaveTextContent("Passed");
+      expect(syllabusEntry).toHaveTextContent("20/20");
+
+      await user.click(screen.getByRole("button", { name: "Activity" }));
+      const activityTile = screen
+        .getByRole("button", { name: "Addition" })
+        .closest(".activity-standalone-tile");
+      expect(activityTile).toHaveTextContent("Passed");
+      expect(activityTile).toHaveTextContent("20/20");
+    }, 30000);
+
+    // No exercise in this codebase is wired to a "Reference" (untracked) row's generated slug —
+    // `activitiesForRow`'s rowId match against a real competency id makes that combination
+    // unreachable with real fixtures (AS-2's other half, "no status/score for a Reference-backed
+    // activity", is instead covered structurally by the `statusLabel !== "Reference"` guard in
+    // SubjectPracticePage.tsx and by subjectSyllabus.ts's own tests). This covers the reachable
+    // half of AS-2: a tracked competency with no recorded attempts yet shows no score fraction.
+    it("shows no score fraction for a tracked competency with no recorded attempts yet (AS-2)", async () => {
+      createChildProfile(window.localStorage, "Alex");
+      const user = userEvent.setup();
+      renderAt("/mathematics");
+      await user.click(screen.getByRole("button", { name: "Activity" }));
+
+      const tile = screen
+        .getByRole("button", { name: /Shape Recognition/ })
+        .closest(".activity-standalone-tile");
+      expect(tile?.querySelector(".activity-standalone-score")).toBeNull();
+    });
+  });
+
   describe("French localization (028-french-localization)", () => {
     it("renders the Syllabus/Activity tab labels in French", () => {
       createChildProfile(window.localStorage, "Alex");

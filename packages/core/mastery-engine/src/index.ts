@@ -8,5 +8,7 @@ export {
 export type { CompetencyGradeScore } from "./competency-score.js";
 export { computeCompetencyGradeScore } from "./competency-score.js";
 export { computeCompetencyMastery } from "./competency-mastery.js";
+export type { MasteryFraction } from "./mastery-fraction.js";
+export { computeMasteryFraction } from "./mastery-fraction.js";
 export { rankWeakestCompetencies } from "./rank.js";
 export { deriveTopicGrade, WEAK_THRESHOLD } from "./topic-grade.js";
