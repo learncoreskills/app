@@ -19,6 +19,18 @@ export default defineConfig({
       allow: ["../../../specs", "."],
     },
   },
+  resolve: {
+    alias: [
+      {
+        // The vendored subject-math tarball ships its exercise packages as npm *workspaces*
+        // (packages/*), which `npm install` of a tarball never links — so its src/*.ts bare imports
+        // of them can't resolve from node_modules. Point each straight at its source inside the
+        // tarball (tests only; the browser loads the built dist/subject-math.js at runtime).
+        find: /^@learncoreskills\/((?:baseline|mental|number-sense|place-value|syllabus-content|template)-[a-z0-9-]+)$/,
+        replacement: `${new URL("../../node_modules/@learncoreskills/subject-math/packages/", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")}$1/src/index.ts`,
+      },
+    ],
+  },
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test-setup.ts"],

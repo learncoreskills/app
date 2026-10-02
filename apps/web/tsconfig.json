@@ -5,7 +5,17 @@
     "jsx": "react-jsx",
     "noEmit": true,
     "isolatedModules": true,
-    "types": ["vite/client"]
+    "types": ["vite/client"],
+    // Mirrors vitest.config.ts's alias: the vendored subject-math tarball's exercise packages are
+    // npm workspaces that a tarball install never links, so resolve them to their source inside it.
+    "paths": {
+      "@learncoreskills/baseline-*": ["../../node_modules/@learncoreskills/subject-math/packages/baseline-*/src/index.ts"],
+      "@learncoreskills/mental-*": ["../../node_modules/@learncoreskills/subject-math/packages/mental-*/src/index.ts"],
+      "@learncoreskills/number-sense-*": ["../../node_modules/@learncoreskills/subject-math/packages/number-sense-*/src/index.ts"],
+      "@learncoreskills/place-value-*": ["../../node_modules/@learncoreskills/subject-math/packages/place-value-*/src/index.ts"],
+      "@learncoreskills/syllabus-content-*": ["../../node_modules/@learncoreskills/subject-math/packages/syllabus-content-*/src/index.ts"],
+      "@learncoreskills/template-*": ["../../node_modules/@learncoreskills/subject-math/packages/template-*/src/index.ts"]
+    }
   },
   "include": ["src", "vite.config.ts", "scripts"]
 }

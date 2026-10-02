@@ -1,0 +1,167 @@
+import { useEffect, useState, type CSSProperties } from "react";
+
+import type { CountPathScene as CountPathSceneData } from "@learncoreskills/plugin-engine";
+
+import { COUNT_PATH_HOP_MS, COUNT_PATH_STUMBLE_MS } from "../sceneTiming.js";
+import type { SceneRendererProps } from "../sceneTypes.js";
+
+export type FlawKind = "skip" | "repeat" | "swap";
+
+/**
+ * Where a counting first goes wrong (counting from 1) and how: a number said twice (repeat), a
+ * number jumped over (skip), or two numbers out of order (swap). null for a right counting.
+ */
+export function findFlaw(numbers: number[]): { index: number; kind: FlawKind } | null {
+  for (let i = 0; i < numbers.length; i++) {
+    const n = numbers[i]!;
+    if (n === i + 1) continue;
+    if (i > 0 && n === numbers[i - 1]) return { index: i, kind: "repeat" };
+    if (n > i + 1 && !numbers.slice(i + 1).includes(i + 1)) return { index: i, kind: "skip" };
+    return { index: i, kind: "swap" };
+  }
+  return null;
+}
+
+const STUMBLE_STEPS = Math.ceil(COUNT_PATH_STUMBLE_MS / COUNT_PATH_HOP_MS);
+/** Numerals get a dot pattern underneath while paths are short enough for pads to stay big. */
+const DOTS_UP_TO = 5;
+
+/**
+ * "Which counting is right?" as a pond (049-activity-engine): one lane per option, a frog on the
+ * bank and a lily-pad path with the numbers that option says. The child taps a lane. The frog hops
+ * it pad by pad, lighting each number; on a wrong lane it stumbles with a splash where the counting
+ * breaks (a ghost pad shows a skipped number), then the right lane's frog hops the true sequence.
+ */
+export function CountPathScene({
+  scene,
+  outcome,
+  reducedMotion,
+  onAnswer,
+  correctAnswer,
+}: SceneRendererProps<CountPathSceneData>) {
+  const [picked, setPicked] = useState<string | null>(null);
+  const [step, setStep] = useState(0);
+  const answered = outcome !== "pending";
+  const locked = answered || picked !== null || onAnswer === undefined;
+
+  const columns = Math.max(1, ...scene.paths.map((p) => p.numbers.length)) + 1;
+  const showDots = columns - 1 <= DOTS_UP_TO;
+  const rightPath =
+    scene.paths.find((p) => p.optionId === correctAnswer) ??
+    scene.paths.find((p) => findFlaw(p.numbers) === null);
+  const pickedPath = scene.paths.find((p) => p.optionId === picked);
+  const pickedFlaw = pickedPath && pickedPath !== rightPath ? findFlaw(pickedPath.numbers) : null;
+
+  // Timeline, in hops: the picked wrong lane up to its flaw, a stumble pause, then the right lane.
+  const wrongHops = pickedFlaw ? pickedFlaw.index + 1 : 0;
+  const rightStart = pickedFlaw ? wrongHops + STUMBLE_STEPS : 0;
+  const totalSteps = rightStart + (rightPath?.numbers.length ?? 0) + 1;
+
+  useEffect(() => {
+    if (!answered) return;
+    if (reducedMotion) {
+      setStep(totalSteps);
+      return;
+    }
+    const timer = setInterval(() => {
+      setStep((s) => {
+        if (s + 1 >= totalSteps) clearInterval(timer);
+        return Math.min(s + 1, totalSteps);
+      });
+    }, COUNT_PATH_HOP_MS);
+    return () => clearInterval(timer);
+  }, [answered, reducedMotion, totalSteps]);
+
+  function pick(optionId: string) {
+    if (locked || onAnswer === undefined) return;
+    setPicked(optionId);
+    onAnswer(optionId);
+  }
+
+  return (
+    <div className="scene-count-path">
+      {scene.paths.map((path) => {
+        const isPicked = path.optionId === picked;
+        const isRight = path === rightPath;
+        // Frog position on this lane: -1 = on the bank, k = on pad k.
+        let frog = -1;
+        let stumbling = false;
+        let lit = 0;
+        if (answered && isPicked && pickedFlaw) {
+          frog = Math.min(step, wrongHops) - 1;
+          stumbling = step >= wrongHops;
+          lit = Math.min(step, pickedFlaw.index);
+        } else if (answered && isRight) {
+          frog = Math.min(Math.max(step - rightStart, 0), path.numbers.length) - 1;
+          lit = frog + 1;
+        }
+        const revealed = answered && isRight && step >= totalSteps;
+        const className = [
+          "cp-lane",
+          isPicked ? "cp-lane--picked" : "",
+          stumbling ? "cp-lane--stumble" : "",
+          answered && isRight && step > rightStart ? "cp-lane--right" : "",
+          revealed ? "cp-lane--done" : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+        const at = (column: number) => `${(((column + 0.5) / columns) * 100).toFixed(2)}%`;
+
+        return (
+          <button
+            key={path.optionId}
+            type="button"
+            className={className}
+            disabled={locked}
+            aria-label={path.numbers.join(", ")}
+            onClick={() => pick(path.optionId)}
+          >
+            <span className="cp-track" style={{ "--cp-columns": columns } as CSSProperties}>
+              <span className="cp-bank" aria-hidden="true" />
+              {path.numbers.map((n, k) => {
+                const flaw = stumbling && pickedFlaw?.index === k;
+                return (
+                  <span
+                    key={k}
+                    className={`cp-pad${k < lit ? " cp-pad--lit" : ""}${flaw ? ` cp-pad--flaw cp-pad--${pickedFlaw.kind}` : ""}`}
+                    aria-hidden="true"
+                  >
+                    <span className="cp-num">{n}</span>
+                    {showDots && (
+                      <span className="cp-dots">
+                        {Array.from({ length: n }, (_, d) => (
+                          <span key={d} className="cp-dot" />
+                        ))}
+                      </span>
+                    )}
+                  </span>
+                );
+              })}
+              {stumbling && pickedFlaw?.kind === "skip" && (
+                <span
+                  className="cp-ghost"
+                  aria-hidden="true"
+                  style={{ left: `${(((pickedFlaw.index + 1) / columns) * 100).toFixed(2)}%` }}
+                >
+                  {pickedFlaw.index + 1}
+                </span>
+              )}
+              <span
+                className={`cp-frog cp-frog--${frog % 2 === 0 ? "a" : "b"}${stumbling ? " cp-frog--stumble" : ""}`}
+                aria-hidden="true"
+                style={{ left: at(frog + 1) }}
+              >
+                🐸
+              </span>
+              {stumbling && (
+                <span className="cp-splash" aria-hidden="true" style={{ left: at(frog + 1) }}>
+                  💦
+                </span>
+              )}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}

@@ -1,0 +1,680 @@
+/* Activity engine (049-activity-engine): stage, scenes, feedback animations.
+   Every animation is gated on .activity-stage--animated / .scene-number-line--animated, which the
+   engine only sets when the device does not ask for reduced motion. */
+
+.activity-stage {
+  position: relative;
+}
+
+.activity-confetti {
+  position: absolute;
+  inset: -1rem -1rem 0;
+  width: calc(100% + 2rem);
+  height: calc(100% + 1rem);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.activity-stage--animated {
+  animation: stage-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.activity-stage--animated.activity-stage--wrong .scene-card,
+.activity-stage--animated.activity-stage--wrong .equation-card,
+.activity-stage--animated.activity-stage--wrong .choice-card {
+  animation: shake 0.4s ease;
+}
+
+/* ---- Cards ---- */
+
+.choice-card {
+  text-align: center;
+  background: linear-gradient(180deg, #f4f0ff, #ffffff);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1rem;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.choice-card p {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 5vw, 1.6rem);
+  font-weight: 700;
+  color: var(--color-purple-dark);
+  margin: 0;
+}
+
+.scene-card {
+  padding: 1.25rem 0.75rem;
+}
+
+.scene-card .scene-caption {
+  margin-top: 0.75rem;
+  font-size: clamp(1.15rem, 4.5vw, 1.4rem);
+}
+
+.choice-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.choice-option {
+  min-width: 4.5rem;
+  min-height: 3.25rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+
+/* ---- Counters ---- */
+
+.scene-counters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.scene-counters-cluster {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.scene-tray {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  gap: 0.2rem 0.35rem;
+  padding: 0.6rem 0.8rem;
+  min-width: 3rem;
+  min-height: 3rem;
+  background: #fff;
+  border: 3px dashed rgba(124, 77, 255, 0.25);
+  border-radius: var(--radius-md);
+  transition: opacity 0.4s ease;
+}
+
+.scene-tray[data-count="0"] {
+  grid-template-columns: none;
+}
+
+.scene-tray--hidden,
+.scene-ten-frame--hidden .scene-item {
+  visibility: hidden;
+}
+
+.scene-item {
+  display: inline-block;
+  font-size: clamp(1.6rem, 6.5vw, 2.3rem);
+  line-height: 1.15;
+}
+
+.activity-stage--animated .scene-item {
+  animation: item-pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.activity-stage--animated .scene--celebrate .scene-item {
+  animation: item-bounce 0.6s ease both;
+}
+
+.scene-operator {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--color-purple-dark);
+}
+
+.scene-operator--math {
+  font-size: clamp(2rem, 8vw, 2.8rem);
+}
+
+.scene-operator--vs {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  background: var(--color-yellow);
+  color: var(--color-ink);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+}
+
+/* ---- Ten-frame ---- */
+
+.scene-ten-frames {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.scene-ten-frame {
+  display: grid;
+  grid-template-columns: repeat(5, clamp(2.4rem, 11vw, 3.4rem));
+  grid-auto-rows: clamp(2.4rem, 11vw, 3.4rem);
+  border: 4px solid var(--color-purple);
+  border-radius: var(--radius-sm);
+  background: var(--color-purple);
+  gap: 4px;
+  overflow: hidden;
+}
+
+.scene-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+
+.scene-ten-frame .scene-item {
+  font-size: clamp(1.4rem, 6vw, 2rem);
+  transition: opacity 0.35s ease;
+}
+
+/* ---- Number line ---- */
+
+.scene-number-line {
+  display: block;
+  width: 100%;
+  max-width: 36rem;
+  margin: 0 auto;
+  overflow: visible;
+  font-family: var(--font-display);
+}
+
+.nl-axis {
+  stroke: var(--color-ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.nl-tick line {
+  stroke: var(--color-ink);
+  stroke-width: 3;
+}
+
+.nl-tick text {
+  font-size: 22px;
+  font-weight: 700;
+  fill: var(--color-ink-soft);
+}
+
+.nl-tick--marked text {
+  fill: var(--color-purple-dark);
+  font-size: 26px;
+}
+
+.nl-hop {
+  fill: none;
+  stroke: var(--color-teal);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.nl-hop--next {
+  stroke: var(--color-orange);
+  stroke-dasharray: 8 8;
+  opacity: 0.7;
+}
+
+.scene-number-line--animated .nl-hop:not(.nl-hop--next) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-hop 0.45s ease-out forwards;
+}
+
+.nl-unknown circle {
+  fill: var(--color-yellow);
+  stroke: var(--color-orange);
+  stroke-width: 3;
+}
+
+.nl-unknown text {
+  font-size: 24px;
+  font-weight: 800;
+  fill: var(--color-ink);
+}
+
+.nl-unknown--correct circle {
+  fill: #e4f9ec;
+  stroke: var(--color-green);
+}
+
+.nl-unknown--wrong circle {
+  fill: #ffe9eb;
+  stroke: var(--color-red);
+}
+
+.nl-frog text {
+  font-size: 34px;
+}
+
+.nl-frog--hop {
+  transform: translateX(var(--hop-dx));
+}
+
+.scene-number-line--animated .nl-frog--hop {
+  animation: frog-hop 0.6s ease-in-out both;
+}
+
+/* ---- Keyframes ---- */
+
+@keyframes stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes item-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-20deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes item-bounce {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: translateY(-10px) scale(1.15);
+  }
+}
+
+@keyframes draw-hop {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes frog-hop {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(calc(var(--hop-dx) / 2), -40px);
+  }
+  100% {
+    transform: translate(var(--hop-dx), 0);
+  }
+}
+
+/* ---- Pick-group (answer by tapping objects in a mixed field) ---- */
+
+.scene-card--answering {
+  padding: 1rem 0.5rem 1.1rem;
+}
+
+.scene-card--answering .scene-caption {
+  margin: 0 0 0.75rem;
+}
+
+.pick-field {
+  position: relative;
+  width: 100%;
+  height: clamp(15rem, 62vw, 21rem);
+  background: radial-gradient(circle at 30% 20%, #ffffff, #efe8ff 70%);
+  border: 3px dashed rgba(124, 77, 255, 0.25);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.pick-item {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: clamp(1.7rem, 7vw, 2.5rem);
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 2px 2px rgba(58, 46, 87, 0.15));
+}
+
+.pick-field--lined .pick-item {
+  cursor: default;
+  scale: var(--lined-scale, 1);
+}
+
+.activity-stage--animated .pick-item {
+  animation: pick-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+  transition:
+    left 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+    top 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+    scale 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.activity-stage--animated .pick-field:not(.pick-field--lined) .pick-item:hover {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.pick-item--picked {
+  transform: translate(-50%, -50%) scale(1.2);
+  filter: drop-shadow(0 0 6px var(--color-yellow)) drop-shadow(0 0 2px var(--color-orange));
+}
+
+.pick-item--extra {
+  filter: drop-shadow(0 0 7px var(--color-pink));
+}
+
+.activity-stage--animated .pick-field--lined .pick-item--extra {
+  animation: pick-extra 0.6s ease 0.8s 2;
+}
+
+.pick-choices {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.pick-choice {
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 2.4rem;
+  line-height: 1;
+  border-radius: 50%;
+  border: 3px solid var(--color-purple);
+  background: #fff;
+  box-shadow: 0 5px 0 var(--color-purple-dark);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.pick-choice:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.pick-choice:focus-visible {
+  outline: 4px solid var(--color-yellow);
+  outline-offset: 3px;
+}
+
+.pick-choice:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.pick-choice--picked:disabled {
+  opacity: 1;
+  background: #fff6d6;
+  border-color: var(--color-orange);
+}
+
+@keyframes pick-pop {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes pick-extra {
+  0%,
+  100% {
+    scale: var(--lined-scale, 1);
+  }
+  50% {
+    scale: calc(var(--lined-scale, 1) * 1.35);
+  }
+}
+
+/* ---- Count-path (frog hops the lily-pad path the child taps) ---- */
+
+.scene-count-path {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.75rem 0.5rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #d9f3ff, #bfe8fb);
+}
+
+.cp-lane {
+  display: block;
+  width: 100%;
+  min-height: 4.75rem;
+  padding: 0.35rem 0.4rem;
+  border: 3px solid transparent;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  font: inherit;
+  transition:
+    transform 0.12s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.cp-lane:hover:not(:disabled) {
+  transform: scale(1.02);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.cp-lane:focus-visible {
+  outline: 4px solid var(--color-yellow);
+  outline-offset: 2px;
+}
+
+.cp-lane:disabled {
+  cursor: default;
+  /* Browsers grey out (and make translucent) disabled-button text — emoji included. */
+  color: inherit;
+}
+
+.cp-lane--picked {
+  border-color: var(--color-orange);
+  background: rgba(255, 246, 214, 0.75);
+}
+
+.cp-lane--right {
+  border-color: var(--color-green);
+  background: rgba(228, 249, 236, 0.85);
+}
+
+.cp-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cp-columns), minmax(0, 1fr));
+  align-items: center;
+  gap: 0.2rem;
+  min-height: 3.6rem;
+  /* Headroom so the frog perches above a pad without hiding its number. */
+  padding-top: 1.5rem;
+}
+
+.cp-bank {
+  height: 70%;
+  border-radius: 40% 40% 10% 10%;
+  background: linear-gradient(180deg, #8fd694, #5cb85f);
+}
+
+.cp-pad {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  max-width: 3.6rem;
+  width: 100%;
+  justify-self: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #a6e3a1, #4caf50);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+  color: #fff;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.cp-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1rem, 4.6vw, 1.7rem);
+  line-height: 1;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+}
+
+.cp-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  max-width: 70%;
+  margin-top: 2px;
+}
+
+.cp-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.cp-pad--lit {
+  background: radial-gradient(circle at 35% 30%, #fff3b0, var(--color-yellow));
+  color: var(--color-ink);
+  transform: scale(1.08);
+}
+
+.cp-pad--lit .cp-dot {
+  background: var(--color-ink);
+}
+
+.cp-pad--flaw {
+  background: radial-gradient(circle at 35% 30%, #ffd0d6, var(--color-pink));
+}
+
+.cp-ghost {
+  position: absolute;
+  bottom: -0.8rem;
+  transform: translateX(-50%);
+  width: 2.2rem;
+  height: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px dashed var(--color-orange);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--color-orange);
+  z-index: 2;
+}
+
+.cp-frog {
+  position: absolute;
+  top: 0;
+  translate: -50% -12%;
+  font-size: clamp(1.5rem, 6vw, 2.2rem);
+  line-height: 1;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.2));
+}
+
+.cp-splash {
+  position: absolute;
+  top: 0;
+  translate: 35% -10%;
+  font-size: 1.4rem;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.activity-stage--animated .cp-frog {
+  transition: left 0.22s ease-in-out;
+}
+
+.activity-stage--animated .cp-frog--a {
+  animation: cp-hop-a 0.24s ease-out;
+}
+
+.activity-stage--animated .cp-frog--b {
+  animation: cp-hop-b 0.24s ease-out;
+}
+
+.activity-stage--animated .cp-frog--stumble {
+  animation: cp-stumble 0.6s ease both;
+}
+
+.activity-stage--animated .cp-pad--flaw {
+  animation: shake 0.4s ease;
+}
+
+.activity-stage--animated .cp-ghost,
+.activity-stage--animated .cp-splash {
+  animation: item-pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.activity-stage--animated .cp-lane--done .cp-pad {
+  animation: item-bounce 0.6s ease both;
+}
+
+@keyframes cp-hop-a {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes cp-hop-b {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes cp-stumble {
+  30% {
+    transform: rotate(-25deg) translateY(4px);
+  }
+  60% {
+    transform: rotate(15deg) translateY(8px);
+  }
+  100% {
+    transform: rotate(0) translateY(6px);
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activity-stage *,
+  .activity-stage {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* A comparison keeps its two groups side by side on one row — the answer options say "Left group"
+   / "Right group" — with narrower trays (3 per row) so both fit at phone width without wrapping. */
+.scene-counters--vs {
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+}
+
+.scene-counters--vs .scene-counters-cluster {
+  gap: 0.4rem;
+}
+
+.scene-counters--vs .scene-tray {
+  grid-template-columns: repeat(3, auto);
+  gap: 0.15rem 0.25rem;
+  padding: 0.4rem 0.45rem;
+  min-width: 0;
+}
+
+.scene-counters--vs .scene-item {
+  font-size: clamp(1.2rem, 4.6vw, 1.8rem);
+}

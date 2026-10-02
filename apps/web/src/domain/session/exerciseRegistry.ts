@@ -1,5 +1,5 @@
 import type { Competency } from "@learncoreskills/competency-model";
-import type { MasterySignal } from "@learncoreskills/plugin-engine";
+import type { MasterySignal, Scene } from "@learncoreskills/plugin-engine";
 
 import { getLoadedSubjectModule, subscribeToSubjectLoader } from "./subjectLoader.js";
 
@@ -21,11 +21,12 @@ export interface QuestionOption {
  * How a question is displayed and answered (017-baseline-mastery-tracking,
  * contracts/question-presentation.contract.md): "equation" is the original numeric-equation shape
  * every exercise used before this feature; "choice" is a small (2-4) fixed set of tappable options,
- * used by baseline skills whose answer isn't a typed number.
+ * used by baseline skills whose answer isn't a typed number. Either MAY carry a declarative `scene`
+ * the activity engine draws in place of the text form (049-activity-engine).
  */
 export type QuestionPresentation =
-  | { kind: "equation"; equation: string }
-  | { kind: "choice"; prompt: string; options: QuestionOption[] };
+  | { kind: "equation"; equation: string; scene?: Scene }
+  | { kind: "choice"; prompt: string; options: QuestionOption[]; scene?: Scene };
 
 /**
  * A question normalized for generic display: any exercise package's own question shape (different

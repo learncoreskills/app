@@ -12,7 +12,10 @@ import {
   type PracticeSessionFeedback,
   type PracticeSessionState,
 } from "../domain/session/practiceSession.js";
-import { composeMixedSession, type PracticeSessionSelection } from "../domain/session/mixedSession.js";
+import {
+  composeMixedSession,
+  type PracticeSessionSelection,
+} from "../domain/session/mixedSession.js";
 import type { NormalizedQuestion } from "../domain/session/exerciseRegistry.js";
 import { useMasterySignals } from "./useMasterySignals.js";
 
@@ -42,11 +45,14 @@ export function usePracticeSession({
   selections,
   onComplete,
   feedbackDelayMs = DEFAULT_FEEDBACK_DELAY_MS,
+  feedbackDelayFor,
 }: {
   childId: string;
   selections: PracticeSessionSelection[];
   onComplete: () => void;
   feedbackDelayMs?: number;
+  /** Per-question minimum feedback time, e.g. so an answer animation can finish (049). */
+  feedbackDelayFor?: (question: NormalizedQuestion) => number;
 }): UsePracticeSessionResult {
   const [state, setState] = useState<PracticeSessionState>(() => ({
     session: composeMixedSession(selections, Date.now()),
@@ -60,6 +66,10 @@ export function usePracticeSession({
   const readMasterySignals = useMasterySignals();
 
   const question = state.session.questions[state.currentIndex];
+  const feedbackDelay =
+    question && feedbackDelayFor
+      ? Math.max(feedbackDelayMs, feedbackDelayFor(question))
+      : feedbackDelayMs;
 
   // Per-question 100ms countdown tick, independent of React re-render timing (contract rule 2).
   useEffect(() => {
@@ -97,7 +107,7 @@ export function usePracticeSession({
       } else {
         setState(nextState);
       }
-    }, feedbackDelayMs);
+    }, feedbackDelay);
 
     return () => clearTimeout(timeout);
     // Deliberately scoped to [timedOut, state.feedback]: this effect only needs to fire on the
@@ -121,12 +131,10 @@ export function usePracticeSession({
       } else {
         setState(nextState);
       }
-    }, feedbackDelayMs);
+    }, feedbackDelay);
   }
 
-  const exerciseLabel = question
-    ? resolveExerciseForQuestion(question.raw, selections).label
-    : "";
+  const exerciseLabel = question ? resolveExerciseForQuestion(question.raw, selections).label : "";
 
   // Recomputed whenever signalVersion bumps (every submitAnswer/recordTimeout call persists a new
   // signal synchronously, per storage/masterySignals.ts's appendMasterySignal), so the displayed

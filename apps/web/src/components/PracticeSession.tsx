@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import { ActivityStage, sceneFeedbackHoldMs } from "../activity-engine/index.js";
+import type { NormalizedQuestion } from "../domain/session/exerciseRegistry.js";
 import { usePracticeSession } from "../hooks/usePracticeSession.js";
 import { useTranslation } from "../i18n/useTranslation.js";
 import { statusText } from "./SyllabusView.js";
@@ -20,7 +22,7 @@ export function PracticeSession({
   childId,
   selections,
   onComplete,
-  feedbackDelayMs = DEFAULT_FEEDBACK_DELAY_MS,
+  feedbackDelayMs,
 }: PracticeSessionProps) {
   const [answer, setAnswer] = useState("");
   const { t, lang } = useTranslation();
@@ -34,7 +36,16 @@ export function PracticeSession({
     correctAnswerDisplay,
     score,
     submitAnswer,
-  } = usePracticeSession({ childId, selections, onComplete, feedbackDelayMs });
+  } = usePracticeSession({
+    childId,
+    selections,
+    onComplete,
+    feedbackDelayMs: feedbackDelayMs ?? DEFAULT_FEEDBACK_DELAY_MS,
+    // Unless a caller pins the delay (tests), give an answer animation time to play out (049).
+    ...(feedbackDelayMs === undefined && {
+      feedbackDelayFor: (q: NormalizedQuestion) => sceneFeedbackHoldMs(q.presentation),
+    }),
+  });
 
   if (!question) return null;
 
@@ -83,11 +94,14 @@ export function PracticeSession({
           </span>
         )}
       </p>
-      {question.presentation.kind === "equation" ? (
-        <>
-          <div className="equation-card">
-            <p>{question.presentation.equation} = ?</p>
-          </div>
+      <ActivityStage
+        questionId={question.id}
+        presentation={question.presentation}
+        outcome={feedback === null ? "pending" : feedback.correct ? "correct" : "wrong"}
+        onAnswer={handleChoiceSubmit}
+        correctAnswer={question.correctAnswer}
+      >
+        {question.presentation.kind === "equation" ? (
           <form onSubmit={handleEquationSubmit} className="answer-form">
             <input
               type="number"
@@ -102,10 +116,7 @@ export function PracticeSession({
               {t("practiceSession.submit")}
             </button>
           </form>
-        </>
-      ) : (
-        <div className="choice-card">
-          <p>{question.presentation.prompt}</p>
+        ) : (
           <div className="choice-options" role="group" aria-label={t("practiceSession.answerOptionsAriaLabel")}>
             {question.presentation.options.map((option) => (
               <button
@@ -119,8 +130,8 @@ export function PracticeSession({
               </button>
             ))}
           </div>
-        </div>
-      )}
+        )}
+      </ActivityStage>
       {feedback !== null &&
         (feedback.correct ? (
           <p role="status" className="feedback-banner feedback-correct">

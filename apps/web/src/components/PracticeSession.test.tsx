@@ -279,7 +279,8 @@ describe("PracticeSession", () => {
       feedbackDelayMs: 50,
     });
 
-    const equationText = (screen.getByText(/[+-]/).textContent ?? "").replace(/ = \?$/, "");
+    // Drawn as a counters scene (049-activity-engine); its accessible name is the equation text.
+    const equationText = screen.getByRole("img", { name: / [+-] / }).getAttribute("aria-label") ?? "";
     const operator = equationText.includes(" + ") ? "+" : "-";
     const [leftPart, rightPart] = equationText.split(` ${operator} `);
     const leftCount = Array.from(leftPart!).length;
@@ -294,6 +295,58 @@ describe("PracticeSession", () => {
     await flushMicrotasks();
     const answers = await getRecentAnswers(childId, subjectIdFor(exerciseKey));
     expect(answers[0]?.competencyId).toBe("math.addition.baseline-concrete");
+    expect(answers[0]?.correct).toBe(true);
+  });
+
+  it("supports answering by tapping an object in a pick-group scene end to end (which-has-more, 049)", async () => {
+    const user = userEvent.setup();
+    const childId = "practice-pick-group-child";
+    const exerciseKey = "preschool-which-has-more";
+    const { container } = renderSession({
+      childId,
+      selections: [{ exerciseKey, grade: "P" }],
+      onComplete: vi.fn(),
+      feedbackDelayMs: 50,
+    });
+
+    const field = screen.getByRole("group", { name: /^Which has (MORE|FEWER)\?$/ });
+    const wantsMore = (field.getAttribute("aria-label") ?? "").includes("MORE");
+    const items = Array.from(container.querySelectorAll<HTMLElement>(".pick-item"));
+    const counts = new Map<string, number>();
+    for (const item of items) counts.set(item.textContent!, (counts.get(item.textContent!) ?? 0) + 1);
+    const [[emojiA, countA], [emojiB, countB]] = [...counts.entries()] as [[string, number], [string, number]];
+    const target = (countA > countB) === wantsMore ? emojiA : emojiB;
+
+    // No plain option buttons: the scene is the answer surface.
+    expect(container.querySelector(".choice-options")).toBeNull();
+    await user.click(items.find((item) => item.textContent === target)!);
+
+    expect(screen.getByText("Correct!")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
+    await flushMicrotasks();
+    const answers = await getRecentAnswers(childId, subjectIdFor(exerciseKey));
+    expect(answers[0]?.correct).toBe(true);
+  });
+
+  it("supports answering by tapping a lily-pad lane in a count-path scene end to end (count-in-order, 049)", async () => {
+    const user = userEvent.setup();
+    const childId = "practice-count-path-child";
+    const exerciseKey = "preschool-count-in-order";
+    renderSession({
+      childId,
+      selections: [{ exerciseKey, grade: "P" }],
+      onComplete: vi.fn(),
+      feedbackDelayMs: 50,
+    });
+
+    const n = Number(/Count to (\d+)\./.exec(screen.getByRole("group").getAttribute("aria-label")!)![1]);
+    const right = Array.from({ length: n }, (_, i) => String(i + 1)).join(", ");
+    await user.click(screen.getByRole("button", { name: right }));
+
+    expect(screen.getByText("Correct!")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
+    await flushMicrotasks();
+    const answers = await getRecentAnswers(childId, subjectIdFor(exerciseKey));
     expect(answers[0]?.correct).toBe(true);
   });
 
