@@ -30,8 +30,7 @@ function lastmodFor(route: RouteDescriptor): string | null {
  *  `SitemapEntry` validation rule: bare/legacy redirect routes are never listed). */
 export function sitemapEntriesFrom(routes: RouteDescriptor[]): SitemapEntry[] {
   return routes
-    // The bare `/:subjectId` only redirects to a grade URL, so it is not a page worth indexing.
-    .filter((route) => route.kind !== "legacyRedirect" && route.kind !== "subject")
+    .filter((route) => route.kind !== "legacyRedirect")
     .map((route) => ({
       loc: canonicalUrlFor(route),
       lang: route.lang,

@@ -7,7 +7,7 @@ import { allSubjects } from "../domain/curriculum/curriculum.js";
 import { skillsFrameworkDomains } from "../domain/curriculum/skillsFramework.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
 import { tierUrlSegment, uniqueSlugFor } from "../domain/curriculum/subjectSyllabus.js";
-import type { RouteDescriptor, SubjectGradeRouteDescriptor, SyllabusItemRouteDescriptor } from "./types.js";
+import type { RouteDescriptor, SyllabusItemRouteDescriptor } from "./types.js";
 
 const LANGUAGES: Language[] = ["en", "fr"];
 const GRADE_TIERS: SkillsFrameworkTier[] = ["P", "G1", "G2", "G3", "G4", "G5"];
@@ -16,10 +16,7 @@ const GRADE_TIERS: SkillsFrameworkTier[] = ["P", "G1", "G2", "G3", "G4", "G5"];
  *  every route MUST have both an "en" and an "fr" entry). */
 function pair(
   path: string,
-  kind: Exclude<
-    RouteDescriptor["kind"],
-    "legacyRedirect" | "syllabusEntry" | "activity" | "subjectGrade" | "subjectGradeActivities"
-  >,
+  kind: Exclude<RouteDescriptor["kind"], "legacyRedirect" | "syllabusEntry" | "activity">,
   sourceId: string | null,
 ): RouteDescriptor[] {
   return LANGUAGES.map((lang) => ({ path, lang, kind, sourceId }));
@@ -52,25 +49,6 @@ function subjectRoutes(): RouteDescriptor[] {
     .filter((id) => !trackedIds.includes(id));
   const allIds = [...trackedIds, ...referenceIds];
   return allIds.flatMap((id) => pair(`/${id}`, "subject", id));
-}
-
-/** The subject page is addressed by an explicit grade, never by who is looking at it: one
- *  `/:subjectId/:grade` (Syllabus tab) and one `/:subjectId/:grade/activities` (Activity tab) per
- *  grade with at least one framework bullet — the same grade list `SubjectPracticePage` offers.
- *  The bare `/:subjectId` only redirects (client-side) to the viewer's grade. */
-function subjectGradeRoutes(): RouteDescriptor[] {
-  const trackedIds = allSubjects.map((s) => s.id);
-  const referenceIds = skillsFrameworkDomains.map((d) => d.domainKey).filter((id) => !trackedIds.includes(id));
-  return [...trackedIds, ...referenceIds].flatMap((subjectId) => {
-    const byTier = skillsFrameworkSkillsByDomain[subjectId];
-    if (byTier === undefined) return [];
-    return GRADE_TIERS.filter((tier) => (byTier[tier]?.length ?? 0) > 0).flatMap((tier) => {
-      const base = `/${subjectId}/${tierUrlSegment(tier)}`;
-      const make = (path: string, kind: SubjectGradeRouteDescriptor["kind"]): SubjectGradeRouteDescriptor[] =>
-        LANGUAGES.map((lang) => ({ path, lang, kind, sourceId: path, subjectId, grade: tier }));
-      return [...make(base, "subjectGrade"), ...make(`${base}/activities`, "subjectGradeActivities")];
-    });
-  });
 }
 
 /**
@@ -199,7 +177,6 @@ export function allRoutes(): RouteDescriptor[] {
   const canonical = [
     ...homeAndParentRoutes(),
     ...subjectRoutes(),
-    ...subjectGradeRoutes(),
     ...syllabusEntryRoutes(),
     ...activityRoutes(),
     ...docsRoutes(),

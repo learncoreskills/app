@@ -14,8 +14,6 @@ export interface RouteDescriptor {
   kind:
     | "home"
     | "subject"
-    | "subjectGrade"
-    | "subjectGradeActivities"
     | "syllabusEntry"
     | "activity"
     | "docsIndex"
@@ -42,14 +40,6 @@ export interface SyllabusItemRouteDescriptor extends RouteDescriptor {
   kind: "syllabusEntry" | "activity";
   subjectId: string;
   itemLabel: string;
-  grade: SkillsFrameworkTier;
-}
-
-/** Explicit-grade subject pages: `/:subjectId/:grade` (Syllabus tab) and
- *  `/:subjectId/:grade/activities` (Activity tab) — one URL, one page, independent of the child. */
-export interface SubjectGradeRouteDescriptor extends RouteDescriptor {
-  kind: "subjectGrade" | "subjectGradeActivities";
-  subjectId: string;
   grade: SkillsFrameworkTier;
 }
 

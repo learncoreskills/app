@@ -24,7 +24,6 @@ import {
 import { buildMathematicsSyllabusGrade } from "../domain/curriculum/syllabus.js";
 import { AdSquareCard } from "./AdSquareCard.js";
 import { BuildInfo } from "./BuildInfo.js";
-import { NotFoundPage } from "./NotFoundPage.js";
 import { PracticeSession } from "./PracticeSession.js";
 import { ListToolbar, type StatusFilter } from "./ListToolbar.js";
 import { statusText, SyllabusView } from "./SyllabusView.js";
@@ -85,9 +84,8 @@ function paramsKey(
   grade: string | undefined,
   itemSlug: string | undefined,
   activitySlug: string | undefined,
-  listTab: Tab | undefined = undefined,
 ): string {
-  return `${subjectId ?? ""}|${grade ?? ""}|${itemSlug ?? ""}|${activitySlug ?? ""}|${listTab ?? ""}`;
+  return `${subjectId ?? ""}|${grade ?? ""}|${itemSlug ?? ""}|${activitySlug ?? ""}`;
 }
 
 /** someimprovements.md (#8): the grade (if any) whose rows include a row with this exact URL
@@ -157,14 +155,6 @@ export function SubjectPracticePage() {
   const { t, lang } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
-  // `/:subjectId/:grade/activities` is the Activity tab's own URL; `/:subjectId/:grade` is the
-  // Syllabus tab's. Only meaningful (and only read) when there is no item/activity slug.
-  const listTab: Tab | undefined =
-    gradeParam === undefined || itemSlug !== undefined || activitySlug !== undefined
-      ? undefined
-      : location.pathname.endsWith("/activities") || location.pathname.endsWith("/activities/")
-        ? "activity"
-        : "syllabus";
 
   // someimprovements.md (#9): `exercises`/`allCompetencies` (curriculum.ts) are empty until the
   // mathematics subject module finishes its async load (029-independent-deployment's
@@ -208,7 +198,7 @@ export function SubjectPracticePage() {
         routeGrade ?? findGradeForItemSlug(pageSource, AVAILABLE_GRADES, itemSlug) ?? defaultGrade();
       return { name: "tabs", tab: "syllabus", grade };
     }
-    return { name: "tabs", tab: listTab ?? "syllabus", grade: routeGrade ?? defaultGrade() };
+    return { name: "tabs", tab: "syllabus", grade: defaultGrade() };
   }
 
   const [screen, setScreen] = useState<Screen>(computeScreenFromParams);
@@ -223,43 +213,23 @@ export function SubjectPracticePage() {
   // hasn't already accounted for. `syncedParamsKey` is pre-set by `selectActivity`/the session's
   // `onComplete` below (which change the URL *and* `screen` manually, together) so this effect
   // doesn't immediately stomp their own manual state right back to the params-derived default.
-  const syncedParamsKey = useRef(paramsKey(subjectId, gradeParam, itemSlug, activitySlug, listTab));
+  const syncedParamsKey = useRef(paramsKey(subjectId, gradeParam, itemSlug, activitySlug));
   useEffect(() => {
-    const nextKey = paramsKey(subjectId, gradeParam, itemSlug, activitySlug, listTab);
+    const nextKey = paramsKey(subjectId, gradeParam, itemSlug, activitySlug);
     if (nextKey === syncedParamsKey.current) return;
     syncedParamsKey.current = nextKey;
     setScreen(computeScreenFromParams());
-  }, [subjectId, gradeParam, itemSlug, activitySlug, listTab]);
+  }, [subjectId, gradeParam, itemSlug, activitySlug]);
 
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
-
-  // `/x/y` where x is no subject (e.g. the removed `/subjects/mathematics`) is a 404, not a
-  // redirect home — only the bare unknown `/x` keeps redirecting.
-  if (pageSource.kind === "not-found" && gradeParam !== undefined) return <NotFoundPage />;
 
   if (activeChildId === null || pageSource.kind === "not-found") {
     return <Navigate to={`/${lang}/`} replace />;
   }
 
-  // A bare `/:subjectId` has no grade of its own: send it to the explicit grade URL (the child's
-  // grade, else the lowest one) so every page is reachable at exactly one address.
-  if (gradeParam === undefined && itemSlug === undefined && activitySlug === undefined) {
-    return <Navigate to={tabPath(defaultGrade(), "syllabus")} replace />;
-  }
-  if (gradeParam !== undefined) {
-    const routeGrade = gradeFromRouteParam(gradeParam);
-    if (routeGrade === undefined || !AVAILABLE_GRADES.includes(routeGrade)) return <NotFoundPage />;
-  }
-
-  function tabPath(grade: Grade, tab: Tab): string {
-    const base = `/${lang}/${subjectId ?? ""}/${tierUrlSegment(GRADE_TIER[grade])}`;
-    return tab === "activity" ? `${base}/activities` : base;
-  }
-
   function selectTab(tab: Tab): void {
-    if (screen.name !== "tabs") return;
-    navigate(tabPath(screen.grade, tab));
+    setScreen((current) => ({ name: "tabs", tab, grade: current.name === "tabs" ? current.grade : defaultGrade() }));
   }
 
   // Pushes the activity's own grade-scoped URL (seo/routes.ts's activityRoutes() shape) so the
@@ -287,7 +257,7 @@ export function SubjectPracticePage() {
     const index = AVAILABLE_GRADES.indexOf(screen.grade);
     const nextGrade = AVAILABLE_GRADES[index + direction];
     if (nextGrade !== undefined) {
-      navigate(tabPath(nextGrade, screen.tab));
+      setScreen({ name: "tabs", tab: screen.tab, grade: nextGrade });
     }
   }
 

@@ -46,7 +46,7 @@ describe("sitemapEntriesFrom", () => {
 
   it("returns 1:1 output length excluding legacyRedirect, with correct lang/loc per entry", () => {
     const entries = sitemapEntriesFrom(FIXTURE_ROUTES);
-    const nonRedirect = FIXTURE_ROUTES.filter((r) => r.kind !== "legacyRedirect" && r.kind !== "subject");
+    const nonRedirect = FIXTURE_ROUTES.filter((r) => r.kind !== "legacyRedirect");
     expect(entries).toHaveLength(nonRedirect.length);
     for (const [i, entry] of entries.entries()) {
       const route = nonRedirect[i]!;
@@ -57,7 +57,7 @@ describe("sitemapEntriesFrom", () => {
 
   it("matches the real allRoutes() non-legacyRedirect output length exactly (SC-001)", () => {
     const routes = allRoutes();
-    const nonRedirect = routes.filter((r) => r.kind !== "legacyRedirect" && r.kind !== "subject");
+    const nonRedirect = routes.filter((r) => r.kind !== "legacyRedirect");
     expect(sitemapEntriesFrom(routes)).toHaveLength(nonRedirect.length);
   });
 });

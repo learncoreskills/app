@@ -104,9 +104,9 @@ describe("AppNav current-page indicator", () => {
   it("points the Grade and Activity crumbs back at the subject page, not the current page", () => {
     renderAt("/mathematics/p/activity/baseline-shape-recognition.html");
     const gradeLink = screen.getByRole("link", { name: "Pre-school baseline" });
-    expect(gradeLink).toHaveAttribute("href", "/en/mathematics/p");
+    expect(gradeLink).toHaveAttribute("href", "/en/mathematics");
     const activityTabLink = screen.getByRole("link", { name: "Activity" });
-    expect(activityTabLink).toHaveAttribute("href", "/en/mathematics/p/activities");
+    expect(activityTabLink).toHaveAttribute("href", "/en/mathematics");
   });
 
   it('shows "Home | Documentation" at /docs and /docs/:id', () => {

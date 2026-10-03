@@ -334,7 +334,6 @@ function renderSubjectAt(path: string) {
       <ProfilesProvider>
         <Routes>
           <Route path="/:lang/:subjectId" element={<SubjectPracticePage />} />
-          <Route path="/:lang/:subjectId/:grade" element={<SubjectPracticePage />} />
         </Routes>
       </ProfilesProvider>
     </MemoryRouter>,

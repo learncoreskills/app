@@ -11,12 +11,7 @@ import {
 import { skillsFrameworkSkillsByDomainFr } from "../domain/curriculum/skillsFrameworkSkills.fr.js";
 import { prerenderMathExercises } from "../content/prerenderMathExercises.js";
 import { resolveContent } from "../i18n/contentStrings.js";
-import type {
-  PageMetadata,
-  RouteDescriptor,
-  SubjectGradeRouteDescriptor,
-  SyllabusItemRouteDescriptor,
-} from "./types.js";
+import type { PageMetadata, RouteDescriptor, SyllabusItemRouteDescriptor } from "./types.js";
 
 const SITE_ORIGIN = "https://learncoreskills.com";
 const SITE_NAME = "Learn Core Skills";
@@ -241,24 +236,6 @@ export function pageMetadataFor(route: RouteDescriptor): PageMetadata {
       const label = subjectLabelFor(route.sourceId ?? "", route.lang);
       const description = subjectDescriptionFor(route.sourceId ?? "", label, route.lang);
       return buildMetadata(route, label, description, { type: "website" });
-    }
-
-    case "subjectGrade":
-    case "subjectGradeActivities": {
-      const { subjectId, grade } = route as SubjectGradeRouteDescriptor;
-      const subjectLabel = subjectLabelFor(subjectId, route.lang);
-      const gradeLabel = resolveContent(`skillsFramework.tier.${grade}`, route.lang, skillsFrameworkTierLabels[grade]);
-      const activities = route.kind === "subjectGradeActivities";
-      const fr = route.lang === "fr";
-      const title = `${subjectLabel} — ${gradeLabel}${activities ? (fr ? " — Activités" : " — Activities") : ""}`;
-      const description = fr
-        ? activities
-          ? `Activités de pratique de ${subjectLabel} pour ${gradeLabel}.`
-          : `Programme de ${subjectLabel} pour ${gradeLabel}, compétence par compétence.`
-        : activities
-          ? `${subjectLabel} practice activities for ${gradeLabel}.`
-          : `The ${subjectLabel} syllabus for ${gradeLabel}, skill by skill.`;
-      return buildMetadata(route, title, truncateForMeta(description), { type: "website" });
     }
 
     case "syllabusEntry": {
