@@ -8,6 +8,7 @@ import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "../doma
 import { uniqueSlugFor } from "../domain/curriculum/subjectSyllabus.js";
 import { mathTopicIdForBullet, mathTopicIdsForTier } from "../domain/curriculum/topics.js";
 import { allRoutes } from "./routes.js";
+import { seedMathTopicReferenceIds } from "./seedTopicsForTests.js";
 
 const FIXTURE_POSTS = [
   { id: "post-a", date: "2026-09-14", title: "Post A", summary: "Summary A", contentUrl: "post-a.md" },
@@ -68,10 +69,13 @@ describe("allRoutes", () => {
     );
     await ensureBlogPostsLoaded();
     resetMathExercisesForTests();
+    // Mathematics paths nest under a topic, which needs the (here absent) module's reference ids.
+    seedMathTopicReferenceIds();
   });
 
   afterEach(() => {
     vi.unstubAllGlobals();
+    resetMathExercisesForTests();
   });
 
   it("produces both an en and an fr descriptor for every non-legacyRedirect path", () => {
@@ -110,7 +114,7 @@ describe("allRoutes", () => {
   it("produces exactly one legacyRedirect descriptor per distinct non-.html path except '/' (the SPA shell, not a legacy redirect)", () => {
     const routes = allRoutes();
     // someimprovements.md (#8) / 041-syllabus-grade-url-structure: a syllabusEntry/activity route's
-    // (grade-scoped) path already ends in `.html` and has no bare-path predecessor to redirect from
+    // (grade-scoped) path is a new URL with no bare-path predecessor to redirect from
     // via the generic bare-language mechanism (routes.ts's legacyRedirectRoutes excludes them) —
     // this invariant only covers the pre-existing directory-style paths. 047-flatten-subject-urls
     // (research.md Decision 4): the old flat syllabus/activity `.html` paths no longer get a
@@ -119,7 +123,14 @@ describe("allRoutes", () => {
     // Grade/tab pages (`/:id/:grade[/activity]`) are new URLs too, with no bare-path predecessor.
     const canonicalPaths = new Set(
       routes
-        .filter((r) => r.kind !== "legacyRedirect" && r.kind !== "subjectGrade" && !r.path.endsWith(".html"))
+        .filter(
+          (r) =>
+            r.kind !== "legacyRedirect" &&
+            r.kind !== "subjectGrade" &&
+            r.kind !== "syllabusEntry" &&
+            r.kind !== "activity" &&
+            !r.path.endsWith(".html"),
+        )
         .map((r) => r.path),
     );
     const bareLegacyRoutes = routes.filter((r) => r.kind === "legacyRedirect" && !r.path.endsWith(".html"));
@@ -156,16 +167,16 @@ describe("allRoutes", () => {
   // 041-syllabus-grade-url-structure: syllabus paths now carry a grade segment, each with a
   // `grade` field and a matching legacyRedirect descriptor at the old flat path.
   describe("syllabusEntry routes", () => {
-    it("produces one /:id/:grade/syllabus/:slug.html route per skillsFrameworkSkillsByDomain label, for a tracked subject", () => {
+    it("produces one /:id/:grade/:topic/:slug route per skillsFrameworkSkillsByDomain label, for a tracked subject", () => {
       const routes = allRoutes().filter(
         (r) => r.kind === "syllabusEntry" && r.lang === "en" && r.path.startsWith("/mathematics/"),
       );
       const expectedLabels = skillsFrameworkSkillsByDomain["mathematics"]?.P ?? [];
       const takenSlugs = new Set<string>();
-      // Mathematics rows live under their topic (`/mathematics/p/<topic>/syllabus/<slug>.html`).
+      // Mathematics rows live under their topic (`/mathematics/p/<topic>/<slug>`).
       const expectedPaths = expectedLabels.map((label, index) => {
         const topic = mathTopicIdForBullet("P", index);
-        return `/mathematics/p${topic !== undefined ? `/${topic}` : ""}/syllabus/${uniqueSlugFor(label, takenSlugs)}.html`;
+        return `/mathematics/p/${topic}/${uniqueSlugFor(label, takenSlugs)}`;
       });
       for (const path of expectedPaths) {
         expect(routes.some((r) => r.path === path), `expected a route at ${path}`).toBe(true);
@@ -178,7 +189,7 @@ describe("allRoutes", () => {
       );
       for (const tier of GRADE_TIERS) {
         const tierRoutes = routes.filter((r) =>
-          new RegExp(`^/mathematics/${tier.toLowerCase()}(/[^/]+)?/syllabus/`).test(r.path),
+          new RegExp(`^/mathematics/${tier.toLowerCase()}/[^/]+/[^/]+$`).test(r.path),
         );
         const expectedCount = skillsFrameworkSkillsByDomain["mathematics"]?.[tier]?.length ?? 0;
         expect(tierRoutes).toHaveLength(expectedCount);
@@ -263,7 +274,8 @@ describe("allRoutes", () => {
         targetGrade,
         gradeCount: 1,
         prerequisiteIds: [],
-      };
+        frameworkSkillId: `mathematics.${targetGrade === "P" ? "P" : `G${targetGrade}`}.0`,
+      } as ReturnType<typeof competencyAt>;
     }
 
     it("produces no activity routes when prerenderMathExercises is empty", () => {
@@ -271,7 +283,7 @@ describe("allRoutes", () => {
       expect(routes).toEqual([]);
     });
 
-    it("produces one /mathematics/:grade/activity/:key.html route per exercise per applicable grade, deduped by key", () => {
+    it("produces one /mathematics/:grade/:topic/:skill/activities/:key route per exercise per skill, deduped by key", () => {
       const addition = competencyAt("addition", 1);
       const subtraction = competencyAt("subtraction", 2);
       prerenderMathExercises.push(
@@ -287,12 +299,12 @@ describe("allRoutes", () => {
       const routes = allRoutes().filter((r) => r.kind === "activity" && r.lang === "en");
 
       expect(routes.map((r) => r.path).sort()).toEqual([
-        "/mathematics/g1/activity/addition.html",
-        "/mathematics/g2/activity/subtraction.html",
+        "/mathematics/g1/numbers/addition/activities/addition",
+        "/mathematics/g2/numbers/subtraction/activities/subtraction",
       ]);
     });
 
-    it("populates the grade field, one route per distinct targetGrade across an exercise's competencies", () => {
+    it("populates the grade field, one route per distinct skill across an exercise's competencies", () => {
       prerenderMathExercises.push({
         key: "mixed",
         label: "Mixed",
@@ -301,7 +313,7 @@ describe("allRoutes", () => {
 
       const routes = allRoutes().filter((r) => r.kind === "activity" && r.lang === "en" && r.sourceId?.includes("mixed"));
 
-      expect(routes.map((r) => (r as { grade?: string }).grade).sort()).toEqual(["G1", "G2"]);
+      expect(routes.map((r) => (r as { grade?: string }).grade).sort()).toEqual(["G1", "G1", "G2"]);
     });
 
     // 047-flatten-subject-urls (research.md Decision 4 / FR-006): the old grade-less flat activity

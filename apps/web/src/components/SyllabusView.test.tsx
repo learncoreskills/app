@@ -161,22 +161,22 @@ describe("SyllabusView", () => {
 
   // someimprovements.md (#8b) / 041-syllabus-grade-url-structure: a row's title is now a link to
   // its own grade-scoped crawlable page (lowercase :grade segment).
-  it("links each row's title to its own grade-scoped /:id/:grade/syllabus/:slug.html page", () => {
-    renderView({ rows: [row({ id: "count-to-1000", label: "Count to 1000" })] }, "en");
+  it("links each row's title to its own grade-scoped /:id/:grade/:slug page", () => {
+    renderView({ rows: [row({ id: "count-to-1000", topic: "numbers", label: "Count to 1000" })] }, "en");
     const link = screen.getByRole("link", { name: /Count to 1000/ });
-    expect(link).toHaveAttribute("href", "/en/mathematics/p/syllabus/count-to-1000.html");
+    expect(link).toHaveAttribute("href", "/en/mathematics/p/numbers/count-to-1000");
   });
 
   it("uses the row's dotted id's last segment as the link slug for a tracked-competency row", () => {
-    renderView({ rows: [row({ id: "math.number-sense.skip-counting", label: "Skip counting" })] }, "en");
+    renderView({ rows: [row({ id: "math.number-sense.skip-counting", topic: "numbers", label: "Skip counting" })] }, "en");
     const link = screen.getByRole("link", { name: /Skip counting/ });
-    expect(link).toHaveAttribute("href", "/en/mathematics/p/syllabus/skip-counting.html");
+    expect(link).toHaveAttribute("href", "/en/mathematics/p/numbers/skip-counting");
   });
 
   it("lowercases a non-P grade tier in the link too", () => {
-    renderView({ rows: [row({ id: "count-to-1000", label: "Count to 1000" })], grade: "G2" }, "en");
+    renderView({ rows: [row({ id: "count-to-1000", topic: "numbers", label: "Count to 1000" })], grade: "G2" }, "en");
     const link = screen.getByRole("link", { name: /Count to 1000/ });
-    expect(link).toHaveAttribute("href", "/en/mathematics/g2/syllabus/count-to-1000.html");
+    expect(link).toHaveAttribute("href", "/en/mathematics/g2/numbers/count-to-1000");
   });
 
   describe("French localization (028-french-localization)", () => {
@@ -215,9 +215,9 @@ describe("SyllabusView", () => {
     });
 
     it("links each row's title to its /fr/... page in French", () => {
-      renderView({ rows: [row({ id: "count-to-1000", label: "Compter jusqu'à 1000" })] }, "fr");
+      renderView({ rows: [row({ id: "count-to-1000", topic: "numbers", label: "Compter jusqu'à 1000" })] }, "fr");
       const link = screen.getByRole("link", { name: /Compter jusqu'à 1000/ });
-      expect(link).toHaveAttribute("href", "/fr/mathematics/p/syllabus/count-to-1000.html");
+      expect(link).toHaveAttribute("href", "/fr/mathematics/p/numbers/count-to-1000");
     });
 
     it("renders the score fraction in French too, using the same digits-only format (048-syllabus-progress-score)", () => {

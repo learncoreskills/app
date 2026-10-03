@@ -253,11 +253,11 @@ const fr: ContentTable = {
 
   // --- Skills-framework tier labels ---
   "skillsFramework.tier.P": "Maternelle",
-  "skillsFramework.tier.G1": "1re année",
-  "skillsFramework.tier.G2": "2e année",
-  "skillsFramework.tier.G3": "3e année",
-  "skillsFramework.tier.G4": "4e année",
-  "skillsFramework.tier.G5": "5e année",
+  "skillsFramework.tier.G1": "Niveau 1",
+  "skillsFramework.tier.G2": "Niveau 2",
+  "skillsFramework.tier.G3": "Niveau 3",
+  "skillsFramework.tier.G4": "Niveau 4",
+  "skillsFramework.tier.G5": "Niveau 5",
 };
 
 const tables: Record<Language, ContentTable> = { en, fr };

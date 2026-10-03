@@ -68,45 +68,50 @@ describe("AppNav current-page indicator", () => {
     expect(getBreadcrumb().textContent).toBe("Home | Science");
   });
 
-  it("extends the trail with 'Grade | Activity | <name>' for a grade-scoped activity deep link (lowercase :grade segment)", () => {
-    renderAt("/mathematics/p/activity/baseline-shape-recognition.html");
+  // Mathematics nests topic, skill and activity under the grade: /mathematics/:grade/:topic/:skill/activities/:key.
+  it("extends the trail with 'Grade | Topic | Skill | Activity | <name>' for a skill's activity page", () => {
+    renderAt("/mathematics/p/geometry/baseline-shapes/activities/baseline-shape-recognition");
     expect(getBreadcrumb().textContent).toBe(
-      "Home | Mathematics | Pre-school baseline | Activity | Shape Recognition",
+      "Home | Mathematics | Pre-school baseline | Geometry | Places an object as told: in, on, under, next to, behind, in front of. | Activity | Shape Recognition",
     );
   });
 
-  it("still resolves the grade label for an already-indexed uppercase :grade segment", () => {
-    renderAt("/mathematics/G1/activity/baseline-shape-recognition.html");
+  it("resolves the grade label for an uppercase :grade segment too", () => {
+    renderAt("/mathematics/G1/geometry");
+    expect(getBreadcrumb().textContent).toBe("Home | Mathematics | Grade 1 | Geometry");
+  });
+
+  it("ends the trail at 'Topic | Activity' on a topic's own activities page", () => {
+    renderAt("/mathematics/p/geometry/activities");
+    expect(getBreadcrumb().textContent).toBe("Home | Mathematics | Pre-school baseline | Geometry | Activity");
+  });
+
+  it("ends the trail at the skill's own name for a skill page", () => {
+    renderAt("/mathematics/p/geometry/baseline-shapes");
     expect(getBreadcrumb().textContent).toBe(
-      "Home | Mathematics | Grade 1 | Activity | Shape Recognition",
+      "Home | Mathematics | Pre-school baseline | Geometry | Places an object as told: in, on, under, next to, behind, in front of.",
     );
   });
 
-  it("extends the trail with 'activity | <name>' (no grade) for the older flat /activities/:key.html link", () => {
-    renderAt("/mathematics/activities/baseline-shape-recognition.html");
-    expect(getBreadcrumb().textContent).toBe("Home | Mathematics | Activity | Shape Recognition");
-  });
-
-  it("extends the trail with 'Grade | Syllabus | <item name>' for a grade-scoped syllabus item deep link", () => {
-    renderAt("/mathematics/p/syllabus/baseline-shapes.html");
+  it("falls back to the raw slug when the skill's own row can't be found", () => {
+    renderAt("/mathematics/p/geometry/not-a-real-slug");
     expect(getBreadcrumb().textContent).toBe(
-      "Home | Mathematics | Pre-school baseline | Syllabus | Places an object as told: in, on, under, next to, behind, in front of.",
+      "Home | Mathematics | Pre-school baseline | Geometry | not-a-real-slug",
     );
   });
 
-  it("falls back to the raw slug when the syllabus item's own row can't be found", () => {
-    renderAt("/mathematics/p/syllabus/not-a-real-slug.html");
-    expect(getBreadcrumb().textContent).toBe(
-      "Home | Mathematics | Pre-school baseline | Syllabus | not-a-real-slug",
+  it("points every crumb at the page one level up, not the current page", () => {
+    renderAt("/mathematics/p/geometry/baseline-shapes/activities/baseline-shape-recognition");
+    expect(screen.getByRole("link", { name: "Pre-school baseline" })).toHaveAttribute("href", "/en/mathematics/p");
+    expect(screen.getByRole("link", { name: "Geometry" })).toHaveAttribute("href", "/en/mathematics/p/geometry");
+    expect(screen.getByRole("link", { name: /Places an object/ })).toHaveAttribute(
+      "href",
+      "/en/mathematics/p/geometry/baseline-shapes",
     );
-  });
-
-  it("points the Grade and Activity crumbs at the grade's own pages, not the current page", () => {
-    renderAt("/mathematics/p/activity/baseline-shape-recognition.html");
-    const gradeLink = screen.getByRole("link", { name: "Pre-school baseline" });
-    expect(gradeLink).toHaveAttribute("href", "/en/mathematics/p");
-    const activityTabLink = screen.getByRole("link", { name: "Activity" });
-    expect(activityTabLink).toHaveAttribute("href", "/en/mathematics/p/activity");
+    expect(screen.getByRole("link", { name: "Activity" })).toHaveAttribute(
+      "href",
+      "/en/mathematics/p/geometry/baseline-shapes/activities",
+    );
   });
 
   it('shows "Home | Documentation" at /docs and /docs/:id', () => {

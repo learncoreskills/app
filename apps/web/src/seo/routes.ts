@@ -126,6 +126,8 @@ function syllabusEntryRoutes(): RouteDescriptor[] {
       return labels.flatMap((label, index) => {
         const slug = uniqueSlugFor(label, takenSlugs);
         const topic = subjectId === "mathematics" ? mathTopicIdForBullet(tier, index) : undefined;
+        // Mathematics skills live under their topic; a bullet no topic owns has no page.
+        if (subjectId === "mathematics" && topic === undefined) return [];
         const newPath = subjectSkillPath(subjectId, tier, topic, slug);
         return syllabusItemPair(newPath, "syllabusEntry", subjectId, label, tier);
       });

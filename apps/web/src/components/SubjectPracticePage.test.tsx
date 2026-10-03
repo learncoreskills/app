@@ -8,18 +8,16 @@ import { ProfilesProvider } from "../hooks/useProfiles.js";
 import { skillsFrameworkSkillsByDomain } from "../domain/curriculum/skillsFrameworkSkills.js";
 import { SubjectPracticePage } from "./SubjectPracticePage.js";
 
-/** The Mathematics topic routes of App.tsx's real tree (grade overview aside): a topic's Syllabus and
- *  Activity tabs and the single syllabus/activity pages nested under the topic. */
+/** The Mathematics topic routes of App.tsx's real tree (grade overview aside): a topic's skills and
+ *  activities, one skill, that skill's activities, and one activity — all nested under the grade. */
 const topicRoutes = (
   <>
     <Route path="/:lang/:subjectId/:grade/:topic" element={<SubjectPracticePage />} />
-    <Route path="/:lang/:subjectId/:grade/:topic/activity" element={<SubjectPracticePage />} />
+    <Route path="/:lang/:subjectId/:grade/:topic/activities" element={<SubjectPracticePage />} />
+    <Route path="/:lang/:subjectId/:grade/:topic/:skill" element={<SubjectPracticePage />} />
+    <Route path="/:lang/:subjectId/:grade/:topic/:skill/activities" element={<SubjectPracticePage />} />
     <Route
-      path="/:lang/:subjectId/:grade/:topic/syllabus/:itemSlug.html"
-      element={<SubjectPracticePage />}
-    />
-    <Route
-      path="/:lang/:subjectId/:grade/:topic/activity/:activitySlug.html"
+      path="/:lang/:subjectId/:grade/:topic/:skill/activities/:activitySlug"
       element={<SubjectPracticePage />}
     />
   </>
@@ -268,12 +266,12 @@ describe("SubjectPracticePage", () => {
       expect(screen.getByTestId("pathname")).toHaveTextContent("/en/mathematics/g1/add-subtract");
       await user.click(screen.getByRole("button", { name: "Activity" }));
       expect(screen.getByTestId("pathname")).toHaveTextContent(
-        "/en/mathematics/g1/add-subtract/activity",
+        "/en/mathematics/g1/add-subtract/activities",
       );
       cleanup();
 
       // "Refresh": a new mount at the URL the user was on shows the same grade, topic and tab.
-      renderWithLocation("/en/mathematics/g1/add-subtract/activity");
+      renderWithLocation("/en/mathematics/g1/add-subtract/activities");
       expect(await screen.findByRole("button", { name: "Addition" })).toBeInTheDocument();
       expect(screen.getByRole("heading", { name: /Grade 1/ })).toBeInTheDocument();
       expect(screen.getByRole("heading", { name: "Add & subtract" })).toBeInTheDocument();
@@ -310,15 +308,12 @@ describe("SubjectPracticePage", () => {
       expect(await screen.findByRole("link", { name: /Geometry/ })).toBeInTheDocument();
     });
 
-    it("redirects an old /:grade/activity/:slug.html link to the topic URL that owns the activity", async () => {
+    it("shows a not-found page for an old /:grade/activity/:slug.html link (Mathematics moved its activities under their skill)", async () => {
       createChildProfile(window.localStorage, "Alex");
       renderWithLocation("/en/mathematics/p/activity/baseline-shape-recognition.html");
 
-      await waitFor(() =>
-        expect(screen.getByTestId("pathname")).toHaveTextContent(
-          "/en/mathematics/p/geometry/activity/baseline-shape-recognition.html",
-        ),
-      );
+      expect(await screen.findByRole("heading", { level: 1 })).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Activity" })).not.toBeInTheDocument();
     });
 
     it("redirects an unrecognised grade segment to the subject's default grade", async () => {
@@ -474,7 +469,7 @@ describe("SubjectPracticePage", () => {
     // half of AS-2: a tracked competency with no recorded attempts yet shows no score fraction.
     it("shows no score fraction for a tracked competency with no recorded attempts yet (AS-2)", async () => {
       createChildProfile(window.localStorage, "Alex");
-      renderAt("/en/mathematics/p/geometry/activity");
+      renderAt("/en/mathematics/p/geometry/activities");
 
       const tile = (await screen.findByRole("button", { name: /Shape Recognition/ }))
         .closest(".activity-standalone-tile");
@@ -525,7 +520,7 @@ describe("SubjectPracticePage", () => {
       createChildProfile(window.localStorage, "Alex");
       // math.geometry.baseline-shapes ("Places an object as told: in, on, under, next to, behind, in front of.") is a P-tier
       // Geometry row — its URL slug is its competency id's last segment, "baseline-shapes".
-      renderAtDeepLink("/en/mathematics/p/geometry/syllabus/baseline-shapes.html");
+      renderAtDeepLink("/en/mathematics/p/geometry/baseline-shapes");
 
       expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
       const row = (
@@ -534,16 +529,17 @@ describe("SubjectPracticePage", () => {
       expect(row).toHaveClass("syllabus-entry-highlighted");
     });
 
-    it("falls back to the default grade's topic overview for an unrecognized item slug, without crashing", async () => {
+    it("shows a not-found page for a skill slug the topic doesn't have", async () => {
       createChildProfile(window.localStorage, "Alex");
-      renderAtDeepLink("/en/mathematics/not-a-real-slug.html");
+      renderAtDeepLink("/en/mathematics/p/geometry/not-a-real-slug");
 
-      expect(await screen.findByRole("link", { name: /Geometry/ })).toBeInTheDocument();
+      expect(await screen.findByRole("heading", { level: 1 })).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Syllabus" })).not.toBeInTheDocument();
     });
 
     it("opens the Activity tab and highlights the matching activity for an activity deep link", async () => {
       createChildProfile(window.localStorage, "Alex");
-      renderAtDeepLink("/en/mathematics/p/geometry/activity/baseline-shape-recognition.html");
+      renderAtDeepLink("/en/mathematics/p/geometry/baseline-shapes/activities/baseline-shape-recognition");
 
       expect(screen.getByRole("button", { name: "Activity" })).toHaveClass("active");
       const button = await screen.findByRole("button", { name: /Shape Recognition/ });
@@ -551,7 +547,7 @@ describe("SubjectPracticePage", () => {
     });
 
     it("still redirects home for a deep link with no active child", () => {
-      renderAtDeepLink("/en/mathematics/baseline-shapes.html");
+      renderAtDeepLink("/en/mathematics/p/geometry/baseline-shapes");
       expect(screen.getByText("home page")).toBeInTheDocument();
     });
   });
@@ -565,7 +561,7 @@ describe("SubjectPracticePage", () => {
       createChildProfile(window.localStorage, "Alex");
       // math.geometry.baseline-shapes is a P-tier row; the grade-scoped URL states that grade
       // directly rather than relying on a same-slug search across every grade.
-      renderAtDeepLink("/en/mathematics/P/geometry/syllabus/baseline-shapes.html");
+      renderAtDeepLink("/en/mathematics/P/geometry/baseline-shapes");
 
       expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
       const row = (
@@ -576,7 +572,7 @@ describe("SubjectPracticePage", () => {
 
     it("(a) opens the Activity tab at the URL's own :grade param for the grade-and-topic-scoped activity route", async () => {
       createChildProfile(window.localStorage, "Alex");
-      renderAtDeepLink("/en/mathematics/P/geometry/activity/baseline-shape-recognition.html");
+      renderAtDeepLink("/en/mathematics/P/geometry/baseline-shapes/activities/baseline-shape-recognition");
 
       expect(screen.getByRole("button", { name: "Activity" })).toHaveClass("active");
       const button = await screen.findByRole("button", { name: /Shape Recognition/ });
@@ -588,50 +584,51 @@ describe("SubjectPracticePage", () => {
       // math.addition.mental ("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.") is a G1-tier row — a new child
       // with no school grade would otherwise default to "P"; the grade-scoped URL overrides that
       // default via the param alone, its slug being the competency id's last segment, "mental".
-      renderAtDeepLink("/en/mathematics/G1/add-subtract/syllabus/mental.html");
+      renderAtDeepLink("/en/mathematics/G1/add-subtract/mental");
 
       expect(
         await screen.findByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-description" }),
       ).toBeInTheDocument();
     });
 
-    it("(b) the old flat route still renders via the grade-inference fallback, landing on that grade's topic overview (regression guard)", async () => {
+    it("(b) the old flat and grade-scoped syllabus URLs are gone: not-found, no redirect", async () => {
       createChildProfile(window.localStorage, "Alex");
       renderAtDeepLink("/en/mathematics/baseline-shapes.html");
+      expect(await screen.findByRole("heading", { level: 1 })).toBeInTheDocument();
+      cleanup();
+
+      renderAtDeepLink("/en/mathematics/P/syllabus/baseline-shapes.html");
+      expect(await screen.findByRole("heading", { level: 1 })).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Syllabus" })).not.toBeInTheDocument();
+    });
+
+    it("a skill's own activities page lists that skill's activities", async () => {
+      createChildProfile(window.localStorage, "Alex");
+      renderAtDeepLink("/en/mathematics/p/geometry/baseline-shapes/activities");
+
+      expect(screen.getByRole("button", { name: "Activity" })).toHaveClass("active");
+      expect(await screen.findByRole("button", { name: /Shape Recognition/ })).toBeInTheDocument();
+    });
+
+    it("falls back to the default grade overview for a route with an unrecognized :grade value, without crashing", async () => {
+      createChildProfile(window.localStorage, "Alex");
+      renderAtDeepLink("/en/mathematics/not-a-real-grade/geometry/baseline-shapes");
 
       expect(await screen.findByRole("link", { name: /Geometry/ })).toBeInTheDocument();
-    });
-
-    it("(b) the old grade-scoped syllabus URL redirects to the topic URL that owns the row, highlighting it", async () => {
-      createChildProfile(window.localStorage, "Alex");
-      renderAtDeepLink("/en/mathematics/P/syllabus/baseline-shapes.html");
-
-      const row = (
-        await screen.findByText("Places an object as told: in, on, under, next to, behind, in front of.", { selector: ".syllabus-entry-description" })
-      ).closest(".syllabus-entry");
-      expect(row).toHaveClass("syllabus-entry-highlighted");
-      expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
-    });
-
-    it("falls back to the default grade for a grade-scoped route with an unrecognized :grade value, without crashing", () => {
-      createChildProfile(window.localStorage, "Alex");
-      renderAtDeepLink("/en/mathematics/not-a-real-grade/geometry/syllabus/baseline-shapes.html");
-
-      expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
     });
   });
 
   // someimprovements.md (#8b): clickable titles linking to each item's own deep-link page.
   describe("clickable titles (someimprovements.md #8b)", () => {
-    it("links a syllabus row's title to its own /:id/:grade/:topic/syllabus/:slug.html page", async () => {
+    it("links a syllabus row's title to its own /:id/:grade/:topic/:slug page", async () => {
       createChildProfile(window.localStorage, "Alex");
       renderAt("/en/mathematics/p/geometry");
 
       const link = await screen.findByRole("link", { name: /Move by direction words/ });
-      expect(link).toHaveAttribute("href", "/en/mathematics/p/geometry/syllabus/movement.html");
+      expect(link).toHaveAttribute("href", "/en/mathematics/p/geometry/movement");
     });
 
-    it("gives each Activity-tab tile a corner link to its own /:grade/:topic/activity/:key.html page", async () => {
+    it("gives each Activity-tab tile a corner link to its own /:grade/:topic/:skill/activities/:key page", async () => {
       createChildProfile(window.localStorage, "Alex");
       const user = userEvent.setup();
       renderAt("/en/mathematics/p/geometry");
@@ -640,7 +637,7 @@ describe("SubjectPracticePage", () => {
       const link = await screen.findByRole("link", { name: /Shape Recognition/ });
       expect(link).toHaveAttribute(
         "href",
-        "/en/mathematics/p/geometry/activity/baseline-shape-recognition.html",
+        "/en/mathematics/p/geometry/baseline-shapes/activities/baseline-shape-recognition",
       );
       // The tile itself is a separate element that still starts a session on click (#11) — the
       // link doesn't replace or wrap it.

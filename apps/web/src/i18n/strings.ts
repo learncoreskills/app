@@ -689,7 +689,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "practiceSession.correctFeedback": "Correct !",
     "practiceSession.progressLabel": ({ current, total }) => `Question ${current} sur ${total}`,
     "practiceSession.gradeIndicator": ({ grade }) =>
-      grade === "P" ? "Maternelle" : `${grade}e année`,
+      grade === "P" ? "Maternelle" : `Niveau ${grade}`,
     "practiceSession.secondsRemainingAriaLabel": ({ seconds }) => `${seconds} secondes restantes`,
     "practiceSession.timeoutFeedback": ({ correctAnswer }) =>
       `Temps écoulé ! La réponse était ${correctAnswer}.`,

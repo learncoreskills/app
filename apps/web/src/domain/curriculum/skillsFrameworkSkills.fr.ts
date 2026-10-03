@@ -1107,9 +1107,9 @@ syncMathSkillsReferenceFromLoader();
 
 export const skillsFrameworkTierLabelsFr: Record<SkillsFrameworkTier, string> = {
   P: "Maternelle",
-  G1: "1re année",
-  G2: "2e année",
-  G3: "3e année",
-  G4: "4e année",
-  G5: "5e année",
+  G1: "Niveau 1",
+  G2: "Niveau 2",
+  G3: "Niveau 3",
+  G4: "Niveau 4",
+  G5: "Niveau 5",
 };

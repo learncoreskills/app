@@ -73,9 +73,9 @@ describe("HomeIntro", () => {
               { grade: "Maternelle", name: "Reconnaître jusqu'à 5 d'un coup d'œil" },
               { grade: "Maternelle", name: "Addition et soustraction concrètes" },
               { grade: "Maternelle", name: "Reconnaissance des formes" },
-              { grade: "1re année", name: "Addition mentale" },
-              { grade: "1re année", name: "Soustraction mentale" },
-              { grade: "1re année", name: "Compter de N en N" },
+              { grade: "Niveau 1", name: "Addition mentale" },
+              { grade: "Niveau 1", name: "Soustraction mentale" },
+              { grade: "Niveau 1", name: "Compter de N en N" },
             ];
 
       expect(expectedTopics.length).toBeGreaterThanOrEqual(5);

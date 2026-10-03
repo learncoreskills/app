@@ -643,7 +643,7 @@ describe("PracticeSession", () => {
 
       expect(screen.getByText("Question 1 sur 10")).toBeInTheDocument();
       expect(screen.getByLabelText(/secondes restantes/)).toBeInTheDocument();
-      expect(screen.getByText(/· 3e année/)).toBeInTheDocument();
+      expect(screen.getByText(/· Niveau 3/)).toBeInTheDocument();
       expect(screen.getByLabelText("réponse")).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Valider" })).toBeInTheDocument();
 
