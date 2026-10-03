@@ -1,7 +1,10 @@
 import "fake-indexeddb/auto";
 import "@testing-library/jest-dom/vitest";
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { afterEach, beforeEach } from "vitest";
+
+// The v8 coverage run slows every test several-fold; the 1s/5s defaults then flake under load.
+configure({ asyncUtilTimeout: 10000 });
 
 import mathSubjectEntry from "@learncoreskills/subject-math";
 

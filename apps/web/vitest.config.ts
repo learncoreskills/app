@@ -34,6 +34,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test-setup.ts"],
+    testTimeout: 60000,
     server: {
       deps: {
         // @learncoreskills/subject-math (vendor/*.tgz, per its own README's vendoring
