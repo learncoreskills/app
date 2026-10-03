@@ -219,6 +219,8 @@ export function pageMetadataFor(route: RouteDescriptor): PageMetadata {
           name: SITE_NAME,
           url: SITE_ORIGIN,
           logo: ORGANIZATION_LOGO,
+          description: copy.description,
+          inLanguage: route.lang,
         },
       });
     }

@@ -50,13 +50,17 @@ const server = http.createServer((req, res) => {
         return;
     }
 
-    let file = path.join(rootPath, req.url === '/' ? 'index.html' : req.url);
+    // Resolve like GitHub Pages: a directory serves its own index.html (so /en/parent gets the
+    // prerendered /en/parent/index.html, with its own title); query/hash ignored.
+    const urlPath = decodeURIComponent(req.url.split('?')[0].split('#')[0]);
+    let file = path.join(rootPath, urlPath);
+    try { if (fs.statSync(file).isDirectory()) file = path.join(file, 'index.html'); } catch (e) {}
     fs.readFile(file, (err, data) => {
-        if (err && /\.(json|js|css|png|jpg|svg|ico|woff2?)$/.test(req.url.split('?')[0])) {
+        if (err && /\.(json|js|css|png|jpg|svg|ico|woff2?)$/.test(urlPath)) {
             res.writeHead(404, { 'Content-Type': 'text/plain' });
             res.end('Not Found');
         } else if (err) {
-            fs.readFile(path.join(rootPath, 'index.html'), (e2, d2) => {
+            fs.readFile(path.join(rootPath, '404.html'), (e2, d2) => {
                 if (e2) {
                     res.writeHead(404, { 'Content-Type': 'text/plain' });
                     res.end('Not Found');
@@ -76,6 +80,12 @@ const server = http.createServer((req, res) => {
                 '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
                 '.woff': 'font/woff', '.woff2': 'font/woff2'
             };
+            if (ext === '.html') {
+                const script = '<script>setInterval(()=>{fetch("/__livereload").then(r=>r.json()).then(d=>{if(d.changed)location.reload()})},500)</script>';
+                res.writeHead(200, { 'Content-Type': 'text/html' });
+                res.end(data.toString().replace('</body>', script + '</body>'));
+                return;
+            }
             res.writeHead(200, { 'Content-Type': types[ext] || 'application/octet-stream' });
             res.end(data);
         }

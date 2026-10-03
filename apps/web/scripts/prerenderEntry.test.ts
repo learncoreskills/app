@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { legacyOutputPathFor, redirectHtmlFor } from "./prerenderEntry.js";
+import { buildLlmsTxt, legacyOutputPathFor, redirectHtmlFor, withRootContent } from "./prerenderEntry.js";
 
 // 041-syllabus-grade-url-structure: a legacy descriptor's `path` ending in `.html` (unlike the
 // pre-existing bare-language-redirect case, which never has an extension) requires this to be
@@ -73,5 +73,22 @@ describe("redirectHtmlFor", () => {
     expect(html).toContain(
       'href="/en/mathematics/G1/syllabus/count-to-20.html"',
     );
+  });
+});
+
+describe("withRootContent", () => {
+  it("puts crawler-readable content inside the empty root div, leaving the rest untouched", () => {
+    const html = withRootContent('<body><div id="root"></div><script></script></body>', "<noscript>hi</noscript>");
+    expect(html).toBe('<body><div id="root"><noscript>hi</noscript></div><script></script></body>');
+  });
+});
+
+describe("buildLlmsTxt", () => {
+  it("follows the llms.txt shape: H1, blockquote summary, and absolute links incl. the sitemap", () => {
+    const txt = buildLlmsTxt();
+    expect(txt.startsWith("# Learn Core Skills\n")).toBe(true);
+    expect(txt).toContain("\n> ");
+    expect(txt).toContain("(https://learncoreskills.com/en)");
+    expect(txt).toContain("(https://learncoreskills.com/sitemap.xml)");
   });
 });

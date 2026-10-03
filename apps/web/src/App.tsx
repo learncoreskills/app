@@ -4,6 +4,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from "
 import "./App.css";
 import "./components/nav/AppNav.css";
 import { useMathematicsProgress } from "./hooks/useMathematicsProgress.js";
+import { useRouteMetadata } from "./hooks/useRouteMetadata.js";
 import { BuildInfo } from "./components/BuildInfo.js";
 import { BlogIndex } from "./components/docs/BlogIndex.js";
 import { BlogPostPage } from "./components/docs/BlogPostPage.js";
@@ -191,6 +192,7 @@ function AppShell() {
   const lang = bareLanguagePrefix();
   return (
     <BrowserRouter>
+      <RouteMetadata />
       <AppNav />
       <StorageUnavailableNotice />
       <Routes>
@@ -207,6 +209,12 @@ function AppShell() {
       </Routes>
     </BrowserRouter>
   );
+}
+
+/** Renders nothing; lives inside the router so `useRouteMetadata` can read the location. */
+function RouteMetadata() {
+  useRouteMetadata();
+  return null;
 }
 
 /** A bare legacy path with one dynamic segment (e.g. `/subjects/:subjectId`) redirects to its

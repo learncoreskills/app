@@ -145,6 +145,88 @@ export function redirectHtmlFor(targetUrl: string): string {
 `;
 }
 
+/** Crawler-readable copy of the home page (SEO/GEO audit: LLM and search crawlers that don't run
+ *  JS otherwise see an empty `<div id="root">`). Lives in `<noscript>` so real visitors never see
+ *  a flash of unstyled content before React renders. */
+function homeNoscriptFor(lang: "en" | "fr", description: string): string {
+  const copy =
+    lang === "fr"
+      ? {
+          h1: "Learn Core Skills — entraînement gratuit basé sur la maîtrise pour les enfants",
+          h2Learn: "Ce que votre enfant peut pratiquer",
+          learn:
+            "Des activités de mathématiques et de compétences de vie, du préscolaire à la 5e année, avec un suivi de la maîtrise pour chaque enfant. Aucune vidéo de cours à regarder : l'enfant pratique, reçoit un retour immédiat et progresse à son rythme.",
+          h2Parents: "Pour les parents",
+          parents:
+            "Choisissez un niveau, ajoutez vos enfants et suivez leur progression depuis l'espace parent. Les données restent sur votre appareil et peuvent être exportées ou importées.",
+          links: "Explorer",
+          maths: "Mathématiques",
+          parent: "Espace parent",
+          docs: "Documentation",
+          blog: "Blogue",
+        }
+      : {
+          h1: "Learn Core Skills — free mastery-based practice for children",
+          h2Learn: "What your child can practise",
+          learn:
+            "Mathematics and life-skills activities from pre-kindergarten to grade 5, with mastery tracked for every child. No lesson videos to sit through: children practise, get instant feedback and move on at their own pace.",
+          h2Parents: "For parents",
+          parents:
+            "Pick a grade, add your children and follow their progress from the parent area. Data stays on your device and can be exported or imported.",
+          links: "Explore",
+          maths: "Mathematics",
+          parent: "Parent area",
+          docs: "Documentation",
+          blog: "Blog",
+        };
+  return `<noscript>
+      <main>
+        <h1>${escapeHtml(copy.h1)}</h1>
+        <p>${escapeHtml(description)}</p>
+        <h2>${escapeHtml(copy.h2Learn)}</h2>
+        <p>${escapeHtml(copy.learn)}</p>
+        <h2>${escapeHtml(copy.h2Parents)}</h2>
+        <p>${escapeHtml(copy.parents)}</p>
+        <h2>${escapeHtml(copy.links)}</h2>
+        <ul>
+          <li><a href="/${lang}/mathematics">${escapeHtml(copy.maths)}</a></li>
+          <li><a href="/${lang}/parent">${escapeHtml(copy.parent)}</a></li>
+          <li><a href="/${lang}/docs">${escapeHtml(copy.docs)}</a></li>
+          <li><a href="/${lang}/blog">${escapeHtml(copy.blog)}</a></li>
+        </ul>
+      </main>
+    </noscript>`;
+}
+
+/** Inserts `content` just inside the shell's empty `<div id="root"></div>`. */
+export function withRootContent(html: string, content: string): string {
+  return html.replace('<div id="root"></div>', `<div id="root">${content}</div>`);
+}
+
+/** `/llms.txt` (llmstxt.org): a plain-markdown map of the site for LLM crawlers. */
+export function buildLlmsTxt(): string {
+  return `# Learn Core Skills
+
+> Free, mastery-based practice activities for children across mathematics and the whole-child skills framework, tracked per child, with no lesson videos to sit through. Works in English and French; progress data stays on the family's device.
+
+## Main pages
+
+- [Home (English)](${SITE_ORIGIN}/en): what the product is and how to start
+- [Accueil (français)](${SITE_ORIGIN}/fr): présentation du produit en français
+- [Mathematics](${SITE_ORIGIN}/en/mathematics): grade-by-grade mathematics syllabus and practice activities
+- [Parent area](${SITE_ORIGIN}/en/parent): follow your child's mastery progress, export or import their data
+
+## Documentation
+
+- [Documentation index](${SITE_ORIGIN}/en/docs): specifications and reference documents behind the product
+- [Blog](${SITE_ORIGIN}/en/blog): the story of the project, one post per shipped feature
+
+## Machine-readable
+
+- [Sitemap](${SITE_ORIGIN}/sitemap.xml)
+`;
+}
+
 export async function runPrerender(distDir: string): Promise<void> {
   const shellPath = join(distDir, "index.html");
   if (!existsSync(shellPath)) {
@@ -181,8 +263,29 @@ export async function runPrerender(distDir: string): Promise<void> {
 
   for (const route of canonicalRoutes) {
     const metadata = pageMetadataFor(route);
-    const html = pageHtmlFor(shellHtml, metadata);
+    let html = pageHtmlFor(shellHtml, metadata);
+    if (route.kind === "home") {
+      html = withRootContent(html, homeNoscriptFor(route.lang, metadata.description));
+    }
     writeFile(outputPathFor(distDir, route.lang, route.path), html);
+  }
+
+  // The bare site root `/` used to serve the raw shell (title only, no description/canonical), and
+  // that same shell is GitHub Pages' 404 fallback. Keep the pristine shell as 404.html (so unknown
+  // URLs don't inherit a canonical to /en), then make `/` a real, indexable page that points at
+  // /en and declares x-default. The SPA still boots and redirects to the preferred language.
+  writeFile(join(distDir, "404.html"), shellHtml);
+  const homeEn = canonicalRoutes.find((r) => r.kind === "home" && r.lang === "en");
+  if (homeEn !== undefined) {
+    const rootMetadata = pageMetadataFor(homeEn);
+    const rootHtml = withRootContent(
+      pageHtmlFor(shellHtml, rootMetadata),
+      homeNoscriptFor("en", rootMetadata.description),
+    ).replace(
+      "  </head>",
+      `    <link rel="alternate" hreflang="x-default" href="${escapeHtml(rootMetadata.canonicalUrl)}" />\n  </head>`,
+    );
+    writeFile(shellPath, rootHtml);
   }
 
   for (const route of legacyRoutes) {
@@ -198,8 +301,8 @@ export async function runPrerender(distDir: string): Promise<void> {
   const sitemapEntries = sitemapEntriesFrom(routes);
   writeFile(join(distDir, "sitemap.xml"), buildSitemapXml(sitemapEntries));
   writeFile(join(distDir, "robots.txt"), buildRobotsTxt(`${SITE_ORIGIN}/sitemap.xml`));
+  writeFile(join(distDir, "llms.txt"), buildLlmsTxt());
 
-  // dist/index.html -> dist/404.html (GitHub Pages SPA fallback) is copied by a separate CI step
-  // (.github/workflows/ci-cd.yml, after `npm run build`), unchanged by this feature — not
-  // duplicated here.
+  // dist/404.html (GitHub Pages SPA fallback) is written above from the pristine shell; the CI
+  // step in .github/workflows/ci-cd.yml only copies index.html there if it is missing.
 }
