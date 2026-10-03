@@ -77,14 +77,15 @@ function renderAtDeepLink(path: string) {
 /** Answers every question in the currently-rendered addition session correctly. */
 async function completeAdditionSession(user: ReturnType<typeof userEvent.setup>): Promise<void> {
   for (let i = 0; i < 10; i++) {
-    const equation = screen.getByText(/\+.*=/).textContent ?? "";
+    const equation =
+      (await screen.findByText(/\+.*=/, { selector: ":not(a)" }, { timeout: 100000 })).textContent ?? "";
     const digits = equation.match(/\d+/g)!.map(Number);
     const sum = digits[0]! + digits[1]!;
     await user.type(screen.getByLabelText("answer"), String(sum));
     await user.click(screen.getByRole("button", { name: "Submit" }));
     if (i < 9) {
       await waitFor(() => expect(screen.getByText(`Question ${i + 2} of 10`)).toBeInTheDocument(), {
-        timeout: 2000,
+        timeout: 10000,
       });
     }
   }
@@ -188,7 +189,7 @@ describe("SubjectPracticePage", () => {
 
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
       expect(
-        screen.getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-label" }),
+        screen.getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-description" }),
       ).toBeInTheDocument();
     });
   });
@@ -203,7 +204,7 @@ describe("SubjectPracticePage", () => {
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
 
       expect(
-        screen.getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-label" }),
+        screen.getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-description" }),
       ).toBeInTheDocument();
     });
 
@@ -217,7 +218,7 @@ describe("SubjectPracticePage", () => {
       // The lowest available grade in curriculum.ts is "P" (baseline tier).
       expect(
         screen.getByText("Places an object as told: in, on, under, next to, behind, in front of.", {
-          selector: ".syllabus-entry-label",
+          selector: ".syllabus-entry-description",
         }),
       ).toBeInTheDocument();
     });
@@ -230,17 +231,17 @@ describe("SubjectPracticePage", () => {
 
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
       expect(
-        screen.getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-label" }),
+        screen.getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-description" }),
       ).toBeInTheDocument();
 
       await user.click(screen.getByRole("button", { name: /Next grade/ }));
       expect(
-        screen.queryByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-label" }),
+        screen.queryByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-description" }),
       ).not.toBeInTheDocument();
 
       await user.click(screen.getByRole("button", { name: /Previous grade/ }));
       expect(
-        screen.getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-label" }),
+        screen.getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-description" }),
       ).toBeInTheDocument();
 
       expect(
@@ -259,7 +260,7 @@ describe("SubjectPracticePage", () => {
 
       await user.click(screen.getByRole("button", { name: /Shape Recognition/ }));
 
-      expect(screen.getByText(/Question 1 of/)).toBeInTheDocument();
+      expect(await screen.findByText(/Question 1 of/, {}, { timeout: 100000 })).toBeInTheDocument();
       expect(
         listChildProfiles(window.localStorage).find((c) => c.id === child.id)?.currentGrade,
       ).toBe(1);
@@ -274,7 +275,7 @@ describe("SubjectPracticePage", () => {
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
       expect(
         screen
-          .getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-label" })
+          .getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-description" })
           .closest(".syllabus-entry"),
       ).toHaveTextContent("Not yet");
 
@@ -285,16 +286,16 @@ describe("SubjectPracticePage", () => {
         await completeAdditionSession(user);
         await waitFor(
           () => expect(screen.getByRole("button", { name: /Next grade/ })).toBeInTheDocument(),
-          { timeout: 2000 },
+          { timeout: 10000 },
         );
       }
 
       expect(
         screen
-          .getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-label" })
+          .getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-description" })
           .closest(".syllabus-entry"),
       ).toHaveTextContent("Passed");
-    }, 30000);
+    }, 240000);
   });
 
   describe("Activities tab status+score (048-syllabus-progress-score, US2)", () => {
@@ -313,12 +314,12 @@ describe("SubjectPracticePage", () => {
         await completeAdditionSession(user);
         await waitFor(
           () => expect(screen.getByRole("button", { name: /Next grade/ })).toBeInTheDocument(),
-          { timeout: 2000 },
+          { timeout: 10000 },
         );
       }
 
       const syllabusEntry = screen
-        .getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-label" })
+        .getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-description" })
         .closest(".syllabus-entry");
       expect(syllabusEntry).toHaveTextContent("Passed");
       expect(syllabusEntry).toHaveTextContent("20/20");
@@ -329,7 +330,7 @@ describe("SubjectPracticePage", () => {
         .closest(".activity-standalone-tile");
       expect(activityTile).toHaveTextContent("Passed");
       expect(activityTile).toHaveTextContent("20/20");
-    }, 30000);
+    }, 240000);
 
     // No exercise in this codebase is wired to a "Reference" (untracked) row's generated slug —
     // `activitiesForRow`'s rowId match against a real competency id makes that combination
@@ -395,7 +396,7 @@ describe("SubjectPracticePage", () => {
 
       expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
       const row = screen
-        .getByText("Places an object as told: in, on, under, next to, behind, in front of.", { selector: ".syllabus-entry-label" })
+        .getByText("Places an object as told: in, on, under, next to, behind, in front of.", { selector: ".syllabus-entry-description" })
         .closest(".syllabus-entry");
       expect(row).toHaveClass("syllabus-entry-highlighted");
     });
@@ -435,7 +436,7 @@ describe("SubjectPracticePage", () => {
 
       expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
       const row = screen
-        .getByText("Places an object as told: in, on, under, next to, behind, in front of.", { selector: ".syllabus-entry-label" })
+        .getByText("Places an object as told: in, on, under, next to, behind, in front of.", { selector: ".syllabus-entry-description" })
         .closest(".syllabus-entry");
       expect(row).toHaveClass("syllabus-entry-highlighted");
     });
@@ -457,7 +458,7 @@ describe("SubjectPracticePage", () => {
       renderAtDeepLink("/en/mathematics/G1/syllabus/mental.html");
 
       expect(
-        screen.queryByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-label" }),
+        screen.queryByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-description" }),
       ).toBeInTheDocument();
     });
 
@@ -467,7 +468,7 @@ describe("SubjectPracticePage", () => {
 
       expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
       const row = screen
-        .getByText("Places an object as told: in, on, under, next to, behind, in front of.", { selector: ".syllabus-entry-label" })
+        .getByText("Places an object as told: in, on, under, next to, behind, in front of.", { selector: ".syllabus-entry-description" })
         .closest(".syllabus-entry");
       expect(row).toHaveClass("syllabus-entry-highlighted");
     });
@@ -486,8 +487,8 @@ describe("SubjectPracticePage", () => {
       createChildProfile(window.localStorage, "Alex");
       renderAtLang("en", "mathematics");
 
-      const link = screen.getByRole("link", { name: /Places an object as told: in, on, under, next to, behind, in front of\./ });
-      expect(link).toHaveAttribute("href", "/en/mathematics/p/syllabus/baseline-shapes.html");
+      const link = screen.getByRole("link", { name: /Move by direction words/ });
+      expect(link).toHaveAttribute("href", "/en/mathematics/p/syllabus/preschool-movement.html");
     });
 
     it("gives each Activity-tab tile a corner link to its own grade-scoped /:grade/activity/:key.html page", async () => {

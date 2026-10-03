@@ -331,7 +331,7 @@ describe("PracticeSession", () => {
   it("supports answering by tapping a lily-pad lane in a count-path scene end to end (count-in-order, 049)", async () => {
     const user = userEvent.setup();
     const childId = "practice-count-path-child";
-    const exerciseKey = "preschool-count-in-order";
+    const exerciseKey = "preschool-count-in-order-5";
     renderSession({
       childId,
       selections: [{ exerciseKey, grade: "P" }],

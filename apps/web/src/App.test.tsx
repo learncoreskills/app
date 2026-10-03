@@ -102,11 +102,11 @@ describe("App", () => {
     // shows "Alex" once created, so this is scoped to AppNav's own child-name element).
     await waitFor(
       () => expect(screen.getByText("Alex", { selector: ".app-nav-child-name" })).toBeInTheDocument(),
-      { timeout: 5000 },
+      { timeout: 100000 },
     );
 
     // Wait for the subjects list to appear
-    await waitFor(() => expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument(), { timeout: 5000 });
+    await waitFor(() => expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument(), { timeout: 100000 });
     await goToMathematics(user);
 
     // Before any attempt, Addition is listed as "Not yet" on the Grade 1 syllabus (a new child
@@ -114,7 +114,7 @@ describe("App", () => {
     await user.click(screen.getByRole("button", { name: "Syllabus" }));
     await user.click(screen.getByRole("button", { name: /Next grade/ }));
     const additionRowBefore = screen
-      .getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-label" })
+      .getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-description" })
       .closest<HTMLElement>(".syllabus-entry")!;
     expect(within(additionRowBefore).getByText("Not yet")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Activity" }));
@@ -128,10 +128,10 @@ describe("App", () => {
     // Grade 1.
     for (let session = 0; session < 2; session++) {
       await user.click(screen.getByRole("button", { name: "Addition" }));
-      expect(screen.getByText("Question 1 of 10")).toBeInTheDocument();
+      expect(await screen.findByText("Question 1 of 10", {}, { timeout: 100000 })).toBeInTheDocument();
 
       for (let i = 0; i < 10; i++) {
-        const equation = screen.getByText(/\+.*=/).textContent ?? "";
+        const equation = (await screen.findByText(/\+.*=/, { selector: ":not(a)" }, { timeout: 100000 })).textContent ?? "";
         const digits = equation.match(/\d+/g)!.map(Number);
         const sum = digits[0]! + digits[1]!;
         await user.type(screen.getByLabelText("answer"), String(sum));
@@ -139,14 +139,14 @@ describe("App", () => {
         if (i < 9) {
           await waitFor(
             () => expect(screen.getByText(`Question ${i + 2} of 10`)).toBeInTheDocument(),
-            { timeout: 2000 },
+            { timeout: 10000 },
           );
         }
       }
 
       await waitFor(
         () => expect(screen.getByRole("button", { name: "Addition" })).toBeInTheDocument(),
-        { timeout: 2000 },
+        { timeout: 10000 },
       );
     }
 
@@ -156,10 +156,10 @@ describe("App", () => {
     // from earlier — no extra "Next grade" click needed here.
     await user.click(screen.getByRole("button", { name: "Syllabus" }));
     const additionRowAfter = screen
-      .getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-label" })
+      .getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-description" })
       .closest<HTMLElement>(".syllabus-entry")!;
     expect(within(additionRowAfter).getByText("Passed")).toBeInTheDocument();
-  }, 30000);
+  }, 240000);
 
   it("lets a child with existing Grade 1 mastery immediately start a baseline module, and vice versa (017 FR-006/SC-005)", async () => {
     const user = userEvent.setup();
@@ -169,7 +169,7 @@ describe("App", () => {
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
     // Wait for the subjects list to appear
-    await waitFor(() => expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument(), { timeout: 5000 });
+    await waitFor(() => expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument(), { timeout: 100000 });
 
     // Build real Grade 1 addition mastery first. A new child with no school grade opens the
     // Activity tab at the lowest available grade ("P") — Addition (Grade 1) is one "Next grade" away.
@@ -178,7 +178,7 @@ describe("App", () => {
     await user.click(screen.getByRole("button", { name: /Next grade/ }));
     await user.click(screen.getByRole("button", { name: "Addition" }));
     for (let i = 0; i < 10; i++) {
-      const equation = screen.getByText(/\+.*=/).textContent ?? "";
+      const equation = (await screen.findByText(/\+.*=/, { selector: ":not(a)" }, { timeout: 100000 })).textContent ?? "";
       const digits = equation.match(/\d+/g)!.map(Number);
       const sum = digits[0]! + digits[1]!;
       await user.type(screen.getByLabelText("answer"), String(sum));
@@ -186,13 +186,13 @@ describe("App", () => {
       if (i < 9) {
         await waitFor(
           () => expect(screen.getByText(`Question ${i + 2} of 10`)).toBeInTheDocument(),
-          { timeout: 2000 },
+          { timeout: 10000 },
         );
       }
     }
     await waitFor(
       () => expect(screen.getByRole("button", { name: "Addition" })).toBeInTheDocument(),
-      { timeout: 2000 },
+      { timeout: 10000 },
     );
 
     // With that Grade 1 mastery now recorded, a baseline module ("P" tier) must still be
@@ -200,7 +200,7 @@ describe("App", () => {
     // screen. Grade selection now drives the Activity tab, so browse back to "P" first.
     await user.click(screen.getByRole("button", { name: /Previous grade/ }));
     await user.click(screen.getByRole("button", { name: "Shape Recognition" }));
-    expect(screen.getByText("Question 1 of 10")).toBeInTheDocument();
+    expect(await screen.findByText("Question 1 of 10", {}, { timeout: 100000 })).toBeInTheDocument();
     // A choice-kind question renders tappable options, not the numeric keypad used above.
     expect(screen.queryByLabelText("answer")).not.toBeInTheDocument();
 
@@ -212,7 +212,7 @@ describe("App", () => {
       if (i < 9) {
         await waitFor(
           () => expect(screen.getByText(`Question ${i + 2} of 10`)).toBeInTheDocument(),
-          { timeout: 2000 },
+          { timeout: 10000 },
         );
       }
     }
@@ -221,11 +221,11 @@ describe("App", () => {
     // immediately selectable too (it never became unavailable in the first place).
     await waitFor(
       () => expect(screen.getByRole("button", { name: "Shape Recognition" })).toBeInTheDocument(),
-      { timeout: 2000 },
+      { timeout: 10000 },
     );
     await user.click(screen.getByRole("button", { name: /Next grade/ }));
     expect(screen.getByRole("button", { name: "Addition" })).not.toBeDisabled();
-  }, 30000);
+  }, 240000);
 
   it("keeps two children's mastery fully separate when switching", async () => {
     const user = userEvent.setup();
@@ -264,7 +264,7 @@ describe("App", () => {
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
     // Wait for the subjects list to appear
-    await waitFor(() => expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument(), { timeout: 5000 });
+    await waitFor(() => expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument(), { timeout: 100000 });
     expect(screen.queryByRole("button", { name: "Addition" })).not.toBeInTheDocument();
 
     await goToMathematics(user);

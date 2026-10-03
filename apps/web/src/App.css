@@ -1562,3 +1562,9 @@ body {
 .btn-danger:active:not(:disabled) {
   box-shadow: 0 3px 0 #d63e4e;
 }
+
+.syllabus-entry-description {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}

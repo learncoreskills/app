@@ -5,6 +5,7 @@ import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
 import type { ExerciseDefinition } from "../session/exerciseRegistry.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "./skillsFrameworkSkills.js";
+import { mathTitleForBullet } from "./skillsFrameworkTitles.js";
 import {
   activitiesForRow,
   slugify,
@@ -14,6 +15,11 @@ import {
 } from "./subjectSyllabus.js";
 
 export type PassStatus = "passed" | "not-yet";
+
+function titleField(label: string, tier: SkillsFrameworkTier, lang: Language): { title?: string } {
+  const title = mathTitleForBullet(label, tier, lang);
+  return title !== undefined ? { title } : {};
+}
 
 /**
  * Every syllabus row for Mathematics at `tier`, merging the full curriculum-framework reference
@@ -62,6 +68,7 @@ export function buildMathematicsSyllabusGrade(
       });
       return {
         id,
+        ...titleField(label, tier, lang),
         label: translateFrameworkBullet(label, "mathematics", tier, lang),
         statusLabel: "Reference",
         statusIcon: null,
@@ -87,6 +94,7 @@ export function buildMathematicsSyllabusGrade(
     });
     return {
       id: competency.id,
+      ...titleField(label, tier, lang),
       label: translateFrameworkBullet(label, "mathematics", tier, lang),
       statusLabel,
       statusIcon,

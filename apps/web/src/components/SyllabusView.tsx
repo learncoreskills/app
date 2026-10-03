@@ -114,9 +114,9 @@ export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRow
                 <Link
                   to={`/${lang}/${subjectId}/${tierUrlSegment(grade)}/syllabus/${urlSlugForRow(row)}.html`}
                   className="syllabus-entry-label syllabus-entry-label-link"
-                  aria-label={t("syllabusView.openPageAriaLabel", { label: row.label })}
+                  aria-label={t("syllabusView.openPageAriaLabel", { label: row.title ?? row.label })}
                 >
-                  {row.label}
+                  {row.title ?? row.label}
                 </Link>
                 <span
                   className={`syllabus-entry-status syllabus-entry-status-${row.statusLabel === "Passed" ? "passed" : row.statusLabel === "Not yet" ? "not-yet" : "reference"}`}
@@ -129,6 +129,7 @@ export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRow
                   </span>
                 )}
               </div>
+              {row.title !== undefined && <p className="syllabus-entry-description">{row.label}</p>}
               <div className="syllabus-entry-activities">
                 {row.activities.length === 0 ? (
                   <span className="syllabus-entry-coming-soon">{t("syllabusView.comingSoon")}</span>

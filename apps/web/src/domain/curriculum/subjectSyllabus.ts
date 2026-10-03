@@ -130,6 +130,8 @@ export interface SyllabusRowActivity {
 
 export interface SyllabusRow {
   id: string;
+  /** Short heading (Mathematics only); when set, `label` is the description shown under it. */
+  title?: string;
   label: string;
   statusLabel: "Passed" | "Not yet" | "Reference";
   statusIcon: "✓" | "○" | null;
