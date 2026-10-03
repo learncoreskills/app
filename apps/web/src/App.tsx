@@ -94,7 +94,12 @@ function LanguageRoutes() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
+      {/* The bare subject URL only redirects to `/:subjectId/:grade` (the child's grade); the
+       *  grade URL is the page, and `/:grade/activities` is its Activity tab — each URL is one
+       *  page, whoever opens it. */}
       <Route path="/:subjectId" element={<SubjectPracticePage />} />
+      <Route path="/:subjectId/:grade" element={<SubjectPracticePage />} />
+      <Route path="/:subjectId/:grade/activities" element={<SubjectPracticePage />} />
       {/* someimprovements.md (#8): deep links into the same subject page, opened to a specific
        *  syllabus row or activity — SubjectPracticePage reads the extra param via useParams and
        *  picks the matching tab/grade/row itself; no separate page template.

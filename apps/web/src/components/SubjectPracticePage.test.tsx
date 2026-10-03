@@ -15,6 +15,8 @@ function renderAt(path: string) {
         <Routes>
           <Route path="/en/" element={<div>home page</div>} />
           <Route path="/:subjectId" element={<SubjectPracticePage />} />
+          <Route path="/:lang/:subjectId/:grade" element={<SubjectPracticePage />} />
+          <Route path="/:lang/:subjectId/:grade/activities" element={<SubjectPracticePage />} />
           {/* selectActivity() (SubjectPracticePage.tsx) navigates to this grade-scoped activity
            *  URL (App.tsx's own registered route) when starting a session, so it must be
            *  reachable here too, not just via renderAtDeepLink's dedicated harness. */}
@@ -37,6 +39,8 @@ function renderAtLang(lang: "en" | "fr", subjectId: string) {
         <Routes>
           <Route path="/:lang/" element={<div>home page</div>} />
           <Route path="/:lang/:subjectId" element={<SubjectPracticePage />} />
+          <Route path="/:lang/:subjectId/:grade" element={<SubjectPracticePage />} />
+          <Route path="/:lang/:subjectId/:grade/activities" element={<SubjectPracticePage />} />
         </Routes>
       </ProfilesProvider>
     </MemoryRouter>,
@@ -53,6 +57,8 @@ function renderAtDeepLink(path: string) {
         <Routes>
           <Route path="/:lang/" element={<div>home page</div>} />
           <Route path="/:lang/:subjectId" element={<SubjectPracticePage />} />
+          <Route path="/:lang/:subjectId/:grade" element={<SubjectPracticePage />} />
+          <Route path="/:lang/:subjectId/:grade/activities" element={<SubjectPracticePage />} />
           {/* 041-syllabus-grade-url-structure (T018/T020): the new grade-scoped deep-link routes,
            *  alongside the old flat ones below (App.tsx's real route tree). */}
           <Route
@@ -473,11 +479,51 @@ describe("SubjectPracticePage", () => {
       expect(row).toHaveClass("syllabus-entry-highlighted");
     });
 
-    it("falls back to the default grade for a grade-scoped route with an unrecognized :grade value, without crashing", () => {
+    it("404s (instead of guessing a grade) for a grade-scoped route with an unrecognized :grade value", () => {
       createChildProfile(window.localStorage, "Alex");
       renderAtDeepLink("/en/mathematics/not-a-real-grade/syllabus/baseline-shapes.html");
 
-      expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
+      expect(screen.queryByRole("button", { name: "Syllabus" })).not.toBeInTheDocument();
+    });
+
+    describe("explicit grade URLs (one URL = one page)", () => {
+      it("redirects the bare subject URL to the child's grade URL", () => {
+        createChildProfile(window.localStorage, "Alex");
+        renderAtDeepLink("/en/mathematics");
+        expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
+        expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(/Pre-school/);
+      });
+
+      it("shows the grade named in /:subjectId/:grade, whoever the child is", () => {
+        createChildProfile(window.localStorage, "Alex");
+        renderAtDeepLink("/en/mathematics/g2");
+        expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(/Grade 2/);
+        expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
+      });
+
+      it("opens the Activity tab at /:subjectId/:grade/activities", () => {
+        createChildProfile(window.localStorage, "Alex");
+        renderAtDeepLink("/en/mathematics/g2/activities");
+        expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(/Grade 2/);
+        expect(screen.getByRole("button", { name: "Activity" })).toHaveClass("active");
+      });
+
+      it("is a 404 for an unknown grade segment", () => {
+        createChildProfile(window.localStorage, "Alex");
+        renderAtDeepLink("/en/mathematics/g9");
+        expect(screen.queryByRole("button", { name: "Syllabus" })).not.toBeInTheDocument();
+      });
+
+      it("moves the URL when switching tab or grade", async () => {
+        const user = userEvent.setup();
+        createChildProfile(window.localStorage, "Alex");
+        renderAtDeepLink("/en/mathematics/g2");
+        await user.click(screen.getByRole("button", { name: "Activity" }));
+        expect(screen.getByRole("button", { name: "Activity" })).toHaveClass("active");
+        await user.click(screen.getByRole("button", { name: /Next grade/ }));
+        expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(/Grade 3/);
+        expect(screen.getByRole("button", { name: "Activity" })).toHaveClass("active");
+      });
     });
   });
 

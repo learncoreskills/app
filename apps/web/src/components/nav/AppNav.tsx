@@ -125,8 +125,12 @@ function useCurrentPage(): {
   const gradeSegment = segments[1];
   const isGradeScoped = gradeSegment !== undefined && GRADE_TIERS.has(gradeSegment.toUpperCase());
   const kindSegment = isGradeScoped ? segments[2] : undefined;
-  if (isGradeScoped && (kindSegment === "activity" || kindSegment === "syllabus")) {
-    crumbs.push({ label: gradeLabelFor(gradeSegment, lang), path: subjectPath });
+  const gradePath = isGradeScoped ? `${subjectPath}/${gradeSegment}` : subjectPath;
+  if (isGradeScoped) {
+    crumbs.push({ label: gradeLabelFor(gradeSegment, lang), path: gradePath });
+    if (kindSegment === "activities") {
+      crumbs.push({ label: t("subjectPage.activityTab"), path });
+    }
   }
 
   const activitySlug =
@@ -137,14 +141,14 @@ function useCurrentPage(): {
         : undefined;
 
   if (activitySlug !== undefined) {
-    crumbs.push({ label: t("subjectPage.activityTab"), path: subjectPath });
+    crumbs.push({ label: t("subjectPage.activityTab"), path: `${gradePath}/activities` });
     crumbs.push({ label: activityLabelFor(activitySlug, lang), path });
   }
 
   if (isGradeScoped && kindSegment === "syllabus") {
     const itemSlug = segments[3]?.replace(/\.html$/, "");
     if (itemSlug !== undefined) {
-      crumbs.push({ label: t("subjectPage.syllabusTab"), path: subjectPath });
+      crumbs.push({ label: t("subjectPage.syllabusTab"), path: gradePath });
       crumbs.push({
         label: syllabusItemLabelFor(subjectId, tierFromUrlSegment(gradeSegment), itemSlug, lang),
         path,

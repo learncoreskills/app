@@ -66,6 +66,15 @@ describe("allRoutes", () => {
     }
   });
 
+  it("gives every subject grade its own Syllabus and Activity URL, in both languages", () => {
+    const routes = allRoutes();
+    for (const path of ["/mathematics/g2", "/mathematics/g2/activities", "/mathematics/p", "/mathematics/p/activities"]) {
+      expect(routes.filter((r) => r.path === path && r.kind !== "legacyRedirect").map((r) => r.lang).sort(), path).toEqual(["en", "fr"]);
+    }
+    const urls = routes.filter((r) => r.kind !== "legacyRedirect").map((r) => `${r.lang}${r.path}`);
+    expect(new Set(urls).size).toBe(urls.length);
+  });
+
   it("produces the expected total non-legacyRedirect route count from real content", () => {
     const routes = allRoutes().filter((r) => r.kind !== "legacyRedirect");
     const trackedIds = allSubjects.map((s) => s.id);
@@ -80,8 +89,12 @@ describe("allRoutes", () => {
     // the existing per-page counts.
     const syllabusEntryCount = expectedSyllabusEntryCount();
     const activityCount = 0;
+    // One Syllabus-tab page + one Activity-tab page per subject per grade that has framework bullets.
+    const subjectGradeCount = routes.filter((r) => r.kind === "subjectGrade").length / 2;
     const expected =
-      (1 + subjectCount + 1 + docCount + 1 + blogPostCount + 1) * 2 + (syllabusEntryCount + activityCount) * 2;
+      (1 + subjectCount + 1 + docCount + 1 + blogPostCount + 1) * 2 +
+      (syllabusEntryCount + activityCount) * 2 +
+      subjectGradeCount * 2 * 2;
     expect(routes).toHaveLength(expected);
   });
 
