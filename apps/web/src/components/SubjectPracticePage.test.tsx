@@ -188,7 +188,7 @@ describe("SubjectPracticePage", () => {
 
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
       expect(
-        screen.getByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" }),
+        screen.getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-label" }),
       ).toBeInTheDocument();
     });
   });
@@ -203,7 +203,7 @@ describe("SubjectPracticePage", () => {
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
 
       expect(
-        screen.getByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" }),
+        screen.getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-label" }),
       ).toBeInTheDocument();
     });
 
@@ -216,7 +216,7 @@ describe("SubjectPracticePage", () => {
 
       // The lowest available grade in curriculum.ts is "P" (baseline tier).
       expect(
-        screen.getByText("Names circle, square, triangle, rectangle.", {
+        screen.getByText("Places an object as told: in, on, under, next to, behind, in front of.", {
           selector: ".syllabus-entry-label",
         }),
       ).toBeInTheDocument();
@@ -230,17 +230,17 @@ describe("SubjectPracticePage", () => {
 
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
       expect(
-        screen.getByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" }),
+        screen.getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-label" }),
       ).toBeInTheDocument();
 
       await user.click(screen.getByRole("button", { name: /Next grade/ }));
       expect(
-        screen.queryByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" }),
+        screen.queryByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-label" }),
       ).not.toBeInTheDocument();
 
       await user.click(screen.getByRole("button", { name: /Previous grade/ }));
       expect(
-        screen.getByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" }),
+        screen.getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-label" }),
       ).toBeInTheDocument();
 
       expect(
@@ -274,7 +274,7 @@ describe("SubjectPracticePage", () => {
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
       expect(
         screen
-          .getByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" })
+          .getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-label" })
           .closest(".syllabus-entry"),
       ).toHaveTextContent("Not yet");
 
@@ -291,7 +291,7 @@ describe("SubjectPracticePage", () => {
 
       expect(
         screen
-          .getByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" })
+          .getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-label" })
           .closest(".syllabus-entry"),
       ).toHaveTextContent("Passed");
     }, 30000);
@@ -318,7 +318,7 @@ describe("SubjectPracticePage", () => {
       }
 
       const syllabusEntry = screen
-        .getByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" })
+        .getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-label" })
         .closest(".syllabus-entry");
       expect(syllabusEntry).toHaveTextContent("Passed");
       expect(syllabusEntry).toHaveTextContent("20/20");
@@ -389,13 +389,13 @@ describe("SubjectPracticePage", () => {
   describe("deep links (someimprovements.md #8)", () => {
     it("opens the Syllabus tab at the grade containing the linked item, with it highlighted", () => {
       createChildProfile(window.localStorage, "Alex");
-      // math.geometry.baseline-shapes ("Names circle, square, triangle, rectangle.") is a P-tier
+      // math.geometry.baseline-shapes ("Places an object as told: in, on, under, next to, behind, in front of.") is a P-tier
       // row — its URL slug is its competency id's last segment, "baseline-shapes".
       renderAtDeepLink("/en/mathematics/baseline-shapes.html");
 
       expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
       const row = screen
-        .getByText("Names circle, square, triangle, rectangle.", { selector: ".syllabus-entry-label" })
+        .getByText("Places an object as told: in, on, under, next to, behind, in front of.", { selector: ".syllabus-entry-label" })
         .closest(".syllabus-entry");
       expect(row).toHaveClass("syllabus-entry-highlighted");
     });
@@ -435,7 +435,7 @@ describe("SubjectPracticePage", () => {
 
       expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
       const row = screen
-        .getByText("Names circle, square, triangle, rectangle.", { selector: ".syllabus-entry-label" })
+        .getByText("Places an object as told: in, on, under, next to, behind, in front of.", { selector: ".syllabus-entry-label" })
         .closest(".syllabus-entry");
       expect(row).toHaveClass("syllabus-entry-highlighted");
     });
@@ -451,13 +451,13 @@ describe("SubjectPracticePage", () => {
 
     it("(a) lands on Grade 1 (not the default P grade) when the URL's own :grade param says G1", () => {
       createChildProfile(window.localStorage, "Alex");
-      // math.addition.mental ("Adds and subtracts within 20.") is a G1-tier row — a new child
+      // math.addition.mental ("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.") is a G1-tier row — a new child
       // with no school grade would otherwise default to "P"; the grade-scoped URL overrides that
       // default via the param alone, its slug being the competency id's last segment, "mental".
       renderAtDeepLink("/en/mathematics/G1/syllabus/mental.html");
 
       expect(
-        screen.queryByText("Adds and subtracts within 20.", { selector: ".syllabus-entry-label" }),
+        screen.queryByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-label" }),
       ).toBeInTheDocument();
     });
 
@@ -467,7 +467,7 @@ describe("SubjectPracticePage", () => {
 
       expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
       const row = screen
-        .getByText("Names circle, square, triangle, rectangle.", { selector: ".syllabus-entry-label" })
+        .getByText("Places an object as told: in, on, under, next to, behind, in front of.", { selector: ".syllabus-entry-label" })
         .closest(".syllabus-entry");
       expect(row).toHaveClass("syllabus-entry-highlighted");
     });
@@ -486,7 +486,7 @@ describe("SubjectPracticePage", () => {
       createChildProfile(window.localStorage, "Alex");
       renderAtLang("en", "mathematics");
 
-      const link = screen.getByRole("link", { name: /Names circle, square, triangle, rectangle\./ });
+      const link = screen.getByRole("link", { name: /Places an object as told: in, on, under, next to, behind, in front of\./ });
       expect(link).toHaveAttribute("href", "/en/mathematics/p/syllabus/baseline-shapes.html");
     });
 

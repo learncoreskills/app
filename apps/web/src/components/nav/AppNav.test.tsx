@@ -90,7 +90,7 @@ describe("AppNav current-page indicator", () => {
   it("extends the trail with 'Grade | Syllabus | <item name>' for a grade-scoped syllabus item deep link", () => {
     renderAt("/mathematics/p/syllabus/baseline-shapes.html");
     expect(getBreadcrumb().textContent).toBe(
-      "Home | Mathematics | Pre-school baseline | Syllabus | Names circle, square, triangle, rectangle.",
+      "Home | Mathematics | Pre-school baseline | Syllabus | Places an object as told: in, on, under, next to, behind, in front of.",
     );
   });
 
