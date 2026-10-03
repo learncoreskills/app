@@ -35,6 +35,11 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: ["./src/test-setup.ts"],
     testTimeout: 60000,
+    // The session-playing tests (full 10-question runs through jsdom) are CPU-heavy; on CI's
+    // small runners, a worker per core starves them into timeouts ("Question 1 of 10" never
+    // appears). Fewer parallel files trades a slower suite for a stable one. Local runs keep
+    // vitest's default.
+    ...(process.env.CI ? { maxWorkers: 2 } : {}),
     server: {
       deps: {
         // @learncoreskills/subject-math (vendor/*.tgz, per its own README's vendoring
