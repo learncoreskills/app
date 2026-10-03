@@ -2,18 +2,25 @@ import { useEffect, useState, type CSSProperties } from "react";
 
 import type { CountPathScene as CountPathSceneData } from "@learncoreskills/plugin-engine";
 
+import { useTranslation } from "../../i18n/useTranslation.js";
 import { COUNT_PATH_HOP_MS, COUNT_PATH_STUMBLE_MS } from "../sceneTiming.js";
 import type { SceneRendererProps } from "../sceneTypes.js";
 
-export type FlawKind = "skip" | "repeat" | "swap";
+export type FlawKind = "skip" | "repeat" | "swap" | "missed" | "air";
 
 /**
  * Where a counting first goes wrong (counting from 1) and how: a number said twice (repeat), a
- * number jumped over (skip), or two numbers out of order (swap). null for a right counting.
+ * number jumped over (skip), two numbers out of order (swap), an object never touched (`null` pad:
+ * missed) or a number said where there is no object (`noObject` pad: air). null for a right counting.
  */
-export function findFlaw(numbers: number[]): { index: number; kind: FlawKind } | null {
+export function findFlaw(
+  numbers: readonly (number | null)[],
+  noObject: readonly number[] = [],
+): { index: number; kind: FlawKind } | null {
   for (let i = 0; i < numbers.length; i++) {
-    const n = numbers[i]!;
+    const n = numbers[i];
+    if (n === null || n === undefined) return { index: i, kind: "missed" };
+    if (noObject.includes(i)) return { index: i, kind: "air" };
     if (n === i + 1) continue;
     if (i > 0 && n === numbers[i - 1]) return { index: i, kind: "repeat" };
     if (n > i + 1 && !numbers.slice(i + 1).includes(i + 1)) return { index: i, kind: "skip" };
@@ -39,6 +46,7 @@ export function CountPathScene({
   onAnswer,
   correctAnswer,
 }: SceneRendererProps<CountPathSceneData>) {
+  const { t } = useTranslation();
   const [picked, setPicked] = useState<string | null>(null);
   const [step, setStep] = useState(0);
   const answered = outcome !== "pending";
@@ -48,9 +56,9 @@ export function CountPathScene({
   const showDots = columns - 1 <= DOTS_UP_TO;
   const rightPath =
     scene.paths.find((p) => p.optionId === correctAnswer) ??
-    scene.paths.find((p) => findFlaw(p.numbers) === null);
+    scene.paths.find((p) => findFlaw(p.numbers, p.noObject) === null);
   const pickedPath = scene.paths.find((p) => p.optionId === picked);
-  const pickedFlaw = pickedPath && pickedPath !== rightPath ? findFlaw(pickedPath.numbers) : null;
+  const pickedFlaw = pickedPath && pickedPath !== rightPath ? findFlaw(pickedPath.numbers, pickedPath.noObject) : null;
 
   // Timeline, in hops: the picked wrong lane up to its flaw, a stumble pause, then the right lane.
   const wrongHops = pickedFlaw ? pickedFlaw.index + 1 : 0;
@@ -113,7 +121,7 @@ export function CountPathScene({
             type="button"
             className={className}
             disabled={locked}
-            aria-label={path.numbers.join(", ")}
+            aria-label={path.numbers.map((n) => n ?? t("countPath.skippedObject")).join(", ")}
             onClick={() => pick(path.optionId)}
           >
             <span className="cp-track" style={{ "--cp-columns": columns } as CSSProperties}>
@@ -123,11 +131,14 @@ export function CountPathScene({
                 return (
                   <span
                     key={k}
-                    className={`cp-pad${k < lit ? " cp-pad--lit" : ""}${flaw ? ` cp-pad--flaw cp-pad--${pickedFlaw.kind}` : ""}`}
+                    className={`cp-pad${n === null ? " cp-pad--unlit" : ""}${path.noObject?.includes(k) ? " cp-pad--empty" : ""}${k < lit && n !== null ? " cp-pad--lit" : ""}${flaw ? ` cp-pad--flaw cp-pad--${pickedFlaw.kind}` : ""}`}
                     aria-hidden="true"
                   >
-                    <span className="cp-num">{n}</span>
-                    {showDots && (
+                    {scene.emoji !== undefined && !path.noObject?.includes(k) && (
+                      <span className="cp-obj">{scene.emoji}</span>
+                    )}
+                    {n !== null && <span className="cp-num">{n}</span>}
+                    {showDots && n !== null && scene.emoji === undefined && (
                       <span className="cp-dots">
                         {Array.from({ length: n }, (_, d) => (
                           <span key={d} className="cp-dot" />

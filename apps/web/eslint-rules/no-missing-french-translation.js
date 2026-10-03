@@ -19,7 +19,14 @@
 
 /** StringKeys whose EN/FR values are allowed to be byte-for-byte identical because the value is a
  *  proper noun (brand name) that is not translated, rather than a forgotten translation. */
-const BRAND_NAME_KEYS = new Set(["appNav.brandName"]);
+const BRAND_NAME_KEYS = new Set([
+  "appNav.brandName",
+  // 051: true English/French cognates (same spelling in both languages), not forgotten translations.
+  "art.shape.rect",
+  "art.shape.triangle",
+  "art.solid.cube",
+  "art.char.robot",
+]);
 
 /** @type {import('eslint').Rule.RuleModule} */
 export default {

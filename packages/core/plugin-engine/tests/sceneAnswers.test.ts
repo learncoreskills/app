@@ -1,0 +1,66 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  buildSetMatches,
+  decodeBuildSet,
+  decodeGridMoves,
+  decodeIdSet,
+  decodeSlotOrder,
+  encodeBuildSet,
+  encodeGridMoves,
+  encodeIdSet,
+  encodeMeasureCompare,
+  encodeShapeSort,
+  encodeSlotOrder,
+  encodeTapCount,
+  shapeBoardMatches,
+  slotOrderMatches,
+} from "../src/index.js";
+
+describe("scene answer encodings", () => {
+  it("build-set: counts per zone, | joined, round-trips", () => {
+    expect(encodeBuildSet([3, 2])).toBe("3|2");
+    expect(decodeBuildSet("3|2")).toEqual([3, 2]);
+    expect(encodeBuildSet([7])).toBe("7");
+  });
+
+  it("build-set: exact target or sum/eq predicate", () => {
+    expect(buildSetMatches("3|2", "3|2")).toBe(true);
+    expect(buildSetMatches("2|3", "3|2")).toBe(false);
+    expect(buildSetMatches("2|3", { op: "sum", value: 5 })).toBe(true);
+    expect(buildSetMatches("2|4", { op: "sum", value: 5 })).toBe(false);
+    expect(buildSetMatches("5", { op: "eq", value: 5 })).toBe(true);
+    expect(buildSetMatches("5|0", { op: "eq", value: 5 })).toBe(false);
+    expect(buildSetMatches("x", { op: "sum", value: 5 })).toBe(false);
+  });
+
+  it("slot-order: ids in slot order with _ for empty, ties allowed", () => {
+    expect(encodeSlotOrder(["mon", null, "wed", undefined])).toBe("mon,_,wed,_");
+    expect(decodeSlotOrder("mon,_,wed")).toEqual(["mon", null, "wed"]);
+    expect(slotOrderMatches("a,b,c", ["a", "b", "c"])).toBe(true);
+    expect(slotOrderMatches("a,c,b", ["a", "b", "c"])).toBe(false);
+    expect(slotOrderMatches("a,c,b", [["a", "b", "c"], ["a", "c", "b"]])).toBe(true);
+    expect(slotOrderMatches("a,_,c", ["a", "b", "c"])).toBe(false);
+  });
+
+  it("id sets are sorted, deduplicated and order independent", () => {
+    expect(encodeIdSet(["c", "a", "b", "a"])).toBe("a,b,c");
+    expect(encodeIdSet([])).toBe("");
+    expect(decodeIdSet("a,b")).toEqual(["a", "b"]);
+    expect(decodeIdSet("")).toEqual([]);
+  });
+
+  it("shape-board: set answers and sorted id:bin pairs", () => {
+    expect(encodeShapeSort({ s2: "round", s1: "pointy" })).toBe("s1:pointy,s2:round");
+    expect(shapeBoardMatches("s1,s2", ["s2", "s1"])).toBe(true);
+    expect(shapeBoardMatches("s1", ["s2", "s1"])).toBe(false);
+    expect(shapeBoardMatches("s1:a,s2:b", { s2: "b", s1: "a" })).toBe(true);
+  });
+
+  it("grid-moves, measure-compare and tap-count", () => {
+    expect(encodeGridMoves(["U", "R", "R", "D"])).toBe("URRD");
+    expect(decodeGridMoves("URxD")).toEqual(["U", "R", "D"]);
+    expect(encodeMeasureCompare("same")).toBe("same");
+    expect(encodeTapCount(4)).toBe("4");
+  });
+});

@@ -40,6 +40,7 @@ export interface ParamsByKey {
   "importConflictDialog.conflictMessage": { alias: string };
   "deleteChildButton.confirmMessage": { alias: string };
   "blogIndex.pageOf": { page: number; pageCount: number };
+  "scene.aria.slotNumber": { n: number };
 }
 
 export type ParamKey = keyof ParamsByKey;
@@ -47,6 +48,67 @@ export type ParamKey = keyof ParamsByKey;
 /** Every plain (non-parameterized) `StringKey` — the majority of chrome text. */
 export type PlainStringKey =
   | "nav.home"
+  | "countPath.skippedObject"
+  // 051 scene-kit / art / shared scene namespace (scene.*, art.*)
+  | "scene.button.done"
+  | "scene.button.reset"
+  | "scene.button.same"
+  | "scene.button.undo"
+  | "scene.aria.item"
+  | "scene.aria.tray"
+  | "scene.aria.slot"
+  | "scene.aria.answerReady"
+  | "scene.announce.placed"
+  | "scene.announce.removed"
+  | "scene.announce.correct"
+  | "scene.announce.tryAgain"
+  | "scene.flaw.tooFew"
+  | "scene.flaw.tooMany"
+  | "scene.flaw.offByOne"
+  | "scene.flaw.order"
+  | "scene.flaw.mirror"
+  | "scene.flaw.spacing"
+  | "scene.flaw.sameButDifferent"
+  | "scene.build-set.label"
+  | "scene.slot-order.label"
+  | "scene.shape-board.label"
+  | "scene.grid-moves.label"
+  | "scene.measure-compare.label"
+  | "art.shape.circle"
+  | "art.shape.circle.near"
+  | "art.shape.oval"
+  | "art.shape.oval.near"
+  | "art.shape.square"
+  | "art.shape.square.near"
+  | "art.shape.rect"
+  | "art.shape.rect.near"
+  | "art.shape.triangle"
+  | "art.shape.triangle.near"
+  | "art.shape.diamond"
+  | "art.shape.diamond.near"
+  | "art.shape.pentagon"
+  | "art.shape.pentagon.near"
+  | "art.shape.hexagon"
+  | "art.shape.hexagon.near"
+  | "art.shape.star"
+  | "art.shape.star.near"
+  | "art.solid.sphere"
+  | "art.solid.cube"
+  | "art.solid.cone"
+  | "art.solid.cylinder"
+  | "art.solid.pyramid"
+  | "art.vessel.tall"
+  | "art.vessel.short"
+  | "art.vessel.wide"
+  | "art.vessel.narrow"
+  | "art.balance.level"
+  | "art.balance.left"
+  | "art.balance.right"
+  | "art.char.bear"
+  | "art.char.rabbit"
+  | "art.char.cat"
+  | "art.char.dog"
+  | "art.char.robot"
   | "nav.documentation"
   | "nav.blog"
   | "nav.parentArea"
@@ -236,6 +298,66 @@ export type StringKey = PlainStringKey | ParamKey;
 export const strings: Record<Language, Record<PlainStringKey, string> & { [K in ParamKey]: (params: ParamsByKey[K]) => string }> = {
   en: {
     "nav.home": "Home",
+    "countPath.skippedObject": "skipped object",
+    "scene.button.done": "Done",
+    "scene.button.reset": "Start over",
+    "scene.button.same": "Same",
+    "scene.button.undo": "Take back",
+    "scene.aria.item": "Item",
+    "scene.aria.tray": "Group",
+    "scene.aria.slot": "Place",
+    "scene.aria.answerReady": "Ready to check",
+    "scene.announce.placed": "Placed",
+    "scene.announce.removed": "Taken back",
+    "scene.announce.correct": "Correct",
+    "scene.announce.tryAgain": "Try again",
+    "scene.flaw.tooFew": "Not enough yet. Look again!",
+    "scene.flaw.tooMany": "Too many. Look again!",
+    "scene.flaw.offByOne": "Almost! One more or one less.",
+    "scene.flaw.order": "These are in the wrong order.",
+    "scene.flaw.mirror": "Careful, it is the other way around.",
+    "scene.flaw.spacing": "Count each one, not how spread out they are.",
+    "scene.flaw.sameButDifferent": "They look alike, but they are not the same.",
+    "scene.build-set.label": "Move the things",
+    "scene.slot-order.label": "Put them in order",
+    "scene.shape-board.label": "Look at the shapes",
+    "scene.grid-moves.label": "Move on the grid",
+    "scene.measure-compare.label": "Compare them",
+    "art.shape.circle": "circle",
+    "art.shape.circle.near": "circle (nearly)",
+    "art.shape.oval": "oval",
+    "art.shape.oval.near": "oval (nearly)",
+    "art.shape.square": "square",
+    "art.shape.square.near": "square (nearly)",
+    "art.shape.rect": "rectangle",
+    "art.shape.rect.near": "rectangle (nearly)",
+    "art.shape.triangle": "triangle",
+    "art.shape.triangle.near": "triangle (nearly)",
+    "art.shape.diamond": "diamond",
+    "art.shape.diamond.near": "diamond (nearly)",
+    "art.shape.pentagon": "pentagon",
+    "art.shape.pentagon.near": "pentagon (nearly)",
+    "art.shape.hexagon": "hexagon",
+    "art.shape.hexagon.near": "hexagon (nearly)",
+    "art.shape.star": "star",
+    "art.shape.star.near": "star (nearly)",
+    "art.solid.sphere": "sphere",
+    "art.solid.cube": "cube",
+    "art.solid.cone": "cone",
+    "art.solid.cylinder": "cylinder",
+    "art.solid.pyramid": "pyramid",
+    "art.vessel.tall": "tall glass",
+    "art.vessel.short": "short glass",
+    "art.vessel.wide": "wide bowl",
+    "art.vessel.narrow": "narrow glass",
+    "art.balance.level": "balanced scale",
+    "art.balance.left": "scale tipping left",
+    "art.balance.right": "scale tipping right",
+    "art.char.bear": "bear",
+    "art.char.rabbit": "rabbit",
+    "art.char.cat": "cat",
+    "art.char.dog": "dog",
+    "art.char.robot": "robot",
     "nav.documentation": "Documentation",
     "nav.blog": "Blog",
     "nav.parentArea": "Parent Area",
@@ -381,6 +503,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "appNav.logoAriaLabel": "Learn Core Skills — go to Home",
     "appNav.brandName": "Learn Core Skills",
     "appNav.languageAriaLabel": ({ languageLabel }) => `Language: ${languageLabel}`,
+    "scene.aria.slotNumber": ({ n }) => `Place ${n}`,
 
     "languageFlagControl.ariaLabel": "Language preference",
     "languageFlagControl.english": "English",
@@ -481,6 +604,66 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
   },
   fr: {
     "nav.home": "Accueil",
+    "countPath.skippedObject": "objet oublié",
+    "scene.button.done": "Terminé",
+    "scene.button.reset": "Recommencer",
+    "scene.button.same": "Pareil",
+    "scene.button.undo": "Reprendre",
+    "scene.aria.item": "Objet",
+    "scene.aria.tray": "Groupe",
+    "scene.aria.slot": "Case",
+    "scene.aria.answerReady": "Prêt à vérifier",
+    "scene.announce.placed": "Posé",
+    "scene.announce.removed": "Repris",
+    "scene.announce.correct": "Bravo",
+    "scene.announce.tryAgain": "Essaie encore",
+    "scene.flaw.tooFew": "Pas assez encore. Regarde bien !",
+    "scene.flaw.tooMany": "Trop. Regarde bien !",
+    "scene.flaw.offByOne": "Presque ! Un de plus ou un de moins.",
+    "scene.flaw.order": "Ce n’est pas dans le bon ordre.",
+    "scene.flaw.mirror": "Attention, c’est dans l’autre sens.",
+    "scene.flaw.spacing": "Compte chacun, pas la place qu’ils prennent.",
+    "scene.flaw.sameButDifferent": "Ils se ressemblent, mais ils ne sont pas pareils.",
+    "scene.build-set.label": "Déplace les objets",
+    "scene.slot-order.label": "Mets-les dans l’ordre",
+    "scene.shape-board.label": "Regarde les formes",
+    "scene.grid-moves.label": "Déplace-toi sur la grille",
+    "scene.measure-compare.label": "Compare-les",
+    "art.shape.circle": "cercle",
+    "art.shape.circle.near": "cercle (presque)",
+    "art.shape.oval": "ovale",
+    "art.shape.oval.near": "ovale (presque)",
+    "art.shape.square": "carré",
+    "art.shape.square.near": "carré (presque)",
+    "art.shape.rect": "rectangle",
+    "art.shape.rect.near": "rectangle (presque)",
+    "art.shape.triangle": "triangle",
+    "art.shape.triangle.near": "triangle (presque)",
+    "art.shape.diamond": "losange",
+    "art.shape.diamond.near": "losange (presque)",
+    "art.shape.pentagon": "pentagone",
+    "art.shape.pentagon.near": "pentagone (presque)",
+    "art.shape.hexagon": "hexagone",
+    "art.shape.hexagon.near": "hexagone (presque)",
+    "art.shape.star": "étoile",
+    "art.shape.star.near": "étoile (presque)",
+    "art.solid.sphere": "sphère",
+    "art.solid.cube": "cube",
+    "art.solid.cone": "cône",
+    "art.solid.cylinder": "cylindre",
+    "art.solid.pyramid": "pyramide",
+    "art.vessel.tall": "grand verre",
+    "art.vessel.short": "verre bas",
+    "art.vessel.wide": "bol large",
+    "art.vessel.narrow": "verre étroit",
+    "art.balance.level": "balance en équilibre",
+    "art.balance.left": "balance penchée à gauche",
+    "art.balance.right": "balance penchée à droite",
+    "art.char.bear": "ours",
+    "art.char.rabbit": "lapin",
+    "art.char.cat": "chat",
+    "art.char.dog": "chien",
+    "art.char.robot": "robot",
     "nav.documentation": "Docs",
     "nav.blog": "Blogue",
     "nav.parentArea": "Espace parent",
@@ -631,6 +814,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "appNav.logoAriaLabel": "Learn Core Skills — retour à l'accueil",
     "appNav.brandName": "Learn Core Skills",
     "appNav.languageAriaLabel": ({ languageLabel }) => `Langue : ${languageLabel}`,
+    "scene.aria.slotNumber": ({ n }) => `Place ${n}`,
 
     "languageFlagControl.ariaLabel": "Préférence de langue",
     "languageFlagControl.english": "Anglais",

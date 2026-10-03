@@ -62,6 +62,12 @@ describe("findFlaw", () => {
     expect(findFlaw([1, 2, 2, 3])).toEqual({ index: 2, kind: "repeat" });
     expect(findFlaw([1, 3, 2, 4])).toEqual({ index: 1, kind: "swap" });
   });
+
+  it("flags an untouched object (null) and a number said with no object", () => {
+    expect(findFlaw([1, null, 3])).toEqual({ index: 1, kind: "missed" });
+    expect(findFlaw([1, 2, 3], [2])).toEqual({ index: 2, kind: "air" });
+    expect(findFlaw([1, 2, 3], [])).toBeNull();
+  });
 });
 
 describe("count-path scene", () => {
@@ -146,5 +152,64 @@ describe("sceneFeedbackHoldMs", () => {
     expect(sceneFeedbackHoldMs(presentation)).toBeGreaterThan(2 * 5 * COUNT_PATH_HOP_MS);
     expect(sceneFeedbackHoldMs({ scene: { type: "counters" } })).toBe(0);
     expect(sceneFeedbackHoldMs({})).toBe(0);
+  });
+});
+
+describe("count-path scene, touch once pads", () => {
+  const touchOnce: QuestionPresentation = {
+    kind: "choice",
+    prompt: "Touch each once.",
+    options: [
+      { id: "a", label: "missed one" },
+      { id: "b", label: "right" },
+      { id: "c", label: "air" },
+    ],
+    scene: {
+      type: "count-path",
+      emoji: "🍎",
+      paths: [
+        { optionId: "a", numbers: [1, null, 3] },
+        { optionId: "b", numbers: [1, 2, 3] },
+        { optionId: "c", numbers: [1, 2, 3], noObject: [2] },
+      ],
+    },
+  };
+
+  function renderTouch(outcome: SceneOutcome) {
+    return render(
+      <ActivityStage
+        questionId="t1"
+        presentation={touchOnce}
+        outcome={outcome}
+        correctAnswer="b"
+        onAnswer={vi.fn()}
+      >
+        <span />
+      </ActivityStage>,
+    );
+  }
+
+  it("draws an object per pad; an untouched pad is unlit with no number; a no-object pad has a number only", () => {
+    const { container } = renderTouch("pending");
+    const missed = container.querySelectorAll("button")[0]!;
+    const pads = missed.querySelectorAll(".cp-pad");
+    expect(pads).toHaveLength(3);
+    expect(pads[1]).toHaveClass("cp-pad--unlit");
+    expect(pads[1]!.querySelector(".cp-num")).toBeNull();
+    expect(pads[1]!.querySelector(".cp-obj")).not.toBeNull();
+    expect(missed).toHaveAccessibleName("1, skipped object, 3");
+    const air = container.querySelectorAll("button")[2]!;
+    const airPads = air.querySelectorAll(".cp-pad");
+    expect(airPads[2]).toHaveClass("cp-pad--empty");
+    expect(airPads[2]!.querySelector(".cp-obj")).toBeNull();
+    expect(airPads[2]!.querySelector(".cp-num")).toHaveTextContent("3");
+    expect(air.querySelectorAll(".cp-dot")).toHaveLength(0);
+  });
+
+  it("only lights pads that have a number, and picks the lane with no flaw as right", () => {
+    const { container } = renderTouch("wrong");
+    const lanes = container.querySelectorAll("button");
+    expect(lanes[1]!.querySelectorAll(".cp-pad--lit")).toHaveLength(3);
+    expect(lanes[0]!.querySelectorAll(".cp-pad--lit")).toHaveLength(0);
   });
 });

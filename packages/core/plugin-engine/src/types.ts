@@ -65,7 +65,92 @@ export interface PickGroupScene extends SceneBase {
  */
 export interface CountPathScene extends SceneBase {
   type: "count-path";
-  paths: { optionId: string; numbers: number[] }[];
+  /** The object drawn on each pad (Touch Once); when set, a pad shows it with its number beneath. */
+  emoji?: string;
+  /**
+   * `numbers[i]` is the number said at pad i; `null` = an object never touched (unlit, no number).
+   * `noObject` lists pad indexes that show a said number but no object.
+   */
+  paths: { optionId: string; numbers: (number | null)[]; noObject?: number[] }[];
+}
+
+/** A shape, solid, vessel or character drawn by apps/web's shared art module (051). `art` is a
+ *  language-neutral key (`shape:rect:wide`, `solid:cone`, `vessel:tall`, `char:bear`); never text. */
+export type ArtKey = string;
+
+/**
+ * 051 *answering* scene (F1): move counters between zones (piles, plates, trays, bins...). Submits the
+ * per-zone counts in zone order, `|`-joined (see `encodeBuildSet`).
+ */
+export interface BuildSetScene extends SceneBase {
+  type: "build-set";
+  variant: "give" | "take" | "combine" | "split" | "deal" | "pair" | "sort" | "pay" | "sentence";
+  /** Object glyph (emoji), or per-item glyphs via `items`. */
+  emoji: string;
+  /** Initial placement of items. */
+  items?: { id: string; glyph: string; zone: string }[];
+  zones: {
+    id: string;
+    kind: "pile" | "plate" | "tray" | "bin" | "basket" | "hand" | "person";
+    capacity?: number;
+    /** i18n key. */
+    label?: string;
+  }[];
+  /** Exact encoded answer, or a predicate (`sum`: total of zone counts, `eq`: a single count). */
+  target?: string | { op: "sum" | "eq"; value: number };
+  /** Running count visible (ladder knob). */
+  showCount?: boolean;
+  layoutSeed: number;
+}
+
+/** 051 *answering* scene (F2): place cards in ordered slots. Submits card ids in slot order (see `encodeSlotOrder`). */
+export interface SlotOrderScene extends SceneBase {
+  type: "slot-order";
+  variant: "strip" | "track" | "pattern" | "sky" | "size";
+  /** Some slots are pre-filled with `fixed` (a card id). */
+  slots: { id: string; fixed?: string }[];
+  cards: { id: string; glyph: string; /** i18n key. */ label?: string; size?: number }[];
+  /** Slot-aligned card ids; several arrays when ties allow alternatives. */
+  solution: string[] | string[][];
+  background?: "week" | "routine" | "sky" | "street" | "track";
+  layoutSeed: number;
+}
+
+/** 051 *answering* scene (F3): tap/trace/sort/match shapes drawn from the art module (see `encodeShapeBoard`). */
+export interface ShapeBoardScene extends SceneBase {
+  type: "shape-board";
+  mode: "tap" | "sort" | "match" | "inset" | "trace" | "try" | "compose" | "hunt";
+  pieces: { id: string; art: ArtKey; rotation?: number; x?: number; y?: number }[];
+  parts?: { id: string; kind: "side" | "corner" | "curve" }[];
+  /** `label` is an i18n key. */
+  bins?: { id: string; label: string }[];
+  solution: string[] | Record<string, string>;
+  layoutSeed: number;
+}
+
+/** 051 *answering* scene (F4): a small grid with a token; answers a move list or painted cells (see `encodeGridMoves`). */
+export interface GridMovesScene extends SceneBase {
+  type: "grid-moves";
+  mode: "move" | "route" | "paint" | "place";
+  size: { cols: number; rows: number };
+  start?: { cell: string; facing?: "U" | "D" | "L" | "R" };
+  goal?: string | string[];
+  obstacles?: string[];
+  model?: Record<string, string>;
+  tokens?: { id: string; glyph: string }[];
+  layoutSeed: number;
+}
+
+/** 051 *answering* scene (F5): compare two drawn quantities; submits the option id (`a`/`b`/`same`). */
+export interface MeasureCompareScene extends SceneBase {
+  type: "measure-compare";
+  kind: "length" | "capacity" | "weight" | "duration" | "tool";
+  a: { id: string; art: ArtKey; value: number };
+  b: { id: string; art: ArtKey; value: number };
+  reveal: "align" | "pour" | "tip" | "race" | "apply";
+  question: "more" | "less" | "longer" | "shorter" | "heavier" | "lighter" | "longer-time";
+  allowSame?: boolean;
+  correctId: string;
 }
 
 /**
@@ -73,7 +158,17 @@ export interface CountPathScene extends SceneBase {
  * apps/web owns one animated renderer per `type` and falls back to the presentation's text form
  * for a type it doesn't know.
  */
-export type Scene = CountersScene | TenFrameScene | NumberLineScene | PickGroupScene | CountPathScene;
+export type Scene =
+  | CountersScene
+  | TenFrameScene
+  | NumberLineScene
+  | PickGroupScene
+  | CountPathScene
+  | BuildSetScene
+  | SlotOrderScene
+  | ShapeBoardScene
+  | GridMovesScene
+  | MeasureCompareScene;
 
 /** A plugin's on-screen rendering of a Question, plus the correct-answer value the engine needs
  *  for validation feedback display. Feeds apps/web's generic question-normalization step (026). */

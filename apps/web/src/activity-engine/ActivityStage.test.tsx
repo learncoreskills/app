@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { QuestionPresentation } from "../domain/session/exerciseRegistry.js";
 import { ActivityStage } from "./ActivityStage.js";
-import { isSceneSupported } from "./SceneView.js";
+import { isAnsweringScene, isSceneSupported, registerScene, unregisterScene } from "./SceneView.js";
 import type { SceneOutcome } from "./sceneTypes.js";
 
 function renderStage(
@@ -53,6 +53,19 @@ describe("isSceneSupported", () => {
     expect(isSceneSupported({ type: "toString" })).toBe(false);
     expect(isSceneSupported(undefined)).toBe(false);
   });
+
+  it("treats a declared-but-unrendered 051 scene type as unknown until it is registered", () => {
+    const scene = { type: "slot-order" };
+    expect(isSceneSupported(scene)).toBe(false);
+    registerScene("slot-order", () => <div data-testid="slot-order-stub" />, { answering: true });
+    try {
+      expect(isSceneSupported(scene)).toBe(true);
+      expect(isAnsweringScene({ type: "slot-order" } as never)).toBe(true);
+    } finally {
+      unregisterScene("slot-order");
+    }
+    expect(isSceneSupported(scene)).toBe(false);
+  });
 });
 
 describe("ActivityStage — text fallback", () => {
@@ -77,6 +90,18 @@ describe("ActivityStage — text fallback", () => {
     renderStage(presentation);
     expect(screen.getByText("🕒 = ?")).toBeInTheDocument();
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
+  });
+
+  it("falls back to the text form for a declared 051 scene type that has no renderer yet", () => {
+    const presentation = {
+      kind: "choice",
+      prompt: "Put them in order",
+      options: [],
+      scene: { type: "slot-order", variant: "strip", slots: [], cards: [], solution: [], layoutSeed: 1 },
+    } as unknown as QuestionPresentation;
+    renderStage(presentation);
+    expect(screen.getByText("Put them in order")).toBeInTheDocument();
+    expect(document.querySelector("[data-scene-type]")).toBeNull();
   });
 });
 
