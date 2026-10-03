@@ -11,7 +11,13 @@ import {
 import { skillsFrameworkSkillsByDomainFr } from "../domain/curriculum/skillsFrameworkSkills.fr.js";
 import { prerenderMathExercises } from "../content/prerenderMathExercises.js";
 import { resolveContent } from "../i18n/contentStrings.js";
-import type { PageMetadata, RouteDescriptor, SyllabusItemRouteDescriptor } from "./types.js";
+import { mathTopicLabel } from "../domain/curriculum/topics.js";
+import type {
+  PageMetadata,
+  RouteDescriptor,
+  SubjectGradeRouteDescriptor,
+  SyllabusItemRouteDescriptor,
+} from "./types.js";
 
 const SITE_ORIGIN = "https://learncoreskills.com";
 const SITE_NAME = "Learn Core Skills";
@@ -236,6 +242,23 @@ export function pageMetadataFor(route: RouteDescriptor): PageMetadata {
       const label = subjectLabelFor(route.sourceId ?? "", route.lang);
       const description = subjectDescriptionFor(route.sourceId ?? "", label, route.lang);
       return buildMetadata(route, label, description, { type: "website" });
+    }
+
+    case "subjectGrade": {
+      const { subjectId, grade, tab, topic } = route as SubjectGradeRouteDescriptor;
+      const subjectLabel =
+        topic !== undefined
+          ? `${subjectLabelFor(subjectId, route.lang)} · ${mathTopicLabel(topic, route.lang)}`
+          : subjectLabelFor(subjectId, route.lang);
+      const gradeLabel = resolveContent(`skillsFramework.tier.${grade}`, route.lang, skillsFrameworkTierLabels[grade]);
+      const tabLabel =
+        tab === "activity" ? (route.lang === "fr" ? "Activités" : "Activities") : route.lang === "fr" ? "Programme" : "Syllabus";
+      const title = `${subjectLabel} — ${gradeLabel} (${tabLabel})`;
+      const description =
+        route.lang === "fr"
+          ? `${tabLabel} de ${subjectLabel} pour ${gradeLabel} sur Learn Core Skills.`
+          : `${subjectLabel} ${tabLabel.toLowerCase()} for ${gradeLabel} on Learn Core Skills.`;
+      return buildMetadata(route, title, truncateForMeta(description), { type: "website" });
     }
 
     case "syllabusEntry": {

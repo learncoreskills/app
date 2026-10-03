@@ -6,7 +6,9 @@ import { Link, useLocation } from "react-router-dom";
 
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { allCompetencies } from "../../domain/curriculum/curriculum.js";
+import { isMathTopicId, mathTopicLabel } from "../../domain/curriculum/topics.js";
 import {
+  activityKeyFromUrlSlug,
   buildReferenceSyllabusGrade,
   resolveSubjectPage,
   subjectLabelFor,
@@ -48,7 +50,8 @@ const GRADE_TIERS = new Set(["P", "G1", "G2", "G3", "G4", "G5"]);
 /** The activity's display label for a breadcrumb crumb, resolved the same way
  *  activitiesForRow (subjectSyllabus.ts) resolves it for the activity tiles themselves — falls
  *  back to the raw key if the exercise registry hasn't loaded yet (029-independent-deployment). */
-function activityLabelFor(key: string, lang: Language): string {
+function activityLabelFor(slug: string, lang: Language): string {
+  const key = activityKeyFromUrlSlug(slug);
   const exercise = exercises.find((e) => e.key === key);
   if (!exercise) return key;
   return resolveContent(`exercise.${key}.label`, lang, exercise.label);
@@ -124,27 +127,39 @@ function useCurrentPage(): {
 
   const gradeSegment = segments[1];
   const isGradeScoped = gradeSegment !== undefined && GRADE_TIERS.has(gradeSegment.toUpperCase());
-  const kindSegment = isGradeScoped ? segments[2] : undefined;
-  if (isGradeScoped && (kindSegment === "activity" || kindSegment === "syllabus")) {
-    crumbs.push({ label: gradeLabelFor(gradeSegment, lang), path: subjectPath });
+  const gradePath = isGradeScoped ? `${subjectPath}/${gradeSegment}` : subjectPath;
+  if (isGradeScoped) {
+    crumbs.push({ label: gradeLabelFor(gradeSegment, lang), path: gradePath });
+  }
+  // Mathematics: `/:subject/:grade/:topic/...` — the topic sits between the grade and the tab.
+  const topicSegment = isGradeScoped && isMathTopicId(segments[2]) ? segments[2] : undefined;
+  const topicPath = topicSegment !== undefined ? `${gradePath}/${topicSegment}` : gradePath;
+  if (topicSegment !== undefined) {
+    crumbs.push({ label: mathTopicLabel(topicSegment, lang), path: topicPath });
+  }
+  const rest = isGradeScoped ? segments.slice(topicSegment !== undefined ? 3 : 2) : [];
+  const kindSegment = rest[0];
+  // `/:subject/:grade[/:topic]/activity` with no slug is the Activity tab itself.
+  if (isGradeScoped && kindSegment === "activity" && rest[1] === undefined) {
+    crumbs.push({ label: t("subjectPage.activityTab"), path });
   }
 
   const activitySlug =
     isGradeScoped && kindSegment === "activity"
-      ? segments[3]?.replace(/\.html$/, "")
+      ? rest[1]?.replace(/\.html$/, "")
       : segments[1] === "activities"
         ? segments[2]?.replace(/\.html$/, "")
         : undefined;
 
   if (activitySlug !== undefined) {
-    crumbs.push({ label: t("subjectPage.activityTab"), path: subjectPath });
+    crumbs.push({ label: t("subjectPage.activityTab"), path: `${topicPath}/activity` });
     crumbs.push({ label: activityLabelFor(activitySlug, lang), path });
   }
 
   if (isGradeScoped && kindSegment === "syllabus") {
-    const itemSlug = segments[3]?.replace(/\.html$/, "");
+    const itemSlug = rest[1]?.replace(/\.html$/, "");
     if (itemSlug !== undefined) {
-      crumbs.push({ label: t("subjectPage.syllabusTab"), path: subjectPath });
+      crumbs.push({ label: t("subjectPage.syllabusTab"), path: topicPath });
       crumbs.push({
         label: syllabusItemLabelFor(subjectId, tierFromUrlSegment(gradeSegment), itemSlug, lang),
         path,

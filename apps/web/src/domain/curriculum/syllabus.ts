@@ -6,6 +6,7 @@ import type { MasterySignal } from "@learncoreskills/plugin-engine";
 import type { ExerciseDefinition } from "../session/exerciseRegistry.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "./skillsFrameworkSkills.js";
 import { mathTitleForBullet } from "./skillsFrameworkTitles.js";
+import { mathTopicIdForBullet } from "./topics.js";
 import {
   activitiesForRow,
   slugify,
@@ -56,6 +57,8 @@ export function buildMathematicsSyllabusGrade(
   const rows: SyllabusRow[] = skills.map((label, index) => {
     const frameworkSkillId = `mathematics.${tier}.${index}`;
     const competency = trackedByFrameworkId.get(frameworkSkillId);
+    const topicId = mathTopicIdForBullet(tier, index);
+    const topic = topicId !== undefined ? { topic: topicId } : {};
     if (competency === undefined) {
       // someimprovements.md (#8): the row's exposed id is a human-readable slug (e.g.
       // "count-to-1000"), not the internal numeric frameworkSkillId — that internal id is only
@@ -68,6 +71,7 @@ export function buildMathematicsSyllabusGrade(
       });
       return {
         id,
+        ...topic,
         ...titleField(label, tier, lang),
         label: translateFrameworkBullet(label, "mathematics", tier, lang),
         statusLabel: "Reference",
@@ -94,6 +98,7 @@ export function buildMathematicsSyllabusGrade(
     });
     return {
       id: competency.id,
+      ...topic,
       ...titleField(label, tier, lang),
       label: translateFrameworkBullet(label, "mathematics", tier, lang),
       statusLabel,

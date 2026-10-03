@@ -132,6 +132,9 @@ export interface SyllabusRow {
   id: string;
   /** Short heading (Mathematics only); when set, `label` is the description shown under it. */
   title?: string;
+  /** Mathematics topic id (topics.ts) this row belongs to; absent for other subjects, or before
+   *  the mathematics module has loaded. */
+  topic?: string;
   label: string;
   statusLabel: "Passed" | "Not yet" | "Reference";
   statusIcon: "✓" | "○" | null;
@@ -155,7 +158,25 @@ export interface SyllabusRow {
  * called" convention).
  */
 export function urlSlugForRow(row: Pick<SyllabusRow, "id">): string {
-  return row.id.includes(".") ? (row.id.split(".").pop() as string) : row.id;
+  return withoutPreschoolPrefix(row.id.includes(".") ? (row.id.split(".").pop() as string) : row.id);
+}
+
+/** The `/p/` grade segment already says "pre-school", so URL slugs drop the `preschool-` that the
+ *  pre-school competency/exercise ids carry. Internal ids/keys (and stored progress) are untouched. */
+function withoutPreschoolPrefix(slug: string): string {
+  return slug.replace(/^preschool-/, "");
+}
+
+/** URL slug for an activity page (`/:grade/activity/:slug.html`): its exercise key minus the
+ *  redundant `preschool-` prefix. */
+export function activityUrlSlug(key: string): string {
+  return withoutPreschoolPrefix(key);
+}
+
+/** The exercise key a URL slug refers to — accepts both the short slug and an older full-key URL.
+ *  Falls back to the slug itself while the exercise registry hasn't loaded. */
+export function activityKeyFromUrlSlug(slug: string): string {
+  return exercises.find((e) => e.key === slug || activityUrlSlug(e.key) === slug)?.key ?? slug;
 }
 
 /** Grade tier <-> internal `Grade` mapping shared by `SubjectPracticePage.tsx` and `SyllabusView.tsx`. */

@@ -6,6 +6,7 @@ import { exercises } from "../domain/session/exerciseRegistry.js";
 import { useChildGrade } from "../hooks/useChildGrade.js";
 import { useMasterySignals } from "../hooks/useMasterySignals.js";
 import { useProfiles } from "../hooks/useProfiles.js";
+import { NotFoundPage } from "./NotFoundPage.js";
 import { useSubjectLoadState } from "../hooks/useSubjectLoadState.js";
 import { useTranslation } from "../i18n/useTranslation.js";
 import type { PracticeSessionSelection } from "../domain/session/mixedSession.js";
@@ -17,11 +18,14 @@ import {
   GRADE_FROM_TIER,
   GRADE_TIER,
   resolveSubjectPage,
+  activityKeyFromUrlSlug,
+  activityUrlSlug,
   tierUrlSegment,
   urlSlugForRow,
   type SyllabusRow,
 } from "../domain/curriculum/subjectSyllabus.js";
 import { buildMathematicsSyllabusGrade } from "../domain/curriculum/syllabus.js";
+import { isMathTopicId, mathTopicIdsForTier, mathTopicLabel } from "../domain/curriculum/topics.js";
 import { AdSquareCard } from "./AdSquareCard.js";
 import { BuildInfo } from "./BuildInfo.js";
 import { PracticeSession } from "./PracticeSession.js";
@@ -33,7 +37,9 @@ type Grade = "P" | 1 | 2 | 3 | 4 | 5;
 type Tab = "syllabus" | "activity";
 
 type Screen =
-  | { name: "tabs"; tab: Tab; grade: Grade }
+  // `topic` is a Mathematics topic id (topics.ts); undefined is the grade's topic overview (and
+  // every other subject, which has no topics).
+  | { name: "tabs"; tab: Tab; grade: Grade; topic: string | undefined }
   | {
       name: "session";
       selections: PracticeSessionSelection[];
@@ -84,8 +90,24 @@ function paramsKey(
   grade: string | undefined,
   itemSlug: string | undefined,
   activitySlug: string | undefined,
+  activityTabRoute = false,
+  topic: string | undefined = undefined,
 ): string {
-  return `${subjectId ?? ""}|${grade ?? ""}|${itemSlug ?? ""}|${activitySlug ?? ""}`;
+  return `${subjectId ?? ""}|${grade ?? ""}|${itemSlug ?? ""}|${activitySlug ?? ""}|${activityTabRoute ? "tab" : ""}|${topic ?? ""}`;
+}
+
+/** `/:lang/:subjectId/:grade[/:topic][/activity]` — the grade overview, a topic's Syllabus tab, or
+ *  a topic's Activity tab. */
+function subjectPagePath(
+  lang: string,
+  subjectId: string | undefined,
+  grade: Grade,
+  topic: string | undefined,
+  tab: Tab,
+): string {
+  const topicPart = topic !== undefined ? `/${topic}` : "";
+  const tabPart = tab === "activity" ? "/activity" : "";
+  return `/${lang}/${subjectId ?? ""}/${tierUrlSegment(GRADE_TIER[grade])}${topicPart}${tabPart}`;
 }
 
 /** someimprovements.md (#8): the grade (if any) whose rows include a row with this exact URL
@@ -143,9 +165,10 @@ function findGradeForItemSlug(
  *  so both tabs share one grade-scoped activity set instead of GradePicker's own
  *  auto-derive-grade-per-exercise logic across every grade. */
 export function SubjectPracticePage() {
-  const { subjectId, grade: gradeParam, itemSlug, activitySlug } = useParams<{
+  const { subjectId, grade: gradeParam, topic: topicParam, itemSlug, activitySlug } = useParams<{
     subjectId: string;
     grade?: string;
+    topic?: string;
     itemSlug?: string;
     activitySlug?: string;
   }>();
@@ -155,6 +178,9 @@ export function SubjectPracticePage() {
   const { t, lang } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
+  // `/:subjectId/:grade/activity` (no slug) is the Activity tab itself; the slugged form is a
+  // single activity's page and has its own `activitySlug` param.
+  const isActivityTabRoute = activitySlug === undefined && /\/activity\/?$/.test(location.pathname);
 
   // someimprovements.md (#9): `exercises`/`allCompetencies` (curriculum.ts) are empty until the
   // mathematics subject module finishes its async load (029-independent-deployment's
@@ -164,9 +190,14 @@ export function SubjectPracticePage() {
   // finishes, permanently stuck on the Activity tab's "coming soon" placeholder. Subscribing (and
   // triggering the load, matching every other consumer of this hook) fixes that; the subjectId is
   // the loader's own "math", not the route's "mathematics" domainKey.
-  useSubjectLoadState("math");
+  const { state: mathLoadState } = useSubjectLoadState("math");
 
   const pageSource = resolveSubjectPage(subjectId ?? "");
+  // Only Mathematics has topics; the topic list itself comes from the loaded mathematics module,
+  // so "this topic has nothing at this grade" can only be judged once that has loaded.
+  const isMath = subjectId === "mathematics";
+  const topicsKnown = isMath && mathLoadState === "ready";
+  const routeTopic = isMath && isMathTopicId(topicParam) ? topicParam : undefined;
   const AVAILABLE_GRADES = availableGradesFor(pageSource);
 
   function lowestAvailableGrade(): Grade {
@@ -190,15 +221,15 @@ export function SubjectPracticePage() {
   // `findGradeForItemSlug`'s inference as the fallback, unchanged, per FR-005/US3 back-compat.
   function computeScreenFromParams(): Screen {
     const routeGrade = gradeFromRouteParam(gradeParam);
-    if (activitySlug !== undefined) {
-      return { name: "tabs", tab: "activity", grade: routeGrade ?? defaultGrade() };
+    if (activitySlug !== undefined || isActivityTabRoute) {
+      return { name: "tabs", tab: "activity", grade: routeGrade ?? defaultGrade(), topic: routeTopic };
     }
     if (itemSlug !== undefined) {
       const grade =
         routeGrade ?? findGradeForItemSlug(pageSource, AVAILABLE_GRADES, itemSlug) ?? defaultGrade();
-      return { name: "tabs", tab: "syllabus", grade };
+      return { name: "tabs", tab: "syllabus", grade, topic: routeTopic };
     }
-    return { name: "tabs", tab: "syllabus", grade: defaultGrade() };
+    return { name: "tabs", tab: "syllabus", grade: routeGrade ?? defaultGrade(), topic: routeTopic };
   }
 
   const [screen, setScreen] = useState<Screen>(computeScreenFromParams);
@@ -219,14 +250,16 @@ export function SubjectPracticePage() {
   // be mistaken for the user navigating, or it resets the screen and cancels the new session.
   // `expectedKeys` lists the keys our own navigations are still due to land, oldest first; a
   // landing key clears itself and everything before it (React may skip intermediate locations).
-  const syncedParamsKey = useRef(paramsKey(subjectId, gradeParam, itemSlug, activitySlug));
+  const syncedParamsKey = useRef(
+    paramsKey(subjectId, gradeParam, itemSlug, activitySlug, isActivityTabRoute, topicParam),
+  );
   const expectedKeys = useRef<string[]>([]);
   function expectNavigationTo(key: string): void {
     syncedParamsKey.current = key;
     expectedKeys.current.push(key);
   }
   useEffect(() => {
-    const nextKey = paramsKey(subjectId, gradeParam, itemSlug, activitySlug);
+    const nextKey = paramsKey(subjectId, gradeParam, itemSlug, activitySlug, isActivityTabRoute, topicParam);
     const landed = expectedKeys.current.indexOf(nextKey);
     if (landed !== -1) {
       expectedKeys.current.splice(0, landed + 1);
@@ -236,17 +269,60 @@ export function SubjectPracticePage() {
     expectedKeys.current = [];
     syncedParamsKey.current = nextKey;
     setScreen(computeScreenFromParams());
-  }, [subjectId, gradeParam, itemSlug, activitySlug]);
+  }, [subjectId, gradeParam, itemSlug, activitySlug, isActivityTabRoute, topicParam]);
 
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
 
+  // `/:subjectId/:grade` also matches any two-segment path (e.g. the removed `/subjects/<id>`), so
+  // an unknown subject there is a 404 rather than a redirect home (047-flatten-subject-urls FR-006).
+  if (pageSource.kind === "not-found" && gradeParam !== undefined) {
+    return <NotFoundPage />;
+  }
   if (activeChildId === null || pageSource.kind === "not-found") {
     return <Navigate to={`/${lang}/`} replace />;
   }
 
+  // The bare subject URL is ambiguous (every grade would share it), so land on the grade's own
+  // URL; an unrecognised `:grade` segment (e.g. `/mathematics/foo`) does the same.
+  const bareSubject = gradeParam === undefined && itemSlug === undefined && activitySlug === undefined;
+  const unknownGrade =
+    gradeParam !== undefined && itemSlug === undefined && gradeFromRouteParam(gradeParam) === undefined;
+  if (bareSubject && screen.name === "tabs") {
+    return <Navigate to={subjectPagePath(lang, subjectId, screen.grade, undefined, screen.tab)} replace />;
+  }
+  if (unknownGrade && activitySlug === undefined) {
+    return <Navigate to={`/${lang}/${subjectId ?? ""}`} replace />;
+  }
+  // Topic segment sanity: only Mathematics has topics, and the topic must exist at this grade (judged
+  // once the mathematics module has loaded). A bad one falls back to the grade's overview; so does
+  // the pre-topic `/:grade/activity` tab URL for Mathematics, whose Activity tab is now per topic.
+  if (screen.name === "tabs" && gradeParam !== undefined && itemSlug === undefined && activitySlug === undefined) {
+    const badTopic =
+      topicParam !== undefined &&
+      (routeTopic === undefined || (topicsKnown && !mathTopicIdsForTier(GRADE_TIER[screen.grade]).includes(routeTopic)));
+    const legacyMathActivityTab = isMath && topicParam === undefined && isActivityTabRoute;
+    if (badTopic || legacyMathActivityTab) {
+      return <Navigate to={subjectPagePath(lang, subjectId, screen.grade, undefined, "syllabus")} replace />;
+    }
+  }
+
+  // Grade, topic and tab are part of the address (`/:lang/:subjectId/:grade[/:topic][/activity]`), so
+  // each is a real page: back/forward and refresh keep the selection. The resync effect above is
+  // told to expect the landing so it doesn't overwrite the `screen` set here.
+  function goToTab(tab: Tab, grade: Grade, topic: string | undefined): void {
+    const path = subjectPagePath(lang, subjectId, grade, topic, tab);
+    if (path !== location.pathname) {
+      expectNavigationTo(
+        paramsKey(subjectId, tierUrlSegment(GRADE_TIER[grade]), undefined, undefined, tab === "activity" && topic === undefined, topic),
+      );
+      navigate(path);
+    }
+    setScreen({ name: "tabs", tab, grade, topic });
+  }
+
   function selectTab(tab: Tab): void {
-    setScreen((current) => ({ name: "tabs", tab, grade: current.name === "tabs" ? current.grade : defaultGrade() }));
+    if (screen.name === "tabs") goToTab(tab, screen.grade, screen.topic);
   }
 
   // Pushes the activity's own grade-scoped URL (seo/routes.ts's activityRoutes() shape) so the
@@ -257,9 +333,11 @@ export function SubjectPracticePage() {
   // exact prior tab/grade on completion.
   function selectActivity(exercise: ExerciseDefinition, grade: Grade): void {
     const tierSegment = tierUrlSegment(GRADE_TIER[grade]);
+    const topic = screen.name === "tabs" ? screen.topic : undefined;
+    const slug = activityUrlSlug(exercise.key);
     const returnParamsKey = syncedParamsKey.current;
-    expectNavigationTo(paramsKey(subjectId, tierSegment, undefined, exercise.key));
-    navigate(`/${lang}/${subjectId ?? ""}/${tierSegment}/activity/${exercise.key}.html`);
+    expectNavigationTo(paramsKey(subjectId, tierSegment, undefined, slug, false, topic));
+    navigate(`/${lang}/${subjectId ?? ""}/${tierSegment}${topic !== undefined ? `/${topic}` : ""}/activity/${slug}.html`);
     setScreen({
       name: "session",
       selections: [{ exerciseKey: exercise.key, grade }],
@@ -274,7 +352,11 @@ export function SubjectPracticePage() {
     const index = AVAILABLE_GRADES.indexOf(screen.grade);
     const nextGrade = AVAILABLE_GRADES[index + direction];
     if (nextGrade !== undefined) {
-      setScreen({ name: "tabs", tab: screen.tab, grade: nextGrade });
+      // Keep the topic (and tab) when the next grade has it; otherwise fall back to that grade's
+      // topic overview.
+      const keepTopic =
+        screen.topic !== undefined && mathTopicIdsForTier(GRADE_TIER[nextGrade]).includes(screen.topic);
+      goToTab(isMath && !keepTopic ? "syllabus" : screen.tab, nextGrade, keepTopic ? screen.topic : undefined);
     }
   }
 
@@ -302,6 +384,37 @@ export function SubjectPracticePage() {
       passedTotal = built.passedTotal;
     } else if (pageSource.kind === "reference") {
       rows = buildReferenceSyllabusGrade(pageSource.domain.domainKey, GRADE_TIER[screen.grade], lang);
+    }
+  }
+
+  // Mathematics: the grade page lists topics; a topic page shows only that topic's rows (and so
+  // only its activities, which are derived from the rows) with progress counted within the topic.
+  const allRows = rows;
+  const topicId = screen.name === "tabs" ? screen.topic : undefined;
+  const showTopicOverview = isMath && screen.name === "tabs" && topicId === undefined;
+  if (isMath && topicId !== undefined) {
+    rows = allRows.filter((row) => row.topic === topicId);
+    passedTotal = { passed: rows.filter((row) => row.statusLabel === "Passed").length, total: rows.length };
+  }
+
+  // A pre-topic deep link (`/:grade/syllabus|activity/:slug.html`) moves to the topic URL that owns
+  // that row/activity, once the topics are known.
+  if (topicsKnown && screen.name === "tabs" && topicParam === undefined && gradeParam !== undefined) {
+    const owner =
+      itemSlug !== undefined
+        ? allRows.find((row) => urlSlugForRow(row) === itemSlug)
+        : activitySlug !== undefined
+          ? allRows.find((row) => row.activities.some((a) => a.key === activityKeyFromUrlSlug(activitySlug)))
+          : undefined;
+    if (owner?.topic !== undefined) {
+      const slugPart =
+        itemSlug !== undefined ? `syllabus/${itemSlug}.html` : `activity/${activitySlug ?? ""}.html`;
+      return (
+        <Navigate
+          to={`${subjectPagePath(lang, subjectId, screen.grade, owner.topic, "syllabus")}/${slugPart}`}
+          replace
+        />
+      );
     }
   }
 
@@ -357,7 +470,33 @@ export function SubjectPracticePage() {
           </div>
         )}
 
-        {screen.name === "tabs" && (
+        {showTopicOverview && screen.name === "tabs" && (
+          <div className="card topic-grid">
+            {mathTopicIdsForTier(GRADE_TIER[screen.grade]).map((id) => (
+              <Link
+                key={id}
+                to={subjectPagePath(lang, subjectId, screen.grade, id, "syllabus")}
+                className="btn topic-tile"
+              >
+                <span className="topic-tile-name">{mathTopicLabel(id, lang)}</span>
+                <span className="topic-tile-count">
+                  {t("subjectPage.topicSkillCount", { count: allRows.filter((row) => row.topic === id).length })}
+                </span>
+              </Link>
+            ))}
+          </div>
+        )}
+
+        {isMath && screen.name === "tabs" && topicId !== undefined && (
+          <div className="topic-header">
+            <Link to={subjectPagePath(lang, subjectId, screen.grade, undefined, "syllabus")} className="topic-back-link">
+              <span aria-hidden="true">◀</span> {t("subjectPage.allTopics")}
+            </Link>
+            <h3 className="topic-title">{mathTopicLabel(topicId, lang)}</h3>
+          </div>
+        )}
+
+        {screen.name === "tabs" && !showTopicOverview && (
           <div className="subject-practice-tabs">
             <button
               type="button"
@@ -376,7 +515,7 @@ export function SubjectPracticePage() {
           </div>
         )}
 
-        {screen.name === "tabs" && screen.tab === "activity" &&
+        {screen.name === "tabs" && !showTopicOverview && screen.tab === "activity" &&
           (hasAnyActivity ? (
             <div className="card activity-tab">
               <ListToolbar query={query} onQueryChange={setQuery} />
@@ -390,7 +529,7 @@ export function SubjectPracticePage() {
                     <div key={activity.key} className="activity-standalone-tile">
                       <button
                         type="button"
-                        className={`btn activity-standalone-button${activity.key === activitySlug ? " activity-standalone-button-highlighted" : ""}`}
+                        className={`btn activity-standalone-button${activitySlug !== undefined && activity.key === activityKeyFromUrlSlug(activitySlug) ? " activity-standalone-button-highlighted" : ""}`}
                         onClick={activity.onSelect}
                       >
                         <span aria-hidden="true">{activity.icon}</span> {activity.label}
@@ -423,7 +562,7 @@ export function SubjectPracticePage() {
                        *  activity's own crawlable page (seo/routes.ts's activityRoutes()) without
                        *  overloading that same click. */}
                       <Link
-                        to={`/${lang}/${subjectId ?? ""}/${tierUrlSegment(GRADE_TIER[screen.grade])}/activity/${activity.key}.html`}
+                        to={`/${lang}/${subjectId ?? ""}/${tierUrlSegment(GRADE_TIER[screen.grade])}${topicId !== undefined ? `/${topicId}` : ""}/activity/${activityUrlSlug(activity.key)}.html`}
                         className="activity-standalone-tile-link"
                         aria-label={t("syllabusView.openActivityPageAriaLabel", { label: activity.label })}
                       >
@@ -438,7 +577,7 @@ export function SubjectPracticePage() {
             <p className="practice-tab-coming-soon">{t("subjectPage.comingSoon")}</p>
           ))}
 
-        {screen.name === "tabs" && screen.tab === "syllabus" && (() => {
+        {screen.name === "tabs" && !showTopicOverview && screen.tab === "syllabus" && (() => {
           const highlightedRowId =
             itemSlug !== undefined ? rows.find((row) => urlSlugForRow(row) === itemSlug)?.id : undefined;
           return (
@@ -475,7 +614,7 @@ export function SubjectPracticePage() {
             onComplete={() => {
               expectNavigationTo(screen.returnParamsKey);
               navigate(screen.returnPath, { replace: true });
-              setScreen(screen.returnTo ?? { name: "tabs", tab: "activity", grade: defaultGrade() });
+              setScreen(screen.returnTo ?? { name: "tabs", tab: "activity", grade: defaultGrade(), topic: undefined });
             }}
           />
         )}

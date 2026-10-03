@@ -112,7 +112,7 @@ export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRow
                   </span>
                 )}
                 <Link
-                  to={`/${lang}/${subjectId}/${tierUrlSegment(grade)}/syllabus/${urlSlugForRow(row)}.html`}
+                  to={`/${lang}/${subjectId}/${tierUrlSegment(grade)}${row.topic !== undefined ? `/${row.topic}` : ""}/syllabus/${urlSlugForRow(row)}.html`}
                   className="syllabus-entry-label syllabus-entry-label-link"
                   aria-label={t("syllabusView.openPageAriaLabel", { label: row.title ?? row.label })}
                 >

@@ -6,6 +6,7 @@ import { allSubjects } from "../domain/curriculum/curriculum.js";
 import { skillsFrameworkDomains } from "../domain/curriculum/skillsFramework.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
 import { uniqueSlugFor } from "../domain/curriculum/subjectSyllabus.js";
+import { mathTopicIdForBullet, mathTopicIdsForTier } from "../domain/curriculum/topics.js";
 import { allRoutes } from "./routes.js";
 
 const FIXTURE_POSTS = [
@@ -24,6 +25,26 @@ function expectedSyllabusEntryCount(): number {
   return allIds.reduce(
     (sum, id) =>
       sum + GRADE_TIERS.reduce((tierSum, tier) => tierSum + (skillsFrameworkSkillsByDomain[id]?.[tier]?.length ?? 0), 0),
+    0,
+  );
+}
+
+/** Grade/tab pages per subject and grade with syllabus content: a Syllabus page and an Activity
+ *  page — except Mathematics (once its topics are known), which has the grade overview plus a
+ *  Syllabus and an Activity page per topic present at that grade. */
+function expectedSubjectGradePageCount(): number {
+  const trackedIds = allSubjects.map((s) => s.id);
+  const referenceIds = skillsFrameworkDomains.map((d) => d.domainKey).filter((id) => !trackedIds.includes(id));
+  return [...trackedIds, ...referenceIds].reduce(
+    (sum, id) =>
+      sum +
+      GRADE_TIERS.filter((tier) => (skillsFrameworkSkillsByDomain[id]?.[tier]?.length ?? 0) > 0).reduce(
+        (tierSum, tier) => {
+          const topics = id === "mathematics" ? mathTopicIdsForTier(tier).length : 0;
+          return tierSum + (topics > 0 ? 1 + topics * 2 : 2);
+        },
+        0,
+      ),
     0,
   );
 }
@@ -81,7 +102,8 @@ describe("allRoutes", () => {
     const syllabusEntryCount = expectedSyllabusEntryCount();
     const activityCount = 0;
     const expected =
-      (1 + subjectCount + 1 + docCount + 1 + blogPostCount + 1) * 2 + (syllabusEntryCount + activityCount) * 2;
+      (1 + subjectCount + 1 + docCount + 1 + blogPostCount + 1) * 2 +
+      (syllabusEntryCount + activityCount + expectedSubjectGradePageCount()) * 2;
     expect(routes).toHaveLength(expected);
   });
 
@@ -94,8 +116,11 @@ describe("allRoutes", () => {
     // (research.md Decision 4): the old flat syllabus/activity `.html` paths no longer get a
     // dedicated legacyRedirect descriptor at all (asserted separately below) — they contained the
     // removed `subjects` segment, so per FR-006 they must 404, not redirect.
+    // Grade/tab pages (`/:id/:grade[/activity]`) are new URLs too, with no bare-path predecessor.
     const canonicalPaths = new Set(
-      routes.filter((r) => r.kind !== "legacyRedirect" && !r.path.endsWith(".html")).map((r) => r.path),
+      routes
+        .filter((r) => r.kind !== "legacyRedirect" && r.kind !== "subjectGrade" && !r.path.endsWith(".html"))
+        .map((r) => r.path),
     );
     const bareLegacyRoutes = routes.filter((r) => r.kind === "legacyRedirect" && !r.path.endsWith(".html"));
     expect(bareLegacyRoutes).toHaveLength(canonicalPaths.size - 1);
@@ -137,9 +162,11 @@ describe("allRoutes", () => {
       );
       const expectedLabels = skillsFrameworkSkillsByDomain["mathematics"]?.P ?? [];
       const takenSlugs = new Set<string>();
-      const expectedPaths = expectedLabels.map(
-        (label) => `/mathematics/p/syllabus/${uniqueSlugFor(label, takenSlugs)}.html`,
-      );
+      // Mathematics rows live under their topic (`/mathematics/p/<topic>/syllabus/<slug>.html`).
+      const expectedPaths = expectedLabels.map((label, index) => {
+        const topic = mathTopicIdForBullet("P", index);
+        return `/mathematics/p${topic !== undefined ? `/${topic}` : ""}/syllabus/${uniqueSlugFor(label, takenSlugs)}.html`;
+      });
       for (const path of expectedPaths) {
         expect(routes.some((r) => r.path === path), `expected a route at ${path}`).toBe(true);
       }
@@ -150,7 +177,9 @@ describe("allRoutes", () => {
         (r) => r.kind === "syllabusEntry" && r.lang === "en" && r.path.startsWith("/mathematics/"),
       );
       for (const tier of GRADE_TIERS) {
-        const tierRoutes = routes.filter((r) => r.path.startsWith(`/mathematics/${tier.toLowerCase()}/syllabus/`));
+        const tierRoutes = routes.filter((r) =>
+          new RegExp(`^/mathematics/${tier.toLowerCase()}(/[^/]+)?/syllabus/`).test(r.path),
+        );
         const expectedCount = skillsFrameworkSkillsByDomain["mathematics"]?.[tier]?.length ?? 0;
         expect(tierRoutes).toHaveLength(expectedCount);
         for (const route of tierRoutes) {

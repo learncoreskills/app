@@ -16,6 +16,7 @@ export interface RouteDescriptor {
     | "subject"
     | "syllabusEntry"
     | "activity"
+    | "subjectGrade"
     | "docsIndex"
     | "doc"
     | "blogIndex"
@@ -41,6 +42,18 @@ export interface SyllabusItemRouteDescriptor extends RouteDescriptor {
   subjectId: string;
   itemLabel: string;
   grade: SkillsFrameworkTier;
+}
+
+/** A subject's grade-level landing page (`/:subjectId/:grade`, Syllabus tab) or its Activity tab
+ *  (`/:subjectId/:grade/activity`) — the grade and tab live in the URL so a refresh or shared link
+ *  keeps them. */
+export interface SubjectGradeRouteDescriptor extends RouteDescriptor {
+  kind: "subjectGrade";
+  subjectId: string;
+  grade: SkillsFrameworkTier;
+  tab: "syllabus" | "activity";
+  /** Mathematics topic id (`topics.ts`); absent for the grade overview and for other subjects. */
+  topic?: string;
 }
 
 /**

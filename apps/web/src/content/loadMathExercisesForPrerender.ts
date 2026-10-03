@@ -2,6 +2,7 @@ import { isCompatible, type SubjectManifest, type SubjectModule } from "@learnco
 
 import { FRAMEWORK_ACCEPTED_SUBJECT_CONTRACT_VERSION } from "../domain/session/subjectLoader.js";
 import type { ExerciseDefinition } from "../domain/session/exerciseRegistry.js";
+import type { SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
 
 // distrib/subjects/<this>/ — the deploy path mathematics's CI publishes to. Deliberately not the
 // manifest's own subjectId ("math", checked against manifest.subjectId below): the two happen to
@@ -11,6 +12,8 @@ const MATH_SUBJECT_DISTRIB_PATH = "mathematics";
 
 interface MathSubjectModuleShape extends SubjectModule {
   exercises: ExerciseDefinition[];
+  skillsReference?: { en: Partial<Record<SkillsFrameworkTier, string[]>> };
+  skillReferenceIds?: Partial<Record<SkillsFrameworkTier, string[]>>;
 }
 
 /** Fetches `url`'s response body as text and re-encodes it as a `data:text/javascript` URL,
@@ -36,13 +39,27 @@ async function fetchAsDataUrl(url: string): Promise<string> {
  *  failure resolves to an empty array (no activity routes for mathematics that build), consistent
  *  with "unavailable, don't crash the build" — the same failure contract as ensureBlogPostsLoaded. */
 export async function loadMathExercisesForPrerender(baseUrl: string): Promise<ExerciseDefinition[]> {
+  return (await loadMathPrerenderData(baseUrl)).exercises;
+}
+
+/** What the prerender needs from the deployed mathematics module: its exercises, plus the English
+ *  syllabus bullets and per-bullet reference ids that group syllabus rows/activities into topics.
+ *  The last two are empty when the deployed module predates them. */
+export interface MathPrerenderData {
+  exercises: ExerciseDefinition[];
+  skillsEn: Partial<Record<SkillsFrameworkTier, string[]>>;
+  skillReferenceIds: Partial<Record<SkillsFrameworkTier, string[]>>;
+}
+
+export async function loadMathPrerenderData(baseUrl: string): Promise<MathPrerenderData> {
+  const empty: MathPrerenderData = { exercises: [], skillsEn: {}, skillReferenceIds: {} };
   try {
     const manifestResponse = await fetch(`${baseUrl}/subjects/${MATH_SUBJECT_DISTRIB_PATH}/manifest.json`);
-    if (!manifestResponse.ok) return [];
+    if (!manifestResponse.ok) return empty;
     const manifest = (await manifestResponse.json()) as SubjectManifest;
 
     if (!isCompatible(manifest.contractVersion, FRAMEWORK_ACCEPTED_SUBJECT_CONTRACT_VERSION)) {
-      return [];
+      return empty;
     }
 
     // manifest.entryUrl is "root-relative or absolute" per SubjectManifest's own doc comment —
@@ -62,11 +79,15 @@ export async function loadMathExercisesForPrerender(baseUrl: string): Promise<Ex
       default: () => SubjectModule | Promise<SubjectModule>;
     };
     const mod = (await imported.default()) as MathSubjectModuleShape;
-    if (mod.subjectId !== manifest.subjectId) return [];
+    if (mod.subjectId !== manifest.subjectId) return empty;
 
     await mod.register();
-    return mod.exercises;
+    return {
+      exercises: mod.exercises,
+      skillsEn: mod.skillsReference?.en ?? {},
+      skillReferenceIds: mod.skillReferenceIds ?? {},
+    };
   } catch {
-    return [];
+    return empty;
   }
 }

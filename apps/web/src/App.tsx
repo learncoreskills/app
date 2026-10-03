@@ -95,6 +95,24 @@ function LanguageRoutes() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/:subjectId" element={<SubjectPracticePage />} />
+      {/* Grade and tab are part of the URL: `/:subjectId/:grade` is the Syllabus tab and
+       *  `/:subjectId/:grade/activity` the Activity tab, so a refresh or shared link keeps both.
+       *  The bare `/:subjectId` redirects to the default grade (SubjectPracticePage). */}
+      <Route path="/:subjectId/:grade" element={<SubjectPracticePage />} />
+      <Route path="/:subjectId/:grade/activity" element={<SubjectPracticePage />} />
+      {/* Mathematics topics: `/:grade/:topic` (Syllabus), `/:grade/:topic/activity` (Activity) and
+       *  the single syllabus/activity pages nested under the topic. The pre-topic single-page
+       *  routes below stay and redirect to the topic URL that owns them. */}
+      <Route path="/:subjectId/:grade/:topic" element={<SubjectPracticePage />} />
+      <Route path="/:subjectId/:grade/:topic/activity" element={<SubjectPracticePage />} />
+      <Route
+        path="/:subjectId/:grade/:topic/syllabus/:itemSlug.html"
+        element={<SubjectPracticePage />}
+      />
+      <Route
+        path="/:subjectId/:grade/:topic/activity/:activitySlug.html"
+        element={<SubjectPracticePage />}
+      />
       {/* someimprovements.md (#8): deep links into the same subject page, opened to a specific
        *  syllabus row or activity — SubjectPracticePage reads the extra param via useParams and
        *  picks the matching tab/grade/row itself; no separate page template.

@@ -6,8 +6,9 @@ import { prerenderMathExercises } from "../content/prerenderMathExercises.js";
 import { allSubjects } from "../domain/curriculum/curriculum.js";
 import { skillsFrameworkDomains } from "../domain/curriculum/skillsFramework.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
-import { tierUrlSegment, uniqueSlugFor } from "../domain/curriculum/subjectSyllabus.js";
-import type { RouteDescriptor, SyllabusItemRouteDescriptor } from "./types.js";
+import { activityUrlSlug, tierUrlSegment, uniqueSlugFor } from "../domain/curriculum/subjectSyllabus.js";
+import { mathTopicIdForBullet, mathTopicIdsForTier } from "../domain/curriculum/topics.js";
+import type { RouteDescriptor, SubjectGradeRouteDescriptor, SyllabusItemRouteDescriptor } from "./types.js";
 
 const LANGUAGES: Language[] = ["en", "fr"];
 const GRADE_TIERS: SkillsFrameworkTier[] = ["P", "G1", "G2", "G3", "G4", "G5"];
@@ -16,7 +17,7 @@ const GRADE_TIERS: SkillsFrameworkTier[] = ["P", "G1", "G2", "G3", "G4", "G5"];
  *  every route MUST have both an "en" and an "fr" entry). */
 function pair(
   path: string,
-  kind: Exclude<RouteDescriptor["kind"], "legacyRedirect" | "syllabusEntry" | "activity">,
+  kind: Exclude<RouteDescriptor["kind"], "legacyRedirect" | "syllabusEntry" | "activity" | "subjectGrade">,
   sourceId: string | null,
 ): RouteDescriptor[] {
   return LANGUAGES.map((lang) => ({ path, lang, kind, sourceId }));
@@ -51,6 +52,51 @@ function subjectRoutes(): RouteDescriptor[] {
   return allIds.flatMap((id) => pair(`/${id}`, "subject", id));
 }
 
+/** One `/:id/:grade` (Syllabus tab) and one `/:id/:grade/activity` (Activity tab) page per subject
+ *  and grade that has syllabus content, so changing grade/tab changes the URL and survives a
+ *  refresh. The bare `/:id` page stays, and redirects client-side to the default grade. */
+function subjectGradeRoutes(): RouteDescriptor[] {
+  const trackedIds = allSubjects.map((s) => s.id);
+  const referenceIds = skillsFrameworkDomains.map((d) => d.domainKey).filter((id) => !trackedIds.includes(id));
+  return [...trackedIds, ...referenceIds].flatMap((subjectId) => {
+    const byTier = skillsFrameworkSkillsByDomain[subjectId];
+    if (byTier === undefined) return [];
+    return GRADE_TIERS.filter((tier) => (byTier[tier]?.length ?? 0) > 0).flatMap((tier) => {
+      // Mathematics (once its topics are known): the grade overview plus a Syllabus and an
+      // Activity page per topic present at that grade. Everything else: one Syllabus and one
+      // Activity page per grade.
+      const topics = subjectId === "mathematics" ? mathTopicIdsForTier(tier) : [];
+      const pages: { topic: string | undefined; tab: "syllabus" | "activity" }[] =
+        topics.length > 0
+          ? [
+              { topic: undefined, tab: "syllabus" },
+              ...topics.flatMap((topic) => [
+                { topic, tab: "syllabus" as const },
+                { topic, tab: "activity" as const },
+              ]),
+            ]
+          : [
+              { topic: undefined, tab: "syllabus" },
+              { topic: undefined, tab: "activity" },
+            ];
+      return pages.flatMap(({ topic, tab }) =>
+        LANGUAGES.map(
+          (lang): SubjectGradeRouteDescriptor => ({
+            path: `/${subjectId}/${tierUrlSegment(tier)}${topic !== undefined ? `/${topic}` : ""}${tab === "activity" ? "/activity" : ""}`,
+            lang,
+            kind: "subjectGrade",
+            sourceId: subjectId,
+            subjectId,
+            grade: tier,
+            tab,
+            ...(topic !== undefined ? { topic } : {}),
+          }),
+        ),
+      );
+    });
+  });
+}
+
 /**
  * someimprovements.md (#8): one crawlable `/:id/:grade/syllabus/:slug.html` per syllabus row,
  * every subject and grade — sourced from `skillsFrameworkSkillsByDomain`, the same static
@@ -76,9 +122,10 @@ function syllabusEntryRoutes(): RouteDescriptor[] {
     return GRADE_TIERS.flatMap((tier) => {
       const labels = byTier[tier] ?? [];
       const takenSlugs = new Set<string>();
-      return labels.flatMap((label) => {
+      return labels.flatMap((label, index) => {
         const slug = uniqueSlugFor(label, takenSlugs);
-        const newPath = `/${subjectId}/${tierUrlSegment(tier)}/syllabus/${slug}.html`;
+        const topic = subjectId === "mathematics" ? mathTopicIdForBullet(tier, index) : undefined;
+        const newPath = `/${subjectId}/${tierUrlSegment(tier)}${topic !== undefined ? `/${topic}` : ""}/syllabus/${slug}.html`;
         return syllabusItemPair(newPath, "syllabusEntry", subjectId, label, tier);
       });
     });
@@ -114,18 +161,27 @@ function activityRoutes(): RouteDescriptor[] {
     if (seenKeys.has(exercise.key)) return [];
     seenKeys.add(exercise.key);
 
-    const tiers = [...new Set(exercise.competencies.map((c) => tierForTargetGrade(c.targetGrade)))].sort(
-      (a, b) => GRADE_TIERS.indexOf(a) - GRADE_TIERS.indexOf(b),
-    );
-    return tiers.flatMap((tier) =>
-      syllabusItemPair(
-        `/mathematics/${tierUrlSegment(tier)}/activity/${exercise.key}.html`,
-        "activity",
-        "mathematics",
-        exercise.label,
-        tier,
-      ),
-    );
+    // One page per (grade, topic) the exercise backs: a competency's `frameworkSkillId`
+    // (`mathematics.<tier>.<index>`) names its syllabus bullet, whose reference id gives the topic.
+    // A competency with no resolvable topic (module without reference ids) keeps the topic-less path.
+    const placements = new Map<string, { tier: SkillsFrameworkTier; topic: string | undefined }>();
+    for (const competency of exercise.competencies) {
+      const match = /^mathematics\.(P|G[1-5])\.(\d+)$/.exec(competency.frameworkSkillId ?? "");
+      const tier = match !== null ? (match[1] as SkillsFrameworkTier) : tierForTargetGrade(competency.targetGrade);
+      const topic = match !== null ? mathTopicIdForBullet(tier, Number(match[2])) : undefined;
+      placements.set(`${tier}/${topic ?? ""}`, { tier, topic });
+    }
+    return [...placements.values()]
+      .sort((a, b) => GRADE_TIERS.indexOf(a.tier) - GRADE_TIERS.indexOf(b.tier))
+      .flatMap(({ tier, topic }) =>
+        syllabusItemPair(
+          `/mathematics/${tierUrlSegment(tier)}${topic !== undefined ? `/${topic}` : ""}/activity/${activityUrlSlug(exercise.key)}.html`,
+          "activity",
+          "mathematics",
+          exercise.label,
+          tier,
+        ),
+      );
   });
 }
 
@@ -157,7 +213,12 @@ function blogRoutes(): RouteDescriptor[] {
 function legacyRedirectRoutes(canonical: RouteDescriptor[]): RouteDescriptor[] {
   const seen = new Map<string, RouteDescriptor>();
   for (const route of canonical) {
-    if (route.path !== "/" && !route.path.endsWith(".html") && !seen.has(route.path)) {
+    if (
+      route.path !== "/" &&
+      !route.path.endsWith(".html") &&
+      route.kind !== "subjectGrade" &&
+      !seen.has(route.path)
+    ) {
       seen.set(route.path, route);
     }
   }
@@ -177,6 +238,7 @@ export function allRoutes(): RouteDescriptor[] {
   const canonical = [
     ...homeAndParentRoutes(),
     ...subjectRoutes(),
+    ...subjectGradeRoutes(),
     ...syllabusEntryRoutes(),
     ...activityRoutes(),
     ...docsRoutes(),
