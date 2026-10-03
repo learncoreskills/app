@@ -6,7 +6,8 @@ import { prerenderMathExercises } from "../content/prerenderMathExercises.js";
 import { allSubjects } from "../domain/curriculum/curriculum.js";
 import { skillsFrameworkDomains } from "../domain/curriculum/skillsFramework.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
-import { activityUrlSlug, tierUrlSegment, uniqueSlugFor } from "../domain/curriculum/subjectSyllabus.js";
+import { subjectActivityPath, subjectSectionPath, subjectSkillPath } from "../domain/curriculum/subjectPaths.js";
+import { activityUrlSlug, uniqueSlugFor, urlSlugForRow } from "../domain/curriculum/subjectSyllabus.js";
 import { mathTopicIdForBullet, mathTopicIdsForTier } from "../domain/curriculum/topics.js";
 import type { RouteDescriptor, SubjectGradeRouteDescriptor, SyllabusItemRouteDescriptor } from "./types.js";
 
@@ -82,7 +83,7 @@ function subjectGradeRoutes(): RouteDescriptor[] {
       return pages.flatMap(({ topic, tab }) =>
         LANGUAGES.map(
           (lang): SubjectGradeRouteDescriptor => ({
-            path: `/${subjectId}/${tierUrlSegment(tier)}${topic !== undefined ? `/${topic}` : ""}${tab === "activity" ? "/activity" : ""}`,
+            path: subjectSectionPath(subjectId, tier, topic, tab),
             lang,
             kind: "subjectGrade",
             sourceId: subjectId,
@@ -125,7 +126,7 @@ function syllabusEntryRoutes(): RouteDescriptor[] {
       return labels.flatMap((label, index) => {
         const slug = uniqueSlugFor(label, takenSlugs);
         const topic = subjectId === "mathematics" ? mathTopicIdForBullet(tier, index) : undefined;
-        const newPath = `/${subjectId}/${tierUrlSegment(tier)}${topic !== undefined ? `/${topic}` : ""}/syllabus/${slug}.html`;
+        const newPath = subjectSkillPath(subjectId, tier, topic, slug);
         return syllabusItemPair(newPath, "syllabusEntry", subjectId, label, tier);
       });
     });
@@ -161,21 +162,24 @@ function activityRoutes(): RouteDescriptor[] {
     if (seenKeys.has(exercise.key)) return [];
     seenKeys.add(exercise.key);
 
-    // One page per (grade, topic) the exercise backs: a competency's `frameworkSkillId`
-    // (`mathematics.<tier>.<index>`) names its syllabus bullet, whose reference id gives the topic.
-    // A competency with no resolvable topic (module without reference ids) keeps the topic-less path.
-    const placements = new Map<string, { tier: SkillsFrameworkTier; topic: string | undefined }>();
+    // One page per (grade, topic, skill) the exercise backs: a competency's `frameworkSkillId`
+    // (`mathematics.<tier>.<index>`) names its syllabus bullet, whose reference id gives the topic,
+    // and the competency id gives the skill slug. A competency with no resolvable topic (module
+    // without reference ids) has no place in the topic-nested URL space and gets no page.
+    const placements = new Map<string, { tier: SkillsFrameworkTier; topic: string; skill: string }>();
     for (const competency of exercise.competencies) {
       const match = /^mathematics\.(P|G[1-5])\.(\d+)$/.exec(competency.frameworkSkillId ?? "");
       const tier = match !== null ? (match[1] as SkillsFrameworkTier) : tierForTargetGrade(competency.targetGrade);
       const topic = match !== null ? mathTopicIdForBullet(tier, Number(match[2])) : undefined;
-      placements.set(`${tier}/${topic ?? ""}`, { tier, topic });
+      if (topic === undefined) continue;
+      const skill = urlSlugForRow({ id: competency.id });
+      placements.set(`${tier}/${topic}/${skill}`, { tier, topic, skill });
     }
     return [...placements.values()]
-      .sort((a, b) => GRADE_TIERS.indexOf(a.tier) - GRADE_TIERS.indexOf(b.tier))
-      .flatMap(({ tier, topic }) =>
+      .sort((x, y) => GRADE_TIERS.indexOf(x.tier) - GRADE_TIERS.indexOf(y.tier))
+      .flatMap(({ tier, topic, skill }) =>
         syllabusItemPair(
-          `/mathematics/${tierUrlSegment(tier)}${topic !== undefined ? `/${topic}` : ""}/activity/${activityUrlSlug(exercise.key)}.html`,
+          subjectActivityPath("mathematics", tier, topic, skill, activityUrlSlug(exercise.key)),
           "activity",
           "mathematics",
           exercise.label,
@@ -217,6 +221,8 @@ function legacyRedirectRoutes(canonical: RouteDescriptor[]): RouteDescriptor[] {
       route.path !== "/" &&
       !route.path.endsWith(".html") &&
       route.kind !== "subjectGrade" &&
+      route.kind !== "syllabusEntry" &&
+      route.kind !== "activity" &&
       !seen.has(route.path)
     ) {
       seen.set(route.path, route);

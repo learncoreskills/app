@@ -26,6 +26,8 @@ export interface ParamsByKey {
   "progressReport.overall": { percent: number };
   "syllabusView.passedTotal": { passed: number; total: number };
   "subjectPage.topicSkillCount": { count: number };
+  "progressStats.passed": { count: number };
+  "progressStats.notYet": { count: number };
   "syllabusView.scoreFraction": { correct: number; total: number };
   "syllabusView.openPageAriaLabel": { label: string };
   "syllabusView.openActivityPageAriaLabel": { label: string };
@@ -145,7 +147,6 @@ export type PlainStringKey =
   | "subjectPage.filterPassed"
   | "subjectPage.filterNotYet"
   | "subjectPage.noResults"
-  | "subjectPage.allTopics"
   // AdSquareCard
   | "adCard.label"
   | "adCard.devPlaceholder"
@@ -401,8 +402,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "subjectPage.filterPassed": "Passed",
     "subjectPage.filterNotYet": "Not yet",
     "subjectPage.noResults": "No matches — try a different search or filter.",
-    "subjectPage.allTopics": "All topics",
     "subjectPage.topicSkillCount": ({ count }) => `${count} ${count === 1 ? "skill" : "skills"}`,
+    "progressStats.passed": ({ count }) => `${count} passed`,
+    "progressStats.notYet": ({ count }) => `${count} to do`,
 
     "adCard.label": "Advertisement",
     "adCard.devPlaceholder": "Ad preview (square, 200×200) — shown here instead of a live ad while running locally",
@@ -712,8 +714,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "subjectPage.filterPassed": "Réussis",
     "subjectPage.filterNotYet": "Pas encore",
     "subjectPage.noResults": "Aucun résultat — essayez une autre recherche ou un autre filtre.",
-    "subjectPage.allTopics": "Tous les thèmes",
     "subjectPage.topicSkillCount": ({ count }) => `${count} ${count === 1 ? "compétence" : "compétences"}`,
+    "progressStats.passed": ({ count }) => `${count} ${count === 1 ? "réussie" : "réussies"}`,
+    "progressStats.notYet": ({ count }) => `${count} à faire`,
 
     "adCard.label": "Publicité",
     "adCard.devPlaceholder": "Aperçu de la publicité (carré, 200×200) — affiché ici au lieu d'une vraie publicité en local",

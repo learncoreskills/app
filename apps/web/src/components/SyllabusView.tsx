@@ -6,7 +6,8 @@ import type { Language } from "@learncoreskills/preferences";
 import type { SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
 import { resolveContent } from "../i18n/contentStrings.js";
 import { useTranslation } from "../i18n/useTranslation.js";
-import { tierUrlSegment, urlSlugForRow, type SyllabusRow } from "../domain/curriculum/subjectSyllabus.js";
+import { subjectSkillPath } from "../domain/curriculum/subjectPaths.js";
+import { urlSlugForRow, type SyllabusRow } from "../domain/curriculum/subjectSyllabus.js";
 
 /** someimprovements.md #13: `SyllabusRow.statusLabel` is always the English literal
  *  "Passed"/"Not yet"/"Reference" (a discriminant used elsewhere for its `statusIcon`/CSS-class
@@ -112,7 +113,7 @@ export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRow
                   </span>
                 )}
                 <Link
-                  to={`/${lang}/${subjectId}/${tierUrlSegment(grade)}${row.topic !== undefined ? `/${row.topic}` : ""}/syllabus/${urlSlugForRow(row)}.html`}
+                  to={`/${lang}${subjectSkillPath(subjectId, grade, row.topic, urlSlugForRow(row))}`}
                   className="syllabus-entry-label syllabus-entry-label-link"
                   aria-label={t("syllabusView.openPageAriaLabel", { label: row.title ?? row.label })}
                 >

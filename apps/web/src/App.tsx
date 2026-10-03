@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from "
 
 import "./App.css";
 import "./components/nav/AppNav.css";
+import { useMathematicsProgress } from "./hooks/useMathematicsProgress.js";
 import { BuildInfo } from "./components/BuildInfo.js";
 import { BlogIndex } from "./components/docs/BlogIndex.js";
 import { BlogPostPage } from "./components/docs/BlogPostPage.js";
@@ -45,6 +46,7 @@ function HomePage() {
   const { children, activeChildId, createProfile, switchProfile, setAvatar } = useProfiles();
   const { setLanguage } = useLanguagePreference();
   const { hash } = useLocation();
+  const mathProgress = useMathematicsProgress(activeChildId);
 
   const showKidCard = activeChildId === null || hash === "#switch-kid";
   const showLanguageCard = hash === "#switch-language";
@@ -74,7 +76,7 @@ function HomePage() {
           onSetAvatar={setAvatar}
         />
       )}
-      {activeChildId !== null && <SubjectsList />}
+      {activeChildId !== null && <SubjectsList mathProgress={mathProgress} />}
       <BuildInfo subjectId="math" />
     </main>
   );
@@ -100,19 +102,15 @@ function LanguageRoutes() {
        *  The bare `/:subjectId` redirects to the default grade (SubjectPracticePage). */}
       <Route path="/:subjectId/:grade" element={<SubjectPracticePage />} />
       <Route path="/:subjectId/:grade/activity" element={<SubjectPracticePage />} />
-      {/* Mathematics topics: `/:grade/:topic` (Syllabus), `/:grade/:topic/activity` (Activity) and
-       *  the single syllabus/activity pages nested under the topic. The pre-topic single-page
-       *  routes below stay and redirect to the topic URL that owns them. */}
+      {/* Mathematics nests topic, skill and activity under the grade (no "syllabus" word):
+       *  `/:grade/:topic` (its skills), `/:grade/:topic/activities` (its activities),
+       *  `/:grade/:topic/:skill` (one skill), `.../:skill/activities` and `.../activities/:activitySlug`.
+       *  Every prefix is a page. The static `activities` segment outranks `:skill`. */}
       <Route path="/:subjectId/:grade/:topic" element={<SubjectPracticePage />} />
-      <Route path="/:subjectId/:grade/:topic/activity" element={<SubjectPracticePage />} />
-      <Route
-        path="/:subjectId/:grade/:topic/syllabus/:itemSlug.html"
-        element={<SubjectPracticePage />}
-      />
-      <Route
-        path="/:subjectId/:grade/:topic/activity/:activitySlug.html"
-        element={<SubjectPracticePage />}
-      />
+      <Route path="/:subjectId/:grade/:topic/activities" element={<SubjectPracticePage />} />
+      <Route path="/:subjectId/:grade/:topic/:skill" element={<SubjectPracticePage />} />
+      <Route path="/:subjectId/:grade/:topic/:skill/activities" element={<SubjectPracticePage />} />
+      <Route path="/:subjectId/:grade/:topic/:skill/activities/:activitySlug" element={<SubjectPracticePage />} />
       {/* someimprovements.md (#8): deep links into the same subject page, opened to a specific
        *  syllabus row or activity — SubjectPracticePage reads the extra param via useParams and
        *  picks the matching tab/grade/row itself; no separate page template.

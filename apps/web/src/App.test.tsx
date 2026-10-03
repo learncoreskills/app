@@ -208,7 +208,7 @@ describe("App", () => {
     // screen. Grade selection drives the Activity tab, so browse back to "P" and to the Geometry
     // topic (where Shape Recognition lives) first.
     await user.click(screen.getByRole("button", { name: /Previous grade/ }));
-    await user.click(screen.getByRole("link", { name: /All topics/ }));
+    await user.click(screen.getByRole("link", { name: /Pre-school baseline/ }));
     await openTopic(user, "Geometry");
     await user.click(screen.getByRole("button", { name: "Activity" }));
     await user.click(await screen.findByRole("button", { name: "Shape Recognition" }));
@@ -236,7 +236,7 @@ describe("App", () => {
       { timeout: 10000 },
     );
     await user.click(screen.getByRole("button", { name: /Next grade/ }));
-    await user.click(screen.getByRole("link", { name: /All topics/ }));
+    await user.click(screen.getByRole("link", { name: /Grade 1/ }));
     await openTopic(user, "Add & subtract");
     await user.click(screen.getByRole("button", { name: "Activity" }));
     expect(await screen.findByRole("button", { name: "Addition" })).not.toBeDisabled();

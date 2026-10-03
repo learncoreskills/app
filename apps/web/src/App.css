@@ -1568,3 +1568,166 @@ body {
   font-size: 0.9rem;
   opacity: 0.8;
 }
+
+/* Progress readout shared by the subject card, topic tiles and topic page header. */
+.progress-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0 0 0.75rem;
+}
+
+.progress-stats-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.progress-stats-chip {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  background: rgba(124, 77, 255, 0.1);
+  color: var(--color-ink-soft);
+}
+
+.progress-stats-passed {
+  background: rgba(62, 207, 110, 0.15);
+  color: #1f8f47;
+}
+
+.progress-stats-sm {
+  margin: 0;
+}
+
+.progress-stats-sm .progress-stats-chip {
+  font-size: 0.75rem;
+  padding: 0.12rem 0.5rem;
+}
+
+.progress-stats-sm .syllabus-progress {
+  height: 0.4rem;
+}
+
+/* Topic overview: smaller sibling of the subject card, same stats. */
+.topic-overview .list-toolbar {
+  margin-bottom: 1.1rem;
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 0.8rem;
+}
+
+.btn.topic-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  border: 2px solid #e4dcff;
+  background: linear-gradient(180deg, #fdfcff, #f7f4ff);
+  color: var(--color-ink);
+  box-shadow: none;
+  padding: 0;
+  overflow: hidden;
+}
+
+.topic-tile-illustration {
+  display: block;
+  width: 100%;
+  height: clamp(85px, 18vw, 130px);
+}
+
+.topic-tile-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.8rem 1.1rem 1rem;
+}
+
+.btn.topic-tile:hover:not(:disabled),
+.btn.topic-tile:focus-visible {
+  border-color: var(--color-purple);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn.topic-tile:active:not(:disabled) {
+  box-shadow: none;
+}
+
+.topic-tile-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--color-purple-dark);
+}
+
+/* Topic page title card: subject eyebrow + big topic name, like the grade card above it. */
+.topic-hero {
+  text-align: center;
+  background: linear-gradient(135deg, #fdfcff, #f1ecff);
+  border-color: #e4dcff;
+}
+
+.topic-hero-subject {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.topic-hero-title {
+  margin: 0.15rem 0 0.9rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 6vw, 2.5rem);
+  line-height: 1.1;
+  color: var(--color-purple-dark);
+}
+
+.topic-hero .progress-stats {
+  max-width: 420px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.topic-hero .progress-stats-chips {
+  justify-content: center;
+}
+
+.topic-hero .syllabus-progress {
+  width: 100%;
+}
+
+.topic-tile-description {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--color-ink-soft);
+}
+
+.topic-hero {
+  overflow: hidden;
+}
+
+/* Small banner: full-bleed across the top of the card. */
+.topic-hero .topic-tile-illustration {
+  height: 80px;
+  margin: -1.5rem -1.5rem 1rem;
+  width: calc(100% + 3rem);
+}
+
+.topic-hero-description {
+  margin: -0.4rem 0 0.9rem;
+  font-size: 1rem;
+  color: var(--color-ink-soft);
+}

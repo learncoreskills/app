@@ -5,7 +5,9 @@ import { subjectLabelFor } from "../domain/curriculum/subjectSyllabus.js";
 import { useSubjectsIndex } from "../hooks/useSubjectsIndex.js";
 import type { PlainStringKey } from "../i18n/strings.js";
 import { useTranslation } from "../i18n/useTranslation.js";
+import type { ProgressCounts } from "../domain/curriculum/progress.js";
 import { AdSquareCard } from "./AdSquareCard.js";
+import { ProgressStats } from "./ProgressStats.js";
 
 /** Presentational emoji per framework domain (decorative, aria-hidden). */
 const DOMAIN_ICONS: Record<string, string> = {
@@ -98,7 +100,7 @@ function MathIllustration() {
  *  someimprovements.md (#6): "coming soon" domains stay visually grayed out but are now real
  *  links to their subject page, which already renders its own "coming soon" state
  *  (SubjectPracticePage) — so they're clickable instead of inert text. */
-export function SubjectsList() {
+export function SubjectsList({ mathProgress }: { mathProgress?: ProgressCounts }) {
   const { t, lang } = useTranslation();
   const subjectsIndexState = useSubjectsIndex();
 
@@ -133,6 +135,7 @@ export function SubjectsList() {
                     {t("subjectsList.mathematics.description")}
                   </p>
                   <p className="subject-card-topics">{t("subjectsList.mathematics.topics")}</p>
+                  {mathProgress !== undefined && <ProgressStats counts={mathProgress} />}
                   <span className="subject-card-cta" aria-hidden="true">
                     {t("subjectsList.open")} →
                   </span>

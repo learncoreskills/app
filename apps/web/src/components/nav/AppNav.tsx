@@ -6,6 +6,7 @@ import { Link, useLocation } from "react-router-dom";
 
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { allCompetencies } from "../../domain/curriculum/curriculum.js";
+import { usesTopicNestedUrls } from "../../domain/curriculum/subjectPaths.js";
 import { isMathTopicId, mathTopicLabel } from "../../domain/curriculum/topics.js";
 import {
   activityKeyFromUrlSlug,
@@ -124,6 +125,36 @@ function useCurrentPage(): {
 
   const subjectPath = `/${subjectId}`;
   const crumbs = [{ label: subjectLabelFor(subjectId, lang), path: subjectPath }];
+
+  // Mathematics: `/mathematics/:grade[/:topic[/:skill][/activities[/:activity]]]` — each crumb is the
+  // page one segment up; a skill's own crumb sits between its topic and its activities.
+  if (usesTopicNestedUrls(subjectId)) {
+    const mathGrade = segments[1];
+    if (mathGrade !== undefined && GRADE_TIERS.has(mathGrade.toUpperCase())) {
+      const gradePath = `${subjectPath}/${mathGrade}`;
+      crumbs.push({ label: gradeLabelFor(mathGrade, lang), path: gradePath });
+      const mathTopic = isMathTopicId(segments[2]) ? segments[2] : undefined;
+      if (mathTopic !== undefined) {
+        const topicPath = `${gradePath}/${mathTopic}`;
+        crumbs.push({ label: mathTopicLabel(mathTopic, lang), path: topicPath });
+        const rest = segments.slice(3);
+        if (rest[0] === "activities") {
+          crumbs.push({ label: t("subjectPage.activityTab"), path });
+        } else if (rest[0] !== undefined) {
+          const skillPath = `${topicPath}/${rest[0]}`;
+          crumbs.push({
+            label: syllabusItemLabelFor(subjectId, tierFromUrlSegment(mathGrade), rest[0], lang),
+            path: skillPath,
+          });
+          if (rest[1] === "activities") {
+            crumbs.push({ label: t("subjectPage.activityTab"), path: `${skillPath}/activities` });
+            if (rest[2] !== undefined) crumbs.push({ label: activityLabelFor(rest[2], lang), path });
+          }
+        }
+      }
+    }
+    return { home, crumbs, skin: "playful" };
+  }
 
   const gradeSegment = segments[1];
   const isGradeScoped = gradeSegment !== undefined && GRADE_TIERS.has(gradeSegment.toUpperCase());
