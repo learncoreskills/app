@@ -213,10 +213,27 @@ export function SubjectPracticePage() {
   // hasn't already accounted for. `syncedParamsKey` is pre-set by `selectActivity`/the session's
   // `onComplete` below (which change the URL *and* `screen` manually, together) so this effect
   // doesn't immediately stomp their own manual state right back to the params-derived default.
+  // `navigate()` lands as a low-priority update, so on a slow machine a location from an EARLIER
+  // programmatic navigation (e.g. onComplete's return to the tab) can commit after the next click
+  // has already moved `screen`/`syncedParamsKey` on (a new session) — that stale location must not
+  // be mistaken for the user navigating, or it resets the screen and cancels the new session.
+  // `expectedKeys` lists the keys our own navigations are still due to land, oldest first; a
+  // landing key clears itself and everything before it (React may skip intermediate locations).
   const syncedParamsKey = useRef(paramsKey(subjectId, gradeParam, itemSlug, activitySlug));
+  const expectedKeys = useRef<string[]>([]);
+  function expectNavigationTo(key: string): void {
+    syncedParamsKey.current = key;
+    expectedKeys.current.push(key);
+  }
   useEffect(() => {
     const nextKey = paramsKey(subjectId, gradeParam, itemSlug, activitySlug);
+    const landed = expectedKeys.current.indexOf(nextKey);
+    if (landed !== -1) {
+      expectedKeys.current.splice(0, landed + 1);
+      return;
+    }
     if (nextKey === syncedParamsKey.current) return;
+    expectedKeys.current = [];
     syncedParamsKey.current = nextKey;
     setScreen(computeScreenFromParams());
   }, [subjectId, gradeParam, itemSlug, activitySlug]);
@@ -241,7 +258,7 @@ export function SubjectPracticePage() {
   function selectActivity(exercise: ExerciseDefinition, grade: Grade): void {
     const tierSegment = tierUrlSegment(GRADE_TIER[grade]);
     const returnParamsKey = syncedParamsKey.current;
-    syncedParamsKey.current = paramsKey(subjectId, tierSegment, undefined, exercise.key);
+    expectNavigationTo(paramsKey(subjectId, tierSegment, undefined, exercise.key));
     navigate(`/${lang}/${subjectId ?? ""}/${tierSegment}/activity/${exercise.key}.html`);
     setScreen({
       name: "session",
@@ -456,7 +473,7 @@ export function SubjectPracticePage() {
             childId={activeChildId}
             selections={screen.selections}
             onComplete={() => {
-              syncedParamsKey.current = screen.returnParamsKey;
+              expectNavigationTo(screen.returnParamsKey);
               navigate(screen.returnPath, { replace: true });
               setScreen(screen.returnTo ?? { name: "tabs", tab: "activity", grade: defaultGrade() });
             }}
