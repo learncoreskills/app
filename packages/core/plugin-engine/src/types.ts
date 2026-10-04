@@ -25,6 +25,11 @@ export interface CountersScene extends SceneBase {
   operator?: "+" | "-" | "vs";
   /** Hide the objects after this many ms (subitizing: recognise, don't count). */
   flashMs?: number;
+  /** 051 (data only; the animated renderer is deferred): the change the bottom group went through
+   *  before the child judges "same number?": spread out, squeezed in, one added, one removed. */
+  transform?: "spread" | "squeeze" | "add" | "remove";
+  /** 051 (data only): the change happened under a cover, so the child never saw it. */
+  covered?: boolean;
 }
 
 /** One or two ten-frames with `filled` cells (0..20 total). */
@@ -54,7 +59,17 @@ export interface NumberLineScene extends SceneBase {
  */
 export interface PickGroupScene extends SceneBase {
   type: "pick-group";
-  groups: { optionId: string; emoji: string; count: number }[];
+  /** `glyph` (051): an art key drawn instead of `emoji` (which stays as the plain-text fallback). */
+  groups: { optionId: string; emoji: string; count: number; glyph?: string }[];
+  /** 051: adds a "same" button; its answer is the literal string `same`. */
+  allowSame?: boolean;
+  /** 051: tapping toggles groups; a Done button submits the selected optionIds sorted and joined by `,`. */
+  multi?: boolean;
+  /** 051: after answering: `pairing` (default, line up + highlight extras), `align` (line up, no
+   *  highlight), `none` (stay scattered). */
+  reveal?: "pairing" | "align" | "none";
+  /** 051: exemplar cards shown above the field (a glyph art key and/or emoji). */
+  prompts?: { emoji?: string; glyph?: string }[];
   layoutSeed: number;
 }
 

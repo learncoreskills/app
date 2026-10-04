@@ -51,8 +51,8 @@ describe("pick-group scene", () => {
     expect(items()).toHaveLength(8);
     expect(items().filter((el) => el.textContent === "🎈")).toHaveLength(3);
     expect(screen.queryByRole("button", { name: "default option" })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "🎈" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "🐤" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "3 objects" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "5 objects" })).toBeInTheDocument();
   });
 
   it("answers with the tapped object's group, once, and highlights that group", async () => {
@@ -62,10 +62,10 @@ describe("pick-group scene", () => {
     await user.click(chick);
     expect(onAnswer).toHaveBeenCalledExactlyOnceWith("b");
     expect(items().filter((el) => el.classList.contains("pick-item--picked"))).toHaveLength(5);
-    expect(screen.getByRole("button", { name: "🐤" })).toHaveClass("pick-choice--picked");
+    expect(screen.getByRole("button", { name: "5 objects" })).toHaveClass("pick-choice--picked");
 
     await user.click(items().find((el) => el.textContent === "🎈")!);
-    await user.click(screen.getByRole("button", { name: "🎈" }));
+    await user.click(screen.getByRole("button", { name: "3 objects" }));
     expect(onAnswer).toHaveBeenCalledTimes(1);
   });
 
@@ -92,7 +92,7 @@ describe("pick-group scene", () => {
       .filter((el) => el.textContent === "🐤")
       .map((el) => el.style.left);
     expect(balloonXs.every((x) => chickXs.includes(x))).toBe(true);
-    expect(screen.getByRole("button", { name: "🎈" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "3 objects" })).toBeDisabled();
   });
 
   it("keeps the same scatter for the same question and never stacks two objects", () => {
@@ -111,7 +111,7 @@ describe("pick-group scene", () => {
   it("falls back to the default answer controls when the caller can't take an in-scene answer", () => {
     renderPick("pending", null);
     expect(screen.getByRole("button", { name: "default option" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "🎈" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "3 objects" })).toBeDisabled();
   });
 });
 
@@ -138,5 +138,81 @@ describe("seededLayout", () => {
   it("lines rows up evenly with aligned columns", () => {
     expect(linedPoint(0, 2, 0, 4).x).toBe(linedPoint(1, 2, 0, 4).x);
     expect(linedPoint(0, 2, 0, 4).y).toBeLessThan(linedPoint(1, 2, 0, 4).y);
+  });
+});
+
+describe("pick-group 051 extensions", () => {
+  function renderWith(extra: Record<string, unknown>, onAnswer = vi.fn()) {
+    const p = {
+      ...presentation,
+      scene: { ...(presentation.scene as object), ...extra },
+    } as unknown as QuestionPresentation;
+    const utils = render(
+      <ActivityStage questionId="q2" presentation={p} outcome="pending" onAnswer={onAnswer}>
+        <button type="button">default option</button>
+      </ActivityStage>,
+    );
+    return { ...utils, onAnswer };
+  }
+
+  it("labels each group button with its count", () => {
+    renderWith({});
+    expect(screen.getByRole("button", { name: "3 objects" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "5 objects" })).toBeInTheDocument();
+  });
+
+  it("offers a 'Same' button (>=44px target) that answers 'same'", async () => {
+    const { onAnswer } = renderWith({ allowSame: true });
+    const same = screen.getByRole("button", { name: "Same" });
+    expect(same.className).toContain("pick-choice");
+    await userEvent.click(same);
+    expect(onAnswer).toHaveBeenCalledWith("same");
+  });
+
+  it("multi: toggles groups and submits sorted ids on Done", async () => {
+    const { onAnswer } = renderWith({ multi: true });
+    const done = screen.getByRole("button", { name: "Done" });
+    expect(done).toBeDisabled();
+    await userEvent.click(screen.getByRole("button", { name: "5 objects" }));
+    await userEvent.click(screen.getByRole("button", { name: "3 objects" }));
+    expect(onAnswer).not.toHaveBeenCalled();
+    await userEvent.click(done);
+    expect(onAnswer).toHaveBeenCalledWith("a,b");
+  });
+
+  it("multi: tapping a selected group again deselects it", async () => {
+    const { onAnswer } = renderWith({ multi: true });
+    const three = screen.getByRole("button", { name: "3 objects" });
+    await userEvent.click(three);
+    await userEvent.click(three);
+    expect(screen.getByRole("button", { name: "Done" })).toBeDisabled();
+    expect(onAnswer).not.toHaveBeenCalled();
+  });
+
+  it("draws art-key glyphs instead of emoji and shows prompt cards", () => {
+    const { container } = renderWith({
+      groups: [
+        { optionId: "a", emoji: "🔺", count: 2, glyph: "shape:triangle" },
+        { optionId: "b", emoji: "⭐", count: 3, glyph: "shape:star" },
+      ],
+      prompts: [{ glyph: "shape:circle" }],
+    });
+    expect(container.querySelectorAll(".pick-item svg").length).toBe(5);
+    expect(container.querySelector(".pick-prompt svg")).not.toBeNull();
+  });
+
+  it("draws a group of zero as one tappable empty placeholder that answers its own id", async () => {
+    const { container, onAnswer } = renderWith({
+      groups: [
+        { optionId: "a", emoji: "🧺", count: 0 },
+        { optionId: "b", emoji: "🍎", count: 2 },
+      ],
+    });
+    const empty = container.querySelectorAll(".pick-item--empty");
+    expect(empty).toHaveLength(1);
+    expect(container.querySelectorAll(".pick-item")).toHaveLength(3);
+    expect(screen.getByRole("button", { name: "empty" })).toBeInTheDocument();
+    await userEvent.click(empty[0] as HTMLElement);
+    expect(onAnswer).toHaveBeenCalledWith("a");
   });
 });

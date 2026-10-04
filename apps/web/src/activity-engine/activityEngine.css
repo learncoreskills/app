@@ -360,6 +360,13 @@
   filter: drop-shadow(0 0 6px var(--color-yellow)) drop-shadow(0 0 2px var(--color-orange));
 }
 
+.pick-item--empty {
+  opacity: 0.55;
+  padding: 0.15em;
+  border: 3px dashed currentColor;
+  border-radius: var(--radius-md);
+}
+
 .pick-item--extra {
   filter: drop-shadow(0 0 7px var(--color-pink));
 }
@@ -785,4 +792,20 @@
     animation: none !important;
     transition: none !important;
   }
+}
+
+.pick-choice--same {
+  width: auto;
+  min-width: 4.5rem;
+  padding: 0 1rem;
+  font-size: 1.2rem;
+  border-radius: 2.25rem;
+}
+
+.pick-prompts {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 2rem;
 }

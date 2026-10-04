@@ -44,6 +44,8 @@ export interface ParamsByKey {
   "deleteChildButton.confirmMessage": { alias: string };
   "blogIndex.pageOf": { page: number; pageCount: number };
   "scene.aria.slotNumber": { n: number };
+  "scene.pick.groupAria": { n: number };
+  "numberHunt.feedback.lookalike": { picked: number; target: number };
 }
 
 export type ParamKey = keyof ParamsByKey;
@@ -77,6 +79,89 @@ export type PlainStringKey =
   | "scene.shape-board.label"
   | "scene.grid-moves.label"
   | "scene.measure-compare.label"
+  // 051 batch-1 per-misconception feedback (preschool scene redesigns)
+  | "flashDots.feedback.regroup"
+  | "flashDots.feedback.offByOne"
+  | "sameOrNot.feedback.leftover"
+  | "sameOrNot.feedback.spread"
+  | "sameOrNot.feedback.kindDoesNotMatter"
+  | "activity.preschool-bigger-number.feedback.reveal.moreDots"
+  | "activity.preschool-bigger-number.feedback.reveal.fewerDots"
+  | "activity.preschool-bigger-number.feedback.zeroVsOne"
+  | "activity.preschool-bigger-number.feedback.oneMore"
+  | "compareNum.feedback.moreBy"
+  | "compareNum.feedback.matchUp"
+  | "compareNum.feedback.zero"
+  | "numeralTwins.feedback.same"
+  | "numeralTwins.feedback.diff"
+  | "numeralTwins.hint.6-9"
+  | "numeralTwins.hint.2-5"
+  | "numeralTwins.hint.3-8"
+  | "numeralTwins.hint.1-7"
+  | "numeralTwins.hint.0-6"
+  | "activity.show-the-number.hint.recount"
+  | "activity.show-the-number.hint.longer-not-more"
+  | "activity.show-the-number.hint.tens-first"
+  | "numberHunt.feedback.generic"
+  | "ordinals.feedback.countFromFlag"
+  | "ordinals.feedback.neighbour"
+  | "ordinals.feedback.fromEnd"
+  | "ordinals.feedback.ends"
+  | "ordinals.feedback.countAll"
+  | "ordinals.feedback.countFlag"
+  | "stillTheSame.feedback.longerNotMore"
+  | "stillTheSame.feedback.pairedSame"
+  | "stillTheSame.feedback.leftover"
+  | "stillTheSame.feedback.addedHidden"
+  | "stillTheSame.feedback.kindDoesNotMatter"
+  | "whichRowHasMore.feedback.longerTrap"
+  | "whichRowHasMore.feedback.spreadSame"
+  | "whichRowHasMore.feedback.leftover"
+  | "pickRightWay.feedback.sixNine"
+  | "pickRightWay.feedback.digitOrder"
+  | "pickRightWay.feedback.lookalike"
+  | "isZero.feedback.oneNotZero"
+  | "isZero.feedback.emptyMeansZero"
+  | "isZero.feedback.zeroFirst"
+  | "qw.fb.lineUp"
+  | "qw.fb.leftover"
+  | "qw.fb.pairSame"
+  | "qw.fb.someNotNone"
+  | "qw.fb.someNotAll"
+  | "qw.fb.allEvery"
+  | "qw.fb.noneEmpty"
+  | "nameGroup.fb.showRule"
+  | "nameGroup.fb.sameColourNotKind"
+  | "nameGroup.fb.sameKindNotColour"
+  | "solids.name.fb.coneVsCylinder"
+  | "solids.name.fb.cubeVsSphere"
+  | "solids.name.fb.tryAgain"
+  | "oddOneOut.fb.wrongSameGroup"
+  | "oddOneOut.fb.wrongIrrelevantAttr"
+  | "math.geo.nameShape.fb.tryAgain"
+  | "math.geo.nameShape.fb.tiltedSquare"
+  | "math.geo.nameShape.fb.tiltedTriangle"
+  | "math.geo.nameShape.fb.rectangle"
+  | "math.geo.nameShape.fb.oval"
+  | "math.p.solidmatch.hint.cubeVsSquare"
+  | "math.p.solidmatch.hint.cylinderVsRect"
+  | "math.p.solidmatch.hint.coneVsTriangle"
+  | "math.p.solidmatch.hint.sphereRolls"
+  | "measure.what.hint.longVsTall"
+  | "measure.what.hint.heavyVsBig"
+  | "measure.what.hint.capacityVsWeight"
+  | "measure.what.hint.tryAgain"
+  | "factsFive.feedback.ignoredSecond"
+  | "factsFive.feedback.offByOne"
+  | "factsFive.feedback.mixedOp"
+  | "factsFive.feedback.reveal"
+  | "activity.teen-numbers.hint.forgot-ten"
+  | "activity.teen-numbers.hint.only-extras"
+  | "activity.teen-numbers.hint.recount"
+  | "activity.teen-numbers.hint.whole-not-extras"
+  | "ea.fb.lineUp"
+  | "ea.fb.matchNotCount"
+  | "ea.fb.showClue"
   | "art.shape.circle"
   | "art.shape.circle.near"
   | "art.shape.oval"
@@ -326,6 +411,88 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.shape-board.label": "Look at the shapes",
     "scene.grid-moves.label": "Move on the grid",
     "scene.measure-compare.label": "Compare them",
+    "flashDots.feedback.regroup": "Look for small groups, like 2 and 1.",
+    "flashDots.feedback.offByOne": "So close! Look again, one more or one less.",
+    "sameOrNot.feedback.leftover": "Match them up. One is left over!",
+    "sameOrNot.feedback.spread": "Spread out or squeezed in, it is the same number.",
+    "sameOrNot.feedback.kindDoesNotMatter": "The pictures can differ. Only the number counts.",
+    "activity.preschool-bigger-number.feedback.reveal.moreDots": "The bigger number has more dots.",
+    "activity.preschool-bigger-number.feedback.reveal.fewerDots": "The smaller number has fewer dots.",
+    "activity.preschool-bigger-number.feedback.zeroVsOne": "Zero is an empty frame. One has a dot.",
+    "activity.preschool-bigger-number.feedback.oneMore": "Next to each other: one more is bigger.",
+    "compareNum.feedback.moreBy": "Look at the frames. One has more.",
+    "compareNum.feedback.matchUp": "Match the dots one to one. See the extra one?",
+    "compareNum.feedback.zero": "Zero is empty. One has a dot.",
+    "numeralTwins.feedback.same": "These are the same number.",
+    "numeralTwins.feedback.diff": "These are different numbers.",
+    "numeralTwins.hint.6-9": "The 6 curls open at the top, the 9 at the bottom.",
+    "numeralTwins.hint.2-5": "The 2 has a flat bottom, the 5 has a hook.",
+    "numeralTwins.hint.3-8": "The 3 is open on the left, the 8 is closed.",
+    "numeralTwins.hint.1-7": "The 7 has a roof, the 1 is a stick.",
+    "numeralTwins.hint.0-6": "The 0 is a closed loop, the 6 has a tail.",
+    "activity.show-the-number.hint.recount": "Count again, touching each one.",
+    "activity.show-the-number.hint.longer-not-more": "A longer row is not always more.",
+    "activity.show-the-number.hint.tens-first": "Look at the first digit: how many tens?",
+    "numberHunt.feedback.generic": "Not that one. Look at the shapes again.",
+    "ordinals.feedback.countFromFlag": "Start at the flag and count: 1st, 2nd, 3rd.",
+    "ordinals.feedback.neighbour": "So close! Count from the flag again, one by one.",
+    "ordinals.feedback.fromEnd": "Start from the flag. The flag side is 1st.",
+    "ordinals.feedback.ends": "First is next to the flag. Last is at the far end.",
+    "ordinals.feedback.countAll": "Count every one in the line. The last number is how many.",
+    "ordinals.feedback.countFlag": "The flag is not in line. Count only the ones in the line.",
+    "stillTheSame.feedback.longerNotMore": "Longer is not more. Spreading out keeps the same number.",
+    "stillTheSame.feedback.pairedSame": "Match them up one to one. Nothing is left over: same!",
+    "stillTheSame.feedback.leftover": "Match them up. One is left over, so not the same.",
+    "stillTheSame.feedback.addedHidden": "One was added or taken away under the cover. Match them up!",
+    "stillTheSame.feedback.kindDoesNotMatter": "The pictures can differ. Only the number counts.",
+    "whichRowHasMore.feedback.longerTrap": "Longer is not more. Let us match them up.",
+    "whichRowHasMore.feedback.spreadSame": "Moving things apart does not add any. Match them up: same!",
+    "whichRowHasMore.feedback.leftover": "Match them up. See the one left over?",
+    "pickRightWay.feedback.sixNine": "The 6 has its belly at the bottom. The 9 has it at the top.",
+    "pickRightWay.feedback.digitOrder": "Say the tens first. The first digit comes first.",
+    "pickRightWay.feedback.lookalike": "Close, but look at how it is shaped. Try again.",
+    "isZero.feedback.oneNotZero": "One is one thing. Zero is none.",
+    "isZero.feedback.emptyMeansZero": "Zero means nothing inside. Look for the empty one.",
+    "isZero.feedback.zeroFirst": "Zero comes first, before 1.",
+    "qw.fb.lineUp": "Line them up one by one: the one with leftovers has more.",
+    "qw.fb.leftover": "Look at the leftover when we pair them up.",
+    "qw.fb.pairSame": "Pair them up: nothing is left over, so they are the same.",
+    "qw.fb.someNotNone": "There is one inside: that is some, not none.",
+    "qw.fb.someNotAll": "Some are still outside, so it is not all.",
+    "qw.fb.allEvery": "All means every one. None are outside.",
+    "qw.fb.noneEmpty": "None means an empty basket.",
+    "nameGroup.fb.showRule": "Look at what these have in common: they go together.",
+    "nameGroup.fb.sameColourNotKind": "They are the same colour, but look at what they ARE.",
+    "nameGroup.fb.sameKindNotColour": "Same kind, but look at the colour.",
+    "solids.name.fb.coneVsCylinder": "A cone has a point on top. A cylinder has two flat circles.",
+    "solids.name.fb.cubeVsSphere": "A sphere rolls like a ball. A cube has flat faces.",
+    "solids.name.fb.tryAgain": "Try again. Listen to the name and look closely.",
+    "oddOneOut.fb.wrongSameGroup": "These are all alike. Find the one that is different.",
+    "oddOneOut.fb.wrongIrrelevantAttr": "Look at the shape, not which way it is turned.",
+    "math.geo.nameShape.fb.tryAgain": "Not that one. Look at the sides and corners.",
+    "math.geo.nameShape.fb.tiltedSquare": "Still a square: 4 equal sides. Turn it and see.",
+    "math.geo.nameShape.fb.tiltedTriangle": "A triangle can point any way. It has 3 corners.",
+    "math.geo.nameShape.fb.rectangle": "Trace the outline: a rectangle has two longer sides.",
+    "math.geo.nameShape.fb.oval": "An oval is stretched. A circle is round all over.",
+    "math.p.solidmatch.hint.cubeVsSquare": "A square is flat. A cube has 6 faces you can hold.",
+    "math.p.solidmatch.hint.cylinderVsRect": "A cylinder is round and flat on both ends. It can roll or stand.",
+    "math.p.solidmatch.hint.coneVsTriangle": "A cone has a point and a round flat bottom. A triangle is flat.",
+    "math.p.solidmatch.hint.sphereRolls": "A sphere is round all over. It rolls any way.",
+    "measure.what.hint.longVsTall": "Tall goes up, long goes across.",
+    "measure.what.hint.heavyVsBig": "A big thing can still be light. Feel it on the balance.",
+    "measure.what.hint.capacityVsWeight": "Capacity is how much fits inside. Fill a cup.",
+    "measure.what.hint.tryAgain": "Try again. Look at the thing and ask what we want to know.",
+    "factsFive.feedback.ignoredSecond": "Look at the second group too. Count them all.",
+    "factsFive.feedback.offByOne": "Close! Touch each one and count again.",
+    "factsFive.feedback.mixedOp": "Check: do they join or go away?",
+    "factsFive.feedback.reveal": "Look again at the groups, then count.",
+    "activity.teen-numbers.hint.forgot-ten": "The full frame is ten. Count the extra ones too.",
+    "activity.teen-numbers.hint.only-extras": "That is only the extras. Add the full ten frame.",
+    "activity.teen-numbers.hint.recount": "Count the extra ones again, touching each.",
+    "activity.teen-numbers.hint.whole-not-extras": "That is all of them. How many are outside the full frame?",
+    "ea.fb.lineUp": "Line them up one to one. Looking bigger is not a reason.",
+    "ea.fb.matchNotCount": "Matching shows one each. Draw a line from each child to a cup.",
+    "ea.fb.showClue": "Look at the clue again. What did we do to find out?",
     "art.shape.circle": "circle",
     "art.shape.circle.near": "circle (nearly)",
     "art.shape.oval": "oval",
@@ -510,6 +677,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "appNav.brandName": "Learn Core Skills",
     "appNav.languageAriaLabel": ({ languageLabel }) => `Language: ${languageLabel}`,
     "scene.aria.slotNumber": ({ n }) => `Place ${n}`,
+    "scene.pick.groupAria": ({ n }) => (n === 0 ? "empty" : n === 1 ? "1 object" : `${n} objects`),
+    "numberHunt.feedback.lookalike": ({ picked, target }) => `That is ${picked}. Look for the ${target}.`,
 
     "languageFlagControl.ariaLabel": "Language preference",
     "languageFlagControl.english": "English",
@@ -635,6 +804,88 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.shape-board.label": "Regarde les formes",
     "scene.grid-moves.label": "Déplace-toi sur la grille",
     "scene.measure-compare.label": "Compare-les",
+    "flashDots.feedback.regroup": "Cherche de petits groupes, comme 2 et 1.",
+    "flashDots.feedback.offByOne": "Presque ! Regarde encore, un de plus ou un de moins.",
+    "sameOrNot.feedback.leftover": "Associe-les un par un. Il en reste un !",
+    "sameOrNot.feedback.spread": "Écartés ou serrés, c’est le même nombre.",
+    "sameOrNot.feedback.kindDoesNotMatter": "Les images peuvent changer. Seul le nombre compte.",
+    "activity.preschool-bigger-number.feedback.reveal.moreDots": "Le plus grand nombre a plus de points.",
+    "activity.preschool-bigger-number.feedback.reveal.fewerDots": "Le plus petit nombre a moins de points.",
+    "activity.preschool-bigger-number.feedback.zeroVsOne": "Zéro, c’est une grille vide. Un a un point.",
+    "activity.preschool-bigger-number.feedback.oneMore": "Côte à côte : un de plus, c’est plus grand.",
+    "compareNum.feedback.moreBy": "Regarde les grilles. L’une en a plus.",
+    "compareNum.feedback.matchUp": "Associe les points un par un. Tu vois celui en plus ?",
+    "compareNum.feedback.zero": "Zéro est vide. Un a un point.",
+    "numeralTwins.feedback.same": "C’est le même nombre.",
+    "numeralTwins.feedback.diff": "Ce sont des nombres différents.",
+    "numeralTwins.hint.6-9": "Le 6 a sa boucle en bas, le 9 en haut.",
+    "numeralTwins.hint.2-5": "Le 2 a le pied plat, le 5 a un crochet.",
+    "numeralTwins.hint.3-8": "Le 3 est ouvert à gauche, le 8 est fermé.",
+    "numeralTwins.hint.1-7": "Le 7 a un toit, le 1 est un bâton.",
+    "numeralTwins.hint.0-6": "Le 0 est une boucle fermée, le 6 a une queue.",
+    "activity.show-the-number.hint.recount": "Compte encore, en touchant chacun.",
+    "activity.show-the-number.hint.longer-not-more": "Une rangée plus longue n’en a pas toujours plus.",
+    "activity.show-the-number.hint.tens-first": "Regarde le premier chiffre : combien de dizaines ?",
+    "numberHunt.feedback.generic": "Pas celui-là. Regarde bien les formes.",
+    "ordinals.feedback.countFromFlag": "Commence au drapeau et compte : 1er, 2e, 3e.",
+    "ordinals.feedback.neighbour": "Presque ! Recompte depuis le drapeau, un par un.",
+    "ordinals.feedback.fromEnd": "Commence au drapeau. Le côté du drapeau est le 1er.",
+    "ordinals.feedback.ends": "Le premier est près du drapeau. Le dernier est tout au bout.",
+    "ordinals.feedback.countAll": "Compte tous ceux de la file. Le dernier nombre dit combien.",
+    "ordinals.feedback.countFlag": "Le drapeau n’est pas dans la file. Compte seulement ceux de la file.",
+    "stillTheSame.feedback.longerNotMore": "Plus long, ce n’est pas plus. Écarter garde le même nombre.",
+    "stillTheSame.feedback.pairedSame": "Associe-les un par un. Il n’en reste aucun : pareil !",
+    "stillTheSame.feedback.leftover": "Associe-les. Il en reste un, donc pas pareil.",
+    "stillTheSame.feedback.addedHidden": "Un a été ajouté ou enlevé sous le tissu. Associe-les !",
+    "stillTheSame.feedback.kindDoesNotMatter": "Les images peuvent changer. Seul le nombre compte.",
+    "whichRowHasMore.feedback.longerTrap": "Plus long, ce n’est pas plus. Associons-les.",
+    "whichRowHasMore.feedback.spreadSame": "Écarter n’en ajoute pas. Associe-les : pareil !",
+    "whichRowHasMore.feedback.leftover": "Associe-les. Tu vois celui qui reste ?",
+    "pickRightWay.feedback.sixNine": "Le 6 a son ventre en bas. Le 9 l’a en haut.",
+    "pickRightWay.feedback.digitOrder": "Dis d’abord les dizaines. Le premier chiffre vient en premier.",
+    "pickRightWay.feedback.lookalike": "Presque, mais regarde sa forme. Essaie encore.",
+    "isZero.feedback.oneNotZero": "Un, c’est une chose. Zéro, c’est aucune.",
+    "isZero.feedback.emptyMeansZero": "Zéro veut dire rien dedans. Cherche le vide.",
+    "isZero.feedback.zeroFirst": "Zéro vient en premier, avant 1.",
+    "qw.fb.lineUp": "Alignons-les un par un : celui qui a des restes en a plus.",
+    "qw.fb.leftover": "Regarde les restes quand on les met par deux.",
+    "qw.fb.pairSame": "Mets-les par deux : il n’y a pas de reste, c’est pareil.",
+    "qw.fb.someNotNone": "Il y en a un dedans : c’est quelques-uns, pas aucun.",
+    "qw.fb.someNotAll": "Il en reste dehors : ce n’est pas tous.",
+    "qw.fb.allEvery": "Tous, c’est chacun d’eux. Aucun n’est dehors.",
+    "qw.fb.noneEmpty": "Aucun, c’est un panier vide.",
+    "nameGroup.fb.showRule": "Regarde ce que ces objets ont en commun : ils vont ensemble.",
+    "nameGroup.fb.sameColourNotKind": "Ils ont la même couleur, mais regarde ce qu’ils SONT.",
+    "nameGroup.fb.sameKindNotColour": "C’est le même genre, mais regarde la couleur.",
+    "solids.name.fb.coneVsCylinder": "Un cône a une pointe. Un cylindre a deux ronds plats.",
+    "solids.name.fb.cubeVsSphere": "Une sphère roule comme une balle. Un cube a des faces plates.",
+    "solids.name.fb.tryAgain": "Essaie encore. Écoute le nom et regarde bien.",
+    "oddOneOut.fb.wrongSameGroup": "Ceux-là sont tous pareils. Cherche celui qui est différent.",
+    "oddOneOut.fb.wrongIrrelevantAttr": "Regarde la forme, pas le sens dans lequel elle est tournée.",
+    "math.geo.nameShape.fb.tryAgain": "Pas celui-là. Regarde les côtés et les coins.",
+    "math.geo.nameShape.fb.tiltedSquare": "C’est toujours un carré : 4 côtés égaux. Tourne-le et regarde.",
+    "math.geo.nameShape.fb.tiltedTriangle": "Un triangle peut pointer partout. Il a 3 coins.",
+    "math.geo.nameShape.fb.rectangle": "Suis le contour : un rectangle a deux côtés plus longs.",
+    "math.geo.nameShape.fb.oval": "Un ovale est étiré. Un cercle est rond partout.",
+    "math.p.solidmatch.hint.cubeVsSquare": "Un carré est plat. Un cube a 6 faces qu'on peut tenir.",
+    "math.p.solidmatch.hint.cylinderVsRect": "Un cylindre est rond et plat aux deux bouts. Il roule ou se tient debout.",
+    "math.p.solidmatch.hint.coneVsTriangle": "Un cône a une pointe et un fond rond et plat. Un triangle est plat.",
+    "math.p.solidmatch.hint.sphereRolls": "Une sphère est ronde partout. Elle roule dans tous les sens.",
+    "measure.what.hint.longVsTall": "Grand va vers le haut, long va en travers.",
+    "measure.what.hint.heavyVsBig": "Une grande chose peut être légère. Essaie sur la balance.",
+    "measure.what.hint.capacityVsWeight": "La contenance, c'est ce qui rentre dedans. Remplis un verre.",
+    "measure.what.hint.tryAgain": "Essaie encore. Regarde la chose et demande-toi ce qu'on veut savoir.",
+    "factsFive.feedback.ignoredSecond": "Regarde aussi le deuxième groupe. Compte tout.",
+    "factsFive.feedback.offByOne": "Presque ! Touche chacun et recompte.",
+    "factsFive.feedback.mixedOp": "Vérifie : est-ce qu'ils s'ajoutent ou s'en vont ?",
+    "factsFive.feedback.reveal": "Regarde encore les groupes, puis compte.",
+    "activity.teen-numbers.hint.forgot-ten": "Le cadre plein, c'est dix. Compte aussi les jetons en plus.",
+    "activity.teen-numbers.hint.only-extras": "Ce sont seulement les jetons en plus. Ajoute le cadre plein.",
+    "activity.teen-numbers.hint.recount": "Recompte les jetons en plus, en touchant chacun.",
+    "activity.teen-numbers.hint.whole-not-extras": "C'est le total. Combien y en a-t-il en dehors du cadre plein ?",
+    "ea.fb.lineUp": "Aligne-les un par un. « Ça a l'air plus grand » n'est pas une raison.",
+    "ea.fb.matchNotCount": "Associer, c'est un pour chacun. Trace un trait de chaque enfant à un verre.",
+    "ea.fb.showClue": "Regarde encore l'indice. Qu'a-t-on fait pour le savoir ?",
     "art.shape.circle": "cercle",
     "art.shape.circle.near": "cercle (presque)",
     "art.shape.oval": "ovale",
@@ -824,6 +1075,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "appNav.brandName": "Learn Core Skills",
     "appNav.languageAriaLabel": ({ languageLabel }) => `Langue : ${languageLabel}`,
     "scene.aria.slotNumber": ({ n }) => `Place ${n}`,
+    "scene.pick.groupAria": ({ n }) => (n === 0 ? "vide" : n === 1 ? "1 objet" : `${n} objets`),
+    "numberHunt.feedback.lookalike": ({ picked, target }) => `C’est le ${picked}. Cherche le ${target}.`,
 
     "languageFlagControl.ariaLabel": "Préférence de langue",
     "languageFlagControl.english": "Anglais",
