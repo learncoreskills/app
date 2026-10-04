@@ -5,7 +5,7 @@ import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
 import { allSubjects, subjectLabels } from "./curriculum.js";
 import { activityWeight, exercises, type ExerciseDefinition } from "../session/exerciseRegistry.js";
-import { resolveContent } from "../../i18n/contentStrings.js";
+import { activityDescription, resolveContent } from "../../i18n/contentStrings.js";
 import { skillsFrameworkDomains, type SkillsFrameworkDomain } from "./skillsFramework.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "./skillsFrameworkSkills.js";
 import { skillsFrameworkSkillsByDomainFr } from "./skillsFrameworkSkills.fr.js";
@@ -130,6 +130,8 @@ export interface SyllabusRowActivity {
   score?: { correct: number; total: number; percentage?: number };
   /** Relative weight among the row's activities in the skill score (054); default 1. */
   weight?: number;
+  /** One-sentence description shown under the name on the Activities tab, when written. */
+  description?: string;
 }
 
 export interface SyllabusRow {
@@ -251,9 +253,14 @@ export function activitiesForRow(
         label: resolveContent(key, lang, englishLabel),
         onSelect: () => onSelect(exercise),
         weight: activityWeight(exercise),
+        ...optionalDescription(activityDescription(exercise.key, lang)),
         ...ownStatus(exercise.key, rowStatus, scoring, exercise.key === defaultKey),
       };
     });
+}
+
+function optionalDescription(description: string | undefined): { description?: string } {
+  return description !== undefined ? { description } : {};
 }
 
 /** Each activity of a tracked row with its own score and weight, for the weighted skill score (054). */

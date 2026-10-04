@@ -1,5 +1,6 @@
 import type { Language } from "@learncoreskills/preferences";
 
+import { activityDescriptions } from "./activityDescriptions.js";
 import { preschoolLabelsFr } from "./preschoolLabels.fr.js";
 
 /**
@@ -266,6 +267,11 @@ const fr: ContentTable = {
 };
 
 const tables: Record<Language, ContentTable> = { en, fr };
+
+/** The activity's one-sentence description for `lang`, or undefined when none is written yet. */
+export function activityDescription(exerciseKey: string, lang: Language): string | undefined {
+  return activityDescriptions[exerciseKey]?.[lang];
+}
 
 /** Resolves one content key for `lang`, falling back to the English entry — and, failing that, to
  *  `fallback` (typically the English display text already carried on the data itself, e.g.

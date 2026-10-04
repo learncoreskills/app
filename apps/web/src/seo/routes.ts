@@ -8,6 +8,7 @@ import { skillsFrameworkDomains } from "../domain/curriculum/skillsFramework.js"
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
 import { subjectActivityPath, subjectSectionPath, subjectSkillPath } from "../domain/curriculum/subjectPaths.js";
 import { activityUrlSlug, uniqueSlugFor, urlSlugForRow } from "../domain/curriculum/subjectSyllabus.js";
+import { mathSkillGroupForBullet } from "../domain/curriculum/skillGroups.js";
 import { mathTopicIdForBullet, mathTopicIdsForTier } from "../domain/curriculum/topics.js";
 import type { RouteDescriptor, SubjectGradeRouteDescriptor, SyllabusItemRouteDescriptor } from "./types.js";
 
@@ -123,8 +124,15 @@ function syllabusEntryRoutes(): RouteDescriptor[] {
     return GRADE_TIERS.flatMap((tier) => {
       const labels = byTier[tier] ?? [];
       const takenSlugs = new Set<string>();
+      const emittedGroups = new Set<string>();
       return labels.flatMap((label, index) => {
-        const slug = uniqueSlugFor(label, takenSlugs);
+        const group = subjectId === "mathematics" ? mathSkillGroupForBullet(tier, index) : undefined;
+        if (group !== undefined) {
+          // A merged skill (skillGroups.ts) gets one page, under the group's slug.
+          if (emittedGroups.has(group.slug)) return [];
+          emittedGroups.add(group.slug);
+        }
+        const slug = group?.slug ?? uniqueSlugFor(label, takenSlugs);
         const topic = subjectId === "mathematics" ? mathTopicIdForBullet(tier, index) : undefined;
         // Mathematics skills live under their topic; a bullet no topic owns has no page.
         if (subjectId === "mathematics" && topic === undefined) return [];
@@ -174,7 +182,8 @@ function activityRoutes(): RouteDescriptor[] {
       const tier = match !== null ? (match[1] as SkillsFrameworkTier) : tierForTargetGrade(competency.targetGrade);
       const topic = match !== null ? mathTopicIdForBullet(tier, Number(match[2])) : undefined;
       if (topic === undefined) continue;
-      const skill = urlSlugForRow({ id: competency.id });
+      const group = match !== null ? mathSkillGroupForBullet(tier, Number(match[2])) : undefined;
+      const skill = group?.slug ?? urlSlugForRow({ id: competency.id });
       placements.set(`${tier}/${topic}/${skill}`, { tier, topic, skill });
     }
     return [...placements.values()]

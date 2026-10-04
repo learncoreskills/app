@@ -627,21 +627,5 @@ describe("SubjectPracticePage", () => {
       const link = await screen.findByRole("link", { name: /Move by direction words/ });
       expect(link).toHaveAttribute("href", "/en/mathematics/p/geometry/movement");
     });
-
-    it("gives each Activity-tab tile a corner link to its own /:grade/:topic/:skill/activities/:key page", async () => {
-      createChildProfile(window.localStorage, "Alex");
-      const user = userEvent.setup();
-      renderAt("/en/mathematics/p/geometry");
-      await user.click(screen.getByRole("button", { name: "Activity" }));
-
-      const link = await screen.findByRole("link", { name: /Shape Recognition/ });
-      expect(link).toHaveAttribute(
-        "href",
-        "/en/mathematics/p/geometry/baseline-shapes/activities/baseline-shape-recognition",
-      );
-      // The tile itself is a separate element that still starts a session on click (#11) — the
-      // link doesn't replace or wrap it.
-      expect(screen.getByRole("button", { name: /Shape Recognition/ })).toBeInTheDocument();
-    });
   });
 });

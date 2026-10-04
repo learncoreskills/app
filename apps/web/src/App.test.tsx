@@ -261,12 +261,12 @@ describe("App", () => {
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
     // Alex is active (auto-activated first); switch to Sam and back — neither has practiced
-    // anything, so neither shows any mastery tag (spec.md FR-011), in either direction.
+    // anything, so neither shows any mastery tag (spec.md FR-011; the progress readout always shows, at 0%), in either direction.
     await user.click(screen.getByRole("button", { name: "Switch to Sam" }));
-    expect(screen.queryByText(/%|not enough attempts/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/[1-9]d*s?%|not enough attempts/i)).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Switch to Alex" }));
-    expect(screen.queryByText(/%|not enough attempts/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/[1-9]d*s?%|not enough attempts/i)).not.toBeInTheDocument();
   });
 
   it("shows the subjects list only once a child is active, and navigates to Mathematics's own page (022-home-subjects-navigation)", async () => {

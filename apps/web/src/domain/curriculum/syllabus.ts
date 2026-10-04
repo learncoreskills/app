@@ -6,6 +6,7 @@ import type { MasterySignal } from "@learncoreskills/plugin-engine";
 import type { ExerciseDefinition } from "../session/exerciseRegistry.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "./skillsFrameworkSkills.js";
 import { mathTitleForBullet } from "./skillsFrameworkTitles.js";
+import { mergeSkillGroupRows } from "./skillGroups.js";
 import { mathTopicIdForBullet } from "./topics.js";
 import {
   activitiesForRow,
@@ -53,9 +54,7 @@ export function buildMathematicsSyllabusGrade(
   // `passed` still only ever credits a row with a real, tracked Passed status — a Reference row
   // never contributes to either side of the ratio beyond swelling the denominator, since it has
   // no status to pass (FR-013).
-  let passed = 0;
-  const total = skills.length;
-  const rows: SyllabusRow[] = skills.map((label, index) => {
+  const bulletRows: SyllabusRow[] = skills.map((label, index) => {
     const frameworkSkillId = `mathematics.${tier}.${index}`;
     const competency = trackedByFrameworkId.get(frameworkSkillId);
     const topicId = mathTopicIdForBullet(tier, index);
@@ -90,7 +89,6 @@ export function buildMathematicsSyllabusGrade(
     const activityScores = activityScoresForRow(competency.id, signals, competency);
     const skill = computeSkillScore(activityScores);
     const passStatus: PassStatus = skill?.status === "passed" ? "passed" : "not-yet";
-    if (passStatus === "passed") passed += 1;
     const statusLabel: SyllabusRow["statusLabel"] = passStatus === "passed" ? "Passed" : "Not yet";
     const statusIcon: SyllabusRow["statusIcon"] = passStatus === "passed" ? "✓" : "○";
     const score =
@@ -119,5 +117,8 @@ export function buildMathematicsSyllabusGrade(
     };
   });
 
-  return { rows, passedTotal: { passed, total } };
+  // Merged skills (skillGroups.ts) collapse several bullets into one row; counts follow the rows.
+  const rows = mergeSkillGroupRows(bulletRows, tier, lang);
+  const passed = rows.filter((r) => r.statusLabel === "Passed").length;
+  return { rows, passedTotal: { passed, total: rows.length } };
 }

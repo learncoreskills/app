@@ -33,7 +33,6 @@ export interface ParamsByKey {
   "syllabusView.scoreInfoAriaLabel": { label: string };
   "syllabusView.scoreInfoRow": { label: string; weight: number; score: string };
   "syllabusView.openPageAriaLabel": { label: string };
-  "syllabusView.openActivityPageAriaLabel": { label: string };
   "appNav.languageAriaLabel": { languageLabel: string };
   "switchKidCard.switchTo": { alias: string };
   "switchKidCard.pickPicture": { alias: string };
@@ -682,7 +681,6 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "syllabusView.scoreInfoRow": ({ label, weight, score }) => `${label}: weight ${weight}, ${score}`,
     "syllabusView.scoreInfoNotStarted": "not started",
     "syllabusView.openPageAriaLabel": ({ label }) => `Open the "${label}" page`,
-    "syllabusView.openActivityPageAriaLabel": ({ label }) => `Open the "${label}" activity's page`,
 
     "topicMasteryTags.notEnoughAttempts": "Not enough attempts yet",
 
@@ -1088,7 +1086,6 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "syllabusView.scoreInfoRow": ({ label, weight, score }) => `${label} : poids ${weight}, ${score}`,
     "syllabusView.scoreInfoNotStarted": "pas commencée",
     "syllabusView.openPageAriaLabel": ({ label }) => `Ouvrir la page « ${label} »`,
-    "syllabusView.openActivityPageAriaLabel": ({ label }) => `Ouvrir la page de l'activité « ${label} »`,
 
     "topicMasteryTags.notEnoughAttempts": "Pas encore assez d'essais",
 

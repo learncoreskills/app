@@ -738,7 +738,7 @@ body {
   font-weight: 700;
   font-size: 1rem;
   line-height: 1.25;
-  padding: 0.8rem 2.6rem 0.8rem 0.8rem; /* right padding reserves room for the info button */
+  padding: 0.8rem;
   min-height: 4.5rem;
   text-align: left;
   width: 100%;
@@ -768,6 +768,21 @@ body {
   outline-offset: 2px;
 }
 
+.activity-standalone-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.activity-standalone-description {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--color-ink-soft);
+}
+
 .activity-standalone-button > span[aria-hidden="true"] {
   flex: none;
   display: flex;
@@ -792,30 +807,6 @@ body {
    unaffected by the link sitting on top of it. */
 .activity-standalone-tile {
   position: relative;
-}
-
-.activity-standalone-tile-link {
-  position: absolute;
-  top: 0.4rem;
-  right: 0.4rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--color-ink-soft);
-  font-size: 0.9rem;
-  font-style: normal;
-  line-height: 1;
-  text-decoration: none;
-}
-
-.activity-standalone-tile-link:hover,
-.activity-standalone-tile-link:focus-visible {
-  background: #fff;
-  color: var(--color-purple);
 }
 
 /* 048-syllabus-progress-score (US2): same status+score readout as .syllabus-entry-status/-score,
@@ -1613,9 +1604,16 @@ body {
   margin: 0;
 }
 
+.progress-stats-sm .progress-stats-chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
 .progress-stats-sm .progress-stats-chip {
   font-size: 0.75rem;
   padding: 0.12rem 0.5rem;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .progress-stats-sm .syllabus-progress {
@@ -1723,6 +1721,9 @@ body {
   font-weight: 400;
   font-size: 0.85rem;
   line-height: 1.4;
+  /* Always two lines tall so every tile's stats line up; longer text scrolls. */
+  height: 2.8em;
+  overflow-y: auto;
   color: var(--color-ink-soft);
 }
 
@@ -1750,13 +1751,30 @@ body {
 }
 
 .skill-score-info-button {
-  border: 0;
-  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  padding: 0;
+  border: 1.5px solid rgba(124, 77, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(124, 77, 255, 0.08);
   cursor: pointer;
-  font-size: 1rem;
-  min-width: 2rem;
-  min-height: 2rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.8rem;
+  line-height: 1;
   color: var(--color-purple-dark);
+  vertical-align: middle;
+}
+
+.skill-score-info-button:hover,
+.skill-score-info-button:focus-visible,
+.skill-score-info-button[aria-expanded="true"] {
+  background: var(--color-purple);
+  border-color: var(--color-purple);
+  color: #fff;
 }
 
 .skill-score-info-popover {

@@ -215,7 +215,7 @@ function SkillScoreInfo({ row }: { row: SyllabusRow }) {
         onClick={() => setOpen((v) => !v)}
         onBlur={() => setOpen(false)}
       >
-        ⓘ
+        i
       </button>
       {open && (
         <span role="note" className="skill-score-info-popover">

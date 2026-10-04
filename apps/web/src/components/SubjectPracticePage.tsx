@@ -580,7 +580,13 @@ export function SubjectPracticePage() {
                         className={`btn activity-standalone-button${activitySlug !== undefined && activity.key === activityKeyFromUrlSlug(activitySlug) ? " activity-standalone-button-highlighted" : ""}`}
                         onClick={activity.onSelect}
                       >
-                        <span aria-hidden="true">{activity.icon}</span> {activity.label}
+                        <span aria-hidden="true">{activity.icon}</span>
+                        <span className="activity-standalone-text">
+                          <span className="activity-standalone-name">{activity.label}</span>
+                          {activity.description !== undefined && (
+                            <span className="activity-standalone-description">{activity.description}</span>
+                          )}
+                        </span>
                       </button>
                       {/* 048-syllabus-progress-score (US2): the same status+score the Syllabus
                        *  tab shows for the backing competency, threaded through via
@@ -605,17 +611,6 @@ export function SubjectPracticePage() {
                           )}
                         </span>
                       )}
-                      {/* someimprovements.md (#8b): the tile itself starts a session on click
-                       *  (item #11) — this separate corner link is the only way to reach the
-                       *  activity's own crawlable page (seo/routes.ts's activityRoutes()) without
-                       *  overloading that same click. */}
-                      <Link
-                        to={`/${lang}${subjectActivityPath(subjectId ?? "", GRADE_TIER[screen.grade], topicId, isMath ? skillOwningActivity(activity.key, topicId) : undefined, activityUrlSlug(activity.key))}`}
-                        className="activity-standalone-tile-link"
-                        aria-label={t("syllabusView.openActivityPageAriaLabel", { label: activity.label })}
-                      >
-                        ℹ
-                      </Link>
                     </div>
                   ))}
                 </div>

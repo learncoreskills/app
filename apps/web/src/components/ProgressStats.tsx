@@ -19,9 +19,7 @@ export function ProgressStats({ counts, size = "md" }: ProgressStatsProps) {
         <span className="progress-stats-chip progress-stats-not-yet">○ {t("progressStats.notYet", { count: counts.notYet })}</span>
         <span className="progress-stats-chip progress-stats-total">{t("subjectPage.topicSkillCount", { count: counts.total })}</span>
       </div>
-      {counts.scoreSum > 0 && (
-        <span className="progress-stats-percent">{t("syllabusView.scorePercent", { percent })}</span>
-      )}
+      <span className="progress-stats-percent">{t("syllabusView.scorePercent", { percent })}</span>
       <span className="syllabus-progress" aria-hidden="true">
         <span className="syllabus-progress-fill" style={{ width: `${percent}%` }} />
       </span>
