@@ -261,3 +261,24 @@ describe("isStorageAvailable / storage-unavailable fallback (FR-015)", () => {
     await expect(fresh.isStorageAvailable()).resolves.toBe(true);
   });
 });
+
+describe("recordAnswer activityKey", () => {
+  it("stores activityKey when supplied and omits the field when not", async () => {
+    const childId = "us3-activity-key";
+    const base = {
+      childId,
+      subjectId: "number-sense",
+      competencyId: "addition",
+      grade: 2,
+      correctAnswer: 4,
+      submittedAnswer: 4,
+      correct: true,
+    };
+    await recordAnswer({ ...base, questionId: "tagged", timestamp: 1_700_000_000_000, activityKey: "count-1-5" });
+    await recordAnswer({ ...base, questionId: "plain", timestamp: 1_700_000_000_001 });
+
+    const answers = await getRecentAnswers(childId, "number-sense");
+    expect(answers.find((a) => a.questionId === "tagged")?.activityKey).toBe("count-1-5");
+    expect(answers.find((a) => a.questionId === "plain")).not.toHaveProperty("activityKey");
+  });
+});

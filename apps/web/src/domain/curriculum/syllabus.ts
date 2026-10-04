@@ -1,6 +1,6 @@
 import type { Language } from "@learncoreskills/preferences";
 import type { Competency } from "@learncoreskills/competency-model";
-import { computeMasteryFraction } from "@learncoreskills/mastery-engine";
+import { computeSkillScore } from "@learncoreskills/mastery-engine";
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
 import type { ExerciseDefinition } from "../session/exerciseRegistry.js";
@@ -9,6 +9,7 @@ import { mathTitleForBullet } from "./skillsFrameworkTitles.js";
 import { mathTopicIdForBullet } from "./topics.js";
 import {
   activitiesForRow,
+  activityScoresForRow,
   slugify,
   translateFrameworkBullet,
   uniqueSlugFor,
@@ -85,12 +86,21 @@ export function buildMathematicsSyllabusGrade(
     // human-readable — reserve its slug too so a later unbacked row in this grade can't collide
     // with it (both end up in the same /subjects/:id/:slug.html path space).
     takenSlugs.add(slugify(competency.id.split(".").pop() ?? competency.id));
-    const fraction = computeMasteryFraction(signals, competency);
-    const passStatus: PassStatus = fraction?.status === "passed" ? "passed" : "not-yet";
+    // 054: the row's score is the weighted average of its activities' own scores.
+    const activityScores = activityScoresForRow(competency.id, signals, competency);
+    const skill = computeSkillScore(activityScores);
+    const passStatus: PassStatus = skill?.status === "passed" ? "passed" : "not-yet";
     if (passStatus === "passed") passed += 1;
     const statusLabel: SyllabusRow["statusLabel"] = passStatus === "passed" ? "Passed" : "Not yet";
     const statusIcon: SyllabusRow["statusIcon"] = passStatus === "passed" ? "✓" : "○";
-    const score = fraction !== undefined ? { correct: fraction.correct, total: fraction.total } : undefined;
+    const score =
+      skill !== undefined
+        ? {
+            correct: activityScores.reduce((n, a) => n + (a.score?.correct ?? 0), 0),
+            total: activityScores.reduce((n, a) => n + (a.score?.total ?? 0), 0),
+            percentage: skill.percentage,
+          }
+        : undefined;
     const activities = activitiesForRow(competency.id, onSelectActivity, lang, {
       statusLabel,
       statusIcon,

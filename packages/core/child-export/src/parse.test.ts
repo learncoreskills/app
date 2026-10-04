@@ -403,4 +403,35 @@ describe("serializeChildExport -> parseChildExport round-trip", () => {
     expect(result.data.recentAnswers).toEqual(exported.recentAnswers);
     expect(result.data.monthlyScores).toEqual(exported.monthlyScores);
   });
+
+  it("keeps activityKey through export -> import, and an answer without it stays without it", async () => {
+    const childId = "round-trip-activity";
+    const base = {
+      childId,
+      subjectId: "number-sense",
+      competencyId: "math.addition.mental",
+      grade: 1,
+      correctAnswer: 7,
+      submittedAnswer: 7,
+      correct: true,
+    };
+    await recordAnswer({ ...base, questionId: "tagged", timestamp: 1000, activityKey: "count-1-5" });
+    await recordAnswer({ ...base, questionId: "untagged", timestamp: 2000 });
+
+    const exported = await serializeChildExport({ id: childId, alias: "Kit", createdAt: 500, currentGrade: 1 });
+    const result = parseChildExport(JSON.parse(JSON.stringify(exported)) as unknown);
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    const byQuestion = Object.fromEntries(result.data.recentAnswers.map((a) => [a.questionId, a]));
+    expect(byQuestion.tagged?.activityKey).toBe("count-1-5");
+    expect(byQuestion.untagged?.activityKey).toBeUndefined();
+  });
+
+  it("imports a file whose answers carry no activityKey (the v4 fixture)", () => {
+    const result = parseChildExport(v4Fixture);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.data.recentAnswers.every((a) => a.activityKey === undefined)).toBe(true);
+  });
 });

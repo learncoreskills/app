@@ -14,3 +14,5 @@ export type { ActivityScore } from "./activity-score.js";
 export { computeActivityScore } from "./activity-score.js";
 export { rankWeakestCompetencies } from "./rank.js";
 export { deriveTopicGrade, WEAK_THRESHOLD } from "./topic-grade.js";
+export type { SkillScore } from "./skill-score.js";
+export { computeSkillScore } from "./skill-score.js";

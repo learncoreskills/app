@@ -1,10 +1,10 @@
 import type { Language } from "@learncoreskills/preferences";
 import type { Competency, Subject } from "@learncoreskills/competency-model";
-import { computeActivityScore } from "@learncoreskills/mastery-engine";
+import { computeActivityScore, type ActivityScore } from "@learncoreskills/mastery-engine";
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
 import { allSubjects, subjectLabels } from "./curriculum.js";
-import { exercises, type ExerciseDefinition } from "../session/exerciseRegistry.js";
+import { activityWeight, exercises, type ExerciseDefinition } from "../session/exerciseRegistry.js";
 import { resolveContent } from "../../i18n/contentStrings.js";
 import { skillsFrameworkDomains, type SkillsFrameworkDomain } from "./skillsFramework.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "./skillsFrameworkSkills.js";
@@ -144,7 +144,7 @@ export interface SyllabusRow {
    *  for a tracked row with a `MasteryFraction` — `undefined` for a "Reference" row or a tracked
    *  row with no attempts considered yet, matching `statusLabel`/`statusIcon`'s existing
    *  tracked-vs-reference split. */
-  score?: { correct: number; total: number };
+  score?: { correct: number; total: number; percentage?: number };
   activities: SyllabusRowActivity[];
   allowRandom: boolean;
 }
@@ -251,6 +251,19 @@ export function activitiesForRow(
         ...ownStatus(exercise.key, rowStatus, scoring, exercise.key === defaultKey),
       };
     });
+}
+
+/** Each activity of a tracked row with its own score and weight, for the weighted skill score (054). */
+export function activityScoresForRow(
+  rowId: string,
+  signals: MasterySignal[],
+  competency: Competency,
+): { score: ActivityScore | undefined; weight: number }[] {
+  const rowExercises = exercises.filter((exercise) => exercise.competencies.some((c) => c.id === rowId));
+  return rowExercises.map((exercise, index) => ({
+    score: computeActivityScore(signals, competency, exercise.key, { isDefaultActivity: index === 0 }),
+    weight: activityWeight(exercise),
+  }));
 }
 
 /** An activity's own status+score (054-per-activity-scores) when scoring data is supplied; otherwise
