@@ -3,6 +3,8 @@ import { useState } from "react";
 import { ActivityStage, sceneFeedbackHoldMs } from "../activity-engine/index.js";
 import type { NormalizedQuestion } from "../domain/session/exerciseRegistry.js";
 import { usePracticeSession } from "../hooks/usePracticeSession.js";
+import { resolveContent } from "../i18n/contentStrings.js";
+import { resolveExerciseForQuestion } from "../domain/session/practiceSession.js";
 import { useTranslation } from "../i18n/useTranslation.js";
 import { statusText } from "./SyllabusView.js";
 import type { PracticeSessionSelection } from "../domain/session/mixedSession.js";
@@ -36,10 +38,13 @@ export function PracticeSession({
     correctAnswerDisplay,
     score,
     submitAnswer,
+    awaitingPresence,
+    continueAfterTimeout,
   } = usePracticeSession({
     childId,
     selections,
     onComplete,
+    lang,
     feedbackDelayMs: feedbackDelayMs ?? DEFAULT_FEEDBACK_DELAY_MS,
     // Unless a caller pins the delay (tests), give an answer animation time to play out (049).
     ...(feedbackDelayMs === undefined && {
@@ -60,7 +65,10 @@ export function PracticeSession({
     setAnswer("");
   }
 
-  const progressPercent = (currentIndex / sessionLength) * 100;
+  const presentation = (lang === "fr" ? question.presentationFr : undefined) ?? question.presentation;
+  const exerciseKey = resolveExerciseForQuestion(question.raw, selections).key;
+  const localizedLabel = resolveContent(`exercise.${exerciseKey}.label`, lang, exerciseLabel);
+  const progressPercent =(currentIndex / sessionLength) * 100;
   const timeoutPercent = (secondsRemaining / 30) * 100;
 
   return (
@@ -83,7 +91,7 @@ export function PracticeSession({
         </p>
       </div>
       <p className="question-topic-indicator">
-        {exerciseLabel} · {t("practiceSession.gradeIndicator", { grade: String(question.grade) })}
+        {localizedLabel} · {t("practiceSession.gradeIndicator", { grade: String(question.grade) })}
         {score !== undefined && (
           <span
             className={`practice-session-status practice-session-status-${score.status === "passed" ? "passed" : "not-yet"}`}
@@ -96,12 +104,12 @@ export function PracticeSession({
       </p>
       <ActivityStage
         questionId={question.id}
-        presentation={question.presentation}
+        presentation={presentation}
         outcome={feedback === null ? "pending" : feedback.correct ? "correct" : "wrong"}
         onAnswer={handleChoiceSubmit}
         correctAnswer={question.correctAnswer}
       >
-        {question.presentation.kind === "equation" ? (
+        {presentation.kind === "equation" ? (
           <form onSubmit={handleEquationSubmit} className="answer-form">
             <input
               type="number"
@@ -118,7 +126,7 @@ export function PracticeSession({
           </form>
         ) : (
           <div className="choice-options" role="group" aria-label={t("practiceSession.answerOptionsAriaLabel")}>
-            {question.presentation.options.map((option) => (
+            {presentation.options.map((option) => (
               <button
                 key={option.id}
                 type="button"
@@ -149,6 +157,14 @@ export function PracticeSession({
             {t("practiceSession.incorrectFeedback", { correctAnswer: correctAnswerDisplay })}
           </p>
         ))}
+      {awaitingPresence && (
+        <div role="alertdialog" aria-label={t("practiceSession.stillHerePrompt")}>
+          <p>{t("practiceSession.stillHerePrompt")}</p>
+          <button type="button" className="btn" autoFocus onClick={continueAfterTimeout}>
+            {t("practiceSession.stillHereButton")}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

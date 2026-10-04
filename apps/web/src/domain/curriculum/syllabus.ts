@@ -95,7 +95,7 @@ export function buildMathematicsSyllabusGrade(
       statusLabel,
       statusIcon,
       ...(score !== undefined ? { score } : {}),
-    });
+    }, { signals, competency });
     return {
       id: competency.id,
       ...topic,

@@ -215,6 +215,8 @@ export type PlainStringKey =
   | "practiceSession.answerOptionsAriaLabel"
   | "practiceSession.submit"
   | "practiceSession.correctFeedback"
+  | "practiceSession.stillHerePrompt"
+  | "practiceSession.stillHereButton"
   // BirthYearInput (044-birth-year-grade)
   | "birthYearInput.unsetPrompt"
   | "birthYearInput.currentGradeLabel"
@@ -545,6 +547,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "practiceSession.answerOptionsAriaLabel": "answer options",
     "practiceSession.submit": "Submit",
     "practiceSession.correctFeedback": "Correct!",
+    "practiceSession.stillHerePrompt": "Are you still here?",
+    "practiceSession.stillHereButton": "I'm here!",
     "practiceSession.progressLabel": ({ current, total }) => `Question ${current} of ${total}`,
     "practiceSession.gradeIndicator": ({ grade }) => (grade === "P" ? "P" : `Grade ${grade}`),
     "practiceSession.secondsRemainingAriaLabel": ({ seconds }) => `${seconds} seconds remaining`,
@@ -938,6 +942,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "practiceSession.answerOptionsAriaLabel": "options de réponse",
     "practiceSession.submit": "Valider",
     "practiceSession.correctFeedback": "Correct !",
+    "practiceSession.stillHerePrompt": "Es-tu toujours là ?",
+    "practiceSession.stillHereButton": "Je suis là !",
     "practiceSession.progressLabel": ({ current, total }) => `Question ${current} sur ${total}`,
     "practiceSession.gradeIndicator": ({ grade }) =>
       grade === "P" ? "Maternelle" : `Niveau ${grade}`,

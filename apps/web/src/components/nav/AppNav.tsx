@@ -67,7 +67,7 @@ function gradeLabelFor(segment: string, lang: Language): string {
   return resolveContent(`skillsFramework.tier.${tier}`, lang, fallback);
 }
 
-/** A syllabus row's display label for a breadcrumb crumb, found the same way
+/** A syllabus row's short title (falling back to its long `label`) for a breadcrumb crumb, found the same way
  *  SubjectPracticePage.tsx's findGradeForItemSlug matches a row by its URL slug — except the tier
  *  is already known here (it's the URL's own `:grade` segment), so this only needs one grade's
  *  rows, not a search across every grade. Falls back to the raw slug if the subject module hasn't
@@ -80,7 +80,8 @@ function syllabusItemLabelFor(subjectId: string, tier: SkillsFrameworkTier, item
       : pageSource.kind === "reference"
         ? buildReferenceSyllabusGrade(pageSource.domain.domainKey, tier, lang)
         : [];
-  return rows.find((row) => urlSlugForRow(row) === itemSlug)?.label ?? itemSlug;
+  const row = rows.find((r) => urlSlugForRow(r) === itemSlug);
+  return row?.title ?? row?.label ?? itemSlug;
 }
 
 /** Derives the current-page breadcrumb and visual skin from the route, so every page automatically

@@ -41,6 +41,8 @@ export interface NormalizedQuestion {
   id: string;
   grade: Grade;
   presentation: QuestionPresentation;
+  /** The same question in French; equals `presentation` for plugins without French content. */
+  presentationFr?: QuestionPresentation;
   /** Numeric for an "equation" presentation, the correct option's `id` for a "choice" one. */
   correctAnswer: number | string;
 }
@@ -71,6 +73,11 @@ export interface ExerciseDefinition {
    * (skillTable.ts). A single-competency exercise omits this and falls back to `label`.
    */
   competencyLabels?: Record<string, string>;
+  /**
+   * Relative size of this activity within its skill (054-per-activity-scores): the skill score is
+   * the weight-averaged score of its activities. Only positive finite values count; default 1.
+   */
+  weight?: number;
   createSession: (grade: Grade, seed: number) => NormalizedSession;
   createMasterySignal: (
     raw: unknown,
@@ -80,6 +87,12 @@ export interface ExerciseDefinition {
     submittedAnswer: number | string,
     endReason?: "correct" | "wrong-answer" | "timeout",
   ) => MasterySignal;
+}
+
+/** The weight an exercise contributes to its skill score: `weight` if finite and > 0, else 1. */
+export function activityWeight(exercise: Pick<ExerciseDefinition, "weight">): number {
+  const w = exercise.weight;
+  return typeof w === "number" && Number.isFinite(w) && w > 0 ? w : 1;
 }
 
 /** Shape the mathematics subject module (subjects/mathematics) extends SubjectModule with — the

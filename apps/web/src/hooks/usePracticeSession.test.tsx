@@ -142,7 +142,19 @@ describe("usePracticeSession", () => {
       usePracticeSession({ childId: "score-fixture-child", selections, onComplete: vi.fn(), feedbackDelayMs: 0 }),
     );
 
-    expect(seeded.current.score).toEqual({ grade: 1, status: "not-yet", correct: 15, total: 20 });
+    expect(seeded.current.score).toMatchObject({ status: "not-yet", correct: 15, total: 20 });
+  });
+
+  it("score ignores answers tagged with a different activity (054-per-activity-scores)", () => {
+    const childId = "score-sibling-child";
+    for (let i = 0; i < 20; i++) {
+      appendMasterySignal(childId, { ...makeSignal({ questionId: `other-q${i}`, correct: true }), activityKey: "some-other-activity" });
+    }
+    const selections: PracticeSessionSelection[] = [{ exerciseKey: "addition", grade: 1 }];
+    const { result } = renderHook(() =>
+      usePracticeSession({ childId, selections, onComplete: vi.fn(), feedbackDelayMs: 0 }),
+    );
+    expect(result.current.score).toBeUndefined();
   });
 
   it("score updates after one more answer is submitted", async () => {
@@ -155,7 +167,7 @@ describe("usePracticeSession", () => {
       usePracticeSession({ childId, selections, onComplete: vi.fn(), feedbackDelayMs: 0 }),
     );
 
-    expect(result.current.score).toEqual({ grade: 1, status: "passed", correct: 20, total: 20 });
+    expect(result.current.score).toMatchObject({ status: "passed", correct: 20, total: 20 });
 
     const wrongAnswer = (result.current.question!.correctAnswer as number) + 1000;
     act(() => {
@@ -166,6 +178,6 @@ describe("usePracticeSession", () => {
     // signal drops out and the new wrong one enters, so correct falls from 20 to 19 (still /20)
     // while remaining "passed" (19/20 = 95% is still >= the 80% threshold).
     await waitFor(() => expect(result.current.score?.correct).toBe(19));
-    expect(result.current.score).toEqual({ grade: 1, status: "passed", correct: 19, total: 20 });
+    expect(result.current.score).toMatchObject({ status: "passed", correct: 19, total: 20 });
   });
 });

@@ -1,5 +1,7 @@
 import type { Language } from "@learncoreskills/preferences";
-import type { Subject } from "@learncoreskills/competency-model";
+import type { Competency, Subject } from "@learncoreskills/competency-model";
+import { computeActivityScore } from "@learncoreskills/mastery-engine";
+import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
 import { allSubjects, subjectLabels } from "./curriculum.js";
 import { exercises, type ExerciseDefinition } from "../session/exerciseRegistry.js";
@@ -229,9 +231,12 @@ export function activitiesForRow(
   onSelect: (exercise: ExerciseDefinition) => void,
   lang: Language = "en",
   rowStatus?: Pick<SyllabusRow, "statusLabel" | "statusIcon" | "score">,
+  scoring?: { signals: MasterySignal[]; competency: Competency },
 ): SyllabusRowActivity[] {
-  return exercises
-    .filter((exercise) => exercise.competencies.some((c) => c.id === rowId))
+  const rowExercises = exercises.filter((exercise) => exercise.competencies.some((c) => c.id === rowId));
+  // Answers recorded before 054 carry no activityKey: they belong to the first registered activity.
+  const defaultKey = rowExercises[0]?.key;
+  return rowExercises
     .map((exercise) => {
       const englishLabel = exercise.competencyLabels?.[rowId] ?? exercise.label;
       const key =
@@ -243,11 +248,34 @@ export function activitiesForRow(
         icon: exercise.icon,
         label: resolveContent(key, lang, englishLabel),
         onSelect: () => onSelect(exercise),
-        ...(rowStatus !== undefined
-          ? { statusLabel: rowStatus.statusLabel, statusIcon: rowStatus.statusIcon, ...(rowStatus.score !== undefined ? { score: rowStatus.score } : {}) }
-          : {}),
+        ...ownStatus(exercise.key, rowStatus, scoring, exercise.key === defaultKey),
       };
     });
+}
+
+/** An activity's own status+score (054-per-activity-scores) when scoring data is supplied; otherwise
+ *  the row's, as before. An unplayed activity shows "Not yet" with no score (never "0/0"). */
+function ownStatus(
+  activityKey: string,
+  rowStatus: Pick<SyllabusRow, "statusLabel" | "statusIcon" | "score"> | undefined,
+  scoring: { signals: MasterySignal[]; competency: Competency } | undefined,
+  isDefaultActivity: boolean,
+): Pick<SyllabusRowActivity, "statusLabel" | "statusIcon" | "score"> {
+  if (scoring !== undefined) {
+    const own = computeActivityScore(scoring.signals, scoring.competency, activityKey, { isDefaultActivity });
+    const passed = own?.status === "passed";
+    return {
+      statusLabel: passed ? "Passed" : "Not yet",
+      statusIcon: passed ? "✓" : "○",
+      ...(own !== undefined ? { score: { correct: own.correct, total: own.total } } : {}),
+    };
+  }
+  if (rowStatus === undefined) return {};
+  return {
+    statusLabel: rowStatus.statusLabel,
+    statusIcon: rowStatus.statusIcon,
+    ...(rowStatus.score !== undefined ? { score: rowStatus.score } : {}),
+  };
 }
 
 /**

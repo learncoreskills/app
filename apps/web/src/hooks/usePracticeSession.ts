@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 
-import { computeMasteryFraction, type MasteryFraction } from "@learncoreskills/mastery-engine";
+import { computeActivityScore, type ActivityScore } from "@learncoreskills/mastery-engine";
 
 import {
   advanceState,
@@ -16,7 +16,7 @@ import {
   composeMixedSession,
   type PracticeSessionSelection,
 } from "../domain/session/mixedSession.js";
-import type { NormalizedQuestion } from "../domain/session/exerciseRegistry.js";
+import { exercises, type NormalizedQuestion } from "../domain/session/exerciseRegistry.js";
 import { useMasterySignals } from "./useMasterySignals.js";
 
 const DEFAULT_FEEDBACK_DELAY_MS = 1200;
@@ -31,8 +31,12 @@ export interface UsePracticeSessionResult {
   correctAnswerDisplay: string;
   /** The current question's competency score (048-syllabus-progress-score US3), `undefined` when
    *  no attempts have been recorded yet. Recomputed after every submitAnswer/recordTimeout call. */
-  score: MasteryFraction | undefined;
+  score: ActivityScore | undefined;
   submitAnswer: (rawAnswer: number | string) => void;
+  /** True after a timeout, until the child confirms they are still here. */
+  awaitingPresence: boolean;
+  /** Child confirmed presence after a timeout: moves on to the next question. */
+  continueAfterTimeout: () => void;
 }
 
 /**
@@ -46,8 +50,11 @@ export function usePracticeSession({
   onComplete,
   feedbackDelayMs = DEFAULT_FEEDBACK_DELAY_MS,
   feedbackDelayFor,
+  lang = "en",
 }: {
   childId: string;
+  /** Language of the answer text shown in feedback; defaults to English. */
+  lang?: "en" | "fr";
   selections: PracticeSessionSelection[];
   onComplete: () => void;
   feedbackDelayMs?: number;
@@ -90,30 +97,30 @@ export function usePracticeSession({
     return () => clearInterval(interval);
   }, [state.feedback, state.questionStartedAt, timedOut, question]);
 
-  // Automatic timeout handling (contract rule 3): record the signal, show feedback, then advance.
+  // Timeout handling (contract rule 3): record the wrong-answer signal and show feedback, then
+  // wait for the child to confirm they are still here (continueAfterTimeout) before advancing —
+  // so an absent child doesn't burn through the whole session.
   useEffect(() => {
     if (!timedOut || state.feedback !== null || !question) return;
 
     const feedback = recordTimeout(childId, state, selections);
     setState((s) => ({ ...s, feedback }));
     setSignalVersion((v) => v + 1);
-
-    const timeout = setTimeout(() => {
-      setTimedOut(false);
-      setSecondsRemaining(30);
-      const { state: nextState } = advanceState(state);
-      if (nextState === undefined) {
-        onComplete();
-      } else {
-        setState(nextState);
-      }
-    }, feedbackDelay);
-
-    return () => clearTimeout(timeout);
     // Deliberately scoped to [timedOut, state.feedback]: this effect only needs to fire on the
-    // timeout transition, not on every state/selections/childId identity change (parity with
-    // today's PracticeSession.tsx timeout effect).
+    // timeout transition, not on every state/selections/childId identity change.
   }, [timedOut, state.feedback]);
+
+  function continueAfterTimeout() {
+    if (!timedOut) return;
+    setTimedOut(false);
+    setSecondsRemaining(30);
+    const { state: nextState } = advanceState(state);
+    if (nextState === undefined) {
+      onComplete();
+    } else {
+      setState(nextState);
+    }
+  }
 
   function handleSubmitAnswer(rawAnswer: number | string) {
     if (state.feedback !== null || !question) return;
@@ -142,14 +149,21 @@ export function usePracticeSession({
   const score = useMemo(() => {
     if (!question) return undefined;
     const exercise = resolveExerciseForQuestion(question.raw, selections);
-    return computeMasteryFraction(readMasterySignals(childId), exercise.competency);
+    // 054-per-activity-scores: the score shown is this activity's own, not the whole skill's.
+    const defaultKey = exercises.find((e) => e.competencies.some((c) => c.id === exercise.competency.id))?.key;
+    return computeActivityScore(readMasterySignals(childId), exercise.competency, exercise.key, {
+      isDefaultActivity: exercise.key === defaultKey,
+    });
   }, [question, selections, childId, signalVersion]);
 
   // The correct answer's display text — the raw value itself for an "equation" question, or the
   // matching option's label for a "choice" one (never a bare option id, hook contract).
+  const localizedPresentation = question
+    ? ((lang === "fr" ? question.presentationFr : undefined) ?? question.presentation)
+    : undefined;
   const correctAnswerDisplay = question
-    ? question.presentation.kind === "choice"
-      ? (question.presentation.options.find((o) => o.id === question.correctAnswer)?.label ??
+    ? localizedPresentation?.kind === "choice"
+      ? (localizedPresentation.options.find((o) => o.id === question.correctAnswer)?.label ??
         String(question.correctAnswer))
       : String(question.correctAnswer)
     : "";
@@ -164,5 +178,7 @@ export function usePracticeSession({
     correctAnswerDisplay,
     score,
     submitAnswer: handleSubmitAnswer,
+    awaitingPresence: timedOut,
+    continueAfterTimeout,
   };
 }

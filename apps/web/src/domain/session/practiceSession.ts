@@ -70,7 +70,13 @@ function advanceState(state: PracticeSessionState): PracticeSessionAdvance {
  * comes from the exercise's primary competency, since `MasterySignal` itself only carries
  * `competencyId` (data-model.md "Design note: subjectId is denormalized onto stored records").
  */
-function persistSignal(childId: string, subjectId: string, signal: MasterySignal): void {
+function persistSignal(
+  childId: string,
+  subjectId: string,
+  activityKey: string,
+  rawSignal: MasterySignal,
+): void {
+  const signal: MasterySignal = { ...rawSignal, activityKey };
   appendMasterySignal(childId, signal);
   recordAnswer({
     childId,
@@ -83,6 +89,7 @@ function persistSignal(childId: string, subjectId: string, signal: MasterySignal
     correct: signal.correct,
     timestamp: signal.timestamp,
     timeTakenMs: signal.timeMs,
+    activityKey,
   }).catch(() => {
     // Storage unavailable/quota exceeded (FR-015) — the practice loop must never block or crash
     // on a progress-store write failure; isStorageAvailable() is the app's own signal to the user.
@@ -110,6 +117,7 @@ export function submitAnswer(
   persistSignal(
     childId,
     exercise.competency.subjectId,
+    exercise.key,
     exercise.createMasterySignal(
       question.raw,
       correct,
@@ -138,6 +146,7 @@ export function recordTimeout(
   persistSignal(
     childId,
     exercise.competency.subjectId,
+    exercise.key,
     // No answer was submitted before the timeout — "" distinguishes this from any real answer
     // value (numeric or option-id) in submittedAnswer.
     exercise.createMasterySignal(question.raw, false, QUESTION_TIMEOUT_MS, Date.now(), "", "timeout"),

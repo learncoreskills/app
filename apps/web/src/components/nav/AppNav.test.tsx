@@ -72,7 +72,7 @@ describe("AppNav current-page indicator", () => {
   it("extends the trail with 'Grade | Topic | Skill | Activity | <name>' for a skill's activity page", () => {
     renderAt("/mathematics/p/geometry/baseline-shapes/activities/baseline-shape-recognition");
     expect(getBreadcrumb().textContent).toBe(
-      "Home | Mathematics | Pre-school baseline | Geometry | Places an object as told: in, on, under, next to, behind, in front of. | Activity | Shape Recognition",
+      "Home | Mathematics | Pre-school baseline | Geometry | Place objects with position words | Activity | Shape Recognition",
     );
   });
 
@@ -89,7 +89,7 @@ describe("AppNav current-page indicator", () => {
   it("ends the trail at the skill's own name for a skill page", () => {
     renderAt("/mathematics/p/geometry/baseline-shapes");
     expect(getBreadcrumb().textContent).toBe(
-      "Home | Mathematics | Pre-school baseline | Geometry | Places an object as told: in, on, under, next to, behind, in front of.",
+      "Home | Mathematics | Pre-school baseline | Geometry | Place objects with position words",
     );
   });
 
@@ -104,7 +104,7 @@ describe("AppNav current-page indicator", () => {
     renderAt("/mathematics/p/geometry/baseline-shapes/activities/baseline-shape-recognition");
     expect(screen.getByRole("link", { name: "Pre-school baseline" })).toHaveAttribute("href", "/en/mathematics/p");
     expect(screen.getByRole("link", { name: "Geometry" })).toHaveAttribute("href", "/en/mathematics/p/geometry");
-    expect(screen.getByRole("link", { name: /Places an object/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Place objects with position words/ })).toHaveAttribute(
       "href",
       "/en/mathematics/p/geometry/baseline-shapes",
     );

@@ -14,6 +14,8 @@ export interface AnsweredQuestionEntry {
   timestamp: number;
   /** Milliseconds elapsed between the question becoming visible and its answer/timeout. */
   timeTakenMs?: number;
+  /** The activity (`ExerciseDefinition.key`) answered in (054-per-activity-scores); absent on older entries. */
+  activityKey?: string;
 }
 
 /** One calendar month's score for a child+subject (data-model.md "monthlyScores", FR-004-FR-006). */

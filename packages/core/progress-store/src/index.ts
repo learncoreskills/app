@@ -21,6 +21,7 @@ export interface RecordAnswerInput {
   correct: boolean;
   timestamp: number;
   timeTakenMs?: number;
+  activityKey?: string;
 }
 
 /**
@@ -43,6 +44,7 @@ export async function recordAnswer(input: RecordAnswerInput): Promise<void> {
     correct: input.correct,
     timestamp: input.timestamp,
     ...(input.timeTakenMs !== undefined ? { timeTakenMs: input.timeTakenMs } : {}),
+    ...(input.activityKey !== undefined ? { activityKey: input.activityKey } : {}),
   };
 
   const db = await openDatabase();

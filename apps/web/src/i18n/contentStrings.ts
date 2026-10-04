@@ -1,5 +1,7 @@
 import type { Language } from "@learncoreskills/preferences";
 
+import { preschoolLabelsFr } from "./preschoolLabels.fr.js";
+
 /**
  * someimprovements.md #13: curriculum *content* translations (competency/area/domain/exercise
  * display names, and the 20-domain skills-framework reference bullets) — separate from
@@ -258,6 +260,9 @@ const fr: ContentTable = {
   "skillsFramework.tier.G3": "Niveau 3",
   "skillsFramework.tier.G4": "Niveau 4",
   "skillsFramework.tier.G5": "Niveau 5",
+
+  // --- Pre-school activity names ---
+  ...preschoolLabelsFr,
 };
 
 const tables: Record<Language, ContentTable> = { en, fr };

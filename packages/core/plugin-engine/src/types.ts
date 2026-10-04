@@ -214,6 +214,9 @@ export interface MasterySignal {
   correctAnswer: number | string;
   /** The value the child actually submitted (032-indexeddb-persistence). */
   submittedAnswer: number | string;
+  /** The activity (`ExerciseDefinition.key`) the question was answered in (054-per-activity-scores).
+   *  Absent on answers recorded before that feature — those count for the competency's default activity. */
+  activityKey?: string;
 }
 
 /**
@@ -237,6 +240,7 @@ export interface Plugin<TQuestion extends Question = Question, TAnswer = unknown
   /** Optional — feeds the printable-worksheets feature. A plugin without it just doesn't support it. */
   toPrintable?(question: TQuestion): PrintableQuestion;
   /** Optional — feeds apps/web's generic question-normalization step (026). A plugin without it
-   *  simply lacks the capability, mirroring `toPrintable`. */
-  toPresentation?(question: TQuestion): QuestionPresentationResult;
+   *  simply lacks the capability, mirroring `toPrintable`. `lang` defaults to English; a plugin
+   *  without French content may ignore it. */
+  toPresentation?(question: TQuestion, lang?: "en" | "fr"): QuestionPresentationResult;
 }
