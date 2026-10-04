@@ -8,10 +8,15 @@ export interface RadarChartAxis {
   /** 0-100, or null when state is not "tracked". */
   target: number | null;
   state: "tracked" | "not-applicable-at-grade" | "not-tracked-yet";
+  /** Percentages used only for the accessible text, when the plotted scale isn't a percentage. */
+  textCurrent?: number | null;
+  textTarget?: number | null;
 }
 
 export interface RadarChartProps {
   axes: RadarChartAxis[];
+  /** Optional labelled concentric circles (e.g. grade levels); `percent` is 0-100 of the radius. */
+  rings?: { label: string; percent: number }[];
 }
 
 const SIZE = 460;
@@ -55,14 +60,14 @@ function anchorFor(angle: number): "start" | "middle" | "end" {
  * exposed as plain text, visually hidden but present in the DOM, so the chart's information isn't
  * locked inside the SVG shapes alone.
  */
-export function RadarChart({ axes }: RadarChartProps) {
+export function RadarChart({ axes, rings = [] }: RadarChartProps) {
   const { t } = useTranslation();
   const axisDescription = (axis: RadarChartAxis): string =>
     t("radarChart.axisDescription", {
       label: axis.label,
       state: axis.state,
-      current: Math.round(axis.current ?? 0),
-      target: axis.target,
+      current: Math.round((axis.textCurrent !== undefined ? axis.textCurrent : axis.current) ?? 0),
+      target: axis.textTarget !== undefined ? axis.textTarget : axis.target,
     });
 
   if (axes.length < 3) {
@@ -102,6 +107,17 @@ export function RadarChart({ axes }: RadarChartProps) {
         role="img"
         aria-label={t("radarChart.ariaLabel")}
       >
+        {rings.map((ring) => {
+          const r = (ring.percent / 100) * RADIUS;
+          return (
+            <g key={ring.label}>
+              <circle cx={CENTER} cy={CENTER} r={r} fill="none" className="radar-chart-ring" strokeWidth={1} />
+              <text x={CENTER + 3} y={CENTER - r - 2} fontSize={9} className="radar-chart-ring-label">
+                {ring.label}
+              </text>
+            </g>
+          );
+        })}
         {axes.map((axis, index) => {
           const angle = angleFor(index, axes.length);
           const spokeEnd = pointAt(angle, RADIUS);

@@ -277,6 +277,14 @@
   stroke-dasharray: 3, 3;
 }
 
+.radar-chart-ring {
+  stroke: var(--docs-color-border);
+}
+
+.radar-chart-ring-label {
+  fill: var(--docs-color-text-muted);
+}
+
 .radar-chart-label {
   fill: var(--docs-color-text);
 }

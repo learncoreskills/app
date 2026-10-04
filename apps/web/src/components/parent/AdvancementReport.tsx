@@ -7,6 +7,7 @@ import { useMasterySignals } from "../../hooks/useMasterySignals.js";
 import { useSubjectLoadState } from "../../hooks/useSubjectLoadState.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import { computeMathematicsAreaProgress } from "../../radar/mathematicsRadar.js";
+import { deriveReportTree } from "../../report/reportTree.js";
 import { deriveSkillTableRows } from "../../report/skillTable.js";
 import { BirthYearInput } from "../BirthYearInput.js";
 import { MathematicsRadar } from "./MathematicsRadar.js";
@@ -58,6 +59,10 @@ export function AdvancementReport({ childId }: AdvancementReportProps) {
     () => deriveSkillTableRows(allCompetencies, allMastery ?? [], lang),
     [allMastery, lang, mathModule],
   );
+  const reportTree = useMemo(
+    () => deriveReportTree(readMasterySignals(childId), allCompetencies, currentGrade, lang),
+    [childId, currentGrade, lang, allMastery, mathModule],
+  );
   // One web per tracked subject (046 US2). Mathematics is the only tracked subject today; each
   // entry brings its own heading, so a further subject module just adds an entry here.
   const subjectWebs = [
@@ -81,7 +86,7 @@ export function AdvancementReport({ childId }: AdvancementReportProps) {
         </section>
       ))}
       <WholeChildRadar mathematicsAreaProgress={mathematicsAreaProgress} />
-      <ProgressReport mathematicsAreaProgress={mathematicsAreaProgress} grade={currentGrade} />
+      <ProgressReport mathematicsAreaProgress={mathematicsAreaProgress} grade={currentGrade} tree={reportTree} />
       {skillTableRows.length > 0 && <SkillMasteryTable rows={skillTableRows} />}
     </div>
   );

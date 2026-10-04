@@ -5,10 +5,14 @@ import { resolveContent } from "../../i18n/contentStrings.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import type { MathematicsAreaProgress } from "../../radar/mathematicsRadar.js";
 import { deriveProgressSummary, type AreaRef } from "../../radar/progressSummary.js";
+import type { ReportTree } from "../../report/reportTree.js";
+import { ReportTreeView } from "./ReportTreeView.js";
 
 export interface ProgressReportProps {
   mathematicsAreaProgress: MathematicsAreaProgress[];
   grade: SchoolGrade | null;
+  /** Subject → topic → skill → activity drill-down shown under the overall score, when given. */
+  tree?: ReportTree;
   /** Injectable for deterministic tests; defaults to today. */
   today?: Date;
 }
@@ -18,7 +22,7 @@ export interface ProgressReportProps {
  * subject (today: mathematics), derived from the same area progress as the radars. Nothing is
  * stored, and with no practice it says so rather than inventing results.
  */
-export function ProgressReport({ mathematicsAreaProgress, grade, today }: ProgressReportProps) {
+export function ProgressReport({ mathematicsAreaProgress, grade, tree, today }: ProgressReportProps) {
   const { t, lang } = useTranslation();
   const summary = useMemo(
     () => deriveProgressSummary(mathematicsAreaProgress, grade),
@@ -51,6 +55,9 @@ export function ProgressReport({ mathematicsAreaProgress, grade, today }: Progre
       ) : (
         <>
           <p>{t("progressReport.overall", { percent: Math.round(summary.overallPercentage) })}</p>
+          {tree !== undefined && tree.topics.length > 0 && (
+            <ReportTreeView subjectLabel={t("mathematicsRadar.heading")} tree={tree} />
+          )}
           <h5>{t("progressReport.strengthsHeading")}</h5>
           {list(summary.strengths)}
           <h5>{t("progressReport.workOnHeading")}</h5>

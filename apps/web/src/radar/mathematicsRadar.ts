@@ -1,5 +1,5 @@
 import type { Competency } from "@learncoreskills/competency-model";
-import { computeCompetencyMastery } from "@learncoreskills/mastery-engine";
+import { computeCompetencyMastery, MASTERY_THRESHOLD } from "@learncoreskills/mastery-engine";
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 import type { SchoolGrade } from "@learncoreskills/profiles";
 
@@ -15,6 +15,34 @@ export interface MathematicsAreaProgress {
   /** 100 — full mastery of the current grade's expected competencies (012 spec FR-004) — or null
    *  when the child's grade is unknown, so no expected shape can be drawn (046 FR-008). */
   targetPercentage: 100 | null;
+  /** Position on the grade-ring scale 0..6 (rings P, G1..G5): the number of leading grades fully
+   *  mastered, plus the fractional mastery of the next grade. 6 = every grade-5 skill done. */
+  levelPosition?: number | null;
+  /** Ring of the child's current grade (P=1 … G5=6), or null when the grade is unknown. */
+  targetLevelPosition?: number | null;
+}
+
+/** Grade rings of the spider web, innermost to outermost. */
+export const GRADE_LEVELS: SchoolGrade[] = ["P", 1, 2, 3, 4, 5];
+
+function computeLevelPosition(
+  areaCompetencies: Competency[],
+  masterySignals: MasterySignal[],
+): number {
+  let position = 0;
+  for (const grade of GRADE_LEVELS) {
+    const atGrade = areaCompetencies.filter((c) => c.targetGrade === grade);
+    if (atGrade.length === 0) {
+      position += 1; // nothing to learn at this grade in this topic — the ring is passed
+      continue;
+    }
+    const average =
+      atGrade.reduce((sum, c) => sum + computeCompetencyMastery(masterySignals, c).percentage, 0) /
+      atGrade.length;
+    if (average < MASTERY_THRESHOLD) return position + average / MASTERY_THRESHOLD;
+    position += 1;
+  }
+  return position;
 }
 
 /**
@@ -40,6 +68,8 @@ export function computeMathematicsAreaProgress(
       status: "tracked",
       currentPercentage: 0,
       targetPercentage: null,
+      levelPosition: 0,
+      targetLevelPosition: null,
     }));
   }
 
@@ -71,6 +101,11 @@ export function computeMathematicsAreaProgress(
       status: "tracked",
       currentPercentage: average,
       targetPercentage: 100,
+      levelPosition: computeLevelPosition(
+        competencies.filter((c) => getMathematicsAreaForCompetency(c) === area.areaKey),
+        masterySignals,
+      ),
+      targetLevelPosition: GRADE_LEVELS.indexOf(currentGrade) + 1,
     };
   });
 }

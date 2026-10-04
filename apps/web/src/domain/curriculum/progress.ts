@@ -12,7 +12,7 @@ export interface ProgressCounts {
 
 export const EMPTY_PROGRESS: ProgressCounts = { passed: 0, notYet: 0, total: 0, scoreSum: 0 };
 
-function rowPercentage(row: SyllabusRow): number {
+export function rowPercentage(row: SyllabusRow): number {
   const { score } = row;
   if (score === undefined) return 0;
   return score.percentage ?? (score.total === 0 ? 0 : (score.correct / score.total) * 100);

@@ -359,6 +359,9 @@ export type PlainStringKey =
   | "progressReport.strengthsHeading"
   | "progressReport.workOnHeading"
   | "progressReport.noneYet"
+  | "progressReport.expandAll"
+  | "progressReport.collapseAll"
+  | "progressReport.notPlayed"
   // docs/DocsIndex
   | "docsIndex.categorySpec"
   | "docsIndex.categoryProduct"
@@ -763,6 +766,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "progressReport.strengthsHeading": "Doing well",
     "progressReport.workOnHeading": "Needs more practice",
     "progressReport.noneYet": "Nothing to report here yet.",
+    "progressReport.expandAll": "Expand all",
+    "progressReport.collapseAll": "Collapse all",
+    "progressReport.notPlayed": "not played yet",
 
     "docsIndex.categorySpec": "Specifications",
     "docsIndex.categoryProduct": "Product",
@@ -1170,6 +1176,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "progressReport.strengthsHeading": "Points forts",
     "progressReport.workOnHeading": "À pratiquer davantage",
     "progressReport.noneYet": "Rien à signaler pour le moment.",
+    "progressReport.expandAll": "Tout déplier",
+    "progressReport.collapseAll": "Tout replier",
+    "progressReport.notPlayed": "pas encore joué",
 
     "docsIndex.categorySpec": "Spécifications",
     "docsIndex.categoryProduct": "Produit",

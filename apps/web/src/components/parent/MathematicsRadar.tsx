@@ -1,6 +1,6 @@
 import { resolveContent } from "../../i18n/contentStrings.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
-import type { MathematicsAreaProgress } from "../../radar/mathematicsRadar.js";
+import { GRADE_LEVELS, type MathematicsAreaProgress } from "../../radar/mathematicsRadar.js";
 import { RadarChart, type RadarChartAxis } from "./RadarChart.js";
 
 export interface MathematicsRadarProps {
@@ -16,18 +16,36 @@ export interface MathematicsRadarProps {
  */
 export function MathematicsRadar({ progress }: MathematicsRadarProps) {
   const { t, lang } = useTranslation();
-  const axes: RadarChartAxis[] = progress.map((area) => ({
-    key: area.areaKey,
-    label: resolveContent(area.nameKey, lang, area.label),
-    current: area.currentPercentage,
-    target: area.status === "tracked" ? area.targetPercentage : null,
-    state: area.status,
+  const scale = GRADE_LEVELS.length;
+  const toPercent = (position: number): number => (position / scale) * 100;
+  const axes: RadarChartAxis[] = progress.map((area) => {
+    const hasLevels = area.levelPosition != null;
+    return {
+      key: area.areaKey,
+      label: resolveContent(area.nameKey, lang, area.label),
+      current: hasLevels ? toPercent(area.levelPosition!) : area.currentPercentage,
+      target:
+        area.status !== "tracked"
+          ? null
+          : hasLevels
+            ? area.targetLevelPosition != null
+              ? toPercent(area.targetLevelPosition)
+              : null
+            : area.targetPercentage,
+      state: area.status,
+      textCurrent: area.currentPercentage,
+      textTarget: area.status === "tracked" ? area.targetPercentage : null,
+    };
+  });
+  const rings = GRADE_LEVELS.map((grade, i) => ({
+    label: grade === "P" ? "P" : `G${grade}`,
+    percent: toPercent(i + 1),
   }));
 
   return (
     <div>
       <h3>{t("mathematicsRadar.heading")}</h3>
-      <RadarChart axes={axes} />
+      <RadarChart axes={axes} rings={rings} />
     </div>
   );
 }
