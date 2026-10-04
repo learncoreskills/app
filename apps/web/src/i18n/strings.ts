@@ -29,6 +29,9 @@ export interface ParamsByKey {
   "progressStats.passed": { count: number };
   "progressStats.notYet": { count: number };
   "syllabusView.scoreFraction": { correct: number; total: number };
+  "syllabusView.scorePercent": { percent: number };
+  "syllabusView.scoreInfoAriaLabel": { label: string };
+  "syllabusView.scoreInfoRow": { label: string; weight: number; score: string };
   "syllabusView.openPageAriaLabel": { label: string };
   "syllabusView.openActivityPageAriaLabel": { label: string };
   "appNav.languageAriaLabel": { languageLabel: string };
@@ -294,6 +297,9 @@ export type PlainStringKey =
   | "syllabusView.nextGrade"
   | "syllabusView.emptyState"
   | "syllabusView.comingSoon"
+  | "syllabusView.scoreInfoTitle"
+  | "syllabusView.scoreInfoIntro"
+  | "syllabusView.scoreInfoNotStarted"
   | "syllabusView.random"
   // TopicMasteryTags
   | "topicMasteryTags.notEnoughAttempts"
@@ -669,6 +675,12 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "syllabusView.random": "Random",
     "syllabusView.passedTotal": ({ passed, total }) => `${passed} of ${total} passed`,
     "syllabusView.scoreFraction": ({ correct, total }) => `${correct}/${total}`,
+    "syllabusView.scorePercent": ({ percent }) => `${percent}%`,
+    "syllabusView.scoreInfoAriaLabel": ({ label }) => `How the score for "${label}" is calculated`,
+    "syllabusView.scoreInfoTitle": "How this score is calculated",
+    "syllabusView.scoreInfoIntro": "Progress is the average of the activities below, each counted by its weight. An activity not started yet counts as 0%.",
+    "syllabusView.scoreInfoRow": ({ label, weight, score }) => `${label}: weight ${weight}, ${score}`,
+    "syllabusView.scoreInfoNotStarted": "not started",
     "syllabusView.openPageAriaLabel": ({ label }) => `Open the "${label}" page`,
     "syllabusView.openActivityPageAriaLabel": ({ label }) => `Open the "${label}" activity's page`,
 
@@ -1069,6 +1081,12 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "syllabusView.random": "Aléatoire",
     "syllabusView.passedTotal": ({ passed, total }) => `${passed} sur ${total} réussies`,
     "syllabusView.scoreFraction": ({ correct, total }) => `${correct}/${total}`,
+    "syllabusView.scorePercent": ({ percent }) => `${percent} %`,
+    "syllabusView.scoreInfoAriaLabel": ({ label }) => `Comment le score de « ${label} » est calculé`,
+    "syllabusView.scoreInfoTitle": "Comment ce score est calculé",
+    "syllabusView.scoreInfoIntro": "La progression est la moyenne des activités ci-dessous, chacune comptée selon son poids. Une activité pas encore commencée compte pour 0 %.",
+    "syllabusView.scoreInfoRow": ({ label, weight, score }) => `${label} : poids ${weight}, ${score}`,
+    "syllabusView.scoreInfoNotStarted": "pas commencée",
     "syllabusView.openPageAriaLabel": ({ label }) => `Ouvrir la page « ${label} »`,
     "syllabusView.openActivityPageAriaLabel": ({ label }) => `Ouvrir la page de l'activité « ${label} »`,
 

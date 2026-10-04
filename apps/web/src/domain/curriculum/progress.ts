@@ -6,18 +6,32 @@ export interface ProgressCounts {
   passed: number;
   notYet: number;
   total: number;
+  /** Sum of each row's skill percentage (0–100; an unscored row counts 0), so progress % = scoreSum / total. */
+  scoreSum: number;
 }
 
-export const EMPTY_PROGRESS: ProgressCounts = { passed: 0, notYet: 0, total: 0 };
+export const EMPTY_PROGRESS: ProgressCounts = { passed: 0, notYet: 0, total: 0, scoreSum: 0 };
+
+function rowPercentage(row: SyllabusRow): number {
+  const { score } = row;
+  if (score === undefined) return 0;
+  return score.percentage ?? (score.total === 0 ? 0 : (score.correct / score.total) * 100);
+}
+
+/** Average skill percentage (0–100) over all rows counted in `counts`. */
+export function progressPercent(counts: ProgressCounts): number {
+  return counts.total === 0 ? 0 : Math.round(counts.scoreSum / counts.total);
+}
 
 export function summarizeRows(rows: SyllabusRow[]): ProgressCounts {
   return {
     passed: rows.filter((row) => row.statusLabel === "Passed").length,
     notYet: rows.filter((row) => row.statusLabel === "Not yet").length,
     total: rows.length,
+    scoreSum: rows.reduce((sum, row) => sum + rowPercentage(row), 0),
   };
 }
 
 export function addProgress(a: ProgressCounts, b: ProgressCounts): ProgressCounts {
-  return { passed: a.passed + b.passed, notYet: a.notYet + b.notYet, total: a.total + b.total };
+  return { passed: a.passed + b.passed, notYet: a.notYet + b.notYet, total: a.total + b.total, scoreSum: a.scoreSum + b.scoreSum };
 }

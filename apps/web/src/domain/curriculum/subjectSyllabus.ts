@@ -127,7 +127,9 @@ export interface SyllabusRowActivity {
    *  tracked-vs-reference split). */
   statusLabel?: SyllabusRow["statusLabel"];
   statusIcon?: SyllabusRow["statusIcon"];
-  score?: { correct: number; total: number };
+  score?: { correct: number; total: number; percentage?: number };
+  /** Relative weight among the row's activities in the skill score (054); default 1. */
+  weight?: number;
 }
 
 export interface SyllabusRow {
@@ -248,6 +250,7 @@ export function activitiesForRow(
         icon: exercise.icon,
         label: resolveContent(key, lang, englishLabel),
         onSelect: () => onSelect(exercise),
+        weight: activityWeight(exercise),
         ...ownStatus(exercise.key, rowStatus, scoring, exercise.key === defaultKey),
       };
     });
@@ -280,7 +283,7 @@ function ownStatus(
     return {
       statusLabel: passed ? "Passed" : "Not yet",
       statusIcon: passed ? "✓" : "○",
-      ...(own !== undefined ? { score: { correct: own.correct, total: own.total } } : {}),
+      ...(own !== undefined ? { score: { correct: own.correct, total: own.total, percentage: own.percentage } } : {}),
     };
   }
   if (rowStatus === undefined) return {};

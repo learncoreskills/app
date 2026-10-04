@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
@@ -131,9 +131,33 @@ describe("SyllabusView", () => {
     expect(screen.getByText("Reference")).toBeInTheDocument();
   });
 
-  it("renders the score fraction next to a row's status when score is present (048-syllabus-progress-score)", () => {
-    renderView({ rows: [row({ score: { correct: 7, total: 10 } })] });
-    expect(screen.getByText("7/10")).toBeInTheDocument();
+  it("renders the skill score as a percentage next to a row's status (054)", () => {
+    renderView({ rows: [row({ score: { correct: 7, total: 10, percentage: 35 } })] });
+    expect(screen.getByText("35%")).toBeInTheDocument();
+  });
+
+  it("explains the weighted score in an info popover, counting unplayed activities as 0% (054)", () => {
+    const activity = (key: string, label: string, weight: number, percentage?: number) => ({
+      key,
+      icon: "🔢",
+      label,
+      weight,
+      onSelect: () => {},
+      ...(percentage !== undefined ? { score: { correct: 9, total: 10, percentage } } : {}),
+    });
+    renderView({
+      rows: [
+        row({
+          score: { correct: 9, total: 10, percentage: 30 },
+          activities: [activity("a", "1 to 5", 1, 90), activity("b", "1 to 10", 2)],
+        }),
+      ],
+    });
+    expect(screen.queryByRole("note")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /How the score for/ }));
+    const note = screen.getByRole("note");
+    expect(note).toHaveTextContent("1 to 5: weight 1, 90%");
+    expect(note).toHaveTextContent("1 to 10: weight 2, not started");
   });
 
   it("renders no score fraction when a row's score is undefined (048-syllabus-progress-score)", () => {
@@ -237,8 +261,8 @@ describe("SyllabusView", () => {
     });
 
     it("renders the score fraction in French too, using the same digits-only format (048-syllabus-progress-score)", () => {
-      renderView({ rows: [row({ score: { correct: 7, total: 10 } })] }, "fr");
-      expect(screen.getByText("7/10")).toBeInTheDocument();
+      renderView({ rows: [row({ score: { correct: 7, total: 10, percentage: 70 } })] }, "fr");
+      expect(screen.getByText("70 %")).toBeInTheDocument();
     });
   });
 });

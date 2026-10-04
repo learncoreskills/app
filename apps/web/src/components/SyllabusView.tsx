@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 
 import type { Language } from "@learncoreskills/preferences";
@@ -146,10 +146,13 @@ export function SyllabusView({
                 </span>
                 {row.score !== undefined && (
                   <span className="syllabus-entry-score">
-                    {t("syllabusView.scoreFraction", {
-                      correct: row.score.correct,
-                      total: row.score.total,
+                    {t("syllabusView.scorePercent", {
+                      percent: Math.round(
+                        row.score.percentage ??
+                          (row.score.total === 0 ? 0 : (row.score.correct / row.score.total) * 100),
+                      ),
                     })}
+                    <SkillScoreInfo row={row} />
                   </span>
                 )}
               </div>
@@ -194,5 +197,46 @@ export function SyllabusView({
         </ul>
       )}
     </div>
+  );
+}
+
+/** Small ⓘ popover explaining that a skill's score is the weighted average of its activities (054). */
+function SkillScoreInfo({ row }: { row: SyllabusRow }) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const label = row.title ?? row.label;
+  return (
+    <span className="skill-score-info">
+      <button
+        type="button"
+        className="skill-score-info-button"
+        aria-expanded={open}
+        aria-label={t("syllabusView.scoreInfoAriaLabel", { label })}
+        onClick={() => setOpen((v) => !v)}
+        onBlur={() => setOpen(false)}
+      >
+        ⓘ
+      </button>
+      {open && (
+        <span role="note" className="skill-score-info-popover">
+          <strong>{t("syllabusView.scoreInfoTitle")}</strong>
+          <span>{t("syllabusView.scoreInfoIntro")}</span>
+          <ul>
+            {row.activities.map((a) => (
+              <li key={a.key}>
+                {t("syllabusView.scoreInfoRow", {
+                  label: a.label,
+                  weight: a.weight ?? 1,
+                  score:
+                    a.score?.percentage !== undefined
+                      ? t("syllabusView.scorePercent", { percent: Math.round(a.score.percentage) })
+                      : t("syllabusView.scoreInfoNotStarted"),
+                })}
+              </li>
+            ))}
+          </ul>
+        </span>
+      )}
+    </span>
   );
 }
