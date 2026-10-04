@@ -807,6 +807,15 @@ body {
    unaffected by the link sitting on top of it. */
 .activity-standalone-tile {
   position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The button fills the space left over after the status line, instead of `height: 100%` pushing
+   the status out of the tile and over the next grid row. */
+.activity-standalone-tile > .activity-standalone-button {
+  flex: 1;
+  height: auto;
 }
 
 /* 048-syllabus-progress-score (US2): same status+score readout as .syllabus-entry-status/-score,
