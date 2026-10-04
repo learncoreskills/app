@@ -82,6 +82,22 @@ describe("SyllabusView", () => {
     expect(onSelect).toHaveBeenCalledTimes(1);
   });
 
+  it("shows each activity's own score on its chip and none when unplayed (054)", () => {
+    renderView({
+      rows: [
+        row({
+          activities: [
+            { key: "a", icon: "➕", label: "Addition", onSelect: vi.fn(), score: { correct: 7, total: 10 } },
+            { key: "b", icon: "➖", label: "Subtraction", onSelect: vi.fn() },
+          ],
+        }),
+      ],
+    });
+
+    expect(screen.getByRole("button", { name: /Addition/ })).toHaveTextContent("7/10");
+    expect(screen.getByRole("button", { name: /Subtraction/ })).not.toHaveTextContent("/");
+  });
+
   it("shows a Random chip and calls onRandomSelect when a row allows random and has multiple activities", async () => {
     const onRandomSelect = vi.fn();
     const user = userEvent.setup();

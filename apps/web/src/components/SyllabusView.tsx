@@ -13,7 +13,10 @@ import { urlSlugForRow, type SyllabusRow } from "../domain/curriculum/subjectSyl
  *  "Passed"/"Not yet"/"Reference" (a discriminant used elsewhere for its `statusIcon`/CSS-class
  *  logic, e.g. `row.statusLabel === "Passed"` below) — translated only for display here, via the
  *  `syllabusView.status.*` content keys. */
-export function statusText(statusLabel: SyllabusRow["statusLabel"], lang: ReturnType<typeof useTranslation>["lang"]): string {
+export function statusText(
+  statusLabel: SyllabusRow["statusLabel"],
+  lang: ReturnType<typeof useTranslation>["lang"],
+): string {
   const key =
     statusLabel === "Passed"
       ? "syllabusView.status.passed"
@@ -59,7 +62,17 @@ export interface SyllabusViewProps {
  * this view's own header now live once in SubjectPracticePage, above both tabs, since grade
  * selection now drives Activity too — this view keeps only the passedTotal subtitle.
  */
-export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRowId, lang, subjectId, grade, toolbar, filtered }: SyllabusViewProps) {
+export function SyllabusView({
+  rows,
+  passedTotal,
+  onRandomSelect,
+  highlightedRowId,
+  lang,
+  subjectId,
+  grade,
+  toolbar,
+  filtered,
+}: SyllabusViewProps) {
   const { t } = useTranslation();
 
   // someimprovements.md (#8): a /subjects/:id/:slug.html deep link should actually bring the
@@ -80,12 +93,17 @@ export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRow
       {passedTotal !== undefined && (
         <div className="syllabus-view-header">
           <span className="syllabus-view-subtitle">
-            {t("syllabusView.passedTotal", { passed: passedTotal.passed, total: passedTotal.total })}
+            {t("syllabusView.passedTotal", {
+              passed: passedTotal.passed,
+              total: passedTotal.total,
+            })}
           </span>
           <span className="syllabus-progress" aria-hidden="true">
             <span
               className="syllabus-progress-fill"
-              style={{ width: `${passedTotal.total === 0 ? 0 : (passedTotal.passed / passedTotal.total) * 100}%` }}
+              style={{
+                width: `${passedTotal.total === 0 ? 0 : (passedTotal.passed / passedTotal.total) * 100}%`,
+              }}
             />
           </span>
         </div>
@@ -115,7 +133,9 @@ export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRow
                 <Link
                   to={`/${lang}${subjectSkillPath(subjectId, grade, row.topic, urlSlugForRow(row))}`}
                   className="syllabus-entry-label syllabus-entry-label-link"
-                  aria-label={t("syllabusView.openPageAriaLabel", { label: row.title ?? row.label })}
+                  aria-label={t("syllabusView.openPageAriaLabel", {
+                    label: row.title ?? row.label,
+                  })}
                 >
                   {row.title ?? row.label}
                 </Link>
@@ -126,7 +146,10 @@ export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRow
                 </span>
                 {row.score !== undefined && (
                   <span className="syllabus-entry-score">
-                    {t("syllabusView.scoreFraction", { correct: row.score.correct, total: row.score.total })}
+                    {t("syllabusView.scoreFraction", {
+                      correct: row.score.correct,
+                      total: row.score.total,
+                    })}
                   </span>
                 )}
               </div>
@@ -144,6 +167,14 @@ export function SyllabusView({ rows, passedTotal, onRandomSelect, highlightedRow
                         onClick={activity.onSelect}
                       >
                         <span aria-hidden="true">{activity.icon}</span> {activity.label}
+                        {activity.score !== undefined && (
+                          <span className="syllabus-activity-score">
+                            {t("syllabusView.scoreFraction", {
+                              correct: activity.score.correct,
+                              total: activity.score.total,
+                            })}
+                          </span>
+                        )}
                       </button>
                     ))}
                     {row.allowRandom && (
