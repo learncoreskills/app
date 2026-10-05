@@ -26,8 +26,9 @@ import {
   type SyllabusRow,
 } from "../domain/curriculum/subjectSyllabus.js";
 import { summarizeRows } from "../domain/curriculum/progress.js";
-import { subjectActivityPath, subjectSectionPath, usesTopicNestedUrls } from "../domain/curriculum/subjectPaths.js";
+import { legacyMathematicsRedirect, subjectActivityPath, subjectSectionPath, usesTopicNestedUrls } from "../domain/curriculum/subjectPaths.js";
 import { buildMathematicsSyllabusGrade } from "../domain/curriculum/syllabus.js";
+import { syllabusLevelIntro } from "../domain/curriculum/syllabusSkills.js";
 import { isMathTopicId, mathTopicIdsForTier, mathTopicDescription, mathTopicLabel } from "../domain/curriculum/topics.js";
 import { AdSquareCard } from "./AdSquareCard.js";
 import { BuildInfo } from "./BuildInfo.js";
@@ -37,7 +38,7 @@ import { TopicIllustration } from "./TopicIllustration.js";
 import { ListToolbar, type StatusFilter } from "./ListToolbar.js";
 import { statusText, SyllabusView } from "./SyllabusView.js";
 
-type Grade = "P" | 1 | 2 | 3 | 4 | 5;
+type Grade = "P" | 1 | 2 | 3 | 4 | 5 | 6;
 
 type Tab = "syllabus" | "activity";
 
@@ -54,7 +55,7 @@ type Screen =
       returnParamsKey: string;
     };
 
-const GRADE_ORDER: Grade[] = ["P", 1, 2, 3, 4, 5];
+const GRADE_ORDER: Grade[] = ["P", 1, 2, 3, 4, 5, 6];
 
 /** Every grade with at least one item for this subject, in browsing order — for Mathematics,
  *  every tier with at least one skillsFrameworkSkillsByDomain entry, same as every other subject
@@ -295,6 +296,13 @@ export function SubjectPracticePage() {
   // Mathematics's old shapes (`…/syllabus/<slug>.html`, `…/activity`, `…/activity/<slug>.html`) no longer
   // exist — skills and activities moved under their topic — and are deliberately not redirected.
   // Non-Mathematics subjects have no topic/skill levels.
+  // 057 T023: pre-migration Mathematics URLs (tier `p`, the old 14 topics and row slugs) land on
+  // their new syllabus page.
+  const legacyRest = isMathRoute ? /^\/[a-z]{2}\/mathematics\/(.+)$/.exec(location.pathname)?.[1] : undefined;
+  const legacyTarget = legacyRest !== undefined ? legacyMathematicsRedirect(legacyRest) : undefined;
+  if (legacyTarget !== undefined) {
+    return <Navigate to={`/${lang}/mathematics/${legacyTarget}`} replace />;
+  }
   const legacyMathShape =
     isMathRoute && (itemSlug !== undefined || /\/activity(\/|$)/.test(location.pathname) || (activitySlug !== undefined && skillParam === undefined));
   const topicLevelOnNonMath = !isMathRoute && (skillParam !== undefined || (activitySlug !== undefined && gradeParam !== undefined && topicParam !== undefined));
@@ -501,6 +509,10 @@ export function SubjectPracticePage() {
               {t("syllabusView.nextGrade")} <span aria-hidden="true">▶</span>
             </button>
           </div>
+        )}
+
+        {isMath && screen.name === "tabs" && topicId === undefined && syllabusLevelIntro(GRADE_TIER[screen.grade], lang) !== undefined && (
+          <p className="level-intro">{syllabusLevelIntro(GRADE_TIER[screen.grade], lang)}</p>
         )}
 
         {showTopicOverview && screen.name === "tabs" && (

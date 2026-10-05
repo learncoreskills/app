@@ -1578,6 +1578,24 @@ body {
   margin: 0.25rem 0 0.5rem;
   font-size: 0.9rem;
   opacity: 0.8;
+  /* French descriptions run ~20% longer: wrap inside the row, never overflow or force a scrollbar. */
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+/* 057: small non-gating marker on a syllabus skill (introduce-only / bridge / explore). */
+.syllabus-entry-tag {
+  flex-shrink: 0;
+  align-self: center;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(124, 77, 255, 0.3);
+  background: #f3edff;
+  color: var(--color-ink-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 /* Progress readout shared by the subject card, topic tiles and topic page header. */
@@ -1825,3 +1843,11 @@ body {
 .report-tree-name { flex: 1; }
 .report-tree-percent { font-weight: 700; }
 .report-tree-percent--none { font-weight: 400; opacity: 0.7; }
+
+/* 057: one-sentence introduction of a syllabus level, above its topic tiles. */
+.level-intro {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  color: var(--color-ink-soft);
+  overflow-wrap: anywhere;
+}

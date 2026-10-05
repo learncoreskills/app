@@ -26,6 +26,14 @@ export function statusText(
   return resolveContent(key, lang, statusLabel);
 }
 
+/** The non-gating skill label ("introduce-only", "bridge", "explore") for display (057). */
+export function skillLabelText(
+  label: NonNullable<SyllabusRow["skillLabel"]>,
+  lang: ReturnType<typeof useTranslation>["lang"],
+): string {
+  return resolveContent(`syllabus.skillLabel.${label}`, lang, label);
+}
+
 export interface SyllabusViewProps {
   rows: SyllabusRow[];
   onRandomSelect?: (row: SyllabusRow) => void;
@@ -139,11 +147,18 @@ export function SyllabusView({
                 >
                   {row.title ?? row.label}
                 </Link>
-                <span
-                  className={`syllabus-entry-status syllabus-entry-status-${row.statusLabel === "Passed" ? "passed" : row.statusLabel === "Not yet" ? "not-yet" : "reference"}`}
-                >
-                  {statusText(row.statusLabel, lang)}
-                </span>
+                {row.skillLabel !== undefined && (
+                  <span className="syllabus-entry-tag" data-label={row.skillLabel}>
+                    {skillLabelText(row.skillLabel, lang)}
+                  </span>
+                )}
+                {row.skillId === undefined && (
+                  <span
+                    className={`syllabus-entry-status syllabus-entry-status-${row.statusLabel === "Passed" ? "passed" : row.statusLabel === "Not yet" ? "not-yet" : "reference"}`}
+                  >
+                    {statusText(row.statusLabel, lang)}
+                  </span>
+                )}
                 {row.score !== undefined && (
                   <span className="syllabus-entry-score">
                     {t("syllabusView.scorePercent", {
@@ -157,6 +172,9 @@ export function SyllabusView({
                 )}
               </div>
               {row.title !== undefined && <p className="syllabus-entry-description">{row.label}</p>}
+              {/* A detailed-syllabus skill shows only its title, description and label until its
+                  activity list arrives (057 Phase 4, T026). */}
+              {(row.skillId === undefined || row.activities.length > 0) && (
               <div className="syllabus-entry-activities">
                 {row.activities.length === 0 ? (
                   <span className="syllabus-entry-coming-soon">{t("syllabusView.comingSoon")}</span>
@@ -192,6 +210,7 @@ export function SyllabusView({
                   </>
                 )}
               </div>
+              )}
             </li>
           ))}
         </ul>

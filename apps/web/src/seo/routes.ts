@@ -6,9 +6,10 @@ import { prerenderMathExercises } from "../content/prerenderMathExercises.js";
 import { allSubjects } from "../domain/curriculum/curriculum.js";
 import { skillsFrameworkDomains } from "../domain/curriculum/skillsFramework.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
-import { subjectActivityPath, subjectSectionPath, subjectSkillPath } from "../domain/curriculum/subjectPaths.js";
+import { skillUrlSlug, subjectActivityPath, subjectSectionPath, subjectSkillPath } from "../domain/curriculum/subjectPaths.js";
 import { activityUrlSlug, uniqueSlugFor, urlSlugForRow } from "../domain/curriculum/subjectSyllabus.js";
 import { mathSkillGroupForBullet } from "../domain/curriculum/skillGroups.js";
+import { hasDetailedSyllabus, skillsBackedBy, syllabusSkillsForTier } from "../domain/curriculum/syllabusSkills.js";
 import { mathTopicIdForBullet, mathTopicIdsForTier } from "../domain/curriculum/topics.js";
 import type { RouteDescriptor, SubjectGradeRouteDescriptor, SyllabusItemRouteDescriptor } from "./types.js";
 
@@ -122,6 +123,18 @@ function syllabusEntryRoutes(): RouteDescriptor[] {
     if (byTier === undefined) return [];
 
     return GRADE_TIERS.flatMap((tier) => {
+      // 057: Mathematics pages come from the detailed syllabus (one per skill, under its topic).
+      if (subjectId === "mathematics" && hasDetailedSyllabus()) {
+        return syllabusSkillsForTier(tier).flatMap((skill) =>
+          syllabusItemPair(
+            subjectSkillPath(subjectId, tier, skill.topic, skillUrlSlug(skill)),
+            "syllabusEntry",
+            subjectId,
+            skill.title.en,
+            tier,
+          ),
+        );
+      }
       const labels = byTier[tier] ?? [];
       const takenSlugs = new Set<string>();
       const emittedGroups = new Set<string>();
@@ -177,7 +190,12 @@ function activityRoutes(): RouteDescriptor[] {
     // and the competency id gives the skill slug. A competency with no resolvable topic (module
     // without reference ids) has no place in the topic-nested URL space and gets no page.
     const placements = new Map<string, { tier: SkillsFrameworkTier; topic: string; skill: string }>();
-    for (const competency of exercise.competencies) {
+    // 057: with the detailed syllabus, an activity lives under every skill that lists it as built.
+    for (const skill of hasDetailedSyllabus() ? skillsBackedBy(exercise.key) : []) {
+      const skillSlug = skillUrlSlug(skill);
+      placements.set(`${skill.level}/${skill.topic}/${skillSlug}`, { tier: skill.level, topic: skill.topic, skill: skillSlug });
+    }
+    for (const competency of hasDetailedSyllabus() ? [] : exercise.competencies) {
       const match = /^mathematics\.(K|G[1-6])\.(\d+)$/.exec(competency.frameworkSkillId ?? "");
       const tier = match !== null ? (match[1] as SkillsFrameworkTier) : tierForTargetGrade(competency.targetGrade);
       const topic = match !== null ? mathTopicIdForBullet(tier, Number(match[2])) : undefined;

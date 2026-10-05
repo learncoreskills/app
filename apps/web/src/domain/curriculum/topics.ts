@@ -36,7 +36,7 @@ export function setPrerenderSyllabus(syllabus: SyllabusData | undefined): void {
   prerenderSyllabus = syllabus;
 }
 
-function loadedSyllabus(): SyllabusData | undefined {
+export function loadedSyllabus(): SyllabusData | undefined {
   if (prerenderSyllabus !== undefined) return prerenderSyllabus;
   return (getLoadedSubjectModule("math") as { syllabus?: SyllabusData } | undefined)?.syllabus;
 }

@@ -1,4 +1,5 @@
-import { tierUrlSegment } from "./subjectSyllabus.js";
+import { LEGACY_SKILL_REDIRECTS, LEGACY_TOPIC_REDIRECTS } from "./legacyRedirects.js";
+import { slugify, tierUrlSegment } from "./subjectSyllabus.js";
 import type { SkillsFrameworkTier } from "./skillsFrameworkSkills.js";
 
 /** A subject page is either its Syllabus (the skills list) or its Activity (the practice list). */
@@ -59,4 +60,54 @@ export function subjectActivityPath(
     return `${subjectSectionPath(subjectId, tier, topic, "activity", skill)}/${slug}`;
   }
   return `/${subjectId}/${tierUrlSegment(tier)}/activity/${slug}.html`;
+}
+
+const SKILL_SLUG_SUFFIX_MAX = 48;
+
+/** URL slug of a syllabus skill (057): its lower-cased id plus a readable suffix from the English
+ *  title — `G3-OP-1` "Add within 1000" -> `g3-op-1-add-within-1000`. The id prefix is what routing
+ *  keys on; the suffix is for people and search engines and never matters for lookup. */
+export function skillUrlSlug(skill: { id: string; title: { en: string } }): string {
+  let suffix = slugify(skill.title.en);
+  if (suffix.length > SKILL_SLUG_SUFFIX_MAX) {
+    const cut = suffix.slice(0, SKILL_SLUG_SUFFIX_MAX);
+    const lastHyphen = cut.lastIndexOf("-");
+    suffix = lastHyphen > 0 ? cut.slice(0, lastHyphen) : cut;
+  }
+  const id = skill.id.toLowerCase();
+  return suffix === "" ? id : `${id}-${suffix}`;
+}
+
+/** The skill id (`"G3-OP-1"`) a skill URL slug starts with; undefined when it has no id prefix. */
+export function skillIdFromUrlSlug(slug: string): string | undefined {
+  const match = /^(k|g[1-6])-([a-z]+)-(\d+)(?:-|$)/.exec(slug);
+  return match === null ? undefined : `${match[1]}-${match[2]}-${match[3]}`.toUpperCase();
+}
+
+/**
+ * 057 T023: where an old Mathematics URL now lives. `rest` is the path after `/<lang>/mathematics/`
+ * (`"p/numbers/count-in-order/activities"`); the result is in the same form (`"k/ns/k-ns-1-.../activities"`),
+ * with any trailing `/activities[/<slug>]` kept. Undefined when `rest` is not a legacy URL (an
+ * already-new URL, or nothing recognisable). Old tier `p` becomes `k`; a row or topic the table does
+ * not know falls back to the nearest page above it.
+ */
+export function legacyMathematicsRedirect(rest: string): string | undefined {
+  const [grade, topic, skill, ...tail] = rest.split("/").filter((segment) => segment !== "");
+  if (grade === undefined) return undefined;
+  const oldGrade = grade.toLowerCase();
+  const isOldGrade = oldGrade === "p" || /^g[1-5]$/.test(oldGrade);
+  if (!isOldGrade) return undefined;
+  const newGrade = oldGrade === "p" ? "k" : oldGrade;
+  if (topic === undefined) return oldGrade === "p" ? "k" : undefined;
+  const suffix = tail.length > 0 ? `/${tail.join("/")}` : "";
+  if (skill !== undefined && skill !== "activities") {
+    const target = LEGACY_SKILL_REDIRECTS[`${oldGrade}/${topic}/${skill}`];
+    if (target !== undefined) return `${target}${suffix}`;
+  }
+  const topicTarget = LEGACY_TOPIC_REDIRECTS[`${oldGrade}/${topic}`];
+  if (topicTarget !== undefined) {
+    const wantsActivities = skill === "activities" || tail.includes("activities");
+    return `${topicTarget}${wantsActivities ? "/activities" : ""}`;
+  }
+  return oldGrade === "p" ? newGrade : undefined;
 }

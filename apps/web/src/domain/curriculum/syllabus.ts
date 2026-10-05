@@ -8,6 +8,8 @@ import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "./skill
 import { mathTitleForBullet } from "./skillsFrameworkTitles.js";
 import { mergeSkillGroupRows } from "./skillGroups.js";
 import { mathTopicIdForBullet } from "./topics.js";
+import { hasDetailedSyllabus, syllabusSkillsForTier } from "./syllabusSkills.js";
+import { skillUrlSlug } from "./subjectPaths.js";
 import {
   activitiesForRow,
   activityScoresForRow,
@@ -16,6 +18,32 @@ import {
   uniqueSlugFor,
   type SyllabusRow,
 } from "./subjectSyllabus.js";
+
+/**
+ * 057: the level's rows from the detailed syllabus — one row per skill, in dataset order (topic,
+ * then order): title, description and the non-gating label. A skill's progress and activity list
+ * arrive with Phases 4-5 (T026+, T031+), so a row is a "Reference" row until then. The row id is
+ * the skill's URL slug (`g3-op-1-add-within-1000`). Used whenever the loaded subject carries the
+ * dataset; a module without it falls back to the legacy bullet view below (one release).
+ */
+function buildDetailedSyllabusGrade(
+  tier: SkillsFrameworkTier,
+  lang: Language,
+): { rows: SyllabusRow[]; passedTotal: { passed: number; total: number } } {
+  const rows: SyllabusRow[] = syllabusSkillsForTier(tier).map((skill) => ({
+    id: skillUrlSlug(skill),
+    skillId: skill.id,
+    topic: skill.topic,
+    title: skill.title[lang],
+    label: skill.description[lang],
+    ...(skill.label !== undefined ? { skillLabel: skill.label } : {}),
+    statusLabel: "Reference",
+    statusIcon: null,
+    activities: [],
+    allowRandom: false,
+  }));
+  return { rows, passedTotal: { passed: 0, total: rows.length } };
+}
 
 export type PassStatus = "passed" | "not-yet";
 
@@ -40,6 +68,7 @@ export function buildMathematicsSyllabusGrade(
   onSelectActivity: (exercise: ExerciseDefinition) => void,
   lang: Language = "en",
 ): { rows: SyllabusRow[]; passedTotal: { passed: number; total: number } } {
+  if (hasDetailedSyllabus()) return buildDetailedSyllabusGrade(tier, lang);
   const trackedByFrameworkId = new Map(
     allCompetencies
       .filter((c) => c.frameworkSkillId !== undefined)

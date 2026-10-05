@@ -18,4 +18,24 @@ declare module "@learncoreskills/subject-math" {
 
   const mathSubjectEntry: () => SubjectModule & Record<string, unknown>;
   export default mathSubjectEntry;
+
+  /** The detailed K-G6 syllabus (057), as the subject exports it - only the fields the app reads. */
+  type Localized = { en: string; fr: string };
+  export const syllabus: {
+    version: 1;
+    levels: { id: string; ageBand: string; gating: boolean; intro: Localized }[];
+    topics: { code: string; group: string; name: Localized; description: Localized }[];
+    skills: {
+      id: string;
+      level: string;
+      topic: string;
+      order: number;
+      title: Localized;
+      description: Localized;
+      referenceRows: string[];
+      label?: "introduce-only" | "bridge" | "explore";
+      prerequisites: string[];
+      activities: { slug: string; role: string; status: "built" | "planned"; exerciseKey?: string; idea?: Localized }[];
+    }[];
+  };
 }

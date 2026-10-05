@@ -142,6 +142,11 @@ export interface SyllabusRow {
    *  the mathematics module has loaded. */
   topic?: string;
   label: string;
+  /** Detailed-syllabus skill id (`"G3-OP-1"`, 057); absent on legacy and reference rows. The row's
+   *  `id` is then the skill's URL slug. */
+  skillId?: string;
+  /** Non-gating label of a syllabus skill: shown as a small marker, never part of any gate. */
+  skillLabel?: "introduce-only" | "bridge" | "explore";
   statusLabel: "Passed" | "Not yet" | "Reference";
   statusIcon: "✓" | "○" | null;
   /** The score fraction shown next to `statusLabel` (048-syllabus-progress-score). Present only

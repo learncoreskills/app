@@ -140,6 +140,11 @@ const en: ContentTable = {
   "skillsFramework.tier.G4": "Grade 4",
   "skillsFramework.tier.G5": "Grade 5",
   "skillsFramework.tier.G6": "Grade 6",
+
+  // --- Detailed syllabus (057): non-gating skill labels and level chrome ---
+  "syllabus.skillLabel.introduce-only": "Just a first look",
+  "syllabus.skillLabel.bridge": "Bridge",
+  "syllabus.skillLabel.explore": "Explore",
 };
 
 const fr: ContentTable = {
@@ -263,6 +268,11 @@ const fr: ContentTable = {
   "skillsFramework.tier.G4": "Niveau 4",
   "skillsFramework.tier.G5": "Niveau 5",
   "skillsFramework.tier.G6": "Niveau 6",
+
+  // --- Programme détaillé (057) : étiquettes de compétence sans verrou et chrome de niveau ---
+  "syllabus.skillLabel.introduce-only": "Premier regard",
+  "syllabus.skillLabel.bridge": "Passerelle",
+  "syllabus.skillLabel.explore": "Explorer",
 
   // --- Pre-school activity names ---
   ...preschoolLabelsFr,

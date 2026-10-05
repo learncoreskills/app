@@ -5,10 +5,18 @@ import { prerenderMathExercises, resetMathExercisesForTests } from "../content/p
 import { allSubjects } from "../domain/curriculum/curriculum.js";
 import { skillsFrameworkDomains } from "../domain/curriculum/skillsFramework.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
-import { uniqueSlugFor } from "../domain/curriculum/subjectSyllabus.js";
-import { mathTopicIdForBullet, mathTopicIdsForTier } from "../domain/curriculum/topics.js";
+import { syllabus } from "@learncoreskills/subject-math";
+
+import { skillUrlSlug } from "../domain/curriculum/subjectPaths.js";
+import { activityUrlSlug, uniqueSlugFor } from "../domain/curriculum/subjectSyllabus.js";
+import { mathTopicIdsForTier } from "../domain/curriculum/topics.js";
 import { allRoutes } from "./routes.js";
-import { seedMathTopicReferenceIds } from "./seedTopicsForTests.js";
+import { seedMathSyllabusForTests } from "./seedTopicsForTests.js";
+
+/** The skills of one syllabus level (057). */
+const skillsAt = (tier: SkillsFrameworkTier) => syllabus.skills.filter((skill) => skill.level === tier);
+const skillPath = (skill: (typeof syllabus.skills)[number]) =>
+  `/mathematics/${skill.level.toLowerCase()}/${skill.topic.toLowerCase()}/${skillUrlSlug(skill)}`;
 
 const FIXTURE_POSTS = [
   { id: "post-a", date: "2026-09-14", title: "Post A", summary: "Summary A", contentUrl: "post-a.md" },
@@ -17,15 +25,18 @@ const FIXTURE_POSTS = [
 const GRADE_TIERS: SkillsFrameworkTier[] = ["K", "G1", "G2", "G3", "G4", "G5", "G6"];
 
 /** Total syllabusEntry routes (someimprovements.md #8): one per skillsFrameworkSkillsByDomain
- *  label, across every subject (tracked ids plus reference-only domains) and every grade tier —
- *  same source syllabusEntryRoutes() itself reads, so this stays correct as content grows. */
+ *  label for the reference-only domains, and one per detailed-syllabus skill (057) for Mathematics,
+ *  across every grade tier — same sources syllabusEntryRoutes() itself reads. */
 function expectedSyllabusEntryCount(): number {
   const trackedIds = allSubjects.map((s) => s.id);
   const referenceIds = skillsFrameworkDomains.map((d) => d.domainKey).filter((id) => !trackedIds.includes(id));
   const allIds = [...trackedIds, ...referenceIds];
   return allIds.reduce(
     (sum, id) =>
-      sum + GRADE_TIERS.reduce((tierSum, tier) => tierSum + (skillsFrameworkSkillsByDomain[id]?.[tier]?.length ?? 0), 0),
+      sum +
+      (id === "mathematics"
+        ? syllabus.skills.length
+        : GRADE_TIERS.reduce((tierSum, tier) => tierSum + (skillsFrameworkSkillsByDomain[id]?.[tier]?.length ?? 0), 0)),
     0,
   );
 }
@@ -69,8 +80,8 @@ describe("allRoutes", () => {
     );
     await ensureBlogPostsLoaded();
     resetMathExercisesForTests();
-    // Mathematics paths nest under a topic, which needs the (here absent) module's reference ids.
-    seedMathTopicReferenceIds();
+    // Mathematics paths nest under a topic, which needs the (here absent) module's syllabus.
+    seedMathSyllabusForTests();
   });
 
   afterEach(() => {
@@ -167,20 +178,22 @@ describe("allRoutes", () => {
   // 041-syllabus-grade-url-structure: syllabus paths now carry a grade segment, each with a
   // `grade` field and a matching legacyRedirect descriptor at the old flat path.
   describe("syllabusEntry routes", () => {
-    it("produces one /:id/:grade/:topic/:slug route per skillsFrameworkSkillsByDomain label, for a tracked subject", () => {
+    it("produces one /mathematics/:grade/:topic/:skill-slug route per syllabus skill, K and G6 included (057)", () => {
       const routes = allRoutes().filter(
         (r) => r.kind === "syllabusEntry" && r.lang === "en" && r.path.startsWith("/mathematics/"),
       );
-      const expectedLabels = skillsFrameworkSkillsByDomain["mathematics"]?.K ?? [];
-      const takenSlugs = new Set<string>();
-      // Mathematics rows live under their topic (`/mathematics/k/<topic>/<slug>`).
-      const expectedPaths = expectedLabels.map((label, index) => {
-        const topic = mathTopicIdForBullet("K", index);
-        return `/mathematics/k/${topic}/${uniqueSlugFor(label, takenSlugs)}`;
-      });
-      for (const path of expectedPaths) {
-        expect(routes.some((r) => r.path === path), `expected a route at ${path}`).toBe(true);
+      expect(routes).toHaveLength(syllabus.skills.length);
+      for (const skill of syllabus.skills) {
+        expect(routes.some((r) => r.path === skillPath(skill)), `expected a route at ${skillPath(skill)}`).toBe(true);
       }
+      expect(routes.some((r) => r.path.startsWith("/mathematics/k/"))).toBe(true);
+      expect(routes.some((r) => r.path.startsWith("/mathematics/g6/"))).toBe(true);
+    });
+
+    it("gives every skill a distinct path starting with its lower-cased id", () => {
+      const paths = syllabus.skills.map(skillPath);
+      expect(new Set(paths).size).toBe(paths.length);
+      for (const skill of syllabus.skills) expect(skillPath(skill)).toContain(`/${skill.id.toLowerCase()}-`);
     });
 
     it("populates the grade field with the tier the label was sourced from", () => {
@@ -191,8 +204,7 @@ describe("allRoutes", () => {
         const tierRoutes = routes.filter((r) =>
           new RegExp(`^/mathematics/${tier.toLowerCase()}/[^/]+/[^/]+$`).test(r.path),
         );
-        const expectedCount = skillsFrameworkSkillsByDomain["mathematics"]?.[tier]?.length ?? 0;
-        expect(tierRoutes).toHaveLength(expectedCount);
+        expect(tierRoutes).toHaveLength(skillsAt(tier).length);
         for (const route of tierRoutes) {
           expect((route as { grade?: string }).grade).toBe(tier);
         }
@@ -263,20 +275,17 @@ describe("allRoutes", () => {
       resetMathExercisesForTests();
     });
 
-    // 041-syllabus-grade-url-structure: an exercise's applicable grade(s) come from its
-    // `competencies`' own `targetGrade` — no other field on ExerciseDefinition carries this.
-    function competencyAt(id: string, targetGrade: 1 | 2 | 3 | 4 | 5 | "P"): (typeof prerenderMathExercises)[number]["competencies"][number] {
-      return {
-        id,
-        nameKey: `competency.${id}.name`,
-        descriptionKey: `competency.${id}.description`,
-        subjectId: "mathematics",
-        targetGrade,
-        gradeCount: 1,
-        prerequisiteIds: [],
-        frameworkSkillId: `mathematics.${targetGrade === "P" ? "K" : `G${targetGrade}`}.0`,
-      } as ReturnType<typeof competencyAt>;
+    // 057: an activity is placed under every syllabus skill that lists its exercise key as built.
+    const builtKeys = new Map<string, (typeof syllabus.skills)[number][]>();
+    for (const skill of syllabus.skills) {
+      for (const link of skill.activities) {
+        if (link.status !== "built" || link.exerciseKey === undefined) continue;
+        const owners = builtKeys.get(link.exerciseKey) ?? [];
+        if (!owners.includes(skill)) owners.push(skill);
+        builtKeys.set(link.exerciseKey, owners);
+      }
     }
+    const exercise = (key: string) => ({ key, label: key, competencies: [] }) as unknown as (typeof prerenderMathExercises)[number];
 
     it("produces no activity routes when prerenderMathExercises is empty", () => {
       const routes = allRoutes().filter((r) => r.kind === "activity");
@@ -284,47 +293,35 @@ describe("allRoutes", () => {
     });
 
     it("produces one /mathematics/:grade/:topic/:skill/activities/:key route per exercise per skill, deduped by key", () => {
-      const addition = competencyAt("addition", 1);
-      const subtraction = competencyAt("subtraction", 2);
-      prerenderMathExercises.push(
-        { key: "addition", label: "Addition", competencies: [addition] } as (typeof prerenderMathExercises)[number],
-        {
-          key: "addition",
-          label: "Addition (duplicate reference)",
-          competencies: [addition],
-        } as (typeof prerenderMathExercises)[number],
-        { key: "subtraction", label: "Subtraction", competencies: [subtraction] } as (typeof prerenderMathExercises)[number],
-      );
+      const [key, owners] = [...builtKeys.entries()][0]!;
+      prerenderMathExercises.push(exercise(key), exercise(key));
 
       const routes = allRoutes().filter((r) => r.kind === "activity" && r.lang === "en");
 
-      expect(routes.map((r) => r.path).sort()).toEqual([
-        "/mathematics/g1/numbers/addition/activities/addition",
-        "/mathematics/g2/numbers/subtraction/activities/subtraction",
-      ]);
+      expect(routes.map((r) => r.path).sort()).toEqual(
+        owners.map((skill) => `${skillPath(skill)}/activities/${activityUrlSlug(key)}`).sort(),
+      );
     });
 
-    it("populates the grade field, one route per distinct skill across an exercise's competencies", () => {
-      prerenderMathExercises.push({
-        key: "mixed",
-        label: "Mixed",
-        competencies: [competencyAt("mixed-a", 1), competencyAt("mixed-b", 2), competencyAt("mixed-c", 1)],
-      } as (typeof prerenderMathExercises)[number]);
+    it("populates the grade field, one route per distinct skill an exercise is built for", () => {
+      const [key, owners] = [...builtKeys.entries()].find(([, skills]) => skills.length > 1) ?? [...builtKeys.entries()][0]!;
+      prerenderMathExercises.push(exercise(key));
 
-      const routes = allRoutes().filter((r) => r.kind === "activity" && r.lang === "en" && r.sourceId?.includes("mixed"));
+      const routes = allRoutes().filter((r) => r.kind === "activity" && r.lang === "en");
 
-      expect(routes.map((r) => (r as { grade?: string }).grade).sort()).toEqual(["G1", "G1", "G2"]);
+      expect(routes.map((r) => (r as { grade?: string }).grade).sort()).toEqual(owners.map((skill) => skill.level).sort());
+    });
+
+    it("gives an exercise no syllabus skill lists no activity page", () => {
+      prerenderMathExercises.push(exercise("not-in-the-syllabus"));
+      expect(allRoutes().filter((r) => r.kind === "activity")).toEqual([]);
     });
 
     // 047-flatten-subject-urls (research.md Decision 4 / FR-006): the old grade-less flat activity
     // path contained the removed `subjects` segment, so it must not get a legacyRedirect
     // descriptor any more — any URL still shaped that way is left to 404, not redirect.
     it("no longer emits a legacyRedirect at the old subjects-shaped flat activity path", () => {
-      prerenderMathExercises.push({
-        key: "multi-grade",
-        label: "Multi Grade",
-        competencies: [competencyAt("mg-a", 3), competencyAt("mg-b", 1)],
-      } as (typeof prerenderMathExercises)[number]);
+      prerenderMathExercises.push(exercise("multi-grade"));
 
       const routes = allRoutes();
       const oldPath = "/subjects/mathematics/activities/multi-grade.html";
