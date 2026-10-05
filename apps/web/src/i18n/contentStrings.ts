@@ -133,12 +133,13 @@ const en: ContentTable = {
   "syllabusView.status.reference": "Reference",
 
   // --- Skills-framework tier labels (skillsFrameworkSkills.ts skillsFrameworkTierLabels) ---
-  "skillsFramework.tier.P": "Pre-school baseline",
+  "skillsFramework.tier.K": "Kindergarten",
   "skillsFramework.tier.G1": "Grade 1",
   "skillsFramework.tier.G2": "Grade 2",
   "skillsFramework.tier.G3": "Grade 3",
   "skillsFramework.tier.G4": "Grade 4",
   "skillsFramework.tier.G5": "Grade 5",
+  "skillsFramework.tier.G6": "Grade 6",
 };
 
 const fr: ContentTable = {
@@ -255,12 +256,13 @@ const fr: ContentTable = {
   "syllabusView.status.reference": "Référence",
 
   // --- Skills-framework tier labels ---
-  "skillsFramework.tier.P": "Maternelle",
+  "skillsFramework.tier.K": "Maternelle",
   "skillsFramework.tier.G1": "Niveau 1",
   "skillsFramework.tier.G2": "Niveau 2",
   "skillsFramework.tier.G3": "Niveau 3",
   "skillsFramework.tier.G4": "Niveau 4",
   "skillsFramework.tier.G5": "Niveau 5",
+  "skillsFramework.tier.G6": "Niveau 6",
 
   // --- Pre-school activity names ---
   ...preschoolLabelsFr,

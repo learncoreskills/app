@@ -1,7 +1,7 @@
 import { loadMathPrerenderData } from "./loadMathExercisesForPrerender.js";
 import type { ExerciseDefinition } from "../domain/session/exerciseRegistry.js";
 import { skillsFrameworkSkillsByDomain } from "../domain/curriculum/skillsFrameworkSkills.js";
-import { setPrerenderSkillReferenceIds } from "../domain/curriculum/topics.js";
+import { setPrerenderSkillReferenceIds, setPrerenderSyllabus } from "../domain/curriculum/topics.js";
 
 /**
  * someimprovements.md (#8): mathematics's real exercise list, for `seo/routes.ts`'s
@@ -21,10 +21,11 @@ let loadPromise: Promise<void> | undefined;
 
 export function ensureMathExercisesLoadedForPrerender(baseUrl: string): Promise<void> {
   if (loadPromise === undefined) {
-    loadPromise = loadMathPrerenderData(baseUrl).then(({ exercises, skillsEn, skillReferenceIds }) => {
+    loadPromise = loadMathPrerenderData(baseUrl).then(({ exercises, skillsEn, skillReferenceIds, syllabus }) => {
       prerenderMathExercises.splice(0, prerenderMathExercises.length, ...exercises);
       Object.assign(skillsFrameworkSkillsByDomain["mathematics"]!, skillsEn);
       setPrerenderSkillReferenceIds(skillReferenceIds);
+      setPrerenderSyllabus(syllabus);
     });
   }
   return loadPromise;
@@ -36,4 +37,5 @@ export function resetMathExercisesForTests(): void {
   loadPromise = undefined;
   prerenderMathExercises.splice(0, prerenderMathExercises.length);
   setPrerenderSkillReferenceIds({});
+  setPrerenderSyllabus(undefined);
 }

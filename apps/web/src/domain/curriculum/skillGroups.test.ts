@@ -28,13 +28,13 @@ describe("skill groups", () => {
   });
 
   it("finds the group of a bullet by its reference id", () => {
-    setPrerenderSkillReferenceIds({ P: IDS });
-    expect(mathSkillGroupForBullet("P", 1)?.slug).toBe("count-a-set");
-    expect(mathSkillGroupForBullet("P", 4)).toBeUndefined();
+    setPrerenderSkillReferenceIds({ K: IDS });
+    expect(mathSkillGroupForBullet("K", 1)?.slug).toBe("count-a-set");
+    expect(mathSkillGroupForBullet("K", 4)).toBeUndefined();
   });
 
   it("merges members into one row at the first member's position", () => {
-    setPrerenderSkillReferenceIds({ P: IDS });
+    setPrerenderSkillReferenceIds({ K: IDS });
     const rows = [
       row("a", "Passed", 4, 5),
       row("b", "Not yet", 1, 5),
@@ -42,7 +42,7 @@ describe("skill groups", () => {
       row("d", "Passed", 5, 5),
       row("zero", "Not yet"),
     ];
-    const merged = mergeSkillGroupRows(rows, "P", "en");
+    const merged = mergeSkillGroupRows(rows, "K", "en");
     expect(merged.map((r) => r.id)).toEqual(["count-in-order", "count-a-set", "zero"]);
     const countSet = merged[1]!;
     expect(countSet.statusLabel).toBe("Not yet");
@@ -51,10 +51,10 @@ describe("skill groups", () => {
   });
 
   it("is Passed only when every member passed", () => {
-    setPrerenderSkillReferenceIds({ P: IDS });
+    setPrerenderSkillReferenceIds({ K: IDS });
     const merged = mergeSkillGroupRows(
       [row("a", "Passed"), row("b", "Passed"), row("c", "Passed"), row("d", "Passed"), row("z", "Passed")],
-      "P",
+      "K",
       "fr",
     );
     expect(merged.every((r) => r.statusLabel === "Passed")).toBe(true);

@@ -1,62 +1,88 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 
 import {
   isMathTopicId,
-  MATH_TOPICS,
   mathReferenceIds,
+  mathTopicDescription,
   mathTopicIdForBullet,
+  mathTopicIdForSkill,
   mathTopicIdsForTier,
   mathTopicLabel,
+  mathTopics,
   setPrerenderSkillReferenceIds,
-  topicIdForReferenceId,
+  setPrerenderSyllabus,
+  type SyllabusData,
 } from "./topics.js";
 
+const CODES = ["NS", "PV", "OP", "FL", "NT", "FR", "RP", "ALG", "MEA", "TIM", "MON", "GEO", "POS", "DAT", "PRB", "PSR"];
+
+const SYLLABUS: SyllabusData = {
+  topics: CODES.map((code) => ({
+    code,
+    group: code === "GEO" ? "Other" : "Numbers",
+    name: { en: `${code} en`, fr: `${code} fr` },
+    description: { en: `${code} desc en`, fr: `${code} desc fr` },
+  })),
+  skills: [
+    { id: "K-NS-1", level: "K", topic: "NS", referenceRows: ["K.NUM.1"] },
+    { id: "K-GEO-1", level: "K", topic: "GEO", referenceRows: ["K.GEO.1"] },
+    { id: "G3-OP-1", level: "G3", topic: "OP", referenceRows: ["G3.AS.1", "G3.MD.2"] },
+    { id: "G3-FR-1", level: "G3", topic: "FR", referenceRows: ["G3.FR.4"] },
+  ],
+};
+
+afterEach(() => {
+  setPrerenderSyllabus(undefined);
+  setPrerenderSkillReferenceIds({});
+});
+
 describe("topics", () => {
-  it("has at most 15 topics with unique ids and short names in both languages", () => {
-    expect(MATH_TOPICS.length).toBeLessThanOrEqual(15);
-    expect(new Set(MATH_TOPICS.map((t) => t.id)).size).toBe(MATH_TOPICS.length);
-    for (const topic of MATH_TOPICS) {
-      expect(topic.label.en.split(" ").length).toBeLessThanOrEqual(3);
-      expect(topic.label.fr.split(" ").length).toBeLessThanOrEqual(3);
-    }
+  it("is empty until a syllabus has loaded", () => {
+    expect(mathTopics()).toEqual([]);
+    expect(isMathTopicId("op")).toBe(false);
+    expect(mathTopicIdsForTier("G3")).toEqual([]);
   });
 
-  it("owns every reference strand code exactly once", () => {
-    const codes = MATH_TOPICS.flatMap((t) => t.codes);
-    expect(new Set(codes).size).toBe(codes.length);
-    expect([...codes].sort()).toEqual(
-      ["NUM", "PV", "AS", "MD", "MM", "FR", "DEC", "ALG", "MEA", "TIM", "MON", "GEO", "POS", "DAT", "PRB", "PSR"].sort(),
-    );
-  });
-
-  it("maps a reference id to its topic by strand code", () => {
-    expect(topicIdForReferenceId("G3.FR.4")).toBe("fractions");
-    expect(topicIdForReferenceId("PK.POS.1")).toBe("geometry");
-    expect(topicIdForReferenceId("G5.PRB.2")).toBe("data");
-    expect(topicIdForReferenceId("G1.XYZ.1")).toBeUndefined();
+  it("reads the 16 topics from the syllabus with the lower-cased code as id", () => {
+    setPrerenderSyllabus(SYLLABUS);
+    const topics = mathTopics();
+    expect(topics).toHaveLength(16);
+    expect(new Set(topics.map((t) => t.id)).size).toBe(16);
+    expect(topics[2]).toMatchObject({ id: "op", code: "OP", label: { en: "OP en", fr: "OP fr" } });
   });
 
   it("validates topic ids and labels them per language", () => {
-    expect(isMathTopicId("geometry")).toBe(true);
+    setPrerenderSyllabus(SYLLABUS);
+    expect(isMathTopicId("geo")).toBe(true);
     expect(isMathTopicId("activity")).toBe(false);
     expect(isMathTopicId(undefined)).toBe(false);
-    expect(mathTopicLabel("add-subtract", "fr")).toBe("Plus et moins");
+    expect(mathTopicLabel("fr", "fr")).toBe("FR fr");
+    expect(mathTopicDescription("fr", "en")).toBe("FR desc en");
     expect(mathTopicLabel("nope", "en")).toBe("nope");
   });
 
-  it("resolves bullet topics from the build-time ids and lists a tier's topics in topic order", () => {
-    setPrerenderSkillReferenceIds({ G1: ["G1.GEO.1", "G1.NUM.1", "G1.POS.1"] });
-    try {
-      expect(mathTopicIdForBullet("G1", 0)).toBe("geometry");
-      expect(mathTopicIdForBullet("G1", 5)).toBeUndefined();
-      expect(mathTopicIdsForTier("G1")).toEqual(["numbers", "geometry"]);
-    } finally {
-      setPrerenderSkillReferenceIds({});
-    }
+  it("looks a topic up by skill id", () => {
+    setPrerenderSyllabus(SYLLABUS);
+    expect(mathTopicIdForSkill("G3-OP-1")).toBe("op");
+    expect(mathTopicIdForSkill("nope")).toBeUndefined();
   });
 
-  it("returns no ids for a tier nothing has loaded", () => {
-    setPrerenderSkillReferenceIds({});
+  it("omits empty topics per level, in syllabus topic order ", () => {
+    setPrerenderSyllabus(SYLLABUS);
+    expect(mathTopicIdsForTier("G3")).toEqual(["op", "fr"]);
+    expect(mathTopicIdsForTier("K")).toEqual(["ns", "geo"]);
+    expect(mathTopicIdsForTier("G1")).toEqual([]);
+  });
+
+  it("resolves a legacy bullet's topic through the skill covering its reference row", () => {
+    setPrerenderSyllabus(SYLLABUS);
+    setPrerenderSkillReferenceIds({ G3: ["G3.MD.2", "G3.FR.4"] });
+    expect(mathTopicIdForBullet("G3", 0)).toBe("op");
+    expect(mathTopicIdForBullet("G3", 1)).toBe("fr");
+    expect(mathTopicIdForBullet("G3", 5)).toBeUndefined();
+  });
+
+  it("returns no reference ids for a tier nothing has loaded", () => {
     expect(mathReferenceIds("G2")).toEqual(expect.any(Array));
   });
 });

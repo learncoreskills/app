@@ -4,60 +4,110 @@ import { getLoadedSubjectModule } from "../session/subjectLoader.js";
 import type { SkillsFrameworkTier } from "./skillsFrameworkSkills.js";
 
 /**
- * Mathematics topics: one short, grade-independent grouping for syllabus rows and activities, used
- * in the URL (`/:lang/mathematics/:grade/:topic[/activity]`) and as the Syllabus/Activity tab
- * filter. The topic id is the URL slug (English, same in every language). Each topic owns one or
- * more of the competency reference's strand codes (MATH-COMPETENCY-REFERENCE.md "Topic" column);
- * every reference row id is `<grade>.<CODE>.<n>`, so a row's topic follows from its code.
+ * Mathematics topics: the 16 grade-independent groupings of the detailed syllabus (057), read from
+ * the loaded subject module's `syllabus.topics`. The topic id is the lower-cased topic code
+ * (`"op"`, `"fr"`...), used as the URL slug (`/:lang/mathematics/:grade/:topic[/activity]`) and as
+ * the Syllabus/Activity tab filter. Empty until the mathematics module has loaded (or, at build
+ * time, until the prerender script hands the dataset over).
  */
 export interface MathTopic {
   id: string;
+  /** The syllabus topic code (`"OP"`). */
+  code: string;
+  group: string;
   label: Record<Language, string>;
   /** One kid-friendly sentence shown on the topic card and the topic page. */
   description: Record<Language, string>;
-  codes: string[];
 }
 
-export const MATH_TOPICS: MathTopic[] = [
-  { id: "numbers", label: { en: "Numbers", fr: "Nombres" }, description: { en: "Counting, reading, writing and comparing numbers.", fr: "Compter, lire, écrire et comparer des nombres." }, codes: ["NUM"] },
-  { id: "place-value", label: { en: "Place value", fr: "Position" }, description: { en: "Ones, tens, hundreds: what each digit is worth.", fr: "Unités, dizaines, centaines : la valeur de chaque chiffre." }, codes: ["PV"] },
-  { id: "add-subtract", label: { en: "Add & subtract", fr: "Plus et moins" }, description: { en: "Putting numbers together and taking them away.", fr: "Réunir des nombres et en retirer." }, codes: ["AS"] },
-  { id: "multiply-divide", label: { en: "Multiply & divide", fr: "Fois et partage" }, description: { en: "Equal groups, times tables and fair sharing.", fr: "Groupes égaux, tables de multiplication et partages équitables." }, codes: ["MD"] },
-  { id: "mental-math", label: { en: "Mental math", fr: "Calcul mental" }, description: { en: "Quick tricks to work things out in your head.", fr: "Des astuces pour calculer vite dans sa tête." }, codes: ["MM"] },
-  { id: "fractions", label: { en: "Fractions", fr: "Fractions" }, description: { en: "Halves, quarters and other equal parts of a whole.", fr: "Moitiés, quarts et autres parts égales d'un tout." }, codes: ["FR"] },
-  { id: "decimals", label: { en: "Decimals", fr: "Décimaux" }, description: { en: "Numbers with a point: tenths, hundredths and more.", fr: "Les nombres à virgule : dixièmes, centièmes et plus." }, codes: ["DEC"] },
-  { id: "patterns", label: { en: "Patterns & algebra", fr: "Régularités" }, description: { en: "Spotting what comes next and the rules behind it.", fr: "Trouver la suite et la règle qui se cache derrière." }, codes: ["ALG"] },
-  { id: "measurement", label: { en: "Measures", fr: "Mesures" }, description: { en: "Length, weight and capacity, with the right units.", fr: "Longueur, masse et contenance, avec les bonnes unités." }, codes: ["MEA"] },
-  { id: "time", label: { en: "Time", fr: "Temps" }, description: { en: "Reading clocks and calendars, and working with time.", fr: "Lire l'heure et le calendrier, et calculer avec le temps." }, codes: ["TIM"] },
-  { id: "money", label: { en: "Money", fr: "Argent" }, description: { en: "Coins, notes, prices and change.", fr: "Pièces, billets, prix et monnaie rendue." }, codes: ["MON"] },
-  { id: "geometry", label: { en: "Geometry", fr: "Géométrie" }, description: { en: "Shapes, solids, angles and where things are.", fr: "Formes, solides, angles et position des objets." }, codes: ["GEO", "POS"] },
-  { id: "data", label: { en: "Data & chance", fr: "Données" }, description: { en: "Collecting, showing and reading data, and chance.", fr: "Recueillir, représenter et lire des données, et le hasard." }, codes: ["DAT", "PRB"] },
-  { id: "problem-solving", label: { en: "Problem solving", fr: "Problèmes" }, description: { en: "Using maths to solve real problems step by step.", fr: "Utiliser les maths pour résoudre de vrais problèmes, pas à pas." }, codes: ["PSR"] },
-];
+type Localized = Record<Language, string>;
 
-const TOPIC_BY_CODE = new Map(MATH_TOPICS.flatMap((topic) => topic.codes.map((code) => [code, topic.id] as const)));
+/** The slice of the subject module's `syllabus` this file reads (contracts/syllabus-dataset.md). */
+export interface SyllabusData {
+  topics: { code: string; group: string; name: Localized; description: Localized }[];
+  skills: { id: string; level: string; topic: string; referenceRows: string[] }[];
+}
+
+/** Build-time override: the prerender script has no browser subject loader, so it hands over the
+ *  deployed module's syllabus here (content/prerenderMathExercises.ts). Unused at runtime. */
+let prerenderSyllabus: SyllabusData | undefined;
+
+export function setPrerenderSyllabus(syllabus: SyllabusData | undefined): void {
+  prerenderSyllabus = syllabus;
+}
+
+function loadedSyllabus(): SyllabusData | undefined {
+  if (prerenderSyllabus !== undefined) return prerenderSyllabus;
+  return (getLoadedSubjectModule("math") as { syllabus?: SyllabusData } | undefined)?.syllabus;
+}
+
+interface TopicIndex {
+  topics: MathTopic[];
+  topicBySkillId: Map<string, string>;
+  topicByReferenceRow: Map<string, string>;
+  topicIdsByLevel: Map<string, string[]>;
+}
+
+const EMPTY_INDEX: TopicIndex = { topics: [], topicBySkillId: new Map(), topicByReferenceRow: new Map(), topicIdsByLevel: new Map() };
+
+let cache: { source: SyllabusData; index: TopicIndex } | undefined;
+
+function topicIndex(): TopicIndex {
+  const source = loadedSyllabus();
+  if (source === undefined) return EMPTY_INDEX;
+  if (cache?.source === source) return cache.index;
+  const topics: MathTopic[] = source.topics.map((topic) => ({
+    id: topic.code.toLowerCase(),
+    code: topic.code,
+    group: topic.group,
+    label: topic.name,
+    description: topic.description,
+  }));
+  const topicBySkillId = new Map<string, string>();
+  const topicByReferenceRow = new Map<string, string>();
+  const present = new Map<string, Set<string>>();
+  for (const skill of source.skills) {
+    const topicId = skill.topic.toLowerCase();
+    topicBySkillId.set(skill.id, topicId);
+    for (const row of skill.referenceRows) if (!topicByReferenceRow.has(row)) topicByReferenceRow.set(row, topicId);
+    const set = present.get(skill.level) ?? new Set<string>();
+    set.add(topicId);
+    present.set(skill.level, set);
+  }
+  const topicIdsByLevel = new Map<string, string[]>();
+  for (const [level, set] of present) topicIdsByLevel.set(level, topics.filter((t) => set.has(t.id)).map((t) => t.id));
+  const index = { topics, topicBySkillId, topicByReferenceRow, topicIdsByLevel };
+  cache = { source, index };
+  return index;
+}
+
+/** The 16 topics of the loaded syllabus, in dataset order; empty before the module has loaded. */
+export function mathTopics(): MathTopic[] {
+  return topicIndex().topics;
+}
 
 export function isMathTopicId(id: string | undefined): id is string {
-  return id !== undefined && MATH_TOPICS.some((topic) => topic.id === id);
+  return id !== undefined && topicIndex().topics.some((topic) => topic.id === id);
 }
 
 export function mathTopicLabel(id: string, lang: Language): string {
-  return MATH_TOPICS.find((topic) => topic.id === id)?.label[lang] ?? id;
+  return topicIndex().topics.find((topic) => topic.id === id)?.label[lang] ?? id;
 }
 
 export function mathTopicDescription(id: string, lang: Language): string {
-  return MATH_TOPICS.find((topic) => topic.id === id)?.description[lang] ?? "";
+  return topicIndex().topics.find((topic) => topic.id === id)?.description[lang] ?? "";
 }
 
-/** `"G3.FR.4"` -> `"fractions"`; undefined for an id whose strand code no topic owns. */
-export function topicIdForReferenceId(referenceId: string): string | undefined {
-  return TOPIC_BY_CODE.get(referenceId.split(".")[1] ?? "");
+/** `"G3-OP-1"` -> `"op"`; undefined for an unknown skill id. */
+export function mathTopicIdForSkill(skillId: string): string | undefined {
+  return topicIndex().topicBySkillId.get(skillId);
 }
+
 
 type ReferenceIdsByTier = Partial<Record<SkillsFrameworkTier, string[]>>;
 
-/** Build-time override: the prerender script has no browser subject loader, so it hands over the
- *  deployed module's ids here (content/prerenderMathExercises.ts). Unused at runtime. */
+/** Build-time override for the legacy per-bullet reference ids (index-aligned with
+ *  `skillsFrameworkSkillsByDomain.mathematics[tier]`); see `setPrerenderSyllabus`. Unused at runtime. */
 let prerenderReferenceIds: ReferenceIdsByTier = {};
 
 export function setPrerenderSkillReferenceIds(ids: ReferenceIdsByTier): void {
@@ -72,14 +122,14 @@ export function mathReferenceIds(tier: SkillsFrameworkTier): string[] {
   return prerenderReferenceIds[tier] ?? loaded?.skillReferenceIds?.[tier] ?? [];
 }
 
-/** The topic of the bullet at `index` in `tier`'s Mathematics list. */
+/** The topic of the bullet at `index` in `tier`'s Mathematics list (legacy bullet adapter: the
+ *  bullet's reference row is resolved to the syllabus skill that covers it). */
 export function mathTopicIdForBullet(tier: SkillsFrameworkTier, index: number): string | undefined {
   const referenceId = mathReferenceIds(tier)[index];
-  return referenceId === undefined ? undefined : topicIdForReferenceId(referenceId);
+  return referenceId === undefined ? undefined : topicIndex().topicByReferenceRow.get(referenceId);
 }
 
-/** Topics that have at least one Mathematics bullet at `tier`, in `MATH_TOPICS` order. */
+/** Topics that have at least one skill at `tier`, in syllabus topic order (empty topics omitted). */
 export function mathTopicIdsForTier(tier: SkillsFrameworkTier): string[] {
-  const present = new Set(mathReferenceIds(tier).map((id) => topicIdForReferenceId(id)));
-  return MATH_TOPICS.filter((topic) => present.has(topic.id)).map((topic) => topic.id);
+  return topicIndex().topicIdsByLevel.get(tier) ?? [];
 }

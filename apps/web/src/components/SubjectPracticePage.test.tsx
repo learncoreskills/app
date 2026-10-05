@@ -140,7 +140,7 @@ describe("SubjectPracticePage", () => {
 
   it("opens on the Syllabus tab by default for a known subject with an active child (025-subject-syllabus-pages amendment 2, FR-008a)", () => {
     createChildProfile(window.localStorage, "Alex");
-    renderAt("/en/mathematics/p/geometry");
+    renderAt("/en/mathematics/k/geometry");
     expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
     expect(screen.getByRole("button", { name: "Activity" })).not.toHaveClass("active");
     expect(screen.queryByText("Activities for this subject are coming soon.")).not.toBeInTheDocument();
@@ -149,7 +149,7 @@ describe("SubjectPracticePage", () => {
   it("shows the grade-scoped activity buttons after switching to the Activity tab (someimprovements.md #7)", async () => {
     createChildProfile(window.localStorage, "Alex");
     const user = userEvent.setup();
-    renderAt("/en/mathematics/p/geometry");
+    renderAt("/en/mathematics/k/geometry");
     await user.click(screen.getByRole("button", { name: "Activity" }));
     // Shape Recognition is a "P"-tier baseline module in the Geometry topic, so its button is
     // visible on that topic's Activity tab.
@@ -174,7 +174,7 @@ describe("SubjectPracticePage", () => {
     it("Mathematics's Activity tab is unchanged in kind (still renders real activity buttons)", async () => {
       createChildProfile(window.localStorage, "Alex");
       const user = userEvent.setup();
-      renderAt("/en/mathematics/p/geometry");
+      renderAt("/en/mathematics/k/geometry");
       await user.click(screen.getByRole("button", { name: "Activity" }));
       expect(
         screen.queryByText("Activities for this subject are coming soon."),
@@ -186,7 +186,7 @@ describe("SubjectPracticePage", () => {
       createChildProfile(window.localStorage, "Alex");
       renderAt("/science");
 
-      const expectedSkills = skillsFrameworkSkillsByDomain["science"]?.P ?? [];
+      const expectedSkills = skillsFrameworkSkillsByDomain["science"]?.K ?? [];
       expect(expectedSkills.length).toBeGreaterThan(0);
       for (const skill of expectedSkills) {
         expect(screen.getByText(skill, { selector: ".syllabus-entry-label" })).toBeInTheDocument();
@@ -211,7 +211,7 @@ describe("SubjectPracticePage", () => {
     it("keeps the same grade when switching between the Syllabus and Activity tabs", async () => {
       createChildProfile(window.localStorage, "Alex");
       const user = userEvent.setup();
-      renderAt("/en/mathematics/p/add-subtract");
+      renderAt("/en/mathematics/k/add-subtract");
 
       // Starts at "P" — advance to Grade 1 from the shared grade nav (Add & subtract exists there too).
       await user.click(screen.getByRole("button", { name: /Next grade/ }));
@@ -252,16 +252,16 @@ describe("SubjectPracticePage", () => {
     it("redirects the bare subject URL to the default grade's own URL", async () => {
       createChildProfile(window.localStorage, "Alex");
       renderWithLocation("/en/mathematics");
-      await waitFor(() => expect(screen.getByTestId("pathname")).toHaveTextContent("/en/mathematics/p"));
+      await waitFor(() => expect(screen.getByTestId("pathname")).toHaveTextContent("/en/mathematics/k"));
     });
 
     it("changes the URL with the grade, the topic and the tab, and a fresh load of that URL restores all three", async () => {
       createChildProfile(window.localStorage, "Alex");
       const user = userEvent.setup();
-      renderWithLocation("/en/mathematics/p");
+      renderWithLocation("/en/mathematics/k");
 
       await openTopic(user, "Add & subtract");
-      expect(screen.getByTestId("pathname")).toHaveTextContent("/en/mathematics/p/add-subtract");
+      expect(screen.getByTestId("pathname")).toHaveTextContent("/en/mathematics/k/add-subtract");
       await user.click(screen.getByRole("button", { name: /Next grade/ }));
       expect(screen.getByTestId("pathname")).toHaveTextContent("/en/mathematics/g1/add-subtract");
       await user.click(screen.getByRole("button", { name: "Activity" }));
@@ -280,7 +280,7 @@ describe("SubjectPracticePage", () => {
 
     it("shows the grade's topic tiles on the overview, with no tabs or rows", async () => {
       createChildProfile(window.localStorage, "Alex");
-      renderWithLocation("/en/mathematics/p");
+      renderWithLocation("/en/mathematics/k");
 
       expect(await screen.findByRole("link", { name: /Numbers/ })).toBeInTheDocument();
       expect(screen.getByRole("link", { name: /Geometry/ })).toHaveClass("topic-tile");
@@ -292,7 +292,7 @@ describe("SubjectPracticePage", () => {
     it("keeps the topic on Previous/Next grade when the other grade has it, else lands on that grade's overview", async () => {
       createChildProfile(window.localStorage, "Alex");
       const user = userEvent.setup();
-      renderWithLocation("/en/mathematics/p/geometry");
+      renderWithLocation("/en/mathematics/k/geometry");
 
       // Geometry exists at Grade 1: the topic is kept.
       await user.click(screen.getByRole("button", { name: /Next grade/ }));
@@ -310,7 +310,7 @@ describe("SubjectPracticePage", () => {
 
     it("shows a not-found page for an old /:grade/activity/:slug.html link (Mathematics moved its activities under their skill)", async () => {
       createChildProfile(window.localStorage, "Alex");
-      renderWithLocation("/en/mathematics/p/activity/baseline-shape-recognition.html");
+      renderWithLocation("/en/mathematics/k/activity/baseline-shape-recognition.html");
 
       expect(await screen.findByRole("heading", { level: 1 })).toBeInTheDocument();
       expect(screen.queryByRole("button", { name: "Activity" })).not.toBeInTheDocument();
@@ -319,7 +319,7 @@ describe("SubjectPracticePage", () => {
     it("redirects an unrecognised grade segment to the subject's default grade", async () => {
       createChildProfile(window.localStorage, "Alex");
       renderWithLocation("/en/mathematics/not-a-grade");
-      await waitFor(() => expect(screen.getByTestId("pathname")).toHaveTextContent("/en/mathematics/p"));
+      await waitFor(() => expect(screen.getByTestId("pathname")).toHaveTextContent("/en/mathematics/k"));
     });
   });
 
@@ -469,7 +469,7 @@ describe("SubjectPracticePage", () => {
     // half of AS-2: a tracked competency with no recorded attempts yet shows no score fraction.
     it("shows no score fraction for a tracked competency with no recorded attempts yet (AS-2)", async () => {
       createChildProfile(window.localStorage, "Alex");
-      renderAt("/en/mathematics/p/geometry/activities");
+      renderAt("/en/mathematics/k/geometry/activities");
 
       const tile = (await screen.findByRole("button", { name: /Shape Recognition/ }))
         .closest(".activity-standalone-tile");
@@ -480,7 +480,7 @@ describe("SubjectPracticePage", () => {
   describe("French localization (028-french-localization)", () => {
     it("renders the Syllabus/Activity tab labels in French", () => {
       createChildProfile(window.localStorage, "Alex");
-      renderAt("/fr/mathematics/p/geometry");
+      renderAt("/fr/mathematics/k/geometry");
 
       expect(screen.getByRole("button", { name: "Programme" })).toHaveClass("active");
       expect(screen.getByRole("button", { name: "Activité" })).toBeInTheDocument();
@@ -492,7 +492,7 @@ describe("SubjectPracticePage", () => {
     it("shows the translated activity buttons after switching to the Activity tab", async () => {
       createChildProfile(window.localStorage, "Alex");
       const user = userEvent.setup();
-      renderAt("/fr/mathematics/p/geometry");
+      renderAt("/fr/mathematics/k/geometry");
 
       await user.click(screen.getByRole("button", { name: "Activité" }));
 
@@ -520,7 +520,7 @@ describe("SubjectPracticePage", () => {
       createChildProfile(window.localStorage, "Alex");
       // math.geometry.baseline-shapes ("Places an object as told: in, on, under, next to, behind, in front of.") is a P-tier
       // Geometry row — its URL slug is its competency id's last segment, "baseline-shapes".
-      renderAtDeepLink("/en/mathematics/p/geometry/baseline-shapes");
+      renderAtDeepLink("/en/mathematics/k/geometry/baseline-shapes");
 
       expect(screen.getByRole("button", { name: "Syllabus" })).toHaveClass("active");
       const row = (
@@ -531,7 +531,7 @@ describe("SubjectPracticePage", () => {
 
     it("shows a not-found page for a skill slug the topic doesn't have", async () => {
       createChildProfile(window.localStorage, "Alex");
-      renderAtDeepLink("/en/mathematics/p/geometry/not-a-real-slug");
+      renderAtDeepLink("/en/mathematics/k/geometry/not-a-real-slug");
 
       expect(await screen.findByRole("heading", { level: 1 })).toBeInTheDocument();
       expect(screen.queryByRole("button", { name: "Syllabus" })).not.toBeInTheDocument();
@@ -539,7 +539,7 @@ describe("SubjectPracticePage", () => {
 
     it("opens the Activity tab and highlights the matching activity for an activity deep link", async () => {
       createChildProfile(window.localStorage, "Alex");
-      renderAtDeepLink("/en/mathematics/p/geometry/baseline-shapes/activities/baseline-shape-recognition");
+      renderAtDeepLink("/en/mathematics/k/geometry/baseline-shapes/activities/baseline-shape-recognition");
 
       expect(screen.getByRole("button", { name: "Activity" })).toHaveClass("active");
       const button = await screen.findByRole("button", { name: /Shape Recognition/ });
@@ -547,7 +547,7 @@ describe("SubjectPracticePage", () => {
     });
 
     it("still redirects home for a deep link with no active child", () => {
-      renderAtDeepLink("/en/mathematics/p/geometry/baseline-shapes");
+      renderAtDeepLink("/en/mathematics/k/geometry/baseline-shapes");
       expect(screen.getByText("home page")).toBeInTheDocument();
     });
   });
@@ -604,7 +604,7 @@ describe("SubjectPracticePage", () => {
 
     it("a skill's own activities page lists that skill's activities", async () => {
       createChildProfile(window.localStorage, "Alex");
-      renderAtDeepLink("/en/mathematics/p/geometry/baseline-shapes/activities");
+      renderAtDeepLink("/en/mathematics/k/geometry/baseline-shapes/activities");
 
       expect(screen.getByRole("button", { name: "Activity" })).toHaveClass("active");
       expect(await screen.findByRole("button", { name: /Shape Recognition/ })).toBeInTheDocument();
@@ -622,10 +622,10 @@ describe("SubjectPracticePage", () => {
   describe("clickable titles (someimprovements.md #8b)", () => {
     it("links a syllabus row's title to its own /:id/:grade/:topic/:slug page", async () => {
       createChildProfile(window.localStorage, "Alex");
-      renderAt("/en/mathematics/p/geometry");
+      renderAt("/en/mathematics/k/geometry");
 
       const link = await screen.findByRole("link", { name: /Move by direction words/ });
-      expect(link).toHaveAttribute("href", "/en/mathematics/p/geometry/movement");
+      expect(link).toHaveAttribute("href", "/en/mathematics/k/geometry/movement");
     });
   });
 });

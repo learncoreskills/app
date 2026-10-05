@@ -6,7 +6,7 @@ import type { MasterySignal } from "@learncoreskills/plugin-engine";
 import { rowPercentage } from "../domain/curriculum/progress.js";
 import { GRADE_TIER } from "../domain/curriculum/subjectSyllabus.js";
 import { buildMathematicsSyllabusGrade } from "../domain/curriculum/syllabus.js";
-import { MATH_TOPICS, mathTopicLabel } from "../domain/curriculum/topics.js";
+import { mathTopicLabel, mathTopics } from "../domain/curriculum/topics.js";
 
 export interface ReportActivityNode {
   key: string;
@@ -71,7 +71,7 @@ export function deriveReportTree(
     }
   }
 
-  const topics = MATH_TOPICS.filter((t) => skillsByTopic.has(t.id)).map((t) => {
+  const topics = mathTopics().filter((t) => skillsByTopic.has(t.id)).map((t) => {
     const skills = skillsByTopic.get(t.id) ?? [];
     return { id: t.id, label: mathTopicLabel(t.id, lang), percentage: average(skills.map((s) => s.percentage)), skills };
   });

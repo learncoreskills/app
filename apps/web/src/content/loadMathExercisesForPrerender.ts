@@ -1,3 +1,4 @@
+import type { SyllabusData } from "../domain/curriculum/topics.js";
 import { isCompatible, type SubjectManifest, type SubjectModule } from "@learncoreskills/subject-contract";
 
 import { FRAMEWORK_ACCEPTED_SUBJECT_CONTRACT_VERSION } from "../domain/session/subjectLoader.js";
@@ -14,6 +15,7 @@ interface MathSubjectModuleShape extends SubjectModule {
   exercises: ExerciseDefinition[];
   skillsReference?: { en: Partial<Record<SkillsFrameworkTier, string[]>> };
   skillReferenceIds?: Partial<Record<SkillsFrameworkTier, string[]>>;
+  syllabus?: SyllabusData;
 }
 
 /** Fetches `url`'s response body as text and re-encodes it as a `data:text/javascript` URL,
@@ -49,6 +51,7 @@ export interface MathPrerenderData {
   exercises: ExerciseDefinition[];
   skillsEn: Partial<Record<SkillsFrameworkTier, string[]>>;
   skillReferenceIds: Partial<Record<SkillsFrameworkTier, string[]>>;
+  syllabus?: SyllabusData | undefined;
 }
 
 export async function loadMathPrerenderData(baseUrl: string): Promise<MathPrerenderData> {
@@ -86,6 +89,7 @@ export async function loadMathPrerenderData(baseUrl: string): Promise<MathPreren
       exercises: mod.exercises,
       skillsEn: mod.skillsReference?.en ?? {},
       skillReferenceIds: mod.skillReferenceIds ?? {},
+      syllabus: mod.syllabus,
     };
   } catch {
     return empty;

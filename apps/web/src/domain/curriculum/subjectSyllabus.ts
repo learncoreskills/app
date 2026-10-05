@@ -186,26 +186,28 @@ export function activityKeyFromUrlSlug(slug: string): string {
 }
 
 /** Grade tier <-> internal `Grade` mapping shared by `SubjectPracticePage.tsx` and `SyllabusView.tsx`. */
-export const GRADE_TIER: Record<"P" | 1 | 2 | 3 | 4 | 5, SkillsFrameworkTier> = {
-  P: "P",
+export const GRADE_TIER: Record<"P" | 1 | 2 | 3 | 4 | 5 | 6, SkillsFrameworkTier> = {
+  P: "K",
   1: "G1",
   2: "G2",
   3: "G3",
   4: "G4",
   5: "G5",
+  6: "G6",
 };
 
 /** Reverse of `GRADE_TIER` — 041-syllabus-grade-url-structure (T019): a grade-scoped deep-link
  *  URL's `:grade` param is a `SkillsFrameworkTier` string (the same vocabulary `routes.ts` emits,
  *  research.md Decision 2); `SubjectPracticePage` needs the internal `Grade` value back from it
  *  to read `grade` from the URL directly instead of inferring it via `findGradeForItemSlug`. */
-export const GRADE_FROM_TIER: Record<SkillsFrameworkTier, "P" | 1 | 2 | 3 | 4 | 5> = {
-  P: "P",
+export const GRADE_FROM_TIER: Record<SkillsFrameworkTier, "P" | 1 | 2 | 3 | 4 | 5 | 6> = {
+  K: "P",
   G1: 1,
   G2: 2,
   G3: 3,
   G4: 4,
   G5: 5,
+  G6: 6,
 };
 
 /** URL-facing casing for a grade tier segment: lowercase, for consistency with every other path

@@ -29,8 +29,8 @@ export interface Competency {
   descriptionKey: string;
   /** References exactly one Subject.id. */
   subjectId: string;
-  /** Target Grade: "P" (pre-school baseline, below Grade 1) or 1-5. */
-  targetGrade: "P" | 1 | 2 | 3 | 4 | 5;
+  /** Target Grade: "P" (pre-school baseline, legacy tier), "K" (kindergarten) or 1-6 (G6 is the non-gating bridge). */
+  targetGrade: "P" | "K" | 1 | 2 | 3 | 4 | 5 | 6;
   /** Number of difficulty grades this competency exposes, owned per-competency (>= 1). */
   gradeCount: number;
   /**

@@ -70,7 +70,7 @@ describe("AppNav current-page indicator", () => {
 
   // Mathematics nests topic, skill and activity under the grade: /mathematics/:grade/:topic/:skill/activities/:key.
   it("extends the trail with 'Grade | Topic | Skill | Activity | <name>' for a skill's activity page", () => {
-    renderAt("/mathematics/p/geometry/baseline-shapes/activities/baseline-shape-recognition");
+    renderAt("/mathematics/k/geometry/baseline-shapes/activities/baseline-shape-recognition");
     expect(getBreadcrumb().textContent).toBe(
       "Home | Mathematics | Pre-school baseline | Geometry | Place objects with position words | Activity | Shape Recognition",
     );
@@ -82,35 +82,35 @@ describe("AppNav current-page indicator", () => {
   });
 
   it("ends the trail at 'Topic | Activity' on a topic's own activities page", () => {
-    renderAt("/mathematics/p/geometry/activities");
+    renderAt("/mathematics/k/geometry/activities");
     expect(getBreadcrumb().textContent).toBe("Home | Mathematics | Pre-school baseline | Geometry | Activity");
   });
 
   it("ends the trail at the skill's own name for a skill page", () => {
-    renderAt("/mathematics/p/geometry/baseline-shapes");
+    renderAt("/mathematics/k/geometry/baseline-shapes");
     expect(getBreadcrumb().textContent).toBe(
       "Home | Mathematics | Pre-school baseline | Geometry | Place objects with position words",
     );
   });
 
   it("falls back to the raw slug when the skill's own row can't be found", () => {
-    renderAt("/mathematics/p/geometry/not-a-real-slug");
+    renderAt("/mathematics/k/geometry/not-a-real-slug");
     expect(getBreadcrumb().textContent).toBe(
       "Home | Mathematics | Pre-school baseline | Geometry | not-a-real-slug",
     );
   });
 
   it("points every crumb at the page one level up, not the current page", () => {
-    renderAt("/mathematics/p/geometry/baseline-shapes/activities/baseline-shape-recognition");
-    expect(screen.getByRole("link", { name: "Pre-school baseline" })).toHaveAttribute("href", "/en/mathematics/p");
-    expect(screen.getByRole("link", { name: "Geometry" })).toHaveAttribute("href", "/en/mathematics/p/geometry");
+    renderAt("/mathematics/k/geometry/baseline-shapes/activities/baseline-shape-recognition");
+    expect(screen.getByRole("link", { name: "Kindergarten" })).toHaveAttribute("href", "/en/mathematics/k");
+    expect(screen.getByRole("link", { name: "Geometry" })).toHaveAttribute("href", "/en/mathematics/k/geometry");
     expect(screen.getByRole("link", { name: /Place objects with position words/ })).toHaveAttribute(
       "href",
-      "/en/mathematics/p/geometry/baseline-shapes",
+      "/en/mathematics/k/geometry/baseline-shapes",
     );
     expect(screen.getByRole("link", { name: "Activity" })).toHaveAttribute(
       "href",
-      "/en/mathematics/p/geometry/baseline-shapes/activities",
+      "/en/mathematics/k/geometry/baseline-shapes/activities",
     );
   });
 

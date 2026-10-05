@@ -28,7 +28,7 @@ function formatGrade(child: ChildProfile, noGradeSetLabel: string): string {
   if (child.birthYear != null) return String(child.birthYear);
   const grade = resolveSchoolGrade(child);
   if (grade === null || grade === undefined) return noGradeSetLabel;
-  return grade === "P" ? "P" : `G${grade}`;
+  return grade === "P" ? "K" : `G${grade}`;
 }
 
 // someimprovements.md #3: reuses LanguageFlagControl's SVG flags instead of emoji, which render
@@ -46,7 +46,7 @@ function pathWithoutLangPrefix(pathname: string): string {
   return match ? (match[2] === "" ? "/" : match[2]!) : pathname;
 }
 
-const GRADE_TIERS = new Set(["P", "G1", "G2", "G3", "G4", "G5"]);
+const GRADE_TIERS = new Set(["K", "G1", "G2", "G3", "G4", "G5", "G6"]);
 
 /** The activity's display label for a breadcrumb crumb, resolved the same way
  *  activitiesForRow (subjectSyllabus.ts) resolves it for the activity tiles themselves — falls

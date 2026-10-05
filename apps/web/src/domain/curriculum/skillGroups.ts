@@ -23,7 +23,7 @@ export interface MathSkillGroup {
 export const MATH_SKILL_GROUPS: MathSkillGroup[] = [
   {
     slug: "count-in-order",
-    tier: "P",
+    tier: "K",
     title: { en: "Count in order", fr: "Compter dans l'ordre" },
     description: {
       en: "Says the number words in order, from 1 to 10 and then up to 30 and by tens, without skipping or repeating.",
@@ -33,7 +33,7 @@ export const MATH_SKILL_GROUPS: MathSkillGroup[] = [
   },
   {
     slug: "count-a-set",
-    tier: "P",
+    tier: "K",
     title: { en: "Count a set", fr: "Compter une collection" },
     description: {
       en: "Counts a set of up to 20 objects, one number word per object, knows the last number tells how many, and knows the total stays the same when the objects are moved.",
@@ -43,7 +43,7 @@ export const MATH_SKILL_GROUPS: MathSkillGroup[] = [
   },
   {
     slug: "count-from-any-number",
-    tier: "P",
+    tier: "K",
     title: { en: "Count from any number", fr: "Compter à partir d'un nombre" },
     description: {
       en: "Counts forward from a given number (not always from 1) and counts backward from 10, then from 20.",
@@ -53,7 +53,7 @@ export const MATH_SKILL_GROUPS: MathSkillGroup[] = [
   },
   {
     slug: "next-and-before",
-    tier: "P",
+    tier: "K",
     title: { en: "Next, before, one more, one less", fr: "Après, avant, un de plus, un de moins" },
     description: {
       en: "Says which number comes next, and the number one more or one less than any number to 20, without counting from 1.",
@@ -63,7 +63,7 @@ export const MATH_SKILL_GROUPS: MathSkillGroup[] = [
   },
   {
     slug: "give-and-take",
-    tier: "P",
+    tier: "K",
     title: { en: "Give and take a number", fr: "Donner et prendre un nombre" },
     description: {
       en: "Gives or takes exactly the number of objects asked for from a larger pile (up to 5, then up to 20).",
@@ -73,7 +73,7 @@ export const MATH_SKILL_GROUPS: MathSkillGroup[] = [
   },
   {
     slug: "see-at-a-glance",
-    tier: "P",
+    tier: "K",
     title: { en: "See it at a glance", fr: "Voir d'un coup d'œil" },
     description: {
       en: "Says how many in a small group at a glance, without counting: 1 to 3 objects, then dice, finger and ten-frame patterns to 5.",
@@ -83,7 +83,7 @@ export const MATH_SKILL_GROUPS: MathSkillGroup[] = [
   },
   {
     slug: "read-numerals",
-    tier: "P",
+    tier: "K",
     title: { en: "Read numerals", fr: "Lire les chiffres et nombres" },
     description: {
       en: "Names the written numerals, 1 to 5 and then 0 to 20, and matches each to a set of that size.",
@@ -93,7 +93,7 @@ export const MATH_SKILL_GROUPS: MathSkillGroup[] = [
   },
   {
     slug: "compare-groups",
-    tier: "P",
+    tier: "K",
     title: { en: "Compare groups", fr: "Comparer des collections" },
     description: {
       en: "Compares two groups (by looking, pairing up or counting, up to 10 objects) and says which has more, fewer or the same.",
@@ -103,7 +103,7 @@ export const MATH_SKILL_GROUPS: MathSkillGroup[] = [
   },
   {
     slug: "compare-and-order-numerals",
-    tier: "P",
+    tier: "K",
     title: { en: "Compare and order numerals", fr: "Comparer et ranger les nombres écrits" },
     description: {
       en: "Says which of two written numerals (1 to 10) is greater, and puts numeral cards 0 to 10 in order, finding a missing one.",

@@ -14,7 +14,7 @@ const FIXTURE_POSTS = [
   { id: "post-a", date: "2026-09-14", title: "Post A", summary: "Summary A", contentUrl: "post-a.md" },
 ];
 
-const GRADE_TIERS: SkillsFrameworkTier[] = ["P", "G1", "G2", "G3", "G4", "G5"];
+const GRADE_TIERS: SkillsFrameworkTier[] = ["K", "G1", "G2", "G3", "G4", "G5", "G6"];
 
 /** Total syllabusEntry routes (someimprovements.md #8): one per skillsFrameworkSkillsByDomain
  *  label, across every subject (tracked ids plus reference-only domains) and every grade tier —
@@ -171,12 +171,12 @@ describe("allRoutes", () => {
       const routes = allRoutes().filter(
         (r) => r.kind === "syllabusEntry" && r.lang === "en" && r.path.startsWith("/mathematics/"),
       );
-      const expectedLabels = skillsFrameworkSkillsByDomain["mathematics"]?.P ?? [];
+      const expectedLabels = skillsFrameworkSkillsByDomain["mathematics"]?.K ?? [];
       const takenSlugs = new Set<string>();
-      // Mathematics rows live under their topic (`/mathematics/p/<topic>/<slug>`).
+      // Mathematics rows live under their topic (`/mathematics/k/<topic>/<slug>`).
       const expectedPaths = expectedLabels.map((label, index) => {
-        const topic = mathTopicIdForBullet("P", index);
-        return `/mathematics/p/${topic}/${uniqueSlugFor(label, takenSlugs)}`;
+        const topic = mathTopicIdForBullet("K", index);
+        return `/mathematics/k/${topic}/${uniqueSlugFor(label, takenSlugs)}`;
       });
       for (const path of expectedPaths) {
         expect(routes.some((r) => r.path === path), `expected a route at ${path}`).toBe(true);
@@ -203,7 +203,7 @@ describe("allRoutes", () => {
       const routes = allRoutes().filter(
         (r) => r.kind === "syllabusEntry" && r.lang === "en" && r.path.startsWith("/science/"),
       );
-      const expectedCount = (["P", "G1", "G2", "G3", "G4", "G5"] as const).reduce(
+      const expectedCount = (["K", "G1", "G2", "G3", "G4", "G5", "G6"] as const).reduce(
         (sum, tier) => sum + (skillsFrameworkSkillsByDomain["science"]?.[tier]?.length ?? 0),
         0,
       );
@@ -215,7 +215,7 @@ describe("allRoutes", () => {
     // any more — any URL still shaped that way is left to 404, not redirect.
     it("no longer emits a legacyRedirect descriptor at the old subjects-shaped flat syllabus path", () => {
       const routes = allRoutes();
-      const expectedLabels = skillsFrameworkSkillsByDomain["mathematics"]?.P ?? [];
+      const expectedLabels = skillsFrameworkSkillsByDomain["mathematics"]?.K ?? [];
       const takenSlugs = new Set<string>();
       for (const label of expectedLabels) {
         const slug = uniqueSlugFor(label, takenSlugs);
@@ -274,7 +274,7 @@ describe("allRoutes", () => {
         targetGrade,
         gradeCount: 1,
         prerequisiteIds: [],
-        frameworkSkillId: `mathematics.${targetGrade === "P" ? "P" : `G${targetGrade}`}.0`,
+        frameworkSkillId: `mathematics.${targetGrade === "P" ? "K" : `G${targetGrade}`}.0`,
       } as ReturnType<typeof competencyAt>;
     }
 

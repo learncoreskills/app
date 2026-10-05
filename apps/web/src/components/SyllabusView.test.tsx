@@ -12,7 +12,7 @@ import { SyllabusView, type SyllabusViewProps } from "./SyllabusView.js";
  *  bare `render(<SyllabusView .../>)`. `lang`/`subjectId`/`grade` default to values consistent with
  *  the initial route unless a test overrides them. */
 function renderView(props: Omit<SyllabusViewProps, "lang" | "subjectId" | "grade"> & Partial<Pick<SyllabusViewProps, "lang" | "subjectId" | "grade">>, lang: "en" | "fr" = "en") {
-  const { lang: propsLang, subjectId = "mathematics", grade = "P", ...rest } = props;
+  const { lang: propsLang, subjectId = "mathematics", grade = "K", ...rest } = props;
   const resolvedLang = propsLang ?? lang;
   return render(
     <MemoryRouter initialEntries={[`/${resolvedLang}/${subjectId}`]}>
@@ -171,7 +171,7 @@ describe("SyllabusView", () => {
         <Routes>
           <Route
             path="/:lang/*"
-            element={<SyllabusView rows={[row()]} lang="en" subjectId="mathematics" grade="P" />}
+            element={<SyllabusView rows={[row()]} lang="en" subjectId="mathematics" grade="K" />}
           />
         </Routes>
       </MemoryRouter>,
@@ -188,7 +188,7 @@ describe("SyllabusView", () => {
                 rows={[row()]}
                 lang="en"
                 subjectId="mathematics"
-                grade="P"
+                grade="K"
                 passedTotal={{ passed: 1, total: 2 }}
               />
             }
@@ -204,13 +204,13 @@ describe("SyllabusView", () => {
   it("links each row's title to its own grade-scoped /:id/:grade/:slug page", () => {
     renderView({ rows: [row({ id: "count-to-1000", topic: "numbers", label: "Count to 1000" })] }, "en");
     const link = screen.getByRole("link", { name: /Count to 1000/ });
-    expect(link).toHaveAttribute("href", "/en/mathematics/p/numbers/count-to-1000");
+    expect(link).toHaveAttribute("href", "/en/mathematics/k/numbers/count-to-1000");
   });
 
   it("uses the row's dotted id's last segment as the link slug for a tracked-competency row", () => {
     renderView({ rows: [row({ id: "math.number-sense.skip-counting", topic: "numbers", label: "Skip counting" })] }, "en");
     const link = screen.getByRole("link", { name: /Skip counting/ });
-    expect(link).toHaveAttribute("href", "/en/mathematics/p/numbers/skip-counting");
+    expect(link).toHaveAttribute("href", "/en/mathematics/k/numbers/skip-counting");
   });
 
   it("lowercases a non-P grade tier in the link too", () => {
@@ -257,7 +257,7 @@ describe("SyllabusView", () => {
     it("links each row's title to its /fr/... page in French", () => {
       renderView({ rows: [row({ id: "count-to-1000", topic: "numbers", label: "Compter jusqu'à 1000" })] }, "fr");
       const link = screen.getByRole("link", { name: /Compter jusqu'à 1000/ });
-      expect(link).toHaveAttribute("href", "/fr/mathematics/p/numbers/count-to-1000");
+      expect(link).toHaveAttribute("href", "/fr/mathematics/k/numbers/count-to-1000");
     });
 
     it("renders the score fraction in French too, using the same digits-only format (048-syllabus-progress-score)", () => {

@@ -67,16 +67,25 @@ describe("validateCompetencyModel — identity, grade, and target grade bounds",
     });
   });
 
-  it("rejects a targetGrade outside 1..5", () => {
-    const result = validateCompetencyModel(
-      [mathematics],
-      [competency({ targetGrade: 6 as Competency["targetGrade"] })],
-    );
-    expect(result.errors).toContainEqual({
-      kind: "invalid-target-grade",
-      competencyId: "math.addition.mental",
-      targetGrade: 6,
-    });
+  it("rejects a targetGrade outside K, P and 1..6", () => {
+    for (const bad of [7, 0, 2.5, "G1"]) {
+      const result = validateCompetencyModel(
+        [mathematics],
+        [competency({ targetGrade: bad as Competency["targetGrade"] })],
+      );
+      expect(result.errors).toContainEqual({
+        kind: "invalid-target-grade",
+        competencyId: "math.addition.mental",
+        targetGrade: bad,
+      });
+    }
+  });
+
+  it('accepts targetGrade "K" and 6 (057-detailed-syllabus-migration: K–G6 levels)', () => {
+    for (const targetGrade of ["K", 6] as Competency["targetGrade"][]) {
+      const result = validateCompetencyModel([mathematics], [competency({ targetGrade })]);
+      expect(result.errors).toEqual([]);
+    }
   });
 
   it('accepts targetGrade "P" (017-baseline-mastery-tracking: pre-school baseline tier)', () => {

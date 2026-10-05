@@ -107,9 +107,10 @@ export function validateCompetencyModel(
 
     if (
       competency.targetGrade !== "P" &&
+      competency.targetGrade !== "K" &&
       (!Number.isInteger(competency.targetGrade) ||
         competency.targetGrade < 1 ||
-        competency.targetGrade > 5)
+        competency.targetGrade > 6)
     ) {
       errors.push({
         kind: "invalid-target-grade",

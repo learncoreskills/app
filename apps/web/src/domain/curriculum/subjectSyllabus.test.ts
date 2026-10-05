@@ -11,7 +11,7 @@ import {
   uniqueSlugFor,
 } from "./subjectSyllabus.js";
 
-const TIERS: SkillsFrameworkTier[] = ["P", "G1", "G2", "G3", "G4", "G5"];
+const TIERS: SkillsFrameworkTier[] = ["K", "G1", "G2", "G3", "G4", "G5", "G6"];
 
 describe("resolveSubjectPage", () => {
   it("resolves a real, tracked subject", () => {
@@ -56,15 +56,15 @@ describe("buildReferenceSyllabusGrade", () => {
   }
 
   it("copies label text verbatim from the source array (FR-003)", () => {
-    const source = skillsFrameworkSkillsByDomain["science"]?.P ?? [];
-    const rows = buildReferenceSyllabusGrade("science", "P");
+    const source = skillsFrameworkSkillsByDomain["science"]?.K ?? [];
+    const rows = buildReferenceSyllabusGrade("science", "K");
     rows.forEach((row, index) => {
       expect(row.label).toBe(source[index]);
     });
   });
 
   it("returns Reference status with no icon and no activities under today's exercises data", () => {
-    const rows = buildReferenceSyllabusGrade("science", "P");
+    const rows = buildReferenceSyllabusGrade("science", "K");
     expect(rows.length).toBeGreaterThan(0);
     for (const row of rows) {
       expect(row.statusLabel).toBe("Reference");
@@ -75,15 +75,15 @@ describe("buildReferenceSyllabusGrade", () => {
   });
 
   it("returns an empty array for a domain/tier with no items", () => {
-    expect(buildReferenceSyllabusGrade("digital-literacy", "P")).toEqual([]);
+    expect(buildReferenceSyllabusGrade("digital-literacy", "K")).toEqual([]);
   });
 
   // someimprovements.md (#8): row ids are now human-readable slugs (this row's own URL segment,
   // seo/routes.ts), not a numeric domainKey.tier.index — never persisted anywhere, so safe to
   // change (see subjectSyllabus.ts's uniqueSlugFor/slugify doc comments).
   it("assigns a human-readable slug of each row's own label as its id", () => {
-    const source = skillsFrameworkSkillsByDomain["science"]?.P ?? [];
-    const rows = buildReferenceSyllabusGrade("science", "P");
+    const source = skillsFrameworkSkillsByDomain["science"]?.K ?? [];
+    const rows = buildReferenceSyllabusGrade("science", "K");
     const takenSlugs = new Set<string>();
     rows.forEach((row, index) => {
       expect(row.id).toBe(uniqueSlugFor(source[index] as string, takenSlugs));
@@ -91,7 +91,7 @@ describe("buildReferenceSyllabusGrade", () => {
   });
 
   it("disambiguates two rows sharing the same slugified label within one grade", () => {
-    const rows = buildReferenceSyllabusGrade("science", "P");
+    const rows = buildReferenceSyllabusGrade("science", "K");
     const ids = rows.map((row) => row.id);
     expect(new Set(ids).size).toBe(ids.length);
   });

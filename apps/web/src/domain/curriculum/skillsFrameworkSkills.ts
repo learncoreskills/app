@@ -28,20 +28,21 @@
  */
 import { getLoadedSubjectModule, subscribeToSubjectLoader } from "../session/subjectLoader.js";
 
-export type SkillsFrameworkTier = "P" | "G1" | "G2" | "G3" | "G4" | "G5";
+export type SkillsFrameworkTier = "K" | "G1" | "G2" | "G3" | "G4" | "G5" | "G6";
 
 export const skillsFrameworkTierLabels: Record<SkillsFrameworkTier, string> = {
-  P: "Pre-school baseline",
+  K: "Kindergarten",
   G1: "Grade 1",
   G2: "Grade 2",
   G3: "Grade 3",
   G4: "Grade 4",
   G5: "Grade 5",
+  G6: "Grade 6",
 };
 
 export const skillsFrameworkSkillsByDomain: Record<string, Partial<Record<SkillsFrameworkTier, string[]>>> = {
   "language-literacy": {
-    P: [
+    K: [
       "Follows a two-step spoken instruction.",
       "Listens to a story for 10 minutes and answers questions about what happened.",
       "Speaks in full sentences a stranger can understand.",
@@ -176,7 +177,7 @@ export const skillsFrameworkSkillsByDomain: Record<string, Partial<Record<Skills
   },
   "mathematics": {},
   "science": {
-    P: [
+    K: [
       "Asks \"why?\" and \"what happens if?\" about the physical world.",
       "Knows living from non-living; names common animals and plants.",
       "Describes materials: hard, soft, rough, smooth, heavy, light.",
@@ -257,7 +258,7 @@ export const skillsFrameworkSkillsByDomain: Record<string, Partial<Record<Skills
     ],
   },
   "geography": {
-    P: [
+    K: [
       "Recognises their own home and street; knows their home town's name.",
     ],
     G1: [
@@ -316,7 +317,7 @@ export const skillsFrameworkSkillsByDomain: Record<string, Partial<Record<Skills
     ],
   },
   "history": {
-    P: [
+    K: [
       "Distinguishes yesterday, today and tomorrow.",
     ],
     G1: [
@@ -358,7 +359,7 @@ export const skillsFrameworkSkillsByDomain: Record<string, Partial<Record<Skills
     ],
   },
   "civics-ethics": {
-    P: [
+    K: [
       "Follows the rules of a game and of a room; knows rules apply to everyone.",
       "Takes turns; shares; says please and thank you.",
     ],
@@ -404,7 +405,7 @@ export const skillsFrameworkSkillsByDomain: Record<string, Partial<Record<Skills
     ],
   },
   "money-financial-literacy": {
-    P: [
+    K: [
       "Knows money is exchanged for things, and that things cost different amounts.",
     ],
     G1: [
@@ -512,7 +513,7 @@ export const skillsFrameworkSkillsByDomain: Record<string, Partial<Record<Skills
     ],
   },
   "physical-skills-sport": {
-    P: [
+    K: [
       "Runs, stops and changes direction without falling.",
       "Jumps with two feet; hops on one; climbs; walks up and down stairs with alternating feet.",
       "Throws and catches a large ball.",
@@ -594,7 +595,7 @@ export const skillsFrameworkSkillsByDomain: Record<string, Partial<Record<Skills
     ],
   },
   "health-safety-first-aid": {
-    P: [
+    K: [
       "Washes hands after the toilet and before eating, unprompted.",
       "Uses the toilet independently.",
       "Brushes teeth with help.",
@@ -667,7 +668,7 @@ export const skillsFrameworkSkillsByDomain: Record<string, Partial<Record<Skills
     ],
   },
   "music": {
-    P: [
+    K: [
       "Sings familiar songs from memory, roughly in time.",
       "Claps along to a beat; copies a short clapped pattern.",
     ],
@@ -726,7 +727,7 @@ export const skillsFrameworkSkillsByDomain: Record<string, Partial<Record<Skills
     ],
   },
   "visual-arts": {
-    P: [
+    K: [
       "Draws a recognisable person with a head, a body and limbs.",
       "Names the primary colours; paints without fear of the paper.",
       "Cuts, sticks, folds and builds with blocks and junk materials.",
@@ -774,7 +775,7 @@ export const skillsFrameworkSkillsByDomain: Record<string, Partial<Record<Skills
     ],
   },
   "dance-drama-performance": {
-    P: [
+    K: [
       "Moves freely to music without self-consciousness.",
       "Plays pretend, sustaining a role with others.",
     ],
@@ -811,7 +812,7 @@ export const skillsFrameworkSkillsByDomain: Record<string, Partial<Record<Skills
     ],
   },
   "practical-life": {
-    P: [
+    K: [
       "Dresses and undresses themselves completely, including shoes.",
       "Eats with cutlery at a table; clears their own plate.",
       "Helps in the kitchen: stirs, pours, washes vegetables.",
@@ -871,7 +872,7 @@ export const skillsFrameworkSkillsByDomain: Record<string, Partial<Record<Skills
     ],
   },
   "outdoors-nature": {
-    P: [
+    K: [
       "Plays outdoors in all weathers, comfortably.",
       "Names common animals and knows a tree from a bush.",
     ],
@@ -915,7 +916,7 @@ export const skillsFrameworkSkillsByDomain: Record<string, Partial<Record<Skills
     ],
   },
   "social-emotional": {
-    P: [
+    K: [
       "Names the basic emotions in themselves: happy, sad, angry, scared.",
       "Separates from a parent without distress.",
       "Shares and takes turns; plays alongside and with other children.",
@@ -967,7 +968,7 @@ export const skillsFrameworkSkillsByDomain: Record<string, Partial<Record<Skills
     ],
   },
   "learning-how-to-learn": {
-    P: [
+    K: [
       "Sits and attends to one activity for ten minutes.",
       "Asks questions about everything, constantly.",
     ],
@@ -1048,7 +1049,7 @@ export const skillsFrameworkSkillsByDomain: Record<string, Partial<Record<Skills
     ],
   },
   "games-logic-strategy": {
-    P: [
+    K: [
       "Plays a simple board game, follows the rules and takes turns.",
     ],
     G1: [
@@ -1078,7 +1079,7 @@ export const skillsFrameworkSkillsByDomain: Record<string, Partial<Record<Skills
     ],
   },
   "general-knowledge": {
-    P: [
+    K: [
       "Knows their own family: names, relationships, where they live.",
     ],
     G1: [

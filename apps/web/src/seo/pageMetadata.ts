@@ -71,7 +71,7 @@ const SITE_COPY: Record<Language, { home: { title: string; description: string }
   },
 };
 
-const GRADE_TIERS: SkillsFrameworkTier[] = ["P", "G1", "G2", "G3", "G4", "G5"];
+const GRADE_TIERS: SkillsFrameworkTier[] = ["K", "G1", "G2", "G3", "G4", "G5", "G6"];
 
 /** Lowest/highest grade tier this domain's syllabus covers, and its total bullet count across all
  *  tiers — built from the same `skillsFrameworkSkillsByDomain` data the syllabus page itself

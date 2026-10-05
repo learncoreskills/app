@@ -8,7 +8,7 @@ import { getLoadedSubjectModule, subscribeToSubjectLoader } from "./subjectLoade
  *  (029-independent-deployment). */
 const MATH_SUBJECT_ID = "math";
 
-export type Grade = "P" | 1 | 2 | 3 | 4 | 5;
+export type Grade = "P" | 1 | 2 | 3 | 4 | 5 | 6;
 
 /** One selectable answer for a "choice" question (017-baseline-mastery-tracking). */
 export interface QuestionOption {

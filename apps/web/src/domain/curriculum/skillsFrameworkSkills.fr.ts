@@ -8,7 +8,7 @@ import { getLoadedSubjectModule, subscribeToSubjectLoader } from "../session/sub
 
 export const skillsFrameworkSkillsByDomainFr: Record<string, Partial<Record<SkillsFrameworkTier, string[]>>> = {
   "language-literacy": {
-    P: [
+    K: [
       "Suit une consigne orale en deux étapes.",
       "Écoute une histoire pendant 10 minutes et répond à des questions sur ce qui s'est passé.",
       "Parle en phrases complètes qu'un inconnu peut comprendre.",
@@ -143,7 +143,7 @@ export const skillsFrameworkSkillsByDomainFr: Record<string, Partial<Record<Skil
   },
   "mathematics": {},
   "science": {
-    P: [
+    K: [
       "Demande « pourquoi ? » et « qu'est-ce qui se passe si ? » à propos du monde physique.",
       "Distingue le vivant du non-vivant ; nomme des animaux et des plantes courants.",
       "Décrit des matériaux : dur, mou, rugueux, lisse, lourd, léger.",
@@ -224,7 +224,7 @@ export const skillsFrameworkSkillsByDomainFr: Record<string, Partial<Record<Skil
     ],
   },
   "geography": {
-    P: [
+    K: [
       "Reconnaît sa propre maison et sa rue ; connaît le nom de sa ville natale.",
     ],
     G1: [
@@ -283,7 +283,7 @@ export const skillsFrameworkSkillsByDomainFr: Record<string, Partial<Record<Skil
     ],
   },
   "history": {
-    P: [
+    K: [
       "Distingue hier, aujourd'hui et demain.",
     ],
     G1: [
@@ -325,7 +325,7 @@ export const skillsFrameworkSkillsByDomainFr: Record<string, Partial<Record<Skil
     ],
   },
   "civics-ethics": {
-    P: [
+    K: [
       "Suit les règles d'un jeu et d'une pièce ; sait que les règles s'appliquent à tout le monde.",
       "Attend son tour ; partage ; dit s'il te plaît et merci.",
     ],
@@ -371,7 +371,7 @@ export const skillsFrameworkSkillsByDomainFr: Record<string, Partial<Record<Skil
     ],
   },
   "money-financial-literacy": {
-    P: [
+    K: [
       "Sait que l'argent s'échange contre des choses, et que les choses coûtent des sommes différentes.",
     ],
     G1: [
@@ -479,7 +479,7 @@ export const skillsFrameworkSkillsByDomainFr: Record<string, Partial<Record<Skil
     ],
   },
   "physical-skills-sport": {
-    P: [
+    K: [
       "Court, s'arrête et change de direction sans tomber.",
       "Saute à deux pieds ; saute à cloche-pied sur un pied ; grimpe ; monte et descend les escaliers en alternant les pieds.",
       "Lance et attrape un gros ballon.",
@@ -561,7 +561,7 @@ export const skillsFrameworkSkillsByDomainFr: Record<string, Partial<Record<Skil
     ],
   },
   "health-safety-first-aid": {
-    P: [
+    K: [
       "Se lave les mains après les toilettes et avant de manger, sans qu'on le lui rappelle.",
       "Va aux toilettes de façon autonome.",
       "Se brosse les dents avec de l'aide.",
@@ -634,7 +634,7 @@ export const skillsFrameworkSkillsByDomainFr: Record<string, Partial<Record<Skil
     ],
   },
   "music": {
-    P: [
+    K: [
       "Chante des chansons connues de mémoire, à peu près en rythme.",
       "Frappe dans les mains en rythme ; reproduit un court motif frappé.",
     ],
@@ -693,7 +693,7 @@ export const skillsFrameworkSkillsByDomainFr: Record<string, Partial<Record<Skil
     ],
   },
   "visual-arts": {
-    P: [
+    K: [
       "Dessine une personne reconnaissable avec une tête, un corps et des membres.",
       "Nomme les couleurs primaires ; peint sans craindre la feuille.",
       "Découpe, colle, plie et construit avec des blocs et des matériaux de récupération.",
@@ -741,7 +741,7 @@ export const skillsFrameworkSkillsByDomainFr: Record<string, Partial<Record<Skil
     ],
   },
   "dance-drama-performance": {
-    P: [
+    K: [
       "Se déplace librement en musique sans gêne.",
       "Joue à faire semblant, en tenant un rôle avec d'autres.",
     ],
@@ -778,7 +778,7 @@ export const skillsFrameworkSkillsByDomainFr: Record<string, Partial<Record<Skil
     ],
   },
   "practical-life": {
-    P: [
+    K: [
       "S'habille et se déshabille entièrement seul, chaussures comprises.",
       "Mange avec des couverts à table ; débarrasse sa propre assiette.",
       "Aide en cuisine : remue, verse, lave des légumes.",
@@ -838,7 +838,7 @@ export const skillsFrameworkSkillsByDomainFr: Record<string, Partial<Record<Skil
     ],
   },
   "outdoors-nature": {
-    P: [
+    K: [
       "Joue dehors par tous les temps, avec aisance.",
       "Nomme des animaux courants et distingue un arbre d'un buisson.",
     ],
@@ -882,7 +882,7 @@ export const skillsFrameworkSkillsByDomainFr: Record<string, Partial<Record<Skil
     ],
   },
   "social-emotional": {
-    P: [
+    K: [
       "Nomme les émotions de base chez lui-même : content, triste, en colère, effrayé.",
       "Se sépare d'un parent sans détresse.",
       "Partage et attend son tour ; joue à côté d'autres enfants et avec eux.",
@@ -934,7 +934,7 @@ export const skillsFrameworkSkillsByDomainFr: Record<string, Partial<Record<Skil
     ],
   },
   "learning-how-to-learn": {
-    P: [
+    K: [
       "S'assoit et se concentre sur une activité pendant dix minutes.",
       "Pose des questions sur tout, en permanence.",
     ],
@@ -1015,7 +1015,7 @@ export const skillsFrameworkSkillsByDomainFr: Record<string, Partial<Record<Skil
     ],
   },
   "games-logic-strategy": {
-    P: [
+    K: [
       "Joue à un jeu de société simple, suit les règles et attend son tour.",
     ],
     G1: [
@@ -1045,7 +1045,7 @@ export const skillsFrameworkSkillsByDomainFr: Record<string, Partial<Record<Skil
     ],
   },
   "general-knowledge": {
-    P: [
+    K: [
       "Connaît sa propre famille : noms, liens de parenté, lieu de vie.",
     ],
     G1: [
@@ -1106,10 +1106,11 @@ subscribeToSubjectLoader(() => {
 syncMathSkillsReferenceFromLoader();
 
 export const skillsFrameworkTierLabelsFr: Record<SkillsFrameworkTier, string> = {
-  P: "Maternelle",
+  K: "Maternelle",
   G1: "Niveau 1",
   G2: "Niveau 2",
   G3: "Niveau 3",
   G4: "Niveau 4",
   G5: "Niveau 5",
+  G6: "Niveau 6",
 };

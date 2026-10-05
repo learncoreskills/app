@@ -13,7 +13,7 @@ import { mathTopicIdForBullet, mathTopicIdsForTier } from "../domain/curriculum/
 import type { RouteDescriptor, SubjectGradeRouteDescriptor, SyllabusItemRouteDescriptor } from "./types.js";
 
 const LANGUAGES: Language[] = ["en", "fr"];
-const GRADE_TIERS: SkillsFrameworkTier[] = ["P", "G1", "G2", "G3", "G4", "G5"];
+const GRADE_TIERS: SkillsFrameworkTier[] = ["K", "G1", "G2", "G3", "G4", "G5", "G6"];
 
 /** One `RouteDescriptor` per language for the same logical page (data-model.md validation rule:
  *  every route MUST have both an "en" and an "fr" entry). */
@@ -143,11 +143,11 @@ function syllabusEntryRoutes(): RouteDescriptor[] {
   });
 }
 
-/** `Competency.targetGrade` ("P" | 1-5) to this codebase's `SkillsFrameworkTier` URL vocabulary —
+/** `Competency.targetGrade` ("P" | "K" | 1-6) to this codebase's `SkillsFrameworkTier` URL vocabulary —
  *  same mapping `HomeIntro.tsx`'s `gradeLabelKey` already uses (research.md Decision 2: no second,
  *  parallel grade-naming scheme). */
 function tierForTargetGrade(targetGrade: Competency["targetGrade"]): SkillsFrameworkTier {
-  return targetGrade === "P" ? "P" : (`G${targetGrade}` as SkillsFrameworkTier);
+  return targetGrade === "P" || targetGrade === "K" ? "K" : (`G${targetGrade}` as SkillsFrameworkTier);
 }
 
 /**
@@ -178,7 +178,7 @@ function activityRoutes(): RouteDescriptor[] {
     // without reference ids) has no place in the topic-nested URL space and gets no page.
     const placements = new Map<string, { tier: SkillsFrameworkTier; topic: string; skill: string }>();
     for (const competency of exercise.competencies) {
-      const match = /^mathematics\.(P|G[1-5])\.(\d+)$/.exec(competency.frameworkSkillId ?? "");
+      const match = /^mathematics\.(K|G[1-6])\.(\d+)$/.exec(competency.frameworkSkillId ?? "");
       const tier = match !== null ? (match[1] as SkillsFrameworkTier) : tierForTargetGrade(competency.targetGrade);
       const topic = match !== null ? mathTopicIdForBullet(tier, Number(match[2])) : undefined;
       if (topic === undefined) continue;

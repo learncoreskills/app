@@ -16,8 +16,8 @@ const TEASER_COMPETENCY_IDS = [
   "math.number-sense.skip-counting",
 ] as const;
 
-function gradeLabelKey(targetGrade: "P" | 1 | 2 | 3 | 4 | 5): string {
-  return `skillsFramework.tier.${targetGrade === "P" ? "P" : `G${targetGrade}`}`;
+function gradeLabelKey(targetGrade: "P" | "K" | 1 | 2 | 3 | 4 | 5 | 6): string {
+  return `skillsFramework.tier.${targetGrade === "P" || targetGrade === "K" ? targetGrade : `G${targetGrade}`}`;
 }
 
 const iconProps = {
