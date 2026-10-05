@@ -96,151 +96,12 @@ describe("App", () => {
     expect(screen.getByLabelText("Child's name")).toBeInTheDocument();
   });
 
-  it("runs a full session end to end and marks the competency Passed on the Syllabus (024-syllabus-competency-score)", async () => {
-    const user = userEvent.setup();
-    render(<App />);
+  // Starting a session from the syllabus (an activity chip/button) needs the per-skill activity list
+  // that 057 brings back in Phase 4 (T026-T029), and its Passed status the skill-based progress of
+  // Phase 5 (T031-T036). Until then no syllabus row offers an activity to start.
+  it.todo("runs a full session end to end and marks the skill Passed on the Syllabus (024-syllabus-competency-score; 057 T026/T035)");
 
-    // SwitchKidCard is always visible inline on the home page.
-    await user.type(screen.getByLabelText("Child's name"), "Alex");
-    await user.click(screen.getByRole("button", { name: "Add child" }));
-
-    // Wait for Alex to appear as the active child in the nav bar (SwitchKidCard on Home also
-    // shows "Alex" once created, so this is scoped to AppNav's own child-name element).
-    await waitFor(
-      () => expect(screen.getByText("Alex", { selector: ".app-nav-child-name" })).toBeInTheDocument(),
-      { timeout: 100000 },
-    );
-
-    // Wait for the subjects list to appear
-    await waitFor(() => expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument(), { timeout: 100000 });
-    await goToMathematics(user);
-
-    // Before any attempt, Addition is listed as "Not yet" on the Grade 1 Add & subtract syllabus (a
-    // new child with no school grade set starts at "P"'s topic overview, so advance one grade
-    // first, then open the topic).
-    await user.click(screen.getByRole("button", { name: /Next grade/ }));
-    await openTopic(user, "Add & subtract");
-    const additionRowBefore = screen
-      .getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-description" })
-      .closest<HTMLElement>(".syllabus-entry")!;
-    expect(within(additionRowBefore).getByText("Not yet")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Activity" }));
-
-    // Answer every question correctly across two 10-question sessions (read the operands off the
-    // DOM) so the outcome is deterministic: 20/20 correct at Grade 1 crosses the new
-    // FAST_PASS_ATTEMPTS floor (024-syllabus-competency-score FR-004, 20 attempts minimum) at
-    // >=80%, a "strong" result that moves Addition's derived current grade up to Grade 2 for the
-    // next session — with zero attempts recorded yet at that new grade, the tag now shows the
-    // *new* grade alongside a "not enough attempts yet" score, not a percentage carried over from
-    // Grade 1.
-    for (let session = 0; session < 2; session++) {
-      await user.click(screen.getByRole("button", { name: "Addition" }));
-      expect(await screen.findByText("Question 1 of 10", {}, { timeout: 100000 })).toBeInTheDocument();
-
-      for (let i = 0; i < 10; i++) {
-        const equation = (await screen.findByText(/\+.*=/, { selector: ":not(a)" }, { timeout: 100000 })).textContent ?? "";
-        const digits = equation.match(/\d+/g)!.map(Number);
-        const sum = digits[0]! + digits[1]!;
-        await user.type(screen.getByLabelText("answer"), String(sum));
-        await user.click(screen.getByRole("button", { name: "Submit" }));
-        if (i < 9) {
-          await waitFor(
-            () => expect(screen.getByText(`Question ${i + 2} of 10`)).toBeInTheDocument(),
-            { timeout: 10000 },
-          );
-        }
-      }
-
-      await waitFor(
-        () => expect(screen.getByRole("button", { name: "Addition" })).toBeInTheDocument(),
-        { timeout: 10000 },
-      );
-    }
-
-    // 20/20 correct at Grade 1 crosses the FAST_PASS_ATTEMPTS floor (024-syllabus-competency-score
-    // FR-004, 20 attempts minimum) at >=80%, so Addition now shows Passed on the Grade 1 syllabus.
-    // Grade and topic selection are shared across tabs (someimprovements.md #7), so it's still at
-    // Grade 1 Add & subtract from earlier — no extra navigation needed here.
-    await user.click(screen.getByRole("button", { name: "Syllabus" }));
-    const additionRowAfter = screen
-      .getByText("Adds and subtracts within 20 using strategies (count on, make ten, doubles, near doubles); fluent within 10.", { selector: ".syllabus-entry-description" })
-      .closest<HTMLElement>(".syllabus-entry")!;
-    expect(within(additionRowAfter).getByText("Passed")).toBeInTheDocument();
-  }, 240000);
-
-  it("lets a child with existing Grade 1 mastery immediately start a baseline module, and vice versa (017 FR-006/SC-005)", async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    await user.type(screen.getByLabelText("Child's name"), "Alex");
-    await user.click(screen.getByRole("button", { name: "Add child" }));
-
-    // Wait for the subjects list to appear
-    await waitFor(() => expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument(), { timeout: 100000 });
-
-    // Build real Grade 1 addition mastery first. A new child with no school grade opens at the
-    // lowest available grade ("P") — Addition (Grade 1, Add & subtract) is one "Next grade" away.
-    await goToMathematics(user);
-    await user.click(screen.getByRole("button", { name: /Next grade/ }));
-    await openTopic(user, "Add & subtract");
-    await user.click(screen.getByRole("button", { name: "Activity" }));
-    await user.click(await screen.findByRole("button", { name: "Addition" }));
-    for (let i = 0; i < 10; i++) {
-      const equation = (await screen.findByText(/\+.*=/, { selector: ":not(a)" }, { timeout: 100000 })).textContent ?? "";
-      const digits = equation.match(/\d+/g)!.map(Number);
-      const sum = digits[0]! + digits[1]!;
-      await user.type(screen.getByLabelText("answer"), String(sum));
-      await user.click(screen.getByRole("button", { name: "Submit" }));
-      if (i < 9) {
-        await waitFor(
-          () => expect(screen.getByText(`Question ${i + 2} of 10`)).toBeInTheDocument(),
-          { timeout: 10000 },
-        );
-      }
-    }
-    await waitFor(
-      () => expect(screen.getByRole("button", { name: "Addition" })).toBeInTheDocument(),
-      { timeout: 10000 },
-    );
-
-    // With that Grade 1 mastery now recorded, a baseline module ("P" tier) must still be
-    // immediately selectable and startable — no prerequisite-completion step, no lock, no extra
-    // screen. Grade selection drives the Activity tab, so browse back to "P" and to the Geometry
-    // topic (where Shape Recognition lives) first.
-    await user.click(screen.getByRole("button", { name: /Previous grade/ }));
-    await user.click(screen.getByRole("link", { name: /Pre-school baseline/ }));
-    await openTopic(user, "Geometry");
-    await user.click(screen.getByRole("button", { name: "Activity" }));
-    await user.click(await screen.findByRole("button", { name: "Shape Recognition" }));
-    expect(await screen.findByText("Question 1 of 10", {}, { timeout: 100000 })).toBeInTheDocument();
-    // A choice-kind question renders tappable options, not the numeric keypad used above.
-    expect(screen.queryByLabelText("answer")).not.toBeInTheDocument();
-
-    for (let i = 0; i < 10; i++) {
-      // Scoped to the answer-options group so only its buttons are picked up here.
-      const optionsGroup = screen.getByRole("group", { name: "answer options" });
-      const optionButtons = within(optionsGroup).getAllByRole("button");
-      await user.click(optionButtons[0]!);
-      if (i < 9) {
-        await waitFor(
-          () => expect(screen.getByText(`Question ${i + 2} of 10`)).toBeInTheDocument(),
-          { timeout: 10000 },
-        );
-      }
-    }
-
-    // Symmetrically: with baseline mastery now also recorded, Grade 1 addition is, still,
-    // immediately selectable too (it never became unavailable in the first place).
-    await waitFor(
-      () => expect(screen.getByRole("button", { name: "Shape Recognition" })).toBeInTheDocument(),
-      { timeout: 10000 },
-    );
-    await user.click(screen.getByRole("button", { name: /Next grade/ }));
-    await user.click(screen.getByRole("link", { name: /Grade 1/ }));
-    await openTopic(user, "Add & subtract");
-    await user.click(screen.getByRole("button", { name: "Activity" }));
-    expect(await screen.findByRole("button", { name: "Addition" })).not.toBeDisabled();
-  }, 240000);
+  it.todo("lets a child with existing Grade 1 mastery immediately start a baseline module, and vice versa (017 FR-006/SC-005; 057 T026)");
 
   it("keeps two children's mastery fully separate when switching", async () => {
     const user = userEvent.setup();
@@ -280,16 +141,16 @@ describe("App", () => {
 
     // Wait for the subjects list to appear
     await waitFor(() => expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument(), { timeout: 100000 });
-    expect(screen.queryByRole("button", { name: "Addition" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Activity" })).not.toBeInTheDocument();
 
     await goToMathematics(user);
     // Mathematics's page opens on the grade's topic overview — a topic's Syllabus tab, then its
     // Activity tab (renamed from Practice), is reached from there.
-    expect(screen.queryByRole("button", { name: "Addition" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Activity" })).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Next grade/ }));
-    await openTopic(user, "Add & subtract");
+    await openTopic(user, "Operations");
     await user.click(screen.getByRole("button", { name: "Activity" }));
-    expect(await screen.findByRole("button", { name: "Addition" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Activity" })).toHaveClass("active");
     expect(screen.queryByLabelText("Child's name")).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Toggle menu" }));
@@ -434,7 +295,7 @@ describe("existing URLs still resolve after the independent-deployment restructu
 
       // /:lang/mathematics redirects to the default grade's topic overview.
       expect(
-        await screen.findByRole("link", { name: lang === "en" ? /Numbers/ : /Nombres/ }, { timeout: 10000 }),
+        await screen.findByRole("link", { name: lang === "en" ? /Number sense/ : /Sens du nombre/ }, { timeout: 10000 }),
       ).toBeInTheDocument();
     },
   );
@@ -497,19 +358,19 @@ describe("URL-based language routing (027-seo-optimization)", () => {
 
   it("renders SubjectPracticePage at both /en/mathematics and /fr/mathematics", async () => {
     const en = renderSubjectAt("/en/mathematics");
-    expect(await screen.findByRole("link", { name: /Numbers/ }, { timeout: 10000 })).toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: /Number sense/ }, { timeout: 10000 })).toBeInTheDocument();
     en.unmount();
 
-    // 028-french-localization: the topic names are genuinely translated ("Nombres"), superseding
+    // 028-french-localization: the topic names are genuinely translated ("Sens du nombre"), superseding
     // this test's original 027-era assumption that French reused the English labels verbatim.
     renderSubjectAt("/fr/mathematics");
-    expect(await screen.findByRole("link", { name: /Nombres/ }, { timeout: 10000 })).toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: /Sens du nombre/ }, { timeout: 10000 })).toBeInTheDocument();
   });
 
   it("renders /fr/mathematics successfully with its chrome text now in French (028-french-localization; no 404, spec Edge Case)", async () => {
     renderSubjectAt("/fr/mathematics");
     expect(screen.queryByText(/couldn't be found/i)).not.toBeInTheDocument();
-    expect(await screen.findByRole("link", { name: /Nombres/ }, { timeout: 10000 })).toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: /Sens du nombre/ }, { timeout: 10000 })).toBeInTheDocument();
   });
 
   // 047-flatten-subject-urls: the bare `/subjects/:subjectId` redirect route this test covered is
