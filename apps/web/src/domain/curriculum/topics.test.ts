@@ -1,4 +1,7 @@
+import mathSubjectEntry from "@learncoreskills/subject-math";
 import { afterEach, describe, expect, it } from "vitest";
+
+import { seedSubjectForTests } from "../session/subjectLoader.js";
 
 import {
   isMathTopicId,
@@ -37,7 +40,10 @@ afterEach(() => {
 });
 
 describe("topics", () => {
-  it("is empty until a syllabus has loaded", () => {
+  it("is empty until a syllabus has loaded", async () => {
+    // test-setup seeds the real module; an older published subject has no `syllabus` at all.
+    const mod = await mathSubjectEntry();
+    seedSubjectForTests("math", { ...mod, syllabus: undefined } as typeof mod);
     expect(mathTopics()).toEqual([]);
     expect(isMathTopicId("op")).toBe(false);
     expect(mathTopicIdsForTier("G3")).toEqual([]);

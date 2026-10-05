@@ -1,8 +1,10 @@
 import type { Competency } from "@learncoreskills/competency-model";
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
-import { afterEach, describe, expect, it } from "vitest";
+import mathSubjectEntry from "@learncoreskills/subject-math";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { exercises, type ExerciseDefinition } from "../session/exerciseRegistry.js";
+import { seedSubjectForTests } from "../session/subjectLoader.js";
 
 import { skillsFrameworkSkillsByDomain } from "./skillsFrameworkSkills.js";
 import { buildMathematicsSyllabusGrade } from "./syllabus.js";
@@ -56,7 +58,15 @@ function signalsFor(competencyId: string, grade: number, count: number, correctC
   }));
 }
 
-describe("buildMathematicsSyllabusGrade", () => {
+// These cover the legacy bullet view, which a published subject without the 057 `syllabus` falls
+// back to for one release (contracts/syllabus-dataset.md): seed the real module minus its syllabus.
+describe("buildMathematicsSyllabusGrade (module without a detailed syllabus)", () => {
+  beforeEach(async () => {
+    const mod = await mathSubjectEntry();
+    await mod.register();
+    seedSubjectForTests("math", { ...mod, syllabus: undefined } as typeof mod);
+  });
+
   it("weights a row's activities (1:2) and keeps Passed/Not-yet consistent with the weighted score (054 FR-008)", () => {
     const a = competency({ id: "a", targetGrade: 1, frameworkSkillId: "mathematics.G1.0" });
     addActivity("small", "a", 1);
