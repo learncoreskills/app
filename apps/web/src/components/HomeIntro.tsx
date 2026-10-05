@@ -17,7 +17,7 @@ const TEASER_COMPETENCY_IDS = [
 ] as const;
 
 function gradeLabelKey(targetGrade: "P" | "K" | 1 | 2 | 3 | 4 | 5 | 6): string {
-  return `skillsFramework.tier.${targetGrade === "P" || targetGrade === "K" ? targetGrade : `G${targetGrade}`}`;
+  return `skillsFramework.tier.${targetGrade === "P" || targetGrade === "K" ? "K" : `G${targetGrade}`}`;
 }
 
 const iconProps = {

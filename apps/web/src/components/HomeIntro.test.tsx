@@ -60,10 +60,10 @@ describe("HomeIntro", () => {
       const expectedTopics =
         lang === "en"
           ? [
-              { grade: "Pre-school baseline", name: "Counting to 20" },
-              { grade: "Pre-school baseline", name: "Subitizing to 5" },
-              { grade: "Pre-school baseline", name: "Concrete Addition & Subtraction" },
-              { grade: "Pre-school baseline", name: "Shape Recognition" },
+              { grade: "Kindergarten", name: "Counting to 20" },
+              { grade: "Kindergarten", name: "Subitizing to 5" },
+              { grade: "Kindergarten", name: "Concrete Addition & Subtraction" },
+              { grade: "Kindergarten", name: "Shape Recognition" },
               { grade: "Grade 1", name: "Mental Addition" },
               { grade: "Grade 1", name: "Mental Subtraction" },
               { grade: "Grade 1", name: "Skip Counting" },

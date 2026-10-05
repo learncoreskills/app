@@ -2,7 +2,11 @@ import { createChildProfile } from "@learncoreskills/profiles";
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes, useNavigate } from "react-router-dom";
+import { syllabus } from "@learncoreskills/subject-math";
 import { beforeEach, describe, expect, it } from "vitest";
+
+import { skillUrlSlug } from "../../domain/curriculum/subjectPaths.js";
+import { exercises } from "../../domain/session/exerciseRegistry.js";
 
 import { ProfilesProvider } from "../../hooks/useProfiles.js";
 import { birthYearForGrade } from "../../testBirthYear.js";
@@ -69,48 +73,51 @@ describe("AppNav current-page indicator", () => {
   });
 
   // Mathematics nests topic, skill and activity under the grade: /mathematics/:grade/:topic/:skill/activities/:key.
+  // 057: the skill is a detailed-syllabus skill (K-GEO-1, one built activity), the topic one of the 16.
+  const geoSkill = syllabus.skills.find((skill) => skill.id === "K-GEO-1")!;
+  const geoSlug = skillUrlSlug(geoSkill);
+  const geoActivityKey = geoSkill.activities.find((link) => link.status === "built")!.exerciseKey!;
+  const geoActivityLabel = () => exercises.find((e) => e.key === geoActivityKey)!.label;
+  const GEO = "Shapes and angles";
+
   it("extends the trail with 'Grade | Topic | Skill | Activity | <name>' for a skill's activity page", () => {
-    renderAt("/mathematics/k/geometry/baseline-shapes/activities/baseline-shape-recognition");
+    renderAt(`/mathematics/k/geo/${geoSlug}/activities/${geoActivityKey}`);
     expect(getBreadcrumb().textContent).toBe(
-      "Home | Mathematics | Pre-school baseline | Geometry | Place objects with position words | Activity | Shape Recognition",
+      `Home | Mathematics | Kindergarten | ${GEO} | ${geoSkill.title.en} | Activity | ${geoActivityLabel()}`,
     );
   });
 
   it("resolves the grade label for an uppercase :grade segment too", () => {
-    renderAt("/mathematics/G1/geometry");
-    expect(getBreadcrumb().textContent).toBe("Home | Mathematics | Grade 1 | Geometry");
+    renderAt("/mathematics/G1/geo");
+    expect(getBreadcrumb().textContent).toBe(`Home | Mathematics | Grade 1 | ${GEO}`);
   });
 
   it("ends the trail at 'Topic | Activity' on a topic's own activities page", () => {
-    renderAt("/mathematics/k/geometry/activities");
-    expect(getBreadcrumb().textContent).toBe("Home | Mathematics | Pre-school baseline | Geometry | Activity");
+    renderAt("/mathematics/k/geo/activities");
+    expect(getBreadcrumb().textContent).toBe(`Home | Mathematics | Kindergarten | ${GEO} | Activity`);
   });
 
   it("ends the trail at the skill's own name for a skill page", () => {
-    renderAt("/mathematics/k/geometry/baseline-shapes");
-    expect(getBreadcrumb().textContent).toBe(
-      "Home | Mathematics | Pre-school baseline | Geometry | Place objects with position words",
-    );
+    renderAt(`/mathematics/k/geo/${geoSlug}`);
+    expect(getBreadcrumb().textContent).toBe(`Home | Mathematics | Kindergarten | ${GEO} | ${geoSkill.title.en}`);
   });
 
   it("falls back to the raw slug when the skill's own row can't be found", () => {
-    renderAt("/mathematics/k/geometry/not-a-real-slug");
-    expect(getBreadcrumb().textContent).toBe(
-      "Home | Mathematics | Pre-school baseline | Geometry | not-a-real-slug",
-    );
+    renderAt("/mathematics/k/geo/not-a-real-slug");
+    expect(getBreadcrumb().textContent).toBe(`Home | Mathematics | Kindergarten | ${GEO} | not-a-real-slug`);
   });
 
   it("points every crumb at the page one level up, not the current page", () => {
-    renderAt("/mathematics/k/geometry/baseline-shapes/activities/baseline-shape-recognition");
+    renderAt(`/mathematics/k/geo/${geoSlug}/activities/${geoActivityKey}`);
     expect(screen.getByRole("link", { name: "Kindergarten" })).toHaveAttribute("href", "/en/mathematics/k");
-    expect(screen.getByRole("link", { name: "Geometry" })).toHaveAttribute("href", "/en/mathematics/k/geometry");
-    expect(screen.getByRole("link", { name: /Place objects with position words/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: GEO })).toHaveAttribute("href", "/en/mathematics/k/geo");
+    expect(screen.getByRole("link", { name: geoSkill.title.en })).toHaveAttribute(
       "href",
-      "/en/mathematics/k/geometry/baseline-shapes",
+      `/en/mathematics/k/geo/${geoSlug}`,
     );
     expect(screen.getByRole("link", { name: "Activity" })).toHaveAttribute(
       "href",
-      "/en/mathematics/k/geometry/baseline-shapes/activities",
+      `/en/mathematics/k/geo/${geoSlug}/activities`,
     );
   });
 
