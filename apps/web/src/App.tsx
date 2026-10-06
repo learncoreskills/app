@@ -11,6 +11,11 @@ import { BlogPostPage } from "./components/docs/BlogPostPage.js";
 import { DocPage } from "./components/docs/DocPage.js";
 import { DocsIndex } from "./components/docs/DocsIndex.js";
 import { DocsLayout } from "./components/docs/DocsLayout.js";
+import { useAnalytics } from "./ads/analytics.js";
+import { useAdNavigationGuard } from "./ads/adScript.js";
+import { HouseBanner } from "./ads/HouseBanner.js";
+import { LegalPage } from "./components/LegalPage.js";
+import { SiteFooter } from "./components/SiteFooter.js";
 import { HomeIntro } from "./components/HomeIntro.js";
 import { NotFoundPage } from "./components/NotFoundPage.js";
 import { AppNav } from "./components/nav/AppNav.js";
@@ -77,6 +82,7 @@ function HomePage() {
           onSetAvatar={setAvatar}
         />
       )}
+      {activeChildId !== null && <HouseBanner />}
       {activeChildId !== null && <SubjectsList mathProgress={mathProgress} />}
       <BuildInfo subjectId="math" />
     </main>
@@ -163,6 +169,9 @@ function LanguageRoutes() {
         }
       />
       <Route path="/parent" element={<ParentArea />} />
+      <Route path="/privacy" element={<LegalPage page="privacy" />} />
+      <Route path="/about" element={<LegalPage page="about" />} />
+      <Route path="/contact" element={<LegalPage page="contact" />} />
       {/* 047-flatten-subject-urls (FR-006, research.md Decision 3): any unmatched path under
        *  `/:lang` — including the removed `/subjects/...` shape — 404s cleanly here instead of
        *  rendering blank, while staying inside the language chrome (AppNav keeps showing, the
@@ -207,6 +216,7 @@ function AppShell() {
          *  no recognizable `:lang` segment gets the same 404 treatment rather than staying blank. */}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      <SiteFooter />
     </BrowserRouter>
   );
 }
@@ -214,6 +224,8 @@ function AppShell() {
 /** Renders nothing; lives inside the router so `useRouteMetadata` can read the location. */
 function RouteMetadata() {
   useRouteMetadata();
+  useAdNavigationGuard();
+  useAnalytics();
   return null;
 }
 

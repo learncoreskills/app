@@ -288,6 +288,20 @@ describe("parseChildExport", () => {
     expect(result.data.monthlyScores).toEqual(v4Fixture.monthlyScores);
   });
 
+  it("round-trips profile.birthYear, accepts null, and a v4 file without it still parses", () => {
+    const withYear = parseChildExport({ ...validFile, profile: { ...validFile.profile, birthYear: 2019 } });
+    expect(withYear.ok && withYear.data.profile.birthYear).toBe(2019);
+    const withNull = parseChildExport({ ...validFile, profile: { ...validFile.profile, birthYear: null } });
+    expect(withNull.ok && withNull.data.profile.birthYear).toBeNull();
+    const without = parseChildExport(validFile);
+    expect(without.ok && "birthYear" in without.data.profile).toBe(false);
+  });
+
+  it.each([2019.5, "2019", 1800, 3000])("rejects an invalid profile.birthYear (%s)", (birthYear) => {
+    const result = parseChildExport({ ...validFile, profile: { ...validFile.profile, birthYear } });
+    expect(result).toEqual({ ok: false, reason: "invalid-shape" });
+  });
+
   it("rejects a file whose profile.currentGrade is out of range", () => {
     const result = parseChildExport({
       ...validFile,

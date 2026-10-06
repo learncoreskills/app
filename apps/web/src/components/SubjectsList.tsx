@@ -111,13 +111,15 @@ export function SubjectsList({ mathProgress }: { mathProgress?: ProgressCounts }
 
   return (
     <div className="subjects-container">
+      <div className="card">
+        <h2 className="card-title">
+          <span aria-hidden="true">📚</span>
+          {t("subjectsList.heading")}
+        </h2>
+        <p className="subjects-intro">{t("subjectsList.intro")}</p>
+      </div>
       {mathDomain && (
         <div className="card">
-          <h2 className="card-title">
-            <span aria-hidden="true">📚</span>
-            {t("subjectsList.heading")}
-          </h2>
-          <p className="subjects-intro">{t("subjectsList.intro")}</p>
           {noSubjectsAvailable ? (
             <p className="no-subjects-available">{t("subjectsList.noSubjectsAvailable")}</p>
           ) : (

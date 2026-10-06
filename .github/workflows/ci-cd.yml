@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # 058-adsense-compliance (Decision 5): lets blog/docs/subjects publishes trigger an app rebuild so
+  # the prerendered sitemap and article pages pick up newly published content.
+  workflow_dispatch:
   schedule:
     # Coverage gate (95%+ packages/core/*, 70% apps/web, ADR-0004) is expensive to run on every
     # push/PR, so it runs once daily here instead; lint/typecheck/test still run on every push/PR
@@ -108,7 +111,7 @@ jobs:
     # above) — not for docs/product or docs/architecture content anymore.
     name: Publish apps/web build to learncoreskills/distrib (GitHub Pages)
     needs: quality
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -168,3 +171,8 @@ jobs:
           user_name: "github-actions[bot]"
           user_email: "github-actions[bot]@users.noreply.github.com"
           commit_message: "Deploy ${{ github.repository }}@${{ github.sha }}"
+
+      # 058-adsense-compliance (US0, FR-001/FR-002): check the live site once Pages has propagated
+      # (smokeLive.mjs retries for up to ~5 minutes). Fails the job on any failing check.
+      - name: Post-deploy live-site smoke check
+        run: node apps/web/scripts/smokeLive.mjs

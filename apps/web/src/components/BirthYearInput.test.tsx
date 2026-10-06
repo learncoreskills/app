@@ -28,6 +28,22 @@ describe("BirthYearInput", () => {
     expect(screen.getByLabelText("Year of birth")).toHaveValue(String(birthYearForGrade(2)));
   });
 
+  it("prompts for a birth year when only a legacy grade is known", () => {
+    renderInput({ currentGrade: 3, birthYear: null, onSave: vi.fn() });
+    expect(screen.getByText("Current grade: G3")).toBeInTheDocument();
+    expect(screen.getByText(/keep their grade up to date/)).toBeInTheDocument();
+  });
+
+  it("shows the legacy prompt in French", () => {
+    renderInput({ currentGrade: 3, birthYear: null, onSave: vi.fn() }, "fr");
+    expect(screen.getByText(/reste à jour/)).toBeInTheDocument();
+  });
+
+  it("does not show the legacy prompt once a birth year is set", () => {
+    renderInput({ currentGrade: 2, birthYear: birthYearForGrade(2), onSave: vi.fn() });
+    expect(screen.queryByText(/keep their grade up to date/)).not.toBeInTheDocument();
+  });
+
   it("calls onSave with the entered year", async () => {
     const user = userEvent.setup();
     const onSave = vi.fn();

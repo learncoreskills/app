@@ -90,7 +90,8 @@ describe("allRoutes", () => {
   });
 
   it("produces both an en and an fr descriptor for every non-legacyRedirect path", () => {
-    const routes = allRoutes().filter((r) => r.kind !== "legacyRedirect");
+    // 058: a blog post is routed only under its own language, so it is exempt from pairing.
+    const routes = allRoutes().filter((r) => r.kind !== "legacyRedirect" && r.kind !== "blogPost");
     const byPath = new Map<string, Set<string>>();
     for (const route of routes) {
       const langs = byPath.get(route.path) ?? new Set<string>();
@@ -117,7 +118,10 @@ describe("allRoutes", () => {
     const syllabusEntryCount = expectedSyllabusEntryCount();
     const activityCount = 0;
     const expected =
-      (1 + subjectCount + 1 + docCount + 1 + blogPostCount + 1) * 2 +
+      // + 3: Privacy / About / Contact (058-adsense-compliance).
+      (1 + subjectCount + 1 + docCount + 1 + 1 + 3) * 2 +
+      blogPostCount + // 058: one route per post, under its own language
+      
       (syllabusEntryCount + activityCount + expectedSubjectGradePageCount()) * 2;
     expect(routes).toHaveLength(expected);
   });
@@ -137,6 +141,7 @@ describe("allRoutes", () => {
         .filter(
           (r) =>
             r.kind !== "legacyRedirect" &&
+            r.kind !== "blogPost" &&
             r.kind !== "subjectGrade" &&
             r.kind !== "syllabusEntry" &&
             r.kind !== "activity" &&
@@ -144,7 +149,10 @@ describe("allRoutes", () => {
         )
         .map((r) => r.path),
     );
-    const bareLegacyRoutes = routes.filter((r) => r.kind === "legacyRedirect" && !r.path.endsWith(".html"));
+    // 058: old diary URLs get their own redirects (asserted in the blog-routes describe below).
+    const bareLegacyRoutes = routes.filter(
+      (r) => r.kind === "legacyRedirect" && !r.path.endsWith(".html") && !r.path.includes("/blog/"),
+    );
     expect(bareLegacyRoutes).toHaveLength(canonicalPaths.size - 1);
     expect(bareLegacyRoutes.some((r) => r.path === "/")).toBe(false);
     const legacyPaths = bareLegacyRoutes.map((r) => r.path);
@@ -156,7 +164,7 @@ describe("allRoutes", () => {
   });
 
   it("keeps the path after :lang identical across languages for the same logical page", () => {
-    const routes = allRoutes().filter((r) => r.kind !== "legacyRedirect");
+    const routes = allRoutes().filter((r) => r.kind !== "legacyRedirect" && r.kind !== "blogPost");
     const enPaths = new Set(routes.filter((r) => r.lang === "en").map((r) => r.path));
     const frPaths = new Set(routes.filter((r) => r.lang === "fr").map((r) => r.path));
     expect(frPaths).toEqual(enPaths);

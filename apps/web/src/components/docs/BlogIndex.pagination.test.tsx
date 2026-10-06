@@ -16,13 +16,13 @@ const entries = Array.from({ length: 7 }, (_, i) => {
   };
 });
 
-function stubFetch(): void {
+function stubFetch(lang: "en" | "fr" = "en"): void {
   vi.stubGlobal(
     "fetch",
     vi.fn(async () => ({
       ok: true,
       status: 200,
-      json: async () => ({ entries, generatedAt: new Date().toISOString() }),
+      json: async () => ({ entries: entries.map((e) => ({ ...e, lang, kind: "news" })), generatedAt: new Date().toISOString() }),
     })),
   );
 }
@@ -55,7 +55,7 @@ describe("BlogIndex pagination", () => {
 
   describe("French localization (028-french-localization)", () => {
     it("shows the pagination controls, page-count text, and nav aria-label in French", async () => {
-      stubFetch();
+      stubFetch("fr");
       const user = userEvent.setup();
       render(
         <MemoryRouter initialEntries={["/fr/blog"]}>

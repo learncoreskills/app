@@ -18,8 +18,22 @@ export interface DocumentationEntry {
   content: string;
 }
 
+export type BlogKind = "article" | "news";
+
 export interface BlogPost {
   id: string;
+  /** 058-adsense-compliance: shared by true counterparts (same slug, different language). */
+  slug: string;
+  /** Language the post is written in; a post is only served under `/<lang>/blog/<id>` for its own. */
+  lang: "en" | "fr";
+  /** `article` = parent/teacher guidance (ad-eligible); `news` = project diary (never ad-eligible). */
+  kind: BlogKind;
+  /** Grade band shown on article pages, e.g. "G1–G3". */
+  grade?: string;
+  topics: string[];
+  /** Readable-word count computed at publish time (blog/scripts/readableWords.ts). */
+  words: number;
+  reviewed: boolean;
   /** YYYY-MM-DD */
   date: string;
   title: string;

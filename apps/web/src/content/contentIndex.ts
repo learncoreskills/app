@@ -18,6 +18,14 @@ export interface ContentEntry {
   summary?: string;
   /** URL the framework fetches on demand for the detail view's full markdown body. */
   contentUrl: string;
+  /** 058-adsense-compliance (additive; readers that predate it ignore these). Blog entries only. */
+  slug?: string;
+  lang?: "en" | "fr";
+  kind?: "article" | "news";
+  grade?: string;
+  topics?: string[];
+  words?: number;
+  reviewed?: boolean;
 }
 
 /** Narrows an unknown value to a well-formed ContentEntry (contracts/content-index-contract.md
@@ -33,7 +41,14 @@ export function isContentEntry(value: unknown): value is ContentEntry {
     typeof candidate.title === "string" &&
     typeof candidate.contentUrl === "string" &&
     (candidate.date === undefined || typeof candidate.date === "string") &&
-    (candidate.summary === undefined || typeof candidate.summary === "string")
+    (candidate.summary === undefined || typeof candidate.summary === "string") &&
+    (candidate.slug === undefined || typeof candidate.slug === "string") &&
+    (candidate.lang === undefined || candidate.lang === "en" || candidate.lang === "fr") &&
+    (candidate.kind === undefined || candidate.kind === "article" || candidate.kind === "news") &&
+    (candidate.grade === undefined || typeof candidate.grade === "string") &&
+    (candidate.topics === undefined || (Array.isArray(candidate.topics) && candidate.topics.every((t) => typeof t === "string"))) &&
+    (candidate.words === undefined || typeof candidate.words === "number") &&
+    (candidate.reviewed === undefined || typeof candidate.reviewed === "boolean")
   );
 }
 

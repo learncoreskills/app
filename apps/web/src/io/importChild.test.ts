@@ -77,6 +77,15 @@ describe("importChild", () => {
     expect(getActiveChildId(window.localStorage)).toBe("child-1");
   });
 
+  it("carries birthYear from the file into the created profile", async () => {
+    const content = JSON.stringify({
+      ...JSON.parse(validExportContent),
+      profile: { id: "child-1", alias: "Alex", createdAt: 500, currentGrade: null, birthYear: 2019 },
+    });
+    await importChild(jsonFile(content));
+    expect(listChildProfiles(window.localStorage)[0]?.birthYear).toBe(2019);
+  });
+
   it("returns an 'unreadable' error when the file can't be read at all", async () => {
     const OriginalFileReader = globalThis.FileReader;
     class FailingFileReader extends OriginalFileReader {

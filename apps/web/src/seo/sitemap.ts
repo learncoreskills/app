@@ -1,4 +1,6 @@
 import { blogPosts } from "../content/index.js";
+import { counterpart } from "../content/loadBlog.js";
+import { isIndexable } from "./thinPages.js";
 import type { RouteDescriptor, SitemapEntry } from "./types.js";
 
 const SITE_ORIGIN = "https://learncoreskills.com";
@@ -30,12 +32,33 @@ function lastmodFor(route: RouteDescriptor): string | null {
  *  `SitemapEntry` validation rule: bare/legacy redirect routes are never listed). */
 export function sitemapEntriesFrom(routes: RouteDescriptor[]): SitemapEntry[] {
   return routes
-    .filter((route) => route.kind !== "legacyRedirect")
-    .map((route) => ({
+    // Redirects, internal spec documents and thin generated pages are never listed (FR-020).
+    .filter((route) => route.kind !== "legacyRedirect" && isIndexable(route))
+    .map((route): SitemapEntry => ({
       loc: canonicalUrlFor(route),
       lang: route.lang,
       lastmod: lastmodFor(route),
+      ...alternatesFor(route),
     }));
+}
+
+/** hreflang group for a blog post: only true counterparts (same slug, other language) plus
+ *  x-default = the English version (contracts/article-and-index.md §3). */
+function alternatesFor(route: RouteDescriptor): Pick<SitemapEntry, "alternates"> {
+  if (route.kind !== "blogPost") return {};
+  const post = blogPosts.find((p) => p.id === route.sourceId);
+  if (post === undefined) return {};
+  const other = counterpart(post, blogPosts);
+  const locOf = (p: { id: string; lang: string }): string => `${SITE_ORIGIN}/${p.lang}/blog/${p.id}`;
+  if (other === undefined) return { alternates: [] };
+  const english = post.lang === "en" ? post : other;
+  return {
+    alternates: [
+      { lang: post.lang, loc: locOf(post) },
+      { lang: other.lang, loc: locOf(other) },
+      { lang: "x-default", loc: locOf(english) },
+    ],
+  };
 }
 
 function escapeXml(value: string): string {
@@ -68,7 +91,7 @@ export function buildSitemapXml(entries: SitemapEntry[]): string {
   }
 
   const urlBlocks = entries.map((entry) => {
-    const group = groups.get(groupKey(entry.loc)) ?? [entry];
+    const group: { lang: string; loc: string }[] = entry.alternates ?? groups.get(groupKey(entry.loc)) ?? [entry];
     const alternates = group
       .map(
         (alt) =>

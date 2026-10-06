@@ -9,10 +9,15 @@ import { dirname, join } from "node:path";
 
 import { ensureBlogPostsLoaded, ensureNarrativeDocsLoadedForPrerender } from "../src/content/index.js";
 import { ensureMathExercisesLoadedForPrerender } from "../src/content/prerenderMathExercises.js";
+import { articleBodyHtml, footerHtml, legalBodyHtml } from "../src/seo/prerenderBody.js";
+import { blogPosts } from "../src/content/index.js";
+import { fetchBlogBodiesForPrerender } from "../src/content/loadBlog.js";
+import type { LegalPageId } from "../src/content/loadLegal.js";
 import { pageMetadataFor } from "../src/seo/pageMetadata.js";
 import { allRoutes } from "../src/seo/routes.js";
 import { buildRobotsTxt } from "../src/seo/robots.js";
 import { buildSitemapXml, sitemapEntriesFrom } from "../src/seo/sitemap.js";
+import { thinPageReport, thinTotalsBySubject } from "../src/seo/thinPages.js";
 import type { PageMetadata, RouteDescriptor } from "../src/seo/types.js";
 
 const SITE_ORIGIN = "https://learncoreskills.com";
@@ -22,7 +27,7 @@ const SITE_ORIGIN = "https://learncoreskills.com";
  *  of these ids would be silently unreachable at its own overview page. Checked at build time,
  *  where the subject registry is already enumerated to generate static pages, rather than at
  *  runtime. */
-const RESERVED_SUBJECT_IDS = new Set(["docs", "blog", "parent"]);
+const RESERVED_SUBJECT_IDS = new Set(["docs", "blog", "parent", "privacy", "about", "contact"]);
 
 /** Throws if any subject route's id collides with a reserved top-level segment (see
  *  `RESERVED_SUBJECT_IDS`). */
@@ -89,7 +94,8 @@ function headHtmlFor(metadata: PageMetadata): string {
     .join("\n");
 
   return `    <title>${escapeHtml(metadata.title)}</title>
-    <meta name="description" content="${escapeHtml(metadata.description)}" />
+    <meta name="description" content="${escapeHtml(metadata.description)}" />${metadata.noindex === true ? `
+    <meta name="robots" content="noindex" />` : ""}
     <link rel="canonical" href="${escapeHtml(metadata.canonicalUrl)}" />
 ${hreflangLinks}
     <meta property="og:title" content="${escapeHtml(metadata.openGraph.title)}" />
@@ -228,6 +234,11 @@ export function buildLlmsTxt(): string {
 }
 
 export async function runPrerender(distDir: string): Promise<void> {
+  const blogBodyFor = (route: RouteDescriptor): string => {
+    const post = blogPosts.find((p) => p.id === route.sourceId);
+    const markdown = post !== undefined ? blogBodies.get(post.id) : undefined;
+    return post !== undefined && markdown !== undefined ? articleBodyHtml(post, markdown) : "";
+  };
   const shellPath = join(distDir, "index.html");
   if (!existsSync(shellPath)) {
     throw new Error(`prerender: ${shellPath} not found — run vite build first`);
@@ -241,6 +252,8 @@ export async function runPrerender(distDir: string): Promise<void> {
   // routes rather than failing this build — consistent with contracts/content-index-contract.md
   // §3's "unavailable, don't crash" — app's own deploy stays independent of blog's (Decision 5).
   await ensureBlogPostsLoaded(SITE_ORIGIN);
+  // 058-adsense-compliance (FR-021): post text is written into each post's static HTML.
+  const blogBodies = await fetchBlogBodiesForPrerender(blogPosts, SITE_ORIGIN);
   // 029-independent-deployment (US4, Decision 6): product/architecture docs are likewise no
   // longer inlined at build time — fetch the deployed distrib/docs/index.json so sitemap.xml/
   // robots.txt and every doc's prerendered <head> reflect real content. A fetch failure here
@@ -264,9 +277,15 @@ export async function runPrerender(distDir: string): Promise<void> {
   for (const route of canonicalRoutes) {
     const metadata = pageMetadataFor(route);
     let html = pageHtmlFor(shellHtml, metadata);
-    if (route.kind === "home") {
-      html = withRootContent(html, homeNoscriptFor(route.lang, metadata.description));
-    }
+    const bodyHtml =
+      route.kind === "home"
+        ? homeNoscriptFor(route.lang, metadata.description)
+        : route.kind === "legal"
+          ? legalBodyHtml(route.sourceId as LegalPageId, route.lang)
+          : route.kind === "blogPost"
+            ? blogBodyFor(route)
+            : "";
+    html = withRootContent(html, `${bodyHtml}${footerHtml(route.lang)}`);
     writeFile(outputPathFor(distDir, route.lang, route.path), html);
   }
 
@@ -296,6 +315,17 @@ export async function runPrerender(distDir: string): Promise<void> {
       legacyOutputPathFor(distDir, route.path),
       redirectHtmlFor(route.redirectTo),
     );
+  }
+
+  // 058-adsense-compliance (FR-020/FR-027): thin generated pages are noindex and out of the sitemap;
+  // report what is still thin so enrichment progress is visible build over build.
+  const thinReport = thinPageReport(canonicalRoutes);
+  writeFile(join(distDir, "thin-pages.json"), `${JSON.stringify(thinReport)}
+`);
+  const thinCount = thinReport.filter((entry) => entry.thin).length;
+  console.log(`prerender: ${thinCount} of ${thinReport.length} generated pages are thin (noindex, not in the sitemap)`);
+  for (const { subject, thin, total } of thinTotalsBySubject(thinReport).slice(0, 25)) {
+    console.log(`prerender:   ${subject}: ${thin}/${total} thin`);
   }
 
   const sitemapEntries = sitemapEntriesFrom(routes);

@@ -12,12 +12,13 @@
  * deployed index.json before generating routes/sitemap). No new runtime dependency (no `tsx`/
  * `vite-node`) is needed — `vite` is already a devDependency.
  */
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { build } from "vite";
+
+import { guardArticles } from "./zeroArticleGuard.ts";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const webRoot = join(__dirname, "..");
@@ -51,7 +52,18 @@ async function main(): Promise<void> {
     throw new Error(`prerender: ${distDir} not found — run vite build first`);
   }
 
-  const bundleDir = mkdtempSync(join(tmpdir(), "lcs-prerender-"));
+  // FR-002: never ship a site whose published blog has no articles in a language. Runs before the
+  // (slow) bundling so a bad publish fails fast.
+  if (process.env.PRERENDER_ALLOW_NO_ARTICLES !== "1") {
+    await guardArticles("https://learncoreskills.com");
+  }
+
+  // The bundle lives inside the web package (not the OS temp dir): Vite's SSR build keeps npm
+  // packages external, and the prerender now renders React (legal pages, footer) via
+  // react-dom/server, so Node must be able to resolve react & co. by walking up to node_modules.
+  const cacheDir = join(webRoot, "node_modules", ".cache");
+  mkdirSync(cacheDir, { recursive: true });
+  const bundleDir = mkdtempSync(join(cacheDir, "lcs-prerender-"));
   try {
     const bundlePath = await bundlePrerenderEntry(bundleDir);
     const { runPrerender } = (await import(pathToFileURL(bundlePath).href)) as {

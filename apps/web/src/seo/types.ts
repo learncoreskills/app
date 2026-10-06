@@ -22,6 +22,7 @@ export interface RouteDescriptor {
     | "blogIndex"
     | "blogPost"
     | "parent"
+    | "legal"
     | "legacyRedirect";
   sourceId: string | null;
   /** 041-syllabus-grade-url-structure (data-model.md): present only when `kind ===
@@ -42,6 +43,8 @@ export interface SyllabusItemRouteDescriptor extends RouteDescriptor {
   subjectId: string;
   itemLabel: string;
   grade: SkillsFrameworkTier;
+  /** Detailed-syllabus skill id (`"K-NS-4"`), when the page is one skill's; lets the thin-page rule find its enrichment. */
+  skillId?: string;
 }
 
 /** A subject's grade-level landing page (`/:subjectId/:grade`, Syllabus tab) or its Activity tab
@@ -64,7 +67,7 @@ export interface PageMetadata {
   title: string;
   description: string;
   canonicalUrl: string;
-  hreflangAlternates: { lang: Language; url: string }[];
+  hreflangAlternates: { lang: Language | "x-default"; url: string }[];
   openGraph: {
     title: string;
     description: string;
@@ -79,6 +82,8 @@ export interface PageMetadata {
     image: string;
   };
   structuredData: Record<string, unknown> | null;
+  /** Thin generated pages and internal documents: `<meta name="robots" content="noindex">` (FR-020). */
+  noindex?: boolean;
 }
 
 /** One `<url>` element in `sitemap.xml` (data-model.md `SitemapEntry`). */
@@ -86,4 +91,7 @@ export interface SitemapEntry {
   loc: string;
   lang: Language;
   lastmod: string | null;
+  /** Blog posts only: the hreflang group (true counterparts + x-default), when it is not simply
+   *  "the same path in the other language". */
+  alternates?: { lang: Language | "x-default"; loc: string }[];
 }

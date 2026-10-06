@@ -36,6 +36,7 @@ export async function serializeChildExport(profile: ChildExportProfile): Promise
       alias: profile.alias,
       createdAt: profile.createdAt,
       currentGrade: profile.currentGrade ?? null,
+      ...(profile.birthYear !== undefined && { birthYear: profile.birthYear }),
     },
     recentAnswers: recentAnswersBySubject.flat(),
     monthlyScores: monthlyScoresBySubject.flat(),

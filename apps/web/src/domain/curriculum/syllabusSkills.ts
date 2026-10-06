@@ -1,6 +1,7 @@
 import type { Language } from "@learncoreskills/preferences";
 
 import type { SkillsFrameworkTier } from "./skillsFrameworkSkills.js";
+import type { SkillEnrichment } from "./skillEnrichment.js";
 import { loadedSyllabus } from "./topics.js";
 
 /**
@@ -21,6 +22,8 @@ export interface SyllabusSkillView {
   title: Localized;
   description: Localized;
   label?: SkillLabel;
+  /** 058-adsense-compliance (FR-027): original parent-facing text, per language it exists in. */
+  enrichment?: Partial<Record<Language, SkillEnrichment>>;
   /** Exercise keys of the skill's built activities (prerender routes only; the activity list itself is Phase 4). */
   builtExerciseKeys: string[];
 }
@@ -39,6 +42,7 @@ interface FullSyllabus {
     title: Localized;
     description: Localized;
     label?: SkillLabel;
+    enrichment?: Partial<Record<Language, SkillEnrichment>>;
     activities?: { status: string; exerciseKey?: string }[];
   }[];
 }
@@ -59,6 +63,7 @@ function index(): NonNullable<typeof cache> | undefined {
       title: skill.title,
       description: skill.description,
       ...(skill.label !== undefined ? { label: skill.label } : {}),
+      ...(skill.enrichment !== undefined ? { enrichment: skill.enrichment } : {}),
       builtExerciseKeys: (skill.activities ?? []).flatMap((a) => (a.status === "built" && a.exerciseKey !== undefined ? [a.exerciseKey] : [])),
     };
     const list = byLevel.get(skill.level) ?? [];

@@ -2,6 +2,9 @@ import type { Language } from "@learncoreskills/preferences";
 
 import { blogPosts, documentationEntries } from "../content/index.js";
 import { extractSummary } from "../content/extractSummary.js";
+import { counterpart } from "../content/loadBlog.js";
+import { isIndexable } from "./thinPages.js";
+import { legalTitle, loadLegal, type LegalPageId } from "../content/loadLegal.js";
 import { subjectLabelFor } from "../domain/curriculum/subjectSyllabus.js";
 import {
   skillsFrameworkSkillsByDomain,
@@ -165,7 +168,18 @@ function canonicalUrlFor(route: RouteDescriptor): string {
   return `${SITE_ORIGIN}/${route.lang}${route.path === "/" ? "" : route.path}`;
 }
 
-function hreflangAlternatesFor(route: RouteDescriptor): { lang: Language; url: string }[] {
+function hreflangAlternatesFor(route: RouteDescriptor): PageMetadata["hreflangAlternates"] {
+  if (route.kind === "blogPost") {
+    // Only true counterparts (same slug, other language) plus x-default = English (contract §3).
+    const post = blogPosts.find((p) => p.id === route.sourceId);
+    const twin = post !== undefined ? counterpart(post, blogPosts) : undefined;
+    if (post === undefined || twin === undefined) return [];
+    const english = post.lang === "en" ? post : twin;
+    return [
+      { lang: twin.lang, url: `${SITE_ORIGIN}/${twin.lang}/blog/${twin.id}` },
+      { lang: "x-default", url: `${SITE_ORIGIN}/en/blog/${english.id}` },
+    ];
+  }
   const other = OTHER_LANGUAGE[route.lang];
   return [{ lang: other, url: `${SITE_ORIGIN}/${other}${route.path === "/" ? "" : route.path}` }];
 }
@@ -201,6 +215,7 @@ function buildMetadata(
       image,
     },
     structuredData: options.structuredData ?? null,
+    ...(isIndexable(route) ? {} : { noindex: true }),
   };
 }
 
@@ -228,6 +243,13 @@ export function pageMetadataFor(route: RouteDescriptor): PageMetadata {
     case "parent": {
       const copy = SITE_COPY[route.lang].parent;
       return buildMetadata(route, copy.title, copy.description, { type: "website" });
+    }
+
+    case "legal": {
+      const page = route.sourceId as LegalPageId;
+      const title = `${legalTitle(page, route.lang)} — ${SITE_NAME}`;
+      const description = truncateForMeta(extractSummary(loadLegal(page, route.lang)));
+      return buildMetadata(route, title, description, { type: "website" });
     }
 
     case "docsIndex": {
@@ -332,16 +354,16 @@ export function pageMetadataFor(route: RouteDescriptor): PageMetadata {
       const post = blogPosts.find((p) => p.id === route.sourceId);
       const title = post?.title ?? route.sourceId ?? "Blog post";
       const summary = post?.summary ?? "";
+      // 058: a post is only routed under its own language, so no "In English:" lead-in is needed.
       const description =
-        summary.length > 0
-          ? truncateForMeta(`${localizedLeadIn(route.lang)}${summary}`)
-          : fallbackDescription(title, route.lang);
+        summary.length > 0 ? truncateForMeta(summary) : fallbackDescription(title, route.lang);
       return buildMetadata(route, title, description, {
         type: "article",
         structuredData: {
           "@context": "https://schema.org",
           "@type": "BlogPosting",
           headline: title,
+          inLanguage: post?.lang ?? route.lang,
           ...(post !== undefined ? { datePublished: post.date } : {}),
         },
       });

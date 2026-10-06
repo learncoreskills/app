@@ -20,12 +20,34 @@ export type BlogIndexState =
 function toBlogPost(entry: ContentIndex["entries"][number]): BlogPost {
   return {
     id: entry.id,
+    // Entries published before 058 carry no language/kind: they are the English project diary.
+    slug: entry.slug ?? entry.id,
+    lang: entry.lang ?? "en",
+    kind: entry.kind ?? "news",
+    ...(entry.grade !== undefined ? { grade: entry.grade } : {}),
+    topics: entry.topics ?? [],
+    words: entry.words ?? 0,
+    reviewed: entry.reviewed ?? false,
     date: entry.date ?? "",
     title: entry.title,
     summary: entry.summary ?? "",
     contentUrl: entry.contentUrl,
     content: "",
   };
+}
+
+/** Articles (reviewed, in `lang`) and project news (in `lang`) for one blog index page
+ *  (contracts/article-and-index.md §3). */
+export function splitPosts(posts: BlogPost[], lang: "en" | "fr"): { articles: BlogPost[]; news: BlogPost[] } {
+  return {
+    articles: posts.filter((p) => p.kind === "article" && p.reviewed && p.lang === lang),
+    news: posts.filter((p) => p.kind === "news" && p.lang === lang),
+  };
+}
+
+/** The other-language post with the same `slug` (true counterparts only), if any. */
+export function counterpart(post: BlogPost, posts: BlogPost[]): BlogPost | undefined {
+  return posts.find((p) => p.slug === post.slug && p.kind === post.kind && p.lang !== post.lang);
 }
 
 /** contracts/content-index-contract.md §2: the framework MUST sort by `date` descending itself —
@@ -64,14 +86,30 @@ export async function fetchBlogIndex(baseUrl = ""): Promise<BlogIndexState> {
  *  per-entry `contentUrl` fetch failure is scoped to that one entry — the listing itself is
  *  unaffected). `contentUrl` is relative to `/blog/` (buildIndex.ts emits e.g. "some-post.md"),
  *  matching where index.json itself is served from. */
+/** Prerender-only (058-adsense-compliance, FR-021): the markdown of every published post, by post id,
+ *  so each post's static HTML carries its text without script execution. A reviewed article that
+ *  cannot be fetched fails the build (its sitemap entry would otherwise promise text it lacks);
+ *  project news that cannot be fetched is skipped. */
+export async function fetchBlogBodiesForPrerender(posts: BlogPost[], baseUrl: string): Promise<Map<string, string>> {
+  const bodies = new Map<string, string>();
+  await Promise.all(
+    posts.map(async (post) => {
+      const result = await fetchBlogPostContent(post.contentUrl, baseUrl);
+      if (result.status === "loaded") bodies.set(post.id, result.content);
+      else if (post.kind === "article") throw new Error(`prerender: could not fetch the text of article "${post.id}" (${post.contentUrl})`);
+    }),
+  );
+  return bodies;
+}
+
 export type BlogPostContentState =
   | { status: "loading" }
   | { status: "loaded"; content: string }
   | { status: "unavailable" };
 
-export async function fetchBlogPostContent(contentUrl: string): Promise<BlogPostContentState> {
+export async function fetchBlogPostContent(contentUrl: string, baseUrl = ""): Promise<BlogPostContentState> {
   try {
-    const response = await fetch(`/blog/${contentUrl}`);
+    const response = await fetch(`${baseUrl}/blog/${contentUrl}`);
     if (!response.ok) {
       return { status: "unavailable" };
     }

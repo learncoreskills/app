@@ -27,6 +27,14 @@ function isValidCurrentGrade(value: unknown): value is "P" | 1 | 2 | 3 | 4 | 5 |
   );
 }
 
+function isValidBirthYear(value: unknown): boolean {
+  return (
+    value === undefined ||
+    value === null ||
+    (typeof value === "number" && Number.isInteger(value) && value >= 1900 && value <= 2200)
+  );
+}
+
 function isValidShape(
   data: unknown,
 ): data is Omit<ChildExportFileV4, "schemaVersion" | "exportedAt"> {
@@ -45,6 +53,7 @@ function isValidShape(
   if (typeof p.alias !== "string") return false;
   if (typeof p.createdAt !== "number") return false;
   if (!isValidCurrentGrade(p.currentGrade)) return false;
+  if (!isValidBirthYear(p.birthYear)) return false;
 
   return Array.isArray(candidate.recentAnswers) && Array.isArray(candidate.monthlyScores);
 }
@@ -111,6 +120,7 @@ export function parseChildExport(
         alias: migrated.profile.alias,
         createdAt: migrated.profile.createdAt,
         currentGrade: migrated.profile.currentGrade,
+        ...(migrated.profile.birthYear !== undefined && { birthYear: migrated.profile.birthYear }),
       },
       recentAnswers: migrated.recentAnswers as AnsweredQuestionEntry[],
       monthlyScores: migrated.monthlyScores as MonthlyScore[],

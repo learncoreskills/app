@@ -26,6 +26,9 @@ const BRAND_NAME_KEYS = new Set([
   "art.shape.triangle",
   "art.solid.cube",
   "art.char.robot",
+  // 058: cognates in the site footer / blog section headings.
+  "site.footer.contact",
+  "blog.section.articles",
 ]);
 
 /** @type {import('eslint').Rule.RuleModule} */

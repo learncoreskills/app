@@ -4,6 +4,7 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "jsx": "react-jsx",
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "isolatedModules": true,
     "types": ["vite/client"],
     // Mirrors vitest.config.ts's alias: the vendored subject-math tarball's exercise packages are

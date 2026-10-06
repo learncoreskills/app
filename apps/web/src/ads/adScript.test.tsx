@@ -1,0 +1,105 @@
+import { render } from "@testing-library/react";
+import { MemoryRouter, useNavigate } from "react-router-dom";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { siteConfig } from "../config/siteConfig.js";
+import {
+  adScriptSrc,
+  isAdLoaderInjected,
+  loadAdScript,
+  resetAdScriptForTests,
+  shouldHardLoad,
+  useAdNavigationGuard,
+} from "./adScript.js";
+
+const ON = { ...siteConfig, adsEnabled: true };
+const OFF = { ...siteConfig, adsEnabled: false };
+const scripts = (): NodeListOf<Element> => document.querySelectorAll('script[src*="adsbygoogle"]');
+
+beforeEach(() => {
+  resetAdScriptForTests();
+  document.head.querySelectorAll('script[src*="adsbygoogle"]').forEach((s) => s.remove());
+});
+
+afterEach(() => {
+  document.head.querySelectorAll('script[src*="adsbygoogle"]').forEach((s) => s.remove());
+});
+
+describe("loadAdScript", () => {
+  it("injects the loader once and reports it", () => {
+    expect(loadAdScript(undefined, ON)).toBe(true);
+    expect(loadAdScript(undefined, ON)).toBe(true);
+    expect(scripts()).toHaveLength(1);
+    expect(isAdLoaderInjected()).toBe(true);
+    expect(scripts()[0]).toHaveAttribute("src", adScriptSrc(ON));
+  });
+
+  it("never injects when ads are disabled", () => {
+    expect(loadAdScript(undefined, OFF)).toBe(false);
+    expect(scripts()).toHaveLength(0);
+    expect(isAdLoaderInjected()).toBe(false);
+  });
+
+  it("calls back when the script fails to load", () => {
+    const onError = vi.fn();
+    loadAdScript(onError, ON);
+    scripts()[0]?.dispatchEvent(new Event("error"));
+    expect(onError).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("shouldHardLoad", () => {
+  it("is true only when leaving an eligible screen for an ineligible one after the loader ran", () => {
+    expect(shouldHardLoad("article", "activity", true)).toBe(true);
+    expect(shouldHardLoad("syllabusList", "parent", true)).toBe(true);
+    expect(shouldHardLoad("article", "activity", false)).toBe(false);
+    expect(shouldHardLoad("article", "syllabusList", true)).toBe(false);
+    expect(shouldHardLoad("home", "parent", true)).toBe(false);
+  });
+});
+
+describe("useAdNavigationGuard", () => {
+  let go: (to: string) => void = () => undefined;
+
+  function Harness({ hardLoad }: { hardLoad: (url: string) => void }) {
+    const navigate = useNavigate();
+    go = navigate;
+    useAdNavigationGuard(hardLoad);
+    return null;
+  }
+
+  function mount(hardLoad: (url: string) => void, start: string) {
+    return render(
+      <MemoryRouter initialEntries={[start]}>
+        <Harness hardLoad={hardLoad} />
+      </MemoryRouter>,
+    );
+  }
+
+  it("forces a full document load when leaving an eligible route for an ineligible one after the loader ran", () => {
+    const hardLoad = vi.fn();
+    loadAdScript(undefined, ON);
+    mount(hardLoad, "/en/blog/2026-10-20-place-value.en");
+    expect(hardLoad).not.toHaveBeenCalled();
+    go("/en/parent");
+    // The guard runs in an effect after the navigation commits.
+    return vi.waitFor(() => expect(hardLoad).toHaveBeenCalledTimes(1));
+  });
+
+  it("stays a normal transition between eligible routes", async () => {
+    const hardLoad = vi.fn();
+    loadAdScript(undefined, ON);
+    mount(hardLoad, "/en/blog/2026-10-20-place-value.en");
+    go("/en/mathematics/g1");
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(hardLoad).not.toHaveBeenCalled();
+  });
+
+  it("never reloads when no ad loader was injected", async () => {
+    const hardLoad = vi.fn();
+    mount(hardLoad, "/en/mathematics/g1");
+    go("/en/parent");
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(hardLoad).not.toHaveBeenCalled();
+  });
+});

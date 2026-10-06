@@ -32,6 +32,13 @@ describe("serializeChildExport", () => {
     expect(result.profile).toEqual({ id: "child-profile", alias: "Alex", createdAt: 1000, currentGrade: 3 });
   });
 
+  it("writes birthYear when the profile has one, and omits it otherwise", async () => {
+    const withYear = await serializeChildExport({ id: "child-by", alias: "Alex", createdAt: 1, birthYear: 2019 });
+    expect(withYear.profile.birthYear).toBe(2019);
+    const without = await serializeChildExport({ id: "child-nby", alias: "Alex", createdAt: 1 });
+    expect("birthYear" in without.profile).toBe(false);
+  });
+
   it("normalizes a missing currentGrade to null", async () => {
     const profileWithoutGrade: ChildExportProfile = { id: "child-no-grade", alias: "Sam", createdAt: 2000 };
     const result = await serializeChildExport(profileWithoutGrade);

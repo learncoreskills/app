@@ -14,6 +14,8 @@ export interface ChildExportProfile {
   alias: string;
   createdAt: number;
   currentGrade?: "P" | 1 | 2 | 3 | 4 | 5 | null;
+  /** Optional, no schema bump (044-birth-year-grade research.md Decision 4); a file without it parses as before. */
+  birthYear?: number | null;
 }
 
 /**

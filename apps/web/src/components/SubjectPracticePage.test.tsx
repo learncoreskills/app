@@ -217,12 +217,13 @@ describe("SubjectPracticePage", () => {
     it("keeps the same grade when switching between the Syllabus and Activity tabs", async () => {
       createChildProfile(window.localStorage, "Alex");
       const user = userEvent.setup();
-      renderAt("/en/mathematics/k/op");
+      renderAt("/en/mathematics/k");
 
-      // Starts at Kindergarten - advance to Grade 1 from the shared grade nav (Operations exists there too).
+      // Starts at Kindergarten - advance to Grade 1 from the grade nav (shown on the topic overview only).
       await user.click(screen.getByRole("button", { name: /Next grade/ }));
+      await openTopic(user, OPERATIONS);
       await user.click(screen.getByRole("button", { name: "Activity" }));
-      expect(screen.getByRole("heading", { name: /Grade 1/ })).toBeInTheDocument();
+      expect(screen.getByText(/Mathematics · Grade 1/)).toBeInTheDocument();
 
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
       expect(screen.getByText(descriptionOf(G1_OP), DESCRIPTION)).toBeInTheDocument();
@@ -264,9 +265,9 @@ describe("SubjectPracticePage", () => {
       const user = userEvent.setup();
       renderWithLocation("/en/mathematics/k");
 
-      await openTopic(user, OPERATIONS);
-      expect(screen.getByTestId("pathname")).toHaveTextContent("/en/mathematics/k/op");
       await user.click(screen.getByRole("button", { name: /Next grade/ }));
+      expect(screen.getByTestId("pathname")).toHaveTextContent("/en/mathematics/g1");
+      await openTopic(user, OPERATIONS);
       expect(screen.getByTestId("pathname")).toHaveTextContent("/en/mathematics/g1/op");
       await user.click(screen.getByRole("button", { name: "Activity" }));
       expect(screen.getByTestId("pathname")).toHaveTextContent("/en/mathematics/g1/op/activities");
@@ -274,7 +275,7 @@ describe("SubjectPracticePage", () => {
 
       // "Refresh": a new mount at the URL the user was on shows the same grade, topic and tab.
       renderWithLocation("/en/mathematics/g1/op/activities");
-      expect(await screen.findByRole("heading", { name: /Grade 1/ })).toBeInTheDocument();
+      expect(await screen.findByText(/Mathematics · Grade 1/)).toBeInTheDocument();
       expect(screen.getByRole("heading", { name: OPERATIONS })).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Activity" })).toHaveClass("active");
     });
@@ -290,23 +291,16 @@ describe("SubjectPracticePage", () => {
       expect(document.querySelector(".syllabus-entry")).toBeNull();
     });
 
-    it("keeps the topic on Previous/Next grade when the other grade has it, else lands on that grade's overview", async () => {
+    it("offers a back link to the parent page and no grade selector inside a topic", async () => {
       createChildProfile(window.localStorage, "Alex");
       const user = userEvent.setup();
       renderWithLocation("/en/mathematics/k/geo");
 
-      // Shapes and angles exists at Grade 1: the topic is kept.
-      await user.click(screen.getByRole("button", { name: /Next grade/ }));
-      expect(screen.getByTestId("pathname")).toHaveTextContent("/en/mathematics/g1/geo");
-      cleanup();
-
-      // Chance has skills at Grade 1 but none at Kindergarten: Previous grade drops to that
-      // grade's overview.
-      renderWithLocation("/en/mathematics/g1/prb");
-      await screen.findByRole("heading", { name: "Chance" });
-      await user.click(screen.getByRole("button", { name: /Previous grade/ }));
-      await waitFor(() => expect(screen.getByTestId("pathname")).toHaveTextContent(/^\/en\/mathematics\/k$/));
+      expect(screen.queryByRole("button", { name: /Next grade/ })).not.toBeInTheDocument();
+      await user.click(await screen.findByRole("link", { name: /Back to Kindergarten/ }));
+      expect(screen.getByTestId("pathname")).toHaveTextContent(/^\/en\/mathematics\/k$/);
       expect(await screen.findByRole("link", { name: new RegExp(GEOMETRY) })).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: /Back to Home/ })).toBeInTheDocument();
     });
 
     it("shows a not-found page for an old /:grade/activity/:slug.html link (Mathematics moved its activities under their skill)", async () => {
@@ -353,16 +347,15 @@ describe("SubjectPracticePage", () => {
       const user = userEvent.setup();
       renderAtLang("en", "mathematics");
 
+      // The grade selector lives on the grade's topic overview; each topic page reflects its grade.
+      await user.click(screen.getByRole("button", { name: /Next grade/ }));
+      await user.click(screen.getByRole("button", { name: /Previous grade/ }));
       await openTopic(user, OPERATIONS);
       expect(screen.getByText(descriptionOf(G1_OP), DESCRIPTION)).toBeInTheDocument();
-
-      await user.click(screen.getByRole("button", { name: /Next grade/ }));
-      expect(screen.queryByText(descriptionOf(G1_OP), DESCRIPTION)).not.toBeInTheDocument();
+      await user.click(screen.getByRole("link", { name: /Back to Grade 1/ }));
 
       await user.click(screen.getByRole("button", { name: /Previous grade/ }));
-      expect(screen.getByText(descriptionOf(G1_OP), DESCRIPTION)).toBeInTheDocument();
-
-      await user.click(screen.getByRole("button", { name: /Previous grade/ }));
+      await openTopic(user, OPERATIONS);
       expect(screen.getByText(descriptionOf(K_OP), DESCRIPTION)).toBeInTheDocument();
 
       expect(

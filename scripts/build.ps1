@@ -62,6 +62,8 @@ Pop-Location
 
 Write-Status "Building app..." "Yellow"
 Push-Location "$AppRoot\apps\web"
+# Local build: skip the zero-article guard, which reads the live site's blog index (058-adsense-compliance).
+if (-not $env:PRERENDER_ALLOW_NO_ARTICLES) { $env:PRERENDER_ALLOW_NO_ARTICLES = "1" }
 npm run build
 if ($LASTEXITCODE -ne 0) {
     Write-Status "Build failed!" "Red"

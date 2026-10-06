@@ -34,6 +34,7 @@ export interface ParamsByKey {
   "syllabusView.scoreInfoRow": { label: string; weight: number; score: string };
   "syllabusView.openPageAriaLabel": { label: string };
   "appNav.languageAriaLabel": { languageLabel: string };
+  "subjectPage.backTo": { parent: string };
   "switchKidCard.switchTo": { alias: string };
   "switchKidCard.pickPicture": { alias: string };
   "radarChart.axisDescription": {
@@ -222,6 +223,7 @@ export type PlainStringKey =
   // BirthYearInput (044-birth-year-grade)
   | "birthYearInput.unsetPrompt"
   | "birthYearInput.currentGradeLabel"
+  | "birthYearInput.legacyPrompt"
   | "birthYearInput.ariaLabel"
   | "birthYearInput.yearLabel"
   | "birthYearInput.save"
@@ -239,6 +241,19 @@ export type PlainStringKey =
   // AdSquareCard
   | "adCard.label"
   | "adCard.devPlaceholder"
+  // Site chrome / ads / blog sections (058-adsense-compliance)
+  | "site.footer.privacy"
+  | "site.footer.about"
+  | "site.footer.contact"
+  | "site.footer.consentSettings"
+  | "houseBanner.text"
+  | "houseBanner.dismiss"
+  | "houseBanner.donate"
+  | "site.otherLanguageNotice"
+  | "site.otherLanguageNotice.link"
+  | "blog.section.articles"
+  | "blog.section.news"
+  | "blog.authorLine"
   // SubjectsList
   | "subjectsList.heading"
   | "subjectsList.comingSoonHeading"
@@ -567,6 +582,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
 
     "birthYearInput.unsetPrompt": "Enter your child's year of birth to see their progression chart:",
     "birthYearInput.currentGradeLabel": "Current grade:",
+    "birthYearInput.legacyPrompt": "Enter your child's year of birth to keep their grade up to date.",
     "birthYearInput.ariaLabel": "Child birth year form",
     "birthYearInput.yearLabel": "Year of birth",
     "birthYearInput.save": "Save",
@@ -587,6 +603,18 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
 
     "adCard.label": "Advertisement",
     "adCard.devPlaceholder": "Ad preview (square, 200×200) — shown here instead of a live ad while running locally",
+    "site.footer.privacy": "Privacy",
+    "site.footer.about": "About",
+    "site.footer.contact": "Contact",
+    "site.footer.consentSettings": "Privacy choices",
+    "houseBanner.text": "Enjoying learnCoreSkills? Help us keep it free and ad-light.",
+    "houseBanner.dismiss": "Dismiss",
+    "houseBanner.donate": "Support the project",
+    "site.otherLanguageNotice": "This article is written in French.",
+    "site.otherLanguageNotice.link": "Read it in French",
+    "blog.section.articles": "Articles",
+    "blog.section.news": "Project news",
+    "blog.authorLine": "By the learnCoreSkills team",
 
     "subjectsList.heading": "Subjects",
     "subjectsList.comingSoonHeading": "Coming Soon",
@@ -670,6 +698,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
 
     "switchLanguageCard.heading": "Switch language",
 
+    "subjectPage.backTo": ({ parent }) => `Back to ${parent}`,
     "syllabusView.previousGrade": "Previous grade",
     "syllabusView.nextGrade": "Next grade",
     "syllabusView.emptyState": "No competencies defined for this grade yet.",
@@ -972,6 +1001,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "birthYearInput.unsetPrompt":
       "Indiquez l'année de naissance de votre enfant pour voir son graphique de progression :",
     "birthYearInput.currentGradeLabel": "Niveau actuel :",
+    "birthYearInput.legacyPrompt":
+      "Indiquez l'année de naissance de votre enfant pour que son niveau reste à jour.",
     "birthYearInput.ariaLabel": "Formulaire de l'année de naissance de l'enfant",
     "birthYearInput.yearLabel": "Année de naissance",
     "birthYearInput.save": "Enregistrer",
@@ -993,6 +1024,18 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
 
     "adCard.label": "Publicité",
     "adCard.devPlaceholder": "Aperçu de la publicité (carré, 200×200) — affiché ici au lieu d'une vraie publicité en local",
+    "site.footer.privacy": "Confidentialité",
+    "site.footer.about": "À propos",
+    "site.footer.contact": "Contact",
+    "site.footer.consentSettings": "Choix de confidentialité",
+    "houseBanner.text": "Vous aimez learnCoreSkills ? Aidez-nous à le garder gratuit et peu publicitaire.",
+    "houseBanner.dismiss": "Fermer",
+    "houseBanner.donate": "Soutenir le projet",
+    "site.otherLanguageNotice": "Cet article est rédigé en anglais.",
+    "site.otherLanguageNotice.link": "Le lire en anglais",
+    "blog.section.articles": "Articles",
+    "blog.section.news": "Nouvelles du projet",
+    "blog.authorLine": "Par l'équipe learnCoreSkills",
 
     "subjectsList.heading": "Matières",
     "subjectsList.comingSoonHeading": "Bientôt disponible",
@@ -1078,6 +1121,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
 
     "switchLanguageCard.heading": "Changer de langue",
 
+    "subjectPage.backTo": ({ parent }) => `Retour à ${parent}`,
     "syllabusView.previousGrade": "Précédent",
     "syllabusView.nextGrade": "Suivant",
     "syllabusView.emptyState": "Aucune compétence définie pour ce niveau pour le moment.",

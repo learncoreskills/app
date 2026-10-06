@@ -2,9 +2,29 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 
 import { useBlogIndex } from "../../hooks/useBlogIndex.js";
+import { splitPosts } from "../../content/loadBlog.js";
+import type { BlogPost } from "../../content/types.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 
 const POSTS_PER_PAGE = 5;
+
+function PostList({ posts }: { posts: BlogPost[] }) {
+  const { lang } = useTranslation();
+  return (
+    <ul className="docs-entry-list">
+      {posts.map((post) => (
+        <li key={post.id}>
+          <Link to={`/${lang}/blog/${post.id}`}>{post.title}</Link>
+          <div className="docs-entry-meta">
+            {post.date}
+            {post.grade !== undefined ? ` · ${post.grade}` : ""}
+          </div>
+          {post.summary.length > 0 && <p className="docs-entry-summary">{post.summary}</p>}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function BlogIndex() {
   const { t, lang } = useTranslation();
@@ -16,9 +36,11 @@ export function BlogIndex() {
   // with zero posts (no separate spinner) — the list is simply empty until the fetch resolves,
   // consistent with FR-002-style "shell renders immediately" and avoiding layout flash for the
   // common case where the fetch resolves in well under a render cycle.
-  const posts = blogState.status === "loaded" ? blogState.posts : [];
-  const pageCount = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
-  const currentPosts = posts.slice(page * POSTS_PER_PAGE, (page + 1) * POSTS_PER_PAGE);
+  // 058-adsense-compliance: two sections — Articles (reviewed guidance for parents, this language)
+  // and Project news (the diary, paginated).
+  const { articles, news } = splitPosts(blogState.status === "loaded" ? blogState.posts : [], lang);
+  const pageCount = Math.max(1, Math.ceil(news.length / POSTS_PER_PAGE));
+  const currentNews = news.slice(page * POSTS_PER_PAGE, (page + 1) * POSTS_PER_PAGE);
 
   return (
     <div>
@@ -28,15 +50,18 @@ export function BlogIndex() {
       </div>
       <div className="card">
         {blogState.status === "unavailable" && <p role="alert">{t("blogIndex.unavailable")}</p>}
-        <ul className="docs-entry-list">
-          {currentPosts.map((post) => (
-            <li key={post.id}>
-              <Link to={`/${lang}/blog/${post.id}`}>{post.title}</Link>
-              <div className="docs-entry-meta">{post.date}</div>
-              {post.summary.length > 0 && <p className="docs-entry-summary">{post.summary}</p>}
-            </li>
-          ))}
-        </ul>
+        {articles.length > 0 && (
+          <section aria-labelledby="blog-articles-heading">
+            <h2 id="blog-articles-heading">{t("blog.section.articles")}</h2>
+            <PostList posts={articles} />
+          </section>
+        )}
+        {news.length > 0 && (
+          <section aria-labelledby="blog-news-heading">
+            {articles.length > 0 && <h2 id="blog-news-heading">{t("blog.section.news")}</h2>}
+            <PostList posts={currentNews} />
+          </section>
+        )}
         {pageCount > 1 && (
           <nav className="docs-pagination" aria-label={t("blogIndex.paginationAriaLabel")}>
             <button type="button" onClick={() => setPage((p) => p - 1)} disabled={page === 0}>

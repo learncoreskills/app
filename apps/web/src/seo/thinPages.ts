@@ -1,0 +1,127 @@
+import type { Language } from "@learncoreskills/preferences";
+
+import { MIN_AD_CONTENT_WORDS } from "../ads/adPolicy.js";
+import { readableWordCount } from "../ads/readableWords.js";
+import { documentationEntries } from "../content/index.js";
+import { enrichmentMarkdown } from "../domain/curriculum/skillEnrichment.js";
+import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
+import { skillsFrameworkSkillsByDomainFr } from "../domain/curriculum/skillsFrameworkSkills.fr.js";
+import { hasDetailedSyllabus, syllabusSkillById, syllabusSkillsForTier, type SyllabusSkillView } from "../domain/curriculum/syllabusSkills.js";
+import type { RouteDescriptor, SubjectGradeRouteDescriptor, SyllabusItemRouteDescriptor } from "./types.js";
+
+/** A generated page below this many readable words is "thin" (FR-020/FR-027): noindex and left out
+ *  of the sitemap until it is enriched. The same threshold an ad needs beside an article. */
+export const THIN_PAGE_WORDS = MIN_AD_CONTENT_WORDS;
+
+const GRADE_TIERS: SkillsFrameworkTier[] = ["K", "G1", "G2", "G3", "G4", "G5", "G6"];
+
+/** Routes whose text is generated from the syllabus data rather than written as a page. */
+const GENERATED_KINDS: ReadonlySet<RouteDescriptor["kind"]> = new Set(["subject", "subjectGrade", "syllabusEntry", "activity"]);
+
+export type Indexability = "ok" | "thin" | "internal";
+
+export interface PageIndexability {
+  /** Readable words the page carries; null for hand-written pages the rule does not measure. */
+  readableWords: number | null;
+  status: Indexability;
+}
+
+export interface ThinPageEntry {
+  path: string;
+  lang: Language;
+  readableWords: number | null;
+  thin: boolean;
+  /** Subject id for generated pages (the per-subject totals in the build report). */
+  subject: string | null;
+}
+
+function skillText(skill: SyllabusSkillView, lang: Language, withEnrichment: boolean): string {
+  const parts = [skill.title[lang], skill.description[lang]];
+  const enrichment = skill.enrichment?.[lang];
+  if (withEnrichment && enrichment !== undefined) parts.push(enrichmentMarkdown(enrichment, lang));
+  return parts.join("\n\n");
+}
+
+function referenceLabels(subjectId: string, tier: SkillsFrameworkTier, lang: Language): string[] {
+  const table = lang === "fr" ? skillsFrameworkSkillsByDomainFr : skillsFrameworkSkillsByDomain;
+  return table[subjectId]?.[tier] ?? skillsFrameworkSkillsByDomain[subjectId]?.[tier] ?? [];
+}
+
+function subjectGradeWords(route: SubjectGradeRouteDescriptor, lang: Language): number {
+  if (route.subjectId === "mathematics" && hasDetailedSyllabus()) {
+    const skills = syllabusSkillsForTier(route.grade).filter((skill) => route.topic === undefined || skill.topic === route.topic);
+    if (route.tab === "activity") {
+      return readableWordCount(skills.filter((skill) => skill.builtExerciseKeys.length > 0).map((skill) => skill.title[lang]).join("\n"));
+    }
+    return readableWordCount(skills.map((skill) => skillText(skill, lang, false)).join("\n\n"));
+  }
+  return readableWordCount(referenceLabels(route.subjectId, route.grade, lang).join("\n"));
+}
+
+function subjectWords(subjectId: string, lang: Language): number {
+  if (subjectId === "mathematics" && hasDetailedSyllabus()) {
+    return readableWordCount(GRADE_TIERS.flatMap((tier) => syllabusSkillsForTier(tier)).map((skill) => skillText(skill, lang, false)).join("\n\n"));
+  }
+  return readableWordCount(GRADE_TIERS.flatMap((tier) => referenceLabels(subjectId, tier, lang)).join("\n"));
+}
+
+function syllabusEntryWords(route: SyllabusItemRouteDescriptor & { skillId?: string }, lang: Language): number {
+  const skill = route.skillId !== undefined ? syllabusSkillById(route.skillId) : undefined;
+  if (skill !== undefined) return readableWordCount(skillText(skill, lang, true));
+  return readableWordCount(route.itemLabel);
+}
+
+/** Whether a route's page may be indexed and listed in the sitemap, and why not. Pure. */
+export function pageIndexability(route: RouteDescriptor): PageIndexability {
+  switch (route.kind) {
+    case "doc": {
+      const entry = documentationEntries.find((e) => e.id === route.sourceId);
+      // Internal specification documents are never indexed (FR-020).
+      if (entry === undefined || entry.category === "spec") return { readableWords: null, status: "internal" };
+      const words = readableWordCount(entry.content);
+      return { readableWords: words, status: words >= THIN_PAGE_WORDS ? "ok" : "thin" };
+    }
+    case "subject":
+      return measured(subjectWords(route.sourceId ?? "", route.lang));
+    case "subjectGrade":
+      return measured(subjectGradeWords(route as SubjectGradeRouteDescriptor, route.lang));
+    case "syllabusEntry":
+      return measured(syllabusEntryWords(route as SyllabusItemRouteDescriptor & { skillId?: string }, route.lang));
+    case "activity":
+      return measured(readableWordCount((route as SyllabusItemRouteDescriptor).itemLabel));
+    default:
+      return { readableWords: null, status: "ok" };
+  }
+}
+
+function measured(words: number): PageIndexability {
+  return { readableWords: words, status: words >= THIN_PAGE_WORDS ? "ok" : "thin" };
+}
+
+export function isIndexable(route: RouteDescriptor): boolean {
+  return route.kind !== "legacyRedirect" && pageIndexability(route).status === "ok";
+}
+
+/** One entry per measured route (generated pages and documents), for `dist/thin-pages.json`. */
+export function thinPageReport(routes: RouteDescriptor[]): ThinPageEntry[] {
+  return routes
+    .filter((route) => GENERATED_KINDS.has(route.kind) || route.kind === "doc")
+    .map((route) => {
+      const { readableWords, status } = pageIndexability(route);
+      const subject = route.kind === "subject" ? route.sourceId : GENERATED_KINDS.has(route.kind) ? (route as SyllabusItemRouteDescriptor).subjectId ?? null : null;
+      return { path: route.path, lang: route.lang, readableWords, thin: status !== "ok", subject };
+    });
+}
+
+/** Thin-page totals per subject (generated pages only), for the build log. */
+export function thinTotalsBySubject(report: ThinPageEntry[]): { subject: string; thin: number; total: number }[] {
+  const totals = new Map<string, { thin: number; total: number }>();
+  for (const entry of report) {
+    if (entry.subject === null) continue;
+    const t = totals.get(entry.subject) ?? { thin: 0, total: 0 };
+    t.total += 1;
+    if (entry.thin) t.thin += 1;
+    totals.set(entry.subject, t);
+  }
+  return [...totals].map(([subject, t]) => ({ subject, ...t })).sort((a, b) => b.thin - a.thin);
+}

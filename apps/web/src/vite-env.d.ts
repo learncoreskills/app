@@ -35,7 +35,14 @@ declare module "@learncoreskills/subject-math" {
       referenceRows: string[];
       label?: "introduce-only" | "bridge" | "explore";
       prerequisites: string[];
+      /** 058-adsense-compliance: original per-skill text, per language it exists in. */
+      enrichment?: Partial<Record<"en" | "fr", { meaning: string; examples: string[]; commonMistakes: string[] }>>;
       activities: { slug: string; role: string; status: "built" | "planned"; exerciseKey?: string; idea?: Localized }[];
     }[];
   };
+  export function skillById(id: string): (typeof syllabus)["skills"][number] | undefined;
+  export function enrichmentMarkdown(
+    enrichment: { meaning: string; examples: string[]; commonMistakes: string[] },
+    lang: "en" | "fr",
+  ): string;
 }

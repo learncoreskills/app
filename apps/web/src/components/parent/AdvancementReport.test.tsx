@@ -94,8 +94,9 @@ describe("AdvancementReport", () => {
 
     render(<AdvancementReport childId={child.id} />);
 
-    expect(screen.queryByText(/Enter your child's year of birth/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/to see their progression chart/)).not.toBeInTheDocument();
     expect(screen.getByText("Current grade: G3")).toBeInTheDocument();
+    expect(screen.getByText(/keep their grade up to date/)).toBeInTheDocument();
   });
 
   it("renders both webs at zero with no target shape, plus the birth-year prompt, when the grade is unknown (046 FR-008)", () => {

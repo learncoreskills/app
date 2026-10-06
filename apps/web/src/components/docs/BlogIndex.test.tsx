@@ -86,7 +86,8 @@ describe("BlogIndex", () => {
 
   describe("French localization (028-french-localization)", () => {
     it("renders the heading and intro in French, with /fr/blog/:id links", async () => {
-      stubFetchWithEntries(REAL_ENTRIES);
+      // 058: a post is listed only under its own language.
+      stubFetchWithEntries(REAL_ENTRIES.map((e) => ({ ...e, lang: "fr", kind: "news" })));
 
       render(
         <MemoryRouter initialEntries={["/fr/blog"]}>
@@ -104,5 +105,55 @@ describe("BlogIndex", () => {
       const links = screen.getAllByRole("link");
       expect(links[0]).toHaveAttribute("href", "/fr/blog/making-setup-faster");
     });
+  });
+});
+
+describe("BlogIndex sections (058)", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  const entry = (over: Record<string, unknown>) => ({
+    date: "2026-10-20", title: "T", summary: "S", contentUrl: "x.md", topics: [], words: 900, ...over,
+  });
+
+  function renderAt(lang: string) {
+    return render(
+      <MemoryRouter initialEntries={[`/${lang}/blog`]}>
+        <Routes>
+          <Route path="/:lang/blog" element={<BlogIndex />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+  }
+
+  it("lists reviewed articles in this language under Articles and the diary under Project news", async () => {
+    stubFetchWithEntries([
+      entry({ id: "a.en", slug: "a", lang: "en", kind: "article", reviewed: true, title: "English article", grade: "G1" }),
+      entry({ id: "a.fr", slug: "a", lang: "fr", kind: "article", reviewed: true, title: "Article français" }),
+      entry({ id: "d.en", slug: "d", lang: "en", kind: "article", reviewed: false, title: "Unreviewed draft" }),
+      entry({ id: "n.en", slug: "n", lang: "en", kind: "news", reviewed: false, title: "Diary post" }),
+    ]);
+    renderAt("en");
+
+    expect(await screen.findByRole("heading", { name: "Articles" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Project news" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "English article" })).toHaveAttribute("href", "/en/blog/a.en");
+    expect(screen.getByRole("link", { name: "Diary post" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Article français" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Unreviewed draft" })).not.toBeInTheDocument();
+  });
+
+  it("shows French articles under /fr and no English diary", async () => {
+    stubFetchWithEntries([
+      entry({ id: "a.en", slug: "a", lang: "en", kind: "article", reviewed: true, title: "English article" }),
+      entry({ id: "a.fr", slug: "a", lang: "fr", kind: "article", reviewed: true, title: "Article français" }),
+      entry({ id: "n.en", slug: "n", lang: "en", kind: "news", reviewed: false, title: "Diary post" }),
+    ]);
+    renderAt("fr");
+
+    expect(await screen.findByRole("link", { name: "Article français" })).toHaveAttribute("href", "/fr/blog/a.fr");
+    expect(screen.queryByRole("link", { name: "English article" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Diary post" })).not.toBeInTheDocument();
   });
 });

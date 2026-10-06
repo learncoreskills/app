@@ -65,6 +65,7 @@ export function BirthYearInput({ currentGrade, birthYear, onSave, unsetPrompt }:
           {t("birthYearInput.save")}
         </button>
       </div>
+      {currentGrade !== null && birthYear === null && <p>{t("birthYearInput.legacyPrompt")}</p>}
       {invalid && <p role="alert">{t("birthYearInput.invalidYear")}</p>}
     </form>
   );

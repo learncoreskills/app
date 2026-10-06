@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { HouseBanner } from "../ads/HouseBanner.js";
+import { ListIntro } from "./ListIntro.js";
+import { SkillEnrichmentCard } from "./SkillEnrichmentCard.js";
 import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 
 import { allCompetencies } from "../domain/curriculum/curriculum.js";
@@ -441,6 +444,19 @@ export function SubjectPracticePage() {
   if (activeSkill !== undefined && topicsKnown && !rows.some((row) => urlSlugForRow(row) === activeSkill)) {
     return <NotFoundPage />;
   }
+  // One level up: skill → its topic, topic → the grade's topic list, grade → Home (subject list).
+  const gradeLabel =
+    screen.name === "tabs"
+      ? resolveContent(`skillsFramework.tier.${GRADE_TIER[screen.grade]}`, lang, skillsFrameworkTierLabels[GRADE_TIER[screen.grade]])
+      : "";
+  const backTarget =
+    screen.name !== "tabs"
+      ? { to: `/${lang}/`, label: t("nav.home") }
+      : topicId !== undefined && activeSkill !== undefined
+        ? { to: subjectPagePath(lang, subjectId, screen.grade, topicId, "syllabus"), label: mathTopicLabel(topicId, lang) }
+        : topicId !== undefined
+          ? { to: subjectPagePath(lang, subjectId, screen.grade, undefined, "syllabus"), label: gradeLabel }
+          : { to: `/${lang}/`, label: t("nav.home") };
   const activityRows =
     activeSkill !== undefined ? rows.filter((row) => urlSlugForRow(row) === activeSkill) : rows;
 
@@ -483,6 +499,12 @@ export function SubjectPracticePage() {
     <main className="app-shell">
       <section>
         {screen.name === "tabs" && (
+          <Link to={backTarget.to} className="btn btn-ghost back-link">
+            <span aria-hidden="true">←</span> {t("subjectPage.backTo", { parent: backTarget.label })}
+          </Link>
+        )}
+
+        {screen.name === "tabs" && topicId === undefined && (
           <div className="card grade-nav">
             <button
               type="button"
@@ -548,7 +570,7 @@ export function SubjectPracticePage() {
         {isMath && screen.name === "tabs" && topicId !== undefined && (
           <div className="card topic-hero">
             <TopicIllustration topicId={topicId} />
-            <span className="topic-hero-subject">{subjectLabelFor(subjectId ?? "", lang)}</span>
+            <span className="topic-hero-subject">{subjectLabelFor(subjectId ?? "", lang)} · {gradeLabel}</span>
             <h2 className="topic-hero-title">{mathTopicLabel(topicId, lang)}</h2>
             <p className="topic-hero-description">{mathTopicDescription(topicId, lang)}</p>
             <ProgressStats counts={summarizeRows(rows)} />
@@ -663,6 +685,16 @@ export function SubjectPracticePage() {
         })()}
 
 
+        {isMath && screen.name === "tabs" && !showTopicOverview && screen.tab === "syllabus" && activeSkill !== undefined && (
+          <SkillEnrichmentCard skillSlug={activeSkill} />
+        )}
+
+        {screen.name === "tabs" && !showTopicOverview && activitySlug === undefined &&
+          (screen.tab === "syllabus" || hasAnyActivity) && (
+            <ListIntro kind={screen.tab === "syllabus" ? "syllabus" : "activities"} />
+          )}
+
+        {screen.name === "session" && <HouseBanner />}
         {screen.name === "session" && (
           <PracticeSession
             key={`${activeChildId}-${screen.selections.map((s) => `${s.exerciseKey}-${s.grade}`).join(",")}`}

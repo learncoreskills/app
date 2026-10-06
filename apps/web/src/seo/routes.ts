@@ -2,6 +2,7 @@ import type { Language } from "@learncoreskills/preferences";
 import type { Competency } from "@learncoreskills/competency-model";
 
 import { blogPosts, documentationEntries } from "../content/index.js";
+import { LEGAL_PAGE_IDS } from "../content/loadLegal.js";
 import { prerenderMathExercises } from "../content/prerenderMathExercises.js";
 import { allSubjects } from "../domain/curriculum/curriculum.js";
 import { skillsFrameworkDomains } from "../domain/curriculum/skillsFramework.js";
@@ -33,8 +34,9 @@ function syllabusItemPair(
   subjectId: string,
   itemLabel: string,
   grade: SkillsFrameworkTier,
+  skillId?: string,
 ): SyllabusItemRouteDescriptor[] {
-  return LANGUAGES.map((lang) => ({ path, lang, kind, sourceId: path, subjectId, itemLabel, grade }));
+  return LANGUAGES.map((lang) => ({ path, lang, kind, sourceId: path, subjectId, itemLabel, grade, ...(skillId !== undefined ? { skillId } : {}) }));
 }
 
 function homeAndParentRoutes(): RouteDescriptor[] {
@@ -132,6 +134,7 @@ function syllabusEntryRoutes(): RouteDescriptor[] {
             subjectId,
             skill.title.en,
             tier,
+            skill.id,
           ),
         );
       }
@@ -218,6 +221,11 @@ function activityRoutes(): RouteDescriptor[] {
   });
 }
 
+/** 058-adsense-compliance: Privacy / About / Contact (build-time content, both languages). */
+function legalRoutes(): RouteDescriptor[] {
+  return LEGAL_PAGE_IDS.flatMap((id) => pair(`/${id}`, "legal", id));
+}
+
 function docsRoutes(): RouteDescriptor[] {
   return [
     ...pair("/docs", "docsIndex", null),
@@ -225,11 +233,34 @@ function docsRoutes(): RouteDescriptor[] {
   ];
 }
 
+/** Diary posts published before 058 used the bare slug as id and were served (as the same English
+ *  text) under both `/en/blog/<slug>` and `/fr/blog/<slug>`. */
+const LEGACY_NEWS_BEFORE = "2026-10-08";
+
 function blogRoutes(): RouteDescriptor[] {
   return [
     ...pair("/blog", "blogIndex", null),
-    ...blogPosts.flatMap((post) => pair(`/blog/${post.id}`, "blogPost", post.id)),
+    // A post has exactly one route, under its own language (contracts/article-and-index.md §3).
+    ...blogPosts.map((post): RouteDescriptor => ({ path: `/blog/${post.id}`, lang: post.lang, kind: "blogPost", sourceId: post.id })),
   ];
+}
+
+/** Old diary URLs keep working: bare, `/en` and `/fr` forms of `<slug>` redirect to the English
+ *  page under its new id (the French one must not keep duplicate English text under a French URL). */
+function legacyBlogRedirects(): RouteDescriptor[] {
+  return blogPosts
+    .filter((post) => post.kind === "news" && post.lang === "en" && post.date < LEGACY_NEWS_BEFORE)
+    .flatMap((post) =>
+      [`/blog/${post.slug}`, `/en/blog/${post.slug}`, `/fr/blog/${post.slug}`].map(
+        (path): RouteDescriptor => ({
+          path,
+          lang: "en",
+          kind: "legacyRedirect",
+          sourceId: post.id,
+          redirectTo: `/en/blog/${post.id}`,
+        }),
+      ),
+    );
 }
 
 /** One `legacyRedirect`-kind descriptor per distinct `path` produced above (research.md
@@ -252,6 +283,7 @@ function legacyRedirectRoutes(canonical: RouteDescriptor[]): RouteDescriptor[] {
       route.kind !== "subjectGrade" &&
       route.kind !== "syllabusEntry" &&
       route.kind !== "activity" &&
+      route.kind !== "blogPost" &&
       !seen.has(route.path)
     ) {
       seen.set(route.path, route);
@@ -272,6 +304,7 @@ function legacyRedirectRoutes(canonical: RouteDescriptor[]): RouteDescriptor[] {
 export function allRoutes(): RouteDescriptor[] {
   const canonical = [
     ...homeAndParentRoutes(),
+    ...legalRoutes(),
     ...subjectRoutes(),
     ...subjectGradeRoutes(),
     ...syllabusEntryRoutes(),
@@ -279,5 +312,5 @@ export function allRoutes(): RouteDescriptor[] {
     ...docsRoutes(),
     ...blogRoutes(),
   ];
-  return [...canonical, ...legacyRedirectRoutes(canonical)];
+  return [...canonical, ...legacyRedirectRoutes(canonical), ...legacyBlogRedirects()];
 }

@@ -300,16 +300,24 @@ describe("existing URLs still resolve after the independent-deployment restructu
     },
   );
 
-  it.each(["en", "fr"] as const)(
-    "resolves a specific blog post route at /%s/blog/:id",
-    async (lang) => {
-      renderAppAt(`/${lang}/blog/kicking-off-the-project`);
+  it("resolves a specific blog post route at /en/blog/:id", async () => {
+    renderAppAt("/en/blog/kicking-off-the-project");
 
-      expect(
-        await screen.findByRole("heading", { name: /day 1: kicking off/i }),
-      ).toBeInTheDocument();
-    },
-  );
+    expect(await screen.findByRole("heading", { name: /day 1: kicking off/i })).toBeInTheDocument();
+  });
+
+  // 058-adsense-compliance: the diary is English; under a French URL it is not shown again as
+  // duplicate English text, the page says so and links to the English version instead.
+  it("shows a language notice, not the English text, at /fr/blog/:id for an English post", async () => {
+    renderAppAt("/fr/blog/kicking-off-the-project");
+
+    expect(await screen.findByText("Cet article est rédigé en anglais.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Le lire en anglais" })).toHaveAttribute(
+      "href",
+      "/en/blog/kicking-off-the-project",
+    );
+    expect(screen.queryByRole("heading", { name: /day 1: kicking off/i })).not.toBeInTheDocument();
+  });
 
   it.each(["en", "fr"] as const)(
     "resolves a specific docs page route at /%s/docs/:id",

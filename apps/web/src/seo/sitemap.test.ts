@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { allRoutes } from "./routes.js";
 import { buildSitemapXml, sitemapEntriesFrom } from "./sitemap.js";
+import { isIndexable } from "./thinPages.js";
 import type { RouteDescriptor } from "./types.js";
 
 const FIXTURE_ROUTES: RouteDescriptor[] = [
@@ -44,9 +45,10 @@ describe("sitemapEntriesFrom", () => {
     expect(entries.some((e) => e.loc.includes("count-to-20"))).toBe(false);
   });
 
-  it("returns 1:1 output length excluding legacyRedirect, with correct lang/loc per entry", () => {
+  it("returns 1:1 output length excluding legacyRedirect and unlisted pages, with correct lang/loc per entry", () => {
     const entries = sitemapEntriesFrom(FIXTURE_ROUTES);
-    const nonRedirect = FIXTURE_ROUTES.filter((r) => r.kind !== "legacyRedirect");
+    // The fixture's /docs/example is not a real document, so it is (correctly) not listed.
+    const nonRedirect = FIXTURE_ROUTES.filter((r) => r.kind !== "legacyRedirect" && isIndexable(r));
     expect(entries).toHaveLength(nonRedirect.length);
     for (const [i, entry] of entries.entries()) {
       const route = nonRedirect[i]!;
@@ -55,10 +57,10 @@ describe("sitemapEntriesFrom", () => {
     }
   });
 
-  it("matches the real allRoutes() non-legacyRedirect output length exactly (SC-001)", () => {
+  it("matches the real allRoutes() indexable, non-legacyRedirect routes exactly (SC-001, FR-020)", () => {
     const routes = allRoutes();
-    const nonRedirect = routes.filter((r) => r.kind !== "legacyRedirect");
-    expect(sitemapEntriesFrom(routes)).toHaveLength(nonRedirect.length);
+    const listed = routes.filter((r) => r.kind !== "legacyRedirect" && isIndexable(r));
+    expect(sitemapEntriesFrom(routes)).toHaveLength(listed.length);
   });
 });
 
