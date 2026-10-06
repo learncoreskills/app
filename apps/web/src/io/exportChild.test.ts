@@ -57,6 +57,7 @@ describe("exportChild", () => {
       alias: "Alex",
       createdAt: child.createdAt,
       currentGrade: null,
+      birthYear: null,
     });
     expect(parsed.recentAnswers).toHaveLength(1);
     expect(parsed.recentAnswers[0]).toMatchObject({ questionId: "q1" });
