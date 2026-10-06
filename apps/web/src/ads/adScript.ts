@@ -64,8 +64,14 @@ function markActivityAutostart(pathname: string): void {
   }
 }
 
+/** The path this document was loaded at (module evaluation = document start). The page that set
+ *  the marker is still alive until the reload lands, so only a document loaded *at* the marked path
+ *  may consume it. */
+const documentLoadPath = typeof window === "undefined" ? "" : window.location.pathname;
+
 /** True once, on the page reloaded by the guard for exactly this activity path. */
 export function consumeActivityAutostart(pathname: string): boolean {
+  if (pathname !== documentLoadPath) return false;
   try {
     const marked = window.sessionStorage.getItem(AUTOSTART_KEY) === pathname;
     window.sessionStorage.removeItem(AUTOSTART_KEY);
