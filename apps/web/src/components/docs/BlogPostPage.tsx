@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { useBlogIndex } from "../../hooks/useBlogIndex.js";
 import { useBlogPostContent } from "../../hooks/useBlogPostContent.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
+import { AdSquareCard } from "../AdSquareCard.js";
 import { MarkdownContent } from "./MarkdownContent.js";
 
 export function BlogPostPage() {
@@ -51,10 +52,13 @@ export function BlogPostPage() {
     );
   }
 
+  const content = contentState.status === "loaded" ? contentState.content : "";
+
   return (
     <div className="card">
       <p className="docs-entry-meta">{post.date}</p>
-      <MarkdownContent content={contentState.status === "loaded" ? contentState.content : ""} />
+      <MarkdownContent content={content} />
+      <AdSquareCard content={content} />
     </div>
   );
 }

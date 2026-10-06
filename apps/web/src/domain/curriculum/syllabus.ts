@@ -12,6 +12,8 @@ import { hasDetailedSyllabus, syllabusSkillsForTier } from "./syllabusSkills.js"
 import { skillUrlSlug } from "./subjectPaths.js";
 import {
   activitiesForRow,
+  activitiesForSkill,
+  activityScoresForSkill,
   activityScoresForRow,
   slugify,
   translateFrameworkBullet,
@@ -27,22 +29,43 @@ import {
  * dataset; a module without it falls back to the legacy bullet view below (one release).
  */
 function buildDetailedSyllabusGrade(
+  signals: MasterySignal[],
+  allCompetencies: Competency[],
   tier: SkillsFrameworkTier,
+  onSelectActivity: (exercise: ExerciseDefinition) => void,
   lang: Language,
 ): { rows: SyllabusRow[]; passedTotal: { passed: number; total: number } } {
-  const rows: SyllabusRow[] = syllabusSkillsForTier(tier).map((skill) => ({
-    id: skillUrlSlug(skill),
-    skillId: skill.id,
-    topic: skill.topic,
-    title: skill.title[lang],
-    label: skill.description[lang],
-    ...(skill.label !== undefined ? { skillLabel: skill.label } : {}),
-    statusLabel: "Reference",
-    statusIcon: null,
-    activities: [],
-    allowRandom: false,
-  }));
-  return { rows, passedTotal: { passed: 0, total: rows.length } };
+  const rows: SyllabusRow[] = syllabusSkillsForTier(tier).map((skill) => {
+    const scoring = { signals, competencies: allCompetencies };
+    const activities = activitiesForSkill(skill.builtExerciseKeys, onSelectActivity, lang, scoring);
+    // A skill with built activities is tracked: "Not yet" until its weighted score passes. One with
+    // none stays a "Reference" row (no status, only swells the total).
+    const activityScores = activityScoresForSkill(skill.builtExerciseKeys, signals, allCompetencies);
+    const tracked = activities.length > 0;
+    const skillScore = computeSkillScore(activityScores);
+    const passed = skillScore?.status === "passed";
+    const score = skillScore !== undefined
+      ? {
+          correct: activityScores.reduce((n, a) => n + (a.score?.correct ?? 0), 0),
+          total: activityScores.reduce((n, a) => n + (a.score?.total ?? 0), 0),
+          percentage: skillScore.percentage,
+        }
+      : undefined;
+    return {
+      id: skillUrlSlug(skill),
+      skillId: skill.id,
+      topic: skill.topic,
+      title: skill.title[lang],
+      label: skill.description[lang],
+      ...(skill.label !== undefined ? { skillLabel: skill.label } : {}),
+      statusLabel: !tracked ? "Reference" : passed ? "Passed" : "Not yet",
+      statusIcon: !tracked ? null : passed ? "✓" : "○",
+      ...(score !== undefined ? { score } : {}),
+      activities,
+      allowRandom: activities.length > 1,
+    };
+  });
+  return { rows, passedTotal: { passed: rows.filter((r) => r.statusLabel === "Passed").length, total: rows.length } };
 }
 
 export type PassStatus = "passed" | "not-yet";
@@ -68,7 +91,7 @@ export function buildMathematicsSyllabusGrade(
   onSelectActivity: (exercise: ExerciseDefinition) => void,
   lang: Language = "en",
 ): { rows: SyllabusRow[]; passedTotal: { passed: number; total: number } } {
-  if (hasDetailedSyllabus()) return buildDetailedSyllabusGrade(tier, lang);
+  if (hasDetailedSyllabus()) return buildDetailedSyllabusGrade(signals, allCompetencies, tier, onSelectActivity, lang);
   const trackedByFrameworkId = new Map(
     allCompetencies
       .filter((c) => c.frameworkSkillId !== undefined)

@@ -1,3 +1,5 @@
+import process from "node:process";
+import { console } from "node:console";
 // Generates apps/web/src/domain/curriculum/legacyRedirects.ts (057 T023): the pre-migration
 // Mathematics URLs (/mathematics/p|g1..g5/<old topic>/<old row slug>) -> the new syllabus URLs
 // (/mathematics/k|g1..g6/<topic code>/<skill id + suffix>).

@@ -6,7 +6,6 @@ import { useSubjectsIndex } from "../hooks/useSubjectsIndex.js";
 import type { PlainStringKey } from "../i18n/strings.js";
 import { useTranslation } from "../i18n/useTranslation.js";
 import type { ProgressCounts } from "../domain/curriculum/progress.js";
-import { AdSquareCard } from "./AdSquareCard.js";
 import { ProgressStats } from "./ProgressStats.js";
 
 /** Presentational emoji per framework domain (decorative, aria-hidden). */
@@ -145,7 +144,6 @@ export function SubjectsList({ mathProgress }: { mathProgress?: ProgressCounts }
           )}
         </div>
       )}
-      <AdSquareCard />
       <div className="card">
         <h2 className="card-title">
           <span aria-hidden="true">⏳</span>

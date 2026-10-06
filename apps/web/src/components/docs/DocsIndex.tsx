@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 
-import { AdSquareCard } from "../AdSquareCard.js";
 import { documentationEntries } from "../../content/index.js";
 import { useNarrativeDocsIndex } from "../../hooks/useNarrativeDocsIndex.js";
 import type { DocStatus, DocumentationEntry } from "../../content/types.js";
@@ -44,7 +43,6 @@ export function DocsIndex() {
         <h1>{t("docsIndex.heading")}</h1>
         <p>{t("docsIndex.intro")}</p>
       </div>
-      <AdSquareCard />
       <div className="card">
         {docsState.status === "unavailable" && <p role="alert">{t("docsIndex.unavailable")}</p>}
         {categories.map((category) => {

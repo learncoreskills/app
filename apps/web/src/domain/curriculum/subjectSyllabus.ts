@@ -266,6 +266,65 @@ export function activitiesForRow(
     });
 }
 
+/** The tracked competency an exercise's answers are scored against, plus whether the exercise is
+ *  that competency's default activity (answers recorded before 054 carry no activityKey). */
+function scoringTarget(
+  exercise: ExerciseDefinition,
+  competencies: Competency[],
+): { competency: Competency; isDefaultActivity: boolean } | undefined {
+  for (const ref of exercise.competencies) {
+    const competency = competencies.find((c) => c.id === ref.id);
+    if (competency === undefined) continue;
+    const first = exercises.find((e) => e.competencies.some((c) => c.id === competency.id));
+    return { competency, isDefaultActivity: first?.key === exercise.key };
+  }
+  return undefined;
+}
+
+/** Each built activity of a detailed-syllabus skill (057) with its own score and weight, for the skill score. */
+export function activityScoresForSkill(
+  exerciseKeys: string[],
+  signals: MasterySignal[],
+  competencies: Competency[],
+): { score: ActivityScore | undefined; weight: number }[] {
+  return exerciseKeys.flatMap((exerciseKey) => {
+    const exercise = exercises.find((candidate) => candidate.key === exerciseKey);
+    if (exercise === undefined) return [];
+    const target = scoringTarget(exercise, competencies);
+    const score = target === undefined
+      ? undefined
+      : computeActivityScore(signals, target.competency, exercise.key, { isDefaultActivity: target.isDefaultActivity });
+    return [{ score, weight: activityWeight(exercise) }];
+  });
+}
+
+/** Activities of a detailed-syllabus skill (057): the registered exercises behind its built links,
+ *  in link order, each with its own status and score when scoring data is supplied. */
+export function activitiesForSkill(
+  exerciseKeys: string[],
+  onSelect: (exercise: ExerciseDefinition) => void,
+  lang: Language = "en",
+  scoring?: { signals: MasterySignal[]; competencies: Competency[] },
+): SyllabusRowActivity[] {
+  return exerciseKeys.flatMap((exerciseKey) => {
+    const exercise = exercises.find((candidate) => candidate.key === exerciseKey);
+    if (exercise === undefined) return [];
+    const target = scoring === undefined ? undefined : scoringTarget(exercise, scoring.competencies);
+    const status = scoring !== undefined && target !== undefined
+      ? ownStatus(exercise.key, undefined, { signals: scoring.signals, competency: target.competency }, target.isDefaultActivity)
+      : {};
+    return [{
+      key: exercise.key,
+      icon: exercise.icon,
+      label: resolveContent(`exercise.${exercise.key}.label`, lang, exercise.label),
+      onSelect: () => onSelect(exercise),
+      weight: activityWeight(exercise),
+      ...optionalDescription(activityDescription(exercise.key, lang)),
+      ...status,
+    }];
+  });
+}
+
 function optionalDescription(description: string | undefined): { description?: string } {
   return description !== undefined ? { description } : {};
 }

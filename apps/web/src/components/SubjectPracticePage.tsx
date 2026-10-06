@@ -30,7 +30,6 @@ import { legacyMathematicsRedirect, subjectActivityPath, subjectSectionPath, use
 import { buildMathematicsSyllabusGrade } from "../domain/curriculum/syllabus.js";
 import { syllabusLevelIntro } from "../domain/curriculum/syllabusSkills.js";
 import { isMathTopicId, mathTopicIdsForTier, mathTopicDescription, mathTopicLabel } from "../domain/curriculum/topics.js";
-import { AdSquareCard } from "./AdSquareCard.js";
 import { BuildInfo } from "./BuildInfo.js";
 import { PracticeSession } from "./PracticeSession.js";
 import { ProgressStats } from "./ProgressStats.js";
@@ -663,7 +662,6 @@ export function SubjectPracticePage() {
           );
         })()}
 
-        {screen.name === "tabs" && <AdSquareCard />}
 
         {screen.name === "session" && (
           <PracticeSession

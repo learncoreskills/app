@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-import { AdSquareCard } from "../AdSquareCard.js";
 import { useBlogIndex } from "../../hooks/useBlogIndex.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 
@@ -27,7 +26,6 @@ export function BlogIndex() {
         <h1>{t("blogIndex.heading")}</h1>
         <p>{t("blogIndex.intro")}</p>
       </div>
-      <AdSquareCard />
       <div className="card">
         {blogState.status === "unavailable" && <p role="alert">{t("blogIndex.unavailable")}</p>}
         <ul className="docs-entry-list">

@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import "../../docs.css";
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
-import { AdSquareCard } from "../AdSquareCard.js";
 import { BuildInfo } from "../BuildInfo.js";
 import { AdvancementReport } from "./AdvancementReport.js";
 import { DeleteChildButton } from "./DeleteChildButton.js";
@@ -32,7 +31,6 @@ export function ParentArea() {
           <h1>{t("parentArea.heading")}</h1>
           <p>{t("parentArea.intro")}</p>
         </div>
-        <AdSquareCard />
         {activeChildId === null ? (
           <div className="card">
             <p>

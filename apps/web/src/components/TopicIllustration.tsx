@@ -30,7 +30,7 @@ interface Art {
 const RULER_TICKS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 const ART: Record<string, Art> = {
-  numbers: {
+  ns: {
     bg: "#7c4dff", dark: "#5e35d8", light: "#8e66ff",
     glyphs: (
       <>
@@ -40,7 +40,7 @@ const ART: Record<string, Art> = {
       </>
     ),
   },
-  "place-value": {
+  pv: {
     bg: "#3fa9f5", dark: "#2b87cc", light: "#62bcf8",
     glyphs: (
       <>
@@ -53,31 +53,18 @@ const ART: Record<string, Art> = {
       </>
     ),
   },
-  "add-subtract": {
+  op: {
     bg: "#3ecf6e", dark: "#2ba857", light: "#5fe08a",
     glyphs: (
       <>
-        <Tile x={60} y={28} color="#7c4dff">3</Tile>
-        <text x="125" y="62" fontSize="34" {...TEXT_PROPS}>+</text>
-        <Tile x={150} y={28} color="#ff8a3d">4</Tile>
-        <text x="215" y="62" fontSize="34" {...TEXT_PROPS}>=</text>
-        <text x="255" y="62" fontSize="34" {...TEXT_PROPS}>7</text>
+        <Tile x={70} y={28} color="#7c4dff">+</Tile>
+        <Tile x={120} y={28} color="#ff8a3d">−</Tile>
+        <Tile x={170} y={28} color="#3fa9f5">×</Tile>
+        <Tile x={220} y={28} color="#ff5d6c">÷</Tile>
       </>
     ),
   },
-  "multiply-divide": {
-    bg: "#ff8a3d", dark: "#d96d24", light: "#ffa466",
-    glyphs: (
-      <>
-        <Tile x={55} y={28} color="#7c4dff">3</Tile>
-        <text x="120" y="62" fontSize="34" {...TEXT_PROPS}>×</text>
-        <Tile x={140} y={28} color="#3fa9f5">4</Tile>
-        <text x="205" y="62" fontSize="34" {...TEXT_PROPS}>÷</text>
-        <text x="240" y="62" fontSize="34" {...TEXT_PROPS}>2</text>
-      </>
-    ),
-  },
-  "mental-math": {
+  fl: {
     bg: "#ff6f9c", dark: "#d94f7b", light: "#ff8fb3",
     glyphs: (
       <>
@@ -87,7 +74,7 @@ const ART: Record<string, Art> = {
       </>
     ),
   },
-  fractions: {
+  fr: {
     bg: "#00c2a8", dark: "#009c87", light: "#33d4bd",
     glyphs: (
       <>
@@ -98,18 +85,18 @@ const ART: Record<string, Art> = {
       </>
     ),
   },
-  decimals: {
+  rp: {
     bg: "#5e35d8", dark: "#4a27b3", light: "#7a55e8",
     glyphs: (
       <>
         <Tile x={85} y={28} color="#ffc93c">3</Tile>
         <circle cx="143" cy="62" r="6" fill="#fff" />
         <Tile x={158} y={28} color="#3ecf6e">1</Tile>
-        <Tile x={208} y={28} color="#ff5d6c">4</Tile>
+        <Tile x={208} y={28} color="#ff5d6c">%</Tile>
       </>
     ),
   },
-  patterns: {
+  alg: {
     bg: "#ff5d6c", dark: "#d94453", light: "#ff7f8b",
     glyphs: (
       <>
@@ -121,7 +108,7 @@ const ART: Record<string, Art> = {
       </>
     ),
   },
-  measurement: {
+  mea: {
     bg: "#ffb02e", dark: "#d98f12", light: "#ffc459",
     glyphs: (
       <>
@@ -132,18 +119,18 @@ const ART: Record<string, Art> = {
       </>
     ),
   },
-  time: {
-    bg: "#3fa9f5", dark: "#2b87cc", light: "#62bcf8",
+  tim: {
+    bg: "#5c6bc0", dark: "#44519b", light: "#7f8cd6",
     glyphs: (
       <>
         <circle cx="160" cy="48" r="34" fill="#fff" />
-        <circle cx="160" cy="48" r="29" fill="none" stroke="#3fa9f5" strokeWidth="3" />
+        <circle cx="160" cy="48" r="29" fill="none" stroke="#5c6bc0" strokeWidth="3" />
         <path d="M160 48V28M160 48l14 8" stroke="#ff5d6c" strokeWidth="5" strokeLinecap="round" fill="none" />
         <circle cx="160" cy="48" r="4" fill="#5e35d8" />
       </>
     ),
   },
-  money: {
+  mon: {
     bg: "#2ba857", dark: "#1f8a45", light: "#4ac374",
     glyphs: (
       <>
@@ -156,8 +143,8 @@ const ART: Record<string, Art> = {
       </>
     ),
   },
-  geometry: {
-    bg: "#7c4dff", dark: "#5e35d8", light: "#8e66ff",
+  geo: {
+    bg: "#e84393", dark: "#c0307a", light: "#f06aae",
     glyphs: (
       <>
         <circle cx="95" cy="52" r="24" fill="#ff8a3d" />
@@ -166,7 +153,7 @@ const ART: Record<string, Art> = {
       </>
     ),
   },
-  data: {
+  dat: {
     bg: "#00a3c4", dark: "#007f99", light: "#33bad6",
     glyphs: (
       <>
@@ -177,8 +164,42 @@ const ART: Record<string, Art> = {
       </>
     ),
   },
-  "problem-solving": {
-    bg: "#ff6f9c", dark: "#d94f7b", light: "#ff8fb3",
+  nt: {
+    bg: "#8d6e63", dark: "#6d4f45", light: "#a98a7f",
+    glyphs: (
+      <>
+        <Tile x={65} y={28} color="#ffc93c">2</Tile>
+        <Tile x={115} y={28} color="#3ecf6e">3</Tile>
+        <Tile x={165} y={28} color="#3fa9f5">5</Tile>
+        <Tile x={215} y={28} color="#ff5d6c">7</Tile>
+      </>
+    ),
+  },
+  pos: {
+    bg: "#43a047", dark: "#2e7d32", light: "#66bb6a",
+    glyphs: (
+      <>
+        <path d="M110 20v56M80 48h120" stroke="#fff" strokeWidth="3" opacity="0.6" />
+        <circle cx="140" cy="30" r="9" fill="#ffc93c" />
+        <path d="M170 56h60m0 0l-12-10m12 10l-12 10" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      </>
+    ),
+  },
+  prb: {
+    bg: "#ab47bc", dark: "#8a2f9b", light: "#c26ad1",
+    glyphs: (
+      <>
+        <rect x="95" y="24" width="48" height="48" rx="10" fill="#fff" />
+        <circle cx="108" cy="37" r="5" fill="#ab47bc" />
+        <circle cx="119" cy="48" r="5" fill="#ab47bc" />
+        <circle cx="130" cy="59" r="5" fill="#ab47bc" />
+        <circle cx="205" cy="48" r="28" fill="#ffc93c" />
+        <circle cx="205" cy="48" r="20" fill="none" stroke="#fff" strokeWidth="3" />
+      </>
+    ),
+  },
+  psr: {
+    bg: "#26a69a", dark: "#1a8077", light: "#4dbdb2",
     glyphs: (
       <>
         <circle cx="120" cy="40" r="22" fill="#ffc93c" />
