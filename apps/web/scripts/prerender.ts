@@ -52,10 +52,15 @@ async function main(): Promise<void> {
     throw new Error(`prerender: ${distDir} not found — run vite build first`);
   }
 
-  // FR-002: never ship a site whose published blog has no articles in a language. Runs before the
-  // (slow) bundling so a bad publish fails fast.
+  // FR-002 (relaxed to a warning): a site whose published blog has no articles in a language, or
+  // whose index is unreachable, is flagged but never blocks the build — the blog publishes on its
+  // own schedule, independent of the app's deploy.
   if (process.env.PRERENDER_ALLOW_NO_ARTICLES !== "1") {
-    await guardArticles("https://learncoreskills.com");
+    try {
+      await guardArticles("https://learncoreskills.com");
+    } catch (error) {
+      console.warn(`::warning::${error instanceof Error ? error.message : String(error)}`);
+    }
   }
 
   // The bundle lives inside the web package (not the OS temp dir): Vite's SSR build keeps npm
