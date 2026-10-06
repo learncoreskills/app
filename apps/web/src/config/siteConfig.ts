@@ -23,7 +23,7 @@ export const REGION_PLACEHOLDER = "__REGION__";
 export const CONTACT_EMAIL_PLACEHOLDER = "__CONTACT_EMAIL__";
 
 export const siteConfig: SiteConfig = {
-  adsEnabled: false, // TEMP: false while the ad navigation guard hard-reloads on starting an activity; set true before deploy
+  adsEnabled: true,
   publisherName: "learnCoreSkills",
   region: "Canada", // SAMPLE — replace with the real region
   contactEmail: "mail@learncoreskills.com", // SAMPLE — replace with the real contact address

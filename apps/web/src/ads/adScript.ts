@@ -54,6 +54,27 @@ export function shouldHardLoad(from: AdRouteKind, to: AdRouteKind, injected: boo
   return injected && AD_POLICY[from] !== "none" && AD_POLICY[to] === "none";
 }
 
+const AUTOSTART_KEY = "lcs.activityAutostart";
+
+function markActivityAutostart(pathname: string): void {
+  try {
+    window.sessionStorage.setItem(AUTOSTART_KEY, pathname);
+  } catch {
+    // Storage blocked: the reloaded page just shows the activity's landing view.
+  }
+}
+
+/** True once, on the page reloaded by the guard for exactly this activity path. */
+export function consumeActivityAutostart(pathname: string): boolean {
+  try {
+    const marked = window.sessionStorage.getItem(AUTOSTART_KEY) === pathname;
+    window.sessionStorage.removeItem(AUTOSTART_KEY);
+    return marked;
+  } catch {
+    return false;
+  }
+}
+
 /** Mounted once in the app shell. `hardLoad` is the full-document load (injectable for tests). */
 export function useAdNavigationGuard(hardLoad: (url: string) => void = (url) => window.location.assign(url)): void {
   const { pathname } = useLocation();
@@ -65,6 +86,9 @@ export function useAdNavigationGuard(hardLoad: (url: string) => void = (url) => 
     const from = previous.current;
     previous.current = kind;
     if (from !== undefined && shouldHardLoad(from, kind, loaderInjected)) {
+      // A session lives only in memory, so the full load would drop the activity the child just
+      // started: leave a one-shot marker for the reloaded page to start it again.
+      if (kind === "activity") markActivityAutostart(window.location.pathname);
       hardLoad(window.location.href);
     }
   }, [pathname]);
