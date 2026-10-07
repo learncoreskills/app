@@ -357,4 +357,20 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
     en: "Guess how many there are, then check by counting.",
     fr: "Devine combien il y en a, puis vérifie en comptant.",
   },
+  "count-the-teens": {
+    en: "The counting stops on a missing number between 11 and 19. Pick the one that fits.",
+    fr: "Le comptage s'arrête sur un nombre manquant entre 11 et 19. Choisis celui qui convient.",
+  },
+  "dot-pattern-snap": {
+    en: "Look at a dice or dot pattern and pick its number without counting.",
+    fr: "Regarde une face de dé ou des points et choisis le nombre sans compter.",
+  },
+  "ten-frame-flash": {
+    en: "A ten-frame shows up for a moment. Say how many, or how many more than five.",
+    fr: "Un cadre de dix apparaît un instant. Dis combien, ou combien de plus que cinq.",
+  },
+  "same-in-a-circle": {
+    en: "The same things move into a circle, a pile or spread out. How many are there now?",
+    fr: "Les mêmes objets se mettent en cercle, en tas ou s'espacent. Combien y en a-t-il maintenant ?",
+  },
 };

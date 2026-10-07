@@ -91,6 +91,15 @@ const names: Record<string, string> = {
   "estimate": "Devine et vérifie",
 };
 
-export const preschoolLabelsFr: Record<string, string> = Object.fromEntries(
-  Object.entries(names).map(([id, label]) => [`exercise.preschool-${id}.label`, label]),
-);
+/** 059 K number sense: activities whose plugin id has no `preschool-` prefix, keyed `exercise.<id>.label`. */
+const unprefixedNames: Record<string, string> = {
+  "count-the-teens": "Compte les nombres en -ze",
+  "dot-pattern-snap": "Les points en un clin d'œil",
+  "ten-frame-flash": "Cadre de dix éclair",
+  "same-in-a-circle": "Pareil en cercle",
+};
+
+export const preschoolLabelsFr: Record<string, string> = {
+  ...Object.fromEntries(Object.entries(names).map(([id, label]) => [`exercise.preschool-${id}.label`, label])),
+  ...Object.fromEntries(Object.entries(unprefixedNames).map(([id, label]) => [`exercise.${id}.label`, label])),
+};
