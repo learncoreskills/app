@@ -28,6 +28,7 @@ const BRAND_NAME_KEYS = new Set([
   "art.char.robot",
   // 058: cognates in the site footer / blog section headings.
   "site.footer.contact",
+  "site.footer.facebook",
   "blog.section.articles",
 ]);
 

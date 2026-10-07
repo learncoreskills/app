@@ -50,9 +50,10 @@ describe("loadAdScript", () => {
 
 describe("shouldHardLoad", () => {
   it("is true only when leaving an eligible screen for an ineligible one after the loader ran", () => {
-    expect(shouldHardLoad("article", "activity", true)).toBe(true);
+    expect(shouldHardLoad("article", "parent", true)).toBe(true);
     expect(shouldHardLoad("syllabusList", "parent", true)).toBe(true);
-    expect(shouldHardLoad("article", "activity", false)).toBe(false);
+    expect(shouldHardLoad("article", "parent", false)).toBe(false);
+    expect(shouldHardLoad("syllabusList", "activity", true)).toBe(false);
     expect(shouldHardLoad("article", "syllabusList", true)).toBe(false);
     expect(shouldHardLoad("home", "parent", true)).toBe(false);
   });
@@ -76,7 +77,7 @@ describe("useAdNavigationGuard", () => {
     );
   }
 
-  it("forces a full document load when leaving an eligible route for an ineligible one after the loader ran", () => {
+  it("forces a full document load when leaving an eligible route for an ineligible non-activity one after the loader ran", () => {
     const hardLoad = vi.fn();
     loadAdScript(undefined, ON);
     mount(hardLoad, "/en/blog/2026-10-20-place-value.en");
@@ -84,6 +85,28 @@ describe("useAdNavigationGuard", () => {
     go("/en/parent");
     // The guard runs in an effect after the navigation commits.
     return vi.waitFor(() => expect(hardLoad).toHaveBeenCalledTimes(1));
+  });
+
+  it("starts an activity from a list as a normal in-app transition (no document load)", async () => {
+    const hardLoad = vi.fn();
+    loadAdScript(undefined, ON);
+    mount(hardLoad, "/en/mathematics/g1");
+    go("/en/mathematics/G1/add-subtract/adds-to-two-digit-number/activities/syllabus-g1-adds-to-two-digit-number");
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(hardLoad).not.toHaveBeenCalled();
+  });
+
+  it("still starts an activity in-app when storage is blocked", async () => {
+    const hardLoad = vi.fn();
+    const spy = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("blocked");
+    });
+    loadAdScript(undefined, ON);
+    mount(hardLoad, "/en/mathematics/g1");
+    go("/en/mathematics/G1/add-subtract/adds-to-two-digit-number/activities/syllabus-g1-adds-to-two-digit-number");
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(hardLoad).not.toHaveBeenCalled();
+    spy.mockRestore();
   });
 
   it("stays a normal transition between eligible routes", async () => {

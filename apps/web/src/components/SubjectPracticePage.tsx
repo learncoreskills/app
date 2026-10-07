@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { consumeActivityAutostart } from "../ads/adScript.js";
 import { HouseBanner } from "../ads/HouseBanner.js";
 import { ListIntro } from "./ListIntro.js";
 import { SkillEnrichmentCard } from "./SkillEnrichmentCard.js";
@@ -300,24 +299,6 @@ export function SubjectPracticePage() {
       setScreen(computeScreenFromParams());
     }
   }, [topicsKnown]);
-
-  // The ad navigation guard (ads/adScript.ts) full-reloads the page when a child leaves an ad page
-  // for an activity, which drops the session just started; it leaves a marker so the reloaded
-  // activity URL starts that same activity again, once the subject's exercises have loaded.
-  useEffect(() => {
-    if (mathLoadState !== "ready" || activitySlug === undefined || skillParam === undefined) return;
-    const grade = gradeFromRouteParam(gradeParam);
-    const exercise = exercises.find((e) => e.key === activityKeyFromUrlSlug(activitySlug));
-    if (grade === undefined || exercise === undefined || !consumeActivityAutostart(location.pathname)) return;
-    const topic = routeTopic;
-    setScreen({
-      name: "session",
-      selections: [{ exerciseKey: exercise.key, grade }],
-      returnTo: { name: "tabs", tab: "activity", grade, topic, skill: skillParam },
-      returnPath: location.pathname.replace(/\/[^/]+$/, ""),
-      returnParamsKey: paramsKey(subjectId, gradeParam, undefined, undefined, true, topic, skillParam),
-    });
-  }, [mathLoadState, activitySlug]);
 
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");

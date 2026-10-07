@@ -48,43 +48,12 @@ export function pushAd(): void {
 }
 
 /** contracts/ad-eligibility.md section 4: once the loader has run, leaving an eligible screen for
- *  an ineligible one must be a full document load, because the script cannot be unloaded and could
- *  otherwise act on the next screen. Eligible to eligible stays a normal SPA transition. */
+ *  an ineligible one is a full document load, because the script cannot be unloaded and could
+ *  otherwise act on the next screen. Eligible to eligible stays a normal SPA transition, and so does
+ *  starting an activity (060-fluid-navigation FR-012: one load, zero redirects; the activity route
+ *  renders no ad slot, so the already-injected script has nothing to act on). */
 export function shouldHardLoad(from: AdRouteKind, to: AdRouteKind, injected: boolean): boolean {
-  return injected && AD_POLICY[from] !== "none" && AD_POLICY[to] === "none";
-}
-
-const AUTOSTART_KEY = "lcs.activityAutostart";
-
-/** The host may redirect `/x` to `/x/` between the marking page and the reloaded one. */
-function withoutTrailingSlash(pathname: string): string {
-  return pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-}
-
-function markActivityAutostart(pathname: string): void {
-  try {
-    window.sessionStorage.setItem(AUTOSTART_KEY, withoutTrailingSlash(pathname));
-  } catch {
-    // Storage blocked: the reloaded page just shows the activity's landing view.
-  }
-}
-
-/** The path this document was loaded at (module evaluation = document start). The page that set
- *  the marker is still alive until the reload lands, so only a document loaded *at* the marked path
- *  may consume it. */
-const documentLoadPath = typeof window === "undefined" ? "" : window.location.pathname;
-
-/** True once, on the page reloaded by the guard for exactly this activity path. */
-export function consumeActivityAutostart(pathname: string): boolean {
-  const path = withoutTrailingSlash(pathname);
-  if (path !== withoutTrailingSlash(documentLoadPath)) return false;
-  try {
-    const marked = window.sessionStorage.getItem(AUTOSTART_KEY) === path;
-    window.sessionStorage.removeItem(AUTOSTART_KEY);
-    return marked;
-  } catch {
-    return false;
-  }
+  return injected && AD_POLICY[from] !== "none" && AD_POLICY[to] === "none" && to !== "activity";
 }
 
 /** Mounted once in the app shell. `hardLoad` is the full-document load (injectable for tests). */
@@ -98,9 +67,6 @@ export function useAdNavigationGuard(hardLoad: (url: string) => void = (url) => 
     const from = previous.current;
     previous.current = kind;
     if (from !== undefined && shouldHardLoad(from, kind, loaderInjected)) {
-      // A session lives only in memory, so the full load would drop the activity the child just
-      // started: leave a one-shot marker for the reloaded page to start it again.
-      if (kind === "activity") markActivityAutostart(window.location.pathname);
       hardLoad(window.location.href);
     }
   }, [pathname]);
