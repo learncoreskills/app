@@ -16,6 +16,8 @@ export function SiteFooter() {
         <Link to={`/${lang}/about`}>{t("site.footer.about")}</Link>
         {" · "}
         <Link to={`/${lang}/contact`}>{t("site.footer.contact")}</Link>
+        {" · "}
+        <Link to={`/${lang}/terms`}>{t("site.footer.terms")}</Link>
         {consentActive && (
           <>
             {" · "}

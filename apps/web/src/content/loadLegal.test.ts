@@ -24,7 +24,7 @@ describe("loadLegal", () => {
   });
 
   it("rejects an unknown page", () => {
-    expect(() => loadLegal("terms", "en")).toThrow(/unknown legal page/);
+    expect(() => loadLegal("cookies", "en")).toThrow(/unknown legal page/);
   });
 
   it("derives a title from the first heading", () => {

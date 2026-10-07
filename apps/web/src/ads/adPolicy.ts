@@ -69,7 +69,7 @@ export function adRouteKindForPath(pathname: string, newsIds: ReadonlySet<string
   if (first === undefined) return "home";
   if (first === "parent") return "parent";
   if (first === "docs") return "docs";
-  if (first === "privacy" || first === "about" || first === "contact") return "legal";
+  if (first === "privacy" || first === "about" || first === "contact" || first === "terms") return "legal";
   if (first === "blog") {
     if (second === undefined) return "docs";
     return newsIds.has(second) ? "news" : "article";

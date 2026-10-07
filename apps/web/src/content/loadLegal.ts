@@ -2,7 +2,7 @@ import type { Language } from "@learncoreskills/preferences";
 
 import { siteConfig } from "../config/siteConfig.js";
 
-export const LEGAL_PAGE_IDS = ["privacy", "about", "contact"] as const;
+export const LEGAL_PAGE_IDS = ["privacy", "about", "contact", "terms"] as const;
 export type LegalPageId = (typeof LEGAL_PAGE_IDS)[number];
 
 const modules = import.meta.glob("./legal/*/*.md", {

@@ -27,7 +27,7 @@ describe("LegalPage", () => {
   });
 
   it("shows the not-found page for an unknown legal page", () => {
-    renderAt("/en/terms");
+    renderAt("/en/cookies");
     expect(screen.getByRole("heading", { name: "Page not found" })).toBeInTheDocument();
   });
 });

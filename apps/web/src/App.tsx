@@ -172,6 +172,7 @@ function LanguageRoutes() {
       <Route path="/privacy" element={<LegalPage page="privacy" />} />
       <Route path="/about" element={<LegalPage page="about" />} />
       <Route path="/contact" element={<LegalPage page="contact" />} />
+      <Route path="/terms" element={<LegalPage page="terms" />} />
       {/* 047-flatten-subject-urls (FR-006, research.md Decision 3): any unmatched path under
        *  `/:lang` — including the removed `/subjects/...` shape — 404s cleanly here instead of
        *  rendering blank, while staying inside the language chrome (AppNav keeps showing, the

@@ -118,8 +118,8 @@ describe("allRoutes", () => {
     const syllabusEntryCount = expectedSyllabusEntryCount();
     const activityCount = 0;
     const expected =
-      // + 3: Privacy / About / Contact (058-adsense-compliance).
-      (1 + subjectCount + 1 + docCount + 1 + 1 + 3) * 2 +
+      // + 4: Privacy / About / Contact / Terms (058-adsense-compliance).
+      (1 + subjectCount + 1 + docCount + 1 + 1 + 4) * 2 +
       blogPostCount + // 058: one route per post, under its own language
       
       (syllabusEntryCount + activityCount + expectedSubjectGradePageCount()) * 2;

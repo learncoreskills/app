@@ -7,9 +7,17 @@
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-import { ensureBlogPostsLoaded, ensureNarrativeDocsLoadedForPrerender } from "../src/content/index.js";
+import {
+  ensureBlogPostsLoaded,
+  ensureNarrativeDocsLoadedForPrerender,
+} from "../src/content/index.js";
 import { ensureMathExercisesLoadedForPrerender } from "../src/content/prerenderMathExercises.js";
-import { articleBodyHtml, footerHtml, legalBodyHtml } from "../src/seo/prerenderBody.js";
+import {
+  articleBodyHtml,
+  blogIndexBodyHtml,
+  footerHtml,
+  legalBodyHtml,
+} from "../src/seo/prerenderBody.js";
 import { blogPosts } from "../src/content/index.js";
 import { fetchBlogBodiesForPrerender } from "../src/content/loadBlog.js";
 import type { LegalPageId } from "../src/content/loadLegal.js";
@@ -27,13 +35,23 @@ const SITE_ORIGIN = "https://learncoreskills.com";
  *  of these ids would be silently unreachable at its own overview page. Checked at build time,
  *  where the subject registry is already enumerated to generate static pages, rather than at
  *  runtime. */
-const RESERVED_SUBJECT_IDS = new Set(["docs", "blog", "parent", "privacy", "about", "contact"]);
+const RESERVED_SUBJECT_IDS = new Set([
+  "docs",
+  "blog",
+  "parent",
+  "privacy",
+  "about",
+  "contact",
+  "terms",
+]);
 
 /** Throws if any subject route's id collides with a reserved top-level segment (see
  *  `RESERVED_SUBJECT_IDS`). */
 export function assertNoReservedSubjectIds(routes: RouteDescriptor[]): void {
   const subjectIds = new Set(
-    routes.filter((r) => r.kind === "subject" && r.sourceId !== null).map((r) => r.sourceId as string),
+    routes
+      .filter((r) => r.kind === "subject" && r.sourceId !== null)
+      .map((r) => r.sourceId as string),
   );
   for (const id of subjectIds) {
     if (RESERVED_SUBJECT_IDS.has(id)) {
@@ -90,12 +108,18 @@ function headHtmlFor(metadata: PageMetadata): string {
       : "";
 
   const hreflangLinks = metadata.hreflangAlternates
-    .map((alt) => `    <link rel="alternate" hreflang="${alt.lang}" href="${escapeHtml(alt.url)}" />`)
+    .map(
+      (alt) => `    <link rel="alternate" hreflang="${alt.lang}" href="${escapeHtml(alt.url)}" />`,
+    )
     .join("\n");
 
   return `    <title>${escapeHtml(metadata.title)}</title>
-    <meta name="description" content="${escapeHtml(metadata.description)}" />${metadata.noindex === true ? `
-    <meta name="robots" content="noindex" />` : ""}
+    <meta name="description" content="${escapeHtml(metadata.description)}" />${
+      metadata.noindex === true
+        ? `
+    <meta name="robots" content="noindex" />`
+        : ""
+    }
     <link rel="canonical" href="${escapeHtml(metadata.canonicalUrl)}" />
 ${hreflangLinks}
     <meta property="og:title" content="${escapeHtml(metadata.openGraph.title)}" />
@@ -170,6 +194,18 @@ function homeNoscriptFor(lang: "en" | "fr", description: string): string {
           parent: "Espace parent",
           docs: "Documentation",
           blog: "Blogue",
+          privacy: "Confidentialité",
+          about: "À propos",
+          contact: "Contact",
+          terms: "Conditions d'utilisation",
+          byline: "Par l'équipe learnCoreSkills",
+          h2How: "Comment ça marche",
+          how: "L'enfant choisit une compétence et répond à de courtes questions. Chaque réponse est corrigée tout de suite, avec une explication quand elle est fausse. Quand une compétence est bien maîtrisée, la suivante se débloque ; sinon, l'enfant reçoit d'autres exemples. Les parents voient, compétence par compétence, ce qui est solide et ce qui mérite un nouveau regard, sans compte à créer.",
+          h2Why: "Pourquoi la maîtrise",
+          why: "Beaucoup d'enfants récitent une procédure sans la comprendre. Ici, on pratique une compétence jusqu'à ce qu'elle soit fiable, avec des activités variées, des images concrètes et des tâches du quotidien comme compter de la monnaie, mesurer ou lire l'heure.",
+          who: "À propos de ce site",
+          whoText:
+            "learnCoreSkills est un projet éducatif indépendant et gratuit. Les activités sont courtes, corrigées immédiatement et suivies pour chaque enfant ; les données de pratique restent sur l'appareil de la famille. Les écrans des enfants n'affichent aucune publicité.",
         }
       : {
           h1: "Learn Core Skills — free mastery-based practice for children",
@@ -184,23 +220,53 @@ function homeNoscriptFor(lang: "en" | "fr", description: string): string {
           parent: "Parent area",
           docs: "Documentation",
           blog: "Blog",
+          privacy: "Privacy",
+          about: "About",
+          contact: "Contact",
+          terms: "Terms of use",
+          byline: "By the learnCoreSkills team",
+          h2How: "How it works",
+          how: "A child picks a skill and answers short questions. Every answer is marked straight away, with an explanation when it is wrong. When a skill is solid the next one unlocks; otherwise the child gets more examples. Parents see, skill by skill, what is secure and what needs another look, with no account to create.",
+          h2Why: "Why mastery",
+          why: "Many children can recite a procedure without understanding it. Here a skill is practised until it is reliable, using varied activities, concrete pictures and everyday tasks such as counting money, measuring and telling the time.",
+          who: "About this site",
+          whoText:
+            "learnCoreSkills is an independent, free educational project. Activities are short, marked instantly and tracked for each child; practice data stays on the family's device. Children's screens never show advertising.",
         };
   return `<noscript>
+      <header>
+        <nav aria-label="${escapeHtml(copy.links)}">
+          <a href="/${lang}/mathematics">${escapeHtml(copy.maths)}</a> ·
+          <a href="/${lang}/parent">${escapeHtml(copy.parent)}</a> ·
+          <a href="/${lang}/docs">${escapeHtml(copy.docs)}</a> ·
+          <a href="/${lang}/blog">${escapeHtml(copy.blog)}</a>
+        </nav>
+      </header>
       <main>
-        <h1>${escapeHtml(copy.h1)}</h1>
-        <p>${escapeHtml(description)}</p>
-        <h2>${escapeHtml(copy.h2Learn)}</h2>
-        <p>${escapeHtml(copy.learn)}</p>
-        <h2>${escapeHtml(copy.h2Parents)}</h2>
-        <p>${escapeHtml(copy.parents)}</p>
-        <h2>${escapeHtml(copy.links)}</h2>
-        <ul>
-          <li><a href="/${lang}/mathematics">${escapeHtml(copy.maths)}</a></li>
-          <li><a href="/${lang}/parent">${escapeHtml(copy.parent)}</a></li>
-          <li><a href="/${lang}/docs">${escapeHtml(copy.docs)}</a></li>
-          <li><a href="/${lang}/blog">${escapeHtml(copy.blog)}</a></li>
-        </ul>
+        <article>
+          <h1>${escapeHtml(copy.h1)}</h1>
+          <p>${escapeHtml(copy.byline)}</p>
+          <p>${escapeHtml(description)}</p>
+          <h2>${escapeHtml(copy.h2Learn)}</h2>
+          <p>${escapeHtml(copy.learn)}</p>
+          <h2>${escapeHtml(copy.h2How)}</h2>
+          <p>${escapeHtml(copy.how)}</p>
+          <h2>${escapeHtml(copy.h2Why)}</h2>
+          <p>${escapeHtml(copy.why)}</p>
+          <h2>${escapeHtml(copy.h2Parents)}</h2>
+          <p>${escapeHtml(copy.parents)}</p>
+          <h2>${escapeHtml(copy.who)}</h2>
+          <p>${escapeHtml(copy.whoText)}</p>
+        </article>
       </main>
+      <footer>
+        <nav aria-label="Site">
+          <a href="/${lang}/privacy">${escapeHtml(copy.privacy)}</a> ·
+          <a href="/${lang}/about">${escapeHtml(copy.about)}</a> ·
+          <a href="/${lang}/contact">${escapeHtml(copy.contact)}</a> ·
+          <a href="/${lang}/terms">${escapeHtml(copy.terms)}</a>
+        </nav>
+      </footer>
     </noscript>`;
 }
 
@@ -284,7 +350,9 @@ export async function runPrerender(distDir: string): Promise<void> {
           ? legalBodyHtml(route.sourceId as LegalPageId, route.lang)
           : route.kind === "blogPost"
             ? blogBodyFor(route)
-            : "";
+            : route.kind === "blogIndex"
+              ? blogIndexBodyHtml(blogPosts, route.lang)
+              : "";
     html = withRootContent(html, `${bodyHtml}${footerHtml(route.lang)}`);
     writeFile(outputPathFor(distDir, route.lang, route.path), html);
   }
@@ -311,19 +379,21 @@ export async function runPrerender(distDir: string): Promise<void> {
     if (route.redirectTo === undefined) {
       throw new Error(`prerender: legacyRedirect route "${route.path}" is missing redirectTo`);
     }
-    writeFile(
-      legacyOutputPathFor(distDir, route.path),
-      redirectHtmlFor(route.redirectTo),
-    );
+    writeFile(legacyOutputPathFor(distDir, route.path), redirectHtmlFor(route.redirectTo));
   }
 
   // 058-adsense-compliance (FR-020/FR-027): thin generated pages are noindex and out of the sitemap;
   // report what is still thin so enrichment progress is visible build over build.
   const thinReport = thinPageReport(canonicalRoutes);
-  writeFile(join(distDir, "thin-pages.json"), `${JSON.stringify(thinReport)}
-`);
+  writeFile(
+    join(distDir, "thin-pages.json"),
+    `${JSON.stringify(thinReport)}
+`,
+  );
   const thinCount = thinReport.filter((entry) => entry.thin).length;
-  console.log(`prerender: ${thinCount} of ${thinReport.length} generated pages are thin (noindex, not in the sitemap)`);
+  console.log(
+    `prerender: ${thinCount} of ${thinReport.length} generated pages are thin (noindex, not in the sitemap)`,
+  );
   for (const { subject, thin, total } of thinTotalsBySubject(thinReport).slice(0, 25)) {
     console.log(`prerender:   ${subject}: ${thin}/${total} thin`);
   }
