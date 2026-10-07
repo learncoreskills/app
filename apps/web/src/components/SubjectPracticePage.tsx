@@ -38,7 +38,7 @@ import { BuildInfo } from "./BuildInfo.js";
 import { PracticeSession } from "./PracticeSession.js";
 import { SessionEndScreen } from "./SessionEndScreen.js";
 import type { SessionSummary } from "../hooks/usePracticeSession.js";
-import { endScreenActions, positionFromPath, type EndScreenAction } from "../domain/curriculum/navContext.js";
+import { endScreenActions, navContext, positionFromPath, type EndScreenAction } from "../domain/curriculum/navContext.js";
 import { ContextBar } from "./nav/ContextBar.js";
 import { ProgressStats } from "./ProgressStats.js";
 import { TopicIllustration } from "./TopicIllustration.js";
@@ -759,6 +759,32 @@ export function SubjectPracticePage() {
         {isMath && screen.name === "tabs" && !showTopicOverview && screen.tab === "syllabus" && activeSkill !== undefined && (
           <SkillEnrichmentCard skillSlug={activeSkill} />
         )}
+
+        {isMath && screen.name === "tabs" && !showTopicOverview && screen.tab === "syllabus" && activeSkill !== undefined &&
+          topicId !== undefined && contextPosition !== undefined && (() => {
+            const siblings = navContext(contextPosition).siblingSkills.flatMap((sibling) => {
+              const row = rows.find((candidate) => urlSlugForRow(candidate) === sibling.slug);
+              return row === undefined ? [] : [{ ...sibling, label: row.title ?? row.label }];
+            });
+            return (
+              <nav className="card skill-siblings" aria-labelledby="skill-siblings-heading">
+                <h2 id="skill-siblings-heading">{t("subjectPage.siblingSkillsHeading")}</h2>
+                <ul>
+                  {siblings.map((sibling) => (
+                    <li key={sibling.slug}>
+                      <Link to={`/${lang}${sibling.to}`}>{sibling.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  className="btn btn-ghost"
+                  to={`/${lang}${subjectSectionPath(subjectId ?? "", GRADE_TIER[screen.grade], topicId, "activity")}`}
+                >
+                  {t("subjectPage.allActivities")}
+                </Link>
+              </nav>
+            );
+          })()}
 
         {screen.name === "tabs" && !showTopicOverview && activitySlug === undefined &&
           (screen.tab === "syllabus" || hasAnyActivity) && (

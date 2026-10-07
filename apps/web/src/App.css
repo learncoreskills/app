@@ -1892,3 +1892,20 @@ body {
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* 060 US4: sibling skills + "All activities" on a skill page; ≥44px targets, ≥8px gaps. */
+.skill-siblings ul {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-siblings li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+}

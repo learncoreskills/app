@@ -28,6 +28,14 @@ describe("SiteFooter", () => {
     },
   );
 
+  it("links to the Facebook page in a new tab", () => {
+    renderAt("/en/");
+    const link = screen.getByRole("link", { name: "Facebook" });
+    expect(link).toHaveAttribute("href", "https://www.facebook.com/learncoreskills");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
+  });
+
   it("uses French labels and prefix under /fr", () => {
     renderAt("/fr/parent");
     expect(screen.getByRole("link", { name: "Confidentialité" })).toHaveAttribute("href", "/fr/privacy");

@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
@@ -264,5 +266,24 @@ describe("SyllabusView", () => {
       renderView({ rows: [row({ score: { correct: 7, total: 10, percentage: 70 } })] }, "fr");
       expect(screen.getByText("70 %")).toBeInTheDocument();
     });
+  });
+});
+
+// 060 US4 (T019, research R2): a level / topic / skill is always chosen by path, never by query string.
+describe("no query-string selection (060 FR-008)", () => {
+  it("no non-test component or hook reads useSearchParams", () => {
+    const root = resolve(__dirname, "..");
+    const offenders: string[] = [];
+    const walk = (dir: string): void => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = resolve(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (/\.tsx?$/.test(entry.name) && !/\.test\.tsx?$/.test(entry.name)) {
+          if (readFileSync(full, "utf8").includes("useSearchParams")) offenders.push(full);
+        }
+      }
+    };
+    walk(root);
+    expect(offenders).toEqual([]);
   });
 });

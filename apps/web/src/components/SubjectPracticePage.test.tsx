@@ -1,6 +1,6 @@
 import { createChildProfile, listChildProfiles, setChildGrade } from "@learncoreskills/profiles";
 import { syllabus } from "@learncoreskills/subject-math";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -79,6 +79,9 @@ function renderAtLang(lang: "en" | "fr", subjectId: string, withNav = false) {
   );
 }
 
+function DeepLinkProbe() {
+  return <output data-testid="pathname">{useLocation().pathname}</output>;
+}
 /** Renders under the real `/:lang/:subjectId/...` deep-link routes (App.tsx,
  *  someimprovements.md #8) at `path` (already lang-prefixed, e.g.
  *  "/en/mathematics/skip-counting.html"). */
@@ -108,6 +111,7 @@ function renderAtDeepLink(path: string) {
           />
           <Route path="/:lang/:subjectId/:itemSlug.html" element={<SubjectPracticePage />} />
         </Routes>
+        <DeepLinkProbe />
       </ProfilesProvider>
     </MemoryRouter>,
   );
@@ -452,6 +456,38 @@ describe("SubjectPracticePage", () => {
     });
 
     it.todo("highlights the matching activity for an activity deep link (057 T026)");
+
+    // 060 US4 (T019/T020): the skill page is a real page with path URLs for every way onward.
+    it("lists the topic's other skills as path links, and a link to the topic's activities (060 FR-010)", async () => {
+      createChildProfile(window.localStorage, "Alex");
+      renderAtDeepLink(`/en/mathematics/k/geo/${slugOf(K_GEO)}`);
+
+      const nav = await screen.findByRole("navigation", { name: "Other skills in this topic" });
+      const links = within(nav).getAllByRole("link");
+      expect(links.length).toBeGreaterThan(1);
+      for (const link of links.slice(0, -1)) {
+        expect(link.getAttribute("href")).toMatch(/^\/en\/mathematics\/k\/geo\/[a-z0-9-]+$/);
+        expect(link.getAttribute("href")).not.toContain("?");
+        expect(link.getAttribute("href")).not.toBe(`/en/mathematics/k/geo/${slugOf(K_GEO)}`);
+      }
+      expect(within(nav).getByRole("link", { name: "All activities" })).toHaveAttribute(
+        "href",
+        "/en/mathematics/k/geo/activities",
+      );
+    });
+
+    it("selecting a sibling skill navigates to its own path URL, not a query string (060 FR-008)", async () => {
+      createChildProfile(window.localStorage, "Alex");
+      const user = userEvent.setup();
+      renderAtDeepLink(`/en/mathematics/k/geo/${slugOf(K_GEO)}`);
+
+      const nav = await screen.findByRole("navigation", { name: "Other skills in this topic" });
+      const sibling = within(nav).getAllByRole("link")[0]!;
+      const href = sibling.getAttribute("href")!;
+      await user.click(sibling);
+      expect(screen.getByTestId("pathname")).toHaveTextContent(href);
+      expect(window.location.search).toBe("");
+    });
 
     it("still redirects home for a deep link with no active child", () => {
       renderAtDeepLink(`/en/mathematics/k/geo/${slugOf(K_GEO)}`);

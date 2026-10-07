@@ -18,6 +18,10 @@ export function SiteFooter() {
         <Link to={`/${lang}/contact`}>{t("site.footer.contact")}</Link>
         {" · "}
         <Link to={`/${lang}/terms`}>{t("site.footer.terms")}</Link>
+        {" · "}
+        <a href="https://www.facebook.com/learncoreskills" target="_blank" rel="noopener noreferrer">
+          {t("site.footer.facebook")}
+        </a>
         {consentActive && (
           <>
             {" · "}

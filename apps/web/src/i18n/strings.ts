@@ -264,6 +264,7 @@ export type PlainStringKey =
   | "site.footer.privacy"
   | "site.footer.about"
   | "site.footer.contact"
+  | "site.footer.facebook"
   | "site.footer.terms"
   | "site.footer.consentSettings"
   | "houseBanner.text"
@@ -643,6 +644,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "site.footer.privacy": "Privacy",
     "site.footer.about": "About",
     "site.footer.contact": "Contact",
+    "site.footer.facebook": "Facebook",
     "site.footer.terms": "Terms",
     "site.footer.consentSettings": "Privacy choices",
     "houseBanner.text": "Enjoying learnCoreSkills? Help us keep it free and ad-light.",
@@ -1084,6 +1086,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "site.footer.privacy": "Confidentialité",
     "site.footer.about": "À propos",
     "site.footer.contact": "Contact",
+    "site.footer.facebook": "Facebook",
     "site.footer.terms": "Conditions",
     "site.footer.consentSettings": "Choix de confidentialité",
     "houseBanner.text": "Vous aimez learnCoreSkills ? Aidez-nous à le garder gratuit et peu publicitaire.",
