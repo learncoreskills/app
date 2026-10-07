@@ -42,8 +42,8 @@ describe("thin-page rule (058 US5, FR-020/FR-027)", () => {
 
   it("indexes an enriched skill page in both languages", () => {
     for (const lang of ["en", "fr"] as const) {
-      const route = skillRoute("K-NS-4", lang);
-      expect(route, `route K-NS-4 ${lang}`).toBeDefined();
+      const route = skillRoute("K-NS-2", lang);
+      expect(route, `route K-NS-2 ${lang}`).toBeDefined();
       const result = pageIndexability(route!);
       expect(result.status).toBe("ok");
       expect(result.readableWords).toBeGreaterThanOrEqual(THIN_PAGE_WORDS);
@@ -53,7 +53,7 @@ describe("thin-page rule (058 US5, FR-020/FR-027)", () => {
   });
 
   it("treats a skill with no enrichment as thin: noindex, and not in the sitemap", () => {
-    const route = skillRoute("K-NS-7")!;
+    const route = skillRoute("K-NS-3")!;
     const result = pageIndexability(route);
     expect(result.status).toBe("thin");
     expect(result.readableWords).toBeLessThan(THIN_PAGE_WORDS);

@@ -719,7 +719,7 @@ export function SubjectPracticePage() {
 
         {screen.name === "tabs" && !showTopicOverview && activitySlug === undefined &&
           (screen.tab === "syllabus" || hasAnyActivity) && (
-            <ListIntro kind={screen.tab === "syllabus" ? "syllabus" : "activities"} />
+            <ListIntro kind={screen.tab === "syllabus" ? "syllabus" : "activities"} topic={topicId} />
           )}
 
         {screen.name === "session" && <HouseBanner />}

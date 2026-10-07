@@ -14,6 +14,21 @@ describe("loadIntro", () => {
     expect(readableWordCount(loadIntro(kind, lang))).toBeGreaterThanOrEqual(MIN_AD_CONTENT_WORDS);
   });
 
+  it.each([
+    ["syllabus", "en"],
+    ["syllabus", "fr"],
+    ["activities", "en"],
+    ["activities", "fr"],
+  ] as const)("the number-sense %s intro in %s is its own text that clears the ad threshold", (kind, lang) => {
+    const text = loadIntro(kind, lang, "ns");
+    expect(text).not.toBe(loadIntro(kind, lang));
+    expect(readableWordCount(text)).toBeGreaterThanOrEqual(MIN_AD_CONTENT_WORDS);
+  });
+
+  it("falls back to the generic text for a topic without its own", () => {
+    expect(loadIntro("syllabus", "en", "geo")).toBe(loadIntro("syllabus", "en"));
+  });
+
   it("is a different text in each language", () => {
     expect(loadIntro("syllabus", "en")).not.toBe(loadIntro("syllabus", "fr"));
   });

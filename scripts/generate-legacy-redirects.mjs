@@ -1,5 +1,4 @@
 import process from "node:process";
-import { console } from "node:console";
 // Generates apps/web/src/domain/curriculum/legacyRedirects.ts (057 T023): the pre-migration
 // Mathematics URLs (/mathematics/p|g1..g5/<old topic>/<old row slug>) -> the new syllabus URLs
 // (/mathematics/k|g1..g6/<topic code>/<skill id + suffix>).
@@ -162,4 +161,5 @@ ${body(topicRedirects)}
 };
 `;
 fs.writeFileSync(path.join(appRepo, curriculumDir, "legacyRedirects.ts"), out);
-console.log(`skills: ${Object.keys(skillRedirects).length}, topics: ${Object.keys(topicRedirects).length}, old bullets: ${Object.values(bulletsByTier).reduce((n, b) => n + b.length, 0)}, competencies: ${competencyByFramework.size}`);
+process.stdout.write(`skills: ${Object.keys(skillRedirects).length}, topics: ${Object.keys(topicRedirects).length}, old bullets: ${Object.values(bulletsByTier).reduce((n, b) => n + b.length, 0)}, competencies: ${competencyByFramework.size}
+`);

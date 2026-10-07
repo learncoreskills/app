@@ -6,9 +6,9 @@ import { MarkdownContent } from "./docs/MarkdownContent.js";
 /** 058-adsense-compliance: original explanatory text for a syllabus or activity-list screen, with
  *  the (single, policy-gated) ad slot beneath it. The ad appears only when the screen is a list
  *  (never inside a practice session) and the text clears the readable-word threshold. */
-export function ListIntro({ kind }: { kind: IntroKind }) {
+export function ListIntro({ kind, topic }: { kind: IntroKind; topic?: string | undefined }) {
   const { lang } = useTranslation();
-  const text = loadIntro(kind, lang);
+  const text = loadIntro(kind, lang, topic);
   return (
     <>
       <section className="card list-intro">

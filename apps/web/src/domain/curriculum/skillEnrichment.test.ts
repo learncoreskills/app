@@ -28,7 +28,7 @@ describe("enrichmentMarkdown", () => {
   });
 
   it("reaches the app's skill view for an enriched skill and not for a plain one", () => {
-    expect(syllabusSkillById("K-NS-2")?.enrichment?.fr?.meaning).toContain("Compter à partir");
+    expect(syllabusSkillById("K-NS-10")?.enrichment?.fr?.meaning).toContain("Compter à partir");
     expect(syllabusSkillById("K-NS-9")?.enrichment).toBeUndefined();
   });
 });
