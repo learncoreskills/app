@@ -285,6 +285,14 @@ export function SubjectPracticePage() {
     setScreen(computeScreenFromParams());
   }, [subjectId, gradeParam, itemSlug, activitySlug, isActivityTabRoute, topicParam, skillParam]);
 
+  // Topics only exist once the mathematics module has loaded, so a deep link opened directly (or
+  // reloaded) computed its first `screen` without the topic/skill: redo it once they are known.
+  useEffect(() => {
+    if (topicsKnown && topicParam !== undefined && screen.name === "tabs" && screen.topic === undefined) {
+      setScreen(computeScreenFromParams());
+    }
+  }, [topicsKnown]);
+
   // The ad navigation guard (ads/adScript.ts) full-reloads the page when a child leaves an ad page
   // for an activity, which drops the session just started; it leaves a marker so the reloaded
   // activity URL starts that same activity again, once the subject's exercises have loaded.
@@ -351,7 +359,8 @@ export function SubjectPracticePage() {
   if (screen.name === "tabs" && gradeParam !== undefined && itemSlug === undefined && activitySlug === undefined) {
     const badTopic =
       topicParam !== undefined &&
-      (routeTopic === undefined || (topicsKnown && !mathTopicIdsForTier(GRADE_TIER[screen.grade]).includes(routeTopic)));
+      topicsKnown &&
+      (routeTopic === undefined || !mathTopicIdsForTier(GRADE_TIER[screen.grade]).includes(routeTopic));
     if (badTopic) {
       return <Navigate to={subjectPagePath(lang, subjectId, screen.grade, undefined, "syllabus")} replace />;
     }

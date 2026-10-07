@@ -56,9 +56,14 @@ export function shouldHardLoad(from: AdRouteKind, to: AdRouteKind, injected: boo
 
 const AUTOSTART_KEY = "lcs.activityAutostart";
 
+/** The host may redirect `/x` to `/x/` between the marking page and the reloaded one. */
+function withoutTrailingSlash(pathname: string): string {
+  return pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+}
+
 function markActivityAutostart(pathname: string): void {
   try {
-    window.sessionStorage.setItem(AUTOSTART_KEY, pathname);
+    window.sessionStorage.setItem(AUTOSTART_KEY, withoutTrailingSlash(pathname));
   } catch {
     // Storage blocked: the reloaded page just shows the activity's landing view.
   }
@@ -71,9 +76,10 @@ const documentLoadPath = typeof window === "undefined" ? "" : window.location.pa
 
 /** True once, on the page reloaded by the guard for exactly this activity path. */
 export function consumeActivityAutostart(pathname: string): boolean {
-  if (pathname !== documentLoadPath) return false;
+  const path = withoutTrailingSlash(pathname);
+  if (path !== withoutTrailingSlash(documentLoadPath)) return false;
   try {
-    const marked = window.sessionStorage.getItem(AUTOSTART_KEY) === pathname;
+    const marked = window.sessionStorage.getItem(AUTOSTART_KEY) === path;
     window.sessionStorage.removeItem(AUTOSTART_KEY);
     return marked;
   } catch {
