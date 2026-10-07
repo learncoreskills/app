@@ -35,6 +35,8 @@ export interface ParamsByKey {
   "syllabusView.openPageAriaLabel": { label: string };
   "appNav.languageAriaLabel": { languageLabel: string };
   "subjectPage.backTo": { parent: string };
+  "nav.announcePage": { title: string };
+  "endScreen.starsSummary": { earned: number; total: number };
   "switchKidCard.switchTo": { alias: string };
   "switchKidCard.pickPicture": { alias: string };
   "radarChart.axisDescription": {
@@ -238,6 +240,23 @@ export type PlainStringKey =
   | "subjectPage.filterPassed"
   | "subjectPage.filterNotYet"
   | "subjectPage.noResults"
+  | "nav.breadcrumbAriaLabel"
+  | "nav.levelSwitcher.label"
+  | "nav.levelSwitcher.easier"
+  | "nav.levelSwitcher.harder"
+  | "nav.levelSwitcher.noEasier"
+  | "nav.levelSwitcher.noHarder"
+  | "nav.levelSwitcher.noTopicEasier"
+  | "nav.levelSwitcher.noTopicHarder"
+  | "nav.topicSwitcher.label"
+  | "endScreen.nextActivity"
+  | "endScreen.nextSkill"
+  | "endScreen.harderLevel"
+  | "endScreen.anotherTopic"
+  | "endScreen.playAgain"
+  | "endScreen.backToList"
+  | "subjectPage.siblingSkillsHeading"
+  | "subjectPage.allActivities"
   // AdSquareCard
   | "adCard.label"
   | "adCard.devPlaceholder"
@@ -597,6 +616,23 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "subjectPage.filterAll": "All",
     "subjectPage.filterPassed": "Passed",
     "subjectPage.filterNotYet": "Not yet",
+    "nav.levelSwitcher.label": "Level",
+    "nav.levelSwitcher.easier": "Easier level",
+    "nav.levelSwitcher.harder": "Harder level",
+    "nav.levelSwitcher.noEasier": "This topic has no easier level.",
+    "nav.levelSwitcher.noHarder": "This topic has no harder level.",
+    "nav.levelSwitcher.noTopicEasier": "This topic isn't practised at the easier level.",
+    "nav.levelSwitcher.noTopicHarder": "This topic isn't practised at the harder level.",
+    "nav.topicSwitcher.label": "Topics",
+    "endScreen.nextActivity": "Next activity",
+    "endScreen.nextSkill": "Next skill",
+    "endScreen.harderLevel": "Harder level",
+    "endScreen.anotherTopic": "Another topic",
+    "endScreen.playAgain": "Play again",
+    "endScreen.backToList": "Back to list",
+    "subjectPage.siblingSkillsHeading": "Other skills in this topic",
+    "subjectPage.allActivities": "All activities",
+    "nav.breadcrumbAriaLabel": "Breadcrumb",
     "subjectPage.noResults": "No matches — try a different search or filter.",
     "subjectPage.topicSkillCount": ({ count }) => `${count} ${count === 1 ? "skill" : "skills"}`,
     "progressStats.passed": ({ count }) => `${count} passed`,
@@ -701,6 +737,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "switchLanguageCard.heading": "Switch language",
 
     "subjectPage.backTo": ({ parent }) => `Back to ${parent}`,
+    "nav.announcePage": ({ title }) => `Now on ${title}`,
+    "endScreen.starsSummary": ({ earned, total }) => `${earned} out of ${total} stars`,
     "syllabusView.previousGrade": "Previous grade",
     "syllabusView.nextGrade": "Next grade",
     "syllabusView.emptyState": "No competencies defined for this grade yet.",
@@ -1019,6 +1057,23 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "subjectPage.filterAll": "Tous",
     "subjectPage.filterPassed": "Réussis",
     "subjectPage.filterNotYet": "Pas encore",
+    "nav.levelSwitcher.label": "Niveau",
+    "nav.levelSwitcher.easier": "Niveau plus facile",
+    "nav.levelSwitcher.harder": "Niveau plus difficile",
+    "nav.levelSwitcher.noEasier": "Ce thème n'a pas de niveau plus facile.",
+    "nav.levelSwitcher.noHarder": "Ce thème n'a pas de niveau plus difficile.",
+    "nav.levelSwitcher.noTopicEasier": "Ce thème n'est pas travaillé au niveau plus facile.",
+    "nav.levelSwitcher.noTopicHarder": "Ce thème n'est pas travaillé au niveau plus difficile.",
+    "nav.topicSwitcher.label": "Thèmes",
+    "endScreen.nextActivity": "Activité suivante",
+    "endScreen.nextSkill": "Compétence suivante",
+    "endScreen.harderLevel": "Niveau plus difficile",
+    "endScreen.anotherTopic": "Un autre thème",
+    "endScreen.playAgain": "Rejouer",
+    "endScreen.backToList": "Retour à la liste",
+    "subjectPage.siblingSkillsHeading": "Autres compétences de ce thème",
+    "subjectPage.allActivities": "Toutes les activités",
+    "nav.breadcrumbAriaLabel": "Fil d'Ariane",
     "subjectPage.noResults": "Aucun résultat — essayez une autre recherche ou un autre filtre.",
     "subjectPage.topicSkillCount": ({ count }) => `${count} ${count === 1 ? "compétence" : "compétences"}`,
     "progressStats.passed": ({ count }) => `${count} ${count === 1 ? "réussie" : "réussies"}`,
@@ -1125,6 +1180,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "switchLanguageCard.heading": "Changer de langue",
 
     "subjectPage.backTo": ({ parent }) => `Retour à ${parent}`,
+    "nav.announcePage": ({ title }) => `Vous êtes sur ${title}`,
+    "endScreen.starsSummary": ({ earned, total }) => `${earned} étoiles sur ${total}`,
     "syllabusView.previousGrade": "Précédent",
     "syllabusView.nextGrade": "Suivant",
     "syllabusView.emptyState": "Aucune compétence définie pour ce niveau pour le moment.",

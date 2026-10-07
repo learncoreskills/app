@@ -6,6 +6,7 @@ import { Link, useLocation } from "react-router-dom";
 
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { allCompetencies } from "../../domain/curriculum/curriculum.js";
+import { navContext, positionFromPath } from "../../domain/curriculum/navContext.js";
 import { usesTopicNestedUrls } from "../../domain/curriculum/subjectPaths.js";
 import { isMathTopicId, mathTopicLabel } from "../../domain/curriculum/topics.js";
 import {
@@ -99,7 +100,7 @@ function syllabusItemLabelFor(subjectId: string, tier: SkillsFrameworkTier, item
  *  than to themselves — there's no separate URL for "this subject at this grade" or "this
  *  subject's activity/syllabus list" alone, and linking to the current page would make them look
  *  clickable while doing nothing. */
-function useCurrentPage(): {
+function useBreadcrumb(): {
   home: string;
   crumbs: { label: string; path: string }[];
   skin: "playful" | "professional";
@@ -202,6 +203,30 @@ function useCurrentPage(): {
   return { home, crumbs, skin: "playful" };
 }
 
+/** The breadcrumb plus the single "up" target (060 FR-001): one parent per page, shared by the
+ *  breadcrumb's parent crumb and the phone ↑ button. Mathematics pages take it from navContext;
+ *  other pages use the crumb before the current one (Home when there is only one). */
+function useCurrentPage() {
+  const breadcrumb = useBreadcrumb();
+  const { pathname } = useLocation();
+  const { home, crumbs } = breadcrumb;
+  const position = positionFromPath(pathWithoutLangPrefix(pathname));
+  let up: { path: string; label: string } | null = null;
+  if (crumbs.length > 0) {
+    if (position !== undefined) {
+      const parent = navContext(position).parent;
+      up = {
+        path: parent.path,
+        label: parent.path === "/" ? home : (crumbs.find((crumb) => crumb.path === parent.path)?.label ?? home),
+      };
+    } else {
+      const previous = crumbs[crumbs.length - 2];
+      up = previous !== undefined ? previous : { path: "/", label: home };
+    }
+  }
+  return { ...breadcrumb, up };
+}
+
 /** 023-persistent-nav-menu: the single shared persistent menu shown on every page, replacing the
  *  formerly duplicated per-page headers (home/subject "playful" header, docs/blog/parent
  *  "professional" nav). Mounted once in App.tsx above <Routes>, not per-route.
@@ -217,7 +242,7 @@ function useCurrentPage(): {
  *  useTranslation — URL-authoritative) instead of the stored language preference, so it can never
  *  disagree with the language the page is actually rendering in. */
 export function AppNav() {
-  const { home, crumbs, skin } = useCurrentPage();
+  const { home, crumbs, skin, up } = useCurrentPage();
   const { children, activeChildId } = useProfiles();
   const { lang, t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -320,16 +345,26 @@ export function AppNav() {
       </nav>
     </header>
 
-    <div className={`app-nav-breadcrumb-card app-nav-breadcrumb-card--${skin}`}>
-        <span className="app-nav-current-page">
-          {crumbs.length === 0 ? (
-            home
-          ) : (
-            <>
+    <nav className={`app-nav-breadcrumb-card app-nav-breadcrumb-card--${skin}`} aria-label={t("nav.breadcrumbAriaLabel")}>
+      {up !== null && (
+        <Link
+          to={`/${lang}${up.path}`}
+          className="app-nav-up"
+          aria-label={t("subjectPage.backTo", { parent: up.label })}
+        >
+          <span aria-hidden="true">↑</span>
+        </Link>
+      )}
+      <span className="app-nav-current-page" {...(crumbs.length === 0 ? { "aria-current": "page" as const } : {})}>
+        {crumbs.length === 0 ? (
+          home
+        ) : (
+          <>
+            <span className="app-nav-trail">
               <Link to={`/${lang}/`} className="app-nav-breadcrumb-home">
                 {home}
               </Link>
-              {crumbs.map((crumb, index) => (
+              {crumbs.slice(0, -1).map((crumb, index) => (
                 <span key={`${crumb.path}-${index}`}>
                   {" | "}
                   <Link to={`/${lang}${crumb.path}`} className="app-nav-breadcrumb-current">
@@ -337,10 +372,19 @@ export function AppNav() {
                   </Link>
                 </span>
               ))}
-            </>
-          )}
-        </span>
-    </div>
+              {" | "}
+            </span>
+            <Link
+              to={`/${lang}${crumbs[crumbs.length - 1]!.path}`}
+              className="app-nav-breadcrumb-current"
+              aria-current="page"
+            >
+              {crumbs[crumbs.length - 1]!.label}
+            </Link>
+          </>
+        )}
+      </span>
+    </nav>
     </>
   );
 }

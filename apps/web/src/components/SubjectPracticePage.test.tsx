@@ -8,6 +8,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { ProfilesProvider } from "../hooks/useProfiles.js";
 import { skillsFrameworkSkillsByDomain } from "../domain/curriculum/skillsFrameworkSkills.js";
 import { skillUrlSlug } from "../domain/curriculum/subjectPaths.js";
+import { AppNav } from "./nav/AppNav.js";
 import { SubjectPracticePage } from "./SubjectPracticePage.js";
 
 /** The Mathematics topic routes of App.tsx's real tree (grade overview aside): a topic's skills and
@@ -57,10 +58,15 @@ function renderAt(path: string) {
 
 /** Renders under a real `/:lang/:subjectId` route so `useTranslation()` resolves French,
  *  matching how the app actually mounts this page (028-french-localization). */
-function renderAtLang(lang: "en" | "fr", subjectId: string) {
+function renderAtLang(lang: "en" | "fr", subjectId: string, withNav = false) {
   render(
     <MemoryRouter initialEntries={[`/${lang}/${subjectId}`]}>
       <ProfilesProvider>
+        {withNav && (
+          <Routes>
+            <Route path="/:lang/*" element={<AppNav />} />
+          </Routes>
+        )}
         <Routes>
           <Route path="/:lang/" element={<div>home page</div>} />
           <Route path="/:lang/:subjectId" element={<SubjectPracticePage />} />
@@ -231,10 +237,15 @@ describe("SubjectPracticePage", () => {
   });
 
   describe("grade and tab live in the URL", () => {
-    function renderWithLocation(path: string) {
+    function renderWithLocation(path: string, withNav = false) {
       render(
         <MemoryRouter initialEntries={[path]}>
           <ProfilesProvider>
+            {withNav && (
+              <Routes>
+                <Route path="/:lang/*" element={<AppNav />} />
+              </Routes>
+            )}
             <Routes>
               <Route path="/:lang/:subjectId" element={<SubjectPracticePage />} />
               <Route path="/:lang/:subjectId/:grade" element={<SubjectPracticePage />} />
@@ -291,15 +302,20 @@ describe("SubjectPracticePage", () => {
       expect(document.querySelector(".syllabus-entry")).toBeNull();
     });
 
-    it("offers a back link to the parent page and no grade selector inside a topic", async () => {
+    it("has exactly one up control (the nav's) going to the parent page, and no grade selector inside a topic (060 FR-001)", async () => {
       createChildProfile(window.localStorage, "Alex");
       const user = userEvent.setup();
-      renderWithLocation("/en/mathematics/k/geo");
+      renderWithLocation("/en/mathematics/k/geo", true);
 
       expect(screen.queryByRole("button", { name: /Next grade/ })).not.toBeInTheDocument();
-      await user.click(await screen.findByRole("link", { name: /Back to Kindergarten/ }));
+      // The page's old text back button is gone; the nav's ↑ is the only "Back to" control.
+      expect(document.querySelector(".back-link")).toBeNull();
+      const ups = await screen.findAllByRole("link", { name: /^Back to / });
+      expect(ups).toHaveLength(1);
+      await user.click(ups[0]!);
       expect(screen.getByTestId("pathname")).toHaveTextContent(/^\/en\/mathematics\/k$/);
       expect(await screen.findByRole("link", { name: new RegExp(GEOMETRY) })).toBeInTheDocument();
+      expect(screen.getAllByRole("link", { name: /^Back to / })).toHaveLength(1);
       expect(screen.getByRole("link", { name: /Back to Home/ })).toBeInTheDocument();
     });
 
@@ -345,7 +361,7 @@ describe("SubjectPracticePage", () => {
       const child = createChildProfile(window.localStorage, "Alex");
       setChildGrade(window.localStorage, child.id, 1);
       const user = userEvent.setup();
-      renderAtLang("en", "mathematics");
+      renderAtLang("en", "mathematics", true);
 
       // The grade selector lives on the grade's topic overview; each topic page reflects its grade.
       await user.click(screen.getByRole("button", { name: /Next grade/ }));

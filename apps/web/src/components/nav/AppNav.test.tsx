@@ -121,6 +121,59 @@ describe("AppNav current-page indicator", () => {
     );
   });
 
+  // 060 FR-001/FR-002: one up control per level, equal to the breadcrumb's parent crumb.
+  it.each([
+    ["/mathematics/k", "Home", "/en/"],
+    ["/mathematics/k/geo", "Kindergarten", "/en/mathematics/k"],
+    [`/mathematics/k/geo/${geoSlug}`, GEO, "/en/mathematics/k/geo"],
+    ["/mathematics/k/geo/activities", GEO, "/en/mathematics/k/geo"],
+    [`/mathematics/k/geo/${geoSlug}/activities`, geoSkill.title.en, `/en/mathematics/k/geo/${geoSlug}`],
+    [
+      `/mathematics/k/geo/${geoSlug}/activities/${geoActivityKey}`,
+      "Activity",
+      `/en/mathematics/k/geo/${geoSlug}/activities`,
+    ],
+  ])("has exactly one up control at %s, targeting its parent crumb", (path, parentLabel, href) => {
+    renderAt(path);
+    const ups = screen.getAllByRole("link", { name: /^Back to / });
+    expect(ups).toHaveLength(1);
+    expect(ups[0]).toHaveAccessibleName(`Back to ${parentLabel}`);
+    expect(ups[0]).toHaveAttribute("href", href);
+    expect(ups[0]!.getAttribute("href")).toBe(
+      parentLabel === "Home" ? "/en/" : screen.getAllByRole("link", { name: parentLabel })[0]!.getAttribute("href"),
+    );
+  });
+
+  it("has no up control on Home", () => {
+    renderAt("/");
+    expect(screen.queryByRole("link", { name: /^Back to / })).not.toBeInTheDocument();
+  });
+
+  it("uses the previous crumb as the up target on non-mathematics pages", () => {
+    renderAt("/docs");
+    expect(screen.getByRole("link", { name: "Back to Home" })).toHaveAttribute("href", "/en/");
+  });
+
+  it("makes the breadcrumb a labelled nav landmark with aria-current on the last crumb", () => {
+    renderAt(`/mathematics/k/geo/${geoSlug}`);
+    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toBeInTheDocument();
+    const current = document.querySelectorAll("[aria-current='page']");
+    expect(current).toHaveLength(1);
+    expect(current[0]).toHaveTextContent(geoSkill.title.en);
+  });
+
+  it("marks Home itself as the current page at /", () => {
+    renderAt("/");
+    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toHaveTextContent("Home");
+    expect(document.querySelector(".app-nav-current-page")).toHaveAttribute("aria-current", "page");
+  });
+
+  it("labels the up control and the landmark in French", () => {
+    renderAtLang("fr", "/mathematics/k/geo");
+    expect(screen.getByRole("navigation", { name: "Fil d'Ariane" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /^Retour à / })).toHaveAttribute("href", "/fr/mathematics/k");
+  });
+
   it('shows "Home | Documentation" at /docs and /docs/:id', () => {
     renderAt("/docs");
     expect(getBreadcrumb().textContent).toBe("Home | Documentation");

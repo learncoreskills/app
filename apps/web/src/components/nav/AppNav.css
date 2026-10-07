@@ -375,3 +375,39 @@
     flex-basis: 100%;
   }
 }
+
+/* 060: the single ↑ "up" control. Phone only; wide screens use the breadcrumb's parent crumb. */
+.app-nav-up {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin-right: 0.5rem;
+  border-radius: 0.5rem;
+  color: inherit;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.app-nav-up:hover,
+.app-nav-up:focus-visible {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 480px) {
+  .app-nav-breadcrumb-card {
+    display: flex;
+    align-items: center;
+  }
+
+  .app-nav-up {
+    display: inline-flex;
+  }
+
+  /* The trail's earlier crumbs duplicate the ↑ button on a phone; only the current page stays. */
+  .app-nav-trail {
+    display: none;
+  }
+}

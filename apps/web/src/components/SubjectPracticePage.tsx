@@ -472,19 +472,10 @@ export function SubjectPracticePage() {
   if (activeSkill !== undefined && topicsKnown && !rows.some((row) => urlSlugForRow(row) === activeSkill)) {
     return <NotFoundPage />;
   }
-  // One level up: skill → its topic, topic → the grade's topic list, grade → Home (subject list).
   const gradeLabel =
     screen.name === "tabs"
       ? resolveContent(`skillsFramework.tier.${GRADE_TIER[screen.grade]}`, lang, skillsFrameworkTierLabels[GRADE_TIER[screen.grade]])
       : "";
-  const backTarget =
-    screen.name !== "tabs"
-      ? { to: `/${lang}/`, label: t("nav.home") }
-      : topicId !== undefined && activeSkill !== undefined
-        ? { to: subjectPagePath(lang, subjectId, screen.grade, topicId, "syllabus"), label: mathTopicLabel(topicId, lang) }
-        : topicId !== undefined
-          ? { to: subjectPagePath(lang, subjectId, screen.grade, undefined, "syllabus"), label: gradeLabel }
-          : { to: `/${lang}/`, label: t("nav.home") };
   const activityRows =
     activeSkill !== undefined ? rows.filter((row) => urlSlugForRow(row) === activeSkill) : rows;
 
@@ -526,12 +517,6 @@ export function SubjectPracticePage() {
   return (
     <main className="app-shell">
       <section>
-        {screen.name === "tabs" && (
-          <Link to={backTarget.to} className="btn btn-ghost back-link">
-            <span aria-hidden="true">←</span> {t("subjectPage.backTo", { parent: backTarget.label })}
-          </Link>
-        )}
-
         {screen.name === "tabs" && topicId === undefined && (
           <div className="card grade-nav">
             <button
