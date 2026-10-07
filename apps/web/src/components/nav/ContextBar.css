@@ -1,0 +1,94 @@
+/* 060 US3: level + topic switchers. Targets >= 44px, gaps >= 8px; French notes wrap. */
+.context-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.context-bar-levels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.context-bar-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 1.2rem;
+  background: var(--color-surface, #fff);
+  border: 2px solid currentColor;
+  color: var(--color-purple-dark, #4b2fa0);
+}
+
+.context-bar-arrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.context-bar-level {
+  min-width: 44px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+}
+
+.context-bar-note {
+  flex-basis: 100%;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-ink-soft);
+}
+
+.context-bar-topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.context-bar-topic {
+  display: block;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 3px solid transparent;
+}
+
+.context-bar-topic svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.context-bar-topic-current {
+  border-color: var(--color-purple-dark, #4b2fa0);
+}
+
+/* Visually hidden, still announced. */
+.context-bar-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .context-bar-arrow,
+  .context-bar-topic {
+    transition: none;
+    animation: none;
+  }
+}

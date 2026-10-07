@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { ActivityStage, sceneFeedbackHoldMs } from "../activity-engine/index.js";
 import type { NormalizedQuestion } from "../domain/session/exerciseRegistry.js";
-import { usePracticeSession } from "../hooks/usePracticeSession.js";
+import { usePracticeSession, type SessionSummary } from "../hooks/usePracticeSession.js";
 import { resolveContent } from "../i18n/contentStrings.js";
 import { resolveExerciseForQuestion } from "../domain/session/practiceSession.js";
 import { useTranslation } from "../i18n/useTranslation.js";
@@ -13,7 +13,8 @@ export interface PracticeSessionProps {
   childId: string;
   /** One or more checked operations, each at its own grade (data-model.md §3). */
   selections: PracticeSessionSelection[];
-  onComplete: () => void;
+  /** Called once with how the session went; the caller decides what to show next (060 US2). */
+  onComplete: (summary: SessionSummary) => void;
   /** Overridable for tests — the real UI uses the default so feedback is visible before advancing. */
   feedbackDelayMs?: number;
 }

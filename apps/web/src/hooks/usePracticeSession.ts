@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { computeActivityScore, type ActivityScore } from "@learncoreskills/mastery-engine";
 
@@ -20,6 +20,13 @@ import { exercises, type NormalizedQuestion } from "../domain/session/exerciseRe
 import { useMasterySignals } from "./useMasterySignals.js";
 
 const DEFAULT_FEEDBACK_DELAY_MS = 1200;
+
+/** How a finished session went (060 US2): correct answers out of the session length. Timeouts count
+ *  as not correct. Display only; scoring is unchanged. */
+export interface SessionSummary {
+  correct: number;
+  total: number;
+}
 
 export interface UsePracticeSessionResult {
   question: NormalizedQuestion | undefined;
@@ -56,7 +63,7 @@ export function usePracticeSession({
   /** Language of the answer text shown in feedback; defaults to English. */
   lang?: "en" | "fr";
   selections: PracticeSessionSelection[];
-  onComplete: () => void;
+  onComplete: (summary: SessionSummary) => void;
   feedbackDelayMs?: number;
   /** Per-question minimum feedback time, e.g. so an answer animation can finish (049). */
   feedbackDelayFor?: (question: NormalizedQuestion) => number;
@@ -71,6 +78,8 @@ export function usePracticeSession({
   const [timedOut, setTimedOut] = useState(false);
   const [signalVersion, setSignalVersion] = useState(0);
   const readMasterySignals = useMasterySignals();
+  const correctCount = useRef(0);
+  const summary = (): SessionSummary => ({ correct: correctCount.current, total: SESSION_LENGTH });
 
   const question = state.session.questions[state.currentIndex];
   const feedbackDelay =
@@ -116,7 +125,7 @@ export function usePracticeSession({
     setSecondsRemaining(30);
     const { state: nextState } = advanceState(state);
     if (nextState === undefined) {
-      onComplete();
+      onComplete(summary());
     } else {
       setState(nextState);
     }
@@ -126,6 +135,7 @@ export function usePracticeSession({
     if (state.feedback !== null || !question) return;
 
     const feedback = submitAnswer(childId, state, selections, rawAnswer);
+    if (feedback.correct) correctCount.current += 1;
     setState((s) => ({ ...s, feedback }));
     setSignalVersion((v) => v + 1);
     setTimedOut(false);
@@ -134,7 +144,7 @@ export function usePracticeSession({
       setSecondsRemaining(30);
       const { state: nextState } = advanceState({ ...state, feedback });
       if (nextState === undefined) {
-        onComplete();
+        onComplete(summary());
       } else {
         setState(nextState);
       }

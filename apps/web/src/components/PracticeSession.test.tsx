@@ -186,6 +186,10 @@ describe("PracticeSession", () => {
     await waitFor(() => expect(onComplete).toHaveBeenCalledTimes(1));
     await flushMicrotasks();
     expect(await getRecentAnswers(childId, subjectIdFor("addition"))).toHaveLength(10);
+    // 060 US2: completion hands the caller how many answers were right (display only).
+    const summary = onComplete.mock.calls[0]?.[0] as { correct: number; total: number };
+    const stored = await getRecentAnswers(childId, subjectIdFor("addition"));
+    expect(summary).toEqual({ correct: stored.filter((answer) => answer.correct).length, total: 10 });
   });
 
   it.each([

@@ -36,6 +36,10 @@ import { syllabusLevelIntro } from "../domain/curriculum/syllabusSkills.js";
 import { isMathTopicId, mathTopicIdsForTier, mathTopicDescription, mathTopicLabel } from "../domain/curriculum/topics.js";
 import { BuildInfo } from "./BuildInfo.js";
 import { PracticeSession } from "./PracticeSession.js";
+import { SessionEndScreen } from "./SessionEndScreen.js";
+import type { SessionSummary } from "../hooks/usePracticeSession.js";
+import { endScreenActions, positionFromPath, type EndScreenAction } from "../domain/curriculum/navContext.js";
+import { ContextBar } from "./nav/ContextBar.js";
 import { ProgressStats } from "./ProgressStats.js";
 import { TopicIllustration } from "./TopicIllustration.js";
 import { ListToolbar, type StatusFilter } from "./ListToolbar.js";
@@ -56,6 +60,10 @@ type Screen =
       returnTo: Screen | null;
       returnPath: string;
       returnParamsKey: string;
+      /** 060 US2: set once the activity ends; the end screen shows instead of the session. */
+      result?: SessionSummary | undefined;
+      /** Bumped by "Play again" so the session remounts fresh. */
+      run?: number;
     };
 
 const GRADE_ORDER: Grade[] = ["P", 1, 2, 3, 4, 5, 6];
@@ -416,6 +424,47 @@ export function SubjectPracticePage() {
     return owner !== undefined ? urlSlugForRow(owner) : undefined;
   }
 
+  // 060 US2: what the end screen offers. The URL during a session is the activity's own, so the
+  // position (and every destination) comes from it; non-Mathematics subjects have no such
+  // position and only get play again / back to list.
+  type SessionScreen = Extract<Screen, { name: "session" }>;
+  function endActionsFor(session: SessionScreen): EndScreenAction[] {
+    const position = positionFromPath(location.pathname.replace(/^\/[a-z]{2}(?=\/)/, ""));
+    if (position?.view === "activity") return endScreenActions(position);
+    return [
+      { kind: "playAgain", to: location.pathname, icon: "🔁", labelKey: "endScreen.playAgain" },
+      { kind: "backToList", to: session.returnPath, icon: "📋", labelKey: "endScreen.backToList" },
+    ];
+  }
+
+  function handleEndAction(session: SessionScreen, action: EndScreenAction): void {
+    if (action.kind === "playAgain") {
+      setScreen({ ...session, result: undefined, run: (session.run ?? 0) + 1 });
+      return;
+    }
+    if (action.kind === "backToList") {
+      expectNavigationTo(session.returnParamsKey);
+      navigate(session.returnPath, { replace: true });
+      setScreen(session.returnTo ?? { name: "tabs", tab: "activity", grade: defaultGrade(), topic: undefined, skill: undefined });
+      return;
+    }
+    const position = positionFromPath(action.to);
+    const exercise =
+      action.kind === "nextActivity" && position?.activity != null
+        ? exercises.find((e) => e.key === activityKeyFromUrlSlug(position.activity!))
+        : undefined;
+    if (exercise !== undefined && position !== undefined) {
+      // Next activity starts right away, in place, like choosing it from the list.
+      expectNavigationTo(
+        paramsKey(subjectId, tierUrlSegment(GRADE_TIER[session.selections[0]!.grade]), undefined, position.activity ?? undefined, false, position.topic ?? undefined, position.skill ?? undefined),
+      );
+      navigate(`/${lang}${action.to}`);
+      setScreen({ ...session, selections: [{ exerciseKey: exercise.key, grade: session.selections[0]!.grade }], result: undefined, run: (session.run ?? 0) + 1 });
+      return;
+    }
+    navigate(`/${lang}${action.to}`);
+  }
+
   function navigateGrade(direction: -1 | 1): void {
     if (screen.name !== "tabs") return;
     const index = AVAILABLE_GRADES.indexOf(screen.grade);
@@ -476,6 +525,7 @@ export function SubjectPracticePage() {
     screen.name === "tabs"
       ? resolveContent(`skillsFramework.tier.${GRADE_TIER[screen.grade]}`, lang, skillsFrameworkTierLabels[GRADE_TIER[screen.grade]])
       : "";
+  const contextPosition = positionFromPath(location.pathname.replace(/^\/[a-z]{2}(?=\/)/, ""));
   const activityRows =
     activeSkill !== undefined ? rows.filter((row) => urlSlugForRow(row) === activeSkill) : rows;
 
@@ -584,10 +634,18 @@ export function SubjectPracticePage() {
           <div className="card topic-hero">
             <TopicIllustration topicId={topicId} />
             <span className="topic-hero-subject">{subjectLabelFor(subjectId ?? "", lang)} · {gradeLabel}</span>
-            <h2 className="topic-hero-title">{mathTopicLabel(topicId, lang)}</h2>
+            <h1 className="topic-hero-title" tabIndex={-1}>{mathTopicLabel(topicId, lang)}</h1>
             <p className="topic-hero-description">{mathTopicDescription(topicId, lang)}</p>
             <ProgressStats counts={summarizeRows(rows)} />
           </div>
+        )}
+
+        {isMath && screen.name === "tabs" && topicId !== undefined && contextPosition !== undefined && (
+          <ContextBar
+            position={contextPosition}
+            pageKey={`${screen.grade}|${topicId}|${screen.skill ?? ""}|${screen.tab}`}
+            title={`${mathTopicLabel(topicId, lang)} · ${gradeLabel}`}
+          />
         )}
 
         {screen.name === "tabs" && !showTopicOverview && (
@@ -708,16 +766,19 @@ export function SubjectPracticePage() {
           )}
 
         {screen.name === "session" && <HouseBanner />}
-        {screen.name === "session" && (
+        {screen.name === "session" && screen.result === undefined && (
           <PracticeSession
-            key={`${activeChildId}-${screen.selections.map((s) => `${s.exerciseKey}-${s.grade}`).join(",")}`}
+            key={`${activeChildId}-${screen.run ?? 0}-${screen.selections.map((s) => `${s.exerciseKey}-${s.grade}`).join(",")}`}
             childId={activeChildId}
             selections={screen.selections}
-            onComplete={() => {
-              expectNavigationTo(screen.returnParamsKey);
-              navigate(screen.returnPath, { replace: true });
-              setScreen(screen.returnTo ?? { name: "tabs", tab: "activity", grade: defaultGrade(), topic: undefined, skill: undefined });
-            }}
+            onComplete={(result) => setScreen({ ...screen, result })}
+          />
+        )}
+        {screen.name === "session" && screen.result !== undefined && (
+          <SessionEndScreen
+            summary={screen.result}
+            actions={endActionsFor(screen)}
+            onAction={(action) => handleEndAction(screen, action)}
           />
         )}
       </section>
