@@ -159,7 +159,51 @@ jobs:
       # before writing this job's files, which wipes out distrib/blog/ and distrib/subjects/math/
       # (published independently by blog's and subject-math's own CI, not by this job) on every
       # app deploy. This job only ever writes framework paths, so keeping other paths is safe.
+      #
+      # blog/subjects/specs CI also push to distrib. If one lands between this action's fetch and
+      # push, the push is rejected (non-fast-forward). Concurrency groups can't span repos, so
+      # retry: each attempt re-clones distrib and picks up the newer commits.
       - name: Push build output to learncoreskills/distrib
+        id: push1
+        continue-on-error: true
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          personal_token: ${{ secrets.DISTRIB_DEPLOY_TOKEN }}
+          external_repository: learncoreskills/distrib
+          publish_branch: main
+          publish_dir: app/apps/web/dist
+          cname: learncoreskills.com
+          keep_files: true
+          user_name: "github-actions[bot]"
+          user_email: "github-actions[bot]@users.noreply.github.com"
+          commit_message: "Deploy ${{ github.repository }}@${{ github.sha }}"
+
+      - name: Wait before retry
+        if: steps.push1.outcome == 'failure'
+        run: sleep 20
+
+      - name: Push build output to learncoreskills/distrib (retry 1)
+        id: push2
+        if: steps.push1.outcome == 'failure'
+        continue-on-error: true
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          personal_token: ${{ secrets.DISTRIB_DEPLOY_TOKEN }}
+          external_repository: learncoreskills/distrib
+          publish_branch: main
+          publish_dir: app/apps/web/dist
+          cname: learncoreskills.com
+          keep_files: true
+          user_name: "github-actions[bot]"
+          user_email: "github-actions[bot]@users.noreply.github.com"
+          commit_message: "Deploy ${{ github.repository }}@${{ github.sha }}"
+
+      - name: Wait before final retry
+        if: steps.push1.outcome == 'failure' && steps.push2.outcome == 'failure'
+        run: sleep 45
+
+      - name: Push build output to learncoreskills/distrib (retry 2)
+        if: steps.push1.outcome == 'failure' && steps.push2.outcome == 'failure'
         uses: peaceiris/actions-gh-pages@v4
         with:
           personal_token: ${{ secrets.DISTRIB_DEPLOY_TOKEN }}
