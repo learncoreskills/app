@@ -22,14 +22,16 @@ async function goToMathematics(user: ReturnType<typeof userEvent.setup>): Promis
 /** Opens a Mathematics topic from the grade overview by clicking its tile (the topics load with the
  *  mathematics module, so the tile appears asynchronously). */
 async function openTopic(user: ReturnType<typeof userEvent.setup>, name: string): Promise<void> {
-  await user.click(await screen.findByRole("link", { name: new RegExp(name) }, { timeout: 100000 }));
+  await user.click(
+    await screen.findByRole("link", { name: new RegExp(name) }, { timeout: 100000 }),
+  );
 }
 
 describe("App", () => {
   it("prompts for a first child profile when none exist, with no payment prompt", async () => {
     render(<App />);
     // SwitchKidCard is always visible inline on the home page (menu-restructure amendment).
-    expect(screen.getByLabelText("Child's name")).toBeInTheDocument();
+    expect(await screen.findByLabelText("Child's name")).toBeInTheDocument();
     // 040-homepage-firstvisit-content adds a truthful "it's free, no payment required" statement
     // (HomeIntro's own free-statement element) — this guard is scoped to exclude that element so
     // it still catches an actual upsell/paywall prompt appearing anywhere else on the page.
@@ -58,10 +60,12 @@ describe("App", () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.type(screen.getByLabelText("Child's name"), "Alex");
+    await user.type(await screen.findByLabelText("Child's name"), "Alex");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
-    await waitFor(() => expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument(),
+    );
     expect(
       screen.queryByText("Free practice for every core skill before middle school"),
     ).not.toBeInTheDocument();
@@ -83,9 +87,11 @@ describe("App", () => {
     // The breadcrumb's "Home" and current-page segment are each their own <Link> (clickable
     // breadcrumb, someimprovements.md follow-up to #4), so the text is split across elements —
     // match on the container's combined textContent instead of an exact getByText string.
-    expect(
-      document.querySelector(".app-nav-current-page")?.textContent,
-    ).toBe("Home | Parent Area");
+    await waitFor(() =>
+      expect(document.querySelector(".app-nav-current-page")?.textContent).toBe(
+        "Home | Parent Area",
+      ),
+    );
 
     // Return to "/" so BrowserRouter's shared history doesn't leak into later tests in this file.
     // Now on /parent, the breadcrumb itself has its own "Home" link alongside the menu's, so pick
@@ -93,21 +99,25 @@ describe("App", () => {
     await user.click(screen.getByRole("button", { name: "Toggle menu" }));
     await user.click(screen.getAllByRole("link", { name: "Home" }).at(-1)!);
     // After going back to home, the (always-visible) switch-kid form should be visible again
-    expect(screen.getByLabelText("Child's name")).toBeInTheDocument();
+    expect(await screen.findByLabelText("Child's name")).toBeInTheDocument();
   });
 
   // Starting a session from the syllabus (an activity chip/button) needs the per-skill activity list
   // that 057 brings back in Phase 4 (T026-T029), and its Passed status the skill-based progress of
   // Phase 5 (T031-T036). Until then no syllabus row offers an activity to start.
-  it.todo("runs a full session end to end and marks the skill Passed on the Syllabus (024-syllabus-competency-score; 057 T026/T035)");
+  it.todo(
+    "runs a full session end to end and marks the skill Passed on the Syllabus (024-syllabus-competency-score; 057 T026/T035)",
+  );
 
-  it.todo("lets a child with existing Grade 1 mastery immediately start a baseline module, and vice versa (017 FR-006/SC-005; 057 T026)");
+  it.todo(
+    "lets a child with existing Grade 1 mastery immediately start a baseline module, and vice versa (017 FR-006/SC-005; 057 T026)",
+  );
 
   it("keeps two children's mastery fully separate when switching", async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.type(screen.getByLabelText("Child's name"), "Alex");
+    await user.type(await screen.findByLabelText("Child's name"), "Alex");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
     // Wait for Alex to appear as the active child before adding Sam.
@@ -118,7 +128,7 @@ describe("App", () => {
     // someimprovements.md #14: once a kid is active, SwitchKidCard is hidden until the nav's
     // "Switch kid" link is clicked (its #switch-kid hash) — reveal it again before adding Sam.
     await user.click(screen.getByRole("link", { name: /Alex/ }));
-    await user.type(screen.getByLabelText("Child's name"), "Sam");
+    await user.type(await screen.findByLabelText("Child's name"), "Sam");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
     // Alex is active (auto-activated first); switch to Sam and back — neither has practiced
@@ -136,18 +146,23 @@ describe("App", () => {
 
     expect(screen.queryByRole("link", { name: "Mathematics" })).not.toBeInTheDocument();
 
-    await user.type(screen.getByLabelText("Child's name"), "Alex");
+    await user.type(await screen.findByLabelText("Child's name"), "Alex");
     await user.click(screen.getByRole("button", { name: "Add child" }));
 
     // Wait for the subjects list to appear
-    await waitFor(() => expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument(), { timeout: 100000 });
+    await waitFor(
+      () => expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument(),
+      { timeout: 100000 },
+    );
     expect(screen.queryByRole("button", { name: "Activity" })).not.toBeInTheDocument();
 
     await goToMathematics(user);
     // Mathematics's page opens on the grade's topic overview — a topic's Syllabus tab, then its
     // Activity tab (renamed from Practice), is reached from there.
     expect(screen.queryByRole("button", { name: "Activity" })).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /Next grade/ }));
+    await user.click(
+      await screen.findByRole("button", { name: /Next grade/ }, { timeout: 100000 }),
+    );
     await openTopic(user, "Operations");
     await user.click(screen.getByRole("button", { name: "Activity" }));
     expect(await screen.findByRole("button", { name: "Activity" })).toHaveClass("active");
@@ -179,8 +194,8 @@ describe("App", () => {
 
       expect(screen.getByRole("button", { name: "Toggle menu" })).toBeInTheDocument();
 
-      expect(screen.getByLabelText("Child's name")).toBeInTheDocument();
-      await user.type(screen.getByLabelText("Child's name"), "Alex");
+      expect(await screen.findByLabelText("Child's name")).toBeInTheDocument();
+      await user.type(await screen.findByLabelText("Child's name"), "Alex");
       await user.click(screen.getByRole("button", { name: "Add child" }));
 
       await waitFor(() =>
@@ -195,9 +210,11 @@ describe("App", () => {
       await user.click(screen.getByRole("button", { name: "Toggle menu" }));
       await user.click(screen.getByRole("link", { name: "Parent Area" }));
       // See the other "Parent Area" test above: breadcrumb text is split across two <Link>s.
-      expect(
-        document.querySelector(".app-nav-current-page")?.textContent,
-      ).toBe("Home | Parent Area");
+      await waitFor(() =>
+        expect(document.querySelector(".app-nav-current-page")?.textContent).toBe(
+          "Home | Parent Area",
+        ),
+      );
     });
   });
 });
@@ -214,7 +231,10 @@ function renderSubjectAt(path: string) {
           <Route path="/:lang/:subjectId/:grade" element={<SubjectPracticePage />} />
           <Route path="/:lang/:subjectId/:grade/activity" element={<SubjectPracticePage />} />
           <Route path="/:lang/:subjectId/:grade/:topic" element={<SubjectPracticePage />} />
-          <Route path="/:lang/:subjectId/:grade/:topic/activity" element={<SubjectPracticePage />} />
+          <Route
+            path="/:lang/:subjectId/:grade/:topic/activity"
+            element={<SubjectPracticePage />}
+          />
           <Route
             path="/:lang/:subjectId/:grade/:topic/syllabus/:itemSlug.html"
             element={<SubjectPracticePage />}
@@ -256,7 +276,11 @@ describe("existing URLs still resolve after the independent-deployment restructu
           } as Response;
         }
         if (url === "/blog/kicking-off-the-project.md") {
-          return { ok: true, status: 200, text: async () => "# Day 1: kicking off\n\nBody.\n" } as Response;
+          return {
+            ok: true,
+            status: 200,
+            text: async () => "# Day 1: kicking off\n\nBody.\n",
+          } as Response;
         }
         if (url === "/docs/index.json") {
           return {
@@ -266,7 +290,11 @@ describe("existing URLs still resolve after the independent-deployment restructu
           } as Response;
         }
         if (url === "/docs/product-vision.md") {
-          return { ok: true, status: 200, text: async () => "# Primary Learning Platform\n\nBody.\n" } as Response;
+          return {
+            ok: true,
+            status: 200,
+            text: async () => "# Primary Learning Platform\n\nBody.\n",
+          } as Response;
         }
         return { ok: false, status: 404, text: async () => "" } as Response;
       }),
@@ -295,7 +323,11 @@ describe("existing URLs still resolve after the independent-deployment restructu
 
       // /:lang/mathematics redirects to the default grade's topic overview.
       expect(
-        await screen.findByRole("link", { name: lang === "en" ? /Number sense/ : /Sens du nombre/ }, { timeout: 10000 }),
+        await screen.findByRole(
+          "link",
+          { name: lang === "en" ? /Number sense/ : /Sens du nombre/ },
+          { timeout: 10000 },
+        ),
       ).toBeInTheDocument();
     },
   );
@@ -343,9 +375,7 @@ describe("existing URLs still resolve after the independent-deployment restructu
     renderAppAt("/blog/kicking-off-the-project");
 
     await waitFor(() => expect(window.location.pathname).toBe("/en/blog/kicking-off-the-project"));
-    expect(
-      await screen.findByRole("heading", { name: /day 1: kicking off/i }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /day 1: kicking off/i })).toBeInTheDocument();
   });
 
   it("redirects the bare legacy docs path (/docs/:id) to its preferred-language equivalent (FR-012)", async () => {
@@ -366,19 +396,25 @@ describe("URL-based language routing (027-seo-optimization)", () => {
 
   it("renders SubjectPracticePage at both /en/mathematics and /fr/mathematics", async () => {
     const en = renderSubjectAt("/en/mathematics");
-    expect(await screen.findByRole("link", { name: /Number sense/ }, { timeout: 10000 })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("link", { name: /Number sense/ }, { timeout: 10000 }),
+    ).toBeInTheDocument();
     en.unmount();
 
     // 028-french-localization: the topic names are genuinely translated ("Sens du nombre"), superseding
     // this test's original 027-era assumption that French reused the English labels verbatim.
     renderSubjectAt("/fr/mathematics");
-    expect(await screen.findByRole("link", { name: /Sens du nombre/ }, { timeout: 10000 })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("link", { name: /Sens du nombre/ }, { timeout: 10000 }),
+    ).toBeInTheDocument();
   });
 
   it("renders /fr/mathematics successfully with its chrome text now in French (028-french-localization; no 404, spec Edge Case)", async () => {
     renderSubjectAt("/fr/mathematics");
     expect(screen.queryByText(/couldn't be found/i)).not.toBeInTheDocument();
-    expect(await screen.findByRole("link", { name: /Sens du nombre/ }, { timeout: 10000 })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("link", { name: /Sens du nombre/ }, { timeout: 10000 }),
+    ).toBeInTheDocument();
   });
 
   // 047-flatten-subject-urls: the bare `/subjects/:subjectId` redirect route this test covered is

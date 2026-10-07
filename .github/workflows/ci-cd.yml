@@ -173,6 +173,9 @@ jobs:
           commit_message: "Deploy ${{ github.repository }}@${{ github.sha }}"
 
       # 058-adsense-compliance (US0, FR-001/FR-002): check the live site once Pages has propagated
-      # (smokeLive.mjs retries for up to ~5 minutes). Fails the job on any failing check.
+      # (smokeLive.mjs retries for up to ~5 minutes). Failing checks show as a warning but do not
+      # fail the job (continue-on-error): the live content checks depend on other repos' deploys
+      # and on human article review, so they must not block the pipeline.
       - name: Post-deploy live-site smoke check
+        continue-on-error: true
         run: node apps/web/scripts/smokeLive.mjs

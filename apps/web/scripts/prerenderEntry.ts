@@ -198,6 +198,37 @@ function homeNoscriptFor(lang: "en" | "fr", description: string): string {
           about: "À propos",
           contact: "Contact",
           terms: "Conditions d'utilisation",
+          h2Who: "À qui s'adresse le site",
+          who2: "Les enfants du préscolaire à la 5e année s'exercent seuls ou auprès d'un parent. Les parents et les enseignants utilisent l'espace parent pour ajouter des enfants, choisir un niveau et voir quelles compétences sont acquises. Le site est offert en français et en anglais, et fonctionne sur téléphone, tablette et ordinateur sans rien installer.",
+          h2Faq: "Questions fréquentes",
+          faq: [
+            [
+              "Est-ce vraiment gratuit ?",
+              "Oui. Les activités, le suivi des progrès et l'espace parent sont gratuits. Les pages destinées aux adultes peuvent afficher de la publicité qui aide à financer le site ; les écrans d'activités des enfants n'en affichent jamais.",
+            ],
+            [
+              "Faut-il un compte ?",
+              "Non. Les progrès de chaque enfant sont enregistrés sur votre propre appareil, et vous pouvez les exporter ou les importer sur un autre appareil quand vous le voulez.",
+            ],
+            [
+              "Que veut dire maîtrise ?",
+              "Une compétence n'est acquise que lorsque l'enfant répond correctement et de façon constante à des questions différentes, et non après un seul coup de chance. D'ici là, la compétence revient avec de nouveaux exemples.",
+            ],
+            [
+              "Que peut pratiquer mon enfant aujourd'hui ?",
+              "Les mathématiques sont la première matière, du dénombrement et des décompositions de nombres aux fractions, à l'argent, aux mesures et à la lecture de l'heure. D'autres domaines de compétences de vie, comme la santé, l'argent et apprendre à apprendre, apparaissent dans le programme au fur et à mesure de leur création.",
+            ],
+            [
+              "Qui écrit les activités et les articles ?",
+              "L'équipe learnCoreSkills les écrit, les vérifie par rapport au niveau indiqué et corrige les erreurs signalées par les lecteurs grâce à la page Contact.",
+            ],
+          ],
+          h2Session: "À quoi ressemble une séance de pratique",
+          session:
+            "Une séance est courte, habituellement de cinq à dix minutes. L'enfant voit une question à la fois, souvent avec des images qu'il peut compter, déplacer ou comparer, et touche ou écrit sa réponse. Une bonne réponse est soulignée et la question suivante est légèrement différente, de sorte que l'enfant ne peut pas simplement répéter un modèle. Une erreur reçoit une explication bienveillante et une occasion d'essayer tout de suite une question semblable. À la fin, l'enfant voit ce qui a bien fonctionné et ce qu'il doit pratiquer ensuite, et l'espace parent l'enregistre.",
+          h2Trust: "Vie privée et publicité",
+          trust:
+            "Les données de pratique des enfants ne quittent jamais l'appareil de la famille, et nous ne demandons ni nom, ni courriel, ni mot de passe aux enfants. La publicité, lorsqu'elle apparaît, se limite aux pages écrites pour les adultes, comme les articles, et n'est jamais placée sur les écrans d'activités des enfants. Vous trouverez les détails sur la page Confidentialité, et vous pouvez nous poser vos questions par la page Contact.",
           byline: "Par l'équipe learnCoreSkills",
           h2How: "Comment ça marche",
           how: "L'enfant choisit une compétence et répond à de courtes questions. Chaque réponse est corrigée tout de suite, avec une explication quand elle est fausse. Quand une compétence est bien maîtrisée, la suivante se débloque ; sinon, l'enfant reçoit d'autres exemples. Les parents voient, compétence par compétence, ce qui est solide et ce qui mérite un nouveau regard, sans compte à créer.",
@@ -224,6 +255,37 @@ function homeNoscriptFor(lang: "en" | "fr", description: string): string {
           about: "About",
           contact: "Contact",
           terms: "Terms of use",
+          h2Who: "Who it is for",
+          who2: "Children from pre-kindergarten to grade 5 practise on their own or beside a parent. Parents and teachers use the parent area to add children, choose a grade and see which skills are secure. The site is available in English and French, and works on phones, tablets and computers without installing anything.",
+          h2Faq: "Common questions",
+          faq: [
+            [
+              "Is it really free?",
+              "Yes. Practice activities, progress tracking and the parent area are free. Pages meant for adults may show advertising that helps pay for the site; children's activity screens never do.",
+            ],
+            [
+              "Do we need an account?",
+              "No. Each child's progress is saved on your own device, and you can export it or import it on another device whenever you like.",
+            ],
+            [
+              "What does mastery mean?",
+              "A skill counts as secure only after a child answers correctly and consistently across different questions, not after one lucky try. Until then the skill keeps coming back with fresh examples.",
+            ],
+            [
+              "What can my child practise today?",
+              "Mathematics is the first subject, from counting and number bonds to fractions, money, measuring and telling the time. More life-skills areas, such as health, money and learning how to learn, are listed in the syllabus as they are built.",
+            ],
+            [
+              "Who writes the activities and articles?",
+              "The learnCoreSkills team writes them, checks them against the grade they are labelled for, and fixes mistakes that readers report through the Contact page.",
+            ],
+          ],
+          h2Session: "What a practice session looks like",
+          session:
+            "A session is short, usually five to ten minutes. The child sees one question at a time, often with pictures they can count, move or compare, and taps or types an answer. A correct answer is celebrated and the next question is slightly different, so the child cannot simply repeat a pattern. A wrong answer gets a kind explanation and a chance to try a similar question straight away. At the end the child sees what went well and what to practise next, and the parent area records it.",
+          h2Trust: "Privacy and advertising",
+          trust:
+            "Children's practice data never leaves the family's device, and we do not ask for names, emails or passwords from children. Advertising, when it appears at all, is limited to pages written for adults, such as articles, and is never placed on children's activity screens. You can read the details on the Privacy page, and ask us anything through the Contact page.",
           byline: "By the learnCoreSkills team",
           h2How: "How it works",
           how: "A child picks a skill and answers short questions. Every answer is marked straight away, with an explanation when it is wrong. When a skill is solid the next one unlocks; otherwise the child gets more examples. Parents see, skill by skill, what is secure and what needs another look, with no account to create.",
@@ -255,6 +317,14 @@ function homeNoscriptFor(lang: "en" | "fr", description: string): string {
           <p>${escapeHtml(copy.why)}</p>
           <h2>${escapeHtml(copy.h2Parents)}</h2>
           <p>${escapeHtml(copy.parents)}</p>
+          <h2>${escapeHtml(copy.h2Session)}</h2>
+          <p>${escapeHtml(copy.session)}</p>
+          <h2>${escapeHtml(copy.h2Trust)}</h2>
+          <p>${escapeHtml(copy.trust)}</p>
+          <h2>${escapeHtml(copy.h2Who)}</h2>
+          <p>${escapeHtml(copy.who2)}</p>
+          <h2>${escapeHtml(copy.h2Faq)}</h2>
+          ${copy.faq.map(([q = "", a = ""]) => `<h3>${escapeHtml(q)}</h3>\n          <p>${escapeHtml(a)}</p>`).join("\n          ")}
           <h2>${escapeHtml(copy.who)}</h2>
           <p>${escapeHtml(copy.whoText)}</p>
         </article>
@@ -359,9 +429,9 @@ export async function runPrerender(distDir: string): Promise<void> {
 
   // The bare site root `/` used to serve the raw shell (title only, no description/canonical), and
   // that same shell is GitHub Pages' 404 fallback. Keep the pristine shell as 404.html (so unknown
-  // URLs don't inherit a canonical to /en), then make `/` a real, indexable page that points at
+  // URLs don't inherit a canonical to /en; only the footer links are added), then make `/` a real, indexable page that points at
   // /en and declares x-default. The SPA still boots and redirects to the preferred language.
-  writeFile(join(distDir, "404.html"), shellHtml);
+  writeFile(join(distDir, "404.html"), withRootContent(shellHtml, footerHtml("en")));
   const homeEn = canonicalRoutes.find((r) => r.kind === "home" && r.lang === "en");
   if (homeEn !== undefined) {
     const rootMetadata = pageMetadataFor(homeEn);

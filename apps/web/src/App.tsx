@@ -6,11 +6,6 @@ import "./components/nav/AppNav.css";
 import { useMathematicsProgress } from "./hooks/useMathematicsProgress.js";
 import { useRouteMetadata } from "./hooks/useRouteMetadata.js";
 import { BuildInfo } from "./components/BuildInfo.js";
-import { BlogIndex } from "./components/docs/BlogIndex.js";
-import { BlogPostPage } from "./components/docs/BlogPostPage.js";
-import { DocPage } from "./components/docs/DocPage.js";
-import { DocsIndex } from "./components/docs/DocsIndex.js";
-import { DocsLayout } from "./components/docs/DocsLayout.js";
 import { useAnalytics } from "./ads/analytics.js";
 import { useAdNavigationGuard } from "./ads/adScript.js";
 import { HouseBanner } from "./ads/HouseBanner.js";
@@ -20,15 +15,37 @@ import { HomeIntro } from "./components/HomeIntro.js";
 import { NotFoundPage } from "./components/NotFoundPage.js";
 import { AppNav } from "./components/nav/AppNav.js";
 import { useLanguagePreference } from "./components/nav/useLanguagePreference.js";
-import { ParentArea } from "./components/parent/ParentArea.js";
 import { StorageUnavailableNotice } from "./components/StorageUnavailableNotice.js";
-import { SubjectPracticePage } from "./components/SubjectPracticePage.js";
 import { SubjectsList } from "./components/SubjectsList.js";
-import { useEffect } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import { SwitchKidCard } from "./components/SwitchKidCard.js";
 import { SwitchLanguageCard } from "./components/SwitchLanguageCard.js";
 import { ProfilesProvider, useProfiles } from "./hooks/useProfiles.js";
 import { runProgressMigration } from "./storage/progressMigration.js";
+
+// Load-time: the practice engine, parent area and docs/blog pages are separate chunks fetched on
+// first visit, so the first screen (home, legal pages) doesn't download the whole app.
+const BlogIndex = lazy(() =>
+  import("./components/docs/BlogIndex.js").then((m) => ({ default: m.BlogIndex })),
+);
+const BlogPostPage = lazy(() =>
+  import("./components/docs/BlogPostPage.js").then((m) => ({ default: m.BlogPostPage })),
+);
+const DocPage = lazy(() =>
+  import("./components/docs/DocPage.js").then((m) => ({ default: m.DocPage })),
+);
+const DocsIndex = lazy(() =>
+  import("./components/docs/DocsIndex.js").then((m) => ({ default: m.DocsIndex })),
+);
+const DocsLayout = lazy(() =>
+  import("./components/docs/DocsLayout.js").then((m) => ({ default: m.DocsLayout })),
+);
+const ParentArea = lazy(() =>
+  import("./components/parent/ParentArea.js").then((m) => ({ default: m.ParentArea })),
+);
+const SubjectPracticePage = lazy(() =>
+  import("./components/SubjectPracticePage.js").then((m) => ({ default: m.SubjectPracticePage })),
+);
 
 // FR-009/FR-010: fires once, at module load (app startup), never blocking the shell's first
 // render — mirrors exerciseRegistry.ts's module-scope self-init. A rejection here (e.g. storage
@@ -101,84 +118,92 @@ function LanguageRoutes() {
   }
 
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/:subjectId" element={<SubjectPracticePage />} />
-      {/* Grade and tab are part of the URL: `/:subjectId/:grade` is the Syllabus tab and
-       *  `/:subjectId/:grade/activity` the Activity tab, so a refresh or shared link keeps both.
-       *  The bare `/:subjectId` redirects to the default grade (SubjectPracticePage). */}
-      <Route path="/:subjectId/:grade" element={<SubjectPracticePage />} />
-      <Route path="/:subjectId/:grade/activity" element={<SubjectPracticePage />} />
-      {/* Mathematics nests topic, skill and activity under the grade (no "syllabus" word):
-       *  `/:grade/:topic` (its skills), `/:grade/:topic/activities` (its activities),
-       *  `/:grade/:topic/:skill` (one skill), `.../:skill/activities` and `.../activities/:activitySlug`.
-       *  Every prefix is a page. The static `activities` segment outranks `:skill`. */}
-      <Route path="/:subjectId/:grade/:topic" element={<SubjectPracticePage />} />
-      <Route path="/:subjectId/:grade/:topic/activities" element={<SubjectPracticePage />} />
-      <Route path="/:subjectId/:grade/:topic/:skill" element={<SubjectPracticePage />} />
-      <Route path="/:subjectId/:grade/:topic/:skill/activities" element={<SubjectPracticePage />} />
-      <Route path="/:subjectId/:grade/:topic/:skill/activities/:activitySlug" element={<SubjectPracticePage />} />
-      {/* someimprovements.md (#8): deep links into the same subject page, opened to a specific
-       *  syllabus row or activity — SubjectPracticePage reads the extra param via useParams and
-       *  picks the matching tab/grade/row itself; no separate page template.
-       *  041-syllabus-grade-url-structure (T018, research.md Decision 4): the new grade-scoped
-       *  deep-link routes are added ALONGSIDE the old flat ones below, not in their place — the
-       *  static redirect page (prerenderEntry.ts) only helps a fresh load/crawler fetch of an old
-       *  URL; an in-app client-side navigation to an old link is handled entirely by react-router
-       *  and never touches that static file, so the old routes must keep resolving here too. */}
-      <Route
-        path="/:subjectId/:grade/syllabus/:itemSlug.html"
-        element={<SubjectPracticePage />}
-      />
-      <Route
-        path="/:subjectId/:grade/activity/:activitySlug.html"
-        element={<SubjectPracticePage />}
-      />
-      <Route path="/:subjectId/activities/:activitySlug.html" element={<SubjectPracticePage />} />
-      <Route path="/:subjectId/:itemSlug.html" element={<SubjectPracticePage />} />
-      <Route
-        path="/docs"
-        element={
-          <DocsLayout>
-            <DocsIndex />
-          </DocsLayout>
-        }
-      />
-      <Route
-        path="/docs/:id"
-        element={
-          <DocsLayout>
-            <DocPage />
-          </DocsLayout>
-        }
-      />
-      <Route
-        path="/blog"
-        element={
-          <DocsLayout>
-            <BlogIndex />
-          </DocsLayout>
-        }
-      />
-      <Route
-        path="/blog/:id"
-        element={
-          <DocsLayout>
-            <BlogPostPage />
-          </DocsLayout>
-        }
-      />
-      <Route path="/parent" element={<ParentArea />} />
-      <Route path="/privacy" element={<LegalPage page="privacy" />} />
-      <Route path="/about" element={<LegalPage page="about" />} />
-      <Route path="/contact" element={<LegalPage page="contact" />} />
-      <Route path="/terms" element={<LegalPage page="terms" />} />
-      {/* 047-flatten-subject-urls (FR-006, research.md Decision 3): any unmatched path under
-       *  `/:lang` — including the removed `/subjects/...` shape — 404s cleanly here instead of
-       *  rendering blank, while staying inside the language chrome (AppNav keeps showing, the
-       *  `:lang` segment stays in the address bar). */}
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
+    <Suspense fallback={null}>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/:subjectId" element={<SubjectPracticePage />} />
+        {/* Grade and tab are part of the URL: `/:subjectId/:grade` is the Syllabus tab and
+         *  `/:subjectId/:grade/activity` the Activity tab, so a refresh or shared link keeps both.
+         *  The bare `/:subjectId` redirects to the default grade (SubjectPracticePage). */}
+        <Route path="/:subjectId/:grade" element={<SubjectPracticePage />} />
+        <Route path="/:subjectId/:grade/activity" element={<SubjectPracticePage />} />
+        {/* Mathematics nests topic, skill and activity under the grade (no "syllabus" word):
+         *  `/:grade/:topic` (its skills), `/:grade/:topic/activities` (its activities),
+         *  `/:grade/:topic/:skill` (one skill), `.../:skill/activities` and `.../activities/:activitySlug`.
+         *  Every prefix is a page. The static `activities` segment outranks `:skill`. */}
+        <Route path="/:subjectId/:grade/:topic" element={<SubjectPracticePage />} />
+        <Route path="/:subjectId/:grade/:topic/activities" element={<SubjectPracticePage />} />
+        <Route path="/:subjectId/:grade/:topic/:skill" element={<SubjectPracticePage />} />
+        <Route
+          path="/:subjectId/:grade/:topic/:skill/activities"
+          element={<SubjectPracticePage />}
+        />
+        <Route
+          path="/:subjectId/:grade/:topic/:skill/activities/:activitySlug"
+          element={<SubjectPracticePage />}
+        />
+        {/* someimprovements.md (#8): deep links into the same subject page, opened to a specific
+         *  syllabus row or activity — SubjectPracticePage reads the extra param via useParams and
+         *  picks the matching tab/grade/row itself; no separate page template.
+         *  041-syllabus-grade-url-structure (T018, research.md Decision 4): the new grade-scoped
+         *  deep-link routes are added ALONGSIDE the old flat ones below, not in their place — the
+         *  static redirect page (prerenderEntry.ts) only helps a fresh load/crawler fetch of an old
+         *  URL; an in-app client-side navigation to an old link is handled entirely by react-router
+         *  and never touches that static file, so the old routes must keep resolving here too. */}
+        <Route
+          path="/:subjectId/:grade/syllabus/:itemSlug.html"
+          element={<SubjectPracticePage />}
+        />
+        <Route
+          path="/:subjectId/:grade/activity/:activitySlug.html"
+          element={<SubjectPracticePage />}
+        />
+        <Route path="/:subjectId/activities/:activitySlug.html" element={<SubjectPracticePage />} />
+        <Route path="/:subjectId/:itemSlug.html" element={<SubjectPracticePage />} />
+        <Route
+          path="/docs"
+          element={
+            <DocsLayout>
+              <DocsIndex />
+            </DocsLayout>
+          }
+        />
+        <Route
+          path="/docs/:id"
+          element={
+            <DocsLayout>
+              <DocPage />
+            </DocsLayout>
+          }
+        />
+        <Route
+          path="/blog"
+          element={
+            <DocsLayout>
+              <BlogIndex />
+            </DocsLayout>
+          }
+        />
+        <Route
+          path="/blog/:id"
+          element={
+            <DocsLayout>
+              <BlogPostPage />
+            </DocsLayout>
+          }
+        />
+        <Route path="/parent" element={<ParentArea />} />
+        <Route path="/privacy" element={<LegalPage page="privacy" />} />
+        <Route path="/about" element={<LegalPage page="about" />} />
+        <Route path="/contact" element={<LegalPage page="contact" />} />
+        <Route path="/terms" element={<LegalPage page="terms" />} />
+        {/* 047-flatten-subject-urls (FR-006, research.md Decision 3): any unmatched path under
+         *  `/:lang` — including the removed `/subjects/...` shape — 404s cleanly here instead of
+         *  rendering blank, while staying inside the language chrome (AppNav keeps showing, the
+         *  `:lang` segment stays in the address bar). */}
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Suspense>
   );
 }
 
