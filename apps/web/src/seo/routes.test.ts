@@ -198,10 +198,10 @@ describe("allRoutes", () => {
       expect(routes.some((r) => r.path.startsWith("/mathematics/g6/"))).toBe(true);
     });
 
-    it("gives every skill a distinct path starting with its lower-cased id", () => {
+    it("gives every skill a distinct path without its id", () => {
       const paths = syllabus.skills.map(skillPath);
       expect(new Set(paths).size).toBe(paths.length);
-      for (const skill of syllabus.skills) expect(skillPath(skill)).toContain(`/${skill.id.toLowerCase()}-`);
+      for (const skill of syllabus.skills) expect(skillPath(skill)).not.toContain(`/${skill.id.toLowerCase()}-`);
     });
 
     it("populates the grade field with the tier the label was sourced from", () => {

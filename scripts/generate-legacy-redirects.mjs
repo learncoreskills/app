@@ -96,8 +96,7 @@ const newSlug = (skill) => {
     const hyphen = cut.lastIndexOf("-");
     suffix = hyphen > 0 ? cut.slice(0, hyphen) : cut;
   }
-  const id = skill.id.toLowerCase();
-  return suffix === "" ? id : `${id}-${suffix}`;
+  return suffix === "" ? skill.id.toLowerCase() : suffix;
 };
 const skillForRef = new Map();
 for (const skill of syllabus.skills) for (const ref of skill.referenceRows) if (!skillForRef.has(ref)) skillForRef.set(ref, skill);

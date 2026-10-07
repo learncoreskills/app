@@ -96,6 +96,22 @@ describe("detailed syllabus in the app (057 T024)", () => {
       for (const [from, to] of Object.entries(LEGACY_SKILL_REDIRECTS)) expect(paths.has(to), `${from} -> ${to}`).toBe(true);
     });
 
+    it("gives every skill a slug without its id, unique within its level and topic", () => {
+      const seen = new Set<string>();
+      for (const s of syllabus.skills) {
+        const path = `${s.level}/${s.topic}/${skillUrlSlug(s)}`;
+        expect(path, s.id).not.toMatch(/\/(?:k|g[1-6])-[a-z]+-\d+(?:-|$)/);
+        expect(seen.has(path), path).toBe(false);
+        seen.add(path);
+      }
+    });
+
+    it("drops the id prefix from older skill URLs, keeping any activities tail", () => {
+      expect(legacyMathematicsRedirect("k/ns/k-ns-5-zero-means-none")).toBe("k/ns/zero-means-none");
+      expect(legacyMathematicsRedirect("g3/op/g3-op-1-add-within-1000/activities/x")).toBe("g3/op/add-within-1000/activities/x");
+      expect(legacyMathematicsRedirect("k/ns/zero-means-none")).toBeUndefined();
+    });
+
     it("redirects /mathematics/p to K and an old p topic to its new topic", () => {
       expect(legacyMathematicsRedirect("p")).toBe("k");
       expect(legacyMathematicsRedirect("p/numbers")).toBe("k/ns");

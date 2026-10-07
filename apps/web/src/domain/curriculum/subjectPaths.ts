@@ -64,9 +64,9 @@ export function subjectActivityPath(
 
 const SKILL_SLUG_SUFFIX_MAX = 48;
 
-/** URL slug of a syllabus skill (057): its lower-cased id plus a readable suffix from the English
- *  title — `G3-OP-1` "Add within 1000" -> `g3-op-1-add-within-1000`. The id prefix is what routing
- *  keys on; the suffix is for people and search engines and never matters for lookup. */
+/** URL slug of a syllabus skill: the readable slug of its English title alone — `G3-OP-1` "Add within
+ *  1000" -> `add-within-1000`. The level and topic are already in the path, so the id is not repeated;
+ *  titles are unique within a (level, topic). Falls back to the lower-cased id for an empty title. */
 export function skillUrlSlug(skill: { id: string; title: { en: string } }): string {
   let suffix = slugify(skill.title.en);
   if (suffix.length > SKILL_SLUG_SUFFIX_MAX) {
@@ -74,19 +74,17 @@ export function skillUrlSlug(skill: { id: string; title: { en: string } }): stri
     const lastHyphen = cut.lastIndexOf("-");
     suffix = lastHyphen > 0 ? cut.slice(0, lastHyphen) : cut;
   }
-  const id = skill.id.toLowerCase();
-  return suffix === "" ? id : `${id}-${suffix}`;
+  return suffix === "" ? skill.id.toLowerCase() : suffix;
 }
 
-/** The skill id (`"G3-OP-1"`) a skill URL slug starts with; undefined when it has no id prefix. */
-export function skillIdFromUrlSlug(slug: string): string | undefined {
-  const match = /^(k|g[1-6])-([a-z]+)-(\d+)(?:-|$)/.exec(slug);
-  return match === null ? undefined : `${match[1]}-${match[2]}-${match[3]}`.toUpperCase();
+/** Skill URLs used to start with the id (`k-ns-5-zero-means-none`); drops that prefix. */
+function withoutIdPrefix(slug: string): string {
+  return slug.replace(/^(?:k|g[1-6])-[a-z]+-\d+-/, "");
 }
 
 /**
  * 057 T023: where an old Mathematics URL now lives. `rest` is the path after `/<lang>/mathematics/`
- * (`"p/numbers/count-in-order/activities"`); the result is in the same form (`"k/ns/k-ns-1-.../activities"`),
+ * (`"p/numbers/count-in-order/activities"`); the result is in the same form (`"k/ns/count-to-30/activities"`),
  * with any trailing `/activities[/<slug>]` kept. Undefined when `rest` is not a legacy URL (an
  * already-new URL, or nothing recognisable). Old tier `p` becomes `k`; a row or topic the table does
  * not know falls back to the nearest page above it.
@@ -95,6 +93,9 @@ export function legacyMathematicsRedirect(rest: string): string | undefined {
   const [grade, topic, skill, ...tail] = rest.split("/").filter((segment) => segment !== "");
   if (grade === undefined) return undefined;
   const oldGrade = grade.toLowerCase();
+  if (topic !== undefined && skill !== undefined && /^(?:k|g[1-6])$/.test(oldGrade) && withoutIdPrefix(skill) !== skill) {
+    return [oldGrade, topic, withoutIdPrefix(skill), ...tail].join("/");
+  }
   const isOldGrade = oldGrade === "p" || /^g[1-5]$/.test(oldGrade);
   if (!isOldGrade) return undefined;
   const newGrade = oldGrade === "p" ? "k" : oldGrade;
