@@ -100,6 +100,10 @@ export type PlainStringKey =
   | "hideCounters.feedback.seen"
   | "hideCounters.feedback.total"
   | "hideCounters.feedback.recount"
+  | "pv1.feedback.total"
+  | "pv1.feedback.groupByTen"
+  | "pv1.feedback.leftover"
+  | "pv1.feedback.tensNotOnes"
   | "sameOrNot.feedback.leftover"
   | "sameOrNot.feedback.spread"
   | "sameOrNot.feedback.kindDoesNotMatter"
@@ -488,6 +492,10 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "hideCounters.feedback.seen": "That is how many you can SEE. Count the hidden ones.",
     "hideCounters.feedback.total": "That is all of them. Take away the ones you can see.",
     "hideCounters.feedback.recount": "Close! Count again, one by one.",
+    "pv1.feedback.total": "That is all of them. Count how many groups of ten are inside.",
+    "pv1.feedback.groupByTen": "Make groups of 10: every group of 10 is 1 ten.",
+    "pv1.feedback.leftover": "That is how many stay loose. Count the full groups of ten.",
+    "pv1.feedback.tensNotOnes": "That is the number of tens. Look for the ones that stay loose.",
     "sameOrNot.feedback.leftover": "Match them up. One is left over!",
     "sameOrNot.feedback.spread": "Spread out or squeezed in, it is the same number.",
     "sameOrNot.feedback.kindDoesNotMatter": "The pictures can differ. Only the number counts.",
@@ -943,6 +951,10 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "hideCounters.feedback.seen": "Ça, c'est ce que tu VOIS. Compte ceux qui sont cachés.",
     "hideCounters.feedback.total": "C'est le total. Enlève ceux que tu vois.",
     "hideCounters.feedback.recount": "Presque ! Recompte un par un.",
+    "pv1.feedback.total": "Ça, c'est tous les éléments. Compte combien de groupes de dix il y a dedans.",
+    "pv1.feedback.groupByTen": "Fais des groupes de 10 : chaque groupe de 10 fait 1 dizaine.",
+    "pv1.feedback.leftover": "Ça, ce sont ceux qui restent seuls. Compte les groupes de dix complets.",
+    "pv1.feedback.tensNotOnes": "Ça, c'est le nombre de dizaines. Cherche les unités qui restent seules.",
     "sameOrNot.feedback.leftover": "Associe-les un par un. Il en reste un !",
     "sameOrNot.feedback.spread": "Écartés ou serrés, c’est le même nombre.",
     "sameOrNot.feedback.kindDoesNotMatter": "Les images peuvent changer. Seul le nombre compte.",

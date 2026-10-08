@@ -381,6 +381,14 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
     en: "Some counters hide under a leaf. You know how many there are in all: say how many are hiding.",
     fr: "Des jetons se cachent sous une feuille. Tu sais combien il y en a en tout : dis combien sont cachés.",
   },
+  "bundle-the-sticks": {
+    en: "Loose sticks pile up. Make bundles of ten and say how many bundles, or how many sticks stay loose.",
+    fr: "Des bâtonnets sont en vrac. Fais des fagots de dix et dis combien de fagots, ou combien de bâtonnets restent seuls.",
+  },
+  "ten-frame-trade-up": {
+    en: "A full ten-frame trades for a ten-rod. Say how many ten-rods, or how many loose ones are left.",
+    fr: "Un cadre de dix plein s'échange contre une barre de dix. Dis combien de barres, ou combien d'unités restent seules.",
+  },
   "ten-frame-flash": {
     en: "A ten-frame shows up for a moment. Say how many, or how many more than five.",
     fr: "Un cadre de dix apparaît un instant. Dis combien, ou combien de plus que cinq.",

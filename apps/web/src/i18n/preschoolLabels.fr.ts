@@ -101,6 +101,8 @@ const unprefixedNames: Record<string, string> = {
   "which-frame-is-right": "Quel cadre est le bon ?",
   "hide-the-counters": "Cache-cache des jetons",
   "same-in-a-circle": "Pareil en cercle",
+  "bundle-the-sticks": "Fais des fagots de dix",
+  "ten-frame-trade-up": "Échange le cadre de dix",
 };
 
 export const preschoolLabelsFr: Record<string, string> = {
