@@ -411,3 +411,30 @@
     display: none;
   }
 }
+
+/* Mobile usability (AdSense): tap targets at least 48px and nav text at least 16px on phones. */
+@media (max-width: 640px) {
+  .app-nav-logo,
+  .app-nav-menu-button,
+  .app-nav-child,
+  .app-nav-language {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  .app-nav-child-name,
+  .app-nav-child-invite,
+  .app-nav-language,
+  .app-nav-current-page {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-nav-up,
+  .app-nav-breadcrumb-current {
+    display: inline-flex;
+    align-items: center;
+    min-width: 48px;
+    min-height: 48px;
+  }
+}

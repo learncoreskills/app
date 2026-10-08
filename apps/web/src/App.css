@@ -1893,6 +1893,41 @@ body {
   cursor: pointer;
 }
 
+/* Mobile usability (AdSense): tap targets at least 48px, and text at least 16px on phones. */
+@media (max-width: 640px) {
+  .site-footer {
+    font-size: 1rem;
+  }
+  .site-footer a,
+  .site-footer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 0 0.5rem;
+  }
+  .home-intro-free-statement,
+  .home-intro-sync-note,
+  .home-intro-teaser-grade,
+  .home-intro-teaser-list li,
+  .home-intro-check,
+  .app-nav-child-invite,
+  .app-shell .build-info,
+  .app-shell .build-info-module,
+  .ad-card-label {
+    font-size: 1rem;
+  }
+  .docs-entry-list li > a {
+    display: inline-block;
+    min-height: 48px;
+    padding: 0.6rem 0;
+  }
+  .docs-pagination button {
+    min-height: 48px;
+    min-width: 48px;
+  }
+}
+
 /* 060 US4: sibling skills + "All activities" on a skill page; ≥44px targets, ≥8px gaps. */
 .skill-siblings ul {
   list-style: none;

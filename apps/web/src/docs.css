@@ -355,3 +355,22 @@
 .docs-main .btn-lg {
   margin-right: 0;
 }
+
+/* Mobile usability (AdSense): entry text at least 16px on phones. */
+@media (max-width: 640px) {
+  .docs-entry-meta,
+  .docs-entry-summary {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 640px) {
+  .docs-pagination button {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 640px) {
+  .docs-theme .build-info,
+  .docs-theme .build-info-module {
+    font-size: 1rem;
+  }
+}
