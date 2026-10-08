@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 
 import { navContext, type LevelTarget, type PagePosition } from "../../domain/curriculum/navContext.js";
-import { mathTopicLabel } from "../../domain/curriculum/topics.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import { TopicIllustration } from "../TopicIllustration.js";
 import "./ContextBar.css";

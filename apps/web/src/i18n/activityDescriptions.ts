@@ -262,8 +262,8 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
     fr: "Avance sur une piste numérique et choisis le nombre où tu arrives.",
   },
   "preschool-ten-frame": {
-    en: "Look at a ten frame and pick how many are filled and how many are empty.",
-    fr: "Regarde un cadre de dix et choisis combien de cases sont pleines ou vides.",
+    en: "Flash and tell: a ten-frame shows for three seconds. Say how many, then show it again if you need to.",
+    fr: "Flash et dis : un cadre de dix apparaît trois secondes. Dis combien, puis montre-le encore si besoin.",
   },
   "preschool-teen-numbers": {
     en: "See ten and some more, and pick the number from 11 to 19.",
@@ -364,6 +364,22 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
   "dot-pattern-snap": {
     en: "Look at a dice or dot pattern and pick its number without counting.",
     fr: "Regarde une face de dé ou des points et choisis le nombre sans compter.",
+  },
+  "fill-the-frame": {
+    en: "Animals move into a ten-cell house. A number says how many it needs: say how many more must come in.",
+    fr: "Des animaux entrent dans une maison de dix cases. Un nombre dit combien il en faut : dis combien doivent encore entrer.",
+  },
+  "make-ten-friends": {
+    en: "A bus has 10 seats and some are taken. Find the empty seats that make 10.",
+    fr: "Un bus a 10 places et certaines sont prises. Trouve les places vides qui font 10.",
+  },
+  "which-frame-is-right": {
+    en: "A number is shown. Find the ten-frame that has exactly that many counters.",
+    fr: "On te montre un nombre. Trouve le cadre de dix qui a exactement ce nombre de jetons.",
+  },
+  "hide-the-counters": {
+    en: "Some counters hide under a leaf. You know how many there are in all: say how many are hiding.",
+    fr: "Des jetons se cachent sous une feuille. Tu sais combien il y en a en tout : dis combien sont cachés.",
   },
   "ten-frame-flash": {
     en: "A ten-frame shows up for a moment. Say how many, or how many more than five.",

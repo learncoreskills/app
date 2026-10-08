@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { getSubjectLoadState, getLoadedSubjectModule } from "../../domain/session/subjectLoader.js";
-import { appendMasterySignal } from "../../storage/masterySignals.js";
+import { addSignal, hydrateProgress } from "../../storage/progressCache.js";
 import { birthYearForGrade } from "../../testBirthYear.js";
 import { AdvancementReport } from "./AdvancementReport.js";
 
@@ -31,7 +31,7 @@ function recordSignalsFor(
   correctCount: number,
 ): void {
   for (let i = 0; i < count; i++) {
-    appendMasterySignal(childId, {
+    addSignal(childId, {
       competencyId,
       grade,
       correct: i < correctCount,
@@ -49,8 +49,9 @@ beforeEach(() => {
 });
 
 describe("AdvancementReport", () => {
-  it("shows a no-progress-yet state for a child with no recorded signals", () => {
+  it("shows a no-progress-yet state for a child with no recorded signals", async () => {
     const child = createChildProfile(window.localStorage, "Alex");
+    await hydrateProgress(child.id);
     render(<AdvancementReport childId={child.id} />);
 
     expect(screen.getByText(/Nothing practised yet/)).toBeInTheDocument();
@@ -112,10 +113,11 @@ describe("AdvancementReport", () => {
     expect(screen.getByText(/Enter your child's year of birth/)).toBeInTheDocument();
   });
 
-  it("renders the overall and mathematics webs with the target shape and a hint for a graded child with zero practice (046 US1)", () => {
+  it("renders the overall and mathematics webs with the target shape and a hint for a graded child with zero practice (046 US1)", async () => {
     const child = createChildProfile(window.localStorage, "Alex");
     setChildGrade(window.localStorage, child.id, 1);
 
+    await hydrateProgress(child.id);
     render(<AdvancementReport childId={child.id} />);
 
     expect(screen.getByText(/Nothing practised yet/)).toBeInTheDocument();

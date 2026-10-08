@@ -1,7 +1,8 @@
 import { parseChildExport, type ParsedChildExport, type ParseResult } from "@learncoreskills/child-export";
 import { listChildProfiles, upsertChildProfile } from "@learncoreskills/profiles";
-import { restoreProgress } from "@learncoreskills/progress-store";
+import { deleteChildProgress, restoreProgress } from "@learncoreskills/progress-store";
 
+import { clear, hydrateProgress } from "../storage/progressCache.js";
 import { fetchSubjectsIndex } from "../domain/session/subjectsIndex.js";
 
 type ParseFailureReason = Extract<ParseResult, { ok: false }>["reason"];
@@ -28,16 +29,17 @@ async function resolveSubjectIdFromIndex(): Promise<(competencyId: string) => st
 
 /** Writes a parsed export's recent-history and monthly-score rows into `progress-store` verbatim
  *  for `childId` (contracts/progress-store.md "restore ... into progress-store"). */
-function restoreParsedProgress(childId: string, parsed: ParsedChildExport): Promise<void> {
+async function restoreParsedProgress(childId: string, parsed: ParsedChildExport): Promise<void> {
   const recentAnswers = parsed.recentAnswers.map((entry) => ({ ...entry, childId }));
   const monthlyScores = parsed.monthlyScores.map((score) => ({ ...score, childId }));
-  return restoreProgress(childId, recentAnswers, monthlyScores);
+  await restoreProgress(childId, recentAnswers, monthlyScores);
+  await hydrateProgress(childId);
 }
 
 export type ImportResult =
   | { status: "imported"; childId: string }
   | { status: "conflict"; parsed: ParsedChildExport }
-  | { status: "error"; reason: ParseFailureReason | "unreadable" };
+  | { status: "error"; reason: ParseFailureReason | "unreadable" | "storage-failed" };
 
 /** FileReader is used instead of File.text() for parity with older/limited environments. */
 function readFileText(file: File): Promise<string> {
@@ -84,22 +86,37 @@ export async function importChild(file: File): Promise<ImportResult> {
     return { status: "conflict", parsed: result.data };
   }
 
+  // Progress first, profile second: a storage failure must not leave a profile without its history.
+  const childId = result.data.profile.id;
+  try {
+    await restoreParsedProgress(childId, result.data);
+  } catch {
+    await deleteChildProgress(childId).catch(() => undefined);
+    clear(childId);
+    return { status: "error", reason: "storage-failed" };
+  }
   upsertChildProfile(window.localStorage, result.data.profile);
-  await restoreParsedProgress(result.data.profile.id, result.data);
-  return { status: "imported", childId: result.data.profile.id };
+  return { status: "imported", childId };
 }
 
 /** Resolves an import conflict by writing the parsed data as a brand-new profile (fresh id), leaving the existing profile with the colliding id untouched. */
 export async function importAsNewProfile(parsed: ParsedChildExport): Promise<string> {
   const newId = crypto.randomUUID();
+  try {
+    await restoreParsedProgress(newId, parsed);
+  } catch (error) {
+    await deleteChildProgress(newId).catch(() => undefined);
+    clear(newId);
+    throw error;
+  }
   upsertChildProfile(window.localStorage, { ...parsed.profile, id: newId });
-  await restoreParsedProgress(newId, parsed);
   return newId;
 }
 
 /** Resolves an import conflict by overwriting the existing profile that shares the parsed data's id. */
 export async function importReplacingExisting(parsed: ParsedChildExport): Promise<string> {
-  upsertChildProfile(window.localStorage, parsed.profile);
+  // restoreProgress is one transaction, so a failure leaves the existing child's rows intact.
   await restoreParsedProgress(parsed.profile.id, parsed);
+  upsertChildProfile(window.localStorage, parsed.profile);
   return parsed.profile.id;
 }

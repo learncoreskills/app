@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { openDatabase } from "../src/database.js";
+import { restoreProgress } from "../src/restore.js";
+import type { MonthlyScore } from "../src/types.js";
 import {
   getCurrentMonthScore,
   getMonthlyScores,
@@ -138,5 +140,27 @@ describe("error paths", () => {
     ).rejects.toThrow("tx boom");
 
     transactionSpy.mockRestore();
+  });
+});
+
+describe("getMonthlyScores ordering", () => {
+  it("sorts by yearMonth even when primary-key order disagrees", async () => {
+    const childId = "us2-monthly-sort-order";
+    const subjectId = "geometry";
+    const row = (id: string, yearMonth: string): MonthlyScore => ({
+      id: `${childId}:${id}`,
+      childId,
+      subjectId,
+      yearMonth,
+      attemptsCount: 1,
+      correctCount: 1,
+      isFrozen: true,
+      lastUpdatedAt: 1,
+    });
+
+    await restoreProgress(childId, [], [row("a", "2026-10"), row("b", "2026-09"), row("c", "2026-11")]);
+
+    const scores = await getMonthlyScores(childId, subjectId);
+    expect(scores.map((s) => s.yearMonth)).toEqual(["2026-09", "2026-10", "2026-11"]);
   });
 });

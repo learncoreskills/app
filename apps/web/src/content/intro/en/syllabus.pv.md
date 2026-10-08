@@ -1,21 +1,21 @@
-## Place value in Kindergarten
+## Place value from Kindergarten to Grade 6
 
-Place value is the idea that where a digit sits in a number changes what it means. Before a child can read "14" as one ten and four ones, they first need to feel what a group of ten looks like and why a full group is worth stopping at. In Kindergarten this comes through hands-on play: filling a ten-frame, sorting counters, and noticing that a full row holds exactly ten. It is the bridge between counting one object at a time and understanding tens and ones later on.
+Place value is the idea that where a digit sits in a number changes what it means. The 4 in 47 is worth forty, while the 4 in 74 is worth four. This idea starts with groups of ten in Kindergarten and carries on, one step at a time, until a child can read a number in millions, write it in standard form, and round it to a sensible number of significant figures.
+
+Each grade builds on the one before. A child who understands that ten ones make one ten is ready for hundreds. A child who can partition 352 in several ways is ready to add and subtract in their head. Place value is the thread that ties the number work together, so the skills are worth following in order.
 
 ## How the skills are ordered
 
-The skills start with the ten-frame, a card with two rows of five squares. A child places counters on it and learns that a full frame holds ten, and that six counters on the frame need four more to fill it. This makes the number 10 something a child can see and feel, not only say.
+Kindergarten starts with the ten-frame and the teen numbers, the idea that 14 is one ten and four ones. Grade 1 turns that into whole tens, two-digit numbers built from tens and ones, and reading a number from its blocks. Grade 2 moves to three digits: a hundred is ten tens, zero holds an empty place, and numbers can be partitioned in more than one way. It also adds and subtracts 10 and 100 in the head.
 
-Later skills move from the frame to larger quantities and to the teen numbers, 11 to 19. The idea that a teen number is "one ten and some ones" is introduced with blocks and towers, so the child can see the same pattern in what they build and in what they say. Each step relies on the one before, so the list is worth following in order.
+Grade 3 covers four-digit numbers, rounding to the nearest 10 and 100, and multiplying by 10 and 100 by shifting digits. Grade 4 extends the same ideas to millions, rounds whole numbers to any place, and introduces decimals to hundredths. Grade 5 works with decimals to thousandths, scales decimals by powers of ten, and rounds to the accuracy a situation needs. Grade 6 adds significant figures, standard form and negative powers of ten.
 
 ## What to look for at home
 
-Use things you already have. Egg cartons hold twelve, and two rows of five buttons make a simple ten-frame. Ask your child to fill the frame and tell you how many more are needed. Put ten small items in a pot and ask what happens when you tip them out in a pile. Build a tower of ten bricks and ask whether it is one thing or ten.
-
-Let your child touch and move the objects, and ask them to explain what they did. "How many are on the frame, and how many are missing?" is a more useful question than "Is that right?" Mistakes are a normal part of finding out how the numbers fit together.
+Use things you already have. Egg boxes hold twelve, and bundles of ten pencils make a good first group. Ask your child to say what a digit is worth, not only what it is. In older grades, look at prices, measurements and large numbers in the news, and ask which digit matters most and how precise the number needs to be.
 
 ## Passed and not yet
 
-A skill is shown as passed when your child has answered well over several sessions. Because each place-value idea builds on the last, a skill that is not yet passed is a sign of where to practise, not a failure. If a child finds a teen number hard, go back to filling the ten-frame for a few days before trying again.
+A skill is marked as passed when your child has answered well over several sessions, not just once. If a skill is not yet passed, that is useful information: it shows which idea needs more practice before the next one. Often a gap sits in an earlier skill, so it helps to go back one step.
 
-Short sessions of five to ten minutes are plenty. Stop while your child still wants more, and come back to the activities another day.
+Short sessions work best. Five to ten minutes a day, with a break before the child tires, is more useful than one long session at the weekend. Stop while your child still wants to continue, and come back to the same skill the next day.

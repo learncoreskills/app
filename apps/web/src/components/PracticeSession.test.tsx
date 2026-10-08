@@ -6,7 +6,7 @@ import { MemoryRouter, Route, Routes, useNavigate } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getExerciseByKey } from "../domain/session/exerciseRegistry.js";
-import { appendMasterySignal } from "../storage/masterySignals.js";
+import { addSignal } from "../storage/progressCache.js";
 import { PracticeSession, type PracticeSessionProps } from "./PracticeSession.js";
 
 // submitAnswer persists via progress-store's recordAnswer fire-and-forget (FR-015) — tests await
@@ -76,7 +76,7 @@ describe("PracticeSession", () => {
   it("shows the current competency's status+score once 20+ attempts are recorded (048-syllabus-progress-score US3)", () => {
     const childId = "practice-score-fixture-child";
     for (let i = 0; i < 20; i++) {
-      appendMasterySignal(childId, makeAdditionSignal({ questionId: `seed-q${i}`, correct: i < 15 }));
+      addSignal(childId, makeAdditionSignal({ questionId: `seed-q${i}`, correct: i < 15 }));
     }
     renderSession({
       childId,
@@ -93,7 +93,7 @@ describe("PracticeSession", () => {
     const user = userEvent.setup();
     const childId = "practice-score-update-child";
     for (let i = 0; i < 20; i++) {
-      appendMasterySignal(childId, makeAdditionSignal({ questionId: `seed-q${i}`, correct: true }));
+      addSignal(childId, makeAdditionSignal({ questionId: `seed-q${i}`, correct: true }));
     }
     renderSession({
       childId,

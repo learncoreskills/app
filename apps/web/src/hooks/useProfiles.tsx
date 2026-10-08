@@ -1,5 +1,4 @@
 import {
-  childStorageKey,
   createChildProfile,
   deleteChildProfile,
   getActiveChildId,
@@ -9,7 +8,9 @@ import {
   type ChildProfile,
 } from "@learncoreskills/profiles";
 import { deleteChildProgress } from "@learncoreskills/progress-store";
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+
+import { clear, hydrateProgress } from "../storage/progressCache.js";
 
 export interface UseProfilesResult {
   children: ChildProfile[];
@@ -34,6 +35,11 @@ function useProfilesState(): UseProfilesResult {
     getActiveChildId(window.localStorage),
   );
 
+  // Load the active child's history from IndexedDB at start and whenever the child changes.
+  useEffect(() => {
+    if (activeChildId !== null) void hydrateProgress(activeChildId);
+  }, [activeChildId]);
+
   /** Re-reads both pieces of state from storage — used after a write made outside this hook (e.g. a child import). */
   function refresh(): void {
     setChildren(listChildProfiles(window.localStorage));
@@ -55,10 +61,10 @@ function useProfilesState(): UseProfilesResult {
     refresh();
   }
 
-  /** Deletes the profile, its IndexedDB progress and its legacy localStorage signals (043-delete-child-profile). */
+  /** Deletes the profile, its IndexedDB progress and its cached snapshot (043-delete-child-profile). */
   async function deleteProfile(childId: string): Promise<void> {
     await deleteChildProgress(childId);
-    window.localStorage.removeItem(childStorageKey(childId, "mastery-signals"));
+    clear(childId);
     deleteChildProfile(window.localStorage, childId);
     refresh();
   }

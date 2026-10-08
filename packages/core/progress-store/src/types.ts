@@ -34,7 +34,7 @@ export interface MonthlyScore {
 
 /** The single `meta` store row tracking one-time localStorage migration (data-model.md "meta"). */
 export interface MetaMigrationRow {
-  /** Fixed key `"localStorageMigration"`. */
-  id: "localStorageMigration";
+  /** `"localStorageMigration"` (original carry-over) or `"signalsV2Migration"` (063 re-import of every legacy mastery-signals log). */
+  id: "localStorageMigration" | "signalsV2Migration";
   completedAt: number;
 }

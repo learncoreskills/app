@@ -1,4 +1,4 @@
-import { getRecentAnswers, putAnsweredQuestion } from "./answered-questions.js";
+import { getChildAnswers, getRecentAnswers, putAnsweredQuestion } from "./answered-questions.js";
 import {
   ANSWERED_QUESTIONS_STORE,
   CHILD_SUBJECT_INDEX,
@@ -128,6 +128,7 @@ export async function deleteChildProgress(childId: string): Promise<void> {
 }
 
 export {
+  getChildAnswers,
   getRecentAnswers,
   getMonthlyScores,
   getCurrentMonthScore,

@@ -1,7 +1,7 @@
 import { recordAnswer } from "@learncoreskills/progress-store";
 import type { MasterySignal, Question } from "@learncoreskills/plugin-engine";
 
-import { appendMasterySignal } from "../../storage/masterySignals.js";
+import { addSignal } from "../../storage/progressCache.js";
 import { getExerciseByKey, type ExerciseDefinition, type NormalizedSession } from "./exerciseRegistry.js";
 import type { PracticeSessionSelection } from "./mixedSession.js";
 import { pluginRegistry } from "./pluginRegistry.js";
@@ -62,13 +62,11 @@ function advanceState(state: PracticeSessionState): PracticeSessionAdvance {
 }
 
 /**
- * Persists one mastery signal to both the existing localStorage log (`masterySignals.ts` —
- * unrelated 012-progression-radar-chart mastery/syllabus computation, still live and out of this
- * feature's scope) and, additively, `progress-store`'s `recordAnswer` (FR-003, this feature's
- * per-subject recent-history + monthly-score tracking). The `recordAnswer` write is
- * fire-and-forget so a slow/unavailable store never blocks the practice loop (FR-015). `subjectId`
- * comes from the exercise's primary competency, since `MasterySignal` itself only carries
- * `competencyId` (data-model.md "Design note: subjectId is denormalized onto stored records").
+ * Persists one mastery signal to the single store, IndexedDB, via `progress-store`'s `recordAnswer`
+ * (fire-and-forget so a slow/unavailable store never blocks the practice loop, FR-015), and updates
+ * the in-memory progress cache so readers see it at once. `subjectId` comes from the exercise's
+ * primary competency, since `MasterySignal` itself only carries `competencyId` (data-model.md
+ * "Design note: subjectId is denormalized onto stored records").
  */
 function persistSignal(
   childId: string,
@@ -77,7 +75,7 @@ function persistSignal(
   rawSignal: MasterySignal,
 ): void {
   const signal: MasterySignal = { ...rawSignal, activityKey };
-  appendMasterySignal(childId, signal);
+  addSignal(childId, signal);
   recordAnswer({
     childId,
     subjectId,

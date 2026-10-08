@@ -65,7 +65,7 @@ const names: Record<string, string> = {
   "one-more-less": "Un de plus, un de moins",
   "compare-groups": "Plus, moins, autant",
   "number-track": "La piste numérique",
-  "ten-frame": "Le cadre de dix",
+  "ten-frame": "Flash et dis",
   "teen-numbers": "Dix et plus",
   "act-out-add-take": "Ajouter ou retirer ?",
   "make-ten": "Faire dix",
@@ -96,6 +96,10 @@ const unprefixedNames: Record<string, string> = {
   "count-the-teens": "Compte les nombres en -ze",
   "dot-pattern-snap": "Les points en un clin d'œil",
   "ten-frame-flash": "Cadre de dix éclair",
+  "fill-the-frame": "Remplis le cadre",
+  "make-ten-friends": "Les amis de dix",
+  "which-frame-is-right": "Quel cadre est le bon ?",
+  "hide-the-counters": "Cache-cache des jetons",
   "same-in-a-circle": "Pareil en cercle",
 };
 

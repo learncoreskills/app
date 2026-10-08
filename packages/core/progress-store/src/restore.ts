@@ -1,4 +1,10 @@
-import { ANSWERED_QUESTIONS_STORE, MONTHLY_SCORES_STORE, openDatabase } from "./database.js";
+import { applyRetention } from "./answered-questions.js";
+import {
+  ANSWERED_QUESTIONS_STORE,
+  CHILD_SUBJECT_INDEX,
+  MONTHLY_SCORES_STORE,
+  openDatabase,
+} from "./database.js";
 import type { AnsweredQuestionEntry, MonthlyScore } from "./types.js";
 
 /**
@@ -20,8 +26,16 @@ export async function restoreProgress(
   const answeredQuestionsStore = tx.objectStore(ANSWERED_QUESTIONS_STORE);
   const monthlyScoresStore = tx.objectStore(MONTHLY_SCORES_STORE);
 
-  for (const entry of recentAnswers) {
-    if (entry.childId !== childId) continue;
+  // Replace semantics: delete the child's existing answers first, then write the retained rows.
+  const range = IDBKeyRange.bound([childId, ""], [childId, "￿"]);
+  const existing = await new Promise<AnsweredQuestionEntry[]>((resolve, reject) => {
+    const request = answeredQuestionsStore.index(CHILD_SUBJECT_INDEX).getAll(range);
+    request.onsuccess = () => resolve(request.result as AnsweredQuestionEntry[]);
+    request.onerror = () => reject(request.error);
+  });
+  for (const row of existing) answeredQuestionsStore.delete(row.id);
+
+  for (const entry of applyRetention(recentAnswers.filter((e) => e.childId === childId))) {
     answeredQuestionsStore.put(entry);
   }
   for (const score of monthlyScores) {

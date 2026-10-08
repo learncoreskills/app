@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getExerciseByKey } from "../domain/session/exerciseRegistry.js";
 import type { PracticeSessionSelection } from "../domain/session/mixedSession.js";
-import { appendMasterySignal } from "../storage/masterySignals.js";
+import { addSignal } from "../storage/progressCache.js";
 import { usePracticeSession } from "./usePracticeSession.js";
 
 beforeEach(() => {
@@ -133,7 +133,7 @@ describe("usePracticeSession", () => {
     expect(result.current.score).toBeUndefined();
 
     for (let i = 0; i < 20; i++) {
-      appendMasterySignal(
+      addSignal(
         "score-fixture-child",
         makeSignal({ questionId: `seed-q${i}`, correct: i < 15 }),
       );
@@ -148,7 +148,7 @@ describe("usePracticeSession", () => {
   it("score ignores answers tagged with a different activity (054-per-activity-scores)", () => {
     const childId = "score-sibling-child";
     for (let i = 0; i < 20; i++) {
-      appendMasterySignal(childId, { ...makeSignal({ questionId: `other-q${i}`, correct: true }), activityKey: "some-other-activity" });
+      addSignal(childId, { ...makeSignal({ questionId: `other-q${i}`, correct: true }), activityKey: "some-other-activity" });
     }
     const selections: PracticeSessionSelection[] = [{ exerciseKey: "addition", grade: 1 }];
     const { result } = renderHook(() =>
@@ -160,7 +160,7 @@ describe("usePracticeSession", () => {
   it("score updates after one more answer is submitted", async () => {
     const childId = "score-update-child";
     for (let i = 0; i < 20; i++) {
-      appendMasterySignal(childId, makeSignal({ questionId: `seed-q${i}`, correct: true }));
+      addSignal(childId, makeSignal({ questionId: `seed-q${i}`, correct: true }));
     }
     const selections: PracticeSessionSelection[] = [{ exerciseKey: "addition", grade: 1 }];
     const { result } = renderHook(() =>

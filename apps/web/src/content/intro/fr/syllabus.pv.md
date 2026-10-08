@@ -1,21 +1,21 @@
-## Valeur de position en Maternelle
+## Valeur de position, de la maternelle à la 6e année
 
-La valeur de position, c'est l'idée que la place d'un chiffre dans un nombre change ce qu'il veut dire. Avant qu'un enfant puisse lire « 14 » comme une dizaine et quatre unités, il doit d'abord sentir ce que représente un groupe de dix et pourquoi un groupe plein s'arrête à dix. En Maternelle, cela passe par le jeu concret : remplir un cadre à dix cases, ranger des jetons, et remarquer qu'une rangée pleine en contient exactement dix. C'est le pont entre compter un objet à la fois et comprendre les dizaines et les unités plus tard.
+La valeur de position, c'est l'idée que la place d'un chiffre dans un nombre change ce qu'il veut dire. Le 4 de 47 vaut quarante, alors que le 4 de 74 vaut quatre. Cette idée commence avec des groupes de dix en maternelle et se poursuit, pas à pas, jusqu'au moment où l'enfant lit un nombre en millions, l'écrit en notation scientifique et l'arrondit à un nombre raisonnable de chiffres significatifs.
+
+Chaque année s'appuie sur la précédente. Un enfant qui comprend que dix unités font une dizaine est prêt pour les centaines. Un enfant qui sait décomposer 352 de plusieurs façons est prêt à additionner et soustraire de tête. La valeur de position relie tout le travail sur les nombres : les compétences gagnent donc à être suivies dans l'ordre.
 
 ## Comment les compétences sont ordonnées
 
-Les compétences commencent avec le cadre à dix cases, une carte à deux rangées de cinq cases. L'enfant y place des jetons et découvre qu'un cadre plein en contient dix, et que six jetons sur le cadre en demandent quatre de plus pour le remplir. Le nombre 10 devient ainsi quelque chose qu'il peut voir et toucher, et pas seulement dire.
+La maternelle commence avec le cadre à dix cases et les nombres de 11 à 19, l'idée que 14 est une dizaine et quatre unités. La 1re année transforme cela en dizaines entières, en nombres à deux chiffres construits avec des dizaines et des unités, et en lecture d'un nombre à partir de ses blocs. La 2e année passe aux trois chiffres : cent est dix dizaines, le zéro garde une place vide, et un nombre peut se décomposer de plusieurs façons. Elle ajoute aussi et soustrait 10 et 100 de tête.
 
-Les compétences suivantes passent du cadre à des quantités plus grandes et aux nombres de 11 à 19. L'idée qu'un nombre en -ze est « une dizaine et quelques unités » s'introduit avec des blocs et des tours, pour que l'enfant retrouve la même structure dans ce qu'il construit et dans ce qu'il dit. Chaque étape s'appuie sur la précédente : la liste gagne donc à être suivie dans l'ordre.
+La 3e année couvre les nombres à quatre chiffres, l'arrondi à la dizaine et à la centaine près, et la multiplication par 10 et 100 en décalant les chiffres. La 4e année étend ces idées aux millions, arrondit les nombres entiers à n'importe quelle position et introduit les décimaux jusqu'aux centièmes. La 5e année travaille les décimaux jusqu'aux millièmes, multiplie et divise les décimaux par des puissances de dix, et arrondit selon le besoin de la situation. La 6e année ajoute les chiffres significatifs, la notation scientifique et les puissances négatives de dix.
 
 ## Ce qu'il faut observer à la maison
 
-Utilisez ce que vous avez déjà. Une boîte d'œufs contient douze objets, et deux rangées de cinq boutons forment un cadre simple. Demandez à votre enfant de remplir le cadre et de vous dire combien il en manque. Mettez dix petits objets dans un pot et demandez ce qui se passe quand vous les versez en tas. Construisez une tour de dix cubes et demandez si c'est une seule chose ou dix.
-
-Laissez votre enfant toucher et déplacer les objets, et demandez-lui d'expliquer ce qu'il a fait. « Combien y en a-t-il sur le cadre, et combien en manque-t-il ? » est une question plus utile que « C'est juste ? ». Les erreurs font partie de la découverte normale de la façon dont les nombres s'emboîtent.
+Utilisez ce que vous avez déjà. Une boîte d'œufs contient douze objets, et des paquets de dix crayons forment un bon premier groupe. Demandez à votre enfant ce que vaut un chiffre, et pas seulement quel il est. Dans les années plus avancées, regardez des prix, des mesures et de grands nombres dans l'actualité, et demandez quel chiffre compte le plus et quelle précision le nombre demande.
 
 ## Réussi et pas encore
 
-Une compétence est marquée comme réussie lorsque votre enfant a bien répondu au fil de plusieurs séances. Comme chaque notion de valeur de position s'appuie sur la précédente, une compétence pas encore réussie indique où pratiquer, et non un échec. Si un enfant trouve difficile un nombre en -ze, revenez quelques jours au remplissage du cadre avant de réessayer.
+Une compétence est marquée comme réussie lorsque votre enfant a bien répondu au fil de plusieurs séances, et non pas une seule fois. Si une compétence n'est pas encore réussie, c'est une information utile : elle montre quelle idée a besoin de plus de pratique avant la suivante. Souvent, la lacune se trouve dans une compétence antérieure, et il est utile de revenir d'une étape en arrière.
 
-Des séances courtes de cinq à dix minutes suffisent. Arrêtez pendant que votre enfant en veut encore, et revenez aux activités un autre jour.
+Les séances courtes fonctionnent le mieux. Cinq à dix minutes par jour, avec une pause avant que l'enfant ne se fatigue, sont plus utiles qu'une longue séance le week-end. Arrêtez pendant que votre enfant veut encore continuer, et revenez à la même compétence le lendemain.

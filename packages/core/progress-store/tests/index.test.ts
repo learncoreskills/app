@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { openDatabase } from "../src/database.js";
 import {
   deleteChildProgress,
   getCurrentMonthScore,
@@ -280,5 +281,25 @@ describe("recordAnswer activityKey", () => {
     const answers = await getRecentAnswers(childId, "number-sense");
     expect(answers.find((a) => a.questionId === "tagged")?.activityKey).toBe("count-1-5");
     expect(answers.find((a) => a.questionId === "plain")).not.toHaveProperty("activityKey");
+  });
+});
+
+describe("transaction error paths", () => {
+  it("rejects deleteChildProgress when the transaction errors", async () => {
+    const db = await openDatabase();
+    const realTransaction = db.transaction.bind(db);
+    const spy = vi.spyOn(db, "transaction").mockImplementation((storeNames, mode) => {
+      if (mode !== "readwrite") return realTransaction(storeNames, mode);
+      const index = { openCursor: () => ({}) as IDBRequest };
+      const store = { index: () => index };
+      const tx = { objectStore: () => store } as unknown as IDBTransaction;
+      Object.defineProperty(tx, "error", { value: new Error("delete tx boom"), configurable: true });
+      setTimeout(() => tx.onerror?.(new Event("error")), 0);
+      return tx;
+    });
+
+    await expect(deleteChildProgress("index-delete-tx-error")).rejects.toThrow("delete tx boom");
+
+    spy.mockRestore();
   });
 });

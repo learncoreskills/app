@@ -154,7 +154,7 @@ export function usePracticeSession({
   const exerciseLabel = question ? resolveExerciseForQuestion(question.raw, selections).label : "";
 
   // Recomputed whenever signalVersion bumps (every submitAnswer/recordTimeout call persists a new
-  // signal synchronously, per storage/masterySignals.ts's appendMasterySignal), so the displayed
+  // signal synchronously, into the progress cache), so the displayed
   // score stays live within the session (048-syllabus-progress-score FR-006).
   const score = useMemo(() => {
     if (!question) return undefined;
@@ -164,7 +164,7 @@ export function usePracticeSession({
     return computeActivityScore(readMasterySignals(childId), exercise.competency, exercise.key, {
       isDefaultActivity: exercise.key === defaultKey,
     });
-  }, [question, selections, childId, signalVersion]);
+  }, [question, selections, childId, signalVersion, readMasterySignals]);
 
   // The correct answer's display text — the raw value itself for an "equation" question, or the
   // matching option's label for a "choice" one (never a bare option id, hook contract).

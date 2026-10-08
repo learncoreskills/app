@@ -67,7 +67,7 @@ describe("ImportChildButton", () => {
     const input = screen.getByLabelText("Import a child export file");
     await user.upload(input, jsonFile(validExportContent));
 
-    expect(onImported).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(onImported).toHaveBeenCalledTimes(1));
     expect(listChildProfiles(window.localStorage)).toHaveLength(1);
   });
 

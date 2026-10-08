@@ -87,6 +87,19 @@ export type PlainStringKey =
   // 051 batch-1 per-misconception feedback (preschool scene redesigns)
   | "flashDots.feedback.regroup"
   | "flashDots.feedback.offByOne"
+  | "tenFrame.feedback.count"
+  | "tenFrame.feedback.n6"
+  | "tenFrame.feedback.n7"
+  | "tenFrame.feedback.n8"
+  | "tenFrame.feedback.n9"
+  | "tenFrame.feedback.n10"
+  | "fillTheFrame.feedback.addMissing"
+  | "makeTenFriends.feedback.gap"
+  | "whichFrame.feedback.few"
+  | "whichFrame.feedback.many"
+  | "hideCounters.feedback.seen"
+  | "hideCounters.feedback.total"
+  | "hideCounters.feedback.recount"
   | "sameOrNot.feedback.leftover"
   | "sameOrNot.feedback.spread"
   | "sameOrNot.feedback.kindDoesNotMatter"
@@ -371,6 +384,7 @@ export type PlainStringKey =
   | "importChildButton.errorInvalidShape"
   | "importChildButton.errorUnsupportedNewer"
   | "importChildButton.errorUnsupportedOlder"
+  | "importChildButton.errorStorageFailed"
   // parent/ImportConflictDialog
   | "importConflictDialog.ariaLabel"
   | "importConflictDialog.importAsNew"
@@ -461,6 +475,19 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.measure-compare.label": "Compare them",
     "flashDots.feedback.regroup": "Look for small groups, like 2 and 1.",
     "flashDots.feedback.offByOne": "So close! Look again, one more or one less.",
+    "tenFrame.feedback.count": "Look again and count the counters one by one: 1, 2, 3.",
+    "tenFrame.feedback.n6": "Look again: 5 and 1 more is 6.",
+    "tenFrame.feedback.n7": "Look again: 5 and 2 more is 7.",
+    "tenFrame.feedback.n8": "Look again: 5 and 3 more is 8.",
+    "tenFrame.feedback.n9": "Look again: 5 and 4 more is 9.",
+    "tenFrame.feedback.n10": "Look again: 5 and 5 more is 10.",
+    "fillTheFrame.feedback.addMissing": "Count how many more animals it takes to reach the number.",
+    "makeTenFriends.feedback.gap": "Count the empty seats. They are the friends that make 10.",
+    "whichFrame.feedback.few": "That frame has too few counters. Count again, one by one.",
+    "whichFrame.feedback.many": "That frame has too many counters. Count again, one by one.",
+    "hideCounters.feedback.seen": "That is how many you can SEE. Count the hidden ones.",
+    "hideCounters.feedback.total": "That is all of them. Take away the ones you can see.",
+    "hideCounters.feedback.recount": "Close! Count again, one by one.",
     "sameOrNot.feedback.leftover": "Match them up. One is left over!",
     "sameOrNot.feedback.spread": "Spread out or squeezed in, it is the same number.",
     "sameOrNot.feedback.kindDoesNotMatter": "The pictures can differ. Only the number counts.",
@@ -801,6 +828,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
       "That file was exported by a newer version of the app. Update the app to import it.",
     "importChildButton.errorUnsupportedOlder":
       "That file is from a version of the app that's no longer supported for import.",
+    "importChildButton.errorStorageFailed":
+      "The import couldn't be saved on this device, so nothing was added. Please try again.",
 
     "importConflictDialog.ariaLabel": "Resolve import conflict",
     "importConflictDialog.importAsNew": "Import as a new profile",
@@ -901,6 +930,19 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.measure-compare.label": "Compare-les",
     "flashDots.feedback.regroup": "Cherche de petits groupes, comme 2 et 1.",
     "flashDots.feedback.offByOne": "Presque ! Regarde encore, un de plus ou un de moins.",
+    "tenFrame.feedback.count": "Regarde encore et compte les jetons un par un : 1, 2, 3.",
+    "tenFrame.feedback.n6": "Regarde encore : 5 et 1 de plus, ça fait 6.",
+    "tenFrame.feedback.n7": "Regarde encore : 5 et 2 de plus, ça fait 7.",
+    "tenFrame.feedback.n8": "Regarde encore : 5 et 3 de plus, ça fait 8.",
+    "tenFrame.feedback.n9": "Regarde encore : 5 et 4 de plus, ça fait 9.",
+    "tenFrame.feedback.n10": "Regarde encore : 5 et 5 de plus, ça fait 10.",
+    "fillTheFrame.feedback.addMissing": "Compte combien d'animaux il faut encore pour atteindre le nombre.",
+    "makeTenFriends.feedback.gap": "Compte les places vides. Ce sont les amis qui font 10.",
+    "whichFrame.feedback.few": "Ce cadre a trop peu de jetons. Recompte un par un.",
+    "whichFrame.feedback.many": "Ce cadre a trop de jetons. Recompte un par un.",
+    "hideCounters.feedback.seen": "Ça, c'est ce que tu VOIS. Compte ceux qui sont cachés.",
+    "hideCounters.feedback.total": "C'est le total. Enlève ceux que tu vois.",
+    "hideCounters.feedback.recount": "Presque ! Recompte un par un.",
     "sameOrNot.feedback.leftover": "Associe-les un par un. Il en reste un !",
     "sameOrNot.feedback.spread": "Écartés ou serrés, c’est le même nombre.",
     "sameOrNot.feedback.kindDoesNotMatter": "Les images peuvent changer. Seul le nombre compte.",
@@ -1247,6 +1289,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
       "Ce fichier a été exporté par une version plus récente de l'application. Mettez à jour l'application pour l'importer.",
     "importChildButton.errorUnsupportedOlder":
       "Ce fichier provient d'une version de l'application qui n'est plus prise en charge pour l'import.",
+    "importChildButton.errorStorageFailed":
+      "L'import n'a pas pu être enregistré sur cet appareil, rien n'a été ajouté. Veuillez réessayer.",
 
     "importConflictDialog.ariaLabel": "Résoudre le conflit d'import",
     "importConflictDialog.importAsNew": "Importer comme nouveau profil",

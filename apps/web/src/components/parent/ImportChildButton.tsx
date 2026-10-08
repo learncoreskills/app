@@ -25,6 +25,8 @@ function importErrorMessageKey(reason: ImportErrorReason): PlainStringKey {
       return "importChildButton.errorInvalidShape";
     case "unsupported-newer-version":
       return "importChildButton.errorUnsupportedNewer";
+    case "storage-failed":
+      return "importChildButton.errorStorageFailed";
     case "unsupported-older-version":
       return "importChildButton.errorUnsupportedOlder";
   }
@@ -80,6 +82,10 @@ export function ImportChildButton({ onImported }: ImportChildButtonProps) {
           onResolved={() => {
             setConflict(null);
             onImported();
+          }}
+          onFailed={() => {
+            setConflict(null);
+            setError(t("importChildButton.errorStorageFailed"));
           }}
           onCancel={() => setConflict(null)}
         />

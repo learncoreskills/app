@@ -1,6 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { byOldestFirst, getRecentAnswers, insertAnsweredQuestion } from "../src/answered-questions.js";
+import {
+  byOldestFirst,
+  getChildAnswers,
+  getRecentAnswers,
+  insertAnsweredQuestion,
+} from "../src/answered-questions.js";
 import { openDatabase } from "../src/database.js";
 import type { AnsweredQuestionEntry } from "../src/types.js";
 
@@ -105,6 +110,45 @@ describe("insertAnsweredQuestion / getRecentAnswers", () => {
 
     expect(await getRecentAnswers("us1-child-a", subjectId)).toEqual([entryA]);
     expect(await getRecentAnswers("us1-child-b", subjectId)).toEqual([entryB]);
+  });
+});
+
+describe("per-bucket retention", () => {
+  it("keeps the latest 50 of 60 answers in one bucket and leaves other buckets untouched", async () => {
+    const childId = "bucket-child";
+    const base = 1_700_000_000_000;
+    for (let i = 0; i < 60; i++) {
+      await insertAnsweredQuestion(makeEntry({ childId, timestamp: base + i, questionId: `a${i}` }));
+    }
+    for (let i = 0; i < 3; i++) {
+      await insertAnsweredQuestion(
+        makeEntry({ childId, grade: 3, timestamp: base + i, questionId: `g${i}` }),
+      );
+      await insertAnsweredQuestion(
+        makeEntry({ childId, activityKey: "other", timestamp: base + i, questionId: `k${i}` }),
+      );
+    }
+
+    const all = await getChildAnswers(childId);
+    expect(all.filter((e) => e.grade === 2 && !e.activityKey)).toHaveLength(50);
+    expect(all.some((e) => e.questionId === "a9")).toBe(false);
+    expect(all.some((e) => e.questionId === "a10")).toBe(true);
+    expect(all.filter((e) => e.grade === 3)).toHaveLength(3);
+    expect(all.filter((e) => e.activityKey === "other")).toHaveLength(3);
+  });
+});
+
+describe("getChildAnswers", () => {
+  it("returns all retained rows across subjects, oldest first, scoped to the child", async () => {
+    const a = makeEntry({ childId: "gca-1", subjectId: "s1", timestamp: 20, questionId: "x" });
+    const b = makeEntry({ childId: "gca-1", subjectId: "s2", timestamp: 10, questionId: "y" });
+    const other = makeEntry({ childId: "gca-2", timestamp: 5, questionId: "z" });
+    await insertAnsweredQuestion(a);
+    await insertAnsweredQuestion(b);
+    await insertAnsweredQuestion(other);
+
+    expect(await getChildAnswers("gca-1")).toEqual([b, a]);
+    expect(await getChildAnswers("gca-none")).toEqual([]);
   });
 });
 

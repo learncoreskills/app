@@ -1,6 +1,8 @@
+import { getActiveChildId } from "@learncoreskills/profiles";
 import { migrateFromLocalStorageIfNeeded } from "@learncoreskills/progress-store";
 
 import { fetchSubjectsIndex } from "../domain/session/subjectsIndex.js";
+import { hydrateProgress } from "./progressCache.js";
 
 /**
  * Builds the `competencyId -> subjectId` map `progress-store`'s migration needs but cannot derive
@@ -31,4 +33,8 @@ export async function runProgressMigration(): Promise<void> {
   }
 
   await migrateFromLocalStorageIfNeeded(resolverFromIndex(competencyToSubject));
+  // Migration first, then hydrate: the active child's snapshot was hydrated at startup possibly
+  // before the legacy log landed in IndexedDB, so refresh it now (063 US2).
+  const activeChildId = getActiveChildId(window.localStorage);
+  if (activeChildId !== null) await hydrateProgress(activeChildId);
 }

@@ -38,6 +38,9 @@ export interface TenFrameScene extends SceneBase {
   filled: number;
   emoji?: string;
   flashMs?: number;
+  /** Counters hiding under a leaf: every cell after `filled` is covered by a leaf; `hidden` counters
+   *  sit under it and show once the child has answered ("Hide the Counters"). */
+  hidden?: number;
 }
 
 /** A number line from `min` to `max` (tick every `step`); `marked` values get hop arcs between

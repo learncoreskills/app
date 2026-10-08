@@ -3,7 +3,7 @@ import { renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { allCompetencies } from "../domain/curriculum/curriculum.js";
-import { appendMasterySignal } from "../storage/masterySignals.js";
+import { addSignal } from "../storage/progressCache.js";
 import { useMastery } from "./useMastery.js";
 
 function makeSignal(overrides: Partial<MasterySignal> = {}): MasterySignal {
@@ -45,7 +45,7 @@ describe("useMastery", () => {
     expect(result.current?.[0]?.percentage).toBe(0);
 
     for (let i = 0; i < 20; i++) {
-      appendMasterySignal("alex", makeSignal({ questionId: `q${i}` }));
+      addSignal("alex", makeSignal({ questionId: `q${i}` }));
     }
     rerender({ token: 1 });
 
@@ -54,7 +54,7 @@ describe("useMastery", () => {
 
   it("keeps untagged (pre-activityKey) signals fully counted, so old progress is not lost", () => {
     for (let i = 0; i < 20; i++) {
-      appendMasterySignal("alex", makeSignal({ questionId: `legacy${i}` }));
+      addSignal("alex", makeSignal({ questionId: `legacy${i}` }));
     }
     const { result } = renderHook(() => useMastery("alex"));
     expect(result.current?.[0]?.grades[0]?.percentage).toBe(100);
@@ -62,8 +62,8 @@ describe("useMastery", () => {
 
   it("counts tagged and untagged signals together for the competency", () => {
     for (let i = 0; i < 10; i++) {
-      appendMasterySignal("alex", makeSignal({ questionId: `old${i}` }));
-      appendMasterySignal("alex", makeSignal({ questionId: `new${i}`, activityKey: "count-1-5" }));
+      addSignal("alex", makeSignal({ questionId: `old${i}` }));
+      addSignal("alex", makeSignal({ questionId: `new${i}`, activityKey: "count-1-5" }));
     }
     const { result } = renderHook(() => useMastery("alex"));
     expect(result.current?.[0]?.grades[0]?.percentage).toBe(100);

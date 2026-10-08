@@ -4,7 +4,7 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { TopicMasteryTags } from "./TopicMasteryTags.js";
-import { appendMasterySignal } from "../storage/masterySignals.js";
+import { addSignal } from "../storage/progressCache.js";
 
 function recordSignals(
   childId: string,
@@ -14,7 +14,7 @@ function recordSignals(
   correctCount: number,
 ): void {
   for (let i = 0; i < count; i++) {
-    appendMasterySignal(childId, {
+    addSignal(childId, {
       competencyId,
       grade,
       correct: i < correctCount,

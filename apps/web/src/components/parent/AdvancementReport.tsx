@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import { allCompetencies } from "../../domain/curriculum/curriculum.js";
 import { useChildGrade } from "../../hooks/useChildGrade.js";
 import { useMastery } from "../../hooks/useMastery.js";
-import { useMasterySignals } from "../../hooks/useMasterySignals.js";
+import { useMasterySignals, useProgressHydrated } from "../../hooks/useMasterySignals.js";
 import { useSubjectLoadState } from "../../hooks/useSubjectLoadState.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import { computeMathematicsAreaProgress } from "../../radar/mathematicsRadar.js";
@@ -39,6 +39,7 @@ export function AdvancementReport({ childId }: AdvancementReportProps) {
   const mastery = allMastery?.find((m) => m.competencyId === "math.addition.mental") ?? null;
   const { currentGrade, birthYear, setBirthYear } = useChildGrade(childId);
   const readMasterySignals = useMasterySignals();
+  const hydrated = useProgressHydrated(childId);
   // The curriculum arrays (allCompetencies / mathematicsAreas) are filled in place once the
   // mathematics subject finishes loading, so the memos below must re-run on that transition —
   // otherwise a page opened before it loads keeps an empty area list and draws no web.
@@ -49,7 +50,7 @@ export function AdvancementReport({ childId }: AdvancementReportProps) {
   // no target shape.
   const mathematicsAreaProgress = useMemo(
     () => computeMathematicsAreaProgress(allCompetencies, readMasterySignals(childId), currentGrade),
-    [childId, currentGrade, mathModule],
+    [childId, currentGrade, mathModule, readMasterySignals],
   );
 
   // 016-advancement-report-table: the skill table (unlike the mental-addition text, which stays
@@ -61,7 +62,7 @@ export function AdvancementReport({ childId }: AdvancementReportProps) {
   );
   const reportTree = useMemo(
     () => deriveReportTree(readMasterySignals(childId), allCompetencies, currentGrade, lang),
-    [childId, currentGrade, lang, allMastery, mathModule],
+    [childId, currentGrade, lang, allMastery, mathModule, readMasterySignals],
   );
   // One web per tracked subject (046 US2). Mathematics is the only tracked subject today; each
   // entry brings its own heading, so a further subject module just adds an entry here.
@@ -79,7 +80,7 @@ export function AdvancementReport({ childId }: AdvancementReportProps) {
         <p>{t("advancementReport.masteryPercent", { percent: Math.round(mastery.percentage) })}</p>
       )}
       <BirthYearInput currentGrade={currentGrade} birthYear={birthYear} onSave={setBirthYear} />
-      {!hasAnyProgress && <p>{t("advancementReport.noProgressYet")}</p>}
+      {hydrated && !hasAnyProgress && <p>{t("advancementReport.noProgressYet")}</p>}
       {subjectWebs.map(({ subjectId, web }) => (
         <section key={subjectId} className="subject-web" data-subject={subjectId}>
           {web}

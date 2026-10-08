@@ -127,6 +127,20 @@ describe("importChild", () => {
   });
 });
 
+describe("importChild storage failure", () => {
+  it("leaves no profile or progress behind and reports storage-failed", async () => {
+    const store = await import("@learncoreskills/progress-store");
+    const spy = vi.spyOn(store, "restoreProgress").mockRejectedValueOnce(new Error("idb down"));
+
+    const result = await importChild(jsonFile(validExportContent));
+
+    spy.mockRestore();
+    expect(result).toEqual({ status: "error", reason: "storage-failed" });
+    expect(listChildProfiles(window.localStorage)).toHaveLength(0);
+    expect(await store.getChildAnswers("child-1")).toEqual([]);
+  });
+});
+
 describe("importAsNewProfile", () => {
   it("creates a second profile with a fresh id, leaving the original untouched", async () => {
     await importChild(jsonFile(validExportContent));

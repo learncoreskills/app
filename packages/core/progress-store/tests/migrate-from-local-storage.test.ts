@@ -13,6 +13,7 @@ beforeEach(async () => {
   const db = await openDatabase();
   const tx = db.transaction(META_STORE, "readwrite");
   tx.objectStore(META_STORE).delete("localStorageMigration");
+  tx.objectStore(META_STORE).delete("signalsV2Migration");
   await new Promise<void>((resolve, reject) => {
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
@@ -23,6 +24,9 @@ function createInMemoryStore(): Storage {
   const map = new Map<string, string>();
   return {
     getItem: (key: string) => map.get(key) ?? null,
+    removeItem: (key: string) => {
+      map.delete(key);
+    },
     setItem: (key: string, value: string) => {
       map.set(key, value);
     },
@@ -79,6 +83,7 @@ describe("migrateFromLocalStorageIfNeeded", () => {
         submittedAnswer: 4,
         correct: true,
         timestamp: 1_790_208_000_000,
+        timeTakenMs: 1200,
       },
     ]);
 
@@ -169,7 +174,7 @@ describe("migrateFromLocalStorageIfNeeded", () => {
     expect(subjects).toEqual([]);
   });
 
-  it("skips a legacy signal recorded before correctAnswer/submittedAnswer existed", async () => {
+  it("stores a legacy signal recorded before correctAnswer/submittedAnswer existed with empty answers", async () => {
     const store = createInMemoryStore();
     const childId = "us3-migrate-incomplete";
     seedProfiles(store, [childId]);
@@ -187,7 +192,7 @@ describe("migrateFromLocalStorageIfNeeded", () => {
     await migrateFromLocalStorageIfNeeded(resolveSubjectId, store);
 
     const recent = await getRecentAnswers(childId, "number-sense");
-    expect(recent).toEqual([]);
+    expect(recent).toEqual([expect.objectContaining({ correctAnswer: "", submittedAnswer: "" })]);
   });
 
   it("migrates a legacy signal using the pre-rename tier field as grade", async () => {
@@ -213,6 +218,69 @@ describe("migrateFromLocalStorageIfNeeded", () => {
     expect(recent).toEqual([
       expect.objectContaining({ grade: 3, correctAnswer: 5, submittedAnswer: 6 }),
     ]);
+  });
+
+  it("removes the legacy key after commit, keeps it when a competency is unresolved, and reruns as a no-op", async () => {
+    const store = createInMemoryStore();
+    const childId = "us2-key-removal";
+    seedProfiles(store, [childId]);
+    const sig = (competencyId: string, questionId: string) => ({
+      competencyId,
+      grade: 1,
+      correct: true,
+      timeMs: 10,
+      timestamp: 1_790_208_000_000,
+      questionId,
+      correctAnswer: 1,
+      submittedAnswer: 1,
+    });
+    seedSignals(store, childId, [sig("addition", "q1"), sig("unknown", "q2")]);
+
+    await migrateFromLocalStorageIfNeeded(resolveSubjectId, store);
+    expect(store.getItem(childStorageKey(childId, "mastery-signals"))).not.toBeNull();
+
+    seedSignals(store, childId, [sig("addition", "q1")]);
+    await migrateFromLocalStorageIfNeeded(resolveSubjectId, store);
+    expect(store.getItem(childStorageKey(childId, "mastery-signals"))).toBeNull();
+    expect(await getRecentAnswers(childId, "number-sense")).toHaveLength(1);
+
+    await migrateFromLocalStorageIfNeeded(resolveSubjectId, store);
+    expect(await getRecentAnswers(childId, "number-sense")).toHaveLength(1);
+    expect((await getMonthlyScores(childId, "number-sense"))[0]).toMatchObject({ attemptsCount: 1 });
+  });
+
+  it("runs even when the earlier localStorageMigration marker already exists, and keeps 50 per bucket", async () => {
+    const db = await openDatabase();
+    const markerTx = db.transaction(META_STORE, "readwrite");
+    markerTx.objectStore(META_STORE).put({ id: "localStorageMigration", completedAt: 1 });
+    await new Promise<void>((resolve) => {
+      markerTx.oncomplete = () => resolve();
+    });
+
+    const store = createInMemoryStore();
+    const childId = "us2-old-marker";
+    seedProfiles(store, [childId]);
+    seedSignals(
+      store,
+      childId,
+      Array.from({ length: 60 }, (_, i) => ({
+        competencyId: "addition",
+        grade: 2,
+        correct: true,
+        timeMs: 10,
+        timestamp: 1_790_208_000_000 + i,
+        questionId: `q${i}`,
+        correctAnswer: 1,
+        submittedAnswer: 1,
+      })),
+    );
+
+    await migrateFromLocalStorageIfNeeded(resolveSubjectId, store);
+
+    const recent = await getRecentAnswers(childId, "number-sense");
+    expect(recent).toHaveLength(50);
+    expect(recent[0]?.questionId).toBe("q59");
+    expect(store.getItem(childStorageKey(childId, "mastery-signals"))).toBeNull();
   });
 });
 
@@ -251,5 +319,43 @@ describe("error paths", () => {
     ).rejects.toThrow("marker tx boom");
 
     transactionSpy.mockRestore();
+  });
+
+  it("keeps the legacy key when a child's stored signals are corrupt JSON", async () => {
+    const store = createInMemoryStore();
+    seedProfiles(store, ["corrupt-child"]);
+    store.setItem(childStorageKey("corrupt-child", "mastery-signals"), "{not json");
+
+    await migrateFromLocalStorageIfNeeded(resolveSubjectId, store);
+
+    expect(store.getItem(childStorageKey("corrupt-child", "mastery-signals"))).toBe("{not json");
+    expect(await getRecentAnswers("corrupt-child", "number-sense")).toEqual([]);
+  });
+
+  it("treats an empty stored signals value as no signals, and tolerates a store without removeItem", async () => {
+    const inner = createInMemoryStore();
+    const store = { getItem: inner.getItem.bind(inner), setItem: inner.setItem.bind(inner) } as Storage;
+    seedProfiles(store, ["empty-child", "timed-child"]);
+    store.setItem(childStorageKey("empty-child", "mastery-signals"), "");
+    seedSignals(store, "timed-child", [
+      {
+        competencyId: "addition",
+        grade: 2,
+        correct: true,
+        timestamp: 5,
+        questionId: "q1",
+        correctAnswer: 3,
+        submittedAnswer: 3,
+        timeMs: 1234,
+        activityKey: "count-1-5",
+      },
+    ]);
+
+    await migrateFromLocalStorageIfNeeded(resolveSubjectId, store);
+
+    expect(await getRecentAnswers("empty-child", "number-sense")).toEqual([]);
+    expect(await getRecentAnswers("timed-child", "number-sense")).toEqual([
+      expect.objectContaining({ timeTakenMs: 1234, activityKey: "count-1-5" }),
+    ]);
   });
 });

@@ -2,6 +2,7 @@ import { childStorageKey, createChildProfile } from "@learncoreskills/profiles";
 import { getRecentAnswers } from "@learncoreskills/progress-store";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { getSignals } from "./progressCache.js";
 import { runProgressMigration } from "./progressMigration.js";
 
 function jsonResponse(body: unknown): Response {
@@ -24,6 +25,7 @@ async function clearMigrationMarker(): Promise<void> {
   });
   const tx = db.transaction("meta", "readwrite");
   tx.objectStore("meta").delete("localStorageMigration");
+  tx.objectStore("meta").delete("signalsV2Migration");
   await new Promise<void>((resolve, reject) => {
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
@@ -105,5 +107,38 @@ describe("runProgressMigration", () => {
 
     const recent = await getRecentAnswers(child.id, "math");
     expect(recent).toEqual([]);
+  });
+});
+
+describe("legacy mastery-signals carry-over (063 US2)", () => {
+  it("shows a pre-update log (tier shape) unchanged after hydrate, removes the key, and is a no-op on rerun", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        jsonResponse({
+          subjects: [{ subjectId: "math", displayName: "Mathematics", competencyIds: ["math.addition.mental"] }],
+          generatedAt: "2026-09-25T00:00:00.000Z",
+        }),
+      ),
+    );
+    const child = createChildProfile(window.localStorage, "Alex");
+    const key = childStorageKey(child.id, "mastery-signals");
+    window.localStorage.setItem(
+      key,
+      JSON.stringify([
+        { competencyId: "math.addition.mental", tier: 2, correct: true, timeMs: 1000, timestamp: 1_790_208_000_000, questionId: "q1" },
+      ]),
+    );
+
+    await runProgressMigration();
+
+    expect(getSignals(child.id)).toEqual([
+      expect.objectContaining({ competencyId: "math.addition.mental", grade: 2, correct: true, timeMs: 1000, questionId: "q1" }),
+    ]);
+    expect(window.localStorage.getItem(key)).toBeNull();
+
+    await runProgressMigration();
+    expect(getSignals(child.id)).toHaveLength(1);
+    expect(await getRecentAnswers(child.id, "math")).toHaveLength(1);
   });
 });
