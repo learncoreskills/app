@@ -3,7 +3,7 @@ import { MemoryRouter, useNavigate } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { siteConfig } from "../config/siteConfig.js";
-import { resetConsentForTests } from "./consent.js";
+import { isConsentManagerLoaded, resetConsentForTests } from "./consent.js";
 import {
   gtmScriptSrc,
   isAnalyticsLoaded,
@@ -32,7 +32,7 @@ describe("isAnalyticsRoute", () => {
     ["/en/privacy", true],
     ["/en/blog", true],
     ["/en/blog/2026-10-20-place-value.en", true],
-    ["/en/", false],
+    ["/en/", true],
     ["/en/mathematics", false],
     ["/en/mathematics/g1", false],
     ["/en/mathematics/g1/activity", false],
@@ -82,10 +82,16 @@ describe("useAnalytics", () => {
     expect(gtmScripts()).toHaveLength(0);
   });
 
-  it("loads no GTM on a syllabus list or the child home", () => {
+  it("loads no GTM on a syllabus list", () => {
     mount("/en/mathematics/g1");
-    mount("/en/");
     expect(gtmScripts()).toHaveLength(0);
+  });
+
+  it("loads GTM and the consent message on the landing home, but not once a child is active", () => {
+    expect(isAnalyticsRoute("/en/", new Set(), true)).toBe(false);
+    mount("/en/");
+    expect(gtmScripts()).toHaveLength(1);
+    expect(isConsentManagerLoaded()).toBe(true);
   });
 
   it("loads GTM on a parent-facing route", () => {
@@ -108,7 +114,7 @@ describe("useAnalytics", () => {
   });
 
   it("does not reload when GTM never loaded", async () => {
-    const hardLoad = mount("/en/");
+    const hardLoad = mount("/en/mathematics/g1");
     go("/en/mathematics/g1/activity");
     await new Promise((resolve) => setTimeout(resolve, 20));
     expect(hardLoad).not.toHaveBeenCalled();

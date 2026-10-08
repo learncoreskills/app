@@ -18,7 +18,7 @@ describe("LegalPage", () => {
   it("renders the full English privacy text", () => {
     renderAt("/en/privacy");
     expect(screen.getByRole("heading", { level: 1, name: "Privacy policy" })).toBeInTheDocument();
-    expect(screen.getByText(/never loaded on the home page, the skill and activity lists or inside an activity/i)).toBeInTheDocument();
+    expect(screen.getByText(/never loaded once a child is selected, on the skill and activity lists or inside an activity/i)).toBeInTheDocument();
   });
 
   it("renders the French about page", () => {

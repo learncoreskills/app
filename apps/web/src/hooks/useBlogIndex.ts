@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { blogPosts, ensureBlogPostsLoaded } from "../content/index.js";
+import { blogPosts, ensureBlogPostsLoaded } from "../content/blogStore.js";
 import type { BlogIndexState } from "../content/loadBlog.js";
 
 /**

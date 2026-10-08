@@ -55,7 +55,7 @@ describe("shouldHardLoad", () => {
     expect(shouldHardLoad("article", "parent", false)).toBe(false);
     expect(shouldHardLoad("syllabusList", "activity", true)).toBe(false);
     expect(shouldHardLoad("article", "syllabusList", true)).toBe(false);
-    expect(shouldHardLoad("home", "parent", true)).toBe(false);
+    expect(shouldHardLoad("home", "parent", true)).toBe(true);
   });
 });
 

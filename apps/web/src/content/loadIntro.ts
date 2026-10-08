@@ -1,6 +1,6 @@
 import type { Language } from "@learncoreskills/preferences";
 
-export type IntroKind = "syllabus" | "activities";
+export type IntroKind = "syllabus" | "activities" | "home";
 
 const modules = import.meta.glob("./intro/*/*.md", {
   query: "?raw",

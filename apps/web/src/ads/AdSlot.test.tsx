@@ -88,7 +88,7 @@ describe("AdSlot", () => {
     expect(document.querySelectorAll('script[src*="fundingchoicesmessages"]')).toHaveLength(1);
   });
 
-  it.each(["home", "activity", "parent", "docs", "legal", "news", "notFound", "redirect", "loading"] as const)(
+  it.each(["activity", "parent", "docs", "legal", "news", "notFound", "redirect", "loading"] as const)(
     "an ineligible %s screen renders no wrapper and injects no script",
     (kind) => {
       const { container } = renderSlot({ kind });

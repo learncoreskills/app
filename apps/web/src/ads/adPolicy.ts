@@ -21,10 +21,11 @@ export type AdRouteKind =
 
 export type AdMode = "article" | "list" | "none";
 
-/** Only parent-facing articles and the syllabus/activity lists may show an ad; every other kind
- *  never does (activities, parent area, home, docs, legal pages, news, error/redirect/loading). */
+/** Only parent-facing articles, the syllabus/activity lists and the landing home (shown while no
+ *  child is selected; HomePage renders no slot once one is) may show an ad; every other kind never
+ *  does (activities, parent area, docs, legal pages, news, error/redirect/loading). */
 export const AD_POLICY: Record<AdRouteKind, AdMode> = {
-  home: "none",
+  home: "article",
   activity: "none",
   parent: "none",
   docs: "none",

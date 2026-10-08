@@ -21,6 +21,7 @@ import {
 import { blogPosts } from "../src/content/index.js";
 import { fetchBlogBodiesForPrerender } from "../src/content/loadBlog.js";
 import type { LegalPageId } from "../src/content/loadLegal.js";
+import { subjectLabelFor } from "../src/domain/curriculum/subjectSyllabus.js";
 import { pageMetadataFor } from "../src/seo/pageMetadata.js";
 import { allRoutes } from "../src/seo/routes.js";
 import { buildRobotsTxt } from "../src/seo/robots.js";
@@ -175,10 +176,11 @@ export function redirectHtmlFor(targetUrl: string): string {
 `;
 }
 
-/** Crawler-readable copy of the home page (SEO/GEO audit: LLM and search crawlers that don't run
- *  JS otherwise see an empty `<div id="root">`). Lives in `<noscript>` so real visitors never see
- *  a flash of unstyled content before React renders. */
-function homeNoscriptFor(lang: "en" | "fr", description: string): string {
+/** Static copy of the home page, written as ordinary HTML inside `<div id="root">` (SEO/GEO audit:
+ *  crawlers that skip `<noscript>` or don't run JS otherwise count zero words and zero links). React
+ *  replaces it on mount. The footer is appended separately by the caller (`footerHtml`).
+ *  `subjects` are the subject pages to link to, as [path, label]. */
+function homeStaticFor(lang: "en" | "fr", description: string, subjects: [string, string][]): string {
   const copy =
     lang === "fr"
       ? {
@@ -194,10 +196,7 @@ function homeNoscriptFor(lang: "en" | "fr", description: string): string {
           parent: "Espace parent",
           docs: "Documentation",
           blog: "Blogue",
-          privacy: "Confidentialité",
-          about: "À propos",
-          contact: "Contact",
-          terms: "Conditions d'utilisation",
+          h2Subjects: "Matières",
           h2Who: "À qui s'adresse le site",
           who2: "Les enfants du préscolaire à la 5e année s'exercent seuls ou auprès d'un parent. Les parents et les enseignants utilisent l'espace parent pour ajouter des enfants, choisir un niveau et voir quelles compétences sont acquises. Le site est offert en français et en anglais, et fonctionne sur téléphone, tablette et ordinateur sans rien installer.",
           h2Faq: "Questions fréquentes",
@@ -255,6 +254,7 @@ function homeNoscriptFor(lang: "en" | "fr", description: string): string {
           about: "About",
           contact: "Contact",
           terms: "Terms of use",
+          h2Subjects: "Subjects",
           h2Who: "Who it is for",
           who2: "Children from pre-kindergarten to grade 5 practise on their own or beside a parent. Parents and teachers use the parent area to add children, choose a grade and see which skills are secure. The site is available in English and French, and works on phones, tablets and computers without installing anything.",
           h2Faq: "Common questions",
@@ -295,8 +295,10 @@ function homeNoscriptFor(lang: "en" | "fr", description: string): string {
           whoText:
             "learnCoreSkills is an independent, free educational project. Activities are short, marked instantly and tracked for each child; practice data stays on the family's device. Children's screens never show advertising.",
         };
-  return `<noscript>
-      <header>
+  const subjectLinks = subjects
+    .map(([path, label]) => `<li><a href="${escapeHtml(path)}">${escapeHtml(label)}</a></li>`)
+    .join("\n            ");
+  return `<header>
         <nav aria-label="${escapeHtml(copy.links)}">
           <a href="/${lang}/mathematics">${escapeHtml(copy.maths)}</a> ·
           <a href="/${lang}/parent">${escapeHtml(copy.parent)}</a> ·
@@ -311,6 +313,10 @@ function homeNoscriptFor(lang: "en" | "fr", description: string): string {
           <p>${escapeHtml(description)}</p>
           <h2>${escapeHtml(copy.h2Learn)}</h2>
           <p>${escapeHtml(copy.learn)}</p>
+          <h2>${escapeHtml(copy.h2Subjects)}</h2>
+          <ul>
+            ${subjectLinks}
+          </ul>
           <h2>${escapeHtml(copy.h2How)}</h2>
           <p>${escapeHtml(copy.how)}</p>
           <h2>${escapeHtml(copy.h2Why)}</h2>
@@ -328,16 +334,14 @@ function homeNoscriptFor(lang: "en" | "fr", description: string): string {
           <h2>${escapeHtml(copy.who)}</h2>
           <p>${escapeHtml(copy.whoText)}</p>
         </article>
-      </main>
-      <footer>
-        <nav aria-label="Site">
-          <a href="/${lang}/privacy">${escapeHtml(copy.privacy)}</a> ·
-          <a href="/${lang}/about">${escapeHtml(copy.about)}</a> ·
-          <a href="/${lang}/contact">${escapeHtml(copy.contact)}</a> ·
-          <a href="/${lang}/terms">${escapeHtml(copy.terms)}</a>
-        </nav>
-      </footer>
-    </noscript>`;
+      </main>`;
+}
+
+/** Subject pages for the home page's link list, in route order. */
+function subjectLinksFor(routes: readonly RouteDescriptor[], lang: "en" | "fr"): [string, string][] {
+  return routes
+    .filter((r) => r.kind === "subject" && r.lang === lang)
+    .map((r): [string, string] => [`/${lang}${r.path}`, subjectLabelFor(r.sourceId ?? r.path.slice(1), lang)]);
 }
 
 /** Inserts `content` just inside the shell's empty `<div id="root"></div>`. */
@@ -415,7 +419,7 @@ export async function runPrerender(distDir: string): Promise<void> {
     let html = pageHtmlFor(shellHtml, metadata);
     const bodyHtml =
       route.kind === "home"
-        ? homeNoscriptFor(route.lang, metadata.description)
+        ? homeStaticFor(route.lang, metadata.description, subjectLinksFor(canonicalRoutes, route.lang))
         : route.kind === "legal"
           ? legalBodyHtml(route.sourceId as LegalPageId, route.lang)
           : route.kind === "blogPost"
@@ -437,7 +441,7 @@ export async function runPrerender(distDir: string): Promise<void> {
     const rootMetadata = pageMetadataFor(homeEn);
     const rootHtml = withRootContent(
       pageHtmlFor(shellHtml, rootMetadata),
-      homeNoscriptFor("en", rootMetadata.description),
+      `${homeStaticFor("en", rootMetadata.description, subjectLinksFor(canonicalRoutes, "en"))}${footerHtml("en")}`,
     ).replace(
       "  </head>",
       `    <link rel="alternate" hreflang="x-default" href="${escapeHtml(rootMetadata.canonicalUrl)}" />\n  </head>`,

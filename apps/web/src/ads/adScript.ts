@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
-import { blogPosts } from "../content/index.js";
+import { blogPosts } from "../content/blogStore.js";
 import { siteConfig, type SiteConfig } from "../config/siteConfig.js";
 import { AD_POLICY, adRouteKindForPath, type AdRouteKind } from "./adPolicy.js";
 

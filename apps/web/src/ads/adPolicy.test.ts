@@ -29,12 +29,12 @@ describe("adSlotMode matrix (route kind x text length x ads on/off)", () => {
     expect(adSlotMode(kind, 5000, DISABLED)).toBe("none");
   });
 
-  it("allows an ad on exactly two kinds", () => {
-    expect(KINDS.filter((k) => AD_POLICY[k] !== "none").sort()).toEqual(["article", "syllabusList"]);
+  it("allows an ad on exactly three kinds", () => {
+    expect(KINDS.filter((k) => AD_POLICY[k] !== "none").sort()).toEqual(["article", "home", "syllabusList"]);
   });
 
-  it("never allows an ad inside an activity, the parent area, home, docs, legal pages, news or error screens", () => {
-    for (const kind of ["activity", "parent", "home", "docs", "legal", "news", "notFound", "redirect", "loading"] as const) {
+  it("never allows an ad inside an activity, the parent area, docs, legal pages, news or error screens", () => {
+    for (const kind of ["activity", "parent", "docs", "legal", "news", "notFound", "redirect", "loading"] as const) {
       expect(adSlotMode(kind, 5000, ENABLED)).toBe("none");
     }
   });

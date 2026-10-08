@@ -11,6 +11,7 @@ import { useAdNavigationGuard } from "./ads/adScript.js";
 import { HouseBanner } from "./ads/HouseBanner.js";
 import { LegalPage } from "./components/LegalPage.js";
 import { SiteFooter } from "./components/SiteFooter.js";
+import { HomeAdSection } from "./components/HomeAdSection.js";
 import { HomeIntro } from "./components/HomeIntro.js";
 import { NotFoundPage } from "./components/NotFoundPage.js";
 import { AppNav } from "./components/nav/AppNav.js";
@@ -90,6 +91,7 @@ function HomePage() {
     <main className="app-shell">
       {showLanguageCard && <SwitchLanguageCard setLanguage={setLanguage} />}
       {activeChildId === null && <HomeIntro />}
+      {activeChildId === null && <HomeAdSection />}
       {showKidCard && (
         <SwitchKidCard
           profiles={children}
@@ -251,7 +253,8 @@ function AppShell() {
 function RouteMetadata() {
   useRouteMetadata();
   useAdNavigationGuard();
-  useAnalytics();
+  const { activeChildId } = useProfiles();
+  useAnalytics(undefined, undefined, activeChildId !== null);
   return null;
 }
 
