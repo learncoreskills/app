@@ -233,7 +233,7 @@ describe("SubjectPracticePage", () => {
       await user.click(screen.getByRole("button", { name: /Next grade/ }));
       await openTopic(user, OPERATIONS);
       await user.click(screen.getByRole("button", { name: "Activity" }));
-      expect(screen.getByText(/Mathematics · Grade 1/)).toBeInTheDocument();
+      expect(screen.getByText("Mathematics")).toBeInTheDocument();
 
       await user.click(screen.getByRole("button", { name: "Syllabus" }));
       expect(screen.getByText(descriptionOf(G1_OP), DESCRIPTION)).toBeInTheDocument();
@@ -290,7 +290,7 @@ describe("SubjectPracticePage", () => {
 
       // "Refresh": a new mount at the URL the user was on shows the same grade, topic and tab.
       renderWithLocation("/en/mathematics/g1/op/activities");
-      expect(await screen.findByText(/Mathematics · Grade 1/)).toBeInTheDocument();
+      expect(await screen.findByText("Mathematics")).toBeInTheDocument();
       expect(screen.getByRole("heading", { name: OPERATIONS })).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Activity" })).toHaveClass("active");
     });

@@ -611,21 +611,16 @@ export function SubjectPracticePage() {
           </div>
         )}
 
-        {isMath && screen.name === "tabs" && topicId !== undefined && (
-          <div className="card topic-hero">
-            <TopicIllustration topicId={topicId} />
-            <span className="topic-hero-subject">{subjectLabelFor(subjectId ?? "", lang)} · {gradeLabel}</span>
-            <h1 className="topic-hero-title" tabIndex={-1}>{mathTopicLabel(topicId, lang)}</h1>
-            <p className="topic-hero-description">{mathTopicDescription(topicId, lang)}</p>
-            <ProgressStats counts={summarizeRows(rows)} />
-          </div>
-        )}
-
         {isMath && screen.name === "tabs" && topicId !== undefined && contextPosition !== undefined && (
           <ContextBar
             position={contextPosition}
             pageKey={`${screen.grade}|${topicId}|${screen.skill ?? ""}|${screen.tab}`}
-            title={`${mathTopicLabel(topicId, lang)} · ${gradeLabel}`}
+            topicId={topicId}
+            subjectLabel={subjectLabelFor(subjectId ?? "", lang)}
+            gradeLabel={gradeLabel}
+            topicTitle={mathTopicLabel(topicId, lang)}
+            description={mathTopicDescription(topicId, lang)}
+            progress={<ProgressStats counts={summarizeRows(rows)} />}
           />
         )}
 

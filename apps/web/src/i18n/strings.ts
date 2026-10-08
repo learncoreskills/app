@@ -249,6 +249,8 @@ export type PlainStringKey =
   | "nav.levelSwitcher.noTopicEasier"
   | "nav.levelSwitcher.noTopicHarder"
   | "nav.topicSwitcher.label"
+  | "nav.topicSwitcher.previous"
+  | "nav.topicSwitcher.next"
   | "endScreen.nextActivity"
   | "endScreen.nextSkill"
   | "endScreen.harderLevel"
@@ -625,6 +627,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "nav.levelSwitcher.noTopicEasier": "This topic isn't practised at the easier level.",
     "nav.levelSwitcher.noTopicHarder": "This topic isn't practised at the harder level.",
     "nav.topicSwitcher.label": "Topics",
+    "nav.topicSwitcher.previous": "Previous topic",
+    "nav.topicSwitcher.next": "Next topic",
     "endScreen.nextActivity": "Next activity",
     "endScreen.nextSkill": "Next skill",
     "endScreen.harderLevel": "Harder level",
@@ -1067,6 +1071,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "nav.levelSwitcher.noTopicEasier": "Ce thème n'est pas travaillé au niveau plus facile.",
     "nav.levelSwitcher.noTopicHarder": "Ce thème n'est pas travaillé au niveau plus difficile.",
     "nav.topicSwitcher.label": "Thèmes",
+    "nav.topicSwitcher.previous": "Thème précédent",
+    "nav.topicSwitcher.next": "Thème suivant",
     "endScreen.nextActivity": "Activité suivante",
     "endScreen.nextSkill": "Compétence suivante",
     "endScreen.harderLevel": "Niveau plus difficile",

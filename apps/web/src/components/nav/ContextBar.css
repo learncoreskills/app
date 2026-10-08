@@ -1,18 +1,116 @@
 /* 060 US3: level + topic switchers. Targets >= 44px, gaps >= 8px; French notes wrap. */
 .context-bar {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.75rem 1.5rem;
+  gap: 0.6rem;
+  text-align: center;
+  background: linear-gradient(135deg, var(--context-bar-from), var(--context-bar-to));
+  border-color: var(--context-bar-border);
+  overflow: hidden;
 }
 
-.context-bar-levels {
+/* One soft tint per level, so the card reads as belonging to its grade. Colors come from the App.css palette. */
+.context-bar {
+  --context-bar-from: #fdfcff;
+  --context-bar-to: #f1ecff;
+  --context-bar-border: #e4dcff;
+}
+
+.context-bar-k {
+  --context-bar-from: #fff7fa;
+  --context-bar-to: #ffe3ee;
+  --context-bar-border: #ffc9dc;
+}
+
+.context-bar-g1 {
+  --context-bar-from: #fffdf2;
+  --context-bar-to: #fff3c4;
+  --context-bar-border: #ffe38a;
+}
+
+.context-bar-g2 {
+  --context-bar-from: #f6fdf9;
+  --context-bar-to: #d9f6e4;
+  --context-bar-border: #a8e6c1;
+}
+
+.context-bar-g3 {
+  --context-bar-from: #f5faff;
+  --context-bar-to: #d6ecff;
+  --context-bar-border: #a9d4f7;
+}
+
+.context-bar-g4 {
+  --context-bar-from: #f3fdfb;
+  --context-bar-to: #cdf5ee;
+  --context-bar-border: #94e3d6;
+}
+
+.context-bar-g5 {
+  --context-bar-from: #fff9f4;
+  --context-bar-to: #ffe3cf;
+  --context-bar-border: #ffc09a;
+}
+
+/* Full-bleed banner across the top of the card. */
+.context-bar-banner {
+  display: block;
+  height: 80px;
+  margin: -1.5rem -1.5rem 0;
+  width: calc(100% + 3rem);
+}
+
+.context-bar-banner svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.context-bar-subject {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.context-bar-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+}
+
+.context-bar-title {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  line-height: 1.1;
+  color: var(--color-purple-dark);
+}
+
+.context-bar-description {
+  margin: 0;
+  color: var(--color-ink-soft);
+}
+
+.context-bar .progress-stats {
+  max-width: 420px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.context-bar .progress-stats-chips {
+  justify-content: center;
+}
+
+.context-bar .syllabus-progress {
+  width: 100%;
 }
 
 .context-bar-arrow {
@@ -42,37 +140,14 @@
   font-size: 1.3rem;
 }
 
+/* The reason a level arrow is disabled is kept for screen readers only; the grayed arrow says it visually. */
 .context-bar-note {
-  flex-basis: 100%;
-  text-align: center;
-  font-size: 0.85rem;
-  color: var(--color-ink-soft);
-}
-
-.context-bar-topics {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.context-bar-topic {
-  display: block;
-  width: 56px;
-  height: 56px;
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  border-radius: 12px;
-  border: 3px solid transparent;
-}
-
-.context-bar-topic svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.context-bar-topic-current {
-  border-color: var(--color-purple-dark, #4b2fa0);
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* Visually hidden, still announced. */
@@ -86,8 +161,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .context-bar-arrow,
-  .context-bar-topic {
+  .context-bar-arrow {
     transition: none;
     animation: none;
   }
