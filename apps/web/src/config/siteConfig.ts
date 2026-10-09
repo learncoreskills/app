@@ -25,8 +25,8 @@ export const CONTACT_EMAIL_PLACEHOLDER = "__CONTACT_EMAIL__";
 export const siteConfig: SiteConfig = {
   adsEnabled: true,
   publisherName: "learnCoreSkills",
-  region: "Canada", // SAMPLE — replace with the real region
-  contactEmail: "mail@learncoreskills.com", // SAMPLE — replace with the real contact address
+  region: "Europe",
+  contactEmail: "mail@learncoreskills.com",
   donationUrl: "",
   adClient: "ca-pub-2503112416832365",
   adSlot: "9683901947",
