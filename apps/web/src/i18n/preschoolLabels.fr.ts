@@ -103,6 +103,14 @@ const unprefixedNames: Record<string, string> = {
   "same-in-a-circle": "Pareil en cercle",
   "bundle-the-sticks": "Fais des fagots de dix",
   "ten-frame-trade-up": "Échange le cadre de dix",
+  "tens-hundred-square-jump": "Saute de dix en dix",
+  "ten-rod-shop": "La boutique des barres de dix",
+  "build-it-with-blocks": "Construis avec des blocs",
+  "teen-towers": "Les tours des nombres en -ze",
+  "read-the-blocks": "Lis les blocs",
+  "place-value-mat-flip": "Retourne les cartes",
+  "digit-value-detective": "Le détective des chiffres",
+  "swap-the-digits": "Échange les chiffres",
 };
 
 export const preschoolLabelsFr: Record<string, string> = {

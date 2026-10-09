@@ -104,6 +104,48 @@ export type PlainStringKey =
   | "pv1.feedback.groupByTen"
   | "pv1.feedback.leftover"
   | "pv1.feedback.tensNotOnes"
+  | "pv2.feedback.tensCount"
+  | "pv2.feedback.wholeNumber"
+  | "pv2.feedback.countHops"
+  | "pv2.feedback.notWholeTen"
+  | "pv3.feedback.swapped"
+  | "pv3.feedback.tensOnly"
+  | "pv3.feedback.onesOnly"
+  | "pv3.feedback.countAll"
+  | "pv3.feedback.oneTen"
+  | "pv6.feedback.digitValue"
+  | "pv6.feedback.onesValue"
+  | "pv6.feedback.orderMatters"
+  | "pv6.feedback.tensFirst"
+  | "g2pv1.feedback.countAll"
+  | "g2pv1.feedback.swapped"
+  | "g2pv1.feedback.missingPlace"
+  | "g2pv1.feedback.tenTens"
+  | "g2pv1.feedback.hundredsOnly"
+  | "g2pv2.feedback.digitItself"
+  | "g2pv2.feedback.wrongPlace"
+  | "g2pv2.feedback.otherDigit"
+  | "g2pv2.feedback.compare"
+  | "g2pv2.feedback.order"
+  | "g2pv3.feedback.dropZero"
+  | "g2pv3.feedback.movedZero"
+  | "g2pv3.feedback.zeroWorth"
+  | "g2pv3.feedback.compare"
+  | "g2pv4.feedback.noTrade"
+  | "g2pv4.feedback.tradedOnly"
+  | "g2pv4.feedback.swappedParts"
+  | "g2pv4.feedback.wholeNumber"
+  | "g2pv4.feedback.waysCount"
+  | "g2pv6.feedback.wrongAmount"
+  | "g2pv6.feedback.wrongDirection"
+  | "g2pv6.feedback.noBridge"
+  | "g2pv6.feedback.hundredsMoved"
+  | "g2pv6.feedback.chainMiss"
+  | "g2pv7.feedback.tensMoved"
+  | "g2pv7.feedback.onesMoved"
+  | "g2pv7.feedback.wrongDirection"
+  | "g2pv7.feedback.lostDigit"
+  | "g2pv7.feedback.chainMiss"
   | "sameOrNot.feedback.leftover"
   | "sameOrNot.feedback.spread"
   | "sameOrNot.feedback.kindDoesNotMatter"
@@ -496,6 +538,48 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "pv1.feedback.groupByTen": "Make groups of 10: every group of 10 is 1 ten.",
     "pv1.feedback.leftover": "That is how many stay loose. Count the full groups of ten.",
     "pv1.feedback.tensNotOnes": "That is the number of tens. Look for the ones that stay loose.",
+    "pv2.feedback.tensCount": "That counts the tens. A whole ten like 30 is 3 tens and 0 ones.",
+    "pv2.feedback.wholeNumber": "That is the whole number. Count how many tens are in it: 60 is 6 tens.",
+    "pv2.feedback.countHops": "Count each hop of ten: one hop is 10, two hops are 20.",
+    "pv2.feedback.notWholeTen": "A whole ten has 0 ones: 10, 20, 30, 40 ...",
+    "pv3.feedback.swapped": "Careful with the order: the tens digit comes first, then the ones digit.",
+    "pv3.feedback.tensOnly": "That is only the tens. Add the loose cubes too.",
+    "pv3.feedback.onesOnly": "That is only the ones. Look at the ten-rods too.",
+    "pv3.feedback.countAll": "That counts every block as 1. A ten-rod is worth 10, a cube is worth 1.",
+    "pv3.feedback.oneTen": "A number from 11 to 19 has 1 ten. Now count the loose cubes.",
+    "pv6.feedback.digitValue": "A digit's place matters. In 47 the 4 is in the tens place, so it is worth 40.",
+    "pv6.feedback.onesValue": "A digit in the ones place is worth just that many ones. In 47 the 7 is worth 7.",
+    "pv6.feedback.orderMatters": "The order matters: 47 and 74 are different numbers.",
+    "pv6.feedback.tensFirst": "Look at the tens first. More tens means a bigger number.",
+    "g2pv1.feedback.countAll": "That counts every block as 1. A hundred-flat is worth 100, a ten-rod 10 and a cube 1.",
+    "g2pv1.feedback.swapped": "Careful with the order: hundreds first, then tens, then ones.",
+    "g2pv1.feedback.missingPlace": "A place is missing. Check the hundreds, the tens and the ones.",
+    "g2pv1.feedback.tenTens": "Ten tens make one hundred. Trade them, then count again.",
+    "g2pv1.feedback.hundredsOnly": "That is only the hundreds. Look at the other blocks too.",
+    "g2pv2.feedback.digitItself": "That is the digit itself. What it is worth depends on its place.",
+    "g2pv2.feedback.wrongPlace": "Check the place of that digit: hundreds, tens or ones?",
+    "g2pv2.feedback.otherDigit": "That is the value of a different digit. Find the digit that is asked.",
+    "g2pv2.feedback.compare": "Find the value of each digit first, then compare them.",
+    "g2pv2.feedback.order": "The digit that is worth the most goes in the hundreds place.",
+    "g2pv3.feedback.dropZero": "A zero is missing. The empty place needs a 0 to hold it: 305, not 35.",
+    "g2pv3.feedback.movedZero": "The zero is in the wrong place. Check which place is empty.",
+    "g2pv3.feedback.zeroWorth": "A zero is worth nothing, but it still holds its place. Look at where it sits.",
+    "g2pv3.feedback.compare": "Compare the hundreds first, then the tens: the zero place is worth less.",
+    "g2pv4.feedback.noTrade": "You traded a ten, so the ones grow. Add the 10 ones you got from the ten.",
+    "g2pv4.feedback.tradedOnly": "Those are only the new ones. Count the ones that were already there too.",
+    "g2pv4.feedback.swappedParts": "That is the other part. Check whether the blank is tens or ones.",
+    "g2pv4.feedback.wholeNumber": "That is the whole number. The blank is only one part of it.",
+    "g2pv4.feedback.waysCount": "Count every choice, from 0 tens up to all the tens.",
+    "g2pv6.feedback.wrongAmount": "That moves by 1. Ten more or ten less changes the tens digit.",
+    "g2pv6.feedback.wrongDirection": "Check the direction. More goes up, less goes down.",
+    "g2pv6.feedback.noBridge": "The tens ran out. Going past 9 tens (or below 0) changes the hundreds digit too.",
+    "g2pv6.feedback.hundredsMoved": "That is 100 away. Ten is much smaller: only one tens step.",
+    "g2pv6.feedback.chainMiss": "Do every step in order, including the ones that go the other way.",
+    "g2pv7.feedback.tensMoved": "That changes the tens by one. Adding or taking 100 changes the hundreds digit.",
+    "g2pv7.feedback.onesMoved": "That moves by 1. A hundred is a whole hundreds step.",
+    "g2pv7.feedback.wrongDirection": "Check the direction. More goes up, less goes down.",
+    "g2pv7.feedback.lostDigit": "The tens and the ones stay put. Only the hundreds digit changes, so keep the other digits.",
+    "g2pv7.feedback.chainMiss": "Do every step in order, including the ones that go the other way.",
     "sameOrNot.feedback.leftover": "Match them up. One is left over!",
     "sameOrNot.feedback.spread": "Spread out or squeezed in, it is the same number.",
     "sameOrNot.feedback.kindDoesNotMatter": "The pictures can differ. Only the number counts.",
@@ -955,6 +1039,48 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "pv1.feedback.groupByTen": "Fais des groupes de 10 : chaque groupe de 10 fait 1 dizaine.",
     "pv1.feedback.leftover": "Ça, ce sont ceux qui restent seuls. Compte les groupes de dix complets.",
     "pv1.feedback.tensNotOnes": "Ça, c'est le nombre de dizaines. Cherche les unités qui restent seules.",
+    "pv2.feedback.tensCount": "Ça, ce sont les dizaines. Une dizaine entière comme 30, c'est 3 dizaines et 0 unité.",
+    "pv2.feedback.wholeNumber": "Ça, c'est le nombre entier. Compte combien de dizaines il y a dedans : 60, c'est 6 dizaines.",
+    "pv2.feedback.countHops": "Compte chaque saut de dix : un saut fait 10, deux sauts font 20.",
+    "pv2.feedback.notWholeTen": "Une dizaine entière a 0 unité : 10, 20, 30, 40 ...",
+    "pv3.feedback.swapped": "Attention à l'ordre : le chiffre des dizaines vient en premier, puis celui des unités.",
+    "pv3.feedback.tensOnly": "Ça, ce sont seulement les dizaines. Ajoute aussi les cubes seuls.",
+    "pv3.feedback.onesOnly": "Ça, ce sont seulement les unités. Regarde aussi les barres de dix.",
+    "pv3.feedback.countAll": "Là, chaque bloc compte pour 1. Une barre de dix vaut 10, un cube vaut 1.",
+    "pv3.feedback.oneTen": "Un nombre de 11 à 19 a 1 dizaine. Maintenant compte les cubes seuls.",
+    "pv6.feedback.digitValue": "La place du chiffre compte. Dans 47, le 4 est à la place des dizaines : il vaut 40.",
+    "pv6.feedback.onesValue": "Un chiffre à la place des unités vaut seulement ce nombre d'unités. Dans 47, le 7 vaut 7.",
+    "pv6.feedback.orderMatters": "L'ordre compte : 47 et 74 sont des nombres différents.",
+    "pv6.feedback.tensFirst": "Regarde d'abord les dizaines. Plus de dizaines, c'est un plus grand nombre.",
+    "g2pv1.feedback.countAll": "Là, chaque bloc compte pour 1. Une plaque de cent vaut 100, une barre de dix vaut 10 et un cube vaut 1.",
+    "g2pv1.feedback.swapped": "Attention à l'ordre : les centaines d'abord, puis les dizaines, puis les unités.",
+    "g2pv1.feedback.missingPlace": "Il manque une place. Regarde les centaines, les dizaines et les unités.",
+    "g2pv1.feedback.tenTens": "Dix dizaines font une centaine. Échange-les, puis recompte.",
+    "g2pv1.feedback.hundredsOnly": "Ça, ce sont seulement les centaines. Regarde aussi les autres blocs.",
+    "g2pv2.feedback.digitItself": "Ça, c'est le chiffre lui-même. Sa valeur dépend de sa place.",
+    "g2pv2.feedback.wrongPlace": "Vérifie la place de ce chiffre : centaines, dizaines ou unités ?",
+    "g2pv2.feedback.otherDigit": "Ça, c'est la valeur d'un autre chiffre. Trouve le chiffre demandé.",
+    "g2pv2.feedback.compare": "Trouve d'abord la valeur de chaque chiffre, puis compare.",
+    "g2pv2.feedback.order": "Le chiffre qui vaut le plus se place aux centaines.",
+    "g2pv3.feedback.dropZero": "Il manque un zéro. La place vide a besoin d'un 0 : 305, pas 35.",
+    "g2pv3.feedback.movedZero": "Le zéro n'est pas à la bonne place. Regarde quelle place est vide.",
+    "g2pv3.feedback.zeroWorth": "Un zéro ne vaut rien, mais il garde sa place. Regarde où il se trouve.",
+    "g2pv3.feedback.compare": "Compare d'abord les centaines, puis les dizaines : la place du zéro vaut moins.",
+    "g2pv4.feedback.noTrade": "Tu as échangé une dizaine, donc les unités augmentent. Ajoute les 10 unités de la dizaine.",
+    "g2pv4.feedback.tradedOnly": "Ce sont seulement les nouvelles unités. Compte aussi celles qui étaient déjà là.",
+    "g2pv4.feedback.swappedParts": "C'est l'autre partie. Vérifie si le trou est pour les dizaines ou les unités.",
+    "g2pv4.feedback.wholeNumber": "C'est le nombre entier. Le trou n'est qu'une partie du nombre.",
+    "g2pv4.feedback.waysCount": "Compte tous les choix, de 0 dizaine jusqu'à toutes les dizaines.",
+    "g2pv6.feedback.wrongAmount": "Cela avance de 1. Dix de plus ou de moins change le chiffre des dizaines.",
+    "g2pv6.feedback.wrongDirection": "Vérifie le sens. Plus, on monte ; moins, on descend.",
+    "g2pv6.feedback.noBridge": "Les dizaines sont épuisées. Passer 9 dizaines (ou descendre sous 0) change aussi les centaines.",
+    "g2pv6.feedback.hundredsMoved": "C'est 100 de différence. Dix est bien plus petit : un seul pas de dizaine.",
+    "g2pv6.feedback.chainMiss": "Fais chaque étape dans l'ordre, même celles qui vont dans l'autre sens.",
+    "g2pv7.feedback.tensMoved": "Cela change les dizaines d'un. Ajouter ou retirer 100 change le chiffre des centaines.",
+    "g2pv7.feedback.onesMoved": "Cela avance de 1. Cent, c'est un pas entier de centaines.",
+    "g2pv7.feedback.wrongDirection": "Vérifie le sens. Plus, on monte ; moins, on descend.",
+    "g2pv7.feedback.lostDigit": "Les dizaines et les unités ne bougent pas. Seul le chiffre des centaines change : garde les autres chiffres.",
+    "g2pv7.feedback.chainMiss": "Fais chaque étape dans l'ordre, même celles qui vont dans l'autre sens.",
     "sameOrNot.feedback.leftover": "Associe-les un par un. Il en reste un !",
     "sameOrNot.feedback.spread": "Écartés ou serrés, c’est le même nombre.",
     "sameOrNot.feedback.kindDoesNotMatter": "Les images peuvent changer. Seul le nombre compte.",

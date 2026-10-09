@@ -389,6 +389,38 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
     en: "A full ten-frame trades for a ten-rod. Say how many ten-rods, or how many loose ones are left.",
     fr: "Un cadre de dix plein s'échange contre une barre de dix. Dis combien de barres, ou combien d'unités restent seules.",
   },
+  "tens-hundred-square-jump": {
+    en: "Hop by tens along the line. Say where you land after some hops, or how many hops reach a whole ten.",
+    fr: "Saute de dix en dix le long de la ligne. Dis sur quel nombre tu atterris, ou combien de sauts mènent à une dizaine entière.",
+  },
+  "build-it-with-blocks": {
+    en: "Build a number from ten-rods and loose cubes. Say which number the blocks make, or how many rods and cubes to use.",
+    fr: "Construis un nombre avec des barres de dix et des cubes seuls. Dis quel nombre font les blocs, ou combien de barres et de cubes utiliser.",
+  },
+  "teen-towers": {
+    en: "Stack a ten-rod and add loose cubes. The tower says its number, from 11 to 19.",
+    fr: "Empile une barre de dix et ajoute des cubes seuls. La tour annonce son nombre, de 11 à 19.",
+  },
+  "read-the-blocks": {
+    en: "Look at the ten-rods and the loose cubes. Say the number the blocks show.",
+    fr: "Regarde les barres de dix et les cubes seuls. Dis le nombre que montrent les blocs.",
+  },
+  "place-value-mat-flip": {
+    en: "Flip a tens card and a ones card together to reveal the number, or split a number back into its cards.",
+    fr: "Retourne ensemble une carte des dizaines et une carte des unités pour révéler le nombre, ou sépare un nombre en ses cartes.",
+  },
+  "digit-value-detective": {
+    en: "A puppet says what a digit is worth. Check it: in 47, how much is the 4 worth?",
+    fr: "Une marionnette dit ce que vaut un chiffre. Vérifie : dans 47, que vaut le 4 ?",
+  },
+  "swap-the-digits": {
+    en: "Swap the two digits of a number and see which number you get, and which one is bigger.",
+    fr: "Échange les deux chiffres d'un nombre et vois quel nombre tu obtiens, et lequel est le plus grand.",
+  },
+  "ten-rod-shop": {
+    en: "Ten-rods are sold by the rod, 10 cubes each. Say how many cubes you get, or how many rods make a whole ten.",
+    fr: "Les barres de dix se vendent à la pièce, 10 cubes chacune. Dis combien de cubes tu as, ou combien de barres font une dizaine entière.",
+  },
   "ten-frame-flash": {
     en: "A ten-frame shows up for a moment. Say how many, or how many more than five.",
     fr: "Un cadre de dix apparaît un instant. Dis combien, ou combien de plus que cinq.",
@@ -396,5 +428,77 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
   "same-in-a-circle": {
     en: "The same things move into a circle, a pile or spread out. How many are there now?",
     fr: "Les mêmes objets se mettent en cercle, en tas ou s'espacent. Combien y en a-t-il maintenant ?",
+  },
+  "block-builder-trade-mat": {
+    en: "Build the number with blocks on a mat, trading ten tens for one hundred.",
+    fr: "Construis le nombre avec des blocs sur le tapis, en échangeant dix dizaines contre une centaine.",
+  },
+  "bundle-the-hundred": {
+    en: "Bundle loose sticks into tens, then ten tens into a hundred.",
+    fr: "Regroupe des bâtonnets en dizaines, puis dix dizaines en une centaine.",
+  },
+  "syllabus-g2-partitions-three-digit-numbers": {
+    en: "Read the blocks and pick the 3-digit number they show.",
+    fr: "Lis les blocs et choisis le nombre à 3 chiffres qu'ils montrent.",
+  },
+  "digit-spotlight": {
+    en: "Tap the digit that is worth the amount you are asked for.",
+    fr: "Touche le chiffre qui vaut la valeur demandée.",
+  },
+  "place-value-mystery-number": {
+    en: "Use the clues about its digits to find the hidden number.",
+    fr: "Utilise les indices sur ses chiffres pour trouver le nombre caché.",
+  },
+  "syllabus-g2-digit-value-in-three-digit-number": {
+    en: "Say how much each digit of a 3-digit number is worth.",
+    fr: "Dis ce que vaut chaque chiffre d'un nombre à 3 chiffres.",
+  },
+  "zero-keeper-game": {
+    en: "Decide when a zero must stay to hold an empty place.",
+    fr: "Décide quand un zéro doit rester pour garder une place vide.",
+  },
+  "swap-the-zero": {
+    en: "See what happens to a number when its zero moves to another place.",
+    fr: "Vois ce qui arrive à un nombre quand son zéro change de place.",
+  },
+  "regroup-shuffle": {
+    en: "Change a ten into ones and keep the number the same.",
+    fr: "Change une dizaine en unités sans changer le nombre.",
+  },
+  "syllabus-g2-partitions-in-non-standard-ways": {
+    en: "Fill in the blank to split a number into tens and ones in a new way.",
+    fr: "Complète pour décomposer un nombre en dizaines et unités d'une autre façon.",
+  },
+  "many-ways-to-build": {
+    en: "Build the same number with different piles of hundreds, tens and ones.",
+    fr: "Construis le même nombre avec différents tas de centaines, dizaines et unités.",
+  },
+  "partition-swap-puzzle": {
+    en: "Trade a hundred or a ten to match the target pieces.",
+    fr: "Échange une centaine ou une dizaine pour obtenir les morceaux demandés.",
+  },
+  "ten-more-ten-less-lift": {
+    en: "Ride the lift ten levels up or down and read the new number.",
+    fr: "Monte ou descends l'ascenseur de dix étages et lis le nouveau nombre.",
+  },
+  "hundred-chart-ten-moves": {
+    en: "Move up or down the hundred chart: one row is ten more or ten less.",
+    fr: "Déplace-toi dans le tableau de 100 : une ligne fait dix de plus ou de moins.",
+  },
+  "syllabus-g2-adds-subtracts-10-or-100": {
+    en: "Add or subtract 10 in your head and notice which digit changes.",
+    fr: "Ajoute ou retire 10 de tête et remarque quel chiffre change.",
+  },
+  "hundred-tower-builder": {
+    en: "Add or remove a tower of one hundred and read the new total.",
+    fr: "Ajoute ou retire une tour de cent et lis le nouveau total.",
+  },
+  "odometer-100-more": {
+    en: "Turn the odometer one hundred up or down and read the number.",
+    fr: "Fais monter ou descendre le compteur de cent et lis le nombre.",
+  },
+  "syllabus-g2-adds-subtracts-100": {
+    en: "Add or subtract 100 in your head: only the hundreds digit changes.",
+    fr: "Ajoute ou retire 100 de tête : seul le chiffre des centaines change.",
   },
 };
