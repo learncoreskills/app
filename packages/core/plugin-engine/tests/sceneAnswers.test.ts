@@ -4,6 +4,10 @@ import {
   buildSetMatches,
   decodeBuildSet,
   decodeGridMoves,
+  gridCellId,
+  gridMovesMatches,
+  parseGridCell,
+  simulateGridMoves,
   decodeIdSet,
   decodeSlotOrder,
   encodeBuildSet,
@@ -13,7 +17,11 @@ import {
   encodeShapeSort,
   encodeSlotOrder,
   encodeTapCount,
+  encodeShapeTap,
+  encodeShapeTrace,
+  SHAPE_NONE,
   shapeBoardMatches,
+  shapeTraceMatches,
   slotOrderMatches,
 } from "../src/index.js";
 
@@ -55,6 +63,12 @@ describe("scene answer encodings", () => {
     expect(shapeBoardMatches("s1,s2", ["s2", "s1"])).toBe(true);
     expect(shapeBoardMatches("s1", ["s2", "s1"])).toBe(false);
     expect(shapeBoardMatches("s1:a,s2:b", { s2: "b", s1: "a" })).toBe(true);
+    expect(encodeShapeTap([])).toBe(SHAPE_NONE);
+    expect(shapeBoardMatches("none", [])).toBe(true);
+    expect(shapeBoardMatches("s1", [])).toBe(false);
+    expect(encodeShapeTrace(["b", "a"])).toBe("b,a");
+    expect(shapeTraceMatches("b,a", ["b", "a"])).toBe(true);
+    expect(shapeTraceMatches("a,b", ["b", "a"])).toBe(false);
   });
 
   it("grid-moves, measure-compare and tap-count", () => {
@@ -62,5 +76,34 @@ describe("scene answer encodings", () => {
     expect(decodeGridMoves("URxD")).toEqual(["U", "R", "D"]);
     expect(encodeMeasureCompare("same")).toBe("same");
     expect(encodeTapCount(4)).toBe("4");
+  });
+
+  it("grid-moves: cells, simulation and any valid route", () => {
+    expect(gridCellId(0, 0)).toBe("a1");
+    expect(gridCellId(2, 1)).toBe("c2");
+    expect(parseGridCell("c2")).toEqual({ row: 2, col: 1 });
+    expect(parseGridCell("??")).toBeNull();
+    const grid = { size: { cols: 3, rows: 3 }, start: { cell: "a1" }, obstacles: ["a2"] };
+    expect(simulateGridMoves(grid, "DR")).toEqual({ path: ["a1", "b1", "b2"], end: "b2", stopped: null });
+    expect(simulateGridMoves(grid, "R").stopped).toBe("obstacle");
+    expect(simulateGridMoves(grid, "UL").stopped).toBe("wall");
+    expect(simulateGridMoves(grid, "DX").stopped).toBe("invalid");
+    expect(simulateGridMoves({ size: grid.size }, "R").end).toBe("a2");
+    const route = { ...grid, mode: "route" as const, goal: "b2" };
+    expect(gridMovesMatches("DR", route)).toBe(true);
+    expect(gridMovesMatches("DDUR", route)).toBe(true);
+    expect(gridMovesMatches("RD", route)).toBe(false);
+    expect(gridMovesMatches("D", route)).toBe(false);
+    expect(gridMovesMatches("", route)).toBe(false);
+    const paint = { ...grid, mode: "paint" as const, goal: ["c1", "a3"] };
+    expect(gridMovesMatches("a3,c1", paint)).toBe(true);
+    expect(gridMovesMatches("a3", paint)).toBe(false);
+    const find = { ...grid, mode: "place" as const, goal: ["b1", "b3"] };
+    expect(gridMovesMatches("b3:cat", find)).toBe(true);
+    expect(gridMovesMatches("c3:cat", find)).toBe(false);
+    expect(gridMovesMatches("b1:cat,b3:cat", find)).toBe(false);
+    const copy = { ...grid, mode: "place" as const, model: { a1: "x", a2: "y" } };
+    expect(gridMovesMatches("a1:x,a2:y", copy)).toBe(true);
+    expect(gridMovesMatches("a1:y,a2:x", copy)).toBe(false);
   });
 });

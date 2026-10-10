@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { QuestionPresentation } from "../domain/session/exerciseRegistry.js";
 import { ActivityStage } from "./ActivityStage.js";
-import { isAnsweringScene, isSceneSupported, registerScene, unregisterScene } from "./SceneView.js";
+import { isAnsweringScene, isSceneSupported } from "./SceneView.js";
 import type { SceneOutcome } from "./sceneTypes.js";
 
 function renderStage(
@@ -54,17 +54,9 @@ describe("isSceneSupported", () => {
     expect(isSceneSupported(undefined)).toBe(false);
   });
 
-  it("treats a declared-but-unrendered 051 scene type as unknown until it is registered", () => {
-    const scene = { type: "slot-order" };
-    expect(isSceneSupported(scene)).toBe(false);
-    registerScene("slot-order", () => <div data-testid="slot-order-stub" />, { answering: true });
-    try {
-      expect(isSceneSupported(scene)).toBe(true);
-      expect(isAnsweringScene({ type: "slot-order" } as never)).toBe(true);
-    } finally {
-      unregisterScene("slot-order");
-    }
-    expect(isSceneSupported(scene)).toBe(false);
+  it("treats every declared 051 scene type as supported and the answering ones as answering", () => {
+    expect(isSceneSupported({ type: "measure-compare" })).toBe(true);
+    expect(isAnsweringScene({ type: "measure-compare" } as never)).toBe(true);
   });
 });
 
@@ -92,12 +84,12 @@ describe("ActivityStage — text fallback", () => {
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
 
-  it("falls back to the text form for a declared 051 scene type that has no renderer yet", () => {
+  it("falls back to the text form for a scene type this build does not know", () => {
     const presentation = {
       kind: "choice",
       prompt: "Put them in order",
       options: [],
-      scene: { type: "slot-order", variant: "strip", slots: [], cards: [], solution: [], layoutSeed: 1 },
+      scene: { type: "clock", layoutSeed: 1 },
     } as unknown as QuestionPresentation;
     renderStage(presentation);
     expect(screen.getByText("Put them in order")).toBeInTheDocument();
@@ -166,7 +158,20 @@ describe("ActivityStage — counters scene", () => {
     expect(screen.getByRole("img").querySelectorAll(".scene-item")).toHaveLength(0);
   });
 
+  it("keeps flashed counters on screen, with no timer, under reduced motion", () => {
+    vi.useFakeTimers();
+    renderStage({
+      kind: "equation",
+      equation: "⭐⭐",
+      scene: { type: "counters", groups: [{ emoji: "⭐", count: 2 }], flashMs: 500 },
+    });
+    expect(vi.getTimerCount()).toBe(0);
+    act(() => vi.advanceTimersByTime(5000));
+    expect(screen.getByRole("img").querySelector(".scene-tray")).not.toHaveClass("scene-tray--hidden");
+  });
+
   it("hides flashed counters after flashMs", () => {
+    allowMotion();
     vi.useFakeTimers();
     renderStage({
       kind: "equation",
@@ -203,6 +208,7 @@ describe("ActivityStage — ten-frame scene", () => {
   });
 
   it("hides the counters after the flash, then reveals them once feedback shows", () => {
+    allowMotion();
     vi.useFakeTimers();
     const { rerender } = renderStage(presentation);
     const frame = () => screen.getByRole("img").querySelector(".scene-ten-frame")!;
@@ -331,5 +337,47 @@ describe("ActivityStage — feedback motion", () => {
     expect(container.querySelector(".activity-stage")).toHaveClass("activity-stage--animated");
     act(() => media.setReduced(true));
     expect(container.querySelector(".activity-stage")).not.toHaveClass("activity-stage--animated");
+  });
+});
+
+describe("ActivityStage — replay and sticker reward (070 FR-7)", () => {
+  const choice: QuestionPresentation = {
+    kind: "choice",
+    prompt: "How many apples?",
+    options: [],
+    scene: { type: "counters", groups: [{ emoji: "🍎", count: 3 }] },
+  } as unknown as QuestionPresentation;
+
+  it("offers a named replay button that reads the question aloud when speech is available", async () => {
+    const speak = vi.fn();
+    const cancel = vi.fn();
+    vi.stubGlobal("speechSynthesis", { speak, cancel });
+    vi.stubGlobal(
+      "SpeechSynthesisUtterance",
+      class {
+        lang = "";
+        constructor(public text: string) {}
+      },
+    );
+    renderStage(choice);
+    const button = screen.getByRole("button", { name: "Hear it again" });
+    expect(button.classList.contains("sk-target")).toBe(true);
+    button.click();
+    expect(speak).toHaveBeenCalledTimes(1);
+    expect((speak.mock.calls[0]![0] as { text: string; lang: string }).text).toBe("How many apples?");
+    expect((speak.mock.calls[0]![0] as { lang: string }).lang).toBe("en-US");
+  });
+
+  it("hides the replay button when the browser cannot speak", () => {
+    renderStage(choice);
+    expect(screen.queryByRole("button", { name: "Hear it again" })).not.toBeInTheDocument();
+  });
+
+  it("shows a static sticker row on a correct answer, with or without motion, and not otherwise", () => {
+    const { unmount } = renderStage(choice, "correct");
+    expect(screen.getByRole("status")).toHaveTextContent("Sticker earned!");
+    unmount();
+    renderStage(choice, "wrong");
+    expect(screen.queryByText("Sticker earned!")).not.toBeInTheDocument();
   });
 });

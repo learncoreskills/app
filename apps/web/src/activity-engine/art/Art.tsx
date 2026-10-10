@@ -87,6 +87,15 @@ function solidBody(name: Extract<ParsedArt, { family: "solid" }>["name"], gradId
           <polygon points="50,50 88,30 88,72 50,92" fill="#00000026" {...STROKE} />
         </g>
       );
+    case "cuboid":
+      // A box: wider than it is tall, three faces.
+      return (
+        <g>
+          <polygon points="22,22 94,22 78,40 6,40" fill="#ffffff55" {...STROKE} />
+          <polygon points="6,40 78,40 78,82 6,82" {...common} />
+          <polygon points="78,40 94,22 94,64 78,82" fill="#00000026" {...STROKE} />
+        </g>
+      );
     case "cone":
       return (
         <g>
@@ -168,8 +177,8 @@ function charBody(name: Extract<ParsedArt, { family: "char" }>["name"]): ReactEl
       </>
     ) : name === "dog" ? (
       <>
-        <ellipse cx="20" cy="46" rx="9" ry="20" fill="#8a6a45" {...STROKE} />
-        <ellipse cx="80" cy="46" rx="9" ry="20" fill="#8a6a45" {...STROKE} />
+        <ellipse cx="20" cy="46" rx="9" ry="20" fill="#b58a5c" {...STROKE} />
+        <ellipse cx="80" cy="46" rx="9" ry="20" fill="#b58a5c" {...STROKE} />
       </>
     ) : (
       <>
@@ -196,7 +205,80 @@ function charBody(name: Extract<ParsedArt, { family: "char" }>["name"]): ReactEl
   );
 }
 
-const SHAPE_FILLS = ["#fca5a5", "#93c5fd", "#fde68a", "#86efac", "#c4b5fd"];
+const BAR_UNIT = 8;
+const BAR_FILLS = { pencil: "#fde68a", ribbon: "#f9a8d4", snake: "#86efac", tower: "#93c5fd" } as const;
+
+/** A length picture (051 F5): pencil/ribbon/snake lie left-to-right from x=6 (+offset), a tower stands up from the floor (-offset). */
+const THING_EMOJI: Record<Extract<ParsedArt, { family: "thing" }>["name"], string> = {
+  feather: "🪶",
+  mouse: "🐭",
+  apple: "🍎",
+  cat: "🐱",
+  bike: "🚲",
+  car: "🚗",
+  elephant: "🐘",
+  ship: "🚢",
+  balloon: "🎈",
+  rock: "🪨",
+  blink: "👁️",
+  clap: "👏",
+  wash: "🧼",
+  brush: "🪥",
+  snack: "🍪",
+  story: "📖",
+  bath: "🛁",
+  walk: "🚶",
+  film: "🎬",
+  school: "🏫",
+  sleep: "😴",
+};
+
+function thingBody(name: Extract<ParsedArt, { family: "thing" }>["name"]): ReactElement {
+  return (
+    <text x="50" y="50" fontSize="72" textAnchor="middle" dominantBaseline="central">
+      {THING_EMOJI[name]}
+    </text>
+  );
+}
+
+function barBody(p: Extract<ParsedArt, { family: "bar" }>): ReactElement {
+  const fill = BAR_FILLS[p.name];
+  const len = p.length * BAR_UNIT;
+  if (p.name === "tower") {
+    const bottom = 94 - p.offset * BAR_UNIT;
+    return (
+      <g>
+        {Array.from({ length: p.length }, (_, i) => (
+          <rect key={i} x="34" y={bottom - (i + 1) * BAR_UNIT} width="32" height={BAR_UNIT} fill={fill} {...STROKE} strokeWidth={2.5} />
+        ))}
+        <line x1="14" y1="96" x2="86" y2="96" stroke={INK} strokeWidth={3} strokeLinecap="round" />
+      </g>
+    );
+  }
+  const x = 6 + p.offset * BAR_UNIT;
+  const end = x + len;
+  return (
+    <g>
+      {p.name === "pencil" && (
+        <>
+          <rect x={x} y="38" width={len - 12} height="24" fill={fill} {...STROKE} strokeWidth={3} />
+          <polygon points={`${(end - 12).toFixed(0)},38 ${end.toFixed(0)},50 ${(end - 12).toFixed(0)},62`} fill="#e9c9a0" {...STROKE} strokeWidth={3} />
+        </>
+      )}
+      {p.name === "ribbon" && (
+        <polygon points={`${x},38 ${end},38 ${end - 8},50 ${end},62 ${x},62`} fill={fill} {...STROKE} strokeWidth={3} />
+      )}
+      {p.name === "snake" && (
+        <>
+          <rect x={x} y="40" width={len} height="20" rx="10" fill={fill} {...STROKE} strokeWidth={3} />
+          <circle cx={end - 8} cy="48" r="2.5" fill={INK} />
+        </>
+      )}
+    </g>
+  );
+}
+
+const SHAPE_FILLS =["#fca5a5", "#93c5fd", "#fde68a", "#86efac", "#c4b5fd"];
 
 export interface ArtProps {
   /** An art key (see keys.ts). Unknown keys render nothing. */
@@ -251,6 +333,12 @@ export function Art({ art, size = 64, decorative = false, color }: ArtProps) {
       break;
     case "char":
       body = charBody(parsed.name);
+      break;
+    case "thing":
+      body = thingBody(parsed.name);
+      break;
+    case "bar":
+      body = barBody(parsed);
       break;
   }
 

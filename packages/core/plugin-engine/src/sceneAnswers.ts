@@ -63,7 +63,25 @@ export function encodeShapeSort(placement: Readonly<Record<string, string>>): st
 
 /** True when a `shape-board` answer equals `solution` (an id set, or an id -> bin map). */
 export function shapeBoardMatches(answer: string, solution: readonly string[] | Readonly<Record<string, string>>): boolean {
-  return answer === (Array.isArray(solution) ? encodeIdSet(solution) : encodeShapeSort(solution as Record<string, string>));
+  return answer === (Array.isArray(solution) ? encodeShapeTap(solution) : encodeShapeSort(solution as Record<string, string>));
+}
+
+/** `shape-board` answer for "nothing is right" (no corners on a circle): the None button. */
+export const SHAPE_NONE = "none";
+
+/** `shape-board` tap / hunt: the tapped ids sorted, or `none` when there are none. */
+export function encodeShapeTap(ids: readonly string[]): string {
+  return ids.length === 0 ? SHAPE_NONE : encodeIdSet(ids);
+}
+
+/** `shape-board` trace: the ids in the order they were tapped (the stroke order). */
+export function encodeShapeTrace(ids: readonly string[]): string {
+  return ids.join(",");
+}
+
+/** True when a trace answer follows `solution` stroke by stroke, in order. */
+export function shapeTraceMatches(answer: string, solution: readonly string[]): boolean {
+  return answer === encodeShapeTrace(solution);
 }
 
 export type GridMove = "U" | "D" | "L" | "R" | "F" | "T";
@@ -75,6 +93,78 @@ export function encodeGridMoves(moves: readonly GridMove[]): string {
 
 export function decodeGridMoves(answer: string): GridMove[] {
   return [...answer].filter((c): c is GridMove => "UDLRFT".includes(c));
+}
+
+/** Cell id of a grid position: the row is a letter (`a` = top), the column a number (`1` = left). */
+export function gridCellId(row: number, col: number): string {
+  return `${String.fromCharCode(97 + row)}${(col + 1).toString()}`;
+}
+
+export function parseGridCell(id: string): { row: number; col: number } | null {
+  const m = /^([a-z])(\d+)$/.exec(id);
+  return m === null ? null : { row: m[1]!.charCodeAt(0) - 97, col: Number(m[2]) - 1 };
+}
+
+const STEP: Record<string, readonly [number, number]> = { U: [-1, 0], D: [1, 0], L: [0, -1], R: [0, 1] };
+
+export interface GridWalk {
+  /** Cells visited, start first (one per move that was made). */
+  path: string[];
+  /** The cell the token stands on at the end. */
+  end: string;
+  /** Why the walk stopped early: off the grid, onto an obstacle, or a letter that is not a move. */
+  stopped: "wall" | "obstacle" | "invalid" | null;
+}
+
+type GridGeometry = {
+  size: { cols: number; rows: number };
+  start?: { cell: string } | undefined;
+  obstacles?: readonly string[] | undefined;
+};
+
+/** Walks a move list (`URRD`) from the scene's start; a blocked move ends the walk where it stood. */
+export function simulateGridMoves(scene: GridGeometry, answer: string): GridWalk {
+  const startId = scene.start?.cell ?? gridCellId(0, 0);
+  let at = parseGridCell(startId) ?? { row: 0, col: 0 };
+  const path = [startId];
+  for (const letter of answer) {
+    const step = STEP[letter];
+    if (step === undefined) return { path, end: path[path.length - 1]!, stopped: "invalid" };
+    const next = { row: at.row + step[0], col: at.col + step[1] };
+    if (next.row < 0 || next.col < 0 || next.row >= scene.size.rows || next.col >= scene.size.cols) {
+      return { path, end: path[path.length - 1]!, stopped: "wall" };
+    }
+    const id = gridCellId(next.row, next.col);
+    if (scene.obstacles?.includes(id)) return { path, end: path[path.length - 1]!, stopped: "obstacle" };
+    at = next;
+    path.push(id);
+  }
+  return { path, end: path[path.length - 1]!, stopped: null };
+}
+
+/**
+ * True when a `grid-moves` answer is right. move / route: ANY unblocked move list that ends on the goal
+ * (found by simulation, so every valid route counts). paint: exactly the goal cells. place: with a `model`
+ * every tile matches it; otherwise one `cell:token` whose cell is among the goal cells.
+ */
+export function gridMovesMatches(
+  answer: string,
+  scene: GridGeometry & {
+    mode: "move" | "route" | "paint" | "place";
+    goal?: string | readonly string[] | undefined;
+    model?: Readonly<Record<string, string>> | undefined;
+  },
+): boolean {
+  const goals = scene.goal === undefined ? [] : typeof scene.goal === "string" ? [scene.goal] : scene.goal;
+  if (scene.mode === "paint") return answer === encodeIdSet(goals);
+  if (scene.mode === "place") {
+    if (scene.model !== undefined) return answer === encodeShapeSort(scene.model);
+    const [cell] = answer.split(":");
+    return !answer.includes(",") && cell !== undefined && goals.includes(cell);
+  }
+  if (answer === "") return false;
+  const walk = simulateGridMoves(scene, answer);
+  return walk.stopped === null && goals.includes(walk.end);
 }
 
 /** `measure-compare` / MC: the option id (`a`, `b`, `same`) is the answer as is. */

@@ -74,10 +74,11 @@ describe("Art", () => {
   it("renders every shape, solid, vessel, balance and character key", () => {
     const keys = [
       ...["circle", "oval", "square", "rect", "triangle", "diamond", "pentagon", "hexagon", "star"].flatMap((n) => [`shape:${n}`, `shape:${n}:near`, `shape:${n}:tall`]),
-      ...["sphere", "cube", "cone", "cylinder", "pyramid"].map((n) => `solid:${n}`),
+      ...["sphere", "cube", "cone", "cylinder", "pyramid", "cuboid"].map((n) => `solid:${n}`),
       ...["tall", "short", "wide", "narrow"].map((n) => `vessel:${n}:f40`),
       ...["level", "left", "right"].map((n) => `balance:${n}`),
       ...["bear", "rabbit", "cat", "dog", "robot"].map((n) => `char:${n}`),
+      ...["feather", "mouse", "apple", "cat", "bike", "car", "elephant", "ship", "balloon", "rock"].map((n) => `thing:${n}`),
     ];
     const { container } = render(<>{keys.map((k) => <Art key={k} art={k} />)}</>);
     expect(container.querySelectorAll("svg")).toHaveLength(keys.length);

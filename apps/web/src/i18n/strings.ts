@@ -50,9 +50,37 @@ export interface ParamsByKey {
   "blogIndex.pageOf": { page: number; pageCount: number };
   "scene.aria.slotNumber": { n: number };
   "scene.pick.groupAria": { n: number };
+  "scene.slot-order.cardAria": { name: string };
+  "scene.slot-order.slotEmpty": { n: number; name: string };
+  "scene.slot-order.slotFilled": { n: number; name: string; card: string };
+  "scene.slot-order.placed": { card: string; n: number };
+  "scene.slot-order.cleared": { n: number };
   "scene.build-set.itemAria": { zone: string };
   "scene.build-set.zoneAria": { name: string; count: number };
   "scene.build-set.count": { n: number };
+  "scene.tap.objectAria": { n: number; total: number };
+  "scene.tap.said": { n: number };
+  "scene.tap.cloth": { n: number };
+  "scene.tap.stoneAria": { n: number };
+  "scene.tapFill.frameAria": { filled: number; empty: number };
+  "scene.tapFill.count": { n: number };
+  "scene.shape-board.picked": { n: number };
+  "scene.shape-board.count": { n: number };
+  "scene.shape-board.partOff": { kind: string; n: number; total: number };
+  "scene.shape-board.partOn": { kind: string; n: number; total: number };
+  "scene.shape-board.pieceAria": { name: string };
+  "scene.shape-board.spot": { n: number };
+  "scene.shape-board.binEmpty": { name: string };
+  "scene.shape-board.binHolds": { name: string; piece: string };
+  "scene.shape-board.chipAria": { piece: string; bin: string };
+  "scene.shape-board.placed": { piece: string; bin: string };
+  "scene.shape-board.removed": { piece: string };
+  "scene.shape-board.demo": { piece: string; result: string };
+  "scene.grid-moves.cellAria": { row: number; col: number; what: string };
+  "scene.grid-moves.walkerAt": { who: string; row: number; col: number };
+  "scene.grid-moves.queue": { n: number };
+  "scene.measure-compare.optionAria": { pos: string; name: string };
+  "scene.measure-compare.optionPlain": { pos: string };
   "numberHunt.feedback.lookalike": { picked: number; target: number };
 }
 
@@ -86,6 +114,75 @@ export type PlainStringKey =
   | "scene.slot-order.label"
   | "scene.shape-board.label"
   | "scene.grid-moves.label"
+  | "scene.grid-moves.wrong"
+  | "scene.grid-moves.bumpWall"
+  | "scene.grid-moves.bumpBlock"
+  | "scene.grid-moves.passed"
+  | "scene.grid-moves.mirror"
+  | "scene.grid-moves.short"
+  | "scene.grid-moves.go"
+  | "scene.grid-moves.model"
+  | "scene.grid-moves.yours"
+  | "scene.grid-moves.palette"
+  | "scene.grid-moves.pad"
+  | "scene.grid-moves.queueLabel"
+  | "scene.grid-moves.painted"
+  | "scene.grid-moves.empty"
+  | "scene.grid-moves.goal"
+  | "scene.grid-moves.blocked"
+  | "scene.grid-moves.dir.U"
+  | "scene.grid-moves.dir.D"
+  | "scene.grid-moves.dir.L"
+  | "scene.grid-moves.dir.R"
+  | "scene.grid-moves.fwd.L"
+  | "scene.grid-moves.fwd.R"
+  | "scene.measure-compare.first"
+  | "scene.measure-compare.second"
+  | "scene.measure-compare.same"
+  | "scene.measure-compare.pick"
+  | "scene.measure-compare.reveal.align"
+  | "scene.measure-compare.reveal.pour"
+  | "scene.measure-compare.reveal.tip"
+  | "scene.measure-compare.reveal.race"
+  | "scene.measure-compare.reveal.apply"
+  | "scene.measure-compare.win.more"
+  | "scene.measure-compare.win.less"
+  | "scene.measure-compare.win.longer"
+  | "scene.measure-compare.win.shorter"
+  | "scene.measure-compare.win.heavier"
+  | "scene.measure-compare.win.lighter"
+  | "scene.measure-compare.win.longer-time"
+  | "scene.measure-compare.win.same"
+  | "scene.measure-compare.flaw.length"
+  | "scene.measure-compare.flaw.capacity"
+  | "scene.measure-compare.flaw.weight"
+  | "scene.measure-compare.flaw.duration"
+  | "scene.measure-compare.flaw.tool"
+  | "scene.measure-compare.flaw.same"
+  | "scene.measure-compare.flaw.notSame"
+  | "whereIsBall.hint.flipped"
+  | "whereIsBall.hint.touching"
+  | "whereIsBall.hint.on"
+  | "whereIsBall.hint.under"
+  | "whereIsBall.hint.next"
+  | "whereIsBall.hint.in"
+  | "whereIsBall.hint.between"
+  | "whereIsBall.hint.above"
+  | "whereIsBall.hint.below"
+  | "robotSays.hint.mirror"
+  | "robotSays.hint.tooFar"
+  | "robotSays.hint.tooShort"
+  | "robotSays.hint.axis"
+  | "robotGrid.hint.turn"
+  | "copyBuild.hint.look"
+  | "copyBuild.hint.missing"
+  | "copyBuild.hint.extra"
+  | "copyBuild.hint.firstWrong"
+  | "routes.hint.offByOne"
+  | "routes.hint.overshoot"
+  | "routes.hint.back"
+  | "routes.hint.leftRight"
+  | "routes.hint.short"
   | "scene.measure-compare.label"
   | "scene.build-set.zone.pile"
   | "scene.build-set.zone.plate"
@@ -103,6 +200,7 @@ export type PlainStringKey =
   | "scene.build-set.zone.groupB"
   | "scene.build-set.zone.together"
   | "scene.build-set.zone.away"
+  | "scene.build-set.zone.eaten"
   | "scene.build-set.zone.leftHand"
   | "scene.build-set.zone.rightHand"
   | "scene.build-set.zone.friend1"
@@ -114,6 +212,291 @@ export type PlainStringKey =
   | "scene.build-set.takeHint"
   | "scene.build-set.payTooFew"
   | "scene.build-set.payTooMany"
+  | "scene.build-set.doubleBoth"
+  | "scene.build-set.oneMoreWay"
+  | "scene.build-set.pairLonely"
+  | "scene.build-set.pairAllPaired"
+  | "scene.build-set.pairExtra"
+  | "scene.build-set.noneYet"
+  | "scene.build-set.sortLeft"
+  | "scene.build-set.sortMix"
+  | "scene.build-set.zone.pairs"
+  // 051 F2 slot-order
+  | "scene.slot-order.reversed"
+  | "scene.slot-order.swapped"
+  | "scene.slot-order.wrong"
+  | "slotOrder.day.mon"
+  | "slotOrder.day.tue"
+  | "slotOrder.day.wed"
+  | "slotOrder.day.thu"
+  | "slotOrder.day.fri"
+  | "slotOrder.day.sat"
+  | "slotOrder.day.sun"
+  | "slotOrder.word.yesterday"
+  | "slotOrder.word.today"
+  | "slotOrder.word.tomorrow"
+  | "slotOrder.days.weekend"
+  | "slotOrder.days.wrap"
+  | "slotOrder.days.order"
+  | "slotOrder.days.reversed"
+  | "slotOrder.days.tomorrowHint"
+  | "slotOrder.days.yesterdayHint"
+  | "slotOrder.days.countOne"
+  | "slotOrder.ytt.hintBefore"
+  | "slotOrder.ytt.hintNow"
+  | "slotOrder.ytt.hintAfter"
+  | "slotOrder.event.birthday"
+  | "slotOrder.event.football"
+  | "slotOrder.event.swimming"
+  | "slotOrder.event.art"
+  | "slotOrder.event.music"
+  | "slotOrder.event.beach"
+  | "slotOrder.pattern.neighbour"
+  | "slotOrder.pattern.notInPattern"
+  | "slotOrder.pattern.readIt"
+  | "slotOrder.pattern.unit"
+  | "slotOrder.beat.clap"
+  | "slotOrder.beat.stomp"
+  | "slotOrder.beat.copy"
+  | "oneMoreLess.hint.same"
+  | "oneMoreLess.hint.wrongWay"
+  | "oneMoreLess.hint.tooFar"
+  | "slotOrder.houses.alreadyHere"
+  | "slotOrder.houses.countAlong"
+  | "slotOrder.houses.direction"
+  | "slotOrder.slot.first"
+  | "slotOrder.slot.next"
+  | "slotOrder.slot.then"
+  | "slotOrder.slot.last"
+  | "slotOrder.routine.startFirst"
+  | "slotOrder.routine.thinkAgain"
+  | "slotOrder.routine.notThis"
+  | "slotOrder.routine.endFirst"
+  | "slotOrder.step.wake.1"
+  | "slotOrder.step.wake.2"
+  | "slotOrder.step.wake.3"
+  | "slotOrder.step.wake.4"
+  | "slotOrder.step.bed.1"
+  | "slotOrder.step.bed.2"
+  | "slotOrder.step.bed.3"
+  | "slotOrder.step.plant.1"
+  | "slotOrder.step.plant.2"
+  | "slotOrder.step.plant.3"
+  | "slotOrder.step.plant.4"
+  | "slotOrder.step.cook.1"
+  | "slotOrder.step.cook.2"
+  | "slotOrder.step.cook.3"
+  | "slotOrder.step.cook.4"
+  | "slotOrder.step.teeth.1"
+  | "slotOrder.step.teeth.2"
+  | "slotOrder.step.teeth.3"
+  | "slotOrder.step.park.1"
+  | "slotOrder.step.park.2"
+  | "slotOrder.step.park.3"
+  | "slotOrder.step.dress.1"
+  | "slotOrder.step.dress.2"
+  | "slotOrder.step.dress.3"
+  | "slotOrder.step.tidy.1"
+  | "slotOrder.step.tidy.2"
+  | "slotOrder.step.tidy.3"
+  | "slotOrder.step.sandwich.1"
+  | "slotOrder.step.sandwich.2"
+  | "slotOrder.step.sandwich.3"
+  | "slotOrder.step.bus.1"
+  | "slotOrder.step.bus.2"
+  | "slotOrder.step.bus.3"
+  | "slotOrder.step.bus.4"
+  | "slotOrder.step.paint.1"
+  | "slotOrder.step.paint.2"
+  | "slotOrder.step.paint.3"
+  | "slotOrder.step.party.1"
+  | "slotOrder.step.party.2"
+  | "slotOrder.step.party.3"
+  | "slotOrder.zone.day"
+  | "slotOrder.zone.night"
+  | "slotOrder.zone.morning"
+  | "slotOrder.zone.afternoon"
+  | "slotOrder.zone.evening"
+  | "slotOrder.sky.look"
+  | "shapeBoard.cue.sphere"
+  | "shapeBoard.cue.cube"
+  | "shapeBoard.cue.cylinder"
+  | "shapeBoard.cue.cone"
+  | "shapeBoard.cue.cuboid"
+  | "shapeBoard.bin.flat"
+  | "shapeBoard.bin.solid"
+  | "shapeBoard.bin.rolls"
+  | "shapeBoard.bin.stacks"
+  | "shapeBoard.bin.both"
+  | "shapeBoard.bin.corners"
+  | "shapeBoard.bin.round"
+  | "shapeBoard.cc.oval"
+  | "shapeBoard.cc.turned"
+  | "shapeBoard.cue.circle"
+  | "shapeBoard.cue.oval"
+  | "shapeBoard.cue.square"
+  | "shapeBoard.cue.rect"
+  | "shapeBoard.cue.triangle"
+  | "shapeBoard.cue.trapezoid"
+  | "shapeBoard.cue.diamond"
+  | "shapeBoard.cue.pentagon"
+  | "shapeBoard.cue.hexagon"
+  | "shapeBoard.squareVsRect"
+  | "shapeBoard.rect.missed"
+  | "shapeBoard.parts.more"
+  | "shapeBoard.corners.hint"
+  | "shapeBoard.sides.hint"
+  | "shapeBoard.round.noCorners"
+  | "shapeBoard.round.curved"
+  | "shapeBoard.count.each"
+  | "shapeBoard.count.which"
+  | "shapeBoard.match.colour"
+  | "shapeBoard.match.size"
+  | "shapeBoard.match.turned"
+  | "shapeBoard.match.hole"
+  | "shapeBoard.roll.sphere"
+  | "shapeBoard.roll.cube"
+  | "shapeBoard.roll.cuboid"
+  | "shapeBoard.roll.cylinder"
+  | "shapeBoard.roll.cone"
+  | "shapeBoard.roll.pyramid"
+  | "shapeBoard.roll.tower"
+  | "shapeBoard.sf.solidInFlat"
+  | "shapeBoard.sf.flatInSolid"
+  | "shapeBoard.sf.ballCircle"
+  | "shapeBoard.compose.noFit"
+  | "scene.replay"
+  | "scene.sticker"
+  | "scene.grid-moves.river"
+  | "shapeBoard.odd.sameGroup"
+  | "shapeBoard.odd.turned"
+  | "shapeBoard.build.fell"
+  | "shapeBoard.puzzle.spare"
+  | "shapeBoard.puzzle.tryAnother"
+  | "shapeBoard.object.clock"
+  | "shapeBoard.object.plate"
+  | "shapeBoard.object.wheel"
+  | "shapeBoard.object.coin"
+  | "shapeBoard.object.window"
+  | "shapeBoard.object.tile"
+  | "shapeBoard.object.cushion"
+  | "shapeBoard.object.napkin"
+  | "shapeBoard.object.door"
+  | "shapeBoard.object.book"
+  | "shapeBoard.object.phone"
+  | "shapeBoard.object.bed"
+  | "shapeBoard.object.roof"
+  | "shapeBoard.object.sign"
+  | "shapeBoard.object.sail"
+  | "shapeBoard.object.pizza"
+  | "shapeBoard.object.kite"
+  | "shapeBoard.object.ball"
+  | "shapeBoard.object.dice"
+  | "shapeBoard.object.tin"
+  | "shapeBoard.object.hat"
+  | "shapeBoard.object.box"
+  | "scene.shape-board.wrong"
+  | "scene.shape-board.none"
+  | "scene.shape-board.already"
+  | "scene.shape-board.tryIt"
+  | "scene.shape-board.kind.side"
+  | "scene.shape-board.kind.corner"
+  | "scene.shape-board.kind.curve"
+  | "art.solid.cuboid"
+  | "slotOrder.sky.firstThen"
+  | "slotOrder.act.wake"
+  | "slotOrder.act.dress"
+  | "slotOrder.act.breakfast"
+  | "slotOrder.act.school"
+  | "slotOrder.act.lunch"
+  | "slotOrder.act.play"
+  | "slotOrder.act.snack"
+  | "slotOrder.act.walk"
+  | "slotOrder.act.brush"
+  | "slotOrder.act.dinner"
+  | "slotOrder.act.bath"
+  | "slotOrder.act.pyjamas"
+  | "slotOrder.act.story"
+  | "slotOrder.act.sleep"
+  | "slotOrder.act.stars"
+  | "slotOrder.act.moon"
+  | "slotOrder.slot.before"
+  | "slotOrder.slot.now"
+  | "slotOrder.slot.later"
+  | "slotOrder.bnl.putLater"
+  | "slotOrder.bnl.putBefore"
+  | "slotOrder.bnl.order"
+  | "slotOrder.bnl.wash.1"
+  | "slotOrder.bnl.wash.2"
+  | "slotOrder.bnl.wash.3"
+  | "slotOrder.bnl.wash.4"
+  | "slotOrder.bnl.shoes.1"
+  | "slotOrder.bnl.shoes.2"
+  | "slotOrder.bnl.shoes.3"
+  | "slotOrder.bnl.shoes.4"
+  | "slotOrder.bnl.paint.1"
+  | "slotOrder.bnl.paint.2"
+  | "slotOrder.bnl.paint.3"
+  | "slotOrder.bnl.paint.4"
+  | "slotOrder.bnl.plant.1"
+  | "slotOrder.bnl.plant.2"
+  | "slotOrder.bnl.plant.3"
+  | "slotOrder.bnl.plant.4"
+  | "slotOrder.bnl.cake.1"
+  | "slotOrder.bnl.cake.2"
+  | "slotOrder.bnl.cake.3"
+  | "slotOrder.bnl.cake.4"
+  | "slotOrder.bnl.bed.1"
+  | "slotOrder.bnl.bed.2"
+  | "slotOrder.bnl.bed.3"
+  | "slotOrder.bnl.bed.4"
+  | "slotOrder.size.small"
+  | "slotOrder.size.big"
+  | "slotOrder.size.middle"
+  | "slotOrder.size.arrow"
+  | "slotOrder.size.closer"
+  | "slotOrder.size.tooBig"
+  | "slotOrder.size.tooSmall"
+  | "slotOrder.dir.shortest"
+  | "slotOrder.dir.longest"
+  | "slotOrder.dir.lightest"
+  | "slotOrder.dir.heaviest"
+  | "slotOrder.track.alreadyThere"
+  | "slotOrder.track.between"
+  | "slotOrder.track.smallFirst"
+  | "slotOrder.track.order"
+  | "scene.tap.removed"
+  | "scene.tap.askStone"
+  | "scene.tapFill.add"
+  | "scene.tapFill.takeBack"
+  | "scene.tapFill.full"
+  | "howManyLastTag.feedback.lastNumber"
+  | "howManyLastTag.feedback.skipped"
+  | "howManyAllTogether.hint.recount"
+  | "howManyAllTogether.hint.lastWord"
+  | "emptyBasket.hint.zero"
+  | "emptyBasket.hint.removed"
+  | "emptyBasket.hint.recount"
+  | "countOn.hintStart"
+  | "countOn.hintNotFromOne"
+  | "countOn.hintTooFar"
+  | "count.thirty.feedback.repeat"
+  | "count.thirty.feedback.skip"
+  | "count.thirty.feedback.decade"
+  | "count.thirty.feedback.tensAsOnes"
+  | "count.back.feedback.up"
+  | "count.back.feedback.repeat"
+  | "count.back.feedback.skip"
+  | "count.back.feedback.teenSlip"
+  | "count.back.feedback.stopAtOne"
+  | "makeTen.feedback.same"
+  | "makeTen.feedback.offByOne"
+  | "tenFrame.feedback.fullRow"
+  | "tenFrame.feedback.countEmpty"
+  | "estimate.feedback.compare"
+  | "estimate.feedback.anchorHint"
+  | "estimate.feedback.wasClose"
+  | "estimate.feedback.wasFar"
   | "scene.flaw.removed"
   | "scene.flaw.start"
   | "scene.flaw.recount"
@@ -217,6 +600,9 @@ export type PlainStringKey =
   | "pickRightWay.feedback.sixNine"
   | "pickRightWay.feedback.digitOrder"
   | "pickRightWay.feedback.lookalike"
+  | "traceNumeral.feedback.firstStroke"
+  | "traceNumeral.feedback.strokeCount"
+  | "traceNumeral.feedback.tensFirst"
   | "isZero.feedback.oneNotZero"
   | "isZero.feedback.emptyMeansZero"
   | "isZero.feedback.zeroFirst"
@@ -294,6 +680,47 @@ export type PlainStringKey =
   | "art.char.cat"
   | "art.char.dog"
   | "art.char.robot"
+  | "art.thing.feather"
+  | "art.thing.mouse"
+  | "art.thing.apple"
+  | "art.thing.cat"
+  | "art.thing.bike"
+  | "art.thing.car"
+  | "art.thing.elephant"
+  | "art.thing.ship"
+  | "art.thing.balloon"
+  | "art.thing.rock"
+  | "art.thing.blink"
+  | "art.thing.clap"
+  | "art.thing.wash"
+  | "art.thing.brush"
+  | "art.thing.snack"
+  | "art.thing.story"
+  | "art.thing.bath"
+  | "art.thing.walk"
+  | "art.thing.film"
+  | "art.thing.school"
+  | "art.thing.sleep"
+  | "howlong.fb.hint.bar"
+  | "howlong.fb.hint.replay"
+  | "howlong.fb.hint.first"
+  | "tools.fb.balanceNotLong"
+  | "tools.fb.rulerNotHeavy"
+  | "tools.fb.pourShows"
+  | "tools.fb.alignStart"
+  | "activity.heavy.tip"
+  | "activity.heavy.lighterUp"
+  | "activity.heavy.bigTrap"
+  | "activity.heavy.words"
+  | "art.bar.pencil"
+  | "art.bar.ribbon"
+  | "art.bar.snake"
+  | "art.bar.tower"
+  | "activity.longerShorter.hintAlign"
+  | "activity.longerShorter.feedbackOverhang"
+  | "activity.holdsMore.spills"
+  | "activity.holdsMore.tallTrap"
+  | "activity.holdsMore.lessHint"
   | "nav.documentation"
   | "nav.blog"
   | "nav.parentArea"
@@ -551,6 +978,75 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.slot-order.label": "Put them in order",
     "scene.shape-board.label": "Look at the shapes",
     "scene.grid-moves.label": "Move on the grid",
+    "scene.grid-moves.wrong": "Not quite. Watch where it ends up.",
+    "scene.grid-moves.bumpWall": "Oops, that is the edge. Try another way.",
+    "scene.grid-moves.bumpBlock": "Oops, something is in the way. Go around it.",
+    "scene.grid-moves.passed": "It went too far. Stop sooner!",
+    "scene.grid-moves.mirror": "Oops, the goal is the other way!",
+    "scene.grid-moves.short": "Not far enough. Keep going!",
+    "scene.grid-moves.go": "Go",
+    "scene.grid-moves.model": "The model",
+    "scene.grid-moves.yours": "Your grid",
+    "scene.grid-moves.palette": "Pieces",
+    "scene.grid-moves.pad": "Arrows",
+    "scene.grid-moves.queueLabel": "Your moves",
+    "scene.grid-moves.painted": "painted",
+    "scene.grid-moves.empty": "empty",
+    "scene.grid-moves.goal": "star",
+    "scene.grid-moves.blocked": "blocked",
+    "scene.grid-moves.dir.U": "Up",
+    "scene.grid-moves.dir.D": "Down",
+    "scene.grid-moves.dir.L": "Left",
+    "scene.grid-moves.dir.R": "Right",
+    "scene.grid-moves.fwd.L": "Back",
+    "scene.grid-moves.fwd.R": "Forward",
+    "scene.measure-compare.first": "First",
+    "scene.measure-compare.second": "Second",
+    "scene.measure-compare.same": "They are the same",
+    "scene.measure-compare.pick": "Choose one, then press Done.",
+    "scene.measure-compare.reveal.align": "Lined up at the start, so you can see the ends.",
+    "scene.measure-compare.reveal.pour": "Poured to the same level.",
+    "scene.measure-compare.reveal.tip": "The balance shows which side is heavier.",
+    "scene.measure-compare.reveal.race": "Both start together. Who finishes first?",
+    "scene.measure-compare.reveal.apply": "Counting the same tool on each one.",
+    "scene.measure-compare.win.more": "This one has more.",
+    "scene.measure-compare.win.less": "This one has less.",
+    "scene.measure-compare.win.longer": "This one is longer.",
+    "scene.measure-compare.win.shorter": "This one is shorter.",
+    "scene.measure-compare.win.heavier": "This one is heavier.",
+    "scene.measure-compare.win.lighter": "This one is lighter.",
+    "scene.measure-compare.win.longer-time": "This one takes longer.",
+    "scene.measure-compare.win.same": "Both are the same.",
+    "scene.measure-compare.flaw.length": "Not quite. Line them up at the start, then look at the ends.",
+    "scene.measure-compare.flaw.capacity": "Not quite. Tall is not always more. Look at how much fits.",
+    "scene.measure-compare.flaw.weight": "Not quite. Big is not always heavy. Watch which side goes down.",
+    "scene.measure-compare.flaw.duration": "Not quite. Watch who finishes first.",
+    "scene.measure-compare.flaw.tool": "Not quite. Count the same tool on each one.",
+    "scene.measure-compare.flaw.same": "Not quite. Are they really the same? Look again.",
+    "scene.measure-compare.flaw.notSame": "Not quite. These are not the same. Look at the difference.",
+    "whereIsBall.hint.flipped": "Up and down are the other way. Look again!",
+    "whereIsBall.hint.touching": "It has to be touching, with no gap.",
+    "whereIsBall.hint.on": "On means right on top of it.",
+    "whereIsBall.hint.under": "Under means right below it.",
+    "whereIsBall.hint.next": "Next to means right beside it.",
+    "whereIsBall.hint.in": "In means inside it.",
+    "whereIsBall.hint.between": "Between means in the middle of the two.",
+    "whereIsBall.hint.above": "Above means higher up, in the same column.",
+    "whereIsBall.hint.below": "Below means lower down, in the same column.",
+    "robotSays.hint.mirror": "Oops, the star is that way.",
+    "robotSays.hint.tooFar": "Too far. Stop on the star.",
+    "robotSays.hint.tooShort": "Not there yet. Keep going to the star.",
+    "robotSays.hint.axis": "Forward and back go sideways. Up and down go up and down.",
+    "robotGrid.hint.turn": "The star is past the turn. Add the arrows after it.",
+    "copyBuild.hint.look": "Not the same. Look at the model again.",
+    "copyBuild.hint.missing": "A square is missing. Look at the model.",
+    "copyBuild.hint.extra": "One square is painted that is not in the model.",
+    "copyBuild.hint.firstWrong": "Check the first tile that is different.",
+    "routes.hint.offByOne": "Start here, then count 1, 2. Count the steps, not the start.",
+    "routes.hint.overshoot": "That is one step too many. Stop sooner.",
+    "routes.hint.back": "Back means the other way. The robot walks back.",
+    "routes.hint.leftRight": "Check left and right again. Right is your right hand.",
+    "routes.hint.short": "The robot stopped before the star. Add a step.",
     "scene.measure-compare.label": "Compare them",
     "scene.build-set.zone.pile": "Pile",
     "scene.build-set.zone.plate": "Plate",
@@ -568,6 +1064,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.build-set.zone.groupB": "Second group",
     "scene.build-set.zone.together": "Together",
     "scene.build-set.zone.away": "Gone",
+    "scene.build-set.zone.eaten": "Yum",
     "scene.build-set.zone.leftHand": "Left hand",
     "scene.build-set.zone.rightHand": "Right hand",
     "scene.build-set.zone.friend1": "Friend 1",
@@ -582,6 +1079,308 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.flaw.recount": "Take them away again, then count the ones still here.",
     "scene.build-set.payTooFew": "The shop needs more coins. Count the empty spots!",
     "scene.build-set.payTooMany": "Just enough! Put the extra coins back in the purse.",
+    "scene.build-set.doubleBoth": "Double means two groups the same. Make both the same!",
+    "scene.build-set.oneMoreWay": "One more means more. Add one!",
+    "scene.build-set.pairLonely": "This one has no friend. Leave it out!",
+    "scene.build-set.pairAllPaired": "Every one has a friend. Pack them all!",
+    "scene.build-set.pairExtra": "Pair them one to one. The ones left over are the extra!",
+    "scene.build-set.noneYet": "A friend is still waiting. Give one out!",
+    "scene.build-set.sortLeft": "Some are still in the pile. Sort them all!",
+    "scene.build-set.sortMix": "Each place gets one kind. Look at the picture on top!",
+    "scene.build-set.zone.pairs": "Pairs",
+    // 051 F2 slot-order
+    "scene.slot-order.reversed": "Look at the other end. Start there!",
+    "scene.slot-order.swapped": "Two of them are swapped. Look again!",
+    "scene.slot-order.wrong": "Not quite. Look at the order again.",
+    "slotOrder.day.mon": "Monday",
+    "slotOrder.day.tue": "Tuesday",
+    "slotOrder.day.wed": "Wednesday",
+    "slotOrder.day.thu": "Thursday",
+    "slotOrder.day.fri": "Friday",
+    "slotOrder.day.sat": "Saturday",
+    "slotOrder.day.sun": "Sunday",
+    "slotOrder.word.yesterday": "Yesterday",
+    "slotOrder.word.today": "Today",
+    "slotOrder.word.tomorrow": "Tomorrow",
+    "slotOrder.days.weekend": "The weekend days come together.",
+    "slotOrder.days.wrap": "After Sunday, a new week starts with Monday.",
+    "slotOrder.days.order": "Days go in order. Which one comes next?",
+    "slotOrder.days.reversed": "Monday comes first and Sunday last.",
+    "slotOrder.days.tomorrowHint": "Tomorrow is the next day.",
+    "slotOrder.days.yesterdayHint": "Yesterday is the day before.",
+    "slotOrder.days.countOne": "Count just one step from today.",
+    "slotOrder.ytt.hintBefore": "Yesterday comes before today.",
+    "slotOrder.ytt.hintNow": "Today is now.",
+    "slotOrder.ytt.hintAfter": "Tomorrow comes after today.",
+    "slotOrder.event.birthday": "Birthday",
+    "slotOrder.event.football": "Football",
+    "slotOrder.event.swimming": "Swimming",
+    "slotOrder.event.art": "Art class",
+    "slotOrder.event.music": "Music class",
+    "slotOrder.event.beach": "Beach trip",
+    "slotOrder.pattern.neighbour": "Look at the whole pattern, not only the one next to it.",
+    "slotOrder.pattern.notInPattern": "That one is not in this pattern.",
+    "slotOrder.pattern.readIt": "Say the pattern out loud. What comes there?",
+    "slotOrder.pattern.unit": "Look at the top row. Which ones are the same?",
+    "slotOrder.beat.clap": "Clap",
+    "slotOrder.beat.stomp": "Stomp",
+    "slotOrder.beat.copy": "Look at the pictures above. Tap clap or stomp, one for each, in the same order.",
+    "oneMoreLess.hint.same": "That is the same number. One more, or one less, makes a different number.",
+    "oneMoreLess.hint.wrongWay": "Check the way: more means one extra, less means one gone.",
+    "oneMoreLess.hint.tooFar": "That is too far. It is only one step: count again.",
+    "slotOrder.houses.alreadyHere": "That house is already here.",
+    "slotOrder.houses.countAlong": "Count along the street, one house at a time.",
+    "slotOrder.houses.direction": "Before is back, after is ahead.",
+    "slotOrder.slot.first": "First",
+    "slotOrder.slot.next": "Next",
+    "slotOrder.slot.then": "Then",
+    "slotOrder.slot.last": "Last",
+    "slotOrder.routine.startFirst": "Start with what happens first.",
+    "slotOrder.routine.thinkAgain": "Think again: what is first, next and last?",
+    "slotOrder.routine.notThis": "That picture is not part of this story.",
+    "slotOrder.routine.endFirst": "The end of the story cannot come first.",
+    "slotOrder.step.wake.1": "Wake up",
+    "slotOrder.step.wake.2": "Eat breakfast",
+    "slotOrder.step.wake.3": "Take the bus",
+    "slotOrder.step.wake.4": "Go to school",
+    "slotOrder.step.bed.1": "Have a bath",
+    "slotOrder.step.bed.2": "Put on pyjamas",
+    "slotOrder.step.bed.3": "Sleep",
+    "slotOrder.step.plant.1": "Plant a seed",
+    "slotOrder.step.plant.2": "Water it",
+    "slotOrder.step.plant.3": "Give it sun",
+    "slotOrder.step.plant.4": "See the flower",
+    "slotOrder.step.cook.1": "Chop",
+    "slotOrder.step.cook.2": "Cook",
+    "slotOrder.step.cook.3": "Eat",
+    "slotOrder.step.cook.4": "Wash up",
+    "slotOrder.step.teeth.1": "Wash hands",
+    "slotOrder.step.teeth.2": "Eat a snack",
+    "slotOrder.step.teeth.3": "Brush teeth",
+    "slotOrder.step.park.1": "Put on a coat",
+    "slotOrder.step.park.2": "Go outside",
+    "slotOrder.step.park.3": "Play at the park",
+    "slotOrder.step.dress.1": "Put on a shirt",
+    "slotOrder.step.dress.2": "Put on trousers",
+    "slotOrder.step.dress.3": "Put on shoes",
+    "slotOrder.step.tidy.1": "Play with toys",
+    "slotOrder.step.tidy.2": "Tidy up",
+    "slotOrder.step.tidy.3": "Clean room",
+    "slotOrder.step.sandwich.1": "Take bread",
+    "slotOrder.step.sandwich.2": "Add cheese",
+    "slotOrder.step.sandwich.3": "Eat the sandwich",
+    "slotOrder.step.bus.1": "Wait at the stop",
+    "slotOrder.step.bus.2": "Ride the bus",
+    "slotOrder.step.bus.3": "Press the bell",
+    "slotOrder.step.bus.4": "Arrive",
+    "slotOrder.step.paint.1": "Paint",
+    "slotOrder.step.paint.2": "Let it dry",
+    "slotOrder.step.paint.3": "Hang it up",
+    "slotOrder.step.party.1": "Light the candles",
+    "slotOrder.step.party.2": "Sing",
+    "slotOrder.step.party.3": "Eat the cake",
+    "slotOrder.zone.day": "Day",
+    "slotOrder.zone.night": "Night",
+    "slotOrder.zone.morning": "Morning",
+    "slotOrder.zone.afternoon": "Afternoon",
+    "slotOrder.zone.evening": "Evening",
+    "slotOrder.sky.look": "Look at the sky. Is the sun up?",
+    "shapeBoard.cue.sphere": "A sphere is round all over, like a ball.",
+    "shapeBoard.cue.cube": "A cube has 6 flat faces, all squares.",
+    "shapeBoard.cue.cylinder": "A cylinder has two flat round ends.",
+    "shapeBoard.cue.cone": "A cone has one point and a flat round bottom.",
+    "shapeBoard.cue.cuboid": "A cuboid is a box: 6 flat faces, some long, some short.",
+    "shapeBoard.bin.flat": "Flat",
+    "shapeBoard.bin.solid": "Solid",
+    "shapeBoard.bin.rolls": "Rolls",
+    "shapeBoard.bin.stacks": "Stacks",
+    "shapeBoard.bin.both": "Both",
+    "shapeBoard.bin.corners": "Has corners",
+    "shapeBoard.bin.round": "Round",
+    "shapeBoard.cc.oval": "An oval is round too. It has no corners.",
+    "shapeBoard.cc.turned": "Turn it around: it still has its corners.",
+    "shapeBoard.cue.circle": "A circle is round, with no corners.",
+    "shapeBoard.cue.oval": "An oval is stretched out, not round.",
+    "shapeBoard.cue.square": "A square has 4 equal sides.",
+    "shapeBoard.cue.rect": "A rectangle has 4 corners, 2 long sides and 2 short sides.",
+    "shapeBoard.cue.triangle": "A triangle has 3 corners.",
+    "shapeBoard.cue.trapezoid": "This one is cut flat on top. It is not a triangle.",
+    "shapeBoard.cue.diamond": "A diamond has 4 equal sides and stands on a corner.",
+    "shapeBoard.cue.pentagon": "A pentagon has 5 sides.",
+    "shapeBoard.cue.hexagon": "A hexagon has 6 sides.",
+    "shapeBoard.squareVsRect": "A square has 4 equal sides. A rectangle has 2 long and 2 short.",
+    "shapeBoard.rect.missed": "Look again. A rectangle can be tall or turned around.",
+    "shapeBoard.parts.more": "There are more. Find them all.",
+    "shapeBoard.corners.hint": "Corners are the pointy bits.",
+    "shapeBoard.sides.hint": "A side is the straight line between two corners.",
+    "shapeBoard.round.noCorners": "A circle has no corners. It is all curved.",
+    "shapeBoard.round.curved": "A circle has no straight sides. Trace it: it curves.",
+    "shapeBoard.count.each": "Count every side, one by one.",
+    "shapeBoard.count.which": "Count the sides of each shape.",
+    "shapeBoard.match.colour": "Same colour, different shape. Look at the corners.",
+    "shapeBoard.match.size": "Big or small, a shape stays the same shape.",
+    "shapeBoard.match.turned": "Turn it around. It is still the same shape.",
+    "shapeBoard.match.hole": "That piece does not fit. Try another hole.",
+    "shapeBoard.roll.sphere": "The ball rolls off. It has no flat side.",
+    "shapeBoard.roll.cube": "A cube has flat sides. It slides but does not roll.",
+    "shapeBoard.roll.cuboid": "A box has flat sides, so it stacks.",
+    "shapeBoard.roll.cylinder": "Stand it up to stack, lay it down to roll.",
+    "shapeBoard.roll.cone": "A cone stacks on its flat bottom and rolls in a circle.",
+    "shapeBoard.roll.pyramid": "A pyramid has a flat bottom, so it stacks.",
+    "shapeBoard.roll.tower": "A tower needs flat tops and bottoms.",
+    "shapeBoard.sf.solidInFlat": "You can pick it up and hold it. It is solid.",
+    "shapeBoard.sf.flatInSolid": "It lies flat on paper. It is flat.",
+    "shapeBoard.sf.ballCircle": "The ball is round and shaded. You can hold it. A flat circle lies on paper.",
+    "shapeBoard.compose.noFit": "It does not fit. Try another piece.",
+    "scene.replay": "Hear it again",
+    "scene.sticker": "Sticker earned!",
+    "scene.grid-moves.river": "The river is in the way. Find the bridge.",
+    "shapeBoard.odd.sameGroup": "These look the same. Find the one that is different.",
+    "shapeBoard.odd.turned": "Turning a shape does not change it. Look for a different shape.",
+    "shapeBoard.build.fell": "Oh, it fell! Try a wider block at the bottom.",
+    "shapeBoard.puzzle.spare": "That one does not fit here. Try another way.",
+    "shapeBoard.puzzle.tryAnother": "Not quite. Try a different spot.",
+    "shapeBoard.object.clock": "clock",
+    "shapeBoard.object.plate": "plate",
+    "shapeBoard.object.wheel": "wheel",
+    "shapeBoard.object.coin": "coin",
+    "shapeBoard.object.window": "window",
+    "shapeBoard.object.tile": "tile",
+    "shapeBoard.object.cushion": "cushion",
+    "shapeBoard.object.napkin": "napkin",
+    "shapeBoard.object.door": "door",
+    "shapeBoard.object.book": "book",
+    "shapeBoard.object.phone": "phone",
+    "shapeBoard.object.bed": "bed",
+    "shapeBoard.object.roof": "roof",
+    "shapeBoard.object.sign": "road sign",
+    "shapeBoard.object.sail": "sail",
+    "shapeBoard.object.pizza": "pizza slice",
+    "shapeBoard.object.kite": "kite",
+    "shapeBoard.object.ball": "ball",
+    "shapeBoard.object.dice": "dice",
+    "shapeBoard.object.tin": "tin",
+    "shapeBoard.object.hat": "party hat",
+    "shapeBoard.object.box": "box",
+    "scene.shape-board.wrong": "Not quite. Look at the shapes again.",
+    "scene.shape-board.none": "None",
+    "scene.shape-board.already": "Already counted!",
+    "scene.shape-board.tryIt": "Tap a solid to try it.",
+    "scene.shape-board.kind.side": "Side",
+    "scene.shape-board.kind.corner": "Corner",
+    "scene.shape-board.kind.curve": "Curve",
+    "scene.shape-board.picked": ({ n }) => `${n} picked`,
+    "scene.shape-board.count": ({ n }) => `${n}`,
+    "scene.shape-board.partOff": ({ kind, n, total }) => `${kind} ${n} of ${total}`,
+    "scene.shape-board.partOn": ({ kind, n, total }) => `${kind} ${n} of ${total}, counted`,
+    "scene.shape-board.pieceAria": ({ name }) => `${name}, choice`,
+    "scene.shape-board.spot": ({ n }) => `Spot ${n}`,
+    "scene.shape-board.binEmpty": ({ name }) => `${name}, empty`,
+    "scene.shape-board.binHolds": ({ name, piece }) => `${name}: ${piece}`,
+    "scene.shape-board.chipAria": ({ piece, bin }) => `${piece} in ${bin}, tap to take back`,
+    "scene.shape-board.placed": ({ piece, bin }) => `Put ${piece} in ${bin}`,
+    "scene.shape-board.removed": ({ piece }) => `Took back ${piece}`,
+    "scene.shape-board.demo": ({ piece, result }) => `${piece}: ${result}`,
+    "scene.grid-moves.cellAria": ({ row, col, what }) => (what ? `Row ${row}, column ${col}: ${what}` : `Row ${row}, column ${col}`),
+    "scene.grid-moves.walkerAt": ({ who, row, col }) => `${who} is at row ${row}, column ${col}`,
+    "scene.grid-moves.queue": ({ n }) => (n === 1 ? "1 move lined up" : `${n} moves lined up`),
+    "scene.measure-compare.optionAria": ({ pos, name }) => `${pos}: ${name}`,
+    "scene.measure-compare.optionPlain": ({ pos }) => pos,
+    "art.solid.cuboid": "box",
+    "slotOrder.sky.firstThen": "Which one happens first in the day?",
+    "slotOrder.act.wake": "Wake up",
+    "slotOrder.act.dress": "Get dressed",
+    "slotOrder.act.breakfast": "Breakfast",
+    "slotOrder.act.school": "Go to school",
+    "slotOrder.act.lunch": "Lunch",
+    "slotOrder.act.play": "Play outside",
+    "slotOrder.act.snack": "Snack",
+    "slotOrder.act.walk": "Walk home",
+    "slotOrder.act.brush": "Brush teeth",
+    "slotOrder.act.dinner": "Dinner",
+    "slotOrder.act.bath": "Bath",
+    "slotOrder.act.pyjamas": "Pyjamas",
+    "slotOrder.act.story": "Bedtime story",
+    "slotOrder.act.sleep": "Sleep",
+    "slotOrder.act.stars": "Look at the stars",
+    "slotOrder.act.moon": "See the moon",
+    "slotOrder.slot.before": "Before",
+    "slotOrder.slot.now": "Now",
+    "slotOrder.slot.later": "Later",
+    "slotOrder.bnl.putLater": "That one comes after now. What happened before?",
+    "slotOrder.bnl.putBefore": "That one already happened. What comes later?",
+    "slotOrder.bnl.order": "Put them in the order they happen.",
+    "slotOrder.bnl.wash.1": "Wash hands",
+    "slotOrder.bnl.wash.2": "Eat lunch",
+    "slotOrder.bnl.wash.3": "Wipe the table",
+    "slotOrder.bnl.wash.4": "Nap",
+    "slotOrder.bnl.shoes.1": "Put on socks",
+    "slotOrder.bnl.shoes.2": "Put on shoes",
+    "slotOrder.bnl.shoes.3": "Go outside",
+    "slotOrder.bnl.shoes.4": "Play at the park",
+    "slotOrder.bnl.paint.1": "Get the paints",
+    "slotOrder.bnl.paint.2": "Paint a picture",
+    "slotOrder.bnl.paint.3": "Let it dry",
+    "slotOrder.bnl.paint.4": "Hang it up",
+    "slotOrder.bnl.plant.1": "Plant the seed",
+    "slotOrder.bnl.plant.2": "Water it",
+    "slotOrder.bnl.plant.3": "Wait in the sun",
+    "slotOrder.bnl.plant.4": "See the flower",
+    "slotOrder.bnl.cake.1": "Mix the batter",
+    "slotOrder.bnl.cake.2": "Bake the cake",
+    "slotOrder.bnl.cake.3": "Eat the cake",
+    "slotOrder.bnl.cake.4": "Wash the plates",
+    "slotOrder.bnl.bed.1": "Take a bath",
+    "slotOrder.bnl.bed.2": "Put on pyjamas",
+    "slotOrder.bnl.bed.3": "Read a story",
+    "slotOrder.bnl.bed.4": "Go to sleep",
+    "slotOrder.size.small": "Small",
+    "slotOrder.size.big": "Big",
+    "slotOrder.size.middle": "Middle",
+    "slotOrder.size.arrow": "Check the end names: where does the small one go?",
+    "slotOrder.size.closer": "Two are in the wrong place. Compare them again.",
+    "slotOrder.size.tooBig": "That one is bigger than the big one.",
+    "slotOrder.size.tooSmall": "That one is smaller than the small one.",
+    "slotOrder.dir.shortest": "Shortest",
+    "slotOrder.dir.longest": "Longest",
+    "slotOrder.dir.lightest": "Lightest",
+    "slotOrder.dir.heaviest": "Heaviest",
+    "slotOrder.track.alreadyThere": "That number is already on the track.",
+    "slotOrder.track.between": "Which number fits between its neighbours?",
+    "slotOrder.track.smallFirst": "The smallest number goes first.",
+    "slotOrder.track.order": "Numbers get bigger as you go along.",
+    "scene.tap.removed": "taken away",
+    "scene.tap.askStone": "Which number comes here?",
+    "scene.tapFill.add": "Add a counter",
+    "scene.tapFill.takeBack": "Take this counter back",
+    "scene.tapFill.full": "The frame is full!",
+    "howManyLastTag.feedback.lastNumber": "The last number we say tells how many.",
+    "howManyLastTag.feedback.skipped": "Touch every object once. Did you skip one or touch one twice?",
+    "howManyAllTogether.hint.recount": "Touch each one again, one at a time, and say the numbers.",
+    "howManyAllTogether.hint.lastWord": "The last number we say tells how many in all.",
+    "emptyBasket.hint.zero": "The basket is not a thing to count. Nothing is left: zero.",
+    "emptyBasket.hint.removed": "Some went away. Count what stays.",
+    "emptyBasket.hint.recount": "Count again, touching each one.",
+    "countOn.hintStart": "That number is already under the cloth. Count on from it!",
+    "countOn.hintNotFromOne": "You do not have to start at 1. The cloth already has some.",
+    "countOn.hintTooFar": "One step at a time. Say the next number for each object.",
+    "count.thirty.feedback.repeat": "We already said that number. Take one more step.",
+    "count.thirty.feedback.skip": "That jumps over a number. Count the next stone.",
+    "count.thirty.feedback.decade": "Listen to the tens. Say the numbers slowly, one by one.",
+    "count.thirty.feedback.tensAsOnes": "We count by tens. Jump ten more!",
+    "count.back.feedback.up": "Countdown goes down. After the last stone comes a smaller number.",
+    "count.back.feedback.repeat": "We said that one already. Take one step down.",
+    "count.back.feedback.skip": "That skips a number. One step down only.",
+    "count.back.feedback.teenSlip": "Listen to the tens and ones. Count down slowly, one by one.",
+    "count.back.feedback.stopAtOne": "One more! Blast off at zero.",
+    "makeTen.feedback.same": "The same number again does not always make ten. Count the empty spaces.",
+    "makeTen.feedback.offByOne": "Count the frame again, one by one: 1, 2, 3, up to 10.",
+    "tenFrame.feedback.fullRow": "A full row is 5, then more.",
+    "tenFrame.feedback.countEmpty": "Count the empty spaces.",
+    "estimate.feedback.compare": "Look at both piles. Which one looks bigger?",
+    "estimate.feedback.anchorHint": "Compare to the group of 5 you know.",
+    "estimate.feedback.wasClose": "That was close! Within 2 counts as close.",
+    "estimate.feedback.wasFar": "Count again. That was further than 2 away. Now you know what it looks like!",
     "flashDots.feedback.regroup": "Look for small groups, like 2 and 1.",
     "flashDots.feedback.offByOne": "So close! Look again, one more or one less.",
     "tenFrame.feedback.count": "Look again and count the counters one by one: 1, 2, 3.",
@@ -681,6 +1480,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "pickRightWay.feedback.sixNine": "The 6 has its belly at the bottom. The 9 has it at the top.",
     "pickRightWay.feedback.digitOrder": "Say the tens first. The first digit comes first.",
     "pickRightWay.feedback.lookalike": "Close, but look at how it is shaped. Try again.",
+    "traceNumeral.feedback.firstStroke": "Look where the pencil starts and which way it goes first. Try again.",
+    "traceNumeral.feedback.strokeCount": "Count each time the pencil lifts. The 4 and the 5 need two strokes.",
+    "traceNumeral.feedback.tensFirst": "Write the tens first, just like you say it.",
     "isZero.feedback.oneNotZero": "One is one thing. Zero is none.",
     "isZero.feedback.emptyMeansZero": "Zero means nothing inside. Look for the empty one.",
     "isZero.feedback.zeroFirst": "Zero comes first, before 1.",
@@ -758,6 +1560,47 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "art.char.cat": "cat",
     "art.char.dog": "dog",
     "art.char.robot": "robot",
+    "art.thing.feather": "feather",
+    "art.thing.mouse": "mouse",
+    "art.thing.apple": "apple",
+    "art.thing.cat": "cat",
+    "art.thing.bike": "bike",
+    "art.thing.car": "car",
+    "art.thing.elephant": "elephant",
+    "art.thing.ship": "ship",
+    "art.thing.balloon": "balloon",
+    "art.thing.rock": "rock",
+    "art.thing.blink": "blink",
+    "art.thing.clap": "clapping hands",
+    "art.thing.wash": "washing hands",
+    "art.thing.brush": "brushing teeth",
+    "art.thing.snack": "eating a snack",
+    "art.thing.story": "story",
+    "art.thing.bath": "bath",
+    "art.thing.walk": "walk to the shop",
+    "art.thing.film": "film",
+    "art.thing.school": "school day",
+    "art.thing.sleep": "sleeping",
+    "howlong.fb.hint.bar": "Watch the bar: sleeping keeps going and going.",
+    "howlong.fb.hint.replay": "Watch again: the bar that ends last takes longer.",
+    "howlong.fb.hint.first": "Look at the bar that finished first. That one takes less time.",
+    "tools.fb.balanceNotLong": "A balance tells heavy, not long. Line up the ends.",
+    "tools.fb.rulerNotHeavy": "Lining up does not tell heavy. Use a balance.",
+    "tools.fb.pourShows": "Pour one into the other and see which one spills.",
+    "tools.fb.alignStart": "Start at the same line. Then see which one sticks out.",
+    "activity.heavy.tip": "Look: the heavy side goes down.",
+    "activity.heavy.lighterUp": "The light side goes up. Tap the one that goes up.",
+    "activity.heavy.bigTrap": "Big does not mean heavy. Watch the scale.",
+    "activity.heavy.words": "Look: heavier goes down, lighter goes up.",
+    "art.bar.pencil": "pencil",
+    "art.bar.ribbon": "ribbon",
+    "art.bar.snake": "snake",
+    "art.bar.tower": "tower",
+    "activity.longerShorter.hintAlign": "Line up the ends.",
+    "activity.longerShorter.feedbackOverhang": "This one sticks out more.",
+    "activity.holdsMore.spills": "Look, it spills! This one is too small.",
+    "activity.holdsMore.tallTrap": "Taller is not more. The wider one holds more.",
+    "activity.holdsMore.lessHint": "Less means a smaller amount. Pick the one that holds the smaller amount.",
     "nav.documentation": "Documentation",
     "nav.blog": "Blog",
     "nav.parentArea": "Parent Area",
@@ -951,10 +1794,21 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "appNav.brandName": "Learn Core Skills",
     "appNav.languageAriaLabel": ({ languageLabel }) => `Language: ${languageLabel}`,
     "scene.aria.slotNumber": ({ n }) => `Place ${n}`,
+    "scene.slot-order.cardAria": ({ name }) => `${name}, choice`,
+    "scene.slot-order.slotEmpty": ({ n, name }) => (name ? `Place ${n} (${name}), empty` : `Place ${n}, empty`),
+    "scene.slot-order.slotFilled": ({ n, name, card }) => (name ? `Place ${n} (${name}): ${card}` : `Place ${n}: ${card}`),
+    "scene.slot-order.placed": ({ card, n }) => `Placed ${card} in place ${n}`,
+    "scene.slot-order.cleared": ({ n }) => `Took back place ${n}`,
     "scene.pick.groupAria": ({ n }) => (n === 0 ? "empty" : n === 1 ? "1 object" : `${n} objects`),
     "scene.build-set.itemAria": ({ zone }) => `Item, in ${zone}`,
     "scene.build-set.zoneAria": ({ name, count }) => `${name}: ${count}`,
     "scene.build-set.count": ({ n }) => `${n}`,
+    "scene.tap.objectAria": ({ n, total }) => `Object ${n} of ${total}`,
+    "scene.tap.said": ({ n }) => `${n}`,
+    "scene.tap.cloth": ({ n }) => `${n} under the cloth`,
+    "scene.tap.stoneAria": ({ n }) => `Stone ${n}`,
+    "scene.tapFill.frameAria": ({ filled, empty }) => `${filled} filled, ${empty} empty`,
+    "scene.tapFill.count": ({ n }) => `${n} so far`,
     "numberHunt.feedback.lookalike": ({ picked, target }) => `That is ${picked}. Look for the ${target}.`,
 
     "languageFlagControl.ariaLabel": "Language preference",
@@ -1085,6 +1939,75 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.slot-order.label": "Mets-les dans l’ordre",
     "scene.shape-board.label": "Regarde les formes",
     "scene.grid-moves.label": "Déplace-toi sur la grille",
+    "scene.grid-moves.wrong": "Pas tout à fait. Regarde où il arrive.",
+    "scene.grid-moves.bumpWall": "Oups, c’est le bord. Essaie un autre chemin.",
+    "scene.grid-moves.bumpBlock": "Oups, quelque chose bloque le chemin. Contourne-le.",
+    "scene.grid-moves.passed": "Il est allé trop loin. Arrête-toi plus tôt !",
+    "scene.grid-moves.mirror": "Oups, le but est de l’autre côté !",
+    "scene.grid-moves.short": "Pas assez loin. Continue !",
+    "scene.grid-moves.go": "Vas-y",
+    "scene.grid-moves.model": "Le modèle",
+    "scene.grid-moves.yours": "Ta grille",
+    "scene.grid-moves.palette": "Pièces",
+    "scene.grid-moves.pad": "Flèches",
+    "scene.grid-moves.queueLabel": "Tes déplacements",
+    "scene.grid-moves.painted": "colorié",
+    "scene.grid-moves.empty": "vide",
+    "scene.grid-moves.goal": "étoile",
+    "scene.grid-moves.blocked": "bloqué",
+    "scene.grid-moves.dir.U": "Haut",
+    "scene.grid-moves.dir.D": "Bas",
+    "scene.grid-moves.dir.L": "Gauche",
+    "scene.grid-moves.dir.R": "Droite",
+    "scene.grid-moves.fwd.L": "Recule",
+    "scene.grid-moves.fwd.R": "Avance",
+    "scene.measure-compare.first": "Le premier",
+    "scene.measure-compare.second": "Le deuxième",
+    "scene.measure-compare.same": "Ils sont pareils",
+    "scene.measure-compare.pick": "Choisis-en un, puis appuie sur Terminé.",
+    "scene.measure-compare.reveal.align": "Alignés au départ, on voit les bouts.",
+    "scene.measure-compare.reveal.pour": "Versé au même niveau.",
+    "scene.measure-compare.reveal.tip": "La balance montre quel côté est le plus lourd.",
+    "scene.measure-compare.reveal.race": "Ils partent ensemble. Qui arrive le premier ?",
+    "scene.measure-compare.reveal.apply": "On compte avec le même outil sur chacun.",
+    "scene.measure-compare.win.more": "Celui-ci en a plus.",
+    "scene.measure-compare.win.less": "Celui-ci en a moins.",
+    "scene.measure-compare.win.longer": "Celui-ci est plus long.",
+    "scene.measure-compare.win.shorter": "Celui-ci est plus court.",
+    "scene.measure-compare.win.heavier": "Celui-ci est plus lourd.",
+    "scene.measure-compare.win.lighter": "Celui-ci est plus léger.",
+    "scene.measure-compare.win.longer-time": "Celui-ci prend plus de temps.",
+    "scene.measure-compare.win.same": "Les deux sont pareils.",
+    "scene.measure-compare.flaw.length": "Pas tout à fait. Aligne-les au départ, puis regarde les bouts.",
+    "scene.measure-compare.flaw.capacity": "Pas tout à fait. Haut ne veut pas toujours dire plus. Regarde ce qui y entre.",
+    "scene.measure-compare.flaw.weight": "Pas tout à fait. Grand ne veut pas toujours dire lourd. Regarde quel côté descend.",
+    "scene.measure-compare.flaw.duration": "Pas tout à fait. Regarde qui finit le premier.",
+    "scene.measure-compare.flaw.tool": "Pas tout à fait. Compte avec le même outil sur chacun.",
+    "scene.measure-compare.flaw.same": "Pas tout à fait. Sont-ils vraiment pareils ? Regarde encore.",
+    "scene.measure-compare.flaw.notSame": "Pas tout à fait. Ils ne sont pas pareils. Regarde la différence.",
+    "whereIsBall.hint.flipped": "Le haut et le bas sont à l’envers. Regarde bien !",
+    "whereIsBall.hint.touching": "Il doit toucher, sans espace.",
+    "whereIsBall.hint.on": "Sur veut dire posé dessus.",
+    "whereIsBall.hint.under": "Sous veut dire juste en dessous.",
+    "whereIsBall.hint.next": "À côté veut dire tout près, sur le côté.",
+    "whereIsBall.hint.in": "Dans veut dire à l’intérieur.",
+    "whereIsBall.hint.between": "Entre veut dire au milieu des deux.",
+    "whereIsBall.hint.above": "Au-dessus veut dire plus haut, dans la même colonne.",
+    "whereIsBall.hint.below": "En dessous veut dire plus bas, dans la même colonne.",
+    "robotSays.hint.mirror": "Oups, l’étoile est de ce côté.",
+    "robotSays.hint.tooFar": "Trop loin. Arrête-toi sur l’étoile.",
+    "robotSays.hint.tooShort": "Pas encore arrivé. Continue jusqu’à l’étoile.",
+    "robotSays.hint.axis": "Avance et recule vont de côté. Monte et descends vont en haut et en bas.",
+    "robotGrid.hint.turn": "L’étoile est après le virage. Ajoute les flèches suivantes.",
+    "copyBuild.hint.look": "Pas pareil. Regarde bien le modèle.",
+    "copyBuild.hint.missing": "Il manque une case. Regarde le modèle.",
+    "copyBuild.hint.extra": "Une case est coloriée mais n’est pas dans le modèle.",
+    "copyBuild.hint.firstWrong": "Vérifie la première pièce qui est différente.",
+    "routes.hint.offByOne": "Pars d’ici, puis compte 1, 2. Compte les pas, pas le départ.",
+    "routes.hint.overshoot": "C’est un pas de trop. Arrête-toi plus tôt.",
+    "routes.hint.back": "Reculer, c’est aller dans l’autre sens. Le robot revient.",
+    "routes.hint.leftRight": "Vérifie la gauche et la droite. La droite, c’est ta main droite.",
+    "routes.hint.short": "Le robot s’arrête avant l’étoile. Ajoute un pas.",
     "scene.measure-compare.label": "Compare-les",
     "scene.build-set.zone.pile": "Tas",
     "scene.build-set.zone.plate": "Assiette",
@@ -1102,6 +2025,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.build-set.zone.groupB": "Deuxième groupe",
     "scene.build-set.zone.together": "Ensemble",
     "scene.build-set.zone.away": "Parti",
+    "scene.build-set.zone.eaten": "Miam",
     "scene.build-set.zone.leftHand": "Main gauche",
     "scene.build-set.zone.rightHand": "Main droite",
     "scene.build-set.zone.friend1": "Ami 1",
@@ -1116,6 +2040,308 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.flaw.recount": "Enlève-les encore, puis compte ceux qui restent.",
     "scene.build-set.payTooFew": "Le magasin veut plus de pièces. Compte les places vides !",
     "scene.build-set.payTooMany": "Juste assez ! Remets les pièces en trop dans le porte-monnaie.",
+    "scene.build-set.doubleBoth": "Double, c'est deux groupes pareils. Fais les deux pareils !",
+    "scene.build-set.oneMoreWay": "Un de plus, c'est plus. Ajoutes-en un !",
+    "scene.build-set.pairLonely": "Celui-ci n'a pas de copain. Laisse-le de côté !",
+    "scene.build-set.pairAllPaired": "Chacun a un copain. Range-les tous !",
+    "scene.build-set.pairExtra": "Fais des paires, un pour un. Ceux qui restent sont en trop !",
+    "scene.build-set.noneYet": "Un ami attend encore. Donne-lui en un !",
+    "scene.build-set.sortLeft": "Il en reste dans le tas. Trie-les tous !",
+    "scene.build-set.sortMix": "Chaque endroit reçoit une sorte. Regarde l’image en haut !",
+    "scene.build-set.zone.pairs": "Paires",
+    // 051 F2 slot-order
+    "scene.slot-order.reversed": "Regarde l’autre bout. Commence par là !",
+    "scene.slot-order.swapped": "Deux sont échangés. Regarde encore !",
+    "scene.slot-order.wrong": "Pas tout à fait. Regarde encore l’ordre.",
+    "slotOrder.day.mon": "Lundi",
+    "slotOrder.day.tue": "Mardi",
+    "slotOrder.day.wed": "Mercredi",
+    "slotOrder.day.thu": "Jeudi",
+    "slotOrder.day.fri": "Vendredi",
+    "slotOrder.day.sat": "Samedi",
+    "slotOrder.day.sun": "Dimanche",
+    "slotOrder.word.yesterday": "Hier",
+    "slotOrder.word.today": "Aujourd’hui",
+    "slotOrder.word.tomorrow": "Demain",
+    "slotOrder.days.weekend": "Les jours du week-end vont ensemble.",
+    "slotOrder.days.wrap": "Après dimanche, une nouvelle semaine commence par lundi.",
+    "slotOrder.days.order": "Les jours se suivent dans l’ordre. Lequel vient ensuite ?",
+    "slotOrder.days.reversed": "Lundi vient en premier et dimanche en dernier.",
+    "slotOrder.days.tomorrowHint": "Demain, c’est le jour d’après.",
+    "slotOrder.days.yesterdayHint": "Hier, c’est le jour d’avant.",
+    "slotOrder.days.countOne": "Compte un seul pas à partir d’aujourd’hui.",
+    "slotOrder.ytt.hintBefore": "Hier vient avant aujourd’hui.",
+    "slotOrder.ytt.hintNow": "Aujourd’hui, c’est maintenant.",
+    "slotOrder.ytt.hintAfter": "Demain vient après aujourd’hui.",
+    "slotOrder.event.birthday": "Anniversaire",
+    "slotOrder.event.football": "Foot",
+    "slotOrder.event.swimming": "Natation",
+    "slotOrder.event.art": "Dessin",
+    "slotOrder.event.music": "Musique",
+    "slotOrder.event.beach": "Plage",
+    "slotOrder.pattern.neighbour": "Regarde toute la suite, pas seulement celui d’à côté.",
+    "slotOrder.pattern.notInPattern": "Celui-là n’est pas dans cette suite.",
+    "slotOrder.pattern.readIt": "Dis la suite à voix haute. Que vient-il là ?",
+    "slotOrder.pattern.unit": "Regarde la rangée du haut. Lesquels sont pareils ?",
+    "slotOrder.beat.clap": "Taper des mains",
+    "slotOrder.beat.stomp": "Taper du pied",
+    "slotOrder.beat.copy": "Regarde les images du haut. Touche mains ou pied, une fois pour chaque image, dans le même ordre.",
+    "oneMoreLess.hint.same": "C’est le même nombre. Un de plus, ou un de moins, change le nombre.",
+    "oneMoreLess.hint.wrongWay": "Vérifie le sens : plus, c’est un en plus ; moins, c’est un en moins.",
+    "oneMoreLess.hint.tooFar": "C’est trop loin. Il n’y a qu’un pas : recompte.",
+    "slotOrder.houses.alreadyHere": "Cette maison est déjà là.",
+    "slotOrder.houses.countAlong": "Compte le long de la rue, une maison à la fois.",
+    "slotOrder.houses.direction": "Avant, c’est derrière. Après, c’est devant.",
+    "slotOrder.slot.first": "D’abord",
+    "slotOrder.slot.next": "Ensuite",
+    "slotOrder.slot.then": "Puis",
+    "slotOrder.slot.last": "Enfin",
+    "slotOrder.routine.startFirst": "Commence par ce qui arrive en premier.",
+    "slotOrder.routine.thinkAgain": "Réfléchis : qu’est-ce qui vient d’abord, ensuite, enfin ?",
+    "slotOrder.routine.notThis": "Cette image ne fait pas partie de l’histoire.",
+    "slotOrder.routine.endFirst": "La fin de l’histoire ne peut pas venir en premier.",
+    "slotOrder.step.wake.1": "Se réveiller",
+    "slotOrder.step.wake.2": "Prendre le petit-déjeuner",
+    "slotOrder.step.wake.3": "Prendre le bus",
+    "slotOrder.step.wake.4": "Aller à l’école",
+    "slotOrder.step.bed.1": "Prendre un bain",
+    "slotOrder.step.bed.2": "Mettre le pyjama",
+    "slotOrder.step.bed.3": "Dormir",
+    "slotOrder.step.plant.1": "Planter une graine",
+    "slotOrder.step.plant.2": "L’arroser",
+    "slotOrder.step.plant.3": "Lui donner du soleil",
+    "slotOrder.step.plant.4": "Voir la fleur",
+    "slotOrder.step.cook.1": "Couper",
+    "slotOrder.step.cook.2": "Cuisiner",
+    "slotOrder.step.cook.3": "Manger",
+    "slotOrder.step.cook.4": "Faire la vaisselle",
+    "slotOrder.step.teeth.1": "Se laver les mains",
+    "slotOrder.step.teeth.2": "Manger un goûter",
+    "slotOrder.step.teeth.3": "Se brosser les dents",
+    "slotOrder.step.park.1": "Mettre un manteau",
+    "slotOrder.step.park.2": "Sortir",
+    "slotOrder.step.park.3": "Jouer au parc",
+    "slotOrder.step.dress.1": "Mettre un t-shirt",
+    "slotOrder.step.dress.2": "Mettre un pantalon",
+    "slotOrder.step.dress.3": "Mettre des chaussures",
+    "slotOrder.step.tidy.1": "Jouer avec les jouets",
+    "slotOrder.step.tidy.2": "Ranger",
+    "slotOrder.step.tidy.3": "Chambre propre",
+    "slotOrder.step.sandwich.1": "Prendre du pain",
+    "slotOrder.step.sandwich.2": "Ajouter du fromage",
+    "slotOrder.step.sandwich.3": "Manger le sandwich",
+    "slotOrder.step.bus.1": "Attendre à l’arrêt",
+    "slotOrder.step.bus.2": "Monter dans le bus",
+    "slotOrder.step.bus.3": "Appuyer sur la sonnette",
+    "slotOrder.step.bus.4": "Arriver",
+    "slotOrder.step.paint.1": "Peindre",
+    "slotOrder.step.paint.2": "Laisser sécher",
+    "slotOrder.step.paint.3": "L’accrocher",
+    "slotOrder.step.party.1": "Allumer les bougies",
+    "slotOrder.step.party.2": "Chanter",
+    "slotOrder.step.party.3": "Manger le gâteau",
+    "slotOrder.zone.day": "Jour",
+    "slotOrder.zone.night": "Nuit",
+    "slotOrder.zone.morning": "Matin",
+    "slotOrder.zone.afternoon": "Après-midi",
+    "slotOrder.zone.evening": "Soir",
+    "slotOrder.sky.look": "Regarde le ciel. Le soleil est-il levé ?",
+    "shapeBoard.cue.sphere": "Une sphère est ronde partout, comme un ballon.",
+    "shapeBoard.cue.cube": "Un cube a 6 faces plates, toutes des carrés.",
+    "shapeBoard.cue.cylinder": "Un cylindre a deux bouts ronds et plats.",
+    "shapeBoard.cue.cone": "Un cône a une pointe et un fond rond et plat.",
+    "shapeBoard.cue.cuboid": "Un pavé est une boîte : 6 faces plates, longues ou courtes.",
+    "shapeBoard.bin.flat": "Plat",
+    "shapeBoard.bin.solid": "Solide",
+    "shapeBoard.bin.rolls": "Roule",
+    "shapeBoard.bin.stacks": "S’empile",
+    "shapeBoard.bin.both": "Les deux",
+    "shapeBoard.bin.corners": "A des coins",
+    "shapeBoard.bin.round": "Rond",
+    "shapeBoard.cc.oval": "Un ovale est rond aussi. Il n’a pas de coin.",
+    "shapeBoard.cc.turned": "Tourne-la : elle a toujours ses coins.",
+    "shapeBoard.cue.circle": "Un cercle est rond, sans coin.",
+    "shapeBoard.cue.oval": "Un ovale est étiré, pas rond.",
+    "shapeBoard.cue.square": "Un carré a 4 côtés égaux.",
+    "shapeBoard.cue.rect": "Un rectangle a 4 coins, 2 côtés longs et 2 côtés courts.",
+    "shapeBoard.cue.triangle": "Un triangle a 3 coins.",
+    "shapeBoard.cue.trapezoid": "Celui-ci est coupé en haut. Ce n’est pas un triangle.",
+    "shapeBoard.cue.diamond": "Un losange a 4 côtés égaux et se tient sur un coin.",
+    "shapeBoard.cue.pentagon": "Un pentagone a 5 côtés.",
+    "shapeBoard.cue.hexagon": "Un hexagone a 6 côtés.",
+    "shapeBoard.squareVsRect": "Un carré a 4 côtés égaux. Un rectangle a 2 côtés longs et 2 courts.",
+    "shapeBoard.rect.missed": "Regarde encore. Un rectangle peut être debout ou tourné.",
+    "shapeBoard.parts.more": "Il y en a d’autres. Trouve-les tous.",
+    "shapeBoard.corners.hint": "Les coins sont les pointes.",
+    "shapeBoard.sides.hint": "Un côté est la ligne droite entre deux coins.",
+    "shapeBoard.round.noCorners": "Un cercle n’a pas de coin. Il est tout rond.",
+    "shapeBoard.round.curved": "Un cercle n’a pas de côté droit. Suis-le : il est courbe.",
+    "shapeBoard.count.each": "Compte chaque côté, un par un.",
+    "shapeBoard.count.which": "Compte les côtés de chaque forme.",
+    "shapeBoard.match.colour": "Même couleur, autre forme. Regarde les coins.",
+    "shapeBoard.match.size": "Grande ou petite, une forme reste la même forme.",
+    "shapeBoard.match.turned": "Tourne-la. C’est toujours la même forme.",
+    "shapeBoard.match.hole": "Cette pièce ne rentre pas. Essaie un autre trou.",
+    "shapeBoard.roll.sphere": "La balle roule. Elle n’a pas de face plate.",
+    "shapeBoard.roll.cube": "Un cube a des faces plates. Il glisse mais ne roule pas.",
+    "shapeBoard.roll.cuboid": "Une boîte a des faces plates, elle s’empile.",
+    "shapeBoard.roll.cylinder": "Debout, il s’empile. Couché, il roule.",
+    "shapeBoard.roll.cone": "Un cône s’empile sur son fond plat et roule en rond.",
+    "shapeBoard.roll.pyramid": "Une pyramide a un fond plat, elle s’empile.",
+    "shapeBoard.roll.tower": "Une tour a besoin de dessus et de dessous plats.",
+    "shapeBoard.sf.solidInFlat": "On peut le prendre dans la main. Il est solide.",
+    "shapeBoard.sf.flatInSolid": "Il se pose à plat sur le papier. Il est plat.",
+    "shapeBoard.sf.ballCircle": "La balle est ronde et ombrée. On peut la tenir. Un cercle plat reste sur le papier.",
+    "shapeBoard.compose.noFit": "Ça ne rentre pas. Essaie une autre pièce.",
+    "scene.replay": "Réécouter",
+    "scene.sticker": "Autocollant gagné !",
+    "scene.grid-moves.river": "La rivière bloque le chemin. Cherche le pont.",
+    "shapeBoard.odd.sameGroup": "Ceux-là sont pareils. Cherche celui qui est différent.",
+    "shapeBoard.odd.turned": "Tourner une forme ne la change pas. Cherche une autre forme.",
+    "shapeBoard.build.fell": "Oh, ça tombe ! Essaie un bloc plus large en bas.",
+    "shapeBoard.puzzle.spare": "Celle-ci ne va pas ici. Essaie autrement.",
+    "shapeBoard.puzzle.tryAnother": "Pas tout à fait. Essaie un autre endroit.",
+    "shapeBoard.object.clock": "horloge",
+    "shapeBoard.object.plate": "assiette",
+    "shapeBoard.object.wheel": "roue",
+    "shapeBoard.object.coin": "pièce",
+    "shapeBoard.object.window": "fenêtre",
+    "shapeBoard.object.tile": "carreau",
+    "shapeBoard.object.cushion": "coussin",
+    "shapeBoard.object.napkin": "serviette",
+    "shapeBoard.object.door": "porte",
+    "shapeBoard.object.book": "livre",
+    "shapeBoard.object.phone": "téléphone",
+    "shapeBoard.object.bed": "lit",
+    "shapeBoard.object.roof": "toit",
+    "shapeBoard.object.sign": "panneau",
+    "shapeBoard.object.sail": "voile",
+    "shapeBoard.object.pizza": "part de pizza",
+    "shapeBoard.object.kite": "cerf-volant",
+    "shapeBoard.object.ball": "ballon",
+    "shapeBoard.object.dice": "dé",
+    "shapeBoard.object.tin": "boîte de conserve",
+    "shapeBoard.object.hat": "chapeau de fête",
+    "shapeBoard.object.box": "boîte",
+    "scene.shape-board.wrong": "Pas tout à fait. Regarde encore les formes.",
+    "scene.shape-board.none": "Aucun",
+    "scene.shape-board.already": "Déjà compté !",
+    "scene.shape-board.tryIt": "Touche un solide pour l’essayer.",
+    "scene.shape-board.kind.side": "Côté",
+    "scene.shape-board.kind.corner": "Coin",
+    "scene.shape-board.kind.curve": "Courbe",
+    "scene.shape-board.picked": ({ n }) => `${n} choisi(s)`,
+    "scene.shape-board.count": ({ n }) => `${n}`,
+    "scene.shape-board.partOff": ({ kind, n, total }) => `${kind} ${n} sur ${total}`,
+    "scene.shape-board.partOn": ({ kind, n, total }) => `${kind} ${n} sur ${total}, compté`,
+    "scene.shape-board.pieceAria": ({ name }) => `${name}, choix`,
+    "scene.shape-board.spot": ({ n }) => `Place ${n}`,
+    "scene.shape-board.binEmpty": ({ name }) => `${name}, vide`,
+    "scene.shape-board.binHolds": ({ name, piece }) => `${name} : ${piece}`,
+    "scene.shape-board.chipAria": ({ piece, bin }) => `${piece} dans ${bin}, touche pour reprendre`,
+    "scene.shape-board.placed": ({ piece, bin }) => `${piece} mis dans ${bin}`,
+    "scene.shape-board.removed": ({ piece }) => `${piece} repris`,
+    "scene.shape-board.demo": ({ piece, result }) => `${piece} : ${result}`,
+    "scene.grid-moves.cellAria": ({ row, col, what }) => (what ? `Rangée ${row}, colonne ${col} : ${what}` : `Rangée ${row}, colonne ${col}`),
+    "scene.grid-moves.walkerAt": ({ who, row, col }) => `${who} est rangée ${row}, colonne ${col}`,
+    "scene.grid-moves.queue": ({ n }) => (n === 1 ? "1 déplacement prêt" : `${n} déplacements prêts`),
+    "scene.measure-compare.optionAria": ({ pos, name }) => `${pos} : ${name}`,
+    "scene.measure-compare.optionPlain": ({ pos }) => pos,
+    "art.solid.cuboid": "boîte",
+    "slotOrder.sky.firstThen": "Lequel arrive en premier dans la journée ?",
+    "slotOrder.act.wake": "Se réveiller",
+    "slotOrder.act.dress": "S’habiller",
+    "slotOrder.act.breakfast": "Petit-déjeuner",
+    "slotOrder.act.school": "Aller à l’école",
+    "slotOrder.act.lunch": "Déjeuner",
+    "slotOrder.act.play": "Jouer dehors",
+    "slotOrder.act.snack": "Goûter",
+    "slotOrder.act.walk": "Rentrer à pied",
+    "slotOrder.act.brush": "Se brosser les dents",
+    "slotOrder.act.dinner": "Dîner",
+    "slotOrder.act.bath": "Bain",
+    "slotOrder.act.pyjamas": "Pyjama",
+    "slotOrder.act.story": "Histoire du soir",
+    "slotOrder.act.sleep": "Dormir",
+    "slotOrder.act.stars": "Regarder les étoiles",
+    "slotOrder.act.moon": "Voir la lune",
+    "slotOrder.slot.before": "Avant",
+    "slotOrder.slot.now": "Maintenant",
+    "slotOrder.slot.later": "Après",
+    "slotOrder.bnl.putLater": "Celui-là vient après maintenant. Qu’est-ce qui s’est passé avant ?",
+    "slotOrder.bnl.putBefore": "Celui-là est déjà arrivé. Qu’est-ce qui vient après ?",
+    "slotOrder.bnl.order": "Mets-les dans l’ordre où ça arrive.",
+    "slotOrder.bnl.wash.1": "Se laver les mains",
+    "slotOrder.bnl.wash.2": "Déjeuner",
+    "slotOrder.bnl.wash.3": "Essuyer la table",
+    "slotOrder.bnl.wash.4": "Faire la sieste",
+    "slotOrder.bnl.shoes.1": "Mettre les chaussettes",
+    "slotOrder.bnl.shoes.2": "Mettre les chaussures",
+    "slotOrder.bnl.shoes.3": "Sortir",
+    "slotOrder.bnl.shoes.4": "Jouer au parc",
+    "slotOrder.bnl.paint.1": "Prendre la peinture",
+    "slotOrder.bnl.paint.2": "Peindre un tableau",
+    "slotOrder.bnl.paint.3": "Laisser sécher",
+    "slotOrder.bnl.paint.4": "L’accrocher",
+    "slotOrder.bnl.plant.1": "Planter la graine",
+    "slotOrder.bnl.plant.2": "L’arroser",
+    "slotOrder.bnl.plant.3": "Attendre au soleil",
+    "slotOrder.bnl.plant.4": "Voir la fleur",
+    "slotOrder.bnl.cake.1": "Mélanger la pâte",
+    "slotOrder.bnl.cake.2": "Cuire le gâteau",
+    "slotOrder.bnl.cake.3": "Manger le gâteau",
+    "slotOrder.bnl.cake.4": "Laver les assiettes",
+    "slotOrder.bnl.bed.1": "Prendre un bain",
+    "slotOrder.bnl.bed.2": "Mettre le pyjama",
+    "slotOrder.bnl.bed.3": "Lire une histoire",
+    "slotOrder.bnl.bed.4": "S’endormir",
+    "slotOrder.size.small": "Petit",
+    "slotOrder.size.big": "Grand",
+    "slotOrder.size.middle": "Milieu",
+    "slotOrder.size.arrow": "Regarde les noms aux bouts : où va le petit ?",
+    "slotOrder.size.closer": "Deux sont mal placés. Compare-les encore.",
+    "slotOrder.size.tooBig": "Celui-là est plus grand que le grand.",
+    "slotOrder.size.tooSmall": "Celui-là est plus petit que le petit.",
+    "slotOrder.dir.shortest": "Le plus court",
+    "slotOrder.dir.longest": "Le plus long",
+    "slotOrder.dir.lightest": "Le plus léger",
+    "slotOrder.dir.heaviest": "Le plus lourd",
+    "slotOrder.track.alreadyThere": "Ce nombre est déjà sur la piste.",
+    "slotOrder.track.between": "Quel nombre va entre ses voisins ?",
+    "slotOrder.track.smallFirst": "Le plus petit nombre va en premier.",
+    "slotOrder.track.order": "Les nombres grandissent en avançant.",
+    "scene.tap.removed": "enlevé",
+    "scene.tap.askStone": "Quel nombre vient ici ?",
+    "scene.tapFill.add": "Ajouter un jeton",
+    "scene.tapFill.takeBack": "Reprendre ce jeton",
+    "scene.tapFill.full": "Le cadre est plein !",
+    "howManyLastTag.feedback.lastNumber": "Le dernier nombre qu'on dit, c'est combien il y en a.",
+    "howManyLastTag.feedback.skipped": "Touche chaque objet une seule fois. En as-tu oublié un ou touché un deux fois ?",
+    "howManyAllTogether.hint.recount": "Touche chaque objet encore, un par un, et dis les nombres.",
+    "howManyAllTogether.hint.lastWord": "Le dernier nombre qu'on dit, c'est combien il y en a en tout.",
+    "emptyBasket.hint.zero": "Le panier n'est pas une chose à compter. Il ne reste rien : zéro.",
+    "emptyBasket.hint.removed": "Certains sont partis. Compte ceux qui restent.",
+    "emptyBasket.hint.recount": "Compte encore, en touchant chacun.",
+    "countOn.hintStart": "Ce nombre est déjà sous le tissu. Continue de compter à partir de lui !",
+    "countOn.hintNotFromOne": "Pas besoin de commencer à 1. Il y en a déjà sous le tissu.",
+    "countOn.hintTooFar": "Un pas à la fois. Dis le nombre suivant pour chaque objet.",
+    "count.thirty.feedback.repeat": "On a déjà dit ce nombre. Fais un pas de plus.",
+    "count.thirty.feedback.skip": "Celui-là saute un nombre. Compte la pierre suivante.",
+    "count.thirty.feedback.decade": "Écoute les dizaines. Dis les nombres lentement, un par un.",
+    "count.thirty.feedback.tensAsOnes": "On compte de dix en dix. Saute encore de dix !",
+    "count.back.feedback.up": "Le compte à rebours descend. Après la dernière pierre, le nombre est plus petit.",
+    "count.back.feedback.repeat": "On l'a déjà dit. Descends d'un pas.",
+    "count.back.feedback.skip": "Celui-là saute un nombre. Descends d'un seul pas.",
+    "count.back.feedback.teenSlip": "Écoute les dizaines et les unités. Compte à rebours lentement, un par un.",
+    "count.back.feedback.stopAtOne": "Encore un ! Décollage à zéro.",
+    "makeTen.feedback.same": "Le même nombre ne fait pas toujours dix. Compte les places vides.",
+    "makeTen.feedback.offByOne": "Recompte le cadre, un par un : 1, 2, 3, jusqu'à 10.",
+    "tenFrame.feedback.fullRow": "Une rangée pleine, c'est 5, puis encore.",
+    "tenFrame.feedback.countEmpty": "Compte les places vides.",
+    "estimate.feedback.compare": "Regarde les deux piles. Laquelle a l'air plus grande ?",
+    "estimate.feedback.anchorHint": "Compare avec le groupe de 5 que tu connais.",
+    "estimate.feedback.wasClose": "C'était proche ! À 2 près, c'est proche.",
+    "estimate.feedback.wasFar": "Recompte. C'était plus loin que 2. Maintenant tu sais à quoi ça ressemble !",
     "flashDots.feedback.regroup": "Cherche de petits groupes, comme 2 et 1.",
     "flashDots.feedback.offByOne": "Presque ! Regarde encore, un de plus ou un de moins.",
     "tenFrame.feedback.count": "Regarde encore et compte les jetons un par un : 1, 2, 3.",
@@ -1215,6 +2441,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "pickRightWay.feedback.sixNine": "Le 6 a son ventre en bas. Le 9 l’a en haut.",
     "pickRightWay.feedback.digitOrder": "Dis d’abord les dizaines. Le premier chiffre vient en premier.",
     "pickRightWay.feedback.lookalike": "Presque, mais regarde sa forme. Essaie encore.",
+    "traceNumeral.feedback.firstStroke": "Regarde où le crayon part et dans quel sens il va d’abord. Essaie encore.",
+    "traceNumeral.feedback.strokeCount": "Compte chaque fois que le crayon se lève. Le 4 et le 5 ont deux traits.",
+    "traceNumeral.feedback.tensFirst": "Écris d’abord les dizaines, comme tu le dis.",
     "isZero.feedback.oneNotZero": "Un, c’est une chose. Zéro, c’est aucune.",
     "isZero.feedback.emptyMeansZero": "Zéro veut dire rien dedans. Cherche le vide.",
     "isZero.feedback.zeroFirst": "Zéro vient en premier, avant 1.",
@@ -1292,6 +2521,47 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "art.char.cat": "chat",
     "art.char.dog": "chien",
     "art.char.robot": "robot",
+    "art.thing.feather": "plume",
+    "art.thing.mouse": "souris",
+    "art.thing.apple": "pomme",
+    "art.thing.cat": "chat",
+    "art.thing.bike": "vélo",
+    "art.thing.car": "voiture",
+    "art.thing.elephant": "éléphant",
+    "art.thing.ship": "bateau",
+    "art.thing.balloon": "ballon",
+    "art.thing.rock": "caillou",
+    "art.thing.blink": "clignement des yeux",
+    "art.thing.clap": "taper des mains",
+    "art.thing.wash": "se laver les mains",
+    "art.thing.brush": "se brosser les dents",
+    "art.thing.snack": "manger une collation",
+    "art.thing.story": "histoire",
+    "art.thing.bath": "bain",
+    "art.thing.walk": "marcher jusqu’au magasin",
+    "art.thing.film": "regarder un film",
+    "art.thing.school": "journée d’école",
+    "art.thing.sleep": "dormir",
+    "howlong.fb.hint.bar": "Regarde la barre : dormir dure longtemps, longtemps.",
+    "howlong.fb.hint.replay": "Regarde encore : la barre qui finit en dernier prend plus de temps.",
+    "howlong.fb.hint.first": "Regarde la barre qui a fini en premier. Celle-là prend moins de temps.",
+    "tools.fb.balanceNotLong": "Une balance dit le lourd, pas le long. Aligne les bouts.",
+    "tools.fb.rulerNotHeavy": "Aligner ne dit pas le lourd. Utilise une balance.",
+    "tools.fb.pourShows": "Verse l'un dans l'autre et regarde lequel déborde.",
+    "tools.fb.alignStart": "Commence à la même ligne. Puis regarde lequel dépasse.",
+    "activity.heavy.tip": "Regarde : le côté lourd descend.",
+    "activity.heavy.lighterUp": "Le côté léger monte. Touche celui qui monte.",
+    "activity.heavy.bigTrap": "Grand ne veut pas dire lourd. Regarde la balance.",
+    "activity.heavy.words": "Regarde : le plus lourd descend, le plus léger monte.",
+    "art.bar.pencil": "crayon",
+    "art.bar.ribbon": "ruban",
+    "art.bar.snake": "serpent",
+    "art.bar.tower": "tour",
+    "activity.longerShorter.hintAlign": "Aligne les bouts.",
+    "activity.longerShorter.feedbackOverhang": "Celui-ci dépasse plus.",
+    "activity.holdsMore.spills": "Regarde, ça déborde ! Celui-ci est trop petit.",
+    "activity.holdsMore.tallTrap": "Plus haut ne veut pas dire plus. Le plus large contient plus.",
+    "activity.holdsMore.lessHint": "Moins veut dire une plus petite quantité. Choisis celui qui contient la plus petite quantité.",
     "nav.documentation": "Docs",
     "nav.blog": "Blogue",
     "nav.parentArea": "Espace parent",
@@ -1491,10 +2761,21 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "appNav.brandName": "Learn Core Skills",
     "appNav.languageAriaLabel": ({ languageLabel }) => `Langue : ${languageLabel}`,
     "scene.aria.slotNumber": ({ n }) => `Place ${n}`,
+    "scene.slot-order.cardAria": ({ name }) => `${name}, choix`,
+    "scene.slot-order.slotEmpty": ({ n, name }) => (name ? `Place ${n} (${name}), vide` : `Place ${n}, vide`),
+    "scene.slot-order.slotFilled": ({ n, name, card }) => (name ? `Place ${n} (${name}) : ${card}` : `Place ${n} : ${card}`),
+    "scene.slot-order.placed": ({ card, n }) => `${card} posé à la place ${n}`,
+    "scene.slot-order.cleared": ({ n }) => `Place ${n} reprise`,
     "scene.pick.groupAria": ({ n }) => (n === 0 ? "vide" : n === 1 ? "1 objet" : `${n} objets`),
     "scene.build-set.itemAria": ({ zone }) => `Objet, dans ${zone}`,
     "scene.build-set.zoneAria": ({ name, count }) => `${name} : ${count}`,
     "scene.build-set.count": ({ n }) => `${n}`,
+    "scene.tap.objectAria": ({ n, total }) => `Objet ${n} sur ${total}`,
+    "scene.tap.said": ({ n }) => `${n}`,
+    "scene.tap.cloth": ({ n }) => `${n} sous le tissu`,
+    "scene.tap.stoneAria": ({ n }) => `Pierre ${n}`,
+    "scene.tapFill.frameAria": ({ filled, empty }) => `${filled} remplis, ${empty} vides`,
+    "scene.tapFill.count": ({ n }) => `${n} pour l'instant`,
     "numberHunt.feedback.lookalike": ({ picked, target }) => `C’est le ${picked}. Cherche le ${target}.`,
 
     "languageFlagControl.ariaLabel": "Préférence de langue",

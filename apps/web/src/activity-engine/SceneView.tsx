@@ -7,6 +7,10 @@ import { CountersScene } from "./scenes/CountersScene.js";
 import { NumberLineScene } from "./scenes/NumberLineScene.js";
 import { CountPathScene } from "./scenes/CountPathScene.js";
 import { BuildSetScene } from "./scenes/BuildSetScene.js";
+import { SlotOrderScene } from "./scenes/SlotOrderScene.js";
+import { ShapeBoardScene } from "./scenes/ShapeBoardScene.js";
+import { GridMovesScene } from "./scenes/GridMovesScene.js";
+import { MeasureCompareScene } from "./scenes/MeasureCompareScene.js";
 import { PickGroupScene } from "./scenes/PickGroupScene.js";
 import { TenFrameScene } from "./scenes/TenFrameScene.js";
 
@@ -29,6 +33,10 @@ const sceneRenderers: SceneRegistry = {
   "pick-group": PickGroupScene,
   "count-path": CountPathScene,
   "build-set": BuildSetScene,
+  "slot-order": SlotOrderScene,
+  "shape-board": ShapeBoardScene,
+  "grid-moves": GridMovesScene,
+  "measure-compare": MeasureCompareScene,
 };
 
 /** Scene types the child answers *inside* (tapping objects) — they replace the default answer
@@ -68,7 +76,16 @@ export function isSceneSupported(scene: { type: string } | undefined): scene is 
 }
 
 export function isAnsweringScene(scene: Scene): boolean {
+  // 051 F6: a count-path in tap mode is a display scene (the child taps stones, then answers below);
+  // a ten-frame in tapFill mode is an answering scene (build the number, press Done).
+  if (scene.type === "count-path" && scene.tap !== undefined) return false;
+  if (scene.type === "ten-frame") return scene.tapFill !== undefined;
   return answeringSceneTypes.has(scene.type);
+}
+
+/** True when the child must make taps inside the scene before the answer controls appear (051 F6). */
+export function isTapGated(scene: Scene): boolean {
+  return (scene.type === "counters" || scene.type === "count-path") && scene.tap !== undefined;
 }
 
 export interface SceneViewProps {
@@ -78,6 +95,8 @@ export interface SceneViewProps {
   outcome: SceneOutcome;
   reducedMotion: boolean;
   onAnswer?: (answer: string) => void;
+  /** 051 F6: tap-mode scenes call this when every required tap is made. */
+  onReady?: () => void;
   correctAnswer?: number | string;
 }
 
@@ -87,17 +106,19 @@ export function SceneView({
   outcome,
   reducedMotion,
   onAnswer,
+  onReady,
   correctAnswer,
 }: SceneViewProps) {
   const Renderer = sceneRenderers[scene.type] as ComponentType<SceneRendererProps<Scene>> | undefined;
   if (!Renderer) return null;
   const answering = isAnsweringScene(scene);
+  const interactive = answering || isTapGated(scene);
   return (
     // A display-only scene is one image; an answering scene is a group, so its controls stay
     // reachable by assistive technology (role="img" would hide them).
     <div
       className="scene"
-      role={answering ? "group" : "img"}
+      role={interactive ? "group" : "img"}
       aria-label={label}
       data-scene-type={scene.type}
     >
@@ -106,6 +127,7 @@ export function SceneView({
         outcome={outcome}
         reducedMotion={reducedMotion}
         {...(answering && onAnswer && { onAnswer })}
+        {...(onReady && { onReady })}
         {...(correctAnswer !== undefined && { correctAnswer })}
       />
     </div>

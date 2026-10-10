@@ -17,6 +17,26 @@ export interface SceneBase {
   caption?: string;
 }
 
+/**
+ * 051 (F6) touch-once tap mode, shared by `counters` and `count-path`. The child taps objects (or
+ * stones) one at a time; each tap says its number (`tags: "numbers"`) and the last number glows
+ * (`highlightLast`). The scene reports "done" once `target` taps are made, which unlocks the answer
+ * controls. Absent = the scene renders exactly as before.
+ */
+export interface TapMode {
+  tags: "numbers" | "none";
+  /** The last tapped number stays highlighted (the number that tells "how many"). */
+  highlightLast?: boolean;
+  /** Taps required before the question can be answered (default: every tappable object / shown stone). */
+  target?: number;
+  /** counters: the first `hidden` objects sit under a cloth with a count badge; tapping starts after them. */
+  hidden?: number;
+  /** Tags count `up` from the start (default) or `down` from the total. */
+  direction?: "up" | "down";
+  /** counters: a tapped object leaves (fades with a strike) instead of getting a tag. */
+  remove?: boolean;
+}
+
 /** Groups of identical objects, drawn one by one (049-activity-engine). */
 export interface CountersScene extends SceneBase {
   type: "counters";
@@ -30,6 +50,12 @@ export interface CountersScene extends SceneBase {
   transform?: "spread" | "squeeze" | "add" | "remove";
   /** 051 (data only): the change happened under a cover, so the child never saw it. */
   covered?: boolean;
+  /** 051 (F6): touch-once tap mode (number tags, last number highlighted, cloth over `hidden` objects). */
+  tap?: TapMode;
+  /** 051 (F6): how the objects sit with `tap`: one `row` (default), `scatter`ed over a field (seeded by
+   *  `layoutSeed`), or two `clusters`. */
+  layout?: "row" | "scatter" | "clusters";
+  layoutSeed?: number;
 }
 
 /** One or two ten-frames with `filled` cells (0..20 total). */
@@ -41,6 +67,12 @@ export interface TenFrameScene extends SceneBase {
   /** Counters hiding under a leaf: every cell after `filled` is covered by a leaf; `hidden` counters
    *  sit under it and show once the child has answered ("Hide the Counters"). */
   hidden?: number;
+  /**
+   * 051 (F6) *answering* build mode: the child taps empty cells to add counters (left to right, top
+   * row first), taps an added counter to take it back, then presses Done. The submitted answer is the
+   * number of counters ADDED beyond `prefilled` ("show 7" submits 7, "fill to 10" submits 10 - a).
+   */
+  tapFill?: { target: number; prefilled?: number };
 }
 
 /** A number line from `min` to `max` (tick every `step`); `marked` values get hop arcs between
@@ -90,6 +122,12 @@ export interface CountPathScene extends SceneBase {
    * `noObject` lists pad indexes that show a said number but no object.
    */
   paths: { optionId: string; numbers: (number | null)[]; noObject?: number[] }[];
+  /**
+   * 051 (F6) touch-once tap mode: ONE path (`paths[0]`) of stepping stones; the last `tap.target`
+   * stones are tapped in order (each says its number), then a "?" stone is left for the answer
+   * controls. `tap.direction: "down"` draws the countdown launch pad. Not an answering scene.
+   */
+  tap?: TapMode;
 }
 
 /** A shape, solid, vessel or character drawn by apps/web's shared art module (051). `art` is a
@@ -125,24 +163,49 @@ export interface BuildSetScene extends SceneBase {
 export interface SlotOrderScene extends SceneBase {
   type: "slot-order";
   variant: "strip" | "track" | "pattern" | "sky" | "size";
-  /** Some slots are pre-filled with `fixed` (a card id). */
-  slots: { id: string; fixed?: string }[];
-  cards: { id: string; glyph: string; /** i18n key. */ label?: string; size?: number }[];
+  /** Some slots are pre-filled with `fixed` (a card id); `glyph` draws a slot (a sun, a house); `label` is an i18n key shown and spoken for it. */
+  slots: { id: string; fixed?: string; glyph?: string; label?: string }[];
+  /** `copies` offers the same card several times (a pattern token reused); `size` is a relative scale (about 1-6). */
+  cards: { id: string; glyph: string; /** i18n key. */ label?: string; size?: number; copies?: number }[];
   /** Slot-aligned card ids; several arrays when ties allow alternatives. */
   solution: string[] | string[][];
   background?: "week" | "routine" | "sky" | "street" | "track";
+  /** i18n keys of the hint a wrong answer earns: reversed, two neighbours swapped, anything else. */
+  hints?: { reversed?: string; swapped?: string; wrong?: string };
+  /** Specific misconceptions: an encoded wrong answer -> the i18n key of its hint (beats `hints`). */
+  misses?: Record<string, string>;
   layoutSeed: number;
 }
 
 /** 051 *answering* scene (F3): tap/trace/sort/match shapes drawn from the art module (see `encodeShapeBoard`). */
 export interface ShapeBoardScene extends SceneBase {
   type: "shape-board";
+  /**
+   * tap / hunt: tap pieces (or the `parts` of the one drawn piece); answer = tapped ids, sorted.
+   * trace: tap the `parts` in order; answer = ids in tapped order.
+   * sort / try: put each piece in a bin (try shows what the solid does first); answer = `id:bin` pairs, sorted.
+   * match / inset: put a piece in a bin that is drawn as the shape it must fit; same answer.
+   * compose: fill the bins (slots of a bigger shape) with pieces; answer = `slot:kind` pairs, where a
+   * piece's kind is its id without trailing digits (`sq1`, `sq2` are both `sq`: interchangeable).
+   */
   mode: "tap" | "sort" | "match" | "inset" | "trace" | "try" | "compose" | "hunt";
-  pieces: { id: string; art: ArtKey; rotation?: number; x?: number; y?: number }[];
+  /** `x`/`y` place a piece in a hunt scene (percent of the field); `label` (i18n key) names an object and is shown small under it; `size` is its edge in px (default 72); `tone` (0-4) picks its colour so colour never gives the answer away. */
+  pieces: { id: string; art: ArtKey; rotation?: number; x?: number; y?: number; label?: string; size?: number; tone?: number }[];
+  /** Tap/trace targets on the drawn shape (the first piece): sides, corners or the curve of a circle. */
   parts?: { id: string; kind: "side" | "corner" | "curve" }[];
-  /** `label` is an i18n key. */
-  bins?: { id: string; label: string }[];
+  /** `label` is an i18n key. `art` draws the shape the bin stands for (a hole, a shelf); `x`/`y` place a compose slot in a grid of cells. */
+  bins?: { id: string; label?: string; art?: ArtKey; tone?: number; x?: number; y?: number }[];
   solution: string[] | Record<string, string>;
+  /** A single tap picks the one answer and submits it (tap/hunt with one right piece). */
+  single?: boolean;
+  /** Offer a "None" button (the right answer can be "no corners"). */
+  allowNone?: boolean;
+  /** i18n key of the hint a wrong answer earns; `misses` maps an exact wrong answer to a more specific one. */
+  hints?: { wrong?: string };
+  misses?: Record<string, string>;
+  /** Part kind the child is asked for (tap/trace with `parts`); only used to name it for assistive technology. */
+  ask?: "side" | "corner" | "curve";
+  background?: "room" | "kitchen" | "playground" | "street" | "paper";
   layoutSeed: number;
 }
 
@@ -154,8 +217,23 @@ export interface GridMovesScene extends SceneBase {
   start?: { cell: string; facing?: "U" | "D" | "L" | "R" };
   goal?: string | string[];
   obstacles?: string[];
+  /** Target tiles to copy (`place` with several tokens: cell -> token id). */
   model?: Record<string, string>;
+  /** Palette (`place`) or the walker (`move`/`route`, the first token); `glyph` is an art key. */
   tokens?: { id: string; glyph: string }[];
+  /** Arrow buttons offered, in this order (default all four): a horizontal-only level offers `L`/`R`. */
+  pad?: ("U" | "D" | "L" | "R")[];
+  /** Pad wording: `dir` = Up/Down/Left/Right, `fwd` = Up/Down/Back/Forward (right is forward). */
+  words?: "dir" | "fwd";
+  /** Drawings standing on cells: cell -> art key (a box to put the cat by, a star at the goal). */
+  marks?: Record<string, ArtKey>;
+  /** Do not draw the goal (the child follows spoken directions instead of steering to a star). */
+  hideGoal?: boolean;
+  /** Most moves the child may line up. */
+  maxMoves?: number;
+  /** i18n key of the hint a wrong answer earns; `misses` maps an exact wrong answer to a more specific one. */
+  hints?: { wrong?: string };
+  misses?: Record<string, string>;
   layoutSeed: number;
 }
 

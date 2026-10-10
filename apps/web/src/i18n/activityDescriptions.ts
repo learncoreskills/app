@@ -105,6 +105,10 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
     en: "Pick the number that is written the right way, not backwards.",
     fr: "Choisis le chiffre écrit dans le bon sens, pas à l'envers.",
   },
+  "preschool-trace-the-numeral": {
+    en: "Learn how to write a number: which way the pencil goes first, how many strokes, which digit comes first.",
+    fr: "Apprends à écrire un chiffre : dans quel sens part le crayon, combien de traits, quel chiffre en premier.",
+  },
   "preschool-empty-basket": {
     en: "Take objects out of a basket one by one and see what is left, even nothing.",
     fr: "Retire des objets d'un panier un par un et vois ce qu'il reste, même rien.",
@@ -169,6 +173,10 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
     en: "Look at a shape and say if a number tells its sides or its corners.",
     fr: "Regarde une forme et dis si un nombre indique ses côtés ou ses coins.",
   },
+  "corners-and-curves": {
+    en: "Drag each shape to the mat for shapes with corners or the mat for round shapes.",
+    fr: "Glisse chaque forme sur le tapis des formes à coins ou sur celui des formes rondes.",
+  },
   "preschool-robot-says": {
     en: "Follow the robot's instructions to move it to the target.",
     fr: "Choisis les instructions qui amènent le robot jusqu'à la cible.",
@@ -188,6 +196,18 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
   "preschool-fill-the-gap": {
     en: "Find the missing object in a row of things.",
     fr: "Trouve l'objet qui manque dans une rangée.",
+  },
+  "preschool-sort-into-bins": {
+    en: "Put the mixed-up things into bins so the ones that look alike go together.",
+    fr: "Mets les objets mélangés dans les bacs : ceux qui se ressemblent vont ensemble.",
+  },
+  "robot-grid-moves": {
+    en: "Line up arrow cards to program the robot, then press Go to send it to the star.",
+    fr: "Aligne des cartes flèches pour programmer le robot, puis appuie sur Vas-y pour l’envoyer à l’étoile.",
+  },
+  "before-now-later": {
+    en: "One picture is happening now. Put the other pictures before it or later.",
+    fr: "Une image se passe maintenant. Mets les autres images avant ou après.",
   },
   "preschool-when-does-it-happen": {
     en: "Pick when something happens: sunny or dark, morning, afternoon or night.",
@@ -500,5 +520,53 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
   "syllabus-g2-adds-subtracts-100": {
     en: "Add or subtract 100 in your head: only the hundreds digit changes.",
     fr: "Ajoute ou retire 100 de tête : seul le chiffre des centaines change.",
+  },
+  "snack-nibbles": {
+    en: "Feed the hungry mouse the snacks you are asked for and see how many are left.",
+    fr: "Donne à la souris affamée les collations demandées et regarde combien il en reste.",
+  },
+  "how-many-left": {
+    en: "Tap the objects that go away, then pick how many are left.",
+    fr: "Touche les objets qui partent, puis choisis combien il en reste.",
+  },
+  "one-more-one-less": {
+    en: "See one more object come, or tap one away, then pick how many there are now.",
+    fr: "Vois un objet de plus arriver, ou fais-en partir un, puis choisis combien il y en a maintenant.",
+  },
+  "ab-bead-string": {
+    en: "Thread the missing beads to keep the bead pattern going.",
+    fr: "Enfile les perles qui manquent pour continuer la suite.",
+  },
+  "clap-stomp-copy": {
+    en: "Copy the clap and stomp beat by tapping the two big buttons in order.",
+    fr: "Copie le rythme mains et pieds en touchant les deux gros boutons dans l’ordre.",
+  },
+  "pattern-train": {
+    en: "Fix the train: put the missing wagons where the pattern needs them.",
+    fr: "Répare le train : mets les wagons qui manquent là où la suite les demande.",
+  },
+  "sort-the-laundry": {
+    en: "Sort the laundry: put each piece of clothing in the bin with the same kind.",
+    fr: "Trie le linge : mets chaque vêtement dans le bac du même genre.",
+  },
+  "shoe-shop-pairs": {
+    en: "Put the shoes into boxes two by two to make pairs. A lonely shoe stays out.",
+    fr: "Range les chaussures deux par deux dans les boîtes pour faire des paires. Une chaussure seule reste dehors.",
+  },
+  "bigger-smaller-basket": {
+    en: "Fill the empty basket so it has more, fewer or the same as the full one.",
+    fr: "Remplis le panier vide pour qu’il en ait plus, moins ou autant que le panier plein.",
+  },
+  "bridge-builder": {
+    en: "The river is in the way. Find the bridge and take the robot to the star another way.",
+    fr: "La rivière bloque le chemin. Trouve le pont et mène le robot à l’étoile autrement.",
+  },
+  "build-it-again": {
+    en: "Build the tower. If it falls, build it again with a wider block at the bottom.",
+    fr: "Construis la tour. Si elle tombe, recommence avec un bloc plus large en bas.",
+  },
+  "puzzle-try-again": {
+    en: "Fit each piece into its hole. Some pieces do not fit: try another way.",
+    fr: "Place chaque pièce dans son trou. Certaines ne vont nulle part : essaie autrement.",
   },
 };

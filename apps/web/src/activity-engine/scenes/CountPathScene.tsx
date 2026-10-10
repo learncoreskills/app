@@ -1,8 +1,9 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import type { CountPathScene as CountPathSceneData } from "@learncoreskills/plugin-engine";
 
 import { useTranslation } from "../../i18n/useTranslation.js";
+import { useAnnounce } from "../scene-kit/index.js";
 import { COUNT_PATH_HOP_MS, COUNT_PATH_STUMBLE_MS } from "../sceneTiming.js";
 import type { SceneRendererProps } from "../sceneTypes.js";
 
@@ -39,7 +40,12 @@ const DOTS_UP_TO = 5;
  * it pad by pad, lighting each number; on a wrong lane it stumbles with a splash where the counting
  * breaks (a ghost pad shows a skipped number), then the right lane's frog hops the true sequence.
  */
-export function CountPathScene({
+export function CountPathScene(props: SceneRendererProps<CountPathSceneData>) {
+  if (props.scene.tap !== undefined) return <CountPathTap {...props} />;
+  return <CountPathLanes {...props} />;
+}
+
+function CountPathLanes({
   scene,
   outcome,
   reducedMotion,
@@ -173,6 +179,78 @@ export function CountPathScene({
           </button>
         );
       })}
+    </div>
+  );
+}
+
+/**
+ * Touch-once stepping stones (051 F6): one path of stones; the last `tap.target` shown stones are
+ * tapped in order (each lights up and says its number, so the child counts along), then a "?" stone
+ * waits for the answer controls. `direction: "down"` stacks the stones as a countdown launch pad.
+ */
+function CountPathTap({ scene, outcome, onReady }: SceneRendererProps<CountPathSceneData>) {
+  const tap = scene.tap!;
+  const { t } = useTranslation();
+  const { announce, region } = useAnnounce();
+  const numbers = (scene.paths[0]?.numbers ?? []).filter((n): n is number => n !== null);
+  const required = Math.max(0, Math.min(tap.target ?? numbers.length, numbers.length));
+  const firstTappable = numbers.length - required;
+  const [tapped, setTapped] = useState(0);
+  const done = tapped >= required;
+  const answered = outcome !== "pending";
+  const readyFired = useRef(false);
+
+  useEffect(() => {
+    if (done && !readyFired.current) {
+      readyFired.current = true;
+      onReady?.();
+    }
+  }, [done, onReady]);
+
+  function press(index: number) {
+    if (answered || index !== firstTappable + tapped) return;
+    setTapped(tapped + 1);
+    announce(t("scene.tap.said", { n: numbers[index]! }));
+  }
+
+  const down = tap.direction === "down";
+  return (
+    <div className={`scene-count-path cp-tap${down ? " cp-tap--down" : ""}`} data-tapped={tapped} data-required={required}>
+      <div className="cp-tap-track">
+        {numbers.map((n, index) => {
+          const lit = index < firstTappable + tapped;
+          const isNext = index === firstTappable + tapped && !answered;
+          const isLast = lit && index === firstTappable + tapped - 1;
+          return (
+            <button
+              key={index}
+              type="button"
+              className={[
+                "sk-target cp-stone cp-pad",
+                lit ? "cp-pad--lit" : "",
+                isNext ? "cp-stone--next" : "",
+                isLast && tap.highlightLast === true ? "cp-stone--last" : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              aria-label={t("scene.tap.stoneAria", { n })}
+              aria-pressed={lit}
+              disabled={answered || !isNext}
+              onClick={() => press(index)}
+            >
+              <span className="cp-num" aria-hidden="true">
+                {lit || index < firstTappable || tap.tags === "numbers" ? n : ""}
+              </span>
+            </button>
+          );
+        })}
+        <span className="cp-stone cp-pad cp-stone--ask" role="img" aria-label={t("scene.tap.askStone")}>
+          <span className="cp-num" aria-hidden="true">
+            ?
+          </span>
+        </span>
+      </div>
+      {region}
     </div>
   );
 }
