@@ -521,6 +521,62 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
     en: "Add or subtract 100 in your head: only the hundreds digit changes.",
     fr: "Ajoute ou retire 100 de tête : seul le chiffre des centaines change.",
   },
+  "jar-guess": {
+    en: "Look at the jar, then count the beans out of it one by one to check your guess.",
+    fr: "Regarde le bocal, puis sors les haricots un par un pour vérifier ton estimation.",
+  },
+  "mirror-doubles": {
+    en: "Copy the dots of one wing onto the other so both wings match.",
+    fr: "Copie les points d’une aile sur l’autre pour que les deux ailes soient pareilles.",
+  },
+  "mirror-halves": {
+    en: "Put half of the dots on one wing: the whole is both wings together.",
+    fr: "Mets la moitié des points sur une aile : le tout, ce sont les deux ailes ensemble.",
+  },
+  "two-plates-halves": {
+    en: "Move cookies between two plates until both plates have the same number.",
+    fr: "Déplace des biscuits entre deux assiettes jusqu’à ce qu’elles en aient autant.",
+  },
+  "quick-twenty": {
+    en: "Build the answer to a quick fact with counters. There is no clock to beat.",
+    fr: "Construis la réponse d’un calcul rapide avec des jetons. Il n’y a pas de chrono à battre.",
+  },
+  "fact-flash-cards": {
+    en: "Drag the answer tile onto the fact card. Missed cards come back later.",
+    fr: "Glisse la bonne réponse sur la carte. Les cartes ratées reviennent plus tard.",
+  },
+  "draw-the-story": {
+    en: "Stamp one mark for each thing in the story, then see how many there are.",
+    fr: "Pose une marque pour chaque chose de l’histoire, puis regarde combien il y en a.",
+  },
+  "sentence-builder": {
+    en: "Drag number and sign tiles to write the sentence that matches the picture story.",
+    fr: "Glisse des nombres et un signe pour écrire la phrase qui correspond à l’histoire en images.",
+  },
+  "five-fact-fishing": {
+    en: "Tap the fish that together make the number of the pond.",
+    fr: "Touche les poissons qui font ensemble le nombre de l’étang.",
+  },
+  "bridge-to-twenty": {
+    en: "Fill the ten-frame first, then hop the leftover counters past ten.",
+    fr: "Remplis d’abord le cadre de dix, puis fais sauter les jetons restants après dix.",
+  },
+  "teen-train": {
+    en: "Add carriages after the first ten to make a teen number.",
+    fr: "Ajoute des wagons après les dix premiers pour fabriquer un nombre de dix à vingt.",
+  },
+  "fair-or-not-plates": {
+    en: "Share the items until every plate is fair. What cannot be shared is left over.",
+    fr: "Partage les objets jusqu’à ce que chaque assiette soit équitable. Ce qui ne se partage pas est un reste.",
+  },
+  "equal-groups-bags": {
+    en: "Put the same number of treats in every bag.",
+    fr: "Mets le même nombre de friandises dans chaque sac.",
+  },
+  "groups-of-snap": {
+    en: "Tap every group that holds the asked number.",
+    fr: "Touche chaque groupe qui contient le nombre demandé.",
+  },
   "snack-nibbles": {
     en: "Feed the hungry mouse the snacks you are asked for and see how many are left.",
     fr: "Donne à la souris affamée les collations demandées et regarde combien il en reste.",
@@ -625,6 +681,54 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
     en: "Listen to the dance moves and line up the same arrows to make the dancer move.",
     fr: "Écoute les pas de danse et aligne les mêmes flèches pour faire danser le danseur.",
   },
+  "tilted-shapes": {
+    en: "Sort turned shapes into rectangle, hexagon or other: a tilted rectangle is still a rectangle.",
+    fr: "Trie des formes penchées en rectangle, hexagone ou autre : un rectangle penché reste un rectangle.",
+  },
+  "side-tapper": {
+    en: "Tap each side of the shape once while you count them.",
+    fr: "Touche chaque côté de la figure une seule fois en les comptant.",
+  },
+  "shadow-guess": {
+    en: "Put each thing on the flat shelf or the solid shelf by thinking about its shadow.",
+    fr: "Mets chaque objet sur l’étagère des objets plats ou des solides en pensant à son ombre.",
+  },
+  "hide-the-teddy": {
+    en: "Follow the clue and hide the teddy: beside, above, below, behind, in front of or between.",
+    fr: "Suis l’indice et cache l’ours : à côté, au-dessus, en dessous, derrière, devant ou entre.",
+  },
+  "behind-or-in-front": {
+    en: "Put each animal in front of or behind the box to match the clue.",
+    fr: "Mets chaque animal devant ou derrière la boîte selon l’indice.",
+  },
+  "copy-my-layout": {
+    en: "Look at the tile layout and rebuild it tile by tile.",
+    fr: "Regarde le motif de tuiles et reconstruis-le tuile par tuile.",
+  },
+  "tell-the-robot": {
+    en: "Line up arrow cards to guide the robot to the star, around a block if needed.",
+    fr: "Aligne des flèches pour guider le robot jusqu’à l’étoile, en contournant un bloc au besoin.",
+  },
+  "treasure-map-route": {
+    en: "Hear the route to the treasure and put the arrow cards in the same order.",
+    fr: "Écoute la route vers le trésor et range les flèches dans le même ordre.",
+  },
+  "guess-my-rule": {
+    en: "Look at the two samples, guess the rule, and sort the rest of the shapes.",
+    fr: "Regarde les deux exemples, devine la règle et trie les autres formes.",
+  },
+  "real-object-graph": {
+    en: "Stack the cubes into one column per colour and see which column is tallest.",
+    fr: "Empile les cubes en une colonne par couleur et vois quelle colonne est la plus haute.",
+  },
+  "show-me-how": {
+    en: "Solve the count, then show how you know: I counted, I matched or I saw.",
+    fr: "Résous le dénombrement, puis montre comment tu le sais : j’ai compté, j’ai associé ou j’ai vu.",
+  },
+  "party-table": {
+    en: "Set the table with one cup for each guest and see who is left without.",
+    fr: "Mets la table avec un verre pour chaque invité et vois qui n’en a pas.",
+  },
   "size-word-sort": {
     en: "Tap the picture that matches the size word you hear: long, short, tall, heavy or light.",
     fr: "Touche l’image qui va avec le mot de grandeur : long, court, grand, lourd ou léger.",
@@ -676,5 +780,101 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
   "sky-clock-order": {
     en: "Put the parts of the day in the order the sky changes.",
     fr: "Mets les moments de la journée dans l’ordre où le ciel change.",
+  },
+  "pour-and-see": {
+    en: "Pick the jug that holds more, then watch the pour to check.",
+    fr: "Choisis la cruche qui contient le plus, puis regarde le versement pour vérifier.",
+  },
+  "tool-match": {
+    en: "Put the ruler, the scale or the cup on the thing it measures.",
+    fr: "Mets la règle, la balance ou le verre sur ce qu’il mesure.",
+  },
+  "calendar-corner": {
+    en: "Put each picture on yesterday, today or tomorrow.",
+    fr: "Mets chaque image sur hier, aujourd’hui ou demain.",
+  },
+  "race-the-timer": {
+    en: "Watch two runs and tap the one that finishes first or last.",
+    fr: "Regarde deux courses et touche celle qui finit en premier ou en dernier.",
+  },
+  "week-song": {
+    en: "Sing the week and put the day cards in order.",
+    fr: "Chante la semaine et mets les cartes des jours dans l’ordre.",
+  },
+  "what-can-i-buy": {
+    en: "Take each item to the stall that sells it.",
+    fr: "Amène chaque article à l’étal qui le vend.",
+  },
+  "coin-match-shop": {
+    en: "Match each coin or note to its number, then pay with the right one.",
+    fr: "Associe chaque pièce ou billet à son nombre, puis paie avec le bon.",
+  },
+  "coin-memory": {
+    en: "Find the coin or note that goes with each number.",
+    fr: "Trouve la pièce ou le billet qui va avec chaque nombre.",
+  },
+  "pair-up-partners": {
+    en: "Make dance partners two by two and see who is left out.",
+    fr: "Forme des partenaires deux par deux et vois qui reste seul.",
+  },
+  "left-over-sock": {
+    en: "Pair up the socks and find the lonely one.",
+    fr: "Fais les paires de chaussettes et trouve la chaussette seule.",
+  },
+  "even-odd-sort": {
+    en: "Sort number tiles into pairs up or one left over.",
+    fr: "Trie les cartes nombres : par deux, ou un reste.",
+  },
+  "fair-cut-or-not": {
+    en: "Look at the cut shapes and sort them: fair cuts in one bin, uneven cuts in the other.",
+    fr: "Regarde les formes coupées et trie-les : les partages justes d’un côté, les partages inégaux de l’autre.",
+  },
+  "fold-the-half": {
+    en: "Drop a fold line on the shape so the two halves lie exactly on each other.",
+    fr: "Pose un pli sur la forme pour que les deux moitiés se recouvrent exactement.",
+  },
+  "half-or-not": {
+    en: "Sort the shapes: the ones cut into two equal parts are halves, the others are not.",
+    fr: "Trie les formes : celles coupées en deux parties égales sont des moitiés, les autres non.",
+  },
+  "fold-halves-quarters": {
+    en: "Place two fold lines so the shape is cut into four equal parts.",
+    fr: "Place deux plis pour que la forme soit coupée en quatre parties égales.",
+  },
+  "pizza-quarters": {
+    en: "Cut the pizza so each of the four friends gets a slice of the same size.",
+    fr: "Coupe la pizza pour que chacun des quatre amis ait une part de la même taille.",
+  },
+  "half-the-set": {
+    en: "Move the snacks onto two plates so both plates have the same.",
+    fr: "Déplace les goûters sur deux assiettes pour qu’elles en aient autant.",
+  },
+  "half-of-my-toys": {
+    en: "Put the toys on two mats so each mat has half.",
+    fr: "Mets les jouets sur deux tapis pour que chaque tapis en ait la moitié.",
+  },
+  "fix-the-pattern": {
+    en: "Find the tile that breaks the pattern and swap in the right one.",
+    fr: "Trouve la tuile qui casse le motif et remplace-la par la bonne.",
+  },
+  "abc-parade": {
+    en: "Put the costumes in the line to carry on the ABC parade.",
+    fr: "Mets les costumes dans la file pour continuer le défilé ABC.",
+  },
+  "abb-clap-stomp": {
+    en: "Place clap and stomp cards to carry on the clap, stomp, stomp beat.",
+    fr: "Place les cartes mains et pied pour continuer le rythme mains, pied, pied.",
+  },
+  "pattern-maker": {
+    en: "Build your own pattern from the tiles. Any pattern that repeats is right.",
+    fr: "Construis ton propre motif avec les tuiles. Tout motif qui se répète est bon.",
+  },
+  "pattern-gallery": {
+    en: "Build the first three tiles of a pattern so the robot can carry it on.",
+    fr: "Construis les trois premières tuiles d’un motif pour que le robot puisse le continuer.",
+  },
+  "sound-to-colour": {
+    en: "Look at the sounds and place a red or blue tile under each one.",
+    fr: "Regarde les sons et place une tuile rouge ou bleue sous chacun.",
   },
 };

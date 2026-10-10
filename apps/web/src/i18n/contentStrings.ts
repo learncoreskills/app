@@ -145,7 +145,8 @@ const en: ContentTable = {
   "syllabus.skillLabel.introduce-only": "Just a first look",
   "syllabus.skillLabel.bridge": "Bridge",
   "syllabus.skillLabel.explore": "Explore",
-  "syllabus.decision.TWEAK": "Being tuned",
+  "syllabus.decision.TWEAK": "Being redesigned",
+  "syllabus.planned": "Coming soon",
   "syllabus.decision.REDESIGN": "Being redesigned",
   "syllabus.alsoIn": "Also in",
 };
@@ -276,7 +277,8 @@ const fr: ContentTable = {
   "syllabus.skillLabel.introduce-only": "Premier regard",
   "syllabus.skillLabel.bridge": "Passerelle",
   "syllabus.skillLabel.explore": "Explorer",
-  "syllabus.decision.TWEAK": "En cours d'ajustement",
+  "syllabus.decision.TWEAK": "En cours de refonte",
+  "syllabus.planned": "Bientôt disponible",
   "syllabus.decision.REDESIGN": "En cours de refonte",
   "syllabus.alsoIn": "Aussi dans",
 

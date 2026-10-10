@@ -63,6 +63,17 @@ describe("skill activities, built and planned (057 T026-T029)", () => {
     expect(screen.getAllByText("Bientôt disponible").length).toBeGreaterThan(0);
   });
 
+  it.each([["en", "Being redesigned"], ["fr", "En cours de refonte"]] as const)(
+    "tags a TWEAK/REDESIGN built activity as redesigned (%s) and keeps it a button",
+    async (lang, label) => {
+      const skill = syllabus.skills.find((s) => built(s).some((a) => ["TWEAK", "REDESIGN"].includes((a as { decision?: string }).decision ?? "")))!;
+      renderAt(path(lang, skill));
+      const tags = await screen.findAllByText(label);
+      expect(tags.length).toBeGreaterThan(0);
+      expect(tags[0]!.closest("button")).not.toBeNull();
+    },
+  );
+
   it("has one primary home per built activity, so a reused activity is counted once", () => {
     const primaries = new Map<string, number>();
     for (const s of syllabus.skills) {

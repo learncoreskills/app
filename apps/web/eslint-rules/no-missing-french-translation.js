@@ -26,6 +26,9 @@ const BRAND_NAME_KEYS = new Set([
   "art.shape.triangle",
   "art.solid.cube",
   "art.char.robot",
+  // 071: cognates in new K activities.
+  "tiltedShapes.bin.rect",
+  "teen-train.zone.train",
   // 058: cognates in the site footer / blog section headings.
   "site.footer.contact",
   "site.footer.facebook",

@@ -226,7 +226,7 @@ export function SyllabusView({
                       aria-disabled="true"
                       data-planned={planned.slug}
                     >
-                      <span className="syllabus-entry-coming-soon">{t("syllabusView.comingSoon")}</span> {planned.idea}
+                      <span className="syllabus-entry-coming-soon">{resolveContent("syllabus.planned", lang, "Coming soon")}</span> {planned.idea}
                     </div>
                   ))}
                 </div>

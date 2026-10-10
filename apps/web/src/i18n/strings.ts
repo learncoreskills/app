@@ -174,6 +174,66 @@ export type PlainStringKey =
   | "robotSays.hint.tooFar"
   | "robotSays.hint.tooShort"
   | "robotSays.hint.axis"
+  | "tiltedShapes.bin.rect"
+  | "tiltedShapes.bin.hexagon"
+  | "tiltedShapes.bin.other"
+  | "tiltedShapes.hint.rectStill"
+  | "tiltedShapes.hint.hexStill"
+  | "tiltedShapes.hint.notRect"
+  | "tiltedShapes.hint.notHex"
+  | "tiltedShapes.hint.turn"
+  | "sideTapper.hint.missed"
+  | "sideTapper.hint.count"
+  | "shadowGuess.bin.flat"
+  | "shadowGuess.bin.solid"
+  | "shadowGuess.obj.coin"
+  | "shadowGuess.obj.paper"
+  | "shadowGuess.obj.plate"
+  | "shadowGuess.obj.leaf"
+  | "shadowGuess.obj.ball"
+  | "shadowGuess.obj.box"
+  | "shadowGuess.obj.dice"
+  | "shadowGuess.obj.cone"
+  | "shadowGuess.hint.flat"
+  | "shadowGuess.hint.solid"
+  | "hideTheTeddy.hint.next"
+  | "hideTheTeddy.hint.above"
+  | "hideTheTeddy.hint.below"
+  | "hideTheTeddy.hint.behind"
+  | "hideTheTeddy.hint.front"
+  | "hideTheTeddy.hint.between"
+  | "hideTheTeddy.hint.try"
+  | "behindOrInFront.slot.behind"
+  | "behindOrInFront.slot.front"
+  | "behindOrInFront.hint.flipped"
+  | "behindOrInFront.hint.between"
+  | "copyMyLayout.hint.differs"
+  | "tellTheRobot.hint.stuck"
+  | "tellTheRobot.hint.short"
+  | "tellTheRobot.hint.far"
+  | "tellTheRobot.hint.way"
+  | "tellTheRobot.hint.try"
+  | "treasureMapRoute.hint.gap"
+  | "treasureMapRoute.hint.past"
+  | "treasureMapRoute.hint.turn"
+  | "treasureMapRoute.hint.try"
+  | "guessMyRule.hint.colour"
+  | "guessMyRule.hint.shape"
+  | "guessMyRule.hint.look"
+  | "realObjectGraph.hint.pile"
+  | "realObjectGraph.hint.mix"
+  | "showMeHow.zone.counted"
+  | "showMeHow.zone.matched"
+  | "showMeHow.zone.saw"
+  | "showMeHow.zone.sawA"
+  | "showMeHow.zone.sawB"
+  | "showMeHow.hint.matchNeedsTwo"
+  | "showMeHow.hint.sawTooMany"
+  | "showMeHow.hint.missOne"
+  | "showMeHow.hint.compareCount"
+  | "showMeHow.hint.sawOne"
+  | "showMeHow.hint.mixed"
+  | "partyTable.hint.guestWaits"
   | "robotGrid.hint.turn"
   | "copyBuild.hint.look"
   | "copyBuild.hint.missing"
@@ -235,6 +295,64 @@ export type PlainStringKey =
   | "scene.slot-order.reversed"
   | "scene.slot-order.swapped"
   | "scene.slot-order.wrong"
+  | "pour-and-see.tallNotMore"
+  | "pour-and-see.pourSee"
+  | "tool-match.tool.ruler"
+  | "tool-match.tool.scale"
+  | "tool-match.tool.cup"
+  | "tool-match.rulerOnly"
+  | "tool-match.scaleOnly"
+  | "tool-match.cupOnly"
+  | "tool-match.obj.snake"
+  | "tool-match.obj.pencil"
+  | "tool-match.obj.rope"
+  | "tool-match.obj.rock"
+  | "tool-match.obj.melon"
+  | "tool-match.obj.bag"
+  | "tool-match.obj.bottle"
+  | "tool-match.obj.bucket"
+  | "tool-match.obj.teapot"
+  | "calendar-corner.notYesterday"
+  | "calendar-corner.notToday"
+  | "calendar-corner.notYet"
+  | "race-the-timer.stillRunning"
+  | "week-song.after.mon"
+  | "week-song.after.tue"
+  | "week-song.after.wed"
+  | "week-song.after.thu"
+  | "week-song.after.fri"
+  | "week-song.after.sat"
+  | "week-song.after.sun"
+  | "week-song.startMon"
+  | "what-can-i-buy.sortAll"
+  | "what-can-i-buy.notSold"
+  | "what-can-i-buy.stall.fruit"
+  | "what-can-i-buy.stall.bakery"
+  | "what-can-i-buy.stall.toys"
+  | "what-can-i-buy.stall.keep"
+  | "coin-match-shop.tillNo"
+  | "coin-match-shop.notThisOne"
+  | "pair-up-partners.loneDancer"
+  | "pair-up-partners.everyonePaired"
+  | "pair-up-partners.twoEach"
+  | "pair-up-partners.zone.pairs"
+  | "left-over-sock.pulse"
+  | "left-over-sock.leaves.2"
+  | "left-over-sock.leaves.3"
+  | "left-over-sock.leaves.4"
+  | "left-over-sock.leaves.5"
+  | "left-over-sock.leaves.6"
+  | "left-over-sock.leaves.7"
+  | "left-over-sock.leaves.8"
+  | "left-over-sock.leaves.9"
+  | "left-over-sock.leaves.10"
+  | "left-over-sock.zone.pairs"
+  | "left-over-sock.zone.left"
+  | "even-odd-sort.zone.pairsUp"
+  | "even-odd-sort.zone.oneLeft"
+  | "even-odd-sort.sortAll"
+  | "even-odd-sort.dotsPair"
+  | "even-odd-sort.loneDot"
   | "slotOrder.day.mon"
   | "slotOrder.day.tue"
   | "slotOrder.day.wed"
@@ -268,9 +386,80 @@ export type PlainStringKey =
   | "slotOrder.beat.clap"
   | "slotOrder.beat.stomp"
   | "slotOrder.beat.copy"
+  | "fair-cut-or-not.fair"
+  | "fair-cut-or-not.uneven"
+  | "fair-cut-or-not.hint"
+  | "half-or-not.halves"
+  | "half-or-not.notHalves"
+  | "half-or-not.hint"
+  | "fold-the-half.hint"
+  | "fold-the-half.line.vertical"
+  | "fold-the-half.line.horizontal"
+  | "fold-the-half.line.diagonalUp"
+  | "fold-the-half.line.diagonalDown"
+  | "fold-the-half.line.offCentre"
+  | "fold-halves-quarters.unequal"
+  | "fold-halves-quarters.same"
+  | "pizza-quarters.unequal"
+  | "pizza-quarters.same"
+  | "half-the-set.more"
+  | "half-of-my-toys.more"
+  | "fix-the-pattern.hint"
+  | "fix-the-pattern.wrongTile"
+  | "abc-parade.hint"
+  | "abb-clap-stomp.hint"
+  | "pattern-maker.hint"
+  | "pattern-gallery.hint"
+  | "sound-to-colour.hint"
+  | "sound-to-colour.red"
+  | "sound-to-colour.blue"
+  | "sound-to-colour.green"
+  | "sound-to-colour.drum"
   | "oneMoreLess.hint.same"
   | "oneMoreLess.hint.wrongWay"
   | "oneMoreLess.hint.tooFar"
+  | "jar-guess.zone.jar"
+  | "jar-guess.zone.counted"
+  | "jar-guess.close"
+  | "mirror-doubles.zone.left"
+  | "mirror-doubles.zone.right"
+  | "mirror-doubles.match"
+  | "mirror-doubles.count"
+  | "mirror-halves.zone.wing"
+  | "mirror-halves.zone.whole"
+  | "mirror-halves.whole"
+  | "two-plates-halves.moveOne"
+  | "quick-twenty.zone.answer"
+  | "quick-twenty.calm"
+  | "fact-flash-cards.dots"
+  | "fact-flash-cards.later"
+  | "draw-the-story.zone.drawing"
+  | "draw-the-story.zone.marks"
+  | "draw-the-story.leftOut"
+  | "draw-the-story.distractor"
+  | "sentence-builder.sign"
+  | "sentence-builder.total"
+  | "five-fact-fishing.back"
+  | "bridge-to-twenty.zone.frame"
+  | "bridge-to-twenty.zone.hops"
+  | "bridge-to-twenty.zone.more"
+  | "bridge-to-twenty.keepHopping"
+  | "teen-train.zone.train"
+  | "teen-train.zone.depot"
+  | "teen-train.ten"
+  | "fair-or-not-plates.zone.left"
+  | "fair-or-not-plates.larger"
+  | "equal-groups-bags.mismatch"
+  | "groups-of-snap.odd"
+  | "groups-of-snap.missed"
+  | "jar-guess.recount"
+  | "mirror-halves.recount"
+  | "two-plates-halves.recount"
+  | "draw-the-story.recount"
+  | "bridge-to-twenty.recount"
+  | "teen-train.recount"
+  | "fair-or-not-plates.recount"
+  | "sentence-builder.order"
   | "slotOrder.houses.alreadyHere"
   | "slotOrder.houses.countAlong"
   | "slotOrder.houses.direction"
@@ -1059,6 +1248,66 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "robotSays.hint.tooFar": "Too far. Stop on the star.",
     "robotSays.hint.tooShort": "Not there yet. Keep going to the star.",
     "robotSays.hint.axis": "Forward and back go sideways. Up and down go up and down.",
+    "tiltedShapes.bin.rect": "Rectangle",
+    "tiltedShapes.bin.hexagon": "Hexagon",
+    "tiltedShapes.bin.other": "Other",
+    "tiltedShapes.hint.rectStill": "It still has 4 square corners. Turning it does not change that.",
+    "tiltedShapes.hint.hexStill": "It still has 6 sides. Turning it does not change that.",
+    "tiltedShapes.hint.notRect": "A rectangle has 4 square corners. Check the corners.",
+    "tiltedShapes.hint.notHex": "A hexagon has 6 sides. Count the sides.",
+    "tiltedShapes.hint.turn": "Turn it in your mind. The corners and sides stay the same.",
+    "sideTapper.hint.missed": "Some sides are still waiting. Tap every side once.",
+    "sideTapper.hint.count": "Count the sides one by one, going around.",
+    "shadowGuess.bin.flat": "Flat shelf",
+    "shadowGuess.bin.solid": "Solid shelf",
+    "shadowGuess.obj.coin": "Coin",
+    "shadowGuess.obj.paper": "Paper",
+    "shadowGuess.obj.plate": "Plate",
+    "shadowGuess.obj.leaf": "Leaf",
+    "shadowGuess.obj.ball": "Ball",
+    "shadowGuess.obj.box": "Box",
+    "shadowGuess.obj.dice": "Dice",
+    "shadowGuess.obj.cone": "Cone",
+    "shadowGuess.hint.flat": "Tilt the light: a flat thing makes a thin shadow. This one is flat.",
+    "shadowGuess.hint.solid": "Tilt the light: a solid keeps a fat shadow. This one is solid.",
+    "hideTheTeddy.hint.next": "Beside means right next to it, on the left or the right.",
+    "hideTheTeddy.hint.above": "Above means higher up, in the same column.",
+    "hideTheTeddy.hint.below": "Below means lower down, in the same column.",
+    "hideTheTeddy.hint.behind": "Behind means on the far side of it, away from you.",
+    "hideTheTeddy.hint.front": "In front means on your side of it, closer to you.",
+    "hideTheTeddy.hint.between": "Between means in the middle of the two.",
+    "hideTheTeddy.hint.try": "Read the clue again and try another spot.",
+    "behindOrInFront.slot.behind": "Behind",
+    "behindOrInFront.slot.front": "In front",
+    "behindOrInFront.hint.flipped": "Behind is the far side of the box. In front is the side closer to you.",
+    "behindOrInFront.hint.between": "Between means in the middle of the two. Check who stands next to the box.",
+    "copyMyLayout.hint.differs": "The wobbling tiles are different. Look at the model again.",
+    "tellTheRobot.hint.stuck": "The robot is stuck at the block. Go around it.",
+    "tellTheRobot.hint.short": "The robot stopped before the star. Add a step.",
+    "tellTheRobot.hint.far": "The robot went past the star. One step too many.",
+    "tellTheRobot.hint.way": "The robot went the other way. Check the arrows.",
+    "tellTheRobot.hint.try": "Not at the star yet. Watch the robot and try again.",
+    "treasureMapRoute.hint.gap": "You stopped short of the treasure. Check the last card.",
+    "treasureMapRoute.hint.past": "You went past the treasure. One card too many.",
+    "treasureMapRoute.hint.turn": "Check which way each card goes: left, right, up or down.",
+    "treasureMapRoute.hint.try": "Say the route again, card by card.",
+    "guessMyRule.hint.colour": "Look at the colours. The rule is about colour.",
+    "guessMyRule.hint.shape": "Look at the shapes. The rule is about shape.",
+    "guessMyRule.hint.look": "Look at what the samples share, then try again.",
+    "realObjectGraph.hint.pile": "Some cubes are still in the pile. Stack them all.",
+    "realObjectGraph.hint.mix": "Each column holds one colour. A cube is in the wrong column.",
+    "showMeHow.zone.counted": "I counted",
+    "showMeHow.zone.matched": "I matched",
+    "showMeHow.zone.saw": "I saw",
+    "showMeHow.zone.sawA": "I saw a group",
+    "showMeHow.zone.sawB": "and another group",
+    "showMeHow.hint.matchNeedsTwo": "Matching needs two sets side by side. Here, count one by one.",
+    "showMeHow.hint.sawTooMany": "That is too many to see at a glance. Count them one by one.",
+    "showMeHow.hint.missOne": "One is still left out. Use every one.",
+    "showMeHow.hint.compareCount": "To compare, match one to one and see who has extras.",
+    "showMeHow.hint.sawOne": "Split it into two small groups you can see at a glance.",
+    "showMeHow.hint.mixed": "Pick one way: count all of them, or two groups you saw.",
+    "partyTable.hint.guestWaits": "A guest is still waiting for a cup. Give every guest one.",
     "robotGrid.hint.turn": "The star is past the turn. Add the arrows after it.",
     "copyBuild.hint.look": "Not the same. Look at the model again.",
     "copyBuild.hint.missing": "A square is missing. Look at the model.",
@@ -1123,6 +1372,64 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.slot-order.reversed": "Look at the other end. Start there!",
     "scene.slot-order.swapped": "Two of them are swapped. Look again!",
     "scene.slot-order.wrong": "Not quite. Look at the order again.",
+    "pour-and-see.tallNotMore": "Tall is not always more, pour and see!",
+    "pour-and-see.pourSee": "Pour and see which one holds more.",
+    "tool-match.tool.ruler": "Ruler",
+    "tool-match.tool.scale": "Scale",
+    "tool-match.tool.cup": "Measuring cup",
+    "tool-match.rulerOnly": "The ruler only tells how long. It cannot do this one.",
+    "tool-match.scaleOnly": "The scale only tells how heavy. It cannot do this one.",
+    "tool-match.cupOnly": "The cup only tells how much it holds. It cannot do this one.",
+    "tool-match.obj.snake": "Snake",
+    "tool-match.obj.pencil": "Pencil",
+    "tool-match.obj.rope": "Rope",
+    "tool-match.obj.rock": "Rock",
+    "tool-match.obj.melon": "Melon",
+    "tool-match.obj.bag": "Bag",
+    "tool-match.obj.bottle": "Bottle",
+    "tool-match.obj.bucket": "Bucket",
+    "tool-match.obj.teapot": "Teapot",
+    "calendar-corner.notYesterday": "That is not what happened yesterday.",
+    "calendar-corner.notToday": "That is not what happens today.",
+    "calendar-corner.notYet": "Tomorrow has not happened yet.",
+    "race-the-timer.stillRunning": "Still running, so it takes longer.",
+    "week-song.after.mon": "After Monday comes Tuesday.",
+    "week-song.after.tue": "After Tuesday comes Wednesday.",
+    "week-song.after.wed": "After Wednesday comes Thursday.",
+    "week-song.after.thu": "After Thursday comes Friday.",
+    "week-song.after.fri": "After Friday comes Saturday.",
+    "week-song.after.sat": "After Saturday comes Sunday.",
+    "week-song.after.sun": "After Sunday comes Monday.",
+    "week-song.startMon": "The week song starts on Monday.",
+    "what-can-i-buy.sortAll": "Send every item to a stall.",
+    "what-can-i-buy.notSold": "We don't sell that here.",
+    "what-can-i-buy.stall.fruit": "Fruit stall",
+    "what-can-i-buy.stall.bakery": "Bakery",
+    "what-can-i-buy.stall.toys": "Toy shop",
+    "what-can-i-buy.stall.keep": "Keep it",
+    "coin-match-shop.tillNo": "The till says no. Look at the price tag.",
+    "coin-match-shop.notThisOne": "Not this one. Look at the number on the coin.",
+    "pair-up-partners.loneDancer": "One dancer has no partner. The lone dancer waves.",
+    "pair-up-partners.everyonePaired": "Everyone has a partner: nobody waves.",
+    "pair-up-partners.twoEach": "A pair is exactly two dancers.",
+    "pair-up-partners.zone.pairs": "Partners",
+    "left-over-sock.pulse": "This sock has no partner, so it is left over.",
+    "left-over-sock.leaves.2": "2 pairs up with none left.",
+    "left-over-sock.leaves.3": "3 leaves one.",
+    "left-over-sock.leaves.4": "4 pairs up with none left.",
+    "left-over-sock.leaves.5": "5 leaves one.",
+    "left-over-sock.leaves.6": "6 pairs up with none left.",
+    "left-over-sock.leaves.7": "7 leaves one.",
+    "left-over-sock.leaves.8": "8 pairs up with none left.",
+    "left-over-sock.leaves.9": "9 leaves one.",
+    "left-over-sock.leaves.10": "10 pairs up with none left.",
+    "left-over-sock.zone.pairs": "Pairs",
+    "left-over-sock.zone.left": "Left over",
+    "even-odd-sort.zone.pairsUp": "Pairs up",
+    "even-odd-sort.zone.oneLeft": "One left over",
+    "even-odd-sort.sortAll": "Put every tile in a box.",
+    "even-odd-sort.dotsPair": "Look at the dots: if they all pair up, none is left over.",
+    "even-odd-sort.loneDot": "Look at the dots: this number has a lone dot left.",
     "slotOrder.day.mon": "Monday",
     "slotOrder.day.tue": "Tuesday",
     "slotOrder.day.wed": "Wednesday",
@@ -1156,9 +1463,80 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "slotOrder.beat.clap": "Clap",
     "slotOrder.beat.stomp": "Stomp",
     "slotOrder.beat.copy": "Look at the pictures above. Tap clap or stomp, one for each, in the same order.",
+    "fair-cut-or-not.fair": "Fair",
+    "fair-cut-or-not.uneven": "Uneven",
+    "fair-cut-or-not.hint": "Look at the parts. One part sticks out bigger, so the cut is not fair.",
+    "half-or-not.halves": "Halves",
+    "half-or-not.notHalves": "Not halves",
+    "half-or-not.hint": "Two parts, but not equal. Halves are exactly 2 equal parts.",
+    "fold-the-half.hint": "The edges do not meet. Fold so one half lies exactly on the other.",
+    "fold-the-half.line.vertical": "Fold up and down",
+    "fold-the-half.line.horizontal": "Fold across",
+    "fold-the-half.line.diagonalUp": "Fold corner to corner, going up",
+    "fold-the-half.line.diagonalDown": "Fold corner to corner, going down",
+    "fold-the-half.line.offCentre": "Fold off the middle",
+    "fold-halves-quarters.unequal": "4 parts, but not the same size. Fold so all four match.",
+    "fold-halves-quarters.same": "Two folds the same way make only 2 parts. Fold a different way the second time.",
+    "pizza-quarters.unequal": "Not fair for everyone: some slices are bigger. Cut so all four friends get the same.",
+    "pizza-quarters.same": "Two cuts the same way make only 3 slices, and four friends need 4. Cut across the first cut.",
+    "half-the-set.more": "One plate has more. Move a snack over until both plates match.",
+    "half-of-my-toys.more": "One mat has more toys. Move one over until both mats match.",
+    "fix-the-pattern.hint": "Find the group that repeats, then swap the tile that breaks it.",
+    "fix-the-pattern.wrongTile": "Swap me",
+    "abc-parade.hint": "Three costumes repeat in the same order. Look at the first three, then keep going.",
+    "abb-clap-stomp.hint": "The beat is clap, stomp, stomp. Say it again and carry on.",
+    "pattern-maker.hint": "It must repeat. Make a small group of tiles that comes round again.",
+    "pattern-gallery.hint": "The robot cannot tell what comes next. Make a clear group that can repeat.",
+    "sound-to-colour.hint": "Match each sound to its colour, one tile for each sound, in order.",
+    "sound-to-colour.red": "Red",
+    "sound-to-colour.blue": "Blue",
+    "sound-to-colour.green": "Green",
+    "sound-to-colour.drum": "Drum",
     "oneMoreLess.hint.same": "That is the same number. One more, or one less, makes a different number.",
     "oneMoreLess.hint.wrongWay": "Check the way: more means one extra, less means one gone.",
     "oneMoreLess.hint.tooFar": "That is too far. It is only one step: count again.",
+    "jar-guess.zone.jar": "Jar",
+    "jar-guess.zone.counted": "Counted",
+    "jar-guess.close": "Close! Keep counting them out together and see how near you were.",
+    "mirror-doubles.zone.left": "Left wing",
+    "mirror-doubles.zone.right": "Right wing",
+    "mirror-doubles.match": "The wings must match: the same number of dots on both.",
+    "mirror-doubles.count": "Count both wings. Do they have the same?",
+    "mirror-halves.zone.wing": "Wing",
+    "mirror-halves.zone.whole": "Whole",
+    "mirror-halves.whole": "That is the whole. The half is just one wing.",
+    "two-plates-halves.moveOne": "One plate has more. Move one over.",
+    "quick-twenty.zone.answer": "Answer",
+    "quick-twenty.calm": "No rush. Look at the dots and try again.",
+    "fact-flash-cards.dots": "Count the dots on the card again.",
+    "fact-flash-cards.later": "That is fine. This card will come back later.",
+    "draw-the-story.zone.drawing": "Drawing",
+    "draw-the-story.zone.marks": "Marks",
+    "draw-the-story.leftOut": "You left out part of the story. Read it again.",
+    "draw-the-story.distractor": "Only the things in the question count.",
+    "sentence-builder.sign": "Check the sign. Do some come, or do some go?",
+    "sentence-builder.total": "Check the total. Count the story again.",
+    "five-fact-fishing.back": "Those fish do not make the pond number. They swim back.",
+    "bridge-to-twenty.zone.frame": "Ten-frame",
+    "bridge-to-twenty.zone.hops": "Hops",
+    "bridge-to-twenty.zone.more": "Still to add",
+    "bridge-to-twenty.keepHopping": "Keep hopping: there are more to add past ten.",
+    "teen-train.zone.train": "Train",
+    "teen-train.zone.depot": "Depot",
+    "teen-train.ten": "The train starts with a full ten. The ten is the first digit.",
+    "fair-or-not-plates.zone.left": "Left over",
+    "fair-or-not-plates.larger": "That plate has more. Move one over.",
+    "equal-groups-bags.mismatch": "One bag has a different number. Make every bag match.",
+    "groups-of-snap.odd": "That group does not hold the same number.",
+    "groups-of-snap.missed": "You missed a group that matches.",
+    "jar-guess.recount": "Not quite. Count again and try once more.",
+    "mirror-halves.recount": "Not quite. Count again and try once more.",
+    "two-plates-halves.recount": "Not quite. Count again and try once more.",
+    "draw-the-story.recount": "Not quite. Count again and try once more.",
+    "bridge-to-twenty.recount": "Not quite. Count again and try once more.",
+    "teen-train.recount": "Not quite. Count again and try once more.",
+    "fair-or-not-plates.recount": "Not quite. Count again and try once more.",
+    "sentence-builder.order": "Check the order of the tiles: read the sentence out loud.",
     "slotOrder.houses.alreadyHere": "That house is already here.",
     "slotOrder.houses.countAlong": "Count along the street, one house at a time.",
     "slotOrder.houses.direction": "Before is back, after is ahead.",
@@ -2041,6 +2419,66 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "robotSays.hint.tooFar": "Trop loin. Arrête-toi sur l’étoile.",
     "robotSays.hint.tooShort": "Pas encore arrivé. Continue jusqu’à l’étoile.",
     "robotSays.hint.axis": "Avance et recule vont de côté. Monte et descends vont en haut et en bas.",
+    "tiltedShapes.bin.rect": "Rectangle",
+    "tiltedShapes.bin.hexagon": "Hexagone",
+    "tiltedShapes.bin.other": "Autre",
+    "tiltedShapes.hint.rectStill": "Il a toujours 4 coins droits. Le tourner n’y change rien.",
+    "tiltedShapes.hint.hexStill": "Il a toujours 6 côtés. Le tourner n’y change rien.",
+    "tiltedShapes.hint.notRect": "Un rectangle a 4 coins droits. Regarde les coins.",
+    "tiltedShapes.hint.notHex": "Un hexagone a 6 côtés. Compte les côtés.",
+    "tiltedShapes.hint.turn": "Tourne-le dans ta tête. Les coins et les côtés restent les mêmes.",
+    "sideTapper.hint.missed": "Il reste des côtés à toucher. Touche chaque côté une fois.",
+    "sideTapper.hint.count": "Compte les côtés un par un, en faisant le tour.",
+    "shadowGuess.bin.flat": "Étagère plate",
+    "shadowGuess.bin.solid": "Étagère des solides",
+    "shadowGuess.obj.coin": "Pièce",
+    "shadowGuess.obj.paper": "Papier",
+    "shadowGuess.obj.plate": "Assiette",
+    "shadowGuess.obj.leaf": "Feuille",
+    "shadowGuess.obj.ball": "Balle",
+    "shadowGuess.obj.box": "Boîte",
+    "shadowGuess.obj.dice": "Dé",
+    "shadowGuess.obj.cone": "Cône",
+    "shadowGuess.hint.flat": "Penche la lumière : un objet plat fait une ombre fine. Celui-ci est plat.",
+    "shadowGuess.hint.solid": "Penche la lumière : un solide garde une ombre épaisse. Celui-ci est solide.",
+    "hideTheTeddy.hint.next": "À côté veut dire juste à côté, à gauche ou à droite.",
+    "hideTheTeddy.hint.above": "Au-dessus veut dire plus haut, dans la même colonne.",
+    "hideTheTeddy.hint.below": "En dessous veut dire plus bas, dans la même colonne.",
+    "hideTheTeddy.hint.behind": "Derrière veut dire de l’autre côté, loin de toi.",
+    "hideTheTeddy.hint.front": "Devant veut dire de ton côté, plus près de toi.",
+    "hideTheTeddy.hint.between": "Entre veut dire au milieu des deux.",
+    "hideTheTeddy.hint.try": "Relis l’indice et essaie un autre endroit.",
+    "behindOrInFront.slot.behind": "Derrière",
+    "behindOrInFront.slot.front": "Devant",
+    "behindOrInFront.hint.flipped": "Derrière, c’est le côté loin de la boîte. Devant, c’est le côté près de toi.",
+    "behindOrInFront.hint.between": "Entre veut dire au milieu des deux. Regarde qui est à côté de la boîte.",
+    "copyMyLayout.hint.differs": "Les tuiles qui bougent sont différentes. Regarde encore le modèle.",
+    "tellTheRobot.hint.stuck": "Le robot est bloqué. Contourne le bloc.",
+    "tellTheRobot.hint.short": "Le robot s’arrête avant l’étoile. Ajoute un pas.",
+    "tellTheRobot.hint.far": "Le robot a dépassé l’étoile. Un pas de trop.",
+    "tellTheRobot.hint.way": "Le robot est parti de l’autre côté. Vérifie les flèches.",
+    "tellTheRobot.hint.try": "Pas encore à l’étoile. Regarde le robot et réessaie.",
+    "treasureMapRoute.hint.gap": "Tu t’arrêtes avant le trésor. Vérifie la dernière carte.",
+    "treasureMapRoute.hint.past": "Tu dépasses le trésor. Une carte de trop.",
+    "treasureMapRoute.hint.turn": "Vérifie le sens de chaque carte : gauche, droite, haut ou bas.",
+    "treasureMapRoute.hint.try": "Redis la route, carte par carte.",
+    "guessMyRule.hint.colour": "Regarde les couleurs. La règle parle de couleur.",
+    "guessMyRule.hint.shape": "Regarde les formes. La règle parle de forme.",
+    "guessMyRule.hint.look": "Regarde ce que les exemples ont en commun, puis réessaie.",
+    "realObjectGraph.hint.pile": "Il reste des cubes dans le tas. Empile-les tous.",
+    "realObjectGraph.hint.mix": "Chaque colonne a une seule couleur. Un cube est dans la mauvaise colonne.",
+    "showMeHow.zone.counted": "J’ai compté",
+    "showMeHow.zone.matched": "J’ai associé",
+    "showMeHow.zone.saw": "J’ai vu",
+    "showMeHow.zone.sawA": "J’ai vu un groupe",
+    "showMeHow.zone.sawB": "et un autre groupe",
+    "showMeHow.hint.matchNeedsTwo": "Associer demande deux groupes côte à côte. Ici, compte un par un.",
+    "showMeHow.hint.sawTooMany": "C’est trop pour voir d’un coup. Compte-les un par un.",
+    "showMeHow.hint.missOne": "Il en reste un de côté. Utilise-les tous.",
+    "showMeHow.hint.compareCount": "Pour comparer, associe un à un et vois qui en a en plus.",
+    "showMeHow.hint.sawOne": "Sépare en deux petits groupes que tu vois d’un coup.",
+    "showMeHow.hint.mixed": "Choisis une façon : tout compter, ou deux groupes vus.",
+    "partyTable.hint.guestWaits": "Un invité attend encore son verre. Donne-en un à chaque invité.",
     "robotGrid.hint.turn": "L’étoile est après le virage. Ajoute les flèches suivantes.",
     "copyBuild.hint.look": "Pas pareil. Regarde bien le modèle.",
     "copyBuild.hint.missing": "Il manque une case. Regarde le modèle.",
@@ -2105,6 +2543,64 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.slot-order.reversed": "Regarde l’autre bout. Commence par là !",
     "scene.slot-order.swapped": "Deux sont échangés. Regarde encore !",
     "scene.slot-order.wrong": "Pas tout à fait. Regarde encore l’ordre.",
+    "pour-and-see.tallNotMore": "Grand ne veut pas toujours dire plus, verse et regarde !",
+    "pour-and-see.pourSee": "Verse et regarde lequel contient le plus.",
+    "tool-match.tool.ruler": "Règle",
+    "tool-match.tool.scale": "Balance",
+    "tool-match.tool.cup": "Verre mesureur",
+    "tool-match.rulerOnly": "La règle dit seulement la longueur. Elle ne peut pas faire celui-ci.",
+    "tool-match.scaleOnly": "La balance dit seulement le poids. Elle ne peut pas faire celui-ci.",
+    "tool-match.cupOnly": "Le verre dit seulement ce qu'il contient. Il ne peut pas faire celui-ci.",
+    "tool-match.obj.snake": "Serpent",
+    "tool-match.obj.pencil": "Crayon",
+    "tool-match.obj.rope": "Corde",
+    "tool-match.obj.rock": "Caillou",
+    "tool-match.obj.melon": "Pastèque",
+    "tool-match.obj.bag": "Sac",
+    "tool-match.obj.bottle": "Biberon",
+    "tool-match.obj.bucket": "Seau",
+    "tool-match.obj.teapot": "Théière",
+    "calendar-corner.notYesterday": "Ce n'est pas ce qui s'est passé hier.",
+    "calendar-corner.notToday": "Ce n'est pas ce qui se passe aujourd'hui.",
+    "calendar-corner.notYet": "Demain n'est pas encore arrivé.",
+    "race-the-timer.stillRunning": "Elle court encore, donc elle prend plus de temps.",
+    "week-song.after.mon": "Après lundi vient mardi.",
+    "week-song.after.tue": "Après mardi vient mercredi.",
+    "week-song.after.wed": "Après mercredi vient jeudi.",
+    "week-song.after.thu": "Après jeudi vient vendredi.",
+    "week-song.after.fri": "Après vendredi vient samedi.",
+    "week-song.after.sat": "Après samedi vient dimanche.",
+    "week-song.after.sun": "Après dimanche vient lundi.",
+    "week-song.startMon": "La chanson de la semaine commence le lundi.",
+    "what-can-i-buy.sortAll": "Envoie chaque article à un étal.",
+    "what-can-i-buy.notSold": "On ne vend pas ça ici.",
+    "what-can-i-buy.stall.fruit": "Étal de fruits",
+    "what-can-i-buy.stall.bakery": "Boulangerie",
+    "what-can-i-buy.stall.toys": "Magasin de jouets",
+    "what-can-i-buy.stall.keep": "Je le garde",
+    "coin-match-shop.tillNo": "La caisse dit non. Regarde l'étiquette.",
+    "coin-match-shop.notThisOne": "Pas celui-ci. Regarde le nombre sur la pièce.",
+    "pair-up-partners.loneDancer": "Un danseur n'a pas de partenaire. Il fait coucou.",
+    "pair-up-partners.everyonePaired": "Tout le monde a un partenaire : personne ne fait coucou.",
+    "pair-up-partners.twoEach": "Une paire, c'est exactement deux danseurs.",
+    "pair-up-partners.zone.pairs": "Partenaires",
+    "left-over-sock.pulse": "Cette chaussette n'a pas de partenaire : elle reste seule.",
+    "left-over-sock.leaves.2": "2 fait des paires sans reste.",
+    "left-over-sock.leaves.3": "3 laisse une chaussette seule.",
+    "left-over-sock.leaves.4": "4 fait des paires sans reste.",
+    "left-over-sock.leaves.5": "5 laisse une chaussette seule.",
+    "left-over-sock.leaves.6": "6 fait des paires sans reste.",
+    "left-over-sock.leaves.7": "7 laisse une chaussette seule.",
+    "left-over-sock.leaves.8": "8 fait des paires sans reste.",
+    "left-over-sock.leaves.9": "9 laisse une chaussette seule.",
+    "left-over-sock.leaves.10": "10 fait des paires sans reste.",
+    "left-over-sock.zone.pairs": "Paires",
+    "left-over-sock.zone.left": "Reste seule",
+    "even-odd-sort.zone.pairsUp": "Par deux",
+    "even-odd-sort.zone.oneLeft": "Un reste",
+    "even-odd-sort.sortAll": "Mets chaque carte dans une boîte.",
+    "even-odd-sort.dotsPair": "Regarde les points : s'ils font tous des paires, il n'y a pas de reste.",
+    "even-odd-sort.loneDot": "Regarde les points : ce nombre a un point seul.",
     "slotOrder.day.mon": "Lundi",
     "slotOrder.day.tue": "Mardi",
     "slotOrder.day.wed": "Mercredi",
@@ -2138,9 +2634,80 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "slotOrder.beat.clap": "Taper des mains",
     "slotOrder.beat.stomp": "Taper du pied",
     "slotOrder.beat.copy": "Regarde les images du haut. Touche mains ou pied, une fois pour chaque image, dans le même ordre.",
+    "fair-cut-or-not.fair": "Juste",
+    "fair-cut-or-not.uneven": "Inégal",
+    "fair-cut-or-not.hint": "Regarde les parties. Une partie dépasse, donc le partage n’est pas juste.",
+    "half-or-not.halves": "Moitiés",
+    "half-or-not.notHalves": "Pas des moitiés",
+    "half-or-not.hint": "Deux parties, mais pas égales. Les moitiés sont exactement 2 parties égales.",
+    "fold-the-half.hint": "Les bords ne se rejoignent pas. Plie pour qu’une moitié recouvre exactement l’autre.",
+    "fold-the-half.line.vertical": "Pli vertical",
+    "fold-the-half.line.horizontal": "Pli horizontal",
+    "fold-the-half.line.diagonalUp": "Pli de coin à coin, vers le haut",
+    "fold-the-half.line.diagonalDown": "Pli de coin à coin, vers le bas",
+    "fold-the-half.line.offCentre": "Pli à côté du milieu",
+    "fold-halves-quarters.unequal": "4 parties, mais pas de la même taille. Plie pour qu’elles soient toutes pareilles.",
+    "fold-halves-quarters.same": "Deux plis dans le même sens ne font que 2 parties. Plie autrement la deuxième fois.",
+    "pizza-quarters.unequal": "Ce n’est pas juste pour tous : des parts sont plus grandes. Coupe pour que les quatre amis aient pareil.",
+    "pizza-quarters.same": "Deux coupes dans le même sens font seulement 3 parts, et il en faut 4. Coupe en travers de la première.",
+    "half-the-set.more": "Une assiette en a plus. Déplace un goûter jusqu’à ce que les deux assiettes soient pareilles.",
+    "half-of-my-toys.more": "Un tapis a plus de jouets. Déplace-en un jusqu’à ce que les deux tapis soient pareils.",
+    "fix-the-pattern.hint": "Trouve le groupe qui se répète, puis change la tuile qui le casse.",
+    "fix-the-pattern.wrongTile": "Change-moi",
+    "abc-parade.hint": "Trois costumes se répètent dans le même ordre. Regarde les trois premiers, puis continue.",
+    "abb-clap-stomp.hint": "Le rythme est mains, pied, pied. Redis-le et continue.",
+    "pattern-maker.hint": "Il doit se répéter. Fais un petit groupe de tuiles qui revient.",
+    "pattern-gallery.hint": "Le robot ne sait pas ce qui vient ensuite. Fais un groupe clair qui peut se répéter.",
+    "sound-to-colour.hint": "Associe chaque son à sa couleur, une tuile par son, dans l’ordre.",
+    "sound-to-colour.red": "Rouge",
+    "sound-to-colour.blue": "Bleu",
+    "sound-to-colour.green": "Vert",
+    "sound-to-colour.drum": "Tambour",
     "oneMoreLess.hint.same": "C’est le même nombre. Un de plus, ou un de moins, change le nombre.",
     "oneMoreLess.hint.wrongWay": "Vérifie le sens : plus, c’est un en plus ; moins, c’est un en moins.",
     "oneMoreLess.hint.tooFar": "C’est trop loin. Il n’y a qu’un pas : recompte.",
+    "jar-guess.zone.jar": "Bocal",
+    "jar-guess.zone.counted": "Comptés",
+    "jar-guess.close": "Presque ! Continue à les compter ensemble pour voir si tu étais proche.",
+    "mirror-doubles.zone.left": "Aile gauche",
+    "mirror-doubles.zone.right": "Aile droite",
+    "mirror-doubles.match": "Les ailes doivent être pareilles : le même nombre de points des deux côtés.",
+    "mirror-doubles.count": "Compte les deux ailes. En ont-elles autant ?",
+    "mirror-halves.zone.wing": "Aile",
+    "mirror-halves.zone.whole": "Le tout",
+    "mirror-halves.whole": "C’est le tout. La moitié, c’est une seule aile.",
+    "two-plates-halves.moveOne": "Une assiette en a plus. Déplace-en un.",
+    "quick-twenty.zone.answer": "Réponse",
+    "quick-twenty.calm": "Pas de souci. Regarde les points et réessaie.",
+    "fact-flash-cards.dots": "Recompte les points de la carte.",
+    "fact-flash-cards.later": "Ce n’est pas grave. Cette carte reviendra plus tard.",
+    "draw-the-story.zone.drawing": "Dessin",
+    "draw-the-story.zone.marks": "Marques",
+    "draw-the-story.leftOut": "Tu as oublié une partie de l’histoire. Relis-la.",
+    "draw-the-story.distractor": "Seules les choses de la question comptent.",
+    "sentence-builder.sign": "Vérifie le signe. Est-ce que des objets arrivent ou partent ?",
+    "sentence-builder.total": "Vérifie le total. Recompte l’histoire.",
+    "five-fact-fishing.back": "Ces poissons ne font pas le nombre de l’étang. Ils retournent nager.",
+    "bridge-to-twenty.zone.frame": "Cadre de dix",
+    "bridge-to-twenty.zone.hops": "Sauts",
+    "bridge-to-twenty.zone.more": "Reste à ajouter",
+    "bridge-to-twenty.keepHopping": "Continue de sauter : il en reste à ajouter après dix.",
+    "teen-train.zone.train": "Train",
+    "teen-train.zone.depot": "Dépôt",
+    "teen-train.ten": "Le train commence par une dizaine pleine. La dizaine est le premier chiffre.",
+    "fair-or-not-plates.zone.left": "Reste",
+    "fair-or-not-plates.larger": "Cette assiette en a plus. Déplace-en un.",
+    "equal-groups-bags.mismatch": "Un sac n’a pas le même nombre. Mets le même nombre dans chaque sac.",
+    "groups-of-snap.odd": "Ce groupe n’a pas le même nombre.",
+    "groups-of-snap.missed": "Tu as oublié un groupe qui correspond.",
+    "jar-guess.recount": "Pas tout à fait. Recompte et essaie encore.",
+    "mirror-halves.recount": "Pas tout à fait. Recompte et essaie encore.",
+    "two-plates-halves.recount": "Pas tout à fait. Recompte et essaie encore.",
+    "draw-the-story.recount": "Pas tout à fait. Recompte et essaie encore.",
+    "bridge-to-twenty.recount": "Pas tout à fait. Recompte et essaie encore.",
+    "teen-train.recount": "Pas tout à fait. Recompte et essaie encore.",
+    "fair-or-not-plates.recount": "Pas tout à fait. Recompte et essaie encore.",
+    "sentence-builder.order": "Vérifie l’ordre des tuiles : lis la phrase à voix haute.",
     "slotOrder.houses.alreadyHere": "Cette maison est déjà là.",
     "slotOrder.houses.countAlong": "Compte le long de la rue, une maison à la fois.",
     "slotOrder.houses.direction": "Avant, c’est derrière. Après, c’est devant.",
