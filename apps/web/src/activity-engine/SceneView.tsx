@@ -6,6 +6,7 @@ import type { SceneOutcome, SceneRendererProps } from "./sceneTypes.js";
 import { CountersScene } from "./scenes/CountersScene.js";
 import { NumberLineScene } from "./scenes/NumberLineScene.js";
 import { CountPathScene } from "./scenes/CountPathScene.js";
+import { BuildSetScene } from "./scenes/BuildSetScene.js";
 import { PickGroupScene } from "./scenes/PickGroupScene.js";
 import { TenFrameScene } from "./scenes/TenFrameScene.js";
 
@@ -27,6 +28,7 @@ const sceneRenderers: SceneRegistry = {
   "number-line": NumberLineScene,
   "pick-group": PickGroupScene,
   "count-path": CountPathScene,
+  "build-set": BuildSetScene,
 };
 
 /** Scene types the child answers *inside* (tapping objects) — they replace the default answer

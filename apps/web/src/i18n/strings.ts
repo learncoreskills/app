@@ -50,6 +50,9 @@ export interface ParamsByKey {
   "blogIndex.pageOf": { page: number; pageCount: number };
   "scene.aria.slotNumber": { n: number };
   "scene.pick.groupAria": { n: number };
+  "scene.build-set.itemAria": { zone: string };
+  "scene.build-set.zoneAria": { name: string; count: number };
+  "scene.build-set.count": { n: number };
   "numberHunt.feedback.lookalike": { picked: number; target: number };
 }
 
@@ -84,6 +87,36 @@ export type PlainStringKey =
   | "scene.shape-board.label"
   | "scene.grid-moves.label"
   | "scene.measure-compare.label"
+  | "scene.build-set.zone.pile"
+  | "scene.build-set.zone.plate"
+  | "scene.build-set.zone.tray"
+  | "scene.build-set.zone.bin"
+  | "scene.build-set.zone.basket"
+  | "scene.build-set.zone.hand"
+  | "scene.build-set.zone.person"
+  | "scene.build-set.tooFew"
+  | "scene.build-set.tooMany"
+  | "scene.build-set.offByOne"
+  | "scene.build-set.onlyOne"
+  | "scene.build-set.wrong"
+  | "scene.build-set.zone.groupA"
+  | "scene.build-set.zone.groupB"
+  | "scene.build-set.zone.together"
+  | "scene.build-set.zone.away"
+  | "scene.build-set.zone.leftHand"
+  | "scene.build-set.zone.rightHand"
+  | "scene.build-set.zone.friend1"
+  | "scene.build-set.zone.friend2"
+  | "scene.build-set.zone.friend3"
+  | "scene.build-set.zone.purse"
+  | "scene.build-set.zone.shop"
+  | "scene.build-set.joinHint"
+  | "scene.build-set.takeHint"
+  | "scene.build-set.payTooFew"
+  | "scene.build-set.payTooMany"
+  | "scene.flaw.removed"
+  | "scene.flaw.start"
+  | "scene.flaw.recount"
   // 051 batch-1 per-misconception feedback (preschool scene redesigns)
   | "flashDots.feedback.regroup"
   | "flashDots.feedback.offByOne"
@@ -519,6 +552,36 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.shape-board.label": "Look at the shapes",
     "scene.grid-moves.label": "Move on the grid",
     "scene.measure-compare.label": "Compare them",
+    "scene.build-set.zone.pile": "Pile",
+    "scene.build-set.zone.plate": "Plate",
+    "scene.build-set.zone.tray": "Tray",
+    "scene.build-set.zone.bin": "Bin",
+    "scene.build-set.zone.basket": "Basket",
+    "scene.build-set.zone.hand": "Hand",
+    "scene.build-set.zone.person": "Friend",
+    "scene.build-set.tooFew": "Not enough yet. Add some more!",
+    "scene.build-set.tooMany": "That is too many. Put one back!",
+    "scene.build-set.offByOne": "So close! Count again, one by one.",
+    "scene.build-set.onlyOne": "You only moved one group. Move them all together!",
+    "scene.build-set.wrong": "Not quite. Look at both groups again.",
+    "scene.build-set.zone.groupA": "First group",
+    "scene.build-set.zone.groupB": "Second group",
+    "scene.build-set.zone.together": "Together",
+    "scene.build-set.zone.away": "Gone",
+    "scene.build-set.zone.leftHand": "Left hand",
+    "scene.build-set.zone.rightHand": "Right hand",
+    "scene.build-set.zone.friend1": "Friend 1",
+    "scene.build-set.zone.friend2": "Friend 2",
+    "scene.build-set.zone.friend3": "Friend 3",
+    "scene.build-set.zone.purse": "Purse",
+    "scene.build-set.zone.shop": "Shop",
+    "scene.build-set.joinHint": "More came, so we have more. Put them together!",
+    "scene.build-set.takeHint": "Some went away, so there are fewer. Take them out!",
+    "scene.flaw.removed": "Those are the ones that went away. Count the ones still here.",
+    "scene.flaw.start": "That is how many we began with. Some left!",
+    "scene.flaw.recount": "Take them away again, then count the ones still here.",
+    "scene.build-set.payTooFew": "The shop needs more coins. Count the empty spots!",
+    "scene.build-set.payTooMany": "Just enough! Put the extra coins back in the purse.",
     "flashDots.feedback.regroup": "Look for small groups, like 2 and 1.",
     "flashDots.feedback.offByOne": "So close! Look again, one more or one less.",
     "tenFrame.feedback.count": "Look again and count the counters one by one: 1, 2, 3.",
@@ -889,6 +952,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "appNav.languageAriaLabel": ({ languageLabel }) => `Language: ${languageLabel}`,
     "scene.aria.slotNumber": ({ n }) => `Place ${n}`,
     "scene.pick.groupAria": ({ n }) => (n === 0 ? "empty" : n === 1 ? "1 object" : `${n} objects`),
+    "scene.build-set.itemAria": ({ zone }) => `Item, in ${zone}`,
+    "scene.build-set.zoneAria": ({ name, count }) => `${name}: ${count}`,
+    "scene.build-set.count": ({ n }) => `${n}`,
     "numberHunt.feedback.lookalike": ({ picked, target }) => `That is ${picked}. Look for the ${target}.`,
 
     "languageFlagControl.ariaLabel": "Language preference",
@@ -1020,6 +1086,36 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.shape-board.label": "Regarde les formes",
     "scene.grid-moves.label": "Déplace-toi sur la grille",
     "scene.measure-compare.label": "Compare-les",
+    "scene.build-set.zone.pile": "Tas",
+    "scene.build-set.zone.plate": "Assiette",
+    "scene.build-set.zone.tray": "Plateau",
+    "scene.build-set.zone.bin": "Bac",
+    "scene.build-set.zone.basket": "Panier",
+    "scene.build-set.zone.hand": "Main",
+    "scene.build-set.zone.person": "Ami",
+    "scene.build-set.tooFew": "Pas assez encore. Il en faut plus !",
+    "scene.build-set.tooMany": "C’est trop. Remets-en un !",
+    "scene.build-set.offByOne": "Presque ! Compte encore, un par un.",
+    "scene.build-set.onlyOne": "Tu n’as déplacé qu’un groupe. Mets-les tous ensemble !",
+    "scene.build-set.wrong": "Pas tout à fait. Regarde bien les deux groupes.",
+    "scene.build-set.zone.groupA": "Premier groupe",
+    "scene.build-set.zone.groupB": "Deuxième groupe",
+    "scene.build-set.zone.together": "Ensemble",
+    "scene.build-set.zone.away": "Parti",
+    "scene.build-set.zone.leftHand": "Main gauche",
+    "scene.build-set.zone.rightHand": "Main droite",
+    "scene.build-set.zone.friend1": "Ami 1",
+    "scene.build-set.zone.friend2": "Ami 2",
+    "scene.build-set.zone.friend3": "Ami 3",
+    "scene.build-set.zone.purse": "Porte-monnaie",
+    "scene.build-set.zone.shop": "Magasin",
+    "scene.build-set.joinHint": "Il en est venu, donc nous en avons plus. Mets-les ensemble !",
+    "scene.build-set.takeHint": "Certains sont partis, donc il y en a moins. Enlève-les !",
+    "scene.flaw.removed": "Ce sont ceux qui sont partis. Compte ceux qui sont encore là.",
+    "scene.flaw.start": "C’est le nombre du début. Certains sont partis !",
+    "scene.flaw.recount": "Enlève-les encore, puis compte ceux qui restent.",
+    "scene.build-set.payTooFew": "Le magasin veut plus de pièces. Compte les places vides !",
+    "scene.build-set.payTooMany": "Juste assez ! Remets les pièces en trop dans le porte-monnaie.",
     "flashDots.feedback.regroup": "Cherche de petits groupes, comme 2 et 1.",
     "flashDots.feedback.offByOne": "Presque ! Regarde encore, un de plus ou un de moins.",
     "tenFrame.feedback.count": "Regarde encore et compte les jetons un par un : 1, 2, 3.",
@@ -1396,6 +1492,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "appNav.languageAriaLabel": ({ languageLabel }) => `Langue : ${languageLabel}`,
     "scene.aria.slotNumber": ({ n }) => `Place ${n}`,
     "scene.pick.groupAria": ({ n }) => (n === 0 ? "vide" : n === 1 ? "1 objet" : `${n} objets`),
+    "scene.build-set.itemAria": ({ zone }) => `Objet, dans ${zone}`,
+    "scene.build-set.zoneAria": ({ name, count }) => `${name} : ${count}`,
+    "scene.build-set.count": ({ n }) => `${n}`,
     "numberHunt.feedback.lookalike": ({ picked, target }) => `C’est le ${picked}. Cherche le ${target}.`,
 
     "languageFlagControl.ariaLabel": "Préférence de langue",

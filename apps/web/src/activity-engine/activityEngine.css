@@ -833,3 +833,85 @@
   margin-bottom: 0.5rem;
   font-size: 2rem;
 }
+
+/* ---- build-set scene (051 F1) ---- */
+.scene-build-set {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.bs-zones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+}
+
+.bs-zone {
+  flex-direction: column;
+  flex: 1 1 8rem;
+  min-height: 7rem;
+  background: rgba(255, 255, 255, 0.7);
+  border: 3px dashed rgba(59, 47, 99, 0.3);
+}
+
+.bs-zone--plate,
+.bs-zone--basket,
+.bs-zone--hand,
+.bs-zone--person {
+  background: rgba(255, 244, 214, 0.85);
+  border-style: solid;
+}
+
+.bs-zone-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 1.4rem;
+  font-size: 1.4rem;
+}
+
+.bs-zone-count {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: #3b2f63;
+}
+
+.bs-zone-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.bs-item {
+  min-width: 48px;
+  min-height: 48px;
+  font-size: 2rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+}
+
+.bs-item--hop {
+  animation: bs-hop 0.28s ease-out;
+}
+
+@keyframes bs-hop {
+  0% { transform: translateY(-10px) scale(1.1); }
+  100% { transform: none; }
+}
+
+.bs-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.bs-flaw {
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  color: #7a3b00;
+}
