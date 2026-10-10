@@ -181,7 +181,12 @@ export function SlotOrderScene({ scene, outcome, reducedMotion, onAnswer }: Scen
       className={`scene-slot-order so-${scene.variant}${scene.background ? ` so-bg-${scene.background}` : ""}${outcome === "correct" ? " so-correct" : ""}`}
       data-variant={scene.variant}
     >
-      <div className="so-slots">
+      <div
+        className="so-slots"
+        {...(scene.columns !== undefined && {
+          style: { gridTemplateColumns: `repeat(${scene.columns.toString()}, minmax(2.75rem, 1fr))` },
+        })}
+      >
         {scene.slots.map((slot, i) => {
           const cardId = placed[slot.id];
           const card = cardId ? cardById.get(cardId) : undefined;

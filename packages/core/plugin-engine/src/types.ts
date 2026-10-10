@@ -162,7 +162,9 @@ export interface BuildSetScene extends SceneBase {
 /** 051 *answering* scene (F2): place cards in ordered slots. Submits card ids in slot order (see `encodeSlotOrder`). */
 export interface SlotOrderScene extends SceneBase {
   type: "slot-order";
-  variant: "strip" | "track" | "pattern" | "sky" | "size";
+  variant: "strip" | "track" | "pattern" | "sky" | "size" | "chart";
+  /** `chart` variant (071 number-chart): the slots wrap into a grid this many columns wide (a hundred-chart row is 10). */
+  columns?: number;
   /** Some slots are pre-filled with `fixed` (a card id); `glyph` draws a slot (a sun, a house); `label` is an i18n key shown and spoken for it. */
   slots: { id: string; fixed?: string; glyph?: string; label?: string }[];
   /** `copies` offers the same card several times (a pattern token reused); `size` is a relative scale (about 1-6). */

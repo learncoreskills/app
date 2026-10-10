@@ -49,7 +49,8 @@ describe("skill activities, built and planned (057 T026-T029)", () => {
   it("shows the coming-soon state for a skill with only planned activities", async () => {
     const skill = syllabus.skills.find((s) => built(s).length === 0 && planned(s).length > 0)!;
     renderAt(path("en", skill));
-    const chip = (await screen.findByText(planned(skill)[0]!.idea!.en, { exact: false })).closest("li")!;
+    // An idea can be listed more than once on a skill page (a reused activity), so take the first chip.
+    const chip = (await screen.findAllByText(planned(skill)[0]!.idea!.en, { exact: false }))[0]!.closest("li")!;
     expect(within(chip).queryAllByRole("button")).toHaveLength(0);
     expect(within(chip).getAllByText("Coming soon").length).toBeGreaterThan(0);
   });

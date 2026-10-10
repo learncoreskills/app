@@ -228,6 +228,36 @@ describe("slot-order scene", () => {
     expect(moving.trayCards().every((c) => c.classList.contains("sk-target"))).toBe(true);
   });
 
+  it("lays a chart window out as a grid of the asked-for width and lets a tapped number fill the gap (071 number-chart)", async () => {
+    const user = userEvent.setup();
+    const chart: SlotOrderData = {
+      type: "slot-order",
+      variant: "chart",
+      columns: 3,
+      slots: [{ id: "s0", fixed: "f1" }, { id: "s1" }, { id: "s2", fixed: "f3" }],
+      cards: [
+        { id: "f1", glyph: "1" },
+        { id: "f3", glyph: "3" },
+        { id: "t2", glyph: "2" },
+      ],
+      solution: ["f1", "t2", "f3"],
+      layoutSeed: 1,
+    };
+    const { container, slot, card, onAnswer } = renderScene(chart);
+    const grid = container.querySelector<HTMLElement>(".so-slots")!;
+    expect(container.querySelector(".so-chart")).not.toBeNull();
+    expect(grid.style.gridTemplateColumns).toContain("repeat(3,");
+    await user.click(card("2")); // one gap left: the number goes straight into it
+    expect(slot(2)).toHaveAccessibleName("Place 2: 2");
+    await user.click(screen.getByRole("button", { name: "Done" }));
+    expect(onAnswer).toHaveBeenCalledWith("f1,t2,f3");
+  });
+
+  it("leaves the slot row flexible when no column count is given", () => {
+    const { container } = renderScene(week);
+    expect(container.querySelector<HTMLElement>(".so-slots")!.style.gridTemplateColumns).toBe("");
+  });
+
   it("lays the same question out the same way every time", () => {
     const a = renderScene(week);
     const first = a.trayCards().map((c) => c.dataset.cardId);

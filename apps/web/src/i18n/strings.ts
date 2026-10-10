@@ -415,6 +415,153 @@ export type PlainStringKey =
   | "sound-to-colour.blue"
   | "sound-to-colour.green"
   | "sound-to-colour.drum"
+  | "count-on-hop-chart.startCounted"
+  | "count-on-hop-chart.tooFar"
+  | "count-on-hop-chart.hopsOnly"
+  | "count-on-hop-chart.stayed"
+  | "count-back-rocket.startCounted"
+  | "count-back-rocket.tooFar"
+  | "count-back-rocket.goesUp"
+  | "count-back-rocket.stepsOnly"
+  | "backwards-stairs.oneLess"
+  | "backwards-stairs.onStairs"
+  | "backwards-stairs.order"
+  | "missing-number-chart-patch.across"
+  | "missing-number-chart-patch.onChart"
+  | "missing-number-chart-patch.order"
+  | "skip-count-frog-hops.byOnes"
+  | "skip-count-frog-hops.oneMore"
+  | "skip-count-frog-hops.oneShort"
+  | "five-hand-count.handsOnly"
+  | "five-hand-count.missedHand"
+  | "five-hand-count.extraHand"
+  | "five-hand-count.fingers"
+  | "five-hand-count.byOnes"
+  | "numeral-match-dash.tensFirst"
+  | "numeral-match-dash.reversed"
+  | "word-number-snap.teen"
+  | "word-number-snap.ty"
+  | "word-number-snap.wrong"
+  | "count-and-ordinal-race.front"
+  | "count-and-ordinal-race.swap"
+  | "ordinal-queue-puzzle.recheck"
+  | "ordinal-queue-puzzle.fromBack"
+  | "ten-more-chart-slide.oneNotTen"
+  | "ten-more-chart-slide.wrongWay"
+  | "ten-more-chart-slide.diagonal"
+  | "ten-more-chart-slide.jumps"
+  | "crocodile-mouth-compare.bigger"
+  | "crocodile-mouth-compare.same"
+  | "crocodile-mouth-compare.tens"
+  | "crocodile-mouth-compare.notSame"
+  | "number-line-lander.near"
+  | "number-line-lander.far"
+  | "guess-jar-check.leftover"
+  | "guess-jar-check.uneven"
+  | "count-and-ordinal-race.place.1"
+  | "count-and-ordinal-race.word.1"
+  | "ordinal-queue-puzzle.place.1"
+  | "count-and-ordinal-race.place.2"
+  | "count-and-ordinal-race.word.2"
+  | "ordinal-queue-puzzle.place.2"
+  | "count-and-ordinal-race.place.3"
+  | "count-and-ordinal-race.word.3"
+  | "ordinal-queue-puzzle.place.3"
+  | "count-and-ordinal-race.place.4"
+  | "count-and-ordinal-race.word.4"
+  | "ordinal-queue-puzzle.place.4"
+  | "count-and-ordinal-race.place.5"
+  | "count-and-ordinal-race.word.5"
+  | "ordinal-queue-puzzle.place.5"
+  | "count-and-ordinal-race.place.6"
+  | "count-and-ordinal-race.word.6"
+  | "ordinal-queue-puzzle.place.6"
+  | "count-and-ordinal-race.place.7"
+  | "count-and-ordinal-race.word.7"
+  | "ordinal-queue-puzzle.place.7"
+  | "count-and-ordinal-race.place.8"
+  | "count-and-ordinal-race.word.8"
+  | "ordinal-queue-puzzle.place.8"
+  | "count-and-ordinal-race.place.9"
+  | "count-and-ordinal-race.word.9"
+  | "ordinal-queue-puzzle.place.9"
+  | "count-and-ordinal-race.place.10"
+  | "count-and-ordinal-race.word.10"
+  | "ordinal-queue-puzzle.place.10"
+  | "word-number-snap.word.0"
+  | "word-number-snap.word.1"
+  | "word-number-snap.word.2"
+  | "word-number-snap.word.3"
+  | "word-number-snap.word.4"
+  | "word-number-snap.word.5"
+  | "word-number-snap.word.6"
+  | "word-number-snap.word.7"
+  | "word-number-snap.word.8"
+  | "word-number-snap.word.9"
+  | "word-number-snap.word.10"
+  | "word-number-snap.word.11"
+  | "word-number-snap.word.12"
+  | "word-number-snap.word.13"
+  | "word-number-snap.word.14"
+  | "word-number-snap.word.15"
+  | "word-number-snap.word.16"
+  | "word-number-snap.word.17"
+  | "word-number-snap.word.18"
+  | "word-number-snap.word.19"
+  | "word-number-snap.word.20"
+  | "word-number-snap.word.30"
+  | "word-number-snap.word.40"
+  | "word-number-snap.word.50"
+  | "word-number-snap.word.60"
+  | "word-number-snap.word.70"
+  | "word-number-snap.word.80"
+  | "word-number-snap.word.90"
+  | "bundle-the-sticks.notTen"
+  | "bundle-the-sticks.moreBundles"
+  | "bundle-the-sticks.none"
+  | "ten-frame-trade-up.countEmpty"
+  | "ten-frame-trade-up.fullFrame"
+  | "ten-frame-trade-up.offByOne"
+  | "ten-frame-trade-up.notFull"
+  | "ten-frame-trade-up.nothing"
+  | "tens-hundred-square-jump.byOnes"
+  | "tens-hundred-square-jump.jumpsOnly"
+  | "tens-hundred-square-jump.oneMore"
+  | "tens-hundred-square-jump.oneShort"
+  | "tens-hundred-square-jump.wrongWay"
+  | "ten-rod-shop.short"
+  | "ten-rod-shop.over"
+  | "ten-rod-shop.wholeTens"
+  | "ten-rod-shop.basket"
+  | "ten-rod-shop.spare"
+  | "build-it-with-blocks.swapped"
+  | "build-it-with-blocks.tensOnly"
+  | "build-it-with-blocks.onesOnly"
+  | "build-it-with-blocks.recount"
+  | "build-it-with-blocks.tradeTen"
+  | "build-it-with-blocks.tens"
+  | "build-it-with-blocks.ones"
+  | "read-the-blocks.reversed"
+  | "read-the-blocks.tensOnly"
+  | "read-the-blocks.countAll"
+  | "read-the-blocks.onesOnly"
+  | "place-value-mat-flip.swapped"
+  | "place-value-mat-flip.wrong"
+  | "place-value-mat-flip.tens"
+  | "place-value-mat-flip.ones"
+  | "digit-value-detective.tensPlace"
+  | "digit-value-detective.onesPlace"
+  | "digit-value-detective.tens"
+  | "digit-value-detective.ones"
+  | "swap-the-digits.unchanged"
+  | "swap-the-digits.mixed"
+  | "swap-the-digits.tensFirst"
+  | "swap-the-digits.same"
+  | "swap-the-digits.tens"
+  | "swap-the-digits.ones"
+  | "swap-the-digits.bigger"
+  | "swap-the-digits.smaller"
+  | "swap-the-digits.sameNumber"
   | "oneMoreLess.hint.same"
   | "oneMoreLess.hint.wrongWay"
   | "oneMoreLess.hint.tooFar"
@@ -1492,6 +1639,153 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "sound-to-colour.blue": "Blue",
     "sound-to-colour.green": "Green",
     "sound-to-colour.drum": "Drum",
+    "count-on-hop-chart.startCounted": "Start on the number, then count the next ones.",
+    "count-on-hop-chart.tooFar": "One hop too many. Stop after the last hop.",
+    "count-on-hop-chart.hopsOnly": "That is how many hops. Say the number where the frog lands.",
+    "count-on-hop-chart.stayed": "The frog moved. Count on from the start.",
+    "count-back-rocket.startCounted": "Count back: start on the number, then say the next ones.",
+    "count-back-rocket.tooFar": "One step too many. Stop on the last number.",
+    "count-back-rocket.goesUp": "Count back: the numbers get smaller.",
+    "count-back-rocket.stepsOnly": "That is how many steps. Say the number where the rocket stops.",
+    "backwards-stairs.oneLess": "Going down, each step is one smaller.",
+    "backwards-stairs.onStairs": "That number is already on a step. Check the step above.",
+    "backwards-stairs.order": "These two are swapped. The bigger one goes higher.",
+    "missing-number-chart-patch.across": "Across, next is one more. Down, ten more.",
+    "missing-number-chart-patch.onChart": "That number is already on the chart. Look at the neighbours.",
+    "missing-number-chart-patch.order": "These two are swapped. Check across and down.",
+    "skip-count-frog-hops.byOnes": "Each hop adds the same amount, not just one.",
+    "skip-count-frog-hops.oneMore": "One hop too many. Stop after the last hop.",
+    "skip-count-frog-hops.oneShort": "One hop short. The frog has one more hop to make.",
+    "five-hand-count.handsOnly": "That counts hands. Each hand is 5 more.",
+    "five-hand-count.missedHand": "One hand was missed. Each hand is 5 more.",
+    "five-hand-count.extraHand": "One hand too many. Count the hands you see.",
+    "five-hand-count.fingers": "That is fingers. How many more hands?",
+    "five-hand-count.byOnes": "Count in fives: 5, 10, 15.",
+    "numeral-match-dash.tensFirst": "Tens first, then ones. The tall sticks are tens.",
+    "numeral-match-dash.reversed": "The digits are the wrong way round. Tens first, then ones.",
+    "word-number-snap.teen": "-teen means ten and some more.",
+    "word-number-snap.ty": "-ty means tens: thirty is 3 tens.",
+    "word-number-snap.wrong": "Read the word again and count the dots.",
+    "count-and-ordinal-race.front": "Count from the front: 3rd means three from the front.",
+    "count-and-ordinal-race.swap": "Two runners swapped places. Count from the front again.",
+    "ordinal-queue-puzzle.recheck": "Read the clues again and check each place.",
+    "ordinal-queue-puzzle.fromBack": "From the front it is 3rd, from the back 5th. Check which way you count.",
+    "ten-more-chart-slide.oneNotTen": "That is one more. Ten more is one row down.",
+    "ten-more-chart-slide.wrongWay": "Wrong way. Down is ten more, up is ten less.",
+    "ten-more-chart-slide.diagonal": "Slide straight down or up. Ten more changes the tens digit only.",
+    "ten-more-chart-slide.jumps": "Count the rows you slide. Each row is ten.",
+    "crocodile-mouth-compare.bigger": "The mouth opens to the bigger number.",
+    "crocodile-mouth-compare.same": "Same number? Then the crocodile has nothing to eat: use =.",
+    "crocodile-mouth-compare.tens": "Same tens, so look at the ones.",
+    "crocodile-mouth-compare.notSame": "These are not the same number. Which is bigger?",
+    "number-line-lander.near": "Almost! Look for the nearest ten, then count on.",
+    "number-line-lander.far": "Look for the nearest ten, then count on.",
+    "guess-jar-check.leftover": "Some beads are still in the pile. Move them all into rows.",
+    "guess-jar-check.uneven": "Fill each row completely before you start the next one.",
+    "count-and-ordinal-race.place.1": "1st",
+    "count-and-ordinal-race.word.1": "first",
+    "ordinal-queue-puzzle.place.1": "1st",
+    "count-and-ordinal-race.place.2": "2nd",
+    "count-and-ordinal-race.word.2": "second",
+    "ordinal-queue-puzzle.place.2": "2nd",
+    "count-and-ordinal-race.place.3": "3rd",
+    "count-and-ordinal-race.word.3": "third",
+    "ordinal-queue-puzzle.place.3": "3rd",
+    "count-and-ordinal-race.place.4": "4th",
+    "count-and-ordinal-race.word.4": "fourth",
+    "ordinal-queue-puzzle.place.4": "4th",
+    "count-and-ordinal-race.place.5": "5th",
+    "count-and-ordinal-race.word.5": "fifth",
+    "ordinal-queue-puzzle.place.5": "5th",
+    "count-and-ordinal-race.place.6": "6th",
+    "count-and-ordinal-race.word.6": "sixth",
+    "ordinal-queue-puzzle.place.6": "6th",
+    "count-and-ordinal-race.place.7": "7th",
+    "count-and-ordinal-race.word.7": "seventh",
+    "ordinal-queue-puzzle.place.7": "7th",
+    "count-and-ordinal-race.place.8": "8th",
+    "count-and-ordinal-race.word.8": "eighth",
+    "ordinal-queue-puzzle.place.8": "8th",
+    "count-and-ordinal-race.place.9": "9th",
+    "count-and-ordinal-race.word.9": "ninth",
+    "ordinal-queue-puzzle.place.9": "9th",
+    "count-and-ordinal-race.place.10": "10th",
+    "count-and-ordinal-race.word.10": "tenth",
+    "ordinal-queue-puzzle.place.10": "10th",
+    "word-number-snap.word.0": "zero",
+    "word-number-snap.word.1": "one",
+    "word-number-snap.word.2": "two",
+    "word-number-snap.word.3": "three",
+    "word-number-snap.word.4": "four",
+    "word-number-snap.word.5": "five",
+    "word-number-snap.word.6": "six",
+    "word-number-snap.word.7": "seven",
+    "word-number-snap.word.8": "eight",
+    "word-number-snap.word.9": "nine",
+    "word-number-snap.word.10": "ten",
+    "word-number-snap.word.11": "eleven",
+    "word-number-snap.word.12": "twelve",
+    "word-number-snap.word.13": "thirteen",
+    "word-number-snap.word.14": "fourteen",
+    "word-number-snap.word.15": "fifteen",
+    "word-number-snap.word.16": "sixteen",
+    "word-number-snap.word.17": "seventeen",
+    "word-number-snap.word.18": "eighteen",
+    "word-number-snap.word.19": "nineteen",
+    "word-number-snap.word.20": "twenty",
+    "word-number-snap.word.30": "thirty",
+    "word-number-snap.word.40": "forty",
+    "word-number-snap.word.50": "fifty",
+    "word-number-snap.word.60": "sixty",
+    "word-number-snap.word.70": "seventy",
+    "word-number-snap.word.80": "eighty",
+    "word-number-snap.word.90": "ninety",
+    "bundle-the-sticks.notTen": "9 sticks is not a ten yet. Add one more.",
+    "bundle-the-sticks.moreBundles": "Every 10 loose sticks make a bundle. Bundle the rest.",
+    "bundle-the-sticks.none": "Drag 10 sticks into the band to make a bundle.",
+    "ten-frame-trade-up.countEmpty": "That is how many are there. Count the empty squares.",
+    "ten-frame-trade-up.fullFrame": "You only fill the empty squares. Count them.",
+    "ten-frame-trade-up.offByOne": "Close! Count the empty squares again.",
+    "ten-frame-trade-up.notFull": "The frame is not full yet. Put 10 in, then trade.",
+    "ten-frame-trade-up.nothing": "Fill the frame with 10 counters to trade for a ten.",
+    "tens-hundred-square-jump.byOnes": "Ten jumps drop one row and land on a zero.",
+    "tens-hundred-square-jump.jumpsOnly": "That is how many jumps. Say the number where you land.",
+    "tens-hundred-square-jump.oneMore": "One jump too many. Stop after the last jump.",
+    "tens-hundred-square-jump.oneShort": "One jump short. Make the last jump.",
+    "tens-hundred-square-jump.wrongWay": "Going back, the number gets ten smaller each jump.",
+    "ten-rod-shop.short": "One rod short. Count the rods in the basket.",
+    "ten-rod-shop.over": "One rod too many. Count the rods in the basket.",
+    "ten-rod-shop.wholeTens": "Only whole tens here. A cube is a one, not a ten.",
+    "ten-rod-shop.basket": "basket of rods",
+    "ten-rod-shop.spare": "spare cube",
+    "build-it-with-blocks.swapped": "Rods are tens, cubes are ones. Check each mat.",
+    "build-it-with-blocks.tensOnly": "Add cubes on the ones mat too.",
+    "build-it-with-blocks.onesOnly": "Add rods on the tens mat too.",
+    "build-it-with-blocks.recount": "Close! Count the rods and cubes again.",
+    "build-it-with-blocks.tradeTen": "10 cubes make a rod. Use a rod for the ten.",
+    "build-it-with-blocks.tens": "tens",
+    "build-it-with-blocks.ones": "ones",
+    "read-the-blocks.reversed": "Tens first: 3 rods = 30, 4 cubes = 4, so 34.",
+    "read-the-blocks.tensOnly": "Those are only the tens. Add the cubes.",
+    "read-the-blocks.countAll": "A rod is 10, a cube is 1. Do not count them all as 1.",
+    "read-the-blocks.onesOnly": "Those are only the ones. Add the rods.",
+    "place-value-mat-flip.swapped": "Recount: rods go in the tens slot, cubes in the ones slot.",
+    "place-value-mat-flip.wrong": "Count the tens first, then the ones.",
+    "place-value-mat-flip.tens": "tens",
+    "place-value-mat-flip.ones": "ones",
+    "digit-value-detective.tensPlace": "A digit in the tens place is worth that many tens.",
+    "digit-value-detective.onesPlace": "A digit in the ones place is worth just itself.",
+    "digit-value-detective.tens": "tens place",
+    "digit-value-detective.ones": "ones place",
+    "swap-the-digits.unchanged": "The cards did not move. Swap the tens and ones.",
+    "swap-the-digits.mixed": "Use the two digits of the number. Swap them.",
+    "swap-the-digits.tensFirst": "Look at the tens place first: it counts most.",
+    "swap-the-digits.same": "The same digit twice: swapping changes nothing.",
+    "swap-the-digits.tens": "tens",
+    "swap-the-digits.ones": "ones",
+    "swap-the-digits.bigger": "bigger",
+    "swap-the-digits.smaller": "smaller",
+    "swap-the-digits.sameNumber": "the same",
     "oneMoreLess.hint.same": "That is the same number. One more, or one less, makes a different number.",
     "oneMoreLess.hint.wrongWay": "Check the way: more means one extra, less means one gone.",
     "oneMoreLess.hint.tooFar": "That is too far. It is only one step: count again.",
@@ -2663,6 +2957,153 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "sound-to-colour.blue": "Bleu",
     "sound-to-colour.green": "Vert",
     "sound-to-colour.drum": "Tambour",
+    "count-on-hop-chart.startCounted": "Commence sur le nombre, puis compte les suivants.",
+    "count-on-hop-chart.tooFar": "Un saut de trop. Arrête-toi après le dernier saut.",
+    "count-on-hop-chart.hopsOnly": "C'est le nombre de sauts. Dis le nombre où la grenouille atterrit.",
+    "count-on-hop-chart.stayed": "La grenouille a bougé. Compte à partir du départ.",
+    "count-back-rocket.startCounted": "Compte à rebours : pars du nombre, puis dis les suivants.",
+    "count-back-rocket.tooFar": "Un pas de trop. Arrête-toi sur le dernier nombre.",
+    "count-back-rocket.goesUp": "Compte à rebours : les nombres deviennent plus petits.",
+    "count-back-rocket.stepsOnly": "C'est le nombre de pas. Dis le nombre où la fusée s'arrête.",
+    "backwards-stairs.oneLess": "En descendant, chaque marche est plus petite de un.",
+    "backwards-stairs.onStairs": "Ce nombre est déjà sur une marche. Regarde la marche du dessus.",
+    "backwards-stairs.order": "Ces deux-là sont échangés. Le plus grand va plus haut.",
+    "missing-number-chart-patch.across": "En travers, le suivant est plus un. En bas, plus dix.",
+    "missing-number-chart-patch.onChart": "Ce nombre est déjà sur le tableau. Regarde les voisins.",
+    "missing-number-chart-patch.order": "Ces deux-là sont échangés. Vérifie en travers et en bas.",
+    "skip-count-frog-hops.byOnes": "Chaque saut ajoute la même quantité, pas seulement un.",
+    "skip-count-frog-hops.oneMore": "Un saut de trop. Arrête-toi après le dernier saut.",
+    "skip-count-frog-hops.oneShort": "Il manque un saut. La grenouille a encore un saut à faire.",
+    "five-hand-count.handsOnly": "Cela compte les mains. Chaque main vaut cinq de plus.",
+    "five-hand-count.missedHand": "Une main a été oubliée. Chaque main vaut cinq de plus.",
+    "five-hand-count.extraHand": "Une main de trop. Compte les mains que tu vois.",
+    "five-hand-count.fingers": "Ce sont des doigts. Combien de mains en plus ?",
+    "five-hand-count.byOnes": "Compte de cinq en cinq : 5, 10, 15.",
+    "numeral-match-dash.tensFirst": "Les dizaines d'abord, puis les unités. Les grands bâtons sont des dizaines.",
+    "numeral-match-dash.reversed": "Les chiffres sont à l'envers. Les dizaines d'abord, puis les unités.",
+    "word-number-snap.teen": "Un mot de onze à seize veut dire dix et encore un peu.",
+    "word-number-snap.ty": "Trente, quarante… sont des dizaines : trente, c'est 3 dizaines.",
+    "word-number-snap.wrong": "Relis le mot et compte les points.",
+    "count-and-ordinal-race.front": "Compte depuis l'avant : 3e veut dire trois depuis l'avant.",
+    "count-and-ordinal-race.swap": "Deux coureurs ont échangé leur place. Recompte depuis l'avant.",
+    "ordinal-queue-puzzle.recheck": "Relis les indices et vérifie chaque place.",
+    "ordinal-queue-puzzle.fromBack": "Depuis l'avant c'est 3e, depuis l'arrière 5e. Vérifie dans quel sens tu comptes.",
+    "ten-more-chart-slide.oneNotTen": "C'est un de plus. Dix de plus, c'est une ligne plus bas.",
+    "ten-more-chart-slide.wrongWay": "Mauvais sens. En bas c'est dix de plus, en haut dix de moins.",
+    "ten-more-chart-slide.diagonal": "Glisse tout droit en bas ou en haut. Dix de plus change seulement le chiffre des dizaines.",
+    "ten-more-chart-slide.jumps": "Compte les lignes glissées. Chaque ligne vaut dix.",
+    "crocodile-mouth-compare.bigger": "La bouche s'ouvre vers le plus grand nombre.",
+    "crocodile-mouth-compare.same": "Le même nombre ? Le crocodile n'a rien à manger : utilise =.",
+    "crocodile-mouth-compare.tens": "Mêmes dizaines, alors regarde les unités.",
+    "crocodile-mouth-compare.notSame": "Ce ne sont pas les mêmes nombres. Lequel est le plus grand ?",
+    "number-line-lander.near": "Presque ! Cherche la dizaine la plus proche, puis compte.",
+    "number-line-lander.far": "Cherche la dizaine la plus proche, puis compte.",
+    "guess-jar-check.leftover": "Il reste des perles dans le tas. Mets-les toutes dans les rangées.",
+    "guess-jar-check.uneven": "Remplis complètement chaque rangée avant de commencer la suivante.",
+    "count-and-ordinal-race.place.1": "1er",
+    "count-and-ordinal-race.word.1": "premier",
+    "ordinal-queue-puzzle.place.1": "1er",
+    "count-and-ordinal-race.place.2": "2e",
+    "count-and-ordinal-race.word.2": "deuxième",
+    "ordinal-queue-puzzle.place.2": "2e",
+    "count-and-ordinal-race.place.3": "3e",
+    "count-and-ordinal-race.word.3": "troisième",
+    "ordinal-queue-puzzle.place.3": "3e",
+    "count-and-ordinal-race.place.4": "4e",
+    "count-and-ordinal-race.word.4": "quatrième",
+    "ordinal-queue-puzzle.place.4": "4e",
+    "count-and-ordinal-race.place.5": "5e",
+    "count-and-ordinal-race.word.5": "cinquième",
+    "ordinal-queue-puzzle.place.5": "5e",
+    "count-and-ordinal-race.place.6": "6e",
+    "count-and-ordinal-race.word.6": "sixième",
+    "ordinal-queue-puzzle.place.6": "6e",
+    "count-and-ordinal-race.place.7": "7e",
+    "count-and-ordinal-race.word.7": "septième",
+    "ordinal-queue-puzzle.place.7": "7e",
+    "count-and-ordinal-race.place.8": "8e",
+    "count-and-ordinal-race.word.8": "huitième",
+    "ordinal-queue-puzzle.place.8": "8e",
+    "count-and-ordinal-race.place.9": "9e",
+    "count-and-ordinal-race.word.9": "neuvième",
+    "ordinal-queue-puzzle.place.9": "9e",
+    "count-and-ordinal-race.place.10": "10e",
+    "count-and-ordinal-race.word.10": "dixième",
+    "ordinal-queue-puzzle.place.10": "10e",
+    "word-number-snap.word.0": "zéro",
+    "word-number-snap.word.1": "un",
+    "word-number-snap.word.2": "deux",
+    "word-number-snap.word.3": "trois",
+    "word-number-snap.word.4": "quatre",
+    "word-number-snap.word.5": "cinq",
+    "word-number-snap.word.6": "six",
+    "word-number-snap.word.7": "sept",
+    "word-number-snap.word.8": "huit",
+    "word-number-snap.word.9": "neuf",
+    "word-number-snap.word.10": "dix",
+    "word-number-snap.word.11": "onze",
+    "word-number-snap.word.12": "douze",
+    "word-number-snap.word.13": "treize",
+    "word-number-snap.word.14": "quatorze",
+    "word-number-snap.word.15": "quinze",
+    "word-number-snap.word.16": "seize",
+    "word-number-snap.word.17": "dix-sept",
+    "word-number-snap.word.18": "dix-huit",
+    "word-number-snap.word.19": "dix-neuf",
+    "word-number-snap.word.20": "vingt",
+    "word-number-snap.word.30": "trente",
+    "word-number-snap.word.40": "quarante",
+    "word-number-snap.word.50": "cinquante",
+    "word-number-snap.word.60": "soixante",
+    "word-number-snap.word.70": "soixante-dix",
+    "word-number-snap.word.80": "quatre-vingts",
+    "word-number-snap.word.90": "quatre-vingt-dix",
+    "bundle-the-sticks.notTen": "9 bâtonnets, ce n'est pas encore une dizaine. Ajoute-en un.",
+    "bundle-the-sticks.moreBundles": "Chaque groupe de 10 bâtonnets fait un fagot. Fais les autres fagots.",
+    "bundle-the-sticks.none": "Glisse 10 bâtonnets dans le lien pour faire un fagot.",
+    "ten-frame-trade-up.countEmpty": "C'est ce qu'il y a déjà. Compte les cases vides.",
+    "ten-frame-trade-up.fullFrame": "Tu remplis seulement les cases vides. Compte-les.",
+    "ten-frame-trade-up.offByOne": "Presque ! Recompte les cases vides.",
+    "ten-frame-trade-up.notFull": "Le cadre n'est pas plein. Mets-en 10, puis échange.",
+    "ten-frame-trade-up.nothing": "Remplis le cadre avec 10 jetons pour l'échanger contre une dizaine.",
+    "tens-hundred-square-jump.byOnes": "Un saut de dix descend d'une ligne et tombe sur un zéro.",
+    "tens-hundred-square-jump.jumpsOnly": "C'est le nombre de sauts. Dis le nombre où tu atterris.",
+    "tens-hundred-square-jump.oneMore": "Un saut de trop. Arrête-toi après le dernier saut.",
+    "tens-hundred-square-jump.oneShort": "Il manque un saut. Fais le dernier saut.",
+    "tens-hundred-square-jump.wrongWay": "En reculant, le nombre perd dix à chaque saut.",
+    "ten-rod-shop.short": "Il manque une barre. Compte les barres du panier.",
+    "ten-rod-shop.over": "Une barre de trop. Compte les barres du panier.",
+    "ten-rod-shop.wholeTens": "Ici, que des dizaines entières. Un cube vaut un, pas dix.",
+    "ten-rod-shop.basket": "panier de barres",
+    "ten-rod-shop.spare": "cube en plus",
+    "build-it-with-blocks.swapped": "Les barres sont les dizaines, les cubes les unités. Vérifie chaque tapis.",
+    "build-it-with-blocks.tensOnly": "Ajoute aussi des cubes sur le tapis des unités.",
+    "build-it-with-blocks.onesOnly": "Ajoute aussi des barres sur le tapis des dizaines.",
+    "build-it-with-blocks.recount": "Presque ! Recompte les barres et les cubes.",
+    "build-it-with-blocks.tradeTen": "10 cubes font une barre. Prends une barre pour la dizaine.",
+    "build-it-with-blocks.tens": "dizaines",
+    "build-it-with-blocks.ones": "unités",
+    "read-the-blocks.reversed": "Les dizaines d'abord : 3 barres = 30, 4 cubes = 4, donc 34.",
+    "read-the-blocks.tensOnly": "Ce sont seulement les dizaines. Ajoute les cubes.",
+    "read-the-blocks.countAll": "Une barre vaut 10, un cube vaut 1. Ne les compte pas tous comme 1.",
+    "read-the-blocks.onesOnly": "Ce sont seulement les unités. Ajoute les barres.",
+    "place-value-mat-flip.swapped": "Recompte : les barres vont dans les dizaines, les cubes dans les unités.",
+    "place-value-mat-flip.wrong": "Compte d'abord les dizaines, puis les unités.",
+    "place-value-mat-flip.tens": "dizaines",
+    "place-value-mat-flip.ones": "unités",
+    "digit-value-detective.tensPlace": "Un chiffre à la place des dizaines vaut ce nombre de dizaines.",
+    "digit-value-detective.onesPlace": "Un chiffre à la place des unités vaut seulement lui-même.",
+    "digit-value-detective.tens": "place des dizaines",
+    "digit-value-detective.ones": "place des unités",
+    "swap-the-digits.unchanged": "Les cartes n'ont pas bougé. Échange les dizaines et les unités.",
+    "swap-the-digits.mixed": "Utilise les deux chiffres du nombre. Échange-les.",
+    "swap-the-digits.tensFirst": "Regarde d'abord la place des dizaines : elle compte le plus.",
+    "swap-the-digits.same": "Le même chiffre deux fois : échanger ne change rien.",
+    "swap-the-digits.tens": "dizaines",
+    "swap-the-digits.ones": "unités",
+    "swap-the-digits.bigger": "plus grand",
+    "swap-the-digits.smaller": "plus petit",
+    "swap-the-digits.sameNumber": "le même",
     "oneMoreLess.hint.same": "C’est le même nombre. Un de plus, ou un de moins, change le nombre.",
     "oneMoreLess.hint.wrongWay": "Vérifie le sens : plus, c’est un en plus ; moins, c’est un en moins.",
     "oneMoreLess.hint.tooFar": "C’est trop loin. Il n’y a qu’un pas : recompte.",

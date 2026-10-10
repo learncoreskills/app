@@ -402,44 +402,44 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
     fr: "Des jetons se cachent sous une feuille. Tu sais combien il y en a en tout : dis combien sont cachés.",
   },
   "bundle-the-sticks": {
-    en: "Loose sticks pile up. Make bundles of ten and say how many bundles, or how many sticks stay loose.",
-    fr: "Des bâtonnets sont en vrac. Fais des fagots de dix et dis combien de fagots, ou combien de bâtonnets restent seuls.",
+    en: "Drag loose sticks into the band to make a bundle of ten. The band only holds ten.",
+    fr: "Glisse les bâtonnets seuls dans le lien pour faire un fagot de dix. Le lien ne tient que dix bâtonnets.",
   },
   "ten-frame-trade-up": {
-    en: "A full ten-frame trades for a ten-rod. Say how many ten-rods, or how many loose ones are left.",
-    fr: "Un cadre de dix plein s'échange contre une barre de dix. Dis combien de barres, ou combien d'unités restent seules.",
+    en: "Fill a ten-frame by tapping the empty squares, then trade the full frame for a ten-rod.",
+    fr: "Remplis un cadre de dix en touchant les cases vides, puis échange le cadre plein contre une barre de dix.",
   },
   "tens-hundred-square-jump": {
-    en: "Hop by tens along the line. Say where you land after some hops, or how many hops reach a whole ten.",
-    fr: "Saute de dix en dix le long de la ligne. Dis sur quel nombre tu atterris, ou combien de sauts mènent à une dizaine entière.",
+    en: "Tap each jump of ten down the hundred square, then say which number you land on.",
+    fr: "Touche chaque saut de dix sur le tableau de cent, puis dis sur quel nombre tu atterris.",
   },
   "build-it-with-blocks": {
-    en: "Build a number from ten-rods and loose cubes. Say which number the blocks make, or how many rods and cubes to use.",
-    fr: "Construis un nombre avec des barres de dix et des cubes seuls. Dis quel nombre font les blocs, ou combien de barres et de cubes utiliser.",
+    en: "Drag ten-rods and cubes onto the tens and ones mats to build the number.",
+    fr: "Glisse des barres de dix et des cubes sur les tapis des dizaines et des unités pour construire le nombre.",
   },
   "teen-towers": {
     en: "Stack a ten-rod and add loose cubes. The tower says its number, from 11 to 19.",
     fr: "Empile une barre de dix et ajoute des cubes seuls. La tour annonce son nombre, de 11 à 19.",
   },
   "read-the-blocks": {
-    en: "Look at the ten-rods and the loose cubes. Say the number the blocks show.",
-    fr: "Regarde les barres de dix et les cubes seuls. Dis le nombre que montrent les blocs.",
+    en: "Look at the ten-rods and the cubes on the mat. Say the number the blocks show.",
+    fr: "Regarde les barres de dix et les cubes sur le tapis. Dis le nombre que montrent les blocs.",
   },
   "place-value-mat-flip": {
-    en: "Flip a tens card and a ones card together to reveal the number, or split a number back into its cards.",
-    fr: "Retourne ensemble une carte des dizaines et une carte des unités pour révéler le nombre, ou sépare un nombre en ses cartes.",
+    en: "Drag digit cards or blocks to the tens and ones slots of the mat.",
+    fr: "Glisse des cartes-chiffres ou des blocs vers les dizaines et les unités du tapis.",
   },
   "digit-value-detective": {
-    en: "A puppet says what a digit is worth. Check it: in 47, how much is the 4 worth?",
-    fr: "Une marionnette dit ce que vaut un chiffre. Vérifie : dans 47, que vaut le 4 ?",
+    en: "Drag a digit onto what it is worth where it stands: 4 in the tens place is 40.",
+    fr: "Glisse un chiffre vers sa valeur à sa place : un 4 à la place des dizaines vaut 40.",
   },
   "swap-the-digits": {
-    en: "Swap the two digits of a number and see which number you get, and which one is bigger.",
-    fr: "Échange les deux chiffres d'un nombre et vois quel nombre tu obtiens, et lequel est le plus grand.",
+    en: "Swap the tens and ones cards and see that the number changes. Then predict bigger or smaller.",
+    fr: "Échange les cartes des dizaines et des unités et vois que le nombre change. Puis devine plus grand ou plus petit.",
   },
   "ten-rod-shop": {
-    en: "Ten-rods are sold by the rod, 10 cubes each. Say how many cubes you get, or how many rods make a whole ten.",
-    fr: "Les barres de dix se vendent à la pièce, 10 cubes chacune. Dis combien de cubes tu as, ou combien de barres font une dizaine entière.",
+    en: "Drag ten-rods into the basket until the order matches. Only whole tens are sold.",
+    fr: "Glisse des barres de dix dans le panier jusqu'à ce que la commande corresponde. On ne vend que des dizaines entières.",
   },
   "ten-frame-flash": {
     en: "A ten-frame shows up for a moment. Say how many, or how many more than five.",
@@ -876,5 +876,61 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
   "sound-to-colour": {
     en: "Look at the sounds and place a red or blue tile under each one.",
     fr: "Regarde les sons et place une tuile rouge ou bleue sous chacun.",
+  },
+  "count-on-hop-chart": {
+    en: "Tap the lily pads the frog hops over, then say which number it lands on.",
+    fr: "Touche les nénuphars sur lesquels la grenouille saute, puis dis sur quel nombre elle atterrit.",
+  },
+  "missing-number-chart-patch": {
+    en: "Part of the number chart is covered. Drop the missing numbers back in place.",
+    fr: "Une partie du tableau des nombres est cachée. Remets les nombres qui manquent à leur place.",
+  },
+  "count-back-rocket": {
+    en: "Tap the countdown, then say which number the rocket stops on.",
+    fr: "Touche le compte à rebours, puis dis sur quel nombre la fusée s’arrête.",
+  },
+  "backwards-stairs": {
+    en: "Put the missing numbers on a staircase that goes down, one smaller at each step.",
+    fr: "Mets les nombres qui manquent sur un escalier qui descend, un de moins à chaque marche.",
+  },
+  "skip-count-frog-hops": {
+    en: "The frog hops by 2s or 10s. Tap each pad, then say where it lands.",
+    fr: "La grenouille saute de 2 en 2 ou de 10 en 10. Touche chaque nénuphar, puis dis où elle atterrit.",
+  },
+  "five-hand-count": {
+    en: "Tap the hands one by one, each adds 5, then say how many in all.",
+    fr: "Touche les mains une à une, chacune ajoute 5, puis dis combien il y en a en tout.",
+  },
+  "numeral-match-dash": {
+    en: "Drag each number to the sticks and dots it matches. No timer.",
+    fr: "Glisse chaque nombre vers les bâtons et les points qui lui correspondent. Sans minuteur.",
+  },
+  "word-number-snap": {
+    en: "Snap each number card onto its number word.",
+    fr: "Associe chaque carte-nombre à son mot-nombre.",
+  },
+  "count-and-ordinal-race": {
+    en: "Drag each runner to its place: 1st, 2nd, 3rd and on.",
+    fr: "Glisse chaque coureur à sa place : 1er, 2e, 3e et la suite.",
+  },
+  "ordinal-queue-puzzle": {
+    en: "Read the clues and drag the animals into the right places in the queue.",
+    fr: "Lis les indices et glisse les animaux aux bonnes places dans la file.",
+  },
+  "ten-more-chart-slide": {
+    en: "Slide the token down a row for ten more, or up for ten less. Which number is in the empty square?",
+    fr: "Glisse le jeton d’une ligne vers le bas pour dix de plus, ou vers le haut pour dix de moins. Quel nombre va dans la case vide ?",
+  },
+  "crocodile-mouth-compare": {
+    en: "Put the crocodile’s sign between two numbers. Its mouth opens to the bigger one.",
+    fr: "Mets le signe du crocodile entre deux nombres. Sa bouche s’ouvre vers le plus grand.",
+  },
+  "number-line-lander": {
+    en: "Land the rocket on the right place of the number line.",
+    fr: "Pose la fusée au bon endroit de la droite numérique.",
+  },
+  "guess-jar-check": {
+    en: "Guess how many beads are in the jar, then move them into rows to check.",
+    fr: "Devine combien de perles sont dans le bocal, puis range-les en rangées pour vérifier.",
   },
 };

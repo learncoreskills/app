@@ -29,6 +29,8 @@ const BRAND_NAME_KEYS = new Set([
   // 071: cognates in new K activities.
   "tiltedShapes.bin.rect",
   "teen-train.zone.train",
+  // 071 G1-NS: cognate (six is six in French).
+  "word-number-snap.word.6",
   // 058: cognates in the site footer / blog section headings.
   "site.footer.contact",
   "site.footer.facebook",

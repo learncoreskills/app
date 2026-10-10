@@ -1231,6 +1231,25 @@
   min-width: 3.2rem;
 }
 
+/* 071 number-chart: a hundred-chart window, one grid cell per slot (the number is the card, never colour alone). */
+.so-chart .so-slots {
+  display: grid;
+  gap: 0.2rem;
+  overflow-x: auto;
+}
+
+.so-chart .sk-slot {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.so-chart .so-card-face {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: #3b2f63;
+  font-size: 1.1rem;
+}
+
 .so-card-face {
   display: inline-flex;
   flex-direction: column;
