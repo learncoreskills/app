@@ -26,6 +26,18 @@ export interface SyllabusSkillView {
   enrichment?: Partial<Record<Language, SkillEnrichment>>;
   /** Exercise keys of the skill's built activities (prerender routes only; the activity list itself is Phase 4). */
   builtExerciseKeys: string[];
+  /** Every activity link, built and planned, in dataset order. */
+  activities: SkillActivityLink[];
+}
+
+/** One activity link of a skill (057 Phase 4): built (playable) or planned (idea only). */
+export interface SkillActivityLink {
+  slug: string;
+  role: "primary" | "reuse";
+  status: "built" | "planned";
+  exerciseKey?: string;
+  decision?: "KEEP" | "TWEAK" | "REDESIGN";
+  idea?: Localized;
 }
 
 export interface SyllabusLevelView {
@@ -43,11 +55,11 @@ interface FullSyllabus {
     description: Localized;
     label?: SkillLabel;
     enrichment?: Partial<Record<Language, SkillEnrichment>>;
-    activities?: { status: string; exerciseKey?: string }[];
+    activities?: SkillActivityLink[];
   }[];
 }
 
-let cache: { source: unknown; byLevel: Map<string, SyllabusSkillView[]>; bySlugId: Map<string, SyllabusSkillView> } | undefined;
+let cache: { source: unknown; byLevel: Map<string, SyllabusSkillView[]>; bySlugId: Map<string, SyllabusSkillView>; primaryBySlug: Map<string, SyllabusSkillView> } | undefined;
 
 function index(): NonNullable<typeof cache> | undefined {
   const source = loadedSyllabus();
@@ -55,6 +67,7 @@ function index(): NonNullable<typeof cache> | undefined {
   if (cache?.source === source) return cache;
   const byLevel = new Map<string, SyllabusSkillView[]>();
   const bySlugId = new Map<string, SyllabusSkillView>();
+  const primaryBySlug = new Map<string, SyllabusSkillView>();
   for (const skill of (source as unknown as FullSyllabus).skills) {
     const view: SyllabusSkillView = {
       id: skill.id,
@@ -64,14 +77,16 @@ function index(): NonNullable<typeof cache> | undefined {
       description: skill.description,
       ...(skill.label !== undefined ? { label: skill.label } : {}),
       ...(skill.enrichment !== undefined ? { enrichment: skill.enrichment } : {}),
+      activities: skill.activities ?? [],
       builtExerciseKeys: (skill.activities ?? []).flatMap((a) => (a.status === "built" && a.exerciseKey !== undefined ? [a.exerciseKey] : [])),
     };
     const list = byLevel.get(skill.level) ?? [];
     list.push(view);
     byLevel.set(skill.level, list);
     bySlugId.set(skill.id.toLowerCase(), view);
+    for (const link of view.activities) if (link.role === "primary") primaryBySlug.set(link.slug, view);
   }
-  cache = { source, byLevel, bySlugId };
+  cache = { source, byLevel, bySlugId, primaryBySlug };
   return cache;
 }
 
@@ -100,4 +115,9 @@ export function syllabusSkillById(skillId: string): SyllabusSkillView | undefine
 export function syllabusLevelIntro(tier: SkillsFrameworkTier, lang: Language): string | undefined {
   const levels = (loadedSyllabus() as unknown as FullSyllabus | undefined)?.levels;
   return levels?.find((level) => level.id === tier)?.intro[lang];
+}
+
+/** The skill that is the primary home of an activity slug (057 FR-006); undefined when none. */
+export function primarySkillForActivity(slug: string): SyllabusSkillView | undefined {
+  return index()?.primaryBySlug.get(slug);
 }

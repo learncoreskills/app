@@ -132,6 +132,16 @@ export interface SyllabusRowActivity {
   weight?: number;
   /** One-sentence description shown under the name on the Activities tab, when written. */
   description?: string;
+  /** Detailed syllabus (057): set when the skill only reuses this activity; the primary skill's title. */
+  alsoIn?: string;
+  /** Detailed syllabus (057): sweep decision, shown as a tag only for TWEAK / REDESIGN. */
+  decision?: "TWEAK" | "REDESIGN";
+}
+
+/** A planned activity of a detailed-syllabus skill: greyed, inert, with its idea in the current language. */
+export interface SyllabusPlannedActivity {
+  slug: string;
+  idea: string;
 }
 
 export interface SyllabusRow {
@@ -155,6 +165,8 @@ export interface SyllabusRow {
    *  tracked-vs-reference split. */
   score?: { correct: number; total: number; percentage?: number };
   activities: SyllabusRowActivity[];
+  /** Planned (not yet playable) activities of a detailed-syllabus skill; absent on other rows. */
+  plannedActivities?: SyllabusPlannedActivity[];
   allowRandom: boolean;
 }
 

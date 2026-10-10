@@ -172,12 +172,9 @@ export function SyllabusView({
                 )}
               </div>
               {row.title !== undefined && <p className="syllabus-entry-description">{row.label}</p>}
-              {/* A detailed-syllabus skill shows only its title, description and label until its
-                  activity list arrives (057 Phase 4, T026). */}
-              {(row.skillId === undefined || row.activities.length > 0) && (
               <div className="syllabus-entry-activities">
                 {row.activities.length === 0 ? (
-                  <span className="syllabus-entry-coming-soon">{t("syllabusView.comingSoon")}</span>
+                  (row.plannedActivities?.length ?? 0) > 0 ? null : <span className="syllabus-entry-coming-soon">{t("syllabusView.comingSoon")}</span>
                 ) : (
                   <>
                     {row.activities.map((activity) => (
@@ -188,6 +185,16 @@ export function SyllabusView({
                         onClick={activity.onSelect}
                       >
                         <span aria-hidden="true">{activity.icon}</span> {activity.label}
+                        {activity.decision !== undefined && (
+                          <span className="syllabus-activity-tag" data-decision={activity.decision}>
+                            {resolveContent(`syllabus.decision.${activity.decision}`, lang, activity.decision)}
+                          </span>
+                        )}
+                        {activity.alsoIn !== undefined && (
+                          <span className="syllabus-activity-also-in">
+                            {resolveContent("syllabus.alsoIn", lang, "Also in")} {activity.alsoIn}
+                          </span>
+                        )}
                         {activity.score !== undefined && (
                           <span className="syllabus-activity-score">
                             {t("syllabusView.scoreFraction", {
@@ -210,6 +217,19 @@ export function SyllabusView({
                   </>
                 )}
               </div>
+              {row.plannedActivities !== undefined && row.plannedActivities.length > 0 && (
+                <div className="syllabus-entry-activities syllabus-entry-planned">
+                  {row.plannedActivities.map((planned) => (
+                    <div
+                      key={planned.slug}
+                      className="syllabus-activity-chip syllabus-activity-planned"
+                      aria-disabled="true"
+                      data-planned={planned.slug}
+                    >
+                      <span className="syllabus-entry-coming-soon">{t("syllabusView.comingSoon")}</span> {planned.idea}
+                    </div>
+                  ))}
+                </div>
               )}
             </li>
           ))}

@@ -1944,3 +1944,20 @@ body {
   min-height: 44px;
   padding: 0 0.75rem;
 }
+
+.syllabus-activity-planned {
+  opacity: 0.6;
+  cursor: default;
+  background: #f3f3f3;
+  border: 1px dashed #bbb;
+  border-radius: 12px;
+  padding: 0.4rem 0.8rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.syllabus-activity-tag,
+.syllabus-activity-also-in {
+  font-size: 0.7rem;
+  font-weight: 500;
+  opacity: 0.75;
+}

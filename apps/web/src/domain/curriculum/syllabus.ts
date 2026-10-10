@@ -8,7 +8,7 @@ import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "./skill
 import { mathTitleForBullet } from "./skillsFrameworkTitles.js";
 import { mergeSkillGroupRows } from "./skillGroups.js";
 import { mathTopicIdForBullet } from "./topics.js";
-import { hasDetailedSyllabus, syllabusSkillsForTier } from "./syllabusSkills.js";
+import { hasDetailedSyllabus, primarySkillForActivity, syllabusSkillsForTier } from "./syllabusSkills.js";
 import { skillUrlSlug } from "./subjectPaths.js";
 import {
   activitiesForRow,
@@ -37,7 +37,18 @@ function buildDetailedSyllabusGrade(
 ): { rows: SyllabusRow[]; passedTotal: { passed: number; total: number } } {
   const rows: SyllabusRow[] = syllabusSkillsForTier(tier).map((skill) => {
     const scoring = { signals, competencies: allCompetencies };
-    const activities = activitiesForSkill(skill.builtExerciseKeys, onSelectActivity, lang, scoring);
+    const activities = activitiesForSkill(skill.builtExerciseKeys, onSelectActivity, lang, scoring).map((activity) => {
+      const link = skill.activities.find((l) => l.status === "built" && l.exerciseKey === activity.key);
+      const home = link?.role === "reuse" ? primarySkillForActivity(link.slug) : undefined;
+      return {
+        ...activity,
+        ...(home !== undefined && home.id !== skill.id ? { alsoIn: home.title[lang] } : {}),
+        ...(link?.decision === "TWEAK" || link?.decision === "REDESIGN" ? { decision: link.decision } : {}),
+      };
+    });
+    const plannedActivities = skill.activities
+      .filter((l) => l.status === "planned")
+      .map((l) => ({ slug: l.slug, idea: l.idea?.[lang] ?? l.idea?.en ?? "" }));
     // A skill with built activities is tracked: "Not yet" until its weighted score passes. One with
     // none stays a "Reference" row (no status, only swells the total).
     const activityScores = activityScoresForSkill(skill.builtExerciseKeys, signals, allCompetencies);
@@ -62,6 +73,7 @@ function buildDetailedSyllabusGrade(
       statusIcon: !tracked ? null : passed ? "✓" : "○",
       ...(score !== undefined ? { score } : {}),
       activities,
+      plannedActivities,
       allowRandom: activities.length > 1,
     };
   });
