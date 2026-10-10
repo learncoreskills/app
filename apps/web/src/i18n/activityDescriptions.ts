@@ -553,6 +553,14 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
     en: "Put the shoes into boxes two by two to make pairs. A lonely shoe stays out.",
     fr: "Range les chaussures deux par deux dans les boîtes pour faire des paires. Une chaussure seule reste dehors.",
   },
+  "count-the-groups": {
+    en: "Sort the mixed pile so every kind has its own row, then see which row is longest.",
+    fr: "Trie le tas pour que chaque sorte ait sa rangée, puis regarde quelle rangée est la plus longue.",
+  },
+  "make-it-fair": {
+    en: "Move some across until both baskets have the same.",
+    fr: "Déplace-en quelques-uns jusqu’à ce que les deux paniers en aient autant.",
+  },
   "bigger-smaller-basket": {
     en: "Fill the empty basket so it has more, fewer or the same as the full one.",
     fr: "Remplis le panier vide pour qu’il en ait plus, moins ou autant que le panier plein.",
@@ -568,5 +576,105 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
   "puzzle-try-again": {
     en: "Fit each piece into its hole. Some pieces do not fit: try another way.",
     fr: "Place chaque pièce dans son trou. Certaines ne vont nulle part : essaie autrement.",
+  },
+  "shape-bingo": {
+    en: "Cover the shape the caller names on your bingo card: circle, square or triangle.",
+    fr: "Couvre la figure nommée sur ta carte de bingo : cercle, carré ou triangle.",
+  },
+  "shape-sorter-box": {
+    en: "Put each shape in the box that has its name, even when it is turned around.",
+    fr: "Mets chaque figure dans la boîte qui porte son nom, même quand elle est tournée.",
+  },
+  "shape-pairs-trail": {
+    en: "Put the matching shape on every stone of the trail, whatever its colour or size.",
+    fr: "Pose la figure pareille sur chaque pierre du sentier, quelle que soit sa couleur ou sa taille.",
+  },
+  "shape-shadow-match": {
+    en: "Drop each coloured shape on the grey shadow that has its shape.",
+    fr: "Dépose chaque figure colorée sur l’ombre grise qui a la même forme.",
+  },
+  "solids-roll-bins": {
+    en: "Tap every solid that rolls, or every solid that stacks.",
+    fr: "Touche tous les solides qui roulent, ou tous ceux qui s’empilent.",
+  },
+  "stack-the-tower": {
+    en: "Build the tower with what stacks and put what rolls in the rolling basket.",
+    fr: "Construis la tour avec ce qui s’empile et mets ce qui roule dans le panier.",
+  },
+  "tangram-two": {
+    en: "Fit the right shape into every cell of the outline to build a house, a tree or a rocket.",
+    fr: "Place la bonne figure dans chaque case du contour pour construire une maison, un arbre ou une fusée.",
+  },
+  "two-make-one": {
+    en: "Pick the two pieces that fit together to make one bigger shape.",
+    fr: "Choisis les deux pièces qui vont ensemble pour former une seule grande figure.",
+  },
+  "teddy-room-tidy": {
+    en: "Put the teddy where the words say: on, under, in or next to the box, the drum or the brick.",
+    fr: "Mets le nounours où disent les mots : sur, sous, dans ou à côté de la boîte, du tambour ou de la brique.",
+  },
+  "find-the-toy": {
+    en: "Tap the toy that is on, under, in or next to the box.",
+    fr: "Touche le jouet qui est sur, sous, dans ou à côté de la boîte.",
+  },
+  "move-like-me": {
+    en: "Copy a friend’s dotted steps with the arrow words: forward, back, up, down.",
+    fr: "Copie les pas pointillés d’un ami avec les mots des flèches : avance, recule, monte, descends.",
+  },
+  "robot-dance-moves": {
+    en: "Listen to the dance moves and line up the same arrows to make the dancer move.",
+    fr: "Écoute les pas de danse et aligne les mêmes flèches pour faire danser le danseur.",
+  },
+  "size-word-sort": {
+    en: "Tap the picture that matches the size word you hear: long, short, tall, heavy or light.",
+    fr: "Touche l’image qui va avec le mot de grandeur : long, court, grand, lourd ou léger.",
+  },
+  "size-word-match": {
+    en: "Tap the full glass, the empty glass, the tall tower or the short one.",
+    fr: "Touche le verre plein, le verre vide, la tour haute ou la tour basse.",
+  },
+  "line-up-the-ends": {
+    en: "Two ribbons start in different places. Line them up to see which is longer.",
+    fr: "Deux rubans ne commencent pas au même endroit. Aligne-les pour voir lequel est le plus long.",
+  },
+  "build-a-longer": {
+    en: "Count the blocks along each train and tap the longer one.",
+    fr: "Compte les blocs le long de chaque train et touche le plus long.",
+  },
+  "balance-play": {
+    en: "Put two things on the balance. Which side goes down, which side goes up?",
+    fr: "Mets deux objets sur la balance. Quel côté descend, quel côté monte ?",
+  },
+  "heavy-light-bins": {
+    en: "Sort the heavy things and the light things into their bins.",
+    fr: "Trie les choses lourdes et les choses légères dans leurs paniers.",
+  },
+  "size-train": {
+    en: "Line up the carriages from the smallest to the biggest.",
+    fr: "Aligne les wagons du plus petit au plus grand.",
+  },
+  "story-strip-order": {
+    en: "Put the pictures of a story on the strip in the order they happen.",
+    fr: "Mets les images d’une histoire sur la bande dans l’ordre où ça arrive.",
+  },
+  "what-comes-next": {
+    en: "See the start of a story and pick the picture that comes next.",
+    fr: "Regarde le début d’une histoire et choisis l’image qui vient ensuite.",
+  },
+  "before-after-pairs": {
+    en: "Two pictures from a story: which one happens first, or after?",
+    fr: "Deux images d’une histoire : laquelle vient d’abord, ou après ?",
+  },
+  "time-word-sort": {
+    en: "Sort the pictures into before and after lunch or bedtime.",
+    fr: "Trie les images : avant ou après le déjeuner, avant ou après le coucher.",
+  },
+  "sun-moon-sort": {
+    en: "Put each picture under the sun, the moon, the morning or the evening.",
+    fr: "Mets chaque image sous le soleil, la lune, le matin ou le soir.",
+  },
+  "sky-clock-order": {
+    en: "Put the parts of the day in the order the sky changes.",
+    fr: "Mets les moments de la journée dans l’ordre où le ciel change.",
   },
 };

@@ -169,6 +169,7 @@ export type PlainStringKey =
   | "whereIsBall.hint.between"
   | "whereIsBall.hint.above"
   | "whereIsBall.hint.below"
+  | "whereIsBall.hint.otherThing"
   | "robotSays.hint.mirror"
   | "robotSays.hint.tooFar"
   | "robotSays.hint.tooShort"
@@ -208,6 +209,15 @@ export type PlainStringKey =
   | "scene.build-set.zone.friend3"
   | "scene.build-set.zone.purse"
   | "scene.build-set.zone.shop"
+  | "scene.build-set.zone.stacks"
+  | "scene.build-set.zone.rolls"
+  | "scene.build-set.zone.both"
+  | "scene.build-set.zone.heavy"
+  | "scene.build-set.zone.medium"
+  | "scene.build-set.zone.light"
+  | "scene.build-set.zone.before"
+  | "scene.build-set.zone.now"
+  | "scene.build-set.zone.after"
   | "scene.build-set.joinHint"
   | "scene.build-set.takeHint"
   | "scene.build-set.payTooFew"
@@ -330,6 +340,9 @@ export type PlainStringKey =
   | "shapeBoard.bin.both"
   | "shapeBoard.bin.corners"
   | "shapeBoard.bin.round"
+  | "shapeBoard.bin.circle"
+  | "shapeBoard.bin.square"
+  | "shapeBoard.bin.triangle"
   | "shapeBoard.cc.oval"
   | "shapeBoard.cc.turned"
   | "shapeBoard.cue.circle"
@@ -365,6 +378,12 @@ export type PlainStringKey =
   | "shapeBoard.sf.flatInSolid"
   | "shapeBoard.sf.ballCircle"
   | "shapeBoard.compose.noFit"
+  | "shapeBoard.pos.on"
+  | "shapeBoard.pos.under"
+  | "shapeBoard.pos.next"
+  | "shapeBoard.pos.in"
+  | "shapeBoard.pos.flipped"
+  | "shapeBoard.pos.thing"
   | "scene.replay"
   | "scene.sticker"
   | "scene.grid-moves.river"
@@ -426,6 +445,8 @@ export type PlainStringKey =
   | "slotOrder.bnl.putLater"
   | "slotOrder.bnl.putBefore"
   | "slotOrder.bnl.order"
+  | "slotOrder.story.skipped"
+  | "slotOrder.story.odd"
   | "slotOrder.bnl.wash.1"
   | "slotOrder.bnl.wash.2"
   | "slotOrder.bnl.wash.3"
@@ -1033,6 +1054,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "whereIsBall.hint.between": "Between means in the middle of the two.",
     "whereIsBall.hint.above": "Above means higher up, in the same column.",
     "whereIsBall.hint.below": "Below means lower down, in the same column.",
+    "whereIsBall.hint.otherThing": "That is the other thing. Look for the one in the words.",
     "robotSays.hint.mirror": "Oops, the star is that way.",
     "robotSays.hint.tooFar": "Too far. Stop on the star.",
     "robotSays.hint.tooShort": "Not there yet. Keep going to the star.",
@@ -1072,6 +1094,15 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.build-set.zone.friend3": "Friend 3",
     "scene.build-set.zone.purse": "Purse",
     "scene.build-set.zone.shop": "Shop",
+    "scene.build-set.zone.stacks": "Stacks",
+    "scene.build-set.zone.rolls": "Rolls",
+    "scene.build-set.zone.both": "Both",
+    "scene.build-set.zone.heavy": "Heavy",
+    "scene.build-set.zone.medium": "In between",
+    "scene.build-set.zone.light": "Light",
+    "scene.build-set.zone.before": "Before",
+    "scene.build-set.zone.now": "Now",
+    "scene.build-set.zone.after": "After",
     "scene.build-set.joinHint": "More came, so we have more. Put them together!",
     "scene.build-set.takeHint": "Some went away, so there are fewer. Take them out!",
     "scene.flaw.removed": "Those are the ones that went away. Count the ones still here.",
@@ -1197,6 +1228,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "shapeBoard.bin.both": "Both",
     "shapeBoard.bin.corners": "Has corners",
     "shapeBoard.bin.round": "Round",
+    "shapeBoard.bin.circle": "The circle",
+    "shapeBoard.bin.square": "The square",
+    "shapeBoard.bin.triangle": "The triangle",
     "shapeBoard.cc.oval": "An oval is round too. It has no corners.",
     "shapeBoard.cc.turned": "Turn it around: it still has its corners.",
     "shapeBoard.cue.circle": "A circle is round, with no corners.",
@@ -1232,6 +1266,12 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "shapeBoard.sf.flatInSolid": "It lies flat on paper. It is flat.",
     "shapeBoard.sf.ballCircle": "The ball is round and shaded. You can hold it. A flat circle lies on paper.",
     "shapeBoard.compose.noFit": "It does not fit. Try another piece.",
+    "shapeBoard.pos.on": "On means right on top of it.",
+    "shapeBoard.pos.under": "Under means right below it.",
+    "shapeBoard.pos.next": "Next to means right beside it.",
+    "shapeBoard.pos.in": "In means inside it.",
+    "shapeBoard.pos.flipped": "Up and down are the other way. Look again!",
+    "shapeBoard.pos.thing": "That is not a toy. Find the toy.",
     "scene.replay": "Hear it again",
     "scene.sticker": "Sticker earned!",
     "scene.grid-moves.river": "The river is in the way. Find the bridge.",
@@ -1310,6 +1350,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "slotOrder.bnl.putLater": "That one comes after now. What happened before?",
     "slotOrder.bnl.putBefore": "That one already happened. What comes later?",
     "slotOrder.bnl.order": "Put them in the order they happen.",
+    "slotOrder.story.skipped": "That comes later. What happens right after?",
+    "slotOrder.story.odd": "That picture is from a different story.",
     "slotOrder.bnl.wash.1": "Wash hands",
     "slotOrder.bnl.wash.2": "Eat lunch",
     "slotOrder.bnl.wash.3": "Wipe the table",
@@ -1994,6 +2036,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "whereIsBall.hint.between": "Entre veut dire au milieu des deux.",
     "whereIsBall.hint.above": "Au-dessus veut dire plus haut, dans la même colonne.",
     "whereIsBall.hint.below": "En dessous veut dire plus bas, dans la même colonne.",
+    "whereIsBall.hint.otherThing": "C’est l’autre objet. Cherche celui des mots.",
     "robotSays.hint.mirror": "Oups, l’étoile est de ce côté.",
     "robotSays.hint.tooFar": "Trop loin. Arrête-toi sur l’étoile.",
     "robotSays.hint.tooShort": "Pas encore arrivé. Continue jusqu’à l’étoile.",
@@ -2033,6 +2076,15 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.build-set.zone.friend3": "Ami 3",
     "scene.build-set.zone.purse": "Porte-monnaie",
     "scene.build-set.zone.shop": "Magasin",
+    "scene.build-set.zone.stacks": "S’empile",
+    "scene.build-set.zone.rolls": "Roule",
+    "scene.build-set.zone.both": "Les deux",
+    "scene.build-set.zone.heavy": "Lourd",
+    "scene.build-set.zone.medium": "Entre les deux",
+    "scene.build-set.zone.light": "Léger",
+    "scene.build-set.zone.before": "Avant",
+    "scene.build-set.zone.now": "Maintenant",
+    "scene.build-set.zone.after": "Après",
     "scene.build-set.joinHint": "Il en est venu, donc nous en avons plus. Mets-les ensemble !",
     "scene.build-set.takeHint": "Certains sont partis, donc il y en a moins. Enlève-les !",
     "scene.flaw.removed": "Ce sont ceux qui sont partis. Compte ceux qui sont encore là.",
@@ -2158,6 +2210,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "shapeBoard.bin.both": "Les deux",
     "shapeBoard.bin.corners": "A des coins",
     "shapeBoard.bin.round": "Rond",
+    "shapeBoard.bin.circle": "Le cercle",
+    "shapeBoard.bin.square": "Le carré",
+    "shapeBoard.bin.triangle": "Le triangle",
     "shapeBoard.cc.oval": "Un ovale est rond aussi. Il n’a pas de coin.",
     "shapeBoard.cc.turned": "Tourne-la : elle a toujours ses coins.",
     "shapeBoard.cue.circle": "Un cercle est rond, sans coin.",
@@ -2193,6 +2248,12 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "shapeBoard.sf.flatInSolid": "Il se pose à plat sur le papier. Il est plat.",
     "shapeBoard.sf.ballCircle": "La balle est ronde et ombrée. On peut la tenir. Un cercle plat reste sur le papier.",
     "shapeBoard.compose.noFit": "Ça ne rentre pas. Essaie une autre pièce.",
+    "shapeBoard.pos.on": "Sur veut dire posé dessus.",
+    "shapeBoard.pos.under": "Sous veut dire juste en dessous.",
+    "shapeBoard.pos.next": "À côté veut dire tout près, sur le côté.",
+    "shapeBoard.pos.in": "Dans veut dire à l’intérieur.",
+    "shapeBoard.pos.flipped": "Le haut et le bas sont à l’envers. Regarde bien !",
+    "shapeBoard.pos.thing": "Ce n’est pas un jouet. Cherche le jouet.",
     "scene.replay": "Réécouter",
     "scene.sticker": "Autocollant gagné !",
     "scene.grid-moves.river": "La rivière bloque le chemin. Cherche le pont.",
@@ -2271,6 +2332,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "slotOrder.bnl.putLater": "Celui-là vient après maintenant. Qu’est-ce qui s’est passé avant ?",
     "slotOrder.bnl.putBefore": "Celui-là est déjà arrivé. Qu’est-ce qui vient après ?",
     "slotOrder.bnl.order": "Mets-les dans l’ordre où ça arrive.",
+    "slotOrder.story.skipped": "Ça vient plus tard. Qu’est-ce qui se passe juste après ?",
+    "slotOrder.story.odd": "Cette image vient d’une autre histoire.",
     "slotOrder.bnl.wash.1": "Se laver les mains",
     "slotOrder.bnl.wash.2": "Déjeuner",
     "slotOrder.bnl.wash.3": "Essuyer la table",
