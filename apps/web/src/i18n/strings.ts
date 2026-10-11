@@ -458,6 +458,11 @@ export type PlainStringKey =
   | "number-line-lander.far"
   | "guess-jar-check.leftover"
   | "guess-jar-check.uneven"
+  | "syllabus-g5-rounds-decimals-to-given-places.up"
+  | "syllabus-g5-rounds-decimals-to-given-places.stay"
+  | "syllabus-g5-rounds-decimals-to-given-places.carry"
+  | "syllabus-g5-rounds-decimals-to-given-places.onlyNext"
+  | "syllabus-g5-rounds-decimals-to-given-places.far"
   | "count-and-ordinal-race.place.1"
   | "count-and-ordinal-race.word.1"
   | "ordinal-queue-puzzle.place.1"
@@ -751,6 +756,10 @@ export type PlainStringKey =
   | "slotOrder.slot.first"
   | "slotOrder.slot.next"
   | "slotOrder.slot.then"
+  | "slotOrder.slot.tens"
+  | "slotOrder.slot.units"
+  | "slotOrder.numeral.tensFirst"
+  | "slotOrder.numeral.lookAlike"
   | "slotOrder.slot.last"
   | "slotOrder.routine.startFirst"
   | "slotOrder.routine.thinkAgain"
@@ -1005,6 +1014,9 @@ export type PlainStringKey =
   | "tenFrame.feedback.n9"
   | "tenFrame.feedback.n10"
   | "fillTheFrame.feedback.addMissing"
+  | "tenPairs.feedback.same"
+  | "tenPairs.feedback.tooFew"
+  | "tenPairs.feedback.tooMany"
   | "makeTenFriends.feedback.gap"
   | "whichFrame.feedback.few"
   | "whichFrame.feedback.many"
@@ -1033,6 +1045,10 @@ export type PlainStringKey =
   | "g2pv1.feedback.missingPlace"
   | "g2pv1.feedback.tenTens"
   | "g2pv1.feedback.hundredsOnly"
+  | "alg.missing.fb.inverse"
+  | "alg.missing.fb.copied"
+  | "alg.missing.fb.offByOne"
+  | "alg.missing.fb.wrongOp"
   | "g2pv2.feedback.digitItself"
   | "g2pv2.feedback.wrongPlace"
   | "g2pv2.feedback.otherDigit"
@@ -1820,6 +1836,11 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "number-line-lander.far": "Look for the nearest ten, then count on.",
     "guess-jar-check.leftover": "Some beads are still in the pile. Move them all into rows.",
     "guess-jar-check.uneven": "Fill each row completely before you start the next one.",
+    "syllabus-g5-rounds-decimals-to-given-places.up": "Look at the next digit. It is 5 or more, so go up to the bigger tick.",
+    "syllabus-g5-rounds-decimals-to-given-places.stay": "Look at the next digit. It is less than 5, so stay on the smaller tick.",
+    "syllabus-g5-rounds-decimals-to-given-places.carry": "The next digit is 5 or more, so go up. The 9 turns over and carries into the next place.",
+    "syllabus-g5-rounds-decimals-to-given-places.onlyNext": "Only the very next digit decides. Ignore the digits after it.",
+    "syllabus-g5-rounds-decimals-to-given-places.far": "Pick one of the two ticks right next to the number.",
     "count-and-ordinal-race.place.1": "1st",
     "count-and-ordinal-race.word.1": "first",
     "ordinal-queue-puzzle.place.1": "1st",
@@ -2113,6 +2134,10 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "slotOrder.slot.first": "First",
     "slotOrder.slot.next": "Next",
     "slotOrder.slot.then": "Then",
+    "slotOrder.slot.tens": "Tens",
+    "slotOrder.slot.units": "Ones",
+    "slotOrder.numeral.tensFirst": "We write the tens first, just like we say it. Try again.",
+    "slotOrder.numeral.lookAlike": "Look closely at that digit: it looks like another one. Try again.",
     "slotOrder.slot.last": "Last",
     "slotOrder.routine.startFirst": "Start with what happens first.",
     "slotOrder.routine.thinkAgain": "Think again: what is first, next and last?",
@@ -2380,6 +2405,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "tenFrame.feedback.n9": "Look again: 5 and 4 more is 9.",
     "tenFrame.feedback.n10": "Look again: 5 and 5 more is 10.",
     "fillTheFrame.feedback.addMissing": "Count how many more animals it takes to reach the number.",
+    "tenPairs.feedback.same": "That is how many were already there. Count the empty squares.",
+    "tenPairs.feedback.tooFew": "Not quite full yet. Some squares are still empty. Add a few more.",
+    "tenPairs.feedback.tooMany": "That is too many. The frame holds 10. Count the empty squares.",
     "makeTenFriends.feedback.gap": "Count the empty seats. They are the friends that make 10.",
     "whichFrame.feedback.few": "That frame has too few counters. Count again, one by one.",
     "whichFrame.feedback.many": "That frame has too many counters. Count again, one by one.",
@@ -2408,6 +2436,10 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "g2pv1.feedback.missingPlace": "A place is missing. Check the hundreds, the tens and the ones.",
     "g2pv1.feedback.tenTens": "Ten tens make one hundred. Trade them, then count again.",
     "g2pv1.feedback.hundredsOnly": "That is only the hundreds. Look at the other blocks too.",
+    "alg.missing.fb.inverse": "Too big! Go backwards: how many groups does it take to make the total? Use the matching times fact.",
+    "alg.missing.fb.copied": "That number is already in the equation. Look for the missing one.",
+    "alg.missing.fb.offByOne": "So close! Put your number in the box and check: is the equation true?",
+    "alg.missing.fb.wrongOp": "Adding or taking away does not find it. Use the matching times fact to go backwards.",
     "g2pv2.feedback.digitItself": "That is the digit itself. What it is worth depends on its place.",
     "g2pv2.feedback.wrongPlace": "Check the place of that digit: hundreds, tens or ones?",
     "g2pv2.feedback.otherDigit": "That is the value of a different digit. Find the digit that is asked.",
@@ -2471,7 +2503,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "pickRightWay.feedback.digitOrder": "Say the tens first. The first digit comes first.",
     "pickRightWay.feedback.lookalike": "Close, but look at how it is shaped. Try again.",
     "traceNumeral.feedback.firstStroke": "Look where the pencil starts and which way it goes first. Try again.",
-    "traceNumeral.feedback.strokeCount": "Count each time the pencil lifts. The 4 and the 5 need two strokes.",
+    "traceNumeral.feedback.strokeCount": "Count each time the pencil lifts off the paper. Try again.",
     "traceNumeral.feedback.tensFirst": "Write the tens first, just like you say it.",
     "isZero.feedback.oneNotZero": "One is one thing. Zero is none.",
     "isZero.feedback.emptyMeansZero": "Zero means nothing inside. Look for the empty one.",
@@ -3276,6 +3308,11 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "number-line-lander.far": "Cherche la dizaine la plus proche, puis compte.",
     "guess-jar-check.leftover": "Il reste des perles dans le tas. Mets-les toutes dans les rangées.",
     "guess-jar-check.uneven": "Remplis complètement chaque rangée avant de commencer la suivante.",
+    "syllabus-g5-rounds-decimals-to-given-places.up": "Regarde le chiffre suivant. Il est 5 ou plus : on monte au repère plus grand.",
+    "syllabus-g5-rounds-decimals-to-given-places.stay": "Regarde le chiffre suivant. Il est plus petit que 5 : on reste sur le repère plus petit.",
+    "syllabus-g5-rounds-decimals-to-given-places.carry": "Le chiffre suivant est 5 ou plus : on monte. Le 9 passe à la position suivante.",
+    "syllabus-g5-rounds-decimals-to-given-places.onlyNext": "Seul le chiffre juste après décide. Ignore ceux qui suivent.",
+    "syllabus-g5-rounds-decimals-to-given-places.far": "Choisis un des deux repères tout près du nombre.",
     "count-and-ordinal-race.place.1": "1er",
     "count-and-ordinal-race.word.1": "premier",
     "ordinal-queue-puzzle.place.1": "1er",
@@ -3569,6 +3606,10 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "slotOrder.slot.first": "D’abord",
     "slotOrder.slot.next": "Ensuite",
     "slotOrder.slot.then": "Puis",
+    "slotOrder.slot.tens": "Dizaines",
+    "slotOrder.slot.units": "Unités",
+    "slotOrder.numeral.tensFirst": "On écrit d’abord les dizaines, comme on le dit. Essaie encore.",
+    "slotOrder.numeral.lookAlike": "Regarde bien ce chiffre : il ressemble à un autre. Essaie encore.",
     "slotOrder.slot.last": "Enfin",
     "slotOrder.routine.startFirst": "Commence par ce qui arrive en premier.",
     "slotOrder.routine.thinkAgain": "Réfléchis : qu’est-ce qui vient d’abord, ensuite, enfin ?",
@@ -3836,6 +3877,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "tenFrame.feedback.n9": "Regarde encore : 5 et 4 de plus, ça fait 9.",
     "tenFrame.feedback.n10": "Regarde encore : 5 et 5 de plus, ça fait 10.",
     "fillTheFrame.feedback.addMissing": "Compte combien d'animaux il faut encore pour atteindre le nombre.",
+    "tenPairs.feedback.same": "C'est ce qu'il y avait déjà. Compte les cases vides.",
+    "tenPairs.feedback.tooFew": "Pas encore plein. Il reste des cases vides. Ajoutes-en quelques-unes.",
+    "tenPairs.feedback.tooMany": "C'est trop. Le cadre contient 10. Compte les cases vides.",
     "makeTenFriends.feedback.gap": "Compte les places vides. Ce sont les amis qui font 10.",
     "whichFrame.feedback.few": "Ce cadre a trop peu de jetons. Recompte un par un.",
     "whichFrame.feedback.many": "Ce cadre a trop de jetons. Recompte un par un.",
@@ -3864,6 +3908,10 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "g2pv1.feedback.missingPlace": "Il manque une place. Regarde les centaines, les dizaines et les unités.",
     "g2pv1.feedback.tenTens": "Dix dizaines font une centaine. Échange-les, puis recompte.",
     "g2pv1.feedback.hundredsOnly": "Ça, ce sont seulement les centaines. Regarde aussi les autres blocs.",
+    "alg.missing.fb.inverse": "Trop grand ! Reviens en arrière : combien de groupes faut-il pour faire le total ? Utilise la multiplication qui va avec.",
+    "alg.missing.fb.copied": "Ce nombre est déjà dans l'équation. Cherche le nombre qui manque.",
+    "alg.missing.fb.offByOne": "Presque ! Mets ton nombre dans la case et vérifie : l'équation est-elle vraie ?",
+    "alg.missing.fb.wrongOp": "Ajouter ou enlever ne le trouve pas. Utilise la multiplication qui va avec pour revenir en arrière.",
     "g2pv2.feedback.digitItself": "Ça, c'est le chiffre lui-même. Sa valeur dépend de sa place.",
     "g2pv2.feedback.wrongPlace": "Vérifie la place de ce chiffre : centaines, dizaines ou unités ?",
     "g2pv2.feedback.otherDigit": "Ça, c'est la valeur d'un autre chiffre. Trouve le chiffre demandé.",
@@ -3927,7 +3975,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "pickRightWay.feedback.digitOrder": "Dis d’abord les dizaines. Le premier chiffre vient en premier.",
     "pickRightWay.feedback.lookalike": "Presque, mais regarde sa forme. Essaie encore.",
     "traceNumeral.feedback.firstStroke": "Regarde où le crayon part et dans quel sens il va d’abord. Essaie encore.",
-    "traceNumeral.feedback.strokeCount": "Compte chaque fois que le crayon se lève. Le 4 et le 5 ont deux traits.",
+    "traceNumeral.feedback.strokeCount": "Compte chaque fois que le crayon se lève de la feuille. Essaie encore.",
     "traceNumeral.feedback.tensFirst": "Écris d’abord les dizaines, comme tu le dis.",
     "isZero.feedback.oneNotZero": "Un, c’est une chose. Zéro, c’est aucune.",
     "isZero.feedback.emptyMeansZero": "Zéro veut dire rien dedans. Cherche le vide.",
