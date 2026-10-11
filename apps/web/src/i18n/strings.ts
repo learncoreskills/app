@@ -562,6 +562,144 @@ export type PlainStringKey =
   | "swap-the-digits.bigger"
   | "swap-the-digits.smaller"
   | "swap-the-digits.sameNumber"
+  | "bond-pairs-memory.needTwo"
+  | "bond-pairs-memory.near"
+  | "swap-and-check-towers.zoneFirst"
+  | "swap-and-check-towers.zoneSecond"
+  | "swap-and-check-towers.slotFirst"
+  | "swap-and-check-towers.slotSecond"
+  | "swap-and-check-towers.slotTotal"
+  | "swap-and-check-towers.order"
+  | "swap-and-check-towers.bigFirst"
+  | "swap-and-check-towers.allCubes"
+  | "swap-and-check-towers.unchanged"
+  | "swap-and-check-towers.total"
+  | "friendly-pairs-trio.pairOnly"
+  | "friendly-pairs-trio.find"
+  | "friendly-pairs-trio.off"
+  | "three-dice-ten-hunt.pairOnly"
+  | "three-dice-ten-hunt.firstOnly"
+  | "three-dice-ten-hunt.off"
+  | "three-kinds-of-minus.zoneGone"
+  | "three-kinds-of-minus.notMoved"
+  | "three-kinds-of-minus.oneOff"
+  | "three-kinds-of-minus.left"
+  | "three-kinds-of-minus.add"
+  | "three-kinds-of-minus.big"
+  | "three-kinds-of-minus.line"
+  | "three-kinds-of-minus.shown"
+  | "three-kinds-of-minus.total"
+  | "difference-towers.zoneTall"
+  | "difference-towers.zoneShort"
+  | "difference-towers.zoneGap"
+  | "difference-towers.notMoved"
+  | "difference-towers.oneLeft"
+  | "difference-towers.tooMany"
+  | "fact-family-houses.roomAddSmall"
+  | "fact-family-houses.roomAddBig"
+  | "fact-family-houses.roomSubBig"
+  | "fact-family-houses.roomSubSmall"
+  | "fact-family-houses.wrongRoom"
+  | "fact-family-houses.order"
+  | "fact-family-houses.stay"
+  | "tens-ones-blocks-add.zoneTens"
+  | "tens-ones-blocks-add.zoneOnes"
+  | "tens-ones-blocks-add.moreToAdd"
+  | "tens-ones-blocks-add.tooMany"
+  | "tens-ones-blocks-add.tensWithTens"
+  | "tens-ones-blocks-add.regroup"
+  | "tens-ones-blocks-add.forgot"
+  | "tens-then-ones-jump-line.tensOnly"
+  | "tens-then-ones-jump-line.onesOnly"
+  | "tens-then-ones-jump-line.tensAsOnes"
+  | "tens-then-ones-jump-line.wrongWay"
+  | "trade-ten-for-ones.zoneBox"
+  | "trade-ten-for-ones.notTen"
+  | "trade-ten-for-ones.noTrade"
+  | "trade-ten-for-ones.regroup"
+  | "trade-ten-for-ones.breakTen"
+  | "trade-ten-for-ones.flipped"
+  | "trade-ten-for-ones.forgot"
+  | "sticker-sheet-groups.uneven"
+  | "sticker-sheet-groups.undealt"
+  | "sticker-sheet-groups.sheet"
+  | "array-turner.same"
+  | "array-turner.turn"
+  | "array-turner.slotFirst"
+  | "array-turner.slotSecond"
+  | "array-turner.slotTotal"
+  | "share-or-group-sort.sharing"
+  | "share-or-group-sort.grouping"
+  | "share-or-group-sort.hint"
+  | "table-track-runner.step"
+  | "table-track-runner.oneMore"
+  | "table-track-runner.oneShort"
+  | "table-track-runner.hopsOnly"
+  | "within-ten-flash-race.first"
+  | "within-ten-flash-race.take"
+  | "within-ten-flash-race.missing"
+  | "within-ten-flash-race.off"
+  | "count-on-dice-jump.startBig"
+  | "count-on-dice-jump.countStart"
+  | "count-on-dice-jump.diceOnly"
+  | "count-on-dice-jump.off"
+  | "make-ten-frames.zoneFrame"
+  | "make-ten-frames.fillFirst"
+  | "make-ten-frames.notFull"
+  | "make-ten-frames.onlyTen"
+  | "make-ten-frames.off"
+  | "double-mirror-dominoes.bothSides"
+  | "double-mirror-dominoes.halfShown"
+  | "double-mirror-dominoes.off"
+  | "double-mirror-dominoes.wholeShown"
+  | "near-double-detective.zoneDouble"
+  | "near-double-detective.zoneExtra"
+  | "near-double-detective.doubleFirst"
+  | "near-double-detective.extraOne"
+  | "near-double-detective.onlyDouble"
+  | "near-double-detective.biggerDouble"
+  | "near-double-detective.off"
+  | "think-add-to-subtract.zoneKnown"
+  | "think-add-to-subtract.zoneGap"
+  | "think-add-to-subtract.notMoved"
+  | "think-add-to-subtract.oneLeft"
+  | "think-add-to-subtract.stays"
+  | "think-add-to-subtract.sentence"
+  | "think-add-to-subtract.off"
+  | "subtract-through-ten.onesFirst"
+  | "subtract-through-ten.extrasOnly"
+  | "subtract-through-ten.allAtOnce"
+  | "subtract-through-ten.off"
+  | "ten-lift-tower.onesStay"
+  | "ten-lift-tower.noChange"
+  | "ten-lift-tower.wrongWay"
+  | "ten-lift-tower.off"
+  | "bridge-the-ten-hopscotch.hopTen"
+  | "bridge-the-ten-hopscotch.onlyTen"
+  | "bridge-the-ten-hopscotch.forgotTen"
+  | "bridge-the-ten-hopscotch.off"
+  | "back-over-ten-hop.hopBack"
+  | "back-over-ten-hop.onlyTen"
+  | "back-over-ten-hop.swapped"
+  | "back-over-ten-hop.off"
+  | "bridge-down-number-line.land"
+  | "bridge-down-number-line.order"
+  | "bridge-down-number-line.wholeJump"
+  | "bridge-down-number-line.landing"
+  | "bridge-down-number-line.slotStart"
+  | "bridge-down-number-line.slotJump1"
+  | "bridge-down-number-line.slotLand1"
+  | "bridge-down-number-line.slotJump2"
+  | "bridge-down-number-line.slotLand2"
+  | "tens-twin-facts.twin"
+  | "tens-twin-facts.onesOnly"
+  | "tens-twin-facts.stuck"
+  | "tens-twin-facts.off"
+  | "partition-and-jump.tensFirst"
+  | "partition-and-jump.tensOnly"
+  | "partition-and-jump.onesOnly"
+  | "partition-and-jump.tensAsOnes"
+  | "partition-and-jump.wrongWay"
   | "oneMoreLess.hint.same"
   | "oneMoreLess.hint.wrongWay"
   | "oneMoreLess.hint.tooFar"
@@ -1786,6 +1924,144 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "swap-the-digits.bigger": "bigger",
     "swap-the-digits.smaller": "smaller",
     "swap-the-digits.sameNumber": "the same",
+    "bond-pairs-memory.needTwo": "A pair is two cards. Tap two cards that make the number.",
+    "bond-pairs-memory.near": "Not quite. Count both cards together: how many more to make the number?",
+    "swap-and-check-towers.zoneFirst": "first tower",
+    "swap-and-check-towers.zoneSecond": "second tower",
+    "swap-and-check-towers.slotFirst": "first number",
+    "swap-and-check-towers.slotSecond": "second number",
+    "swap-and-check-towers.slotTotal": "total",
+    "swap-and-check-towers.order": "Build the first number first, then the second.",
+    "swap-and-check-towers.bigFirst": "Start with the bigger number: build the bigger tower first.",
+    "swap-and-check-towers.allCubes": "Use every cube. Same cubes, same total.",
+    "swap-and-check-towers.unchanged": "The numbers did not swap. Put the second number first.",
+    "swap-and-check-towers.total": "Swapping does not change the total. Check the total.",
+    "friendly-pairs-trio.pairOnly": "Look for two numbers that make 10 first. Tap the pair.",
+    "friendly-pairs-trio.find": "Look for two numbers that make 10 first.",
+    "friendly-pairs-trio.off": "Close! Make tens first: pair the numbers that make 10, then add.",
+    "three-dice-ten-hunt.pairOnly": "That is only two dice. Add the third die too.",
+    "three-dice-ten-hunt.firstOnly": "Find the two dice that go together, then add the last die.",
+    "three-dice-ten-hunt.off": "Close! Add the pair first, then the third die.",
+    "three-kinds-of-minus.zoneGone": "taken away",
+    "three-kinds-of-minus.notMoved": "Nothing was taken away yet. Drag the ones that leave.",
+    "three-kinds-of-minus.oneOff": "Close! Take away exactly the number in the story.",
+    "three-kinds-of-minus.left": "Take away: start with the whole, remove some, count what is left.",
+    "three-kinds-of-minus.add": "This is a minus story. Do not add.",
+    "three-kinds-of-minus.big": "That is one of the groups. Find how many more.",
+    "three-kinds-of-minus.line": "Line them up and count the extra ones.",
+    "three-kinds-of-minus.shown": "That is how many you can see. Count the hidden ones.",
+    "three-kinds-of-minus.total": "That is all of them. Take away the ones you can see.",
+    "difference-towers.zoneTall": "taller tower",
+    "difference-towers.zoneShort": "shorter tower",
+    "difference-towers.zoneGap": "the difference",
+    "difference-towers.notMoved": "Line them up. The cubes sticking out are the difference.",
+    "difference-towers.oneLeft": "One more cube sticks out. Move it too.",
+    "difference-towers.tooMany": "Only the cubes sticking out go in the box.",
+    "fact-family-houses.roomAddSmall": "small + big",
+    "fact-family-houses.roomAddBig": "big + small",
+    "fact-family-houses.roomSubBig": "total - big",
+    "fact-family-houses.roomSubSmall": "total - small",
+    "fact-family-houses.wrongRoom": "Adding goes in the add rooms, taking away in the others.",
+    "fact-family-houses.order": "Same numbers, but check which one comes first.",
+    "fact-family-houses.stay": "The three numbers stay in the family. Pick the sentence that uses them.",
+    "tens-ones-blocks-add.zoneTens": "tens mat",
+    "tens-ones-blocks-add.zoneOnes": "ones mat",
+    "tens-ones-blocks-add.moreToAdd": "Some blocks are still in the pile. Add all you need.",
+    "tens-ones-blocks-add.tooMany": "That is too many. Add only what the sum says.",
+    "tens-ones-blocks-add.tensWithTens": "Tens go with tens, ones with ones.",
+    "tens-ones-blocks-add.regroup": "10 ones make 1 ten. Trade them!",
+    "tens-ones-blocks-add.forgot": "Do not forget the new ten.",
+    "tens-then-ones-jump-line.tensOnly": "You jumped only the tens. Now jump the ones.",
+    "tens-then-ones-jump-line.onesOnly": "Jump the tens first, then the ones.",
+    "tens-then-ones-jump-line.tensAsOnes": "A jump of tens is 10 each time.",
+    "tens-then-ones-jump-line.wrongWay": "Taking away: the number gets smaller.",
+    "trade-ten-for-ones.zoneBox": "trade box",
+    "trade-ten-for-ones.notTen": "Trade exactly ten ones for one ten.",
+    "trade-ten-for-ones.noTrade": "10 ones make 1 ten. Trade them!",
+    "trade-ten-for-ones.regroup": "10 ones make 1 ten. Trade them!",
+    "trade-ten-for-ones.breakTen": "Not enough ones. Break a ten into 10 ones first.",
+    "trade-ten-for-ones.flipped": "Take the small number away from the big one, ones from ones.",
+    "trade-ten-for-ones.forgot": "Do not forget the ten you traded.",
+    "sticker-sheet-groups.uneven": "Each group must have the same number.",
+    "sticker-sheet-groups.undealt": "Put every sticker on a sheet.",
+    "sticker-sheet-groups.sheet": "sheet",
+    "array-turner.same": "Same dots, same total. Fill every spot.",
+    "array-turner.turn": "Turn it: the rows become columns.",
+    "array-turner.slotFirst": "first number",
+    "array-turner.slotSecond": "second number",
+    "array-turner.slotTotal": "total",
+    "share-or-group-sort.sharing": "sharing between",
+    "share-or-group-sort.grouping": "groups of",
+    "share-or-group-sort.hint": "Sharing: how many in each? Grouping: how many groups?",
+    "table-track-runner.step": "Each hop is the same size. Count the hops: 5, 10, 15.",
+    "table-track-runner.oneMore": "One hop too many. Stop at the last landing.",
+    "table-track-runner.oneShort": "One hop short. Make the last hop.",
+    "table-track-runner.hopsOnly": "That is how many hops. Say where the runner lands.",
+    "within-ten-flash-race.first": "That is only the first number. Put both numbers together.",
+    "within-ten-flash-race.take": "Take away: start with the first number and take the second away.",
+    "within-ten-flash-race.missing": "Count how many more you need to reach the total.",
+    "within-ten-flash-race.off": "Close! Count the dots on the ten-frame again.",
+    "count-on-dice-jump.startBig": "Start at the big number, then count on.",
+    "count-on-dice-jump.countStart": "Do not count the start number. Count the hops after it.",
+    "count-on-dice-jump.diceOnly": "That is the die. Start at the big number and hop that many.",
+    "count-on-dice-jump.off": "Close! Hop one at a time from the start.",
+    "make-ten-frames.zoneFrame": "ten-frame",
+    "make-ten-frames.fillFirst": "Fill the frame to 10 first.",
+    "make-ten-frames.notFull": "The frame is not full yet. Move more counters in.",
+    "make-ten-frames.onlyTen": "That is the ten. Add the extra ones too.",
+    "make-ten-frames.off": "Close! Make a ten first, then add the rest.",
+    "double-mirror-dominoes.bothSides": "A double has the same on both sides.",
+    "double-mirror-dominoes.halfShown": "That is one side only. A double has the same on both sides.",
+    "double-mirror-dominoes.off": "Close! Both sides must be the same.",
+    "double-mirror-dominoes.wholeShown": "That is the whole. A half is one of two equal parts.",
+    "near-double-detective.zoneDouble": "the double",
+    "near-double-detective.zoneExtra": "one more",
+    "near-double-detective.doubleFirst": "Build the double first: the same number twice.",
+    "near-double-detective.extraOne": "Put just one counter in the one-more tray.",
+    "near-double-detective.onlyDouble": "That is only the double. Add one more.",
+    "near-double-detective.biggerDouble": "That is the bigger double. Take one away.",
+    "near-double-detective.off": "Close! Use a double and one more.",
+    "think-add-to-subtract.zoneKnown": "the small number",
+    "think-add-to-subtract.zoneGap": "the gap",
+    "think-add-to-subtract.notMoved": "What do I add to the small number to reach the big one?",
+    "think-add-to-subtract.oneLeft": "Not there yet. Keep adding until you reach the big number.",
+    "think-add-to-subtract.stays": "The small number stays. Add on top of it.",
+    "think-add-to-subtract.sentence": "Think: what do I add to the small number to reach the big one?",
+    "think-add-to-subtract.off": "Close! Count up from the small number to the big one.",
+    "subtract-through-ten.onesFirst": "Take off the ones first to reach 10.",
+    "subtract-through-ten.extrasOnly": "That is only the first step. Take off the rest too.",
+    "subtract-through-ten.allAtOnce": "That is the whole take away. Say how many are left, not how many go.",
+    "subtract-through-ten.off": "Close! Go to 10 first, then take the rest.",
+    "ten-lift-tower.onesStay": "Only the tens digit changes.",
+    "ten-lift-tower.noChange": "Lift or drop one ten. The number changes by 10.",
+    "ten-lift-tower.wrongWay": "Check the way: lifting a ten makes it more, dropping makes it less.",
+    "ten-lift-tower.off": "Close! Change the tens by one.",
+    "bridge-the-ten-hopscotch.hopTen": "Hop to the next ten first.",
+    "bridge-the-ten-hopscotch.onlyTen": "That is only the first hop. Hop the rest too.",
+    "bridge-the-ten-hopscotch.forgotTen": "You passed a ten. The tens digit goes up.",
+    "bridge-the-ten-hopscotch.off": "Close! Count the hops after the ten.",
+    "back-over-ten-hop.hopBack": "Hop back to the ten first.",
+    "back-over-ten-hop.onlyTen": "That is only the first hop. Hop back the rest too.",
+    "back-over-ten-hop.swapped": "Take the ones away from the ten, not the other way round.",
+    "back-over-ten-hop.off": "Close! Count the hops after the ten.",
+    "bridge-down-number-line.land": "Land on the ten, then jump again.",
+    "bridge-down-number-line.order": "Land on the ten first, then jump again.",
+    "bridge-down-number-line.wholeJump": "Split the jump in two. The first lands on the ten.",
+    "bridge-down-number-line.landing": "Each jump ends on a landing number. Check them.",
+    "bridge-down-number-line.slotStart": "start",
+    "bridge-down-number-line.slotJump1": "first jump",
+    "bridge-down-number-line.slotLand1": "lands on",
+    "bridge-down-number-line.slotJump2": "second jump",
+    "bridge-down-number-line.slotLand2": "lands on",
+    "tens-twin-facts.twin": "3 ones + 4 ones, so 3 tens + 4 tens.",
+    "tens-twin-facts.onesOnly": "That is the ones fact. The tens twin is ten times bigger.",
+    "tens-twin-facts.stuck": "Do not join the numbers. Count tens: the fact gives how many tens.",
+    "tens-twin-facts.off": "Close! Use the fact, then say it in tens.",
+    "partition-and-jump.tensFirst": "Jump the tens first, then the ones.",
+    "partition-and-jump.tensOnly": "You jumped only the tens. Now jump the ones.",
+    "partition-and-jump.onesOnly": "You jumped only the ones. Jump the tens too.",
+    "partition-and-jump.tensAsOnes": "A jump of tens is 10 each time.",
+    "partition-and-jump.wrongWay": "Taking away: the number gets smaller.",
     "oneMoreLess.hint.same": "That is the same number. One more, or one less, makes a different number.",
     "oneMoreLess.hint.wrongWay": "Check the way: more means one extra, less means one gone.",
     "oneMoreLess.hint.tooFar": "That is too far. It is only one step: count again.",
@@ -3104,6 +3380,144 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "swap-the-digits.bigger": "plus grand",
     "swap-the-digits.smaller": "plus petit",
     "swap-the-digits.sameNumber": "le même",
+    "bond-pairs-memory.needTwo": "Une paire, c'est deux cartes. Touche deux cartes qui font le nombre.",
+    "bond-pairs-memory.near": "Pas tout à fait. Compte les deux cartes ensemble : combien en faut-il de plus ?",
+    "swap-and-check-towers.zoneFirst": "première tour",
+    "swap-and-check-towers.zoneSecond": "deuxième tour",
+    "swap-and-check-towers.slotFirst": "premier nombre",
+    "swap-and-check-towers.slotSecond": "deuxième nombre",
+    "swap-and-check-towers.slotTotal": "résultat",
+    "swap-and-check-towers.order": "Construis d'abord le premier nombre, puis le second.",
+    "swap-and-check-towers.bigFirst": "Commence par le plus grand nombre : construis d'abord la plus grande tour.",
+    "swap-and-check-towers.allCubes": "Utilise tous les cubes. Mêmes cubes, même total.",
+    "swap-and-check-towers.unchanged": "Les nombres n'ont pas changé de place. Mets le second nombre en premier.",
+    "swap-and-check-towers.total": "Échanger ne change pas le total. Vérifie le total.",
+    "friendly-pairs-trio.pairOnly": "Cherche d'abord deux nombres qui font 10. Touche la paire.",
+    "friendly-pairs-trio.find": "Cherche d'abord deux nombres qui font 10.",
+    "friendly-pairs-trio.off": "Presque ! Fais d'abord des dizaines : associe les nombres qui font 10, puis additionne.",
+    "three-dice-ten-hunt.pairOnly": "Ce sont seulement deux dés. Ajoute aussi le troisième.",
+    "three-dice-ten-hunt.firstOnly": "Trouve les deux dés qui vont ensemble, puis ajoute le dernier.",
+    "three-dice-ten-hunt.off": "Presque ! Additionne d'abord la paire, puis le troisième dé.",
+    "three-kinds-of-minus.zoneGone": "enlevés",
+    "three-kinds-of-minus.notMoved": "Rien n'a été enlevé. Glisse ceux qui partent.",
+    "three-kinds-of-minus.oneOff": "Presque ! Enlève exactement le nombre de l'histoire.",
+    "three-kinds-of-minus.left": "Retirer : on part du tout, on enlève, on compte ce qui reste.",
+    "three-kinds-of-minus.add": "C'est une histoire de moins. N'additionne pas.",
+    "three-kinds-of-minus.big": "C'est un des groupes. Cherche combien de plus.",
+    "three-kinds-of-minus.line": "Aligne-les et compte ceux en plus.",
+    "three-kinds-of-minus.shown": "C'est ce qu'on voit. Compte ceux qui sont cachés.",
+    "three-kinds-of-minus.total": "C'est le total. Enlève ceux que tu vois.",
+    "difference-towers.zoneTall": "tour la plus haute",
+    "difference-towers.zoneShort": "tour la plus basse",
+    "difference-towers.zoneGap": "la différence",
+    "difference-towers.notMoved": "Aligne-les. Les cubes qui dépassent sont la différence.",
+    "difference-towers.oneLeft": "Un cube de plus dépasse. Déplace-le aussi.",
+    "difference-towers.tooMany": "Seuls les cubes qui dépassent vont dans la boîte.",
+    "fact-family-houses.roomAddSmall": "petit + grand",
+    "fact-family-houses.roomAddBig": "grand + petit",
+    "fact-family-houses.roomSubBig": "total - grand",
+    "fact-family-houses.roomSubSmall": "total - petit",
+    "fact-family-houses.wrongRoom": "Les additions vont dans les pièces d'addition, les soustractions dans les autres.",
+    "fact-family-houses.order": "Mêmes nombres, mais vérifie lequel vient en premier.",
+    "fact-family-houses.stay": "Les trois nombres restent dans la famille. Choisis la phrase qui les utilise.",
+    "tens-ones-blocks-add.zoneTens": "tapis des dizaines",
+    "tens-ones-blocks-add.zoneOnes": "tapis des unités",
+    "tens-ones-blocks-add.moreToAdd": "Il reste des blocs dans la pile. Ajoute tous ceux qu'il faut.",
+    "tens-ones-blocks-add.tooMany": "C'est trop. Ajoute seulement ce que dit l'opération.",
+    "tens-ones-blocks-add.tensWithTens": "Les dizaines vont avec les dizaines, les unités avec les unités.",
+    "tens-ones-blocks-add.regroup": "10 unités font 1 dizaine. Échange-les !",
+    "tens-ones-blocks-add.forgot": "N'oublie pas la nouvelle dizaine.",
+    "tens-then-ones-jump-line.tensOnly": "Tu as sauté seulement les dizaines. Saute maintenant les unités.",
+    "tens-then-ones-jump-line.onesOnly": "Saute d'abord les dizaines, puis les unités.",
+    "tens-then-ones-jump-line.tensAsOnes": "Un saut de dizaines vaut 10 à chaque fois.",
+    "tens-then-ones-jump-line.wrongWay": "Quand on enlève, le nombre devient plus petit.",
+    "trade-ten-for-ones.zoneBox": "boîte d'échange",
+    "trade-ten-for-ones.notTen": "Échange exactement dix unités contre une dizaine.",
+    "trade-ten-for-ones.noTrade": "10 unités font 1 dizaine. Échange-les !",
+    "trade-ten-for-ones.regroup": "10 unités font 1 dizaine. Échange-les !",
+    "trade-ten-for-ones.breakTen": "Pas assez d'unités. Casse d'abord une dizaine en 10 unités.",
+    "trade-ten-for-ones.flipped": "Enlève le petit nombre du grand, les unités des unités.",
+    "trade-ten-for-ones.forgot": "N'oublie pas la dizaine échangée.",
+    "sticker-sheet-groups.uneven": "Chaque groupe doit avoir le même nombre.",
+    "sticker-sheet-groups.undealt": "Mets chaque autocollant sur une feuille.",
+    "sticker-sheet-groups.sheet": "feuille",
+    "array-turner.same": "Mêmes points, même total. Remplis chaque place.",
+    "array-turner.turn": "Tourne-le : les lignes deviennent des colonnes.",
+    "array-turner.slotFirst": "premier nombre",
+    "array-turner.slotSecond": "deuxième nombre",
+    "array-turner.slotTotal": "résultat",
+    "share-or-group-sort.sharing": "partager entre",
+    "share-or-group-sort.grouping": "groupes de",
+    "share-or-group-sort.hint": "Partager : combien dans chacun ? Regrouper : combien de groupes ?",
+    "table-track-runner.step": "Chaque saut a la même taille. Compte les sauts : 5, 10, 15.",
+    "table-track-runner.oneMore": "Un saut de trop. Arrête-toi au dernier atterrissage.",
+    "table-track-runner.oneShort": "Il manque un saut. Fais le dernier saut.",
+    "table-track-runner.hopsOnly": "C'est le nombre de sauts. Dis où le coureur atterrit.",
+    "within-ten-flash-race.first": "C'est seulement le premier nombre. Mets les deux nombres ensemble.",
+    "within-ten-flash-race.take": "Enlever : pars du premier nombre et enlève le second.",
+    "within-ten-flash-race.missing": "Compte combien il en faut de plus pour arriver au total.",
+    "within-ten-flash-race.off": "Presque ! Recompte les points du cadre de dix.",
+    "count-on-dice-jump.startBig": "Pars du grand nombre, puis compte en avant.",
+    "count-on-dice-jump.countStart": "Ne compte pas le nombre de départ. Compte les sauts après lui.",
+    "count-on-dice-jump.diceOnly": "C'est le dé. Pars du grand nombre et saute autant de fois.",
+    "count-on-dice-jump.off": "Presque ! Saute un par un depuis le départ.",
+    "make-ten-frames.zoneFrame": "cadre de dix",
+    "make-ten-frames.fillFirst": "Remplis d'abord le cadre jusqu'à dix.",
+    "make-ten-frames.notFull": "Le cadre n'est pas encore plein. Ajoute des jetons.",
+    "make-ten-frames.onlyTen": "C'est la dizaine. Ajoute aussi les jetons en plus.",
+    "make-ten-frames.off": "Presque ! Fais d'abord dix, puis ajoute le reste.",
+    "double-mirror-dominoes.bothSides": "Un double a la même chose des deux côtés.",
+    "double-mirror-dominoes.halfShown": "C'est un seul côté. Un double a la même chose des deux côtés.",
+    "double-mirror-dominoes.off": "Presque ! Les deux côtés doivent être pareils.",
+    "double-mirror-dominoes.wholeShown": "C'est le tout. Une moitié est l'une de deux parts égales.",
+    "near-double-detective.zoneDouble": "le double",
+    "near-double-detective.zoneExtra": "un de plus",
+    "near-double-detective.doubleFirst": "Construis d'abord le double : le même nombre deux fois.",
+    "near-double-detective.extraOne": "Mets un seul jeton dans le plateau un de plus.",
+    "near-double-detective.onlyDouble": "Ce n'est que le double. Ajoute un de plus.",
+    "near-double-detective.biggerDouble": "C'est le plus grand double. Enlève un.",
+    "near-double-detective.off": "Presque ! Utilise un double et un de plus.",
+    "think-add-to-subtract.zoneKnown": "le petit nombre",
+    "think-add-to-subtract.zoneGap": "l'écart",
+    "think-add-to-subtract.notMoved": "Que dois-je ajouter au petit nombre pour atteindre le grand ?",
+    "think-add-to-subtract.oneLeft": "Pas encore. Continue d'ajouter jusqu'au grand nombre.",
+    "think-add-to-subtract.stays": "Le petit nombre reste. Ajoute par-dessus.",
+    "think-add-to-subtract.sentence": "Pense : que dois-je ajouter au petit nombre pour atteindre le grand ?",
+    "think-add-to-subtract.off": "Presque ! Compte en avant du petit nombre jusqu'au grand.",
+    "subtract-through-ten.onesFirst": "Enlève d'abord les unités pour arriver à dix.",
+    "subtract-through-ten.extrasOnly": "Ce n'est que la première étape. Enlève aussi le reste.",
+    "subtract-through-ten.allAtOnce": "C'est tout ce qu'on enlève. Dis combien il en reste.",
+    "subtract-through-ten.off": "Presque ! Va d'abord à dix, puis enlève le reste.",
+    "ten-lift-tower.onesStay": "Seul le chiffre des dizaines change.",
+    "ten-lift-tower.noChange": "Monte ou enlève une dizaine. Le nombre change de 10.",
+    "ten-lift-tower.wrongWay": "Vérifie le sens : monter une dizaine, c'est plus ; en enlever, c'est moins.",
+    "ten-lift-tower.off": "Presque ! Change les dizaines de un.",
+    "bridge-the-ten-hopscotch.hopTen": "Saute d'abord à la dizaine suivante.",
+    "bridge-the-ten-hopscotch.onlyTen": "Ce n'est que le premier saut. Fais aussi le reste.",
+    "bridge-the-ten-hopscotch.forgotTen": "Tu as passé une dizaine. Le chiffre des dizaines augmente.",
+    "bridge-the-ten-hopscotch.off": "Presque ! Compte les sauts après la dizaine.",
+    "back-over-ten-hop.hopBack": "Recule d'abord jusqu'à la dizaine.",
+    "back-over-ten-hop.onlyTen": "Ce n'est que le premier saut. Recule aussi du reste.",
+    "back-over-ten-hop.swapped": "Enlève les unités à partir de la dizaine, pas l'inverse.",
+    "back-over-ten-hop.off": "Presque ! Compte les sauts après la dizaine.",
+    "bridge-down-number-line.land": "Pose-toi sur la dizaine, puis saute encore.",
+    "bridge-down-number-line.order": "Pose-toi d'abord sur la dizaine, puis saute encore.",
+    "bridge-down-number-line.wholeJump": "Coupe le saut en deux. Le premier tombe sur la dizaine.",
+    "bridge-down-number-line.landing": "Chaque saut finit sur un nombre d'arrivée. Vérifie-les.",
+    "bridge-down-number-line.slotStart": "départ",
+    "bridge-down-number-line.slotJump1": "premier saut",
+    "bridge-down-number-line.slotLand1": "arrive sur",
+    "bridge-down-number-line.slotJump2": "second saut",
+    "bridge-down-number-line.slotLand2": "arrive sur",
+    "tens-twin-facts.twin": "3 unités + 4 unités, donc 3 dizaines + 4 dizaines.",
+    "tens-twin-facts.onesOnly": "C'est le fait des unités. Le jumeau des dizaines est dix fois plus grand.",
+    "tens-twin-facts.stuck": "Ne colle pas les nombres. Compte des dizaines : le fait donne combien.",
+    "tens-twin-facts.off": "Presque ! Utilise le fait, puis dis-le en dizaines.",
+    "partition-and-jump.tensFirst": "Saute d'abord les dizaines, puis les unités.",
+    "partition-and-jump.tensOnly": "Tu as sauté seulement les dizaines. Saute maintenant les unités.",
+    "partition-and-jump.onesOnly": "Tu as sauté seulement les unités. Saute aussi les dizaines.",
+    "partition-and-jump.tensAsOnes": "Un saut de dizaines vaut 10 à chaque fois.",
+    "partition-and-jump.wrongWay": "Quand on enlève, le nombre devient plus petit.",
     "oneMoreLess.hint.same": "C’est le même nombre. Un de plus, ou un de moins, change le nombre.",
     "oneMoreLess.hint.wrongWay": "Vérifie le sens : plus, c’est un en plus ; moins, c’est un en moins.",
     "oneMoreLess.hint.tooFar": "C’est trop loin. Il n’y a qu’un pas : recompte.",

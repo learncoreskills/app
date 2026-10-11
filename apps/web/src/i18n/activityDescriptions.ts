@@ -437,6 +437,114 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
     en: "Swap the tens and ones cards and see that the number changes. Then predict bigger or smaller.",
     fr: "Échange les cartes des dizaines et des unités et vois que le nombre change. Puis devine plus grand ou plus petit.",
   },
+  "bond-pairs-memory": {
+    en: "Flip dot cards and find the two that make 10.",
+    fr: "Retourne des cartes à points et trouve les deux qui font 10.",
+  },
+  "swap-and-check-towers": {
+    en: "Build two cube towers, swap them, and see the total stays the same.",
+    fr: "Construis deux tours de cubes, échange-les et vois que le total reste le même.",
+  },
+  "friendly-pairs-trio": {
+    en: "Find the two numbers that make 10 in a sum of three, then add the last one.",
+    fr: "Trouve les deux nombres qui font 10 dans une addition de trois, puis ajoute le dernier.",
+  },
+  "three-dice-ten-hunt": {
+    en: "Look at three dice, find the pair that makes 10 or 5, then give the total.",
+    fr: "Regarde trois dés, trouve la paire qui fait 10 ou 5, puis donne le total.",
+  },
+  "three-kinds-of-minus": {
+    en: "Act out take away, compare and missing part stories, and say what is left.",
+    fr: "Mime des histoires de retrait, de comparaison et de partie cachée, et dis ce qui reste.",
+  },
+  "difference-towers": {
+    en: "Line two towers up and move the cubes sticking out to find the difference.",
+    fr: "Aligne deux tours et déplace les cubes qui dépassent pour trouver la différence.",
+  },
+  "fact-family-houses": {
+    en: "Put the two adding facts and the two taking-away facts of a trio in their rooms.",
+    fr: "Mets les deux additions et les deux soustractions d'un trio dans leurs pièces.",
+  },
+  "tens-ones-blocks-add": {
+    en: "Show a number with blocks and add ones or tens rods to it.",
+    fr: "Montre un nombre avec des blocs et ajoutes-y des unités ou des barres de dizaines.",
+  },
+  "tens-then-ones-jump-line": {
+    en: "Hop a frog along the line by tens first, then by ones, to add or take away.",
+    fr: "Fais sauter une grenouille le long de la droite, d'abord de dix en dix, puis d'un en un, pour additionner ou enlever.",
+  },
+  "trade-ten-for-ones": {
+    en: "Trade 10 ones for a ten, or break a ten, to add and take away with blocks.",
+    fr: "Échange 10 unités contre une dizaine, ou casse une dizaine, pour additionner et enlever avec des blocs.",
+  },
+  "sticker-sheet-groups": {
+    en: "Put the same number of stickers on every sheet and write it as repeated addition.",
+    fr: "Mets le même nombre d'autocollants sur chaque feuille et écris-le en addition répétée.",
+  },
+  "array-turner": {
+    en: "Build a dot array, turn it around, and see the total stays the same.",
+    fr: "Construis un tableau de points, retourne-le et vois que le total reste le même.",
+  },
+  "share-or-group-sort": {
+    en: "Sort stories into sharing between and groups of.",
+    fr: "Trie des histoires entre partager et faire des groupes.",
+  },
+  "table-track-runner": {
+    en: "Run along a track in steps of 2, 5 or 10 and read the table fact.",
+    fr: "Cours sur une piste par pas de 2, 5 ou 10 et lis le fait de table.",
+  },
+  "within-ten-flash-race": {
+    en: "Answer quick sums and differences within 10 on a ten-frame, with no clock.",
+    fr: "Réponds vite à des sommes et des différences jusqu'à 10 sur un cadre de dix, sans chronomètre.",
+  },
+  "count-on-dice-jump": {
+    en: "Roll a die, start at the big number and count on, hop by hop.",
+    fr: "Lance un dé, pars du grand nombre et compte en avant, saut après saut.",
+  },
+  "make-ten-frames": {
+    en: "Fill the ten-frame to 10 first, then add the rest.",
+    fr: "Remplis d'abord le cadre de dix jusqu'à 10, puis ajoute le reste.",
+  },
+  "double-mirror-dominoes": {
+    en: "A mirror shows half a domino. Find the double, or the half.",
+    fr: "Un miroir montre la moitié d'un domino. Trouve le double, ou la moitié.",
+  },
+  "near-double-detective": {
+    en: "Spot the double hiding in a near-double sum and add one more.",
+    fr: "Repère le double caché dans un presque-double et ajoute un de plus.",
+  },
+  "think-add-to-subtract": {
+    en: "Subtract by asking what to add to the small number to reach the big one.",
+    fr: "Soustrais en cherchant ce qu'il faut ajouter au petit nombre pour atteindre le grand.",
+  },
+  "subtract-through-ten": {
+    en: "Take the extras off first to reach 10, then take off the rest.",
+    fr: "Enlève d'abord les jetons en plus pour arriver à 10, puis enlève le reste.",
+  },
+  "ten-lift-tower": {
+    en: "Lift or drop one ten on a tower and say the new number.",
+    fr: "Monte ou enlève une dizaine sur une tour et dis le nouveau nombre.",
+  },
+  "bridge-the-ten-hopscotch": {
+    en: "Hop to the next ten first, then hop the rest to add across a ten.",
+    fr: "Saute d'abord à la dizaine suivante, puis le reste, pour additionner en passant une dizaine.",
+  },
+  "back-over-ten-hop": {
+    en: "Hop back to the ten first, then the rest to subtract across a ten.",
+    fr: "Recule d'abord jusqu'à la dizaine, puis du reste, pour soustraire en passant une dizaine.",
+  },
+  "bridge-down-number-line": {
+    en: "Put the jump cards and landing numbers in order on a number line.",
+    fr: "Mets les cartes de saut et les nombres d'arrivée dans l'ordre sur une droite.",
+  },
+  "tens-twin-facts": {
+    en: "Use a fact like 3 + 4 = 7 to know its tens twin, 30 + 40.",
+    fr: "Utilise un fait comme 3 + 4 = 7 pour connaître son jumeau des dizaines, 30 + 40.",
+  },
+  "partition-and-jump": {
+    en: "Split the second number into tens and ones and jump the tens first.",
+    fr: "Découpe le second nombre en dizaines et unités et saute d'abord les dizaines.",
+  },
   "ten-rod-shop": {
     en: "Drag ten-rods into the basket until the order matches. Only whole tens are sold.",
     fr: "Glisse des barres de dix dans le panier jusqu'à ce que la commande corresponde. On ne vend que des dizaines entières.",
