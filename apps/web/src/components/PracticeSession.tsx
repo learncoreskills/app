@@ -4,6 +4,7 @@ import { ActivityStage, sceneFeedbackHoldMs } from "../activity-engine/index.js"
 import type { NormalizedQuestion } from "../domain/session/exerciseRegistry.js";
 import { usePracticeSession, type SessionSummary } from "../hooks/usePracticeSession.js";
 import { resolveContent } from "../i18n/contentStrings.js";
+import type { ParamKey, ParamsByKey } from "../i18n/strings.js";
 import { resolveExerciseForQuestion } from "../domain/session/practiceSession.js";
 import { useTranslation } from "../i18n/useTranslation.js";
 import { statusText } from "./SyllabusView.js";
@@ -28,6 +29,8 @@ export function PracticeSession({
   feedbackDelayMs,
 }: PracticeSessionProps) {
   const [answer, setAnswer] = useState("");
+  // The option id last picked, so a wrong pick can show that option's own feedback line.
+  const [pickedId, setPickedId] = useState<string | null>(null);
   const { t, lang } = useTranslation();
   const {
     question,
@@ -62,6 +65,7 @@ export function PracticeSession({
   }
 
   function handleChoiceSubmit(optionId: string) {
+    setPickedId(optionId);
     submitAnswer(optionId);
     setAnswer("");
   }
@@ -69,6 +73,13 @@ export function PracticeSession({
   const presentation = (lang === "fr" ? question.presentationFr : undefined) ?? question.presentation;
   const exerciseKey = resolveExerciseForQuestion(question.raw, selections).key;
   const localizedLabel = resolveContent(`exercise.${exerciseKey}.label`, lang, exerciseLabel);
+  // Per-option wrong-answer feedback (an i18n key by option id on the raw question), if the bank has one.
+  const optionFeedbackKey =
+    feedback !== null && !feedback.correct && feedback.reason === "submission" && pickedId !== null
+      ? (question.raw as { feedback?: Record<string, string> }).feedback?.[pickedId]
+      : undefined;
+  const optionLabel = (id: string | number | null) =>
+    presentation.kind === "choice" ? presentation.options.find((o) => o.id === id)?.label : undefined;
   const progressPercent =(currentIndex / sessionLength) * 100;
   const timeoutPercent = (secondsRemaining / 30) * 100;
 
@@ -135,6 +146,11 @@ export function PracticeSession({
                 disabled={feedback !== null}
                 onClick={() => handleChoiceSubmit(option.id)}
               >
+                {option.icon && (
+                  <span className="choice-option-icon" aria-hidden="true">
+                    {option.icon}{" "}
+                  </span>
+                )}
                 {option.label}
               </button>
             ))}
@@ -158,6 +174,14 @@ export function PracticeSession({
             {t("practiceSession.incorrectFeedback", { correctAnswer: correctAnswerDisplay })}
           </p>
         ))}
+      {optionFeedbackKey !== undefined && (
+        <p role="status" className="feedback-banner feedback-incorrect option-feedback">
+          {t(optionFeedbackKey as ParamKey, {
+            picked: Number(optionLabel(pickedId)),
+            target: Number(optionLabel(question.correctAnswer)),
+          } as ParamsByKey[ParamKey])}
+        </p>
+      )}
       {awaitingPresence && (
         <div role="alertdialog" aria-label={t("practiceSession.stillHerePrompt")}>
           <p>{t("practiceSession.stillHerePrompt")}</p>

@@ -976,6 +976,17 @@ export type PlainStringKey =
   | "scene.tapFill.full"
   | "howManyLastTag.feedback.lastNumber"
   | "howManyLastTag.feedback.skipped"
+  | "oneToOne.feedback.offByOne"
+  | "oneToOne.feedback.lastNumber"
+  | "howManyLeft.feedback.forgotRemove"
+  | "howManyLeft.feedback.countedGone"
+  | "howManyLeft.feedback.offByOne"
+  | "howManyLeft.feedback.reveal"
+  | "anotherWay.hint.same"
+  | "anotherWay.hint.mirror"
+  | "whichPicture.hint.removed"
+  | "whichPicture.hint.start"
+  | "whichPicture.hint.recount"
   | "howManyAllTogether.hint.recount"
   | "howManyAllTogether.hint.lastWord"
   | "emptyBasket.hint.zero"
@@ -1100,6 +1111,14 @@ export type PlainStringKey =
   | "ordinals.feedback.ends"
   | "ordinals.feedback.countAll"
   | "ordinals.feedback.countFlag"
+  | "ordinalOrCount.start"
+  | "ordinalOrCount.hint.front"
+  | "ordinalOrCount.hint.howManyVsWhich"
+  | "ordinalOrCount.hint.neighbour"
+  | "ordinalOrCount.hint.fromEnd"
+  | "ordinalOrCount.hint.ends"
+  | "ordinalOrCount.count.offByOne"
+  | "ordinalOrCount.count.place"
   | "stillTheSame.feedback.longerNotMore"
   | "stillTheSame.feedback.pairedSame"
   | "stillTheSame.feedback.leftover"
@@ -2371,6 +2390,17 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.tapFill.full": "The frame is full!",
     "howManyLastTag.feedback.lastNumber": "The last number we say tells how many.",
     "howManyLastTag.feedback.skipped": "Touch every object once. Did you skip one or touch one twice?",
+    "oneToOne.feedback.offByOne": "Close! One number goes with one object. Did one get skipped or touched twice? Try again.",
+    "oneToOne.feedback.lastNumber": "Say one number for each object. The last number you say is how many.",
+    "howManyLeft.feedback.forgotRemove": "That is how many we began with. Take some away first, then count the ones left.",
+    "howManyLeft.feedback.countedGone": "Those are the ones that went away. Count only the ones still here.",
+    "howManyLeft.feedback.offByOne": "Close! Touch each one that is left once, saying a number.",
+    "howManyLeft.feedback.reveal": "Count the ones that are left, one by one. You can do it!",
+    "anotherWay.hint.same": "That is the same way as before. Move one more to find a new way.",
+    "anotherWay.hint.mirror": "Same numbers, just in the other hand. Find a different pair.",
+    "whichPicture.hint.removed": "Those are the ones that went away. Count the ones still here.",
+    "whichPicture.hint.start": "That is how many we began with. Some left!",
+    "whichPicture.hint.recount": "Take them away again in your head, then count the ones still here.",
     "howManyAllTogether.hint.recount": "Touch each one again, one at a time, and say the numbers.",
     "howManyAllTogether.hint.lastWord": "The last number we say tells how many in all.",
     "emptyBasket.hint.zero": "The basket is not a thing to count. Nothing is left: zero.",
@@ -2491,6 +2521,14 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "ordinals.feedback.ends": "First is next to the flag. Last is at the far end.",
     "ordinals.feedback.countAll": "Count every one in the line. The last number is how many.",
     "ordinals.feedback.countFlag": "The flag is not in line. Count only the ones in the line.",
+    "ordinalOrCount.start": "Start",
+    "ordinalOrCount.hint.front": "Start from the front. The first one is 1st. Count along: 1st, 2nd, 3rd.",
+    "ordinalOrCount.hint.howManyVsWhich": "The last one tells how many there are. A place like 3rd tells which one. Count from the front.",
+    "ordinalOrCount.hint.neighbour": "So close! Count from the front again, one by one.",
+    "ordinalOrCount.hint.fromEnd": "Start from the front, where it says Start. That one is 1st.",
+    "ordinalOrCount.hint.ends": "First is at the front. Last is at the far end.",
+    "ordinalOrCount.count.offByOne": "Touch each one once. The last number you say is how many.",
+    "ordinalOrCount.count.place": "That is a place in line, like 2nd. How many is the last number you say.",
     "stillTheSame.feedback.longerNotMore": "Longer is not more. Spreading out keeps the same number.",
     "stillTheSame.feedback.pairedSame": "Match them up one to one. Nothing is left over: same!",
     "stillTheSame.feedback.leftover": "Match them up. One is left over, so not the same.",
@@ -3843,6 +3881,17 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.tapFill.full": "Le cadre est plein !",
     "howManyLastTag.feedback.lastNumber": "Le dernier nombre qu'on dit, c'est combien il y en a.",
     "howManyLastTag.feedback.skipped": "Touche chaque objet une seule fois. En as-tu oublié un ou touché un deux fois ?",
+    "oneToOne.feedback.offByOne": "Presque ! Un nombre pour un objet. En as-tu sauté un ou touché un deux fois ? Essaie encore.",
+    "oneToOne.feedback.lastNumber": "Dis un nombre pour chaque objet. Le dernier nombre que tu dis, c'est combien il y en a.",
+    "howManyLeft.feedback.forgotRemove": "C'est le nombre du début. Enlève d'abord ceux qui partent, puis compte ceux qui restent.",
+    "howManyLeft.feedback.countedGone": "Ceux-là sont partis. Compte seulement ceux qui sont encore là.",
+    "howManyLeft.feedback.offByOne": "Presque ! Touche chaque objet qui reste une seule fois, en disant un nombre.",
+    "howManyLeft.feedback.reveal": "Compte ceux qui restent, un par un. Tu y es presque !",
+    "anotherWay.hint.same": "C'est la même façon qu'avant. Déplace un objet pour en trouver une nouvelle.",
+    "anotherWay.hint.mirror": "Ce sont les mêmes nombres, juste dans l'autre main. Cherche une paire différente.",
+    "whichPicture.hint.removed": "Ce sont ceux qui sont partis. Compte ceux qui sont encore là.",
+    "whichPicture.hint.start": "C'est le nombre du début. Il y en a qui sont partis !",
+    "whichPicture.hint.recount": "Enlève-les encore dans ta tête, puis compte ceux qui restent.",
     "howManyAllTogether.hint.recount": "Touche chaque objet encore, un par un, et dis les nombres.",
     "howManyAllTogether.hint.lastWord": "Le dernier nombre qu'on dit, c'est combien il y en a en tout.",
     "emptyBasket.hint.zero": "Le panier n'est pas une chose à compter. Il ne reste rien : zéro.",
@@ -3963,6 +4012,14 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "ordinals.feedback.ends": "Le premier est près du drapeau. Le dernier est tout au bout.",
     "ordinals.feedback.countAll": "Compte tous ceux de la file. Le dernier nombre dit combien.",
     "ordinals.feedback.countFlag": "Le drapeau n’est pas dans la file. Compte seulement ceux de la file.",
+    "ordinalOrCount.start": "Départ",
+    "ordinalOrCount.hint.front": "Commence par l’avant. Le premier est le 1er. Compte : 1er, 2e, 3e.",
+    "ordinalOrCount.hint.howManyVsWhich": "Le dernier dit combien il y en a. Une place comme le 3e dit lequel. Compte depuis l’avant.",
+    "ordinalOrCount.hint.neighbour": "Presque ! Recompte depuis l’avant, un par un.",
+    "ordinalOrCount.hint.fromEnd": "Commence par l’avant, là où c’est écrit Départ. Celui-là est le 1er.",
+    "ordinalOrCount.hint.ends": "Le premier est à l’avant. Le dernier est tout au bout.",
+    "ordinalOrCount.count.offByOne": "Touche chacun une seule fois. Le dernier nombre que tu dis, c’est combien.",
+    "ordinalOrCount.count.place": "C’est une place dans la file, comme le 2e. Combien, c’est le dernier nombre que tu dis.",
     "stillTheSame.feedback.longerNotMore": "Plus long, ce n’est pas plus. Écarter garde le même nombre.",
     "stillTheSame.feedback.pairedSame": "Associe-les un par un. Il n’en reste aucun : pareil !",
     "stillTheSame.feedback.leftover": "Associe-les. Il en reste un, donc pas pareil.",

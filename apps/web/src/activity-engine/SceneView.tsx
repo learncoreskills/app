@@ -119,7 +119,7 @@ export function SceneView({
     <div
       className="scene"
       role={interactive ? "group" : "img"}
-      aria-label={label}
+      aria-label={scene.ariaLabel ?? label}
       data-scene-type={scene.type}
     >
       <Renderer

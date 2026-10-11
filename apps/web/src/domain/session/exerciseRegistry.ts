@@ -15,10 +15,12 @@ export interface QuestionOption {
   /** Stable within one question — submitted as the answer when this option is chosen. */
   id: string;
   label: string;
+  /** Optional decorative glyph (e.g. an arrow or "=") shown beside the label, aria-hidden. */
+  icon?: string;
 }
 
 /**
- * How a question is displayed and answered (017-baseline-mastery-tracking,
+ *How a question is displayed and answered (017-baseline-mastery-tracking,
  * contracts/question-presentation.contract.md): "equation" is the original numeric-equation shape
  * every exercise used before this feature; "choice" is a small (2-4) fixed set of tappable options,
  * used by baseline skills whose answer isn't a typed number. Either MAY carry a declarative `scene`

@@ -30,8 +30,8 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
     fr: "Regarde deux nombres et choisis le plus grand, ou le plus petit.",
   },
   "preschool-bigger-smaller-same": {
-    en: "Compare two numbers: is the first bigger, smaller or the same?",
-    fr: "Compare deux nombres : le premier est-il plus grand, plus petit ou pareil ?",
+    en: "Compare two amounts and numbers: is the left one bigger, smaller or the same?",
+    fr: "Compare deux quantités et deux nombres : celui de gauche est-il plus grand, plus petit ou pareil ?",
   },
   "preschool-all-together": {
     en: "Put two small groups together and type how many there are in all.",
@@ -46,8 +46,8 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
     fr: "Des objets s'en vont. Écris combien il en reste.",
   },
   "preschool-which-picture": {
-    en: "Read a number and pick the picture that shows that many.",
-    fr: "Lis un nombre et choisis l'image qui en montre autant.",
+    en: "Some objects go away. Pick the picture that shows the ones still here.",
+    fr: "Des objets s'en vont. Choisis l'image qui montre ceux qui restent.",
   },
   "preschool-shape-hunt": {
     en: "Find the named shape, like a circle or a square, among other shapes.",
@@ -130,8 +130,8 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
     fr: "Regarde une file d'animaux et choisis qui est premier, deuxième ou troisième.",
   },
   "preschool-ordinal-or-count": {
-    en: "Pick the right answer: is the question about the place in line or how many?",
-    fr: "Choisis la bonne réponse : on parle de la place dans la file ou du nombre ?",
+    en: "Tap the animal in a place in line, like 3rd or last. Then touch each one to say how many are in line.",
+    fr: "Touche l'animal à une place dans la file, comme le 3e ou le dernier. Puis touche chacun pour dire combien ils sont.",
   },
   "preschool-colour-the-nth": {
     en: "Pick the object in a line that is first, second or third to be coloured.",
@@ -146,8 +146,8 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
     fr: "Choisis une autre façon de faire cinq avec deux nombres.",
   },
   "preschool-story-plus-or-minus": {
-    en: "Listen to a short story and say if you add objects or take them away.",
-    fr: "Écoute une courte histoire et dis si on ajoute des objets ou si on en enlève.",
+    en: "Act out a short story: move the objects in or out to show what happens.",
+    fr: "Joue une courte histoire : fais entrer ou sortir les objets pour montrer ce qui se passe.",
   },
   "preschool-solve-it": {
     en: "Listen to a short story and type how many there are at the end.",

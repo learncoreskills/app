@@ -15,6 +15,9 @@ export interface SceneBase {
   /** Shown next to the scene in place of a "choice" prompt (or under an "equation" scene), so the
    *  prompt itself can keep the full text form for apps that don't know this scene type. */
   caption?: string;
+  /** Optional accessible name for the whole scene that includes the displayed values (e.g. both
+   *  numbers of a compare). Absent = the presentation's text form is used, as before. */
+  ariaLabel?: string;
 }
 
 /**
@@ -273,7 +276,7 @@ export type Scene =
 export interface QuestionPresentationResult {
   presentation:
     | { kind: "equation"; equation: string; scene?: Scene }
-    | { kind: "choice"; prompt: string; options: { id: string; label: string }[]; scene?: Scene };
+    | { kind: "choice"; prompt: string; options: { id: string; label: string; icon?: string }[]; scene?: Scene };
   correctAnswer: number | string;
 }
 
