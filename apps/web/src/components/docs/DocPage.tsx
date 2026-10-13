@@ -13,7 +13,7 @@ export function DocPage() {
   // (still build-time inlined) and gains "product"/"architecture" entries in place once the
   // narrative-docs fetch resolves — read it directly (see DocsIndex.tsx's identical rationale)
   // rather than gating the lookup on docsState, which would incorrectly delay finding a "spec"
-  // entry (e.g. 003-mastery-engine) until an unrelated fetch settles.
+  // entry (e.g. mastery-and-scoring) until an unrelated fetch settles.
   const docsState = useNarrativeDocsIndex();
   const entry = documentationEntries.find((e) => e.id === id);
 

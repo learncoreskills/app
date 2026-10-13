@@ -14,7 +14,7 @@ import type { DocumentationEntry } from "./types.js";
  *  `.length`. */
 export type NarrativeDocsLoadStatus = "loaded" | "unavailable";
 
-/** "spec" category entries (each feature folder's spec.md under specs/specs/) stay build-time
+/** "spec" category entries (each domain's spec.md under specs/specs/domain and each in-progress feature's under specs/specs/feature/) stay build-time
  *  inlined, unchanged by this feature — only "product"/"architecture" entries
  *  (loadNarrativeDocs.ts) moved to runtime fetch (US4). */
 const specEntries = loadSpecs();

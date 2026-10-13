@@ -57,8 +57,8 @@ describe("DocsIndex", () => {
       </MemoryRouter>,
     );
 
-    const link = screen.getByRole("link", { name: /Daily Practice/i });
-    expect(link).toHaveAttribute("href", "/en/docs/005-daily-practice");
+    const link = screen.getByRole("link", { name: /Mastery and Scoring/i });
+    expect(link).toHaveAttribute("href", "/en/docs/mastery-and-scoring");
   });
 
   it("links each product/architecture entry to its /docs/:id page, once the fetch resolves", async () => {
@@ -89,7 +89,7 @@ describe("DocsIndex", () => {
     );
 
     await waitFor(() => expect(screen.getByRole("alert")).toBeInTheDocument());
-    expect(screen.getByRole("link", { name: /Daily Practice/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Mastery and Scoring/i })).toBeInTheDocument();
   });
 
   describe("French localization (028-french-localization)", () => {
@@ -119,8 +119,8 @@ describe("DocsIndex", () => {
         </MemoryRouter>,
       );
 
-      const link = screen.getByRole("link", { name: /Daily Practice/i });
-      expect(link).toHaveAttribute("href", "/fr/docs/005-daily-practice");
+      const link = screen.getByRole("link", { name: /Mastery and Scoring/i });
+      expect(link).toHaveAttribute("href", "/fr/docs/mastery-and-scoring");
     });
   });
 });

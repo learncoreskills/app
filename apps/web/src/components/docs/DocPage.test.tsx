@@ -60,8 +60,8 @@ describe("DocPage", () => {
   });
 
   it("renders a known spec document's content (still build-time inlined, no fetch needed)", () => {
-    renderAt("003-mastery-engine");
-    expect(screen.getByRole("heading", { name: /Mastery Engine/i })).toBeInTheDocument();
+    renderAt("mastery-and-scoring");
+    expect(screen.getByRole("heading", { name: /Mastery and Scoring/i })).toBeInTheDocument();
   });
 
   it("renders a known product/architecture document's content once both the index and content fetches resolve (029-independent-deployment US4)", async () => {

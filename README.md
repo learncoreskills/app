@@ -25,8 +25,8 @@ npm run lint
 
 ## This repo's independent publish step (029-independent-deployment)
 
-Per [research.md Decision 5](../specs/specs/029-independent-deployment/research.md) and
-[FR-015](../specs/specs/029-independent-deployment/spec.md), this repo builds and deploys **only
+Per research.md Decision 5 of spec 029-independent-deployment (git history; now [seo-and-deployment](../specs/specs/domain/seo-and-deployment/spec.md)) and
+FR-015 of that spec, this repo builds and deploys **only
 framework code** — `apps/web`'s navigation, practice-session engine, mastery tracking,
 profiles/preferences, and parent-area chrome, with zero subject/blog/docs content compiled in.
 Publishing a change here never requires publishing the mathematics subject
@@ -54,6 +54,6 @@ this repo's own build. See each sibling repo's own README for its independent pu
 [`specs`](../specs/README.md#this-repos-independent-publish-step-docs).
 
 The sibling `specs` repo is still checked out in this repo's CI (see the `quality`/`deploy` jobs'
-own inline comments) — but only for `loadSpecs.ts`'s spec-status feature tracker (`specs/specs/*/
+own inline comments) — but only for `loadSpecs.ts`'s spec-status feature tracker (`specs/specs/{domain,feature}/*/
 spec.md`, `tasks.md`), a separate, still-build-time-inlined pipeline out of this feature's scope.
 Product/architecture docs (`specs/docs/**`) are on the same runtime-fetch path as blog/subjects.
