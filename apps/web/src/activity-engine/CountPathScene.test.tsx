@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { QuestionPresentation } from "../domain/session/exerciseRegistry.js";
@@ -7,6 +8,7 @@ import { ActivityStage } from "./ActivityStage.js";
 import { COUNT_PATH_HOP_MS, sceneFeedbackHoldMs } from "./sceneTiming.js";
 import type { SceneOutcome } from "./sceneTypes.js";
 import { findFlaw } from "./scenes/CountPathScene.js";
+import { strings } from "../i18n/strings.js";
 
 const presentation: QuestionPresentation = {
   kind: "choice",
@@ -211,5 +213,82 @@ describe("count-path scene, touch once pads", () => {
     const lanes = container.querySelectorAll("button");
     expect(lanes[1]!.querySelectorAll(".cp-pad--lit")).toHaveLength(3);
     expect(lanes[0]!.querySelectorAll(".cp-pad--lit")).toHaveLength(0);
+  });
+});
+
+describe("count-path scene, mistake captions (050)", () => {
+  const kinds: [string, (number | null)[], number[] | undefined, string][] = [
+    ["skip", [1, 2, 4], undefined, "countPath.flaw.skip"],
+    ["repeat", [1, 2, 2], undefined, "countPath.flaw.repeat"],
+    ["swap", [1, 3, 2], undefined, "countPath.flaw.swap"],
+    ["untouched", [1, null, 3], undefined, "countPath.flaw.untouched"],
+    ["extra", [1, 2, 3], [2], "countPath.flaw.extra"],
+  ];
+
+  function renderCaption(
+    lang: "en" | "fr",
+    numbers: (number | null)[],
+    noObject: number[] | undefined,
+    pick: boolean,
+  ) {
+    const p: QuestionPresentation = {
+      kind: "choice",
+      prompt: "Touch each once.",
+      options: [
+        { id: "a", label: "wrong" },
+        { id: "b", label: "right" },
+      ],
+      scene: {
+        type: "count-path",
+        emoji: "🍎",
+        paths: [
+          { optionId: "a", numbers, ...(noObject && { noObject }) },
+          { optionId: "b", numbers: [1, 2, 3] },
+        ],
+      },
+    };
+    const ui = (outcome: SceneOutcome) => (
+      <MemoryRouter initialEntries={[`/${lang}/x`]}>
+        <ActivityStage
+          questionId="c1"
+          presentation={p}
+          outcome={outcome}
+          correctAnswer="b"
+          onAnswer={vi.fn()}
+        >
+          <span />
+        </ActivityStage>
+      </MemoryRouter>
+    );
+    const view = render(ui("pending"));
+    if (pick) {
+      fireEvent.click(view.container.querySelectorAll("button")[0]!);
+      view.rerender(ui("wrong"));
+    } else {
+      fireEvent.click(view.container.querySelectorAll("button")[1]!);
+      view.rerender(ui("correct"));
+    }
+    return view;
+  }
+
+  it.each(kinds)(
+    "shows the %s caption in English and French after a wrong pick",
+    (_k, numbers, noObject, key) => {
+      for (const lang of ["en", "fr"] as const) {
+        const { unmount } = renderCaption(lang, numbers, noObject, true);
+        expect(document.querySelector(".cp-caption")).toHaveTextContent(
+          (strings[lang] as Record<string, string>)[key]!,
+        );
+        unmount();
+      }
+      expect((strings.fr as Record<string, string>)[key]).not.toBe(
+        (strings.en as Record<string, string>)[key],
+      );
+    },
+  );
+
+  it("shows no caption on a correct answer", () => {
+    renderCaption("en", [1, 2, 4], undefined, false);
+    expect(document.querySelector(".cp-caption")).toBeNull();
   });
 });

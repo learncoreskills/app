@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 
 import type { CountPathScene as CountPathSceneData } from "@learncoreskills/plugin-engine";
 
@@ -29,6 +29,15 @@ export function findFlaw(
   }
   return null;
 }
+
+/** The kind, no-blame caption shown under the lane the child picked, per mistake kind (050). */
+const FLAW_CAPTION = {
+  skip: "countPath.flaw.skip",
+  repeat: "countPath.flaw.repeat",
+  swap: "countPath.flaw.swap",
+  missed: "countPath.flaw.untouched",
+  air: "countPath.flaw.extra",
+} as const satisfies Record<FlawKind, string>;
 
 const STUMBLE_STEPS = Math.ceil(COUNT_PATH_STUMBLE_MS / COUNT_PATH_HOP_MS);
 /** Numerals get a dot pattern underneath while paths are short enough for pads to stay big. */
@@ -64,7 +73,10 @@ function CountPathLanes({
     scene.paths.find((p) => p.optionId === correctAnswer) ??
     scene.paths.find((p) => findFlaw(p.numbers, p.noObject) === null);
   const pickedPath = scene.paths.find((p) => p.optionId === picked);
-  const pickedFlaw = pickedPath && pickedPath !== rightPath ? findFlaw(pickedPath.numbers, pickedPath.noObject) : null;
+  const pickedFlaw =
+    pickedPath && pickedPath !== rightPath
+      ? findFlaw(pickedPath.numbers, pickedPath.noObject)
+      : null;
 
   // Timeline, in hops: the picked wrong lane up to its flaw, a stumble pause, then the right lane.
   const wrongHops = pickedFlaw ? pickedFlaw.index + 1 : 0;
@@ -121,62 +133,70 @@ function CountPathLanes({
           .join(" ");
         const at = (column: number) => `${(((column + 0.5) / columns) * 100).toFixed(2)}%`;
 
+        const caption = answered && isPicked && pickedFlaw ? FLAW_CAPTION[pickedFlaw.kind] : null;
+
         return (
-          <button
-            key={path.optionId}
-            type="button"
-            className={className}
-            disabled={locked}
-            aria-label={path.numbers.map((n) => n ?? t("countPath.skippedObject")).join(", ")}
-            onClick={() => pick(path.optionId)}
-          >
-            <span className="cp-track" style={{ "--cp-columns": columns } as CSSProperties}>
-              <span className="cp-bank" aria-hidden="true" />
-              {path.numbers.map((n, k) => {
-                const flaw = stumbling && pickedFlaw?.index === k;
-                return (
+          <Fragment key={path.optionId}>
+            <button
+              type="button"
+              className={className}
+              disabled={locked}
+              aria-label={path.numbers.map((n) => n ?? t("countPath.skippedObject")).join(", ")}
+              onClick={() => pick(path.optionId)}
+            >
+              <span className="cp-track" style={{ "--cp-columns": columns } as CSSProperties}>
+                <span className="cp-bank" aria-hidden="true" />
+                {path.numbers.map((n, k) => {
+                  const flaw = stumbling && pickedFlaw?.index === k;
+                  return (
+                    <span
+                      key={k}
+                      className={`cp-pad${n === null ? " cp-pad--unlit" : ""}${path.noObject?.includes(k) ? " cp-pad--empty" : ""}${k < lit && n !== null ? " cp-pad--lit" : ""}${flaw ? ` cp-pad--flaw cp-pad--${pickedFlaw.kind}` : ""}`}
+                      aria-hidden="true"
+                    >
+                      {scene.emoji !== undefined && !path.noObject?.includes(k) && (
+                        <span className="cp-obj">{scene.emoji}</span>
+                      )}
+                      {n !== null && <span className="cp-num">{n}</span>}
+                      {showDots && n !== null && scene.emoji === undefined && (
+                        <span className="cp-dots">
+                          {Array.from({ length: n }, (_, d) => (
+                            <span key={d} className="cp-dot" />
+                          ))}
+                        </span>
+                      )}
+                    </span>
+                  );
+                })}
+                {stumbling && pickedFlaw?.kind === "skip" && (
                   <span
-                    key={k}
-                    className={`cp-pad${n === null ? " cp-pad--unlit" : ""}${path.noObject?.includes(k) ? " cp-pad--empty" : ""}${k < lit && n !== null ? " cp-pad--lit" : ""}${flaw ? ` cp-pad--flaw cp-pad--${pickedFlaw.kind}` : ""}`}
+                    className="cp-ghost"
                     aria-hidden="true"
+                    style={{ left: `${(((pickedFlaw.index + 1) / columns) * 100).toFixed(2)}%` }}
                   >
-                    {scene.emoji !== undefined && !path.noObject?.includes(k) && (
-                      <span className="cp-obj">{scene.emoji}</span>
-                    )}
-                    {n !== null && <span className="cp-num">{n}</span>}
-                    {showDots && n !== null && scene.emoji === undefined && (
-                      <span className="cp-dots">
-                        {Array.from({ length: n }, (_, d) => (
-                          <span key={d} className="cp-dot" />
-                        ))}
-                      </span>
-                    )}
+                    {pickedFlaw.index + 1}
                   </span>
-                );
-              })}
-              {stumbling && pickedFlaw?.kind === "skip" && (
+                )}
                 <span
-                  className="cp-ghost"
+                  className={`cp-frog cp-frog--${frog % 2 === 0 ? "a" : "b"}${stumbling ? " cp-frog--stumble" : ""}`}
                   aria-hidden="true"
-                  style={{ left: `${(((pickedFlaw.index + 1) / columns) * 100).toFixed(2)}%` }}
+                  style={{ left: at(frog + 1) }}
                 >
-                  {pickedFlaw.index + 1}
+                  🐸
                 </span>
-              )}
-              <span
-                className={`cp-frog cp-frog--${frog % 2 === 0 ? "a" : "b"}${stumbling ? " cp-frog--stumble" : ""}`}
-                aria-hidden="true"
-                style={{ left: at(frog + 1) }}
-              >
-                🐸
+                {stumbling && (
+                  <span className="cp-splash" aria-hidden="true" style={{ left: at(frog + 1) }}>
+                    💦
+                  </span>
+                )}
               </span>
-              {stumbling && (
-                <span className="cp-splash" aria-hidden="true" style={{ left: at(frog + 1) }}>
-                  💦
-                </span>
-              )}
-            </span>
-          </button>
+            </button>
+            {caption && (
+              <p role="status" className="cp-caption">
+                {t(caption)}
+              </p>
+            )}
+          </Fragment>
         );
       })}
     </div>
@@ -215,7 +235,11 @@ function CountPathTap({ scene, outcome, onReady }: SceneRendererProps<CountPathS
 
   const down = tap.direction === "down";
   return (
-    <div className={`scene-count-path cp-tap${down ? " cp-tap--down" : ""}`} data-tapped={tapped} data-required={required}>
+    <div
+      className={`scene-count-path cp-tap${down ? " cp-tap--down" : ""}`}
+      data-tapped={tapped}
+      data-required={required}
+    >
       <div className="cp-tap-track">
         {numbers.map((n, index) => {
           const lit = index < firstTappable + tapped;
@@ -244,7 +268,11 @@ function CountPathTap({ scene, outcome, onReady }: SceneRendererProps<CountPathS
             </button>
           );
         })}
-        <span className="cp-stone cp-pad cp-stone--ask" role="img" aria-label={t("scene.tap.askStone")}>
+        <span
+          className="cp-stone cp-pad cp-stone--ask"
+          role="img"
+          aria-label={t("scene.tap.askStone")}
+        >
           <span className="cp-num" aria-hidden="true">
             ?
           </span>

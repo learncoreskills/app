@@ -90,6 +90,11 @@ export type ParamKey = keyof ParamsByKey;
 export type PlainStringKey =
   | "nav.home"
   | "countPath.skippedObject"
+  | "countPath.flaw.skip"
+  | "countPath.flaw.repeat"
+  | "countPath.flaw.swap"
+  | "countPath.flaw.untouched"
+  | "countPath.flaw.extra"
   // 051 scene-kit / art / shared scene namespace (scene.*, art.*)
   | "scene.button.done"
   | "scene.button.reset"
@@ -1485,6 +1490,11 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
   en: {
     "nav.home": "Home",
     "countPath.skippedObject": "skipped object",
+    "countPath.flaw.skip": "A number got jumped over.",
+    "countPath.flaw.repeat": "That one was counted twice.",
+    "countPath.flaw.swap": "These numbers are out of order.",
+    "countPath.flaw.untouched": "This one was never touched.",
+    "countPath.flaw.extra": "That number has no object.",
     "scene.button.done": "Done",
     "scene.button.reset": "Start over",
     "scene.button.same": "Same",
@@ -2976,6 +2986,11 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
   fr: {
     "nav.home": "Accueil",
     "countPath.skippedObject": "objet oublié",
+    "countPath.flaw.skip": "Un nombre a été sauté.",
+    "countPath.flaw.repeat": "Celui-ci a été compté deux fois.",
+    "countPath.flaw.swap": "Ces nombres sont dans le désordre.",
+    "countPath.flaw.untouched": "Celui-ci n'a jamais été touché.",
+    "countPath.flaw.extra": "Ce nombre n'a pas d'objet.",
     "scene.button.done": "Terminé",
     "scene.button.reset": "Recommencer",
     "scene.button.same": "Pareil",
