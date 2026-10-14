@@ -134,4 +134,51 @@ describe("AdSlot", () => {
     });
     expect(container.querySelector(".ad-card")).toBeNull();
   });
+
+  it("home with enough words renders one list-mode age-tagged slot (061 US3)", () => {
+    const { container } = renderSlot({ kind: "home" });
+    const ins = container.querySelectorAll("ins");
+    expect(ins).toHaveLength(1);
+    expect(container.querySelector("aside")).toHaveAttribute("data-ad-mode", "list");
+    expect(ins[0]).toHaveAttribute("data-tag-for-age-treatment", "1");
+  });
+
+  it("home renders nothing below 300 words or when disabled, and loads no script (061 US3)", () => {
+    const short = renderSlot({ kind: "home", visibleText: SHORT_TEXT });
+    expect(short.container.querySelector(".ad-card")).toBeNull();
+    short.unmount();
+    const off = renderSlot({ kind: "home", config: OFF });
+    expect(off.container.querySelector(".ad-card")).toBeNull();
+    expect(adScripts()).toHaveLength(0);
+    expect(isAdLoaderInjected()).toBe(false);
+  });
+
+  it("an eligible home slot loads the consent message once; ads off does not (061 US4)", () => {
+    const off = renderSlot({ kind: "home", config: OFF });
+    expect(isConsentManagerLoaded()).toBe(false);
+    off.unmount();
+    renderSlot({ kind: "home" });
+    expect(isConsentManagerLoaded()).toBe(true);
+    expect(document.querySelectorAll('script[src*="fundingchoicesmessages"]')).toHaveLength(1);
+  });
+
+  it("labels the home slot as an advertisement for assistive tech, in en and fr (061 US2)", () => {
+    const en = renderSlot({ kind: "home" });
+    expect(screen.getByLabelText("Advertisement").tagName).toBe("ASIDE");
+    en.unmount();
+    renderSlot({ kind: "home" }, "fr");
+    expect(screen.getByLabelText("Publicité").tagName).toBe("ASIDE");
+  });
+
+  it("a blocked or disabled home slot leaves no empty ad container (061 US2)", () => {
+    const off = renderSlot({ kind: "home", config: OFF });
+    expect(off.container.querySelector(".ad-card")).toBeNull();
+    off.unmount();
+    const { container } = renderSlot({ kind: "home" });
+    act(() => {
+      adScripts()[0]?.dispatchEvent(new Event("error"));
+    });
+    expect(container.querySelector(".ad-card")).toBeNull();
+    expect(container.querySelector("aside")).toBeNull();
+  });
 });

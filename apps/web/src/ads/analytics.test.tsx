@@ -87,6 +87,12 @@ describe("useAnalytics", () => {
     expect(gtmScripts()).toHaveLength(0);
   });
 
+  it("loads no GTM on the child home (061 FR-016)", () => {
+    // The home carries an ad (and so the consent message) but not analytics once a child is active.
+    expect(isAnalyticsRoute("/en/", new Set(), true)).toBe(false);
+    expect(isAnalyticsRoute("/en/mathematics/g1", new Set(), true)).toBe(false);
+  });
+
   it("loads GTM and the consent message on the landing home, but not once a child is active", () => {
     expect(isAnalyticsRoute("/en/", new Set(), true)).toBe(false);
     mount("/en/");

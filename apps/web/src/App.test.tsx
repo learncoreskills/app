@@ -27,6 +27,11 @@ async function openTopic(user: ReturnType<typeof userEvent.setup>, name: string)
   );
 }
 
+/** True when `b` comes after `a` in document order. */
+function follows(a: Element | null, b: Element | null): boolean {
+  return Boolean(a && b && a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+}
+
 describe("App", () => {
   it("prompts for a first child profile when none exist, with no payment prompt", async () => {
     render(<App />);
@@ -69,6 +74,32 @@ describe("App", () => {
     expect(
       screen.queryByText("Free practice for every core skill before middle school"),
     ).not.toBeInTheDocument();
+  });
+
+  it("puts the picker first, then intro and marketing, then BuildInfo, with no kid (061 US2)", () => {
+    const { container } = render(<App />);
+    const picker = container.querySelector("#switch-kid");
+    const intro = container.querySelector(".home-intro-free-statement");
+    const marketing = container.querySelector(".list-intro");
+    const build = container.querySelector(".build-info");
+    expect(picker && intro && marketing && build).toBeTruthy();
+    expect(follows(picker, intro)).toBe(true);
+    expect(follows(picker, marketing)).toBe(true);
+    expect(follows(marketing, build)).toBe(true);
+  });
+
+  it("keeps subjects before marketing, and marketing before BuildInfo, with an active kid (061 US2)", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<App />);
+    await user.type(await screen.findByLabelText("Child's name"), "Alex");
+    await user.click(screen.getByRole("button", { name: "Add child" }));
+    const link = await screen.findByRole("link", { name: "Mathematics" });
+    const picker = container.querySelector("#switch-kid");
+    const marketing = container.querySelector(".list-intro");
+    const build = container.querySelector(".build-info");
+    expect(picker).toBeNull(); // the picker is only shown on request once a kid is active
+    expect(follows(link, marketing)).toBe(true);
+    expect(follows(marketing, build)).toBe(true);
   });
 
   it("shows a Documentation link even before any child profile exists (FR-011)", async () => {

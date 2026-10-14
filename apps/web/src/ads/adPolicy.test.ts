@@ -33,6 +33,12 @@ describe("adSlotMode matrix (route kind x text length x ads on/off)", () => {
     expect(KINDS.filter((k) => AD_POLICY[k] !== "none").sort()).toEqual(["article", "home", "syllabusList"]);
   });
 
+  it("allows a list-mode ad on home only with enough text and ads on", () => {
+    expect(adSlotMode("home", 300, ENABLED)).toBe("list");
+    expect(adSlotMode("home", 299, ENABLED)).toBe("none");
+    expect(adSlotMode("home", 500, DISABLED)).toBe("none");
+  });
+
   it("never allows an ad inside an activity, the parent area, docs, legal pages, news or error screens", () => {
     for (const kind of ["activity", "parent", "docs", "legal", "news", "notFound", "redirect", "loading"] as const) {
       expect(adSlotMode(kind, 5000, ENABLED)).toBe("none");

@@ -25,6 +25,10 @@ describe("loadIntro", () => {
     expect(readableWordCount(text)).toBeGreaterThanOrEqual(MIN_AD_CONTENT_WORDS);
   });
 
+  it.each(["en", "fr"] as const)("the home text loads in %s", (lang) => {
+    expect(loadIntro("home", lang).length).toBeGreaterThan(0);
+  });
+
   it("falls back to the generic text for a topic without its own", () => {
     expect(loadIntro("syllabus", "en", "geo")).toBe(loadIntro("syllabus", "en"));
   });

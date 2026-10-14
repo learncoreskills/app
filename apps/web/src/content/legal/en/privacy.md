@@ -23,7 +23,7 @@ Some content and measurement is provided by other companies. Each may set cookie
 - **Hosting.** The site is served as static files by GitHub Pages. GitHub receives ordinary web-server information (such as your IP address) when your browser requests a page.
 - **Fonts.** The site loads its typefaces from Google Fonts, so Google receives your IP address when a page loads.
 - **Analytics.** We use Google Tag Manager to measure how adult-facing pages are used: the home page (only before a child profile is selected), the parent area, the documentation, the articles and these information pages. It is never loaded once a child is selected, on the skill and activity lists or inside an activity. Before it loads, its storage is set to "denied" by default in the European Economic Area, the United Kingdom and Switzerland, and it only stores anything there after you agree.
-- **Advertising.** Some parent-facing pages show an ad provided by Google AdSense. Ads appear only below articles, on the home page before a child is selected, and on the lists of skills and activities that parents browse. They never appear inside an activity, during practice, in the parent progress report or on any screen a child uses to practise.
+- **Advertising.** Some parent-facing pages show an ad provided by Google AdSense. Ads appear only below articles, on the lists of skills and activities that parents browse, and on the home page (before a child is selected). On a first visit from the European Economic Area, the United Kingdom or Switzerland, a consent message is shown first. They never appear inside an activity, during practice, in the parent progress report or on any screen a child uses to practise.
 
 ## How advertising works here
 

@@ -69,4 +69,16 @@ describe("SiteFooter consent link (058 US4)", () => {
     renderAt("/fr/blog/x");
     expect(screen.getByRole("button", { name: "Choix de confidentialité" })).toBeInTheDocument();
   });
+
+  it("shows Privacy choices on a rendered home once the manager loads and reopens on click (061 US4)", async () => {
+    const show = vi.fn();
+    window.googlefc = { showRevocationMessage: show };
+    renderAt("/en/");
+    expect(screen.queryByRole("button", { name: "Privacy choices" })).not.toBeInTheDocument();
+    act(() => {
+      loadConsentManager({ ...siteConfig, adsEnabled: true });
+    });
+    await userEvent.click(screen.getByRole("button", { name: "Privacy choices" }));
+    expect(show).toHaveBeenCalledTimes(1);
+  });
 });

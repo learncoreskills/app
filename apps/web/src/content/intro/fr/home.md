@@ -17,3 +17,7 @@ Aucun compte à créer, aucune adresse courriel à fournir. La progression de ch
 ## Par où commencer
 
 Ajoutez votre enfant, choisissez un niveau confortable plutôt qu'ambitieux et laissez la première séance montrer où se trouvent les lacunes. Les mathématiques viennent en premier, du dénombrement et des décompositions de nombres aux fractions, à l'argent, aux mesures et à la lecture de l'heure. D'autres compétences de base, comme la santé, l'argent et apprendre à apprendre, s'ajoutent au programme au fur et à mesure de leur création, en français et en anglais.
+
+## En savoir plus
+
+Lisez la page [à propos du site](/fr/about) pour savoir qui le conçoit et pourquoi, consultez la [politique de confidentialité](/fr/privacy) pour connaître précisément ce qui est enregistré et ce qui ne l'est pas, ou ouvrez l'[espace parent](/fr/parent) pour suivre la progression de chaque enfant et gérer ses données.

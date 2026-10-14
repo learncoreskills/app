@@ -17,3 +17,7 @@ There is no account to create and no email address to give. Each child's progres
 ## Where to start
 
 Add your child, pick a grade that seems comfortable rather than ambitious, and let the first session show where the gaps are. Mathematics comes first, from counting and number bonds to fractions, money, measuring and telling the time. Other core skills such as health, money and learning how to learn are added to the syllabus as they are built, in English and in French.
+
+## Learn more
+
+Read [about this site](/en/about) to see who builds it and why, review the [privacy policy](/en/privacy) for exactly what is stored and what is not, or open the [parent area](/en/parent) to see each child's progress and manage their data.
