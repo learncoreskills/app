@@ -167,6 +167,9 @@ export interface SyllabusRow {
   activities: SyllabusRowActivity[];
   /** Planned (not yet playable) activities of a detailed-syllabus skill; absent on other rows. */
   plannedActivities?: SyllabusPlannedActivity[];
+  /** 057 FR-011: a detailed-syllabus skill with no built activity ("no activities yet"). It never blocks
+   *  anything, is never counted as failed, and is left out of the progress percentage's denominator. */
+  noActivitiesYet?: true;
   allowRandom: boolean;
 }
 

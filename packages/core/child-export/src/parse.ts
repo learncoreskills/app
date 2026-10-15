@@ -1,10 +1,10 @@
 import type { AnsweredQuestionEntry, MonthlyScore } from "@learncoreskills/progress-store";
 
 import { migrations, OLDEST_SUPPORTED_SCHEMA_VERSION, type MigrationContext } from "./migrations.js";
-import { CURRENT_SCHEMA_VERSION, type ChildExportFileV4 } from "./types.js";
+import { CURRENT_SCHEMA_VERSION, type ChildExportFileV5 } from "./types.js";
 
 export interface ParsedChildExport {
-  profile: ChildExportFileV4["profile"];
+  profile: ChildExportFileV5["profile"];
   /** Up to 50 most recent per subject (contracts/progress-store.md) — the caller restores these
    *  into `progress-store` (e.g. via its insert functions), `parseChildExport` itself does no I/O. */
   recentAnswers: AnsweredQuestionEntry[];
@@ -37,7 +37,7 @@ function isValidBirthYear(value: unknown): boolean {
 
 function isValidShape(
   data: unknown,
-): data is Omit<ChildExportFileV4, "schemaVersion" | "exportedAt"> {
+): data is Omit<ChildExportFileV5, "schemaVersion" | "exportedAt"> {
   // Defensive: `data` here is always `migrated`, which is always a non-null object by the time
   // parseChildExport calls this (either `raw` itself, already checked, or this file's own
   // migrate() output, which always spreads into an object). Guards against a future migration
@@ -72,6 +72,7 @@ function isValidShape(
 export function parseChildExport(
   raw: unknown,
   resolveSubjectId: MigrationContext["resolveSubjectId"] = () => undefined,
+  resolveCompetencyIds: MigrationContext["resolveCompetencyIds"] = () => [],
 ): ParseResult {
   if (typeof raw !== "object" || raw === null) {
     return { ok: false, reason: "invalid-shape" };
@@ -104,7 +105,7 @@ export function parseChildExport(
       /* v8 ignore next 2 */
       return { ok: false, reason: "unsupported-older-version" };
     }
-    migrated = step.migrate(migrated, { resolveSubjectId });
+    migrated = step.migrate(migrated, { resolveSubjectId, resolveCompetencyIds });
     version += 1;
   }
 

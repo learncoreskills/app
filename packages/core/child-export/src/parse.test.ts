@@ -7,9 +7,9 @@ import v3Fixture from "../tests/fixtures/v3.json" with { type: "json" };
 import v4Fixture from "../tests/fixtures/v4.json" with { type: "json" };
 import { parseChildExport } from "./parse.js";
 import { serializeChildExport } from "./serialize.js";
-import { CURRENT_SCHEMA_VERSION, type ChildExportFileV4, type ChildExportProfile } from "./types.js";
+import { CURRENT_SCHEMA_VERSION, type ChildExportFileV5, type ChildExportProfile } from "./types.js";
 
-const validFile: ChildExportFileV4 = {
+const validFile: ChildExportFileV5 = {
   schemaVersion: CURRENT_SCHEMA_VERSION,
   exportedAt: 12345,
   profile: { id: "child-1", alias: "Alex", createdAt: 1000, currentGrade: 3 },
@@ -447,5 +447,59 @@ describe("serializeChildExport -> parseChildExport round-trip", () => {
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(result.data.recentAnswers.every((a) => a.activityKey === undefined)).toBe(true);
+  });
+});
+
+describe("4 -> 5 migration (057 alias map, ids resolved at read time)", () => {
+  const answer = (competencyId: string, questionId: string) => ({
+    id: `child-1:number-sense:${questionId}`,
+    childId: "child-1",
+    subjectId: "number-sense",
+    competencyId,
+    grade: 1,
+    questionId,
+    correctAnswer: 1,
+    submittedAnswer: 1,
+    correct: true,
+    timestamp: 3000,
+  });
+  const v4File = {
+    ...validFile,
+    schemaVersion: 4,
+    recentAnswers: [
+      answer("math.addition.mental", "old"),
+      answer("math.skill.g1-op-1", "new"),
+      answer("math.unmapped.legacy-id", "unmapped"),
+    ],
+  };
+
+  it("keeps old, new and unmapped competency ids exactly as exported (never rewritten or dropped)", () => {
+    const result = parseChildExport(v4File);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.data.recentAnswers.map((a) => a.competencyId)).toEqual([
+      "math.addition.mental",
+      "math.skill.g1-op-1",
+      "math.unmapped.legacy-id",
+    ]);
+    expect(result.data.recentAnswers).toEqual(v4File.recentAnswers);
+    expect(result.data.monthlyScores).toEqual(v4File.monthlyScores);
+  });
+
+  it("is idempotent: importing a v5 file equals importing the v4 file it came from", () => {
+    const first = parseChildExport(v4File);
+    const second = parseChildExport({ ...v4File, schemaVersion: 5 });
+    expect(second).toEqual(first);
+  });
+
+  it("accepts an injected resolveCompetencyIds without using it to change data", () => {
+    const resolve = (id: string) => (id === "math.addition.mental" ? ["math.skill.g1-op-1"] : []);
+    expect(parseChildExport(v4File, () => undefined, resolve)).toEqual(parseChildExport(v4File));
+  });
+
+  it("still imports every older-version fixture", () => {
+    for (const fixture of [v1Fixture, v2Fixture, v3Fixture, v4Fixture]) {
+      expect(parseChildExport(fixture, () => "number-sense").ok).toBe(true);
+    }
   });
 });

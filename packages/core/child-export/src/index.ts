@@ -3,6 +3,7 @@ export type {
   ChildExportFileV2,
   ChildExportFileV3,
   ChildExportFileV4,
+  ChildExportFileV5,
   ChildExportProfile,
 } from "./types.js";
 export { CURRENT_SCHEMA_VERSION } from "./types.js";

@@ -3,6 +3,7 @@ import { listChildProfiles, upsertChildProfile } from "@learncoreskills/profiles
 import { deleteChildProgress, restoreProgress } from "@learncoreskills/progress-store";
 
 import { clear, hydrateProgress } from "../storage/progressCache.js";
+import { loadedAliasMap, resolveCompetencyIds } from "../domain/curriculum/aliasMap.js";
 import { fetchSubjectsIndex } from "../domain/session/subjectsIndex.js";
 
 type ParseFailureReason = Extract<ParseResult, { ok: false }>["reason"];
@@ -74,7 +75,7 @@ export async function importChild(file: File): Promise<ImportResult> {
   }
 
   const resolveSubjectId = await resolveSubjectIdFromIndex();
-  const result = parseChildExport(raw, resolveSubjectId);
+  const result = parseChildExport(raw, resolveSubjectId, (id) => resolveCompetencyIds(loadedAliasMap(), id));
   if (!result.ok) {
     return { status: "error", reason: result.reason };
   }

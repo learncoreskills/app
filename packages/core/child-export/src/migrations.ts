@@ -11,6 +11,12 @@ import type { AnsweredQuestionEntry, MonthlyScore } from "@learncoreskills/progr
  */
 export interface MigrationContext {
   resolveSubjectId: (competencyId: string) => string | undefined;
+  /**
+   * 057: maps an old competency id to the skill competency ids it credits (the progress alias map),
+   * injected by `apps/web` — this package never imports the subject package. Returns `[]` for an id
+   * with no mapping. Never used to rewrite or drop an id (old ids are resolved at read time).
+   */
+  resolveCompetencyIds: (competencyId: string) => readonly string[];
 }
 
 /** One version-bump step: fromVersion's shape -> fromVersion+1's shape. Pure (given its context). */
@@ -176,6 +182,18 @@ export const migrations: Migration[] = [
         recentAnswers: recentAnswers.map((entry) => ({ ...entry, childId })),
         monthlyScores: monthlyScores.map((score) => ({ ...score, childId })),
       };
+    },
+  },
+  {
+    // v4 -> v5 (057-detailed-syllabus-migration): skills replace per-activity competencies. Per the
+    // decision to resolve ids at read time, rows are kept exactly as exported: `competencyId` stays
+    // the old id (so the 50-answer retention and the monthly-score replay are untouched), and an id
+    // the alias map does not know is kept as-is, never dropped (unlike the 3 -> 4 step). Idempotent:
+    // running it again returns an equal value.
+    fromVersion: 4,
+    migrate(data) {
+      const v4 = data as { recentAnswers?: unknown } & Record<string, unknown>;
+      return { ...v4, recentAnswers: Array.isArray(v4.recentAnswers) ? [...v4.recentAnswers] : v4.recentAnswers };
     },
   },
 ];

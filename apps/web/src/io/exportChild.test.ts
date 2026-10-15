@@ -51,7 +51,7 @@ describe("exportChild", () => {
     expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:mock-url");
 
     const parsed = JSON.parse(await readBlobText(capturedBlob!));
-    expect(parsed.schemaVersion).toBe(4);
+    expect(parsed.schemaVersion).toBe(5);
     expect(parsed.profile).toEqual({
       id: child.id,
       alias: "Alex",

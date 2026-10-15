@@ -73,5 +73,14 @@ export interface ChildExportFileV4 {
   monthlyScores: MonthlyScore[];
 }
 
+/**
+ * Schema v5 (057-detailed-syllabus-migration): same shape as v4. The bump marks files written after
+ * skills replaced the per-activity competencies; `competencyId` values are deliberately NOT rewritten
+ * (old ids stay in the file and resolve to skills at read time through the alias map).
+ */
+export interface ChildExportFileV5 extends Omit<ChildExportFileV4, "schemaVersion"> {
+  schemaVersion: 5;
+}
+
 /** The current schema version this app's exporter always writes. */
-export const CURRENT_SCHEMA_VERSION = 4;
+export const CURRENT_SCHEMA_VERSION = 5;

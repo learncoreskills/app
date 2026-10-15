@@ -1,6 +1,6 @@
 import { getMonthlyScores, getRecentAnswers, getSubjectsWithHistory } from "@learncoreskills/progress-store";
 
-import { CURRENT_SCHEMA_VERSION, type ChildExportFileV4, type ChildExportProfile } from "./types.js";
+import { CURRENT_SCHEMA_VERSION, type ChildExportFileV5, type ChildExportProfile } from "./types.js";
 
 /**
  * Builds the current-version export file for one child, reading recent answer history and
@@ -18,7 +18,7 @@ import { CURRENT_SCHEMA_VERSION, type ChildExportFileV4, type ChildExportProfile
  * always carries the field even though the flexible `ChildExportProfile` carrier type leaves it
  * optional (types.ts).
  */
-export async function serializeChildExport(profile: ChildExportProfile): Promise<ChildExportFileV4> {
+export async function serializeChildExport(profile: ChildExportProfile): Promise<ChildExportFileV5> {
   const subjectIds = await getSubjectsWithHistory(profile.id);
 
   const recentAnswersBySubject = await Promise.all(

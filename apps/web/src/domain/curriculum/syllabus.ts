@@ -69,6 +69,7 @@ function buildDetailedSyllabusGrade(
       title: skill.title[lang],
       label: skill.description[lang],
       ...(skill.label !== undefined ? { skillLabel: skill.label } : {}),
+      ...(!tracked ? { noActivitiesYet: true as const } : {}),
       statusLabel: !tracked ? "Reference" : passed ? "Passed" : "Not yet",
       statusIcon: !tracked ? null : passed ? "✓" : "○",
       ...(score !== undefined ? { score } : {}),
