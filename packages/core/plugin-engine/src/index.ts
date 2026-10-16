@@ -23,6 +23,8 @@ export type {
   ShapeBoardScene,
   GridMovesScene,
   MeasureCompareScene,
+  ClockFaceScene,
+  NumberChartScene,
 } from "./types.js";
 export {
   EMPTY_SLOT,
@@ -49,5 +51,10 @@ export {
   type GridWalk,
   encodeMeasureCompare,
   encodeTapCount,
+  encodeClockTime,
+  clockTimeMatches,
+  encodeNumberChartCell,
+  numberChartPatchMatches,
+  numberChartPaintMatches,
   type GridMove,
 } from "./sceneAnswers.js";

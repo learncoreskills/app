@@ -255,6 +255,45 @@ export interface MeasureCompareScene extends SceneBase {
 }
 
 /**
+ * 072 scene (clock): an analogue clock face. `show` is display only (hands at `hour`:`minute`, the hour hand
+ * sitting between numbers once the minutes pass 0). `set` is an *answering* scene: the child moves the hand(s)
+ * named by `editable` (default both) and presses Done; a hand not in `editable` stays fixed at `hour`/`minute`
+ * and an editable hand starts at 12 / 0. Submits `H:MM` (see `encodeClockTime`).
+ */
+export interface ClockFaceScene extends SceneBase {
+  type: "clock-face";
+  /** 1-12. */
+  hour: number;
+  /** 0-59. */
+  minute: number;
+  mode: "show" | "set";
+  editable?: "hour" | "minute" | "both";
+  layoutSeed: number;
+}
+
+/**
+ * 072 *answering* scene (hundred-chart style grid of `from`..`to`, `columns` wide, default 10).
+ * patch: the `blanks` are empty cells; drag/tap the loose `tiles` into them; submits the placed numbers in
+ *   `blanks` order (see `encodeSlotOrder`, `_` = not filled).
+ * slide: a token starts on `start`; move it with the +/- `steps` buttons (default `[10]`) or tap a cell; the
+ *   answer is the number of the cell it ends on.
+ * paint: tap cells to paint / unpaint; the answer is the painted numbers (see `encodeIdSet`), right when equal to `solution`.
+ */
+export interface NumberChartScene extends SceneBase {
+  type: "number-chart";
+  from: number;
+  to: number;
+  columns?: number;
+  mode: "patch" | "slide" | "paint";
+  blanks?: number[];
+  tiles?: number[];
+  start?: number;
+  steps?: (1 | 10)[];
+  solution?: number[];
+  layoutSeed: number;
+}
+
+/**
  * A declarative visual scene a presentation MAY carry (049-activity-engine). Plain data only —
  * apps/web owns one animated renderer per `type` and falls back to the presentation's text form
  * for a type it doesn't know.
@@ -269,7 +308,9 @@ export type Scene =
   | SlotOrderScene
   | ShapeBoardScene
   | GridMovesScene
-  | MeasureCompareScene;
+  | MeasureCompareScene
+  | ClockFaceScene
+  | NumberChartScene;
 
 /** A plugin's on-screen rendering of a Question, plus the correct-answer value the engine needs
  *  for validation feedback display. Feeds apps/web's generic question-normalization step (026). */

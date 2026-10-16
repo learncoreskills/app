@@ -37,6 +37,8 @@ export interface SkillActivityLink {
   status: "built" | "planned";
   exerciseKey?: string;
   decision?: "KEEP" | "TWEAK" | "REDESIGN";
+  /** 057 T038: the activity's original app grade (`g1`…`g6`), metadata only — placement follows the skill's level. */
+  regrade?: string;
   idea?: Localized;
 }
 

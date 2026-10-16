@@ -55,6 +55,20 @@ export interface ParamsByKey {
   "scene.slot-order.slotFilled": { n: number; name: string; card: string };
   "scene.slot-order.placed": { card: string; n: number };
   "scene.slot-order.cleared": { n: number };
+  "scene.clock-face.time": { hour: number; minute: number };
+  "scene.clock-face.showing": { time: string };
+  "scene.clock-face.handAt": { hand: string; value: number };
+  "scene.clock-face.targetHour": { n: number };
+  "scene.clock-face.targetMinute": { n: number };
+  "scene.clock-face.set": { time: string };
+  "scene.number-chart.tileAria": { n: number };
+  "scene.number-chart.blankEmpty": { row: number; col: number };
+  "scene.number-chart.blankFilled": { row: number; col: number; n: number };
+  "scene.number-chart.tokenAria": { n: number };
+  "scene.number-chart.add": { n: number };
+  "scene.number-chart.subtract": { n: number };
+  "scene.number-chart.moved": { n: number };
+  "scene.number-chart.placed": { n: number };
   "scene.build-set.itemAria": { zone: string };
   "scene.build-set.zoneAria": { name: string; count: number };
   "scene.build-set.count": { n: number };
@@ -145,6 +159,12 @@ export type PlainStringKey =
   | "scene.measure-compare.second"
   | "scene.measure-compare.same"
   | "scene.measure-compare.pick"
+  | "scene.clock-face.label"
+  | "scene.clock-face.hourHand"
+  | "scene.clock-face.minuteHand"
+  | "scene.clock-face.wrong"
+  | "scene.number-chart.label"
+  | "scene.number-chart.wrong"
   | "scene.measure-compare.reveal.align"
   | "scene.measure-compare.reveal.pour"
   | "scene.measure-compare.reveal.tip"
@@ -1544,6 +1564,12 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.measure-compare.second": "Second",
     "scene.measure-compare.same": "They are the same",
     "scene.measure-compare.pick": "Choose one, then press Done.",
+    "scene.clock-face.label": "Clock",
+    "scene.clock-face.hourHand": "Hour hand",
+    "scene.clock-face.minuteHand": "Minute hand",
+    "scene.clock-face.wrong": "Not quite. Look at where each hand points.",
+    "scene.number-chart.label": "Number chart",
+    "scene.number-chart.wrong": "Not quite. Look at the numbers around it.",
     "scene.measure-compare.reveal.align": "Lined up at the start, so you can see the ends.",
     "scene.measure-compare.reveal.pour": "Poured to the same level.",
     "scene.measure-compare.reveal.tip": "The balance shows which side is heavier.",
@@ -2869,6 +2895,29 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.slot-order.slotFilled": ({ n, name, card }) => (name ? `Place ${n} (${name}): ${card}` : `Place ${n}: ${card}`),
     "scene.slot-order.placed": ({ card, n }) => `Placed ${card} in place ${n}`,
     "scene.slot-order.cleared": ({ n }) => `Took back place ${n}`,
+    "scene.clock-face.time": ({ hour, minute }) =>
+      minute === 0
+        ? `${hour} o'clock`
+        : minute === 30
+          ? `half past ${hour}`
+          : minute === 15
+            ? `quarter past ${hour}`
+            : minute === 45
+              ? `quarter to ${hour === 12 ? 1 : hour + 1}`
+              : `${hour}:${String(minute).padStart(2, "0")}`,
+    "scene.clock-face.showing": ({ time }) => `Clock showing ${time}`,
+    "scene.clock-face.handAt": ({ hand, value }) => `${hand}, at ${value}`,
+    "scene.clock-face.targetHour": ({ n }) => `Hour ${n}`,
+    "scene.clock-face.targetMinute": ({ n }) => (n === 1 ? "1 minute" : `${n} minutes`),
+    "scene.clock-face.set": ({ time }) => `Clock set to ${time}`,
+    "scene.number-chart.tileAria": ({ n }) => `Number ${n}`,
+    "scene.number-chart.blankEmpty": ({ row, col }) => `Empty square, row ${row}, column ${col}`,
+    "scene.number-chart.blankFilled": ({ row, col, n }) => `Square row ${row}, column ${col}: ${n}`,
+    "scene.number-chart.tokenAria": ({ n }) => `${n}, the token is here`,
+    "scene.number-chart.add": ({ n }) => `Add ${n}`,
+    "scene.number-chart.subtract": ({ n }) => `Take away ${n}`,
+    "scene.number-chart.moved": ({ n }) => `Token on ${n}`,
+    "scene.number-chart.placed": ({ n }) => `Placed ${n}`,
     "scene.pick.groupAria": ({ n }) => (n === 0 ? "empty" : n === 1 ? "1 object" : `${n} objects`),
     "scene.build-set.itemAria": ({ zone }) => `Item, in ${zone}`,
     "scene.build-set.zoneAria": ({ name, count }) => `${name}: ${count}`,
@@ -3040,6 +3089,12 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.measure-compare.second": "Le deuxième",
     "scene.measure-compare.same": "Ils sont pareils",
     "scene.measure-compare.pick": "Choisis-en un, puis appuie sur Terminé.",
+    "scene.clock-face.label": "Horloge",
+    "scene.clock-face.hourHand": "Petite aiguille",
+    "scene.clock-face.minuteHand": "Grande aiguille",
+    "scene.clock-face.wrong": "Pas tout à fait. Regarde où pointe chaque aiguille.",
+    "scene.number-chart.label": "Tableau de nombres",
+    "scene.number-chart.wrong": "Pas tout à fait. Regarde les nombres autour.",
     "scene.measure-compare.reveal.align": "Alignés au départ, on voit les bouts.",
     "scene.measure-compare.reveal.pour": "Versé au même niveau.",
     "scene.measure-compare.reveal.tip": "La balance montre quel côté est le plus lourd.",
@@ -4371,6 +4426,29 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.slot-order.slotFilled": ({ n, name, card }) => (name ? `Place ${n} (${name}) : ${card}` : `Place ${n} : ${card}`),
     "scene.slot-order.placed": ({ card, n }) => `${card} posé à la place ${n}`,
     "scene.slot-order.cleared": ({ n }) => `Place ${n} reprise`,
+    "scene.clock-face.time": ({ hour, minute }) =>
+      minute === 0
+        ? `${hour} ${hour === 1 ? "heure" : "heures"}`
+        : minute === 30
+          ? `${hour} ${hour === 1 ? "heure" : "heures"} et demie`
+          : minute === 15
+            ? `${hour} ${hour === 1 ? "heure" : "heures"} et quart`
+            : minute === 45
+              ? `${hour === 12 ? 1 : hour + 1} ${(hour === 12 ? 1 : hour + 1) === 1 ? "heure" : "heures"} moins le quart`
+              : `${hour} h ${String(minute).padStart(2, "0")}`,
+    "scene.clock-face.showing": ({ time }) => `Horloge : ${time}`,
+    "scene.clock-face.handAt": ({ hand, value }) => `${hand}, sur ${value}`,
+    "scene.clock-face.targetHour": ({ n }) => `Heure ${n}`,
+    "scene.clock-face.targetMinute": ({ n }) => (n === 1 ? "1 minute" : `${n} minutes`),
+    "scene.clock-face.set": ({ time }) => `Horloge réglée sur ${time}`,
+    "scene.number-chart.tileAria": ({ n }) => `Nombre ${n}`,
+    "scene.number-chart.blankEmpty": ({ row, col }) => `Case vide, ligne ${row}, colonne ${col}`,
+    "scene.number-chart.blankFilled": ({ row, col, n }) => `Case ligne ${row}, colonne ${col} : ${n}`,
+    "scene.number-chart.tokenAria": ({ n }) => `${n}, le jeton est ici`,
+    "scene.number-chart.add": ({ n }) => `Ajouter ${n}`,
+    "scene.number-chart.subtract": ({ n }) => `Enlever ${n}`,
+    "scene.number-chart.moved": ({ n }) => `Jeton sur ${n}`,
+    "scene.number-chart.placed": ({ n }) => `${n} posé`,
     "scene.pick.groupAria": ({ n }) => (n === 0 ? "vide" : n === 1 ? "1 objet" : `${n} objets`),
     "scene.build-set.itemAria": ({ zone }) => `Objet, dans ${zone}`,
     "scene.build-set.zoneAria": ({ name, count }) => `${name} : ${count}`,

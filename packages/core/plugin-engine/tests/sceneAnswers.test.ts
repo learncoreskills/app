@@ -2,6 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import {
   buildSetMatches,
+  clockTimeMatches,
+  encodeClockTime,
+  encodeNumberChartCell,
+  numberChartPaintMatches,
+  numberChartPatchMatches,
   decodeBuildSet,
   decodeGridMoves,
   gridCellId,
@@ -105,5 +110,38 @@ describe("scene answer encodings", () => {
     const copy = { ...grid, mode: "place" as const, model: { a1: "x", a2: "y" } };
     expect(gridMovesMatches("a1:x,a2:y", copy)).toBe(true);
     expect(gridMovesMatches("a1:y,a2:x", copy)).toBe(false);
+  });
+});
+
+describe("clock-face and number-chart answer encodings (072)", () => {
+  it("encodeClockTime writes H:MM with a padded minute", () => {
+    expect(encodeClockTime(3, 30)).toBe("3:30");
+    expect(encodeClockTime(12, 5)).toBe("12:05");
+    expect(encodeClockTime(9, 0)).toBe("9:00");
+  });
+
+  it("clockTimeMatches accepts only exactly that time", () => {
+    expect(clockTimeMatches("3:30", 3, 30)).toBe(true);
+    expect(clockTimeMatches("12:05", 12, 5)).toBe(true);
+    expect(clockTimeMatches("3:30", 3, 35)).toBe(false);
+    expect(clockTimeMatches("4:30", 3, 30)).toBe(false);
+    expect(clockTimeMatches("3:5", 3, 5)).toBe(false);
+    expect(clockTimeMatches("", 3, 30)).toBe(false);
+  });
+
+  it("number-chart slide answers with the cell number", () => {
+    expect(encodeNumberChartCell(44)).toBe("44");
+  });
+
+  it("number-chart patch matches the placed numbers in blanks order, '_' for an empty blank", () => {
+    expect(numberChartPatchMatches(encodeSlotOrder(["3", "7"]), [3, 7])).toBe(true);
+    expect(numberChartPatchMatches("7,3", [3, 7])).toBe(false);
+    expect(numberChartPatchMatches(encodeSlotOrder(["3", null]), [3, 7])).toBe(false);
+  });
+
+  it("number-chart paint matches the painted set regardless of tap order", () => {
+    expect(numberChartPaintMatches(encodeIdSet(["20", "10"]), [10, 20])).toBe(true);
+    expect(numberChartPaintMatches(encodeIdSet(["10"]), [10, 20])).toBe(false);
+    expect(numberChartPaintMatches(encodeIdSet(["10", "20", "30"]), [10, 20])).toBe(false);
   });
 });

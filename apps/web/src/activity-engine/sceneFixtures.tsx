@@ -138,6 +138,40 @@ export const NEW_SCENES: SceneFixture[] = [
       await user.click(done());
     },
   },
+  {
+    name: "clock-face",
+    label: "Show three o'clock",
+    answering: true,
+    scene: { type: "clock-face", hour: 12, minute: 0, mode: "set", layoutSeed: 1 },
+    wrongHint: "scene.clock-face.wrong",
+    answerWrong: async (user) => {
+      await user.click(screen.getByRole("button", { name: "Hour 3" }));
+      await user.click(done());
+    },
+  },
+  {
+    name: "number-chart",
+    label: "Fill the gaps in the chart",
+    answering: true,
+    scene: {
+      type: "number-chart",
+      from: 1,
+      to: 10,
+      columns: 5,
+      mode: "patch",
+      blanks: [3, 7],
+      tiles: [3, 7, 9],
+      layoutSeed: 4,
+    },
+    wrongHint: "scene.number-chart.wrong",
+    answerWrong: async (user) => {
+      await user.click(screen.getByRole("button", { name: "Number 9" }));
+      await user.click(screen.getByRole("button", { name: "Empty square, row 1, column 3" }));
+      // One gap left: the next number goes straight into it.
+      await user.click(screen.getByRole("button", { name: "Number 3" }));
+      await user.click(done());
+    },
+  },
 ];
 
 export const EXTENDED_SCENES: SceneFixture[] = [
@@ -180,6 +214,24 @@ export const EXTENDED_SCENES: SceneFixture[] = [
       question: "more",
       correctId: "a",
     },
+  },
+  {
+    name: "clock-face show",
+    label: "What time is it?",
+    answering: false,
+    scene: { type: "clock-face", hour: 3, minute: 30, mode: "show", layoutSeed: 1 },
+  },
+  {
+    name: "number-chart slide",
+    label: "Where does the token land?",
+    answering: true,
+    scene: { type: "number-chart", from: 1, to: 100, mode: "slide", start: 34, steps: [10], layoutSeed: 1 },
+  },
+  {
+    name: "number-chart paint",
+    label: "Paint the tens",
+    answering: true,
+    scene: { type: "number-chart", from: 1, to: 20, mode: "paint", solution: [10, 20], layoutSeed: 1 },
   },
 ];
 

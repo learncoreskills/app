@@ -48,7 +48,7 @@ afterEach(() => vi.useRealTimers());
 describe("cross-scene accessibility (5 new + 3 extended scenes)", () => {
   it("covers every new and extended scene", () => {
     const names = ALL_SCENES.map((f) => f.scene.type);
-    for (const type of ["build-set", "slot-order", "shape-board", "grid-moves", "measure-compare", "counters", "ten-frame", "count-path"]) {
+    for (const type of ["build-set", "slot-order", "shape-board", "grid-moves", "measure-compare", "counters", "ten-frame", "count-path", "clock-face", "number-chart"]) {
       expect(names).toContain(type);
     }
   });

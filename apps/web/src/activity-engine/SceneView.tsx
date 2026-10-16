@@ -11,6 +11,8 @@ import { SlotOrderScene } from "./scenes/SlotOrderScene.js";
 import { ShapeBoardScene } from "./scenes/ShapeBoardScene.js";
 import { GridMovesScene } from "./scenes/GridMovesScene.js";
 import { MeasureCompareScene } from "./scenes/MeasureCompareScene.js";
+import { ClockFaceScene } from "./scenes/ClockFaceScene.js";
+import { NumberChartScene } from "./scenes/NumberChartScene.js";
 import { PickGroupScene } from "./scenes/PickGroupScene.js";
 import { TenFrameScene } from "./scenes/TenFrameScene.js";
 
@@ -37,6 +39,8 @@ const sceneRenderers: SceneRegistry = {
   "shape-board": ShapeBoardScene,
   "grid-moves": GridMovesScene,
   "measure-compare": MeasureCompareScene,
+  "clock-face": ClockFaceScene,
+  "number-chart": NumberChartScene,
 };
 
 /** Scene types the child answers *inside* (tapping objects) — they replace the default answer
@@ -50,6 +54,9 @@ const answeringSceneTypes: Set<Scene["type"]> = new Set([
   "shape-board",
   "grid-moves",
   "measure-compare",
+  // 072: clock-face is answering only in `set` mode (see isAnsweringScene).
+  "clock-face",
+  "number-chart",
 ]);
 
 /** Registers (or replaces) the renderer for a scene type. Scene groups call this from their own module
@@ -79,6 +86,8 @@ export function isAnsweringScene(scene: Scene): boolean {
   // 051 F6: a count-path in tap mode is a display scene (the child taps stones, then answers below);
   // a ten-frame in tapFill mode is an answering scene (build the number, press Done).
   if (scene.type === "count-path" && scene.tap !== undefined) return false;
+  // 072: a clock-face in `show` mode is display only; `set` is answering.
+  if (scene.type === "clock-face") return scene.mode === "set" && answeringSceneTypes.has(scene.type);
   if (scene.type === "ten-frame") return scene.tapFill !== undefined;
   return answeringSceneTypes.has(scene.type);
 }

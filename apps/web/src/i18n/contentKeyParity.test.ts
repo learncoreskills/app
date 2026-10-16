@@ -16,6 +16,8 @@ const SCENE_TYPES = [
   "shape-board",
   "grid-moves",
   "measure-compare",
+  "clock-face",
+  "number-chart",
   "button",
   "flaw",
   "announce",

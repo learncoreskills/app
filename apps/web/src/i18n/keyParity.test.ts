@@ -16,7 +16,7 @@ describe("keyParityGaps", () => {
     for (const kind of ["tooFew", "tooMany", "offByOne", "order", "mirror", "spacing", "sameButDifferent"]) {
       expect(keysWithPrefix("scene.flaw.")).toContain(`scene.flaw.${kind}`);
     }
-    for (const type of ["build-set", "slot-order", "shape-board", "grid-moves", "measure-compare"]) {
+    for (const type of ["build-set", "slot-order", "shape-board", "grid-moves", "measure-compare", "clock-face", "number-chart"]) {
       expect(keysWithPrefix(`scene.${type}.`)).toContain(`scene.${type}.label`);
     }
   });

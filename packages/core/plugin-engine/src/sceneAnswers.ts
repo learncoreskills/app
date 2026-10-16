@@ -176,3 +176,28 @@ export function encodeMeasureCompare(optionId: string): string {
 export function encodeTapCount(count: number): string {
   return String(count);
 }
+
+/** `clock-face` set: the time as `H:MM` (`3:30`, `12:05`). */
+export function encodeClockTime(hour: number, minute: number): string {
+  return `${hour.toString()}:${minute.toString().padStart(2, "0")}`;
+}
+
+/** True when a `clock-face` answer is exactly the time `hour`:`minute`. */
+export function clockTimeMatches(answer: string, hour: number, minute: number): boolean {
+  return answer === encodeClockTime(hour, minute);
+}
+
+/** `number-chart` slide: the number of the cell the token ends on. */
+export function encodeNumberChartCell(n: number): string {
+  return String(n);
+}
+
+/** `number-chart` patch: the placed numbers in `blanks` order equal the blanks themselves (`_` = a blank left empty). */
+export function numberChartPatchMatches(answer: string, blanks: readonly number[]): boolean {
+  return answer === encodeSlotOrder(blanks.map(String));
+}
+
+/** `number-chart` paint: the painted numbers (an id set) equal `solution`. */
+export function numberChartPaintMatches(answer: string, solution: readonly number[]): boolean {
+  return answer === encodeIdSet(solution.map(String));
+}
