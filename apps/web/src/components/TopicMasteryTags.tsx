@@ -1,5 +1,6 @@
 import { computeGradeMastery, deriveTopicGrade } from "@learncoreskills/mastery-engine";
 
+import { isAliasedLegacyCompetency } from "../domain/curriculum/aliasMap.js";
 import { allCompetencies } from "../domain/curriculum/curriculum.js";
 import { useChildGrade } from "../hooks/useChildGrade.js";
 import { useMasterySignals } from "../hooks/useMasterySignals.js";
@@ -24,8 +25,8 @@ export function TopicMasteryTags({ childId }: TopicMasteryTagsProps) {
   const schoolGradeFloor = schoolGrade === "P" || schoolGrade === null ? 1 : schoolGrade;
   const { t, lang } = useTranslation();
 
-  const attemptedCompetencies = allCompetencies.filter((competency) =>
-    signals.some((s) => s.competencyId === competency.id),
+  const attemptedCompetencies = allCompetencies.filter(
+    (competency) => !isAliasedLegacyCompetency(competency.id) && signals.some((s) => s.competencyId === competency.id),
   );
 
   if (attemptedCompetencies.length === 0) return null;

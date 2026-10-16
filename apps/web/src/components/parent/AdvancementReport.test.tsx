@@ -227,31 +227,31 @@ describe("AdvancementReport", () => {
 
       const table = screen.getByRole("table", { name: "Skill mastery by grade" });
       expect(table).toBeInTheDocument();
-      expect(screen.getByRole("row", { name: /Mathematics.*Addition/ })).toBeInTheDocument();
+      expect(screen.getByRole("row", { name: /Mathematics.*Bonds to 10 by heart/ })).toBeInTheDocument();
       expect(screen.getByText("80%")).toBeInTheDocument();
     });
 
     it("shows an independent row per attempted skill and omits never-attempted skills", () => {
       const child = createChildProfile(window.localStorage, "Alex");
       recordSignalsFor(child.id, "math.addition.mental", 1, 20, 16);
-      recordSignalsFor(child.id, "math.subtraction.mental", 1, 20, 10);
+      recordSignalsFor(child.id, "math.skill.g1-op-4", 1, 20, 10);
 
       render(<AdvancementReport childId={child.id} />);
 
-      expect(screen.getByRole("row", { name: /Mathematics.*Addition/ })).toBeInTheDocument();
-      expect(screen.getByRole("row", { name: /Mathematics.*Subtraction/ })).toBeInTheDocument();
+      expect(screen.getByRole("row", { name: /Mathematics.*Bonds to 10 by heart/ })).toBeInTheDocument();
+      expect(screen.getByRole("row", { name: /Mathematics.*Three meanings of subtraction/ })).toBeInTheDocument();
       expect(screen.queryByRole("row", { name: /Multiplication/ })).not.toBeInTheDocument();
       expect(screen.queryByRole("row", { name: /Division/ })).not.toBeInTheDocument();
     });
 
     it("shows the table for a child who has only practiced a non-addition skill", () => {
       const child = createChildProfile(window.localStorage, "Alex");
-      recordSignalsFor(child.id, "math.subtraction.mental", 1, 20, 12);
+      recordSignalsFor(child.id, "math.skill.g1-op-4", 1, 20, 12);
 
       render(<AdvancementReport childId={child.id} />);
 
       expect(screen.queryByText(/Nothing practised yet/)).not.toBeInTheDocument();
-      expect(screen.getByRole("row", { name: /Mathematics.*Subtraction/ })).toBeInTheDocument();
+      expect(screen.getByRole("row", { name: /Mathematics.*Three meanings of subtraction/ })).toBeInTheDocument();
       // The addition-specific text stays scoped to addition (unchanged from before this feature)
       // and is correctly absent since addition itself was never attempted.
       expect(screen.queryByText(/Mental addition mastery/)).not.toBeInTheDocument();
@@ -283,7 +283,7 @@ describe("AdvancementReport", () => {
       render(<AdvancementReport childId={child.id} />);
 
       expect(
-        screen.getByRole("row", { name: /Mathematics.*Counting & Number Range/ }),
+        screen.getByRole("row", { name: /Mathematics.*Count on within 120 from any number/ }),
       ).toBeInTheDocument();
       expect(screen.getByText("70%")).toBeInTheDocument();
     });
@@ -295,7 +295,7 @@ describe("AdvancementReport", () => {
       render(<AdvancementReport childId={child.id} />);
 
       expect(
-        screen.getByRole("row", { name: /Mathematics.*Place Value Understanding/ }),
+        screen.getByRole("row", { name: /Mathematics.*Ten ones make one ten/ }),
       ).toBeInTheDocument();
       expect(screen.getByText("70%")).toBeInTheDocument();
     });
@@ -326,7 +326,7 @@ describe("AdvancementReport", () => {
 
       expect(screen.getByRole("heading", { name: "Mathematics" })).toBeInTheDocument();
       expect(
-        screen.getByRole("row", { name: /Mathematics.*Shape Recognition/ }),
+        screen.getByRole("row", { name: /Mathematics.*Name circle, triangle, square/ }),
       ).toBeInTheDocument();
       expect(screen.getByText("80%")).toBeInTheDocument();
     });
@@ -372,7 +372,7 @@ describe("AdvancementReport", () => {
       // tied to the loader being in the "ready" state rather than merely assumed.
       expect(getSubjectLoadState("math")).toBe("ready");
       expect(screen.getByRole("heading", { name: "Mathematics" })).toBeInTheDocument();
-      expect(screen.getByRole("row", { name: /Mathematics.*Addition/ })).toBeInTheDocument();
+      expect(screen.getByRole("row", { name: /Mathematics.*Bonds to 10 by heart/ })).toBeInTheDocument();
       expect(screen.getByText("80%")).toBeInTheDocument();
     });
   });

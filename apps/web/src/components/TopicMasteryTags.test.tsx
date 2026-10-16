@@ -42,35 +42,35 @@ describe("TopicMasteryTags", () => {
     const child = createChildProfile(window.localStorage, "Alex");
     // 70% stays below MASTERY_THRESHOLD (80%), so the topic's derived grade stays at G1 — a
     // mastered score would instead bump deriveTopicGrade to G2 (024-syllabus-competency-score).
-    recordSignals(child.id, "math.addition.mental", 1, 20, 14);
+    recordSignals(child.id, "math.skill.g1-op-1", 1, 20, 14);
 
     render(<TopicMasteryTags childId={child.id} />);
 
-    expect(screen.getByText("Addition")).toBeInTheDocument();
+    expect(screen.getByText("Bonds to 10 by heart")).toBeInTheDocument();
     expect(screen.getByText("G1")).toBeInTheDocument();
     expect(screen.getByText("70%")).toBeInTheDocument();
   });
 
   it("renders one independently-labeled tag per practiced topic when two topics are practiced (spec.md AS-2)", () => {
     const child = createChildProfile(window.localStorage, "Alex");
-    recordSignals(child.id, "math.addition.mental", 1, 20, 14);
-    recordSignals(child.id, "math.multiplication.mental", 1, 20, 6);
+    recordSignals(child.id, "math.skill.g1-op-1", 1, 20, 14);
+    recordSignals(child.id, "math.skill.g1-ns-1", 1, 20, 6);
 
     render(<TopicMasteryTags childId={child.id} />);
 
-    expect(screen.getByText("Addition")).toBeInTheDocument();
+    expect(screen.getByText("Bonds to 10 by heart")).toBeInTheDocument();
     expect(screen.getByText("70%")).toBeInTheDocument();
-    expect(screen.getByText("Multiplication")).toBeInTheDocument();
+    expect(screen.getByText("Count on within 120 from any number")).toBeInTheDocument();
     expect(screen.getByText("30%")).toBeInTheDocument();
   });
 
   it("shows a not-enough-attempts state instead of a bare percentage below the minimum attempt count", () => {
     const child = createChildProfile(window.localStorage, "Alex");
-    recordSignals(child.id, "math.addition.mental", 1, 3, 3);
+    recordSignals(child.id, "math.skill.g1-op-1", 1, 3, 3);
 
     render(<TopicMasteryTags childId={child.id} />);
 
-    expect(screen.getByText("Addition")).toBeInTheDocument();
+    expect(screen.getByText("Bonds to 10 by heart")).toBeInTheDocument();
     expect(screen.getByText("Not enough attempts yet")).toBeInTheDocument();
     expect(screen.queryByText("100%")).not.toBeInTheDocument();
   });
@@ -78,18 +78,18 @@ describe("TopicMasteryTags", () => {
   it("labels a multi-competency baseline exercise's tag with its own sub-skill label, not the whole exercise's label", () => {
     const child = createChildProfile(window.localStorage, "Alex");
     // baseline-counting-quantities covers 4 sub-competencies; only "subitizing" is attempted here.
-    recordSignals(child.id, "math.number-sense.baseline-subitizing", 1, 5, 5);
+    recordSignals(child.id, "math.skill.k-ns-1", 1, 5, 5);
 
     render(<TopicMasteryTags childId={child.id} />);
 
-    expect(screen.getByText("Subitizing to 5")).toBeInTheDocument();
+    expect(screen.getByText("Count to 30")).toBeInTheDocument();
     expect(screen.queryByText("Counting to 20")).not.toBeInTheDocument();
   });
 
   describe("French localization (028-french-localization)", () => {
     it('shows "Pas encore assez d\'essais" instead of a bare percentage below the minimum attempt count, in French', () => {
       const child = createChildProfile(window.localStorage, "Alex");
-      recordSignals(child.id, "math.addition.mental", 1, 3, 3);
+      recordSignals(child.id, "math.skill.g1-op-1", 1, 3, 3);
 
       render(
         <MemoryRouter initialEntries={["/fr/parent"]}>

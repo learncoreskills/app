@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 
+import { isAliasedLegacyCompetency } from "../../domain/curriculum/aliasMap.js";
 import { allCompetencies } from "../../domain/curriculum/curriculum.js";
 import { useChildGrade } from "../../hooks/useChildGrade.js";
 import { useMastery } from "../../hooks/useMastery.js";
@@ -44,6 +45,9 @@ export function AdvancementReport({ childId }: AdvancementReportProps) {
   // mathematics subject finishes loading, so the memos below must re-run on that transition —
   // otherwise a page opened before it loads keeps an empty area list and draws no web.
   const { module: mathModule } = useSubjectLoadState("math");
+  // Alias-credited legacy competencies (e.g. math.addition.mental) are listed by their skills in the
+  // skill table; the area and tree views still need them for their own per-area scores.
+  const displayCompetencies = allCompetencies.filter((c) => !isAliasedLegacyCompetency(c.id));
 
   // Shared with WholeChildRadar below (data-model.md: the whole-child map's mathematics axis
   // reuses this same computation rather than re-deriving it). A null grade yields zero values with
@@ -57,7 +61,7 @@ export function AdvancementReport({ childId }: AdvancementReportProps) {
   // scoped to that one competency) shows up whenever ANY competency has been attempted — a child
   // who has only practiced, say, subtraction still has real progress to show.
   const skillTableRows = useMemo(
-    () => deriveSkillTableRows(allCompetencies, allMastery ?? [], lang),
+    () => deriveSkillTableRows(displayCompetencies, allMastery ?? [], lang),
     [allMastery, lang, mathModule],
   );
   const reportTree = useMemo(

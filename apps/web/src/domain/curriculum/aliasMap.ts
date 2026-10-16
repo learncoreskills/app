@@ -16,6 +16,12 @@ export function loadedAliasMap(): AliasMap {
   return (getLoadedSubjectModule("math") as { aliasMap?: AliasMap } | undefined)?.aliasMap ?? EMPTY_MAP;
 }
 
+/** True when an old competency id is credited through the alias map: its practice is shown under the
+ *  skill competencies it maps to, so the legacy row is hidden to avoid counting the same answers twice. */
+export function isAliasedLegacyCompetency(competencyId: string): boolean {
+  return Object.prototype.hasOwnProperty.call(loadedAliasMap(), competencyId);
+}
+
 /** The skill competencies an old id credits, in map order; [] for a new (skill) id or an unknown id. */
 export function resolveCompetencyIds(map: AliasMap, competencyId: string): readonly string[] {
   return Object.prototype.hasOwnProperty.call(map, competencyId) ? (map[competencyId] ?? []) : [];
