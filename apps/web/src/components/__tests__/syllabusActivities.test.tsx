@@ -2,7 +2,7 @@ import { createChildProfile } from "@learncoreskills/profiles";
 import { syllabus } from "@learncoreskills/subject-math";
 import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 import { resetMathExercisesForTests } from "../../content/prerenderMathExercises.js";
 import { ProfilesProvider } from "../../hooks/useProfiles.js";
@@ -30,6 +30,21 @@ type Skill = (typeof syllabus.skills)[number];
 const built = (s: Skill) => s.activities.filter((a) => a.status === "built");
 const planned = (s: Skill) => s.activities.filter((a) => a.status === "planned");
 const path = (lang: string, s: Skill) => `/${lang}/mathematics/${s.level.toLowerCase()}/${s.topic.toLowerCase()}`;
+
+// The live syllabus has no planned activities any more (every idea was built), so these tests turn
+// one built activity into a planned one in memory. Two skills: one keeps a built activity beside the
+// planned one, the other is planned only. Ideas differ between en and fr, as the French test needs.
+beforeAll(() => {
+  type Act = Skill["activities"][number] & { idea?: { en: string; fr: string } };
+  const plan = (act: Act, label: string) => {
+    act.status = "planned";
+    act.idea = { en: `${label} idea`, fr: `idée ${label}` };
+  };
+  const withTwoBuilt = syllabus.skills.find((s) => built(s).length >= 2)!;
+  plan(built(withTwoBuilt)[0]! as Act, "planned-beside-built");
+  const plannedOnly = syllabus.skills.find((s) => s !== withTwoBuilt && built(s).length >= 1)!;
+  for (const act of built(plannedOnly)) plan(act as Act, "planned-only");
+});
 
 describe("skill activities, built and planned (057 T026-T029)", () => {
   it("shows a planned activity greyed and inert, with its idea, and a built one as a button", async () => {

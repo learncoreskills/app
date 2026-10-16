@@ -6,7 +6,7 @@ import { addSignal, clear } from "./progressCache.js";
 
 function makeSignal(overrides: Partial<MasterySignal> = {}): MasterySignal {
   return {
-    competencyId: "math.addition.mental",
+    competencyId: "test.per-child",
     grade: 1,
     correct: true,
     timeMs: 1000,
