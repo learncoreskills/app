@@ -730,6 +730,382 @@ export type PlainStringKey =
   | "partition-and-jump.onesOnly"
   | "partition-and-jump.tensAsOnes"
   | "partition-and-jump.wrongWay"
+  | "mystery-rule-sort.groupA"
+  | "mystery-rule-sort.groupB"
+  | "mystery-rule-sort.other"
+  | "mystery-rule-sort.common"
+  | "carroll-table-fill.redCircle"
+  | "carroll-table-fill.blueCircle"
+  | "carroll-table-fill.redSquare"
+  | "carroll-table-fill.blueSquare"
+  | "carroll-table-fill.none"
+  | "carroll-table-fill.animalFly"
+  | "carroll-table-fill.animalWalk"
+  | "carroll-table-fill.thingFly"
+  | "carroll-table-fill.thingGround"
+  | "carroll-table-fill.row"
+  | "venn-hoops-sort.both"
+  | "venn-hoops-sort.outside"
+  | "venn-hoops-sort.hoopA"
+  | "venn-hoops-sort.hoopB"
+  | "venn-hoops-sort.s1a"
+  | "venn-hoops-sort.s1b"
+  | "venn-hoops-sort.s2a"
+  | "venn-hoops-sort.s2b"
+  | "venn-hoops-sort.s3a"
+  | "venn-hoops-sort.s3b"
+  | "venn-hoops-sort.s4a"
+  | "venn-hoops-sort.s4b"
+  | "venn-hoops-sort.animals"
+  | "venn-hoops-sort.food"
+  | "venn-hoops-sort.vehicles"
+  | "venn-hoops-sort.hint"
+  | "pictogram-build.apples"
+  | "pictogram-build.bananas"
+  | "pictogram-build.pears"
+  | "pictogram-build.grapes"
+  | "pictogram-build.hint"
+  | "block-graph-stack.zonePile"
+  | "block-graph-stack.red"
+  | "block-graph-stack.blue"
+  | "block-graph-stack.green"
+  | "block-graph-stack.yellow"
+  | "block-graph-stack.same"
+  | "block-graph-stack.fewest"
+  | "more-or-fewer-detective.pair"
+  | "more-or-fewer-detective.leftover"
+  | "more-or-fewer-detective.fewer"
+  | "bag-of-colours-guess.most"
+  | "bag-of-colours-guess.close"
+  | "left-right-simon.left"
+  | "left-right-simon.right"
+  | "left-right-simon.leftHand"
+  | "left-right-simon.swap"
+  | "left-right-simon.order"
+  | "follow-my-steps.back"
+  | "follow-my-steps.short"
+  | "follow-my-steps.far"
+  | "turn-the-puppet.quarterRight"
+  | "turn-the-puppet.quarterLeft"
+  | "turn-the-puppet.half"
+  | "turn-the-puppet.quarter"
+  | "turn-the-puppet.direction"
+  | "g1-route-robot-grid.short"
+  | "g1-route-robot-grid.far"
+  | "g1-route-robot-grid.turn"
+  | "floor-robot-obstacle-course.rock"
+  | "floor-robot-obstacle-course.short"
+  | "floor-robot-obstacle-course.far"
+  | "classroom-plan-hunt.two"
+  | "classroom-plan-hunt.three"
+  | "classroom-plan-hunt.next"
+  | "classroom-plan-hunt.above"
+  | "classroom-plan-hunt.below"
+  | "shape-name-hunt.ovalDecoy"
+  | "shape-name-hunt.sides"
+  | "tilted-shape-sort.circle"
+  | "tilted-shape-sort.square"
+  | "tilted-shape-sort.triangle"
+  | "tilted-shape-sort.rect"
+  | "tilted-shape-sort.turn"
+  | "tilted-shape-sort.stretch"
+  | "what-makes-a-triangle.exactly"
+  | "what-makes-a-triangle.gap"
+  | "sides-and-corners-count.match"
+  | "mystery-solid-bag.sphere"
+  | "mystery-solid-bag.cube"
+  | "mystery-solid-bag.cuboid"
+  | "mystery-solid-bag.cylinder"
+  | "mystery-solid-bag.cone"
+  | "mystery-solid-bag.pyramid"
+  | "shape-scavenger-hunt.flat"
+  | "tangram-house.noFit"
+  | "dot-paper-twin.count"
+  | "dot-paper-twin.extra"
+  | "dot-paper-twin.missing"
+  | "dot-paper-twin.flipped"
+  | "curved-or-straight-sort.zoneStraight"
+  | "curved-or-straight-sort.zoneCurved"
+  | "curved-or-straight-sort.bends"
+  | "coin-snap.look"
+  | "coin-snap.shape"
+  | "coin-snap.same"
+  | "coin-value-sort.value"
+  | "coin-value-sort.shelf1"
+  | "coin-value-sort.shelf2"
+  | "coin-value-sort.shelf5"
+  | "coin-value-sort.shelf10"
+  | "coin-value-sort.shelf20"
+  | "coin-value-sort.shelf50"
+  | "coin-swap-shop.notEqual"
+  | "coin-swap-shop.count"
+  | "count-the-fives-purse.skip"
+  | "count-the-fives-purse.missed"
+  | "coin-row-race.gap"
+  | "coin-row-race.over"
+  | "coin-row-race.zonePile"
+  | "coin-row-race.zoneRow"
+  | "coin-row-race.coin"
+  | "purse-total-puzzle.big"
+  | "purse-total-puzzle.total"
+  | "purse-total-puzzle.spare"
+  | "purse-total-puzzle.slotTotal"
+  | "corner-shop-pay.short"
+  | "corner-shop-pay.over"
+  | "corner-shop-pay.slotCounter"
+  | "purse-or-price.zoneBuy"
+  | "purse-or-price.zoneNo"
+  | "purse-or-price.compare"
+  | "enough-or-short.zoneEnough"
+  | "enough-or-short.zoneShort"
+  | "enough-or-short.short"
+  | "enough-or-short.equal"
+  | "enough-or-short.more"
+  | "set-the-clock-hour.shortHand"
+  | "set-the-clock-hour.longHand"
+  | "set-the-clock-hour.swapped"
+  | "half-past-clock-set.halfway"
+  | "half-past-clock-set.six"
+  | "half-past-clock-set.swapped"
+  | "half-past-clock-set.nextHour"
+  | "hour-or-half-sort.zoneOclock"
+  | "hour-or-half-sort.zoneHalf"
+  | "hour-or-half-sort.minute"
+  | "clock-match-snap.noMatch"
+  | "digital-twin-writer.halfPast"
+  | "digital-twin-writer.onHour"
+  | "digital-twin-writer.hourHand"
+  | "digital-twin-writer.swapped"
+  | "race-the-sand-timer.stillGoing"
+  | "race-the-sand-timer.shorter"
+  | "race-the-sand-timer.order"
+  | "race-the-sand-timer.shortest"
+  | "race-the-sand-timer.longest"
+  | "seconds-minutes-hours-sort.zoneSeconds"
+  | "seconds-minutes-hours-sort.zoneMinutes"
+  | "seconds-minutes-hours-sort.zoneHours"
+  | "seconds-minutes-hours-sort.hint"
+  | "how-long-does-it-take.unitSeconds"
+  | "how-long-does-it-take.unitMinutes"
+  | "how-long-does-it-take.unitHours"
+  | "how-long-does-it-take.hint"
+  | "days-of-week-order.start"
+  | "days-of-week-order.after0"
+  | "days-of-week-order.after1"
+  | "days-of-week-order.after2"
+  | "days-of-week-order.after3"
+  | "days-of-week-order.after4"
+  | "days-of-week-order.after5"
+  | "days-of-week-order.after6"
+  | "yesterday-today-tomorrow.today"
+  | "yesterday-today-tomorrow.yesterday"
+  | "yesterday-today-tomorrow.tomorrow"
+  | "yesterday-today-tomorrow.wrap"
+  | "year-wheel-builder.month0"
+  | "year-wheel-builder.month1"
+  | "year-wheel-builder.month2"
+  | "year-wheel-builder.month3"
+  | "year-wheel-builder.month4"
+  | "year-wheel-builder.month5"
+  | "year-wheel-builder.month6"
+  | "year-wheel-builder.month7"
+  | "year-wheel-builder.month8"
+  | "year-wheel-builder.month9"
+  | "year-wheel-builder.month10"
+  | "year-wheel-builder.month11"
+  | "year-wheel-builder.winter"
+  | "year-wheel-builder.spring"
+  | "year-wheel-builder.summer"
+  | "year-wheel-builder.autumn"
+  | "year-wheel-builder.after0"
+  | "year-wheel-builder.after1"
+  | "year-wheel-builder.after2"
+  | "year-wheel-builder.after3"
+  | "year-wheel-builder.after4"
+  | "year-wheel-builder.after5"
+  | "year-wheel-builder.after6"
+  | "year-wheel-builder.after7"
+  | "year-wheel-builder.after8"
+  | "year-wheel-builder.after9"
+  | "year-wheel-builder.after10"
+  | "year-wheel-builder.after11"
+  | "year-wheel-builder.seasons"
+  | "g1-compare-order-length.shortest"
+  | "g1-compare-order-length.longest"
+  | "g1-compare-order-length.baseline"
+  | "g1-compare-order-length.swapped"
+  | "g1-compare-order-length.arrow"
+  | "string-stick-compare.carry"
+  | "string-stick-compare.start"
+  | "fit-through-the-door.sticksOut"
+  | "fit-through-the-door.gap"
+  | "lay-it-end-to-end.zoneTray"
+  | "lay-it-end-to-end.zonePile"
+  | "lay-it-end-to-end.gap"
+  | "lay-it-end-to-end.overlap"
+  | "lay-it-end-to-end.bigger"
+  | "g1-nonstandard-units.count"
+  | "g1-nonstandard-units.biggerUnit"
+  | "gaps-and-overlaps-error-hunt.look"
+  | "gaps-and-overlaps-error-hunt.fine"
+  | "gaps-and-overlaps-error-hunt.missed"
+  | "g1-mass-balance.down"
+  | "g1-mass-balance.order"
+  | "cubes-to-balance.zoneObject"
+  | "cubes-to-balance.zonePan"
+  | "cubes-to-balance.zonePile"
+  | "cubes-to-balance.tooFew"
+  | "cubes-to-balance.tooMany"
+  | "cubes-to-balance.difference"
+  | "how-many-cubes-weigh.count"
+  | "how-many-cubes-weigh.heavier"
+  | "g1-capacity-pouring.tall"
+  | "g1-capacity-pouring.pour"
+  | "g1-capacity-pouring.cups"
+  | "full-half-empty-fill.empty"
+  | "full-half-empty-fill.full"
+  | "full-half-empty-fill.half"
+  | "full-half-empty-fill.less"
+  | "full-half-empty-fill.more"
+  | "full-half-empty-fill.middle"
+  | "full-half-empty-fill.top"
+  | "balance-the-scale.zoneRight"
+  | "balance-the-scale.zoneLeft"
+  | "balance-the-scale.zonePile"
+  | "balance-the-scale.addMore"
+  | "balance-the-scale.tooMany"
+  | "balance-the-scale.untouched"
+  | "true-or-false-sentences.zoneTrue"
+  | "true-or-false-sentences.zoneFalse"
+  | "true-or-false-sentences.sides"
+  | "equation-sorter.zoneRight"
+  | "equation-sorter.zoneLeft"
+  | "equation-sorter.zonePile"
+  | "equation-sorter.more"
+  | "equation-sorter.fewer"
+  | "equation-sorter.same"
+  | "mystery-box-sums.zoneBox"
+  | "mystery-box-sums.zoneKnown"
+  | "mystery-box-sums.zoneKnownB"
+  | "mystery-box-sums.zonePile"
+  | "mystery-box-sums.tooFew"
+  | "mystery-box-sums.tooMany"
+  | "hidden-start-puzzles.zoneStart"
+  | "hidden-start-puzzles.zoneTaken"
+  | "hidden-start-puzzles.zoneLeft"
+  | "hidden-start-puzzles.zonePile"
+  | "hidden-start-puzzles.check"
+  | "hidden-start-puzzles.takeAway"
+  | "pattern-train-builder.repeat"
+  | "pattern-train-builder.swapped"
+  | "pattern-detective.jump"
+  | "pattern-detective.back"
+  | "rule-machine-peek.rule"
+  | "rule-machine-peek.sameRule"
+  | "growing-tile-staircase.zoneNext"
+  | "growing-tile-staircase.zonePile"
+  | "growing-tile-staircase.grow"
+  | "growing-tile-staircase.tooFew"
+  | "growing-tile-staircase.tooMany"
+  | "next-shape-builder.grow"
+  | "next-shape-builder.extra"
+  | "next-shape-builder.missing"
+  | "next-shape-builder.same"
+  | "shape-splitter.line.vertical"
+  | "shape-splitter.line.horizontal"
+  | "shape-splitter.line.diagonalUp"
+  | "shape-splitter.line.diagonalDown"
+  | "shape-splitter.line.offLeft"
+  | "shape-splitter.line.offTop"
+  | "shape-splitter.unequal"
+  | "shape-splitter.zoneEqual"
+  | "shape-splitter.zoneNot"
+  | "shape-splitter.look"
+  | "same-share-different-shape.zoneHalves"
+  | "same-share-different-shape.zoneQuarters"
+  | "same-share-different-shape.zoneThirds"
+  | "same-share-different-shape.count"
+  | "fraction-card-match.noMatch"
+  | "shade-three-quarters.zoneLeft"
+  | "shade-three-quarters.zoneShaded"
+  | "shade-three-quarters.tooFew"
+  | "shade-three-quarters.tooMany"
+  | "shade-three-quarters.left"
+  | "fraction-pizza-orders.zonePlate"
+  | "fraction-pizza-orders.zoneOne"
+  | "fraction-pizza-orders.zoneHalf"
+  | "fraction-pizza-orders.zoneThree"
+  | "fraction-pizza-orders.tooFew"
+  | "fraction-pizza-orders.tooMany"
+  | "fraction-pizza-orders.left"
+  | "two-quarters-make-a-half.zoneHalf"
+  | "two-quarters-make-a-half.zoneIn"
+  | "two-quarters-make-a-half.zoneOut"
+  | "two-quarters-make-a-half.tooFew"
+  | "two-quarters-make-a-half.tooMany"
+  | "two-quarters-make-a-half.onlyQuarters"
+  | "fold-and-compare.line.vertical"
+  | "fold-and-compare.line.horizontal"
+  | "fold-and-compare.line.diagonalUp"
+  | "fold-and-compare.line.diagonalDown"
+  | "fold-and-compare.line.offLeft"
+  | "fold-and-compare.line.offTop"
+  | "fold-and-compare.halfEdges"
+  | "fold-and-compare.quarterLines"
+  | "fold-and-compare.same"
+  | "fair-halves-sort.zoneA"
+  | "fair-halves-sort.zoneB"
+  | "fair-halves-sort.zoneNo"
+  | "fair-halves-sort.moveOne"
+  | "fair-halves-sort.odd"
+  | "fair-halves-sort.even"
+  | "fair-halves-sort.all"
+  | "quarter-the-cubes.zoneTray"
+  | "quarter-the-cubes.unequal"
+  | "quarter-the-cubes.all"
+  | "quarter-the-cubes.fraction"
+  | "quarter-the-cubes.third"
+  | "count-the-halves-hop.same"
+  | "count-the-halves-hop.quarters"
+  | "count-the-halves-hop.order"
+  | "odd-even-pairing-trains.zoneSeats"
+  | "odd-even-pairing-trains.zoneStanding"
+  | "odd-even-pairing-trains.lone"
+  | "odd-even-pairing-trains.none"
+  | "odd-even-pairing-trains.twoSeats"
+  | "odd-even-pairing-trains.finish"
+  | "pair-up-party.zoneFloor"
+  | "pair-up-party.zoneOut"
+  | "pair-up-party.zoneEven"
+  | "pair-up-party.zoneOdd"
+  | "pair-up-party.lone"
+  | "pair-up-party.none"
+  | "pair-up-party.twoEach"
+  | "pair-up-party.sort"
+  | "hundred-square-patterns.wrongSet"
+  | "hundred-square-patterns.extra"
+  | "hundred-square-patterns.missing"
+  | "last-digit-sorter.zoneEven"
+  | "last-digit-sorter.zoneOdd"
+  | "last-digit-sorter.lens"
+  | "last-digit-sorter.digit0"
+  | "last-digit-sorter.digit1"
+  | "last-digit-sorter.digit2"
+  | "last-digit-sorter.digit3"
+  | "last-digit-sorter.digit4"
+  | "last-digit-sorter.digit5"
+  | "last-digit-sorter.digit6"
+  | "last-digit-sorter.digit7"
+  | "last-digit-sorter.digit8"
+  | "last-digit-sorter.digit9"
+  | "double-it-split.zoneA"
+  | "double-it-split.zoneB"
+  | "double-it-split.zoneNo"
+  | "double-it-split.unequal"
+  | "double-it-split.oddNoHalves"
+  | "double-it-split.evenSplits"
+  | "double-it-split.all"
+  | "double-it-split.doubleEven"
   | "oneMoreLess.hint.same"
   | "oneMoreLess.hint.wrongWay"
   | "oneMoreLess.hint.tooFar"
@@ -2138,6 +2514,382 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "partition-and-jump.onesOnly": "You jumped only the ones. Jump the tens too.",
     "partition-and-jump.tensAsOnes": "A jump of tens is 10 each time.",
     "partition-and-jump.wrongWay": "Taking away: the number gets smaller.",
+    "mystery-rule-sort.groupA": "like the first example",
+    "mystery-rule-sort.groupB": "like the second example",
+    "mystery-rule-sort.other": "other",
+    "mystery-rule-sort.common": "What do the two examples have in common? Look for the same colour, shape or kind.",
+    "carroll-table-fill.redCircle": "red and round",
+    "carroll-table-fill.blueCircle": "blue and round",
+    "carroll-table-fill.redSquare": "red and square",
+    "carroll-table-fill.blueSquare": "blue and square",
+    "carroll-table-fill.none": "no cell fits",
+    "carroll-table-fill.animalFly": "animal that flies",
+    "carroll-table-fill.animalWalk": "animal that does not fly",
+    "carroll-table-fill.thingFly": "not an animal, flies",
+    "carroll-table-fill.thingGround": "not an animal, does not fly",
+    "carroll-table-fill.row": "Check the row and the column. Both words must be true for the item.",
+    "venn-hoops-sort.both": "in both hoops",
+    "venn-hoops-sort.outside": "in neither hoop",
+    "venn-hoops-sort.hoopA": "first hoop",
+    "venn-hoops-sort.hoopB": "second hoop",
+    "venn-hoops-sort.s1a": "has wings only",
+    "venn-hoops-sort.s1b": "is a pet only",
+    "venn-hoops-sort.s2a": "yellow only",
+    "venn-hoops-sort.s2b": "is a fruit only",
+    "venn-hoops-sort.s3a": "lives in water only",
+    "venn-hoops-sort.s3b": "can fly only",
+    "venn-hoops-sort.s4a": "round only",
+    "venn-hoops-sort.s4b": "red only",
+    "venn-hoops-sort.animals": "animals",
+    "venn-hoops-sort.food": "food",
+    "venn-hoops-sort.vehicles": "vehicles",
+    "venn-hoops-sort.hint": "Not here. Does it fit one hoop, both hoops, or neither?",
+    "pictogram-build.apples": "apples",
+    "pictogram-build.bananas": "bananas",
+    "pictogram-build.pears": "pears",
+    "pictogram-build.grapes": "grapes",
+    "pictogram-build.hint": "One picture for each one, in the column of its kind.",
+    "block-graph-stack.zonePile": "box of blocks",
+    "block-graph-stack.red": "red votes",
+    "block-graph-stack.blue": "blue votes",
+    "block-graph-stack.green": "green votes",
+    "block-graph-stack.yellow": "yellow votes",
+    "block-graph-stack.same": "Same number of blocks as votes. Count each column again.",
+    "block-graph-stack.fewest": "The fewest is the shortest column.",
+    "more-or-fewer-detective.pair": "Pair them off one for one. The extras are how many more.",
+    "more-or-fewer-detective.leftover": "Count the ones left over after pairing.",
+    "more-or-fewer-detective.fewer": "Fewer means the smaller group. Pair them to see how many fewer.",
+    "bag-of-colours-guess.most": "Most likely does not mean always. The colour with the most in the bag comes out most often.",
+    "bag-of-colours-guess.close": "Close! Count each colour in the bag and pick the biggest group.",
+    "left-right-simon.left": "left",
+    "left-right-simon.right": "right",
+    "left-right-simon.leftHand": "Your left hand is the one that makes an L with the thumb and finger.",
+    "left-right-simon.swap": "Check Simon's call again: this one is the other hand.",
+    "left-right-simon.order": "Simon's calls go in order. Listen to the first one, then the next.",
+    "follow-my-steps.back": "Back goes the other way. Count the steps backwards.",
+    "follow-my-steps.short": "Not far enough. Count the steps again.",
+    "follow-my-steps.far": "One step too many. Stop sooner.",
+    "turn-the-puppet.quarterRight": "quarter turn right",
+    "turn-the-puppet.quarterLeft": "quarter turn left",
+    "turn-the-puppet.half": "half turn",
+    "turn-the-puppet.quarter": "A quarter turn is one corner. A half turn is two corners.",
+    "turn-the-puppet.direction": "Check which way the puppet turns: right or left.",
+    "g1-route-robot-grid.short": "The robot stops before the token. Add a card.",
+    "g1-route-robot-grid.far": "The robot goes past the token. Take a card out.",
+    "g1-route-robot-grid.turn": "Check each arrow: does it go the way you want?",
+    "floor-robot-obstacle-course.rock": "Boing! A rock is in the way. Go around it.",
+    "floor-robot-obstacle-course.short": "The robot has not reached the token yet. Add a card.",
+    "floor-robot-obstacle-course.far": "The robot went past the token. Take a card out.",
+    "classroom-plan-hunt.two": "Read both clues. The spot must fit both.",
+    "classroom-plan-hunt.three": "Read all three clues. The spot must fit every one.",
+    "classroom-plan-hunt.next": "Next to means right beside it, touching its side.",
+    "classroom-plan-hunt.above": "Above means straight up from it, in the same column.",
+    "classroom-plan-hunt.below": "Below means straight down from it, in the same column.",
+    "shape-name-hunt.ovalDecoy": "That one is an oval, stretched out. A circle is round all over.",
+    "shape-name-hunt.sides": "That one has 4 sides. Count again!",
+    "tilted-shape-sort.circle": "circle",
+    "tilted-shape-sort.square": "square",
+    "tilted-shape-sort.triangle": "triangle",
+    "tilted-shape-sort.rect": "rectangle",
+    "tilted-shape-sort.turn": "Turning a shape does not change it. Count its sides and corners.",
+    "tilted-shape-sort.stretch": "Stretched or squashed, a shape keeps its name. Count its sides.",
+    "what-makes-a-triangle.exactly": "A triangle has exactly 3 sides and 3 corners.",
+    "what-makes-a-triangle.gap": "This shape has a gap or a flat top. Close it up: a triangle has 3 sides.",
+    "sides-and-corners-count.match": "Count the sides. Sides and corners always match.",
+    "mystery-solid-bag.sphere": "sphere",
+    "mystery-solid-bag.cube": "cube",
+    "mystery-solid-bag.cuboid": "box (cuboid)",
+    "mystery-solid-bag.cylinder": "cylinder",
+    "mystery-solid-bag.cone": "cone",
+    "mystery-solid-bag.pyramid": "pyramid",
+    "shape-scavenger-hunt.flat": "That one is flat, like a drawing. A solid shape can be held.",
+    "tangram-house.noFit": "It does not fit there. Turn it around and try again.",
+    "dot-paper-twin.count": "Count across, then up, from the corner to each dot.",
+    "dot-paper-twin.extra": "One dot is in a different place from the model.",
+    "dot-paper-twin.missing": "A dot is missing. Look at the model.",
+    "dot-paper-twin.flipped": "Your figure is flipped. Check which way the model points.",
+    "curved-or-straight-sort.zoneStraight": "straight",
+    "curved-or-straight-sort.zoneCurved": "curved",
+    "curved-or-straight-sort.bends": "If it bends, it is curved. If you can lay a ruler along it, it is straight.",
+    "coin-snap.look": "Look at the number on each coin. The same number means the same value.",
+    "coin-snap.shape": "Same shape, but the numbers are different, so the coins are not the same.",
+    "coin-snap.same": "These two say the same number, so SNAP!",
+    "coin-value-sort.value": "A coin is worth the number printed on it.",
+    "coin-value-sort.shelf1": "worth 1",
+    "coin-value-sort.shelf2": "worth 2",
+    "coin-value-sort.shelf5": "worth 5",
+    "coin-value-sort.shelf10": "worth 10",
+    "coin-value-sort.shelf20": "worth 20",
+    "coin-value-sort.shelf50": "worth 50",
+    "coin-swap-shop.notEqual": "These do not add up to the same value.",
+    "coin-swap-shop.count": "Add up the coins you give. Do they make the same as the one you swap?",
+    "count-the-fives-purse.skip": "Count in steps of the coin's value. For 5s: 5, 10, 15.",
+    "count-the-fives-purse.missed": "A coin was skipped. Tap every coin once.",
+    "coin-row-race.gap": "Not there yet: the row needs one more coin.",
+    "coin-row-race.over": "One coin too many. Take a coin back.",
+    "coin-row-race.zonePile": "coin box",
+    "coin-row-race.zoneRow": "the row",
+    "coin-row-race.coin": "A bigger coin needs fewer coins to reach the target.",
+    "purse-total-puzzle.big": "Start with the big coin, then count on.",
+    "purse-total-puzzle.total": "Add the coins again, big one first, to find the total.",
+    "purse-total-puzzle.spare": "One coin is not in this purse. Leave it out.",
+    "purse-total-puzzle.slotTotal": "total",
+    "corner-shop-pay.short": "You have not paid enough yet. Add another coin.",
+    "corner-shop-pay.over": "That is too much. Pay exactly the price.",
+    "corner-shop-pay.slotCounter": "counter",
+    "purse-or-price.zoneBuy": "I can buy it",
+    "purse-or-price.zoneNo": "not enough",
+    "purse-or-price.compare": "Compare your purse with the price. Is it as much or more?",
+    "enough-or-short.zoneEnough": "enough",
+    "enough-or-short.zoneShort": "short",
+    "enough-or-short.short": "The customer has less than the price. Count how many more are needed.",
+    "enough-or-short.equal": "Having exactly the price is enough.",
+    "enough-or-short.more": "Take the smaller amount away from the price to find how much more.",
+    "set-the-clock-hour.shortHand": "The short hand tells the hour.",
+    "set-the-clock-hour.longHand": "On the hour the long hand points straight up at 12.",
+    "set-the-clock-hour.swapped": "The hands are the wrong way round. The short hand is for the hour.",
+    "half-past-clock-set.halfway": "At half past, the short hand is halfway between two numbers.",
+    "half-past-clock-set.six": "At half past, the long hand points to the 6.",
+    "half-past-clock-set.swapped": "The hands are the wrong way round. The long hand is for the minutes.",
+    "half-past-clock-set.nextHour": "At half past 3, the short hand has passed the 3 but not reached the 4.",
+    "hour-or-half-sort.zoneOclock": "o'clock",
+    "hour-or-half-sort.zoneHalf": "half past",
+    "hour-or-half-sort.minute": "Minute hand on 12 is o'clock. Minute hand on 6 is half past.",
+    "clock-match-snap.noMatch": "Those do not match. Look at the long hand, then the short hand.",
+    "digital-twin-writer.halfPast": "Half past is :30, with the long hand on the 6.",
+    "digital-twin-writer.onHour": "On the hour the digits end in :00.",
+    "digital-twin-writer.hourHand": "The short hand tells the hour, before the colon.",
+    "digital-twin-writer.swapped": "You swapped the hands. The long hand gives the minutes.",
+    "race-the-sand-timer.stillGoing": "That one was still going, so it takes longer.",
+    "race-the-sand-timer.shorter": "Look at the one that finished first: it takes less time.",
+    "race-the-sand-timer.order": "Play each one. The one that stops first takes the least time.",
+    "race-the-sand-timer.shortest": "takes least time",
+    "race-the-sand-timer.longest": "takes most time",
+    "seconds-minutes-hours-sort.zoneSeconds": "seconds",
+    "seconds-minutes-hours-sort.zoneMinutes": "minutes",
+    "seconds-minutes-hours-sort.zoneHours": "hours",
+    "seconds-minutes-hours-sort.hint": "A clap takes seconds, brushing teeth takes minutes, a film takes hours.",
+    "how-long-does-it-take.unitSeconds": "seconds",
+    "how-long-does-it-take.unitMinutes": "minutes",
+    "how-long-does-it-take.unitHours": "hours",
+    "how-long-does-it-take.hint": "Press Play and watch: short things take seconds, longer ones minutes, the longest hours.",
+    "days-of-week-order.start": "The week starts on Monday.",
+    "days-of-week-order.after0": "After Monday comes Tuesday.",
+    "days-of-week-order.after1": "After Tuesday comes Wednesday.",
+    "days-of-week-order.after2": "After Wednesday comes Thursday.",
+    "days-of-week-order.after3": "After Thursday comes Friday.",
+    "days-of-week-order.after4": "After Friday comes Saturday.",
+    "days-of-week-order.after5": "After Saturday comes Sunday.",
+    "days-of-week-order.after6": "After Sunday comes Monday.",
+    "yesterday-today-tomorrow.today": "Today is the day with the sun.",
+    "yesterday-today-tomorrow.yesterday": "Yesterday is the day before today.",
+    "yesterday-today-tomorrow.tomorrow": "Tomorrow is the day after today.",
+    "yesterday-today-tomorrow.wrap": "After Sunday a new week begins with Monday.",
+    "year-wheel-builder.month0": "January",
+    "year-wheel-builder.month1": "February",
+    "year-wheel-builder.month2": "March",
+    "year-wheel-builder.month3": "April",
+    "year-wheel-builder.month4": "May",
+    "year-wheel-builder.month5": "June",
+    "year-wheel-builder.month6": "July",
+    "year-wheel-builder.month7": "August",
+    "year-wheel-builder.month8": "September",
+    "year-wheel-builder.month9": "October",
+    "year-wheel-builder.month10": "November",
+    "year-wheel-builder.month11": "December",
+    "year-wheel-builder.winter": "Winter",
+    "year-wheel-builder.spring": "Spring",
+    "year-wheel-builder.summer": "Summer",
+    "year-wheel-builder.autumn": "Autumn",
+    "year-wheel-builder.after0": "After January comes February.",
+    "year-wheel-builder.after1": "After February comes March.",
+    "year-wheel-builder.after2": "After March comes April.",
+    "year-wheel-builder.after3": "After April comes May.",
+    "year-wheel-builder.after4": "After May comes June.",
+    "year-wheel-builder.after5": "After June comes July.",
+    "year-wheel-builder.after6": "After July comes August.",
+    "year-wheel-builder.after7": "After August comes September.",
+    "year-wheel-builder.after8": "After September comes October.",
+    "year-wheel-builder.after9": "After October comes November.",
+    "year-wheel-builder.after10": "After November comes December.",
+    "year-wheel-builder.after11": "After December comes January.",
+    "year-wheel-builder.seasons": "The seasons go round: winter, spring, summer, autumn.",
+    "g1-compare-order-length.shortest": "shortest",
+    "g1-compare-order-length.longest": "longest",
+    "g1-compare-order-length.baseline": "Start at the same line, then compare where each one ends.",
+    "g1-compare-order-length.swapped": "Two are the wrong way round. Compare the neighbours again.",
+    "g1-compare-order-length.arrow": "Check the labels: shortest goes at one end, longest at the other.",
+    "string-stick-compare.carry": "Use the string to carry the length from one to the other.",
+    "string-stick-compare.start": "Check where each one starts. Line up the starts first.",
+    "fit-through-the-door.sticksOut": "Too long: it sticks out of the door.",
+    "fit-through-the-door.gap": "There is a gap, so it is shorter than the door.",
+    "lay-it-end-to-end.zoneTray": "along the object",
+    "lay-it-end-to-end.zonePile": "box of clips",
+    "lay-it-end-to-end.gap": "There is still a gap. Lay one more clip, with no gaps and no overlaps.",
+    "lay-it-end-to-end.overlap": "Too many: the clips overlap the end. No gaps, no overlaps.",
+    "lay-it-end-to-end.bigger": "A bigger clip is longer, so you need fewer of them.",
+    "g1-nonstandard-units.count": "Count the units, not the marks between them.",
+    "g1-nonstandard-units.biggerUnit": "The longer the unit, the fewer you need.",
+    "gaps-and-overlaps-error-hunt.look": "Is there a gap or an overlap? Look at where each clip starts.",
+    "gaps-and-overlaps-error-hunt.fine": "That one is placed well. Look for a gap or an overlap.",
+    "gaps-and-overlaps-error-hunt.missed": "There is another mistake. Look again.",
+    "g1-mass-balance.down": "The side that goes down is heavier. Big is not always heavy.",
+    "g1-mass-balance.order": "Compare two at a time on the balance, then line them up.",
+    "cubes-to-balance.zoneObject": "the object",
+    "cubes-to-balance.zonePan": "cube pan",
+    "cubes-to-balance.zonePile": "box of cubes",
+    "cubes-to-balance.tooFew": "The cube pan is still higher. Keep adding until the pans are level.",
+    "cubes-to-balance.tooMany": "Now the cube pan is lower. Take a cube off.",
+    "cubes-to-balance.difference": "Take the smaller number of cubes from the bigger one.",
+    "how-many-cubes-weigh.count": "Level means the same. Count the cubes on the pan.",
+    "how-many-cubes-weigh.heavier": "The one that needs more cubes to balance is heavier.",
+    "g1-capacity-pouring.tall": "Tall is not always more. Pour and see!",
+    "g1-capacity-pouring.pour": "Pour one into the other to see which holds more.",
+    "g1-capacity-pouring.cups": "Count how many cups fill it. More cups means it holds more.",
+    "full-half-empty-fill.empty": "empty",
+    "full-half-empty-fill.full": "full",
+    "full-half-empty-fill.half": "half full",
+    "full-half-empty-fill.less": "less than half",
+    "full-half-empty-fill.more": "more than half",
+    "full-half-empty-fill.middle": "Half means the water reaches the middle.",
+    "full-half-empty-fill.top": "Full means the water reaches the top. Empty means no water.",
+    "balance-the-scale.zoneRight": "right pan",
+    "balance-the-scale.zoneLeft": "left pan",
+    "balance-the-scale.zonePile": "spare counters",
+    "balance-the-scale.addMore": "Both sides need to be the same. Add more here.",
+    "balance-the-scale.tooMany": "Now this side has too many. Take some back.",
+    "balance-the-scale.untouched": "The pans do not match yet. Move counters until they are level.",
+    "true-or-false-sentences.zoneTrue": "true",
+    "true-or-false-sentences.zoneFalse": "false",
+    "true-or-false-sentences.sides": "Work out both sides. If they are the same, it is true.",
+    "equation-sorter.zoneRight": "right side",
+    "equation-sorter.zoneLeft": "left side",
+    "equation-sorter.zonePile": "spare counters",
+    "equation-sorter.more": "One side has more. Add or take away counters to match.",
+    "equation-sorter.fewer": "Now the other side has more. Check both sides again.",
+    "equation-sorter.same": "The sentence is still false. The two sides must be equal.",
+    "mystery-box-sums.zoneBox": "mystery box",
+    "mystery-box-sums.zoneKnown": "the number we know",
+    "mystery-box-sums.zoneKnownB": "the other number we know",
+    "mystery-box-sums.zonePile": "spare counters",
+    "mystery-box-sums.tooFew": "The parts do not make the total yet. Put more in the box.",
+    "mystery-box-sums.tooMany": "That makes more than the total. Take some out of the box.",
+    "hidden-start-puzzles.zoneStart": "hidden start pile",
+    "hidden-start-puzzles.zoneTaken": "taken away",
+    "hidden-start-puzzles.zoneLeft": "left over",
+    "hidden-start-puzzles.zonePile": "spare counters",
+    "hidden-start-puzzles.check": "Check it: take the away counters off your pile. Does the same number stay?",
+    "hidden-start-puzzles.takeAway": "The start pile is the counters taken away plus the ones left.",
+    "pattern-train-builder.repeat": "Look at what repeats. Say the pattern from the start.",
+    "pattern-train-builder.swapped": "These two wagons are in the wrong places. Say the pattern again.",
+    "pattern-detective.jump": "Check the jump from one number to the next. It is the same each time.",
+    "pattern-detective.back": "The numbers go down by the same amount each time.",
+    "rule-machine-peek.rule": "Look at a pair that went through: what happened to the number?",
+    "rule-machine-peek.sameRule": "The machine does the same thing to every number.",
+    "growing-tile-staircase.zoneNext": "next step",
+    "growing-tile-staircase.zonePile": "spare tiles",
+    "growing-tile-staircase.grow": "Look at how many tiles each step adds. Add the same again.",
+    "growing-tile-staircase.tooFew": "The step needs more tiles to match the pattern.",
+    "growing-tile-staircase.tooMany": "That is too many tiles for this step.",
+    "next-shape-builder.grow": "Each shape grows by the same amount. Count the squares in the shape before.",
+    "next-shape-builder.extra": "One painted square does not belong. Check the shape again.",
+    "next-shape-builder.missing": "A square is missing from the new shape.",
+    "next-shape-builder.same": "That is the shape before. The new one is bigger.",
+    "shape-splitter.line.vertical": "straight down the middle",
+    "shape-splitter.line.horizontal": "straight across the middle",
+    "shape-splitter.line.diagonalUp": "corner to corner, rising",
+    "shape-splitter.line.diagonalDown": "corner to corner, falling",
+    "shape-splitter.line.offLeft": "near the left edge",
+    "shape-splitter.line.offTop": "near the top edge",
+    "shape-splitter.unequal": "That cut makes parts of different sizes. Equal shares must be the same size.",
+    "shape-splitter.zoneEqual": "equal parts",
+    "shape-splitter.zoneNot": "not equal",
+    "shape-splitter.look": "Look at the parts: are they all the same size?",
+    "same-share-different-shape.zoneHalves": "halves",
+    "same-share-different-shape.zoneQuarters": "quarters",
+    "same-share-different-shape.zoneThirds": "thirds",
+    "same-share-different-shape.count": "Count the parts: 2 parts are halves, 3 are thirds, 4 are quarters.",
+    "fraction-card-match.noMatch": "Those two do not match. Count the shaded parts and all the parts.",
+    "shade-three-quarters.zoneLeft": "not shaded",
+    "shade-three-quarters.zoneShaded": "shaded",
+    "shade-three-quarters.tooFew": "Shade more parts. The shape has 4 parts in all.",
+    "shade-three-quarters.tooMany": "That is too many. Count the shaded parts again.",
+    "shade-three-quarters.left": "3 of the 4 parts shaded leaves 1 part not shaded.",
+    "fraction-pizza-orders.zonePlate": "the order",
+    "fraction-pizza-orders.zoneOne": "wants one quarter",
+    "fraction-pizza-orders.zoneHalf": "wants a half",
+    "fraction-pizza-orders.zoneThree": "wants three quarters",
+    "fraction-pizza-orders.tooFew": "Add more quarter slices. The order is not full yet.",
+    "fraction-pizza-orders.tooMany": "That is more than the order. Take a slice back.",
+    "fraction-pizza-orders.left": "Serve every customer exactly what they asked for.",
+    "two-quarters-make-a-half.zoneHalf": "covers one half",
+    "two-quarters-make-a-half.zoneIn": "in the half",
+    "two-quarters-make-a-half.zoneOut": "keep out",
+    "two-quarters-make-a-half.tooFew": "There is still a gap. Add another quarter.",
+    "two-quarters-make-a-half.tooMany": "These overlap. 2 quarters fit into 1 half.",
+    "two-quarters-make-a-half.onlyQuarters": "Only quarters fit: two of them cover the half.",
+    "fold-and-compare.line.vertical": "straight down the middle",
+    "fold-and-compare.line.horizontal": "straight across the middle",
+    "fold-and-compare.line.diagonalUp": "corner to corner, rising",
+    "fold-and-compare.line.diagonalDown": "corner to corner, falling",
+    "fold-and-compare.line.offLeft": "near the left edge",
+    "fold-and-compare.line.offTop": "near the top edge",
+    "fold-and-compare.halfEdges": "The edges do not meet. Fold so both parts are the same size.",
+    "fold-and-compare.quarterLines": "Two folds make quarters only when both go through the middle.",
+    "fold-and-compare.same": "2 quarters cover the same space as 1 half.",
+    "fair-halves-sort.zoneA": "plate one",
+    "fair-halves-sort.zoneB": "plate two",
+    "fair-halves-sort.zoneNo": "cannot share fairly",
+    "fair-halves-sort.moveOne": "One plate has more. Move one across.",
+    "fair-halves-sort.odd": "There is one left over, so it cannot be shared fairly.",
+    "fair-halves-sort.even": "These can be shared fairly. Put the same on both plates.",
+    "fair-halves-sort.all": "Move every item to a plate.",
+    "quarter-the-cubes.zoneTray": "tray",
+    "quarter-the-cubes.unequal": "The trays need the same number of cubes.",
+    "quarter-the-cubes.all": "Put every cube in a tray.",
+    "quarter-the-cubes.fraction": "A quarter is one of 4 equal trays.",
+    "quarter-the-cubes.third": "A third is one of 3 equal trays.",
+    "count-the-halves-hop.same": "Each hop is the same size. Count the hops: half, whole, one and a half.",
+    "count-the-halves-hop.quarters": "Each hop is a quarter. Four quarters make one whole.",
+    "count-the-halves-hop.order": "The numbers grow the further the frog hops.",
+    "odd-even-pairing-trains.zoneSeats": "seats in pairs",
+    "odd-even-pairing-trains.zoneStanding": "standing alone",
+    "odd-even-pairing-trains.lone": "One is left over, so it is odd.",
+    "odd-even-pairing-trains.none": "Nobody is left over, so it is even.",
+    "odd-even-pairing-trains.twoSeats": "A carriage seat holds exactly two passengers.",
+    "odd-even-pairing-trains.finish": "Put every passenger in a seat or leave one standing.",
+    "pair-up-party.zoneFloor": "dance pairs",
+    "pair-up-party.zoneOut": "left out",
+    "pair-up-party.zoneEven": "even floor",
+    "pair-up-party.zoneOdd": "odd floor",
+    "pair-up-party.lone": "Someone has no partner, so it is odd.",
+    "pair-up-party.none": "Everyone has a partner, so it is even.",
+    "pair-up-party.twoEach": "A dance pair is exactly two guests.",
+    "pair-up-party.sort": "Pairs with nobody left means even. One left means odd.",
+    "hundred-square-patterns.wrongSet": "Look at the last digit: 0, 2, 4, 6 and 8 are even, 1, 3, 5, 7 and 9 are odd.",
+    "hundred-square-patterns.extra": "One painted number does not belong. Check its last digit.",
+    "hundred-square-patterns.missing": "A number is still unpainted. Look at every last digit.",
+    "last-digit-sorter.zoneEven": "even",
+    "last-digit-sorter.zoneOdd": "odd",
+    "last-digit-sorter.lens": "Look only at the last digit: 0, 2, 4, 6, 8 is even, 1, 3, 5, 7, 9 is odd.",
+    "last-digit-sorter.digit0": "A number that ends in 0 is even.",
+    "last-digit-sorter.digit1": "A number that ends in 1 is odd.",
+    "last-digit-sorter.digit2": "A number that ends in 2 is even.",
+    "last-digit-sorter.digit3": "A number that ends in 3 is odd.",
+    "last-digit-sorter.digit4": "A number that ends in 4 is even.",
+    "last-digit-sorter.digit5": "A number that ends in 5 is odd.",
+    "last-digit-sorter.digit6": "A number that ends in 6 is even.",
+    "last-digit-sorter.digit7": "A number that ends in 7 is odd.",
+    "last-digit-sorter.digit8": "A number that ends in 8 is even.",
+    "last-digit-sorter.digit9": "A number that ends in 9 is odd.",
+    "double-it-split.zoneA": "first half",
+    "double-it-split.zoneB": "second half",
+    "double-it-split.zoneNo": "no equal split",
+    "double-it-split.unequal": "The two groups must be the same size.",
+    "double-it-split.oddNoHalves": "This number is odd. There are no equal halves, so one is left over.",
+    "double-it-split.evenSplits": "An even number splits into two equal groups with none left.",
+    "double-it-split.all": "Move every counter into a group.",
+    "double-it-split.doubleEven": "A double is two equal groups, so it is always even.",
     "oneMoreLess.hint.same": "That is the same number. One more, or one less, makes a different number.",
     "oneMoreLess.hint.wrongWay": "Check the way: more means one extra, less means one gone.",
     "oneMoreLess.hint.tooFar": "That is too far. It is only one step: count again.",
@@ -3663,6 +4415,382 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "partition-and-jump.onesOnly": "Tu as sauté seulement les unités. Saute aussi les dizaines.",
     "partition-and-jump.tensAsOnes": "Un saut de dizaines vaut 10 à chaque fois.",
     "partition-and-jump.wrongWay": "Quand on enlève, le nombre devient plus petit.",
+    "mystery-rule-sort.groupA": "comme le premier exemple",
+    "mystery-rule-sort.groupB": "comme le second exemple",
+    "mystery-rule-sort.other": "autre",
+    "mystery-rule-sort.common": "Qu'ont en commun les deux exemples ? Cherche la même couleur, la même forme ou le même genre.",
+    "carroll-table-fill.redCircle": "rond et rouge",
+    "carroll-table-fill.blueCircle": "rond et bleu",
+    "carroll-table-fill.redSquare": "carré et rouge",
+    "carroll-table-fill.blueSquare": "carré et bleu",
+    "carroll-table-fill.none": "aucune case",
+    "carroll-table-fill.animalFly": "animal qui vole",
+    "carroll-table-fill.animalWalk": "animal qui ne vole pas",
+    "carroll-table-fill.thingFly": "pas un animal, vole",
+    "carroll-table-fill.thingGround": "pas un animal, ne vole pas",
+    "carroll-table-fill.row": "Regarde la ligne et la colonne. Les deux mots doivent être vrais pour l'objet.",
+    "venn-hoops-sort.both": "dans les deux cerceaux",
+    "venn-hoops-sort.outside": "dans aucun cerceau",
+    "venn-hoops-sort.hoopA": "premier cerceau",
+    "venn-hoops-sort.hoopB": "second cerceau",
+    "venn-hoops-sort.s1a": "a des ailes seulement",
+    "venn-hoops-sort.s1b": "est un animal de maison seulement",
+    "venn-hoops-sort.s2a": "jaune seulement",
+    "venn-hoops-sort.s2b": "est un fruit seulement",
+    "venn-hoops-sort.s3a": "vit dans l'eau seulement",
+    "venn-hoops-sort.s3b": "peut voler seulement",
+    "venn-hoops-sort.s4a": "rond seulement",
+    "venn-hoops-sort.s4b": "rouge seulement",
+    "venn-hoops-sort.animals": "animaux",
+    "venn-hoops-sort.food": "nourriture",
+    "venn-hoops-sort.vehicles": "véhicules",
+    "venn-hoops-sort.hint": "Pas ici. Va-t-il dans un cerceau, dans les deux ou dans aucun ?",
+    "pictogram-build.apples": "pommes",
+    "pictogram-build.bananas": "bananes",
+    "pictogram-build.pears": "poires",
+    "pictogram-build.grapes": "raisins",
+    "pictogram-build.hint": "Une image pour chacun, dans la colonne de son genre.",
+    "block-graph-stack.zonePile": "boîte de blocs",
+    "block-graph-stack.red": "votes rouges",
+    "block-graph-stack.blue": "votes bleus",
+    "block-graph-stack.green": "votes verts",
+    "block-graph-stack.yellow": "votes jaunes",
+    "block-graph-stack.same": "Autant de blocs que de votes. Recompte chaque colonne.",
+    "block-graph-stack.fewest": "Le moins, c'est la colonne la plus courte.",
+    "more-or-fewer-detective.pair": "Associe-les un pour un. Les restes disent combien de plus.",
+    "more-or-fewer-detective.leftover": "Compte ceux qui restent après les avoir associés.",
+    "more-or-fewer-detective.fewer": "Moins, c'est le plus petit groupe. Associe-les pour voir combien de moins.",
+    "bag-of-colours-guess.most": "Le plus probable ne veut pas dire toujours. La couleur qui est la plus nombreuse dans le sac sort le plus souvent.",
+    "bag-of-colours-guess.close": "Presque ! Compte chaque couleur dans le sac et choisis le plus gros groupe.",
+    "left-right-simon.left": "gauche",
+    "left-right-simon.right": "droite",
+    "left-right-simon.leftHand": "Ta main gauche est celle qui fait un L avec le pouce et l'index.",
+    "left-right-simon.swap": "Revérifie l'appel de Simon : celui-ci est l'autre main.",
+    "left-right-simon.order": "Les appels de Simon vont dans l'ordre. Écoute le premier, puis le suivant.",
+    "follow-my-steps.back": "Reculer, c'est aller dans l'autre sens. Compte les pas en arrière.",
+    "follow-my-steps.short": "Pas assez loin. Recompte les pas.",
+    "follow-my-steps.far": "Un pas de trop. Arrête-toi plus tôt.",
+    "turn-the-puppet.quarterRight": "quart de tour à droite",
+    "turn-the-puppet.quarterLeft": "quart de tour à gauche",
+    "turn-the-puppet.half": "demi-tour",
+    "turn-the-puppet.quarter": "Un quart de tour, c'est un coin. Un demi-tour, c'est deux coins.",
+    "turn-the-puppet.direction": "Regarde de quel côté la marionnette tourne : droite ou gauche.",
+    "g1-route-robot-grid.short": "Le robot s'arrête avant le jeton. Ajoute une carte.",
+    "g1-route-robot-grid.far": "Le robot dépasse le jeton. Enlève une carte.",
+    "g1-route-robot-grid.turn": "Vérifie chaque flèche : va-t-elle dans le bon sens ?",
+    "floor-robot-obstacle-course.rock": "Boing ! Un rocher bloque le chemin. Contourne-le.",
+    "floor-robot-obstacle-course.short": "Le robot n'a pas encore atteint le jeton. Ajoute une carte.",
+    "floor-robot-obstacle-course.far": "Le robot a dépassé le jeton. Enlève une carte.",
+    "classroom-plan-hunt.two": "Lis les deux indices. L'endroit doit répondre aux deux.",
+    "classroom-plan-hunt.three": "Lis les trois indices. L'endroit doit répondre à tous.",
+    "classroom-plan-hunt.next": "À côté veut dire tout près, qui touche son côté.",
+    "classroom-plan-hunt.above": "Au-dessus veut dire juste en haut, dans la même colonne.",
+    "classroom-plan-hunt.below": "En dessous veut dire juste en bas, dans la même colonne.",
+    "shape-name-hunt.ovalDecoy": "Celui-là est un ovale, étiré. Un cercle est rond partout.",
+    "shape-name-hunt.sides": "Celui-là a 4 côtés. Compte encore !",
+    "tilted-shape-sort.circle": "cercle",
+    "tilted-shape-sort.square": "carré",
+    "tilted-shape-sort.triangle": "triangle",
+    "tilted-shape-sort.rect": "rectangle",
+    "tilted-shape-sort.turn": "Tourner une forme ne la change pas. Compte ses côtés et ses coins.",
+    "tilted-shape-sort.stretch": "Étirée ou aplatie, une forme garde son nom. Compte ses côtés.",
+    "what-makes-a-triangle.exactly": "Un triangle a exactement 3 côtés et 3 coins.",
+    "what-makes-a-triangle.gap": "Cette forme a un trou ou un dessus plat. Un triangle a 3 côtés.",
+    "sides-and-corners-count.match": "Compte les côtés. Il y a toujours autant de côtés que de coins.",
+    "mystery-solid-bag.sphere": "sphère",
+    "mystery-solid-bag.cube": "cube",
+    "mystery-solid-bag.cuboid": "boîte (pavé)",
+    "mystery-solid-bag.cylinder": "cylindre",
+    "mystery-solid-bag.cone": "cône",
+    "mystery-solid-bag.pyramid": "pyramide",
+    "shape-scavenger-hunt.flat": "Celui-là est plat, comme un dessin. Une forme solide peut se tenir dans la main.",
+    "tangram-house.noFit": "Ça ne rentre pas ici. Tourne-le et essaie encore.",
+    "dot-paper-twin.count": "Compte vers la droite, puis vers le haut, du coin jusqu'à chaque point.",
+    "dot-paper-twin.extra": "Un point n'est pas au même endroit que dans le modèle.",
+    "dot-paper-twin.missing": "Il manque un point. Regarde le modèle.",
+    "dot-paper-twin.flipped": "Ta figure est retournée. Regarde dans quel sens va le modèle.",
+    "curved-or-straight-sort.zoneStraight": "droit",
+    "curved-or-straight-sort.zoneCurved": "courbe",
+    "curved-or-straight-sort.bends": "S'il s'incurve, il est courbe. Si une règle se pose dessus, il est droit.",
+    "coin-snap.look": "Regarde le nombre sur chaque pièce. Le même nombre veut dire la même valeur.",
+    "coin-snap.shape": "Même forme, mais les nombres sont différents, donc les pièces ne sont pas pareilles.",
+    "coin-snap.same": "Ces deux-là disent le même nombre, donc SNAP !",
+    "coin-value-sort.value": "Une pièce vaut le nombre qui est écrit dessus.",
+    "coin-value-sort.shelf1": "vaut 1",
+    "coin-value-sort.shelf2": "vaut 2",
+    "coin-value-sort.shelf5": "vaut 5",
+    "coin-value-sort.shelf10": "vaut 10",
+    "coin-value-sort.shelf20": "vaut 20",
+    "coin-value-sort.shelf50": "vaut 50",
+    "coin-swap-shop.notEqual": "Ça ne fait pas la même valeur.",
+    "coin-swap-shop.count": "Additionne les pièces que tu donnes. Font-elles autant que celle que tu échanges ?",
+    "count-the-fives-purse.skip": "Compte de la valeur de la pièce en la valeur de la pièce. Pour les 5 : 5, 10, 15.",
+    "count-the-fives-purse.missed": "Une pièce a été oubliée. Touche chaque pièce une fois.",
+    "coin-row-race.gap": "Pas encore : il manque une pièce à la rangée.",
+    "coin-row-race.over": "Une pièce de trop. Reprends une pièce.",
+    "coin-row-race.zonePile": "boîte de pièces",
+    "coin-row-race.zoneRow": "la rangée",
+    "coin-row-race.coin": "Une plus grosse pièce demande moins de pièces pour arriver au but.",
+    "purse-total-puzzle.big": "Commence par la plus grosse pièce, puis compte en avançant.",
+    "purse-total-puzzle.total": "Additionne de nouveau les pièces, la plus grosse d'abord, pour trouver le total.",
+    "purse-total-puzzle.spare": "Une pièce n'est pas dans cette bourse. Laisse-la de côté.",
+    "purse-total-puzzle.slotTotal": "total",
+    "corner-shop-pay.short": "Tu n'as pas encore assez payé. Ajoute une autre pièce.",
+    "corner-shop-pay.over": "C'est trop. Paie exactement le prix.",
+    "corner-shop-pay.slotCounter": "comptoir",
+    "purse-or-price.zoneBuy": "Je peux l'acheter",
+    "purse-or-price.zoneNo": "pas assez",
+    "purse-or-price.compare": "Compare ta bourse avec le prix. En as-tu autant ou plus ?",
+    "enough-or-short.zoneEnough": "assez",
+    "enough-or-short.zoneShort": "pas assez",
+    "enough-or-short.short": "Le client a moins que le prix. Compte combien il en faut de plus.",
+    "enough-or-short.equal": "Avoir exactement le prix, c'est assez.",
+    "enough-or-short.more": "Enlève le plus petit montant du prix pour trouver combien il en faut de plus.",
+    "set-the-clock-hour.shortHand": "La petite aiguille indique l'heure.",
+    "set-the-clock-hour.longHand": "À l'heure pile, la grande aiguille pointe tout droit vers le 12.",
+    "set-the-clock-hour.swapped": "Les aiguilles sont à l'envers. La petite aiguille est pour l'heure.",
+    "half-past-clock-set.halfway": "À la demie, la petite aiguille est entre deux nombres.",
+    "half-past-clock-set.six": "À la demie, la grande aiguille pointe vers le 6.",
+    "half-past-clock-set.swapped": "Les aiguilles sont à l'envers. La grande aiguille est pour les minutes.",
+    "half-past-clock-set.nextHour": "À 3 heures et demie, la petite aiguille a dépassé le 3 mais n'a pas atteint le 4.",
+    "hour-or-half-sort.zoneOclock": "heure pile",
+    "hour-or-half-sort.zoneHalf": "et demie",
+    "hour-or-half-sort.minute": "Grande aiguille sur le 12 : heure pile. Grande aiguille sur le 6 : et demie.",
+    "clock-match-snap.noMatch": "Ça ne va pas ensemble. Regarde la grande aiguille, puis la petite.",
+    "digital-twin-writer.halfPast": "La demie, c'est :30, avec la grande aiguille sur le 6.",
+    "digital-twin-writer.onHour": "À l'heure pile, les chiffres finissent par :00.",
+    "digital-twin-writer.hourHand": "La petite aiguille donne l'heure, avant les deux-points.",
+    "digital-twin-writer.swapped": "Tu as inversé les aiguilles. La grande aiguille donne les minutes.",
+    "race-the-sand-timer.stillGoing": "Celui-là continuait encore, donc il dure plus longtemps.",
+    "race-the-sand-timer.shorter": "Regarde celui qui a fini en premier : il dure moins longtemps.",
+    "race-the-sand-timer.order": "Lance chacun. Celui qui s'arrête en premier dure le moins longtemps.",
+    "race-the-sand-timer.shortest": "dure le moins",
+    "race-the-sand-timer.longest": "dure le plus",
+    "seconds-minutes-hours-sort.zoneSeconds": "secondes",
+    "seconds-minutes-hours-sort.zoneMinutes": "minutes",
+    "seconds-minutes-hours-sort.zoneHours": "heures",
+    "seconds-minutes-hours-sort.hint": "Un claquement de mains prend des secondes, se brosser les dents des minutes, un film des heures.",
+    "how-long-does-it-take.unitSeconds": "secondes",
+    "how-long-does-it-take.unitMinutes": "minutes",
+    "how-long-does-it-take.unitHours": "heures",
+    "how-long-does-it-take.hint": "Appuie sur Lecture et regarde : les choses courtes prennent des secondes, les plus longues des minutes, les plus longues encore des heures.",
+    "days-of-week-order.start": "La semaine commence le lundi.",
+    "days-of-week-order.after0": "Après lundi vient mardi.",
+    "days-of-week-order.after1": "Après mardi vient mercredi.",
+    "days-of-week-order.after2": "Après mercredi vient jeudi.",
+    "days-of-week-order.after3": "Après jeudi vient vendredi.",
+    "days-of-week-order.after4": "Après vendredi vient samedi.",
+    "days-of-week-order.after5": "Après samedi vient dimanche.",
+    "days-of-week-order.after6": "Après dimanche vient lundi.",
+    "yesterday-today-tomorrow.today": "Aujourd'hui, c'est le jour avec le soleil.",
+    "yesterday-today-tomorrow.yesterday": "Hier, c'est le jour d'avant aujourd'hui.",
+    "yesterday-today-tomorrow.tomorrow": "Demain, c'est le jour d'après aujourd'hui.",
+    "yesterday-today-tomorrow.wrap": "Après le dimanche, une nouvelle semaine commence par le lundi.",
+    "year-wheel-builder.month0": "janvier",
+    "year-wheel-builder.month1": "février",
+    "year-wheel-builder.month2": "mars",
+    "year-wheel-builder.month3": "avril",
+    "year-wheel-builder.month4": "mai",
+    "year-wheel-builder.month5": "juin",
+    "year-wheel-builder.month6": "juillet",
+    "year-wheel-builder.month7": "août",
+    "year-wheel-builder.month8": "septembre",
+    "year-wheel-builder.month9": "octobre",
+    "year-wheel-builder.month10": "novembre",
+    "year-wheel-builder.month11": "décembre",
+    "year-wheel-builder.winter": "Hiver",
+    "year-wheel-builder.spring": "Printemps",
+    "year-wheel-builder.summer": "Été",
+    "year-wheel-builder.autumn": "Automne",
+    "year-wheel-builder.after0": "Après janvier vient février.",
+    "year-wheel-builder.after1": "Après février vient mars.",
+    "year-wheel-builder.after2": "Après mars vient avril.",
+    "year-wheel-builder.after3": "Après avril vient mai.",
+    "year-wheel-builder.after4": "Après mai vient juin.",
+    "year-wheel-builder.after5": "Après juin vient juillet.",
+    "year-wheel-builder.after6": "Après juillet vient août.",
+    "year-wheel-builder.after7": "Après août vient septembre.",
+    "year-wheel-builder.after8": "Après septembre vient octobre.",
+    "year-wheel-builder.after9": "Après octobre vient novembre.",
+    "year-wheel-builder.after10": "Après novembre vient décembre.",
+    "year-wheel-builder.after11": "Après décembre vient janvier.",
+    "year-wheel-builder.seasons": "Les saisons tournent : hiver, printemps, été, automne.",
+    "g1-compare-order-length.shortest": "le plus court",
+    "g1-compare-order-length.longest": "le plus long",
+    "g1-compare-order-length.baseline": "Pars de la même ligne, puis compare où chacun se termine.",
+    "g1-compare-order-length.swapped": "Deux sont à l'envers. Compare de nouveau les voisins.",
+    "g1-compare-order-length.arrow": "Regarde les étiquettes : le plus court à un bout, le plus long à l'autre.",
+    "string-stick-compare.carry": "Utilise la ficelle pour reporter la longueur de l'un à l'autre.",
+    "string-stick-compare.start": "Regarde où chacun commence. Aligne d'abord les débuts.",
+    "fit-through-the-door.sticksOut": "Trop long : ça dépasse de la porte.",
+    "fit-through-the-door.gap": "Il reste un espace, donc c'est plus court que la porte.",
+    "lay-it-end-to-end.zoneTray": "le long de l'objet",
+    "lay-it-end-to-end.zonePile": "boîte de trombones",
+    "lay-it-end-to-end.gap": "Il reste un espace. Pose un trombone de plus, sans trou ni chevauchement.",
+    "lay-it-end-to-end.overlap": "Trop : les trombones dépassent le bout. Pas de trou, pas de chevauchement.",
+    "lay-it-end-to-end.bigger": "Un grand trombone est plus long, il en faut donc moins.",
+    "g1-nonstandard-units.count": "Compte les unités, pas les marques entre elles.",
+    "g1-nonstandard-units.biggerUnit": "Plus l'unité est longue, moins il en faut.",
+    "gaps-and-overlaps-error-hunt.look": "Y a-t-il un trou ou un chevauchement ? Regarde où commence chaque trombone.",
+    "gaps-and-overlaps-error-hunt.fine": "Celui-là est bien placé. Cherche un trou ou un chevauchement.",
+    "gaps-and-overlaps-error-hunt.missed": "Il y a une autre erreur. Regarde encore.",
+    "g1-mass-balance.down": "Le côté qui descend est le plus lourd. Grand ne veut pas toujours dire lourd.",
+    "g1-mass-balance.order": "Compare-les deux par deux sur la balance, puis range-les.",
+    "cubes-to-balance.zoneObject": "l'objet",
+    "cubes-to-balance.zonePan": "plateau des cubes",
+    "cubes-to-balance.zonePile": "boîte de cubes",
+    "cubes-to-balance.tooFew": "Le plateau des cubes est encore trop haut. Ajoute-en jusqu'à l'équilibre.",
+    "cubes-to-balance.tooMany": "Maintenant le plateau des cubes est plus bas. Enlève un cube.",
+    "cubes-to-balance.difference": "Retire le plus petit nombre de cubes du plus grand.",
+    "how-many-cubes-weigh.count": "Équilibre veut dire pareil. Compte les cubes sur le plateau.",
+    "how-many-cubes-weigh.heavier": "Celui qui a besoin de plus de cubes pour s'équilibrer est plus lourd.",
+    "g1-capacity-pouring.tall": "Grand ne veut pas toujours dire plus. Verse et regarde !",
+    "g1-capacity-pouring.pour": "Verse l'un dans l'autre pour voir lequel contient le plus.",
+    "g1-capacity-pouring.cups": "Compte combien de verres le remplissent. Plus de verres, plus de contenance.",
+    "full-half-empty-fill.empty": "vide",
+    "full-half-empty-fill.full": "plein",
+    "full-half-empty-fill.half": "à moitié plein",
+    "full-half-empty-fill.less": "moins qu'à moitié",
+    "full-half-empty-fill.more": "plus qu'à moitié",
+    "full-half-empty-fill.middle": "La moitié, c'est quand l'eau arrive au milieu.",
+    "full-half-empty-fill.top": "Plein, c'est quand l'eau arrive en haut. Vide, c'est sans eau.",
+    "balance-the-scale.zoneRight": "plateau de droite",
+    "balance-the-scale.zoneLeft": "plateau de gauche",
+    "balance-the-scale.zonePile": "jetons de réserve",
+    "balance-the-scale.addMore": "Les deux côtés doivent être pareils. Ajoute-en ici.",
+    "balance-the-scale.tooMany": "Maintenant ce côté en a trop. Reprends-en.",
+    "balance-the-scale.untouched": "Les plateaux ne sont pas encore pareils. Déplace des jetons jusqu'à l'équilibre.",
+    "true-or-false-sentences.zoneTrue": "vrai",
+    "true-or-false-sentences.zoneFalse": "faux",
+    "true-or-false-sentences.sides": "Calcule les deux côtés. S'ils sont pareils, c'est vrai.",
+    "equation-sorter.zoneRight": "côté droit",
+    "equation-sorter.zoneLeft": "côté gauche",
+    "equation-sorter.zonePile": "jetons de réserve",
+    "equation-sorter.more": "Un côté en a plus. Ajoute ou enlève des jetons pour égaliser.",
+    "equation-sorter.fewer": "Maintenant l'autre côté en a plus. Revérifie les deux côtés.",
+    "equation-sorter.same": "La phrase est encore fausse. Les deux côtés doivent être égaux.",
+    "mystery-box-sums.zoneBox": "boîte mystère",
+    "mystery-box-sums.zoneKnown": "le nombre connu",
+    "mystery-box-sums.zoneKnownB": "l'autre nombre connu",
+    "mystery-box-sums.zonePile": "jetons de réserve",
+    "mystery-box-sums.tooFew": "Les parties ne font pas encore le total. Mets-en plus dans la boîte.",
+    "mystery-box-sums.tooMany": "Ça fait plus que le total. Retire-en de la boîte.",
+    "hidden-start-puzzles.zoneStart": "tas de départ caché",
+    "hidden-start-puzzles.zoneTaken": "enlevés",
+    "hidden-start-puzzles.zoneLeft": "qui restent",
+    "hidden-start-puzzles.zonePile": "jetons de réserve",
+    "hidden-start-puzzles.check": "Vérifie : enlève les jetons de ton tas. Reste-t-il le même nombre ?",
+    "hidden-start-puzzles.takeAway": "Le tas de départ, c'est les jetons enlevés plus ceux qui restent.",
+    "pattern-train-builder.repeat": "Regarde ce qui se répète. Dis le motif depuis le début.",
+    "pattern-train-builder.swapped": "Ces deux wagons ne sont pas à la bonne place. Redis le motif.",
+    "pattern-detective.jump": "Vérifie le saut d'un nombre au suivant. C'est le même à chaque fois.",
+    "pattern-detective.back": "Les nombres descendent de la même quantité à chaque fois.",
+    "rule-machine-peek.rule": "Regarde une paire qui est passée dans la machine : que s'est-il passé pour le nombre ?",
+    "rule-machine-peek.sameRule": "La machine fait la même chose à chaque nombre.",
+    "growing-tile-staircase.zoneNext": "marche suivante",
+    "growing-tile-staircase.zonePile": "carreaux de réserve",
+    "growing-tile-staircase.grow": "Regarde combien de carreaux chaque marche ajoute. Ajoute-en autant.",
+    "growing-tile-staircase.tooFew": "La marche a besoin de plus de carreaux pour suivre le motif.",
+    "growing-tile-staircase.tooMany": "Il y a trop de carreaux pour cette marche.",
+    "next-shape-builder.grow": "Chaque forme grandit de la même quantité. Compte les carrés de la forme d'avant.",
+    "next-shape-builder.extra": "Un carré colorié n'a pas sa place. Revérifie la forme.",
+    "next-shape-builder.missing": "Il manque un carré à la nouvelle forme.",
+    "next-shape-builder.same": "C'est la forme d'avant. La nouvelle est plus grande.",
+    "shape-splitter.line.vertical": "tout droit au milieu, de haut en bas",
+    "shape-splitter.line.horizontal": "tout droit au milieu, de gauche à droite",
+    "shape-splitter.line.diagonalUp": "d'un coin à l'autre, vers le haut",
+    "shape-splitter.line.diagonalDown": "d'un coin à l'autre, vers le bas",
+    "shape-splitter.line.offLeft": "près du bord gauche",
+    "shape-splitter.line.offTop": "près du bord du haut",
+    "shape-splitter.unequal": "Ce trait fait des parts de tailles différentes. Des parts égales ont la même taille.",
+    "shape-splitter.zoneEqual": "parts égales",
+    "shape-splitter.zoneNot": "parts inégales",
+    "shape-splitter.look": "Regarde les parts : ont-elles toutes la même taille ?",
+    "same-share-different-shape.zoneHalves": "moitiés",
+    "same-share-different-shape.zoneQuarters": "quarts",
+    "same-share-different-shape.zoneThirds": "tiers",
+    "same-share-different-shape.count": "Compte les parts : 2 parts, ce sont des moitiés, 3 des tiers, 4 des quarts.",
+    "fraction-card-match.noMatch": "Ces deux-là ne vont pas ensemble. Compte les parts coloriées et toutes les parts.",
+    "shade-three-quarters.zoneLeft": "pas coloriées",
+    "shade-three-quarters.zoneShaded": "coloriées",
+    "shade-three-quarters.tooFew": "Colorie plus de parts. La forme a 4 parts en tout.",
+    "shade-three-quarters.tooMany": "C'est trop. Recompte les parts coloriées.",
+    "shade-three-quarters.left": "3 parts coloriées sur 4, il reste 1 part non coloriée.",
+    "fraction-pizza-orders.zonePlate": "la commande",
+    "fraction-pizza-orders.zoneOne": "veut un quart",
+    "fraction-pizza-orders.zoneHalf": "veut une moitié",
+    "fraction-pizza-orders.zoneThree": "veut trois quarts",
+    "fraction-pizza-orders.tooFew": "Ajoute des parts de quart. La commande n'est pas complète.",
+    "fraction-pizza-orders.tooMany": "C'est plus que la commande. Reprends une part.",
+    "fraction-pizza-orders.left": "Sers chaque client exactement ce qu'il a demandé.",
+    "two-quarters-make-a-half.zoneHalf": "recouvre une moitié",
+    "two-quarters-make-a-half.zoneIn": "dans la moitié",
+    "two-quarters-make-a-half.zoneOut": "à laisser de côté",
+    "two-quarters-make-a-half.tooFew": "Il reste un trou. Ajoute un autre quart.",
+    "two-quarters-make-a-half.tooMany": "Ils se chevauchent. 2 quarts font 1 moitié.",
+    "two-quarters-make-a-half.onlyQuarters": "Seuls les quarts conviennent : deux suffisent pour recouvrir la moitié.",
+    "fold-and-compare.line.vertical": "tout droit au milieu, de haut en bas",
+    "fold-and-compare.line.horizontal": "tout droit au milieu, de gauche à droite",
+    "fold-and-compare.line.diagonalUp": "d'un coin à l'autre, vers le haut",
+    "fold-and-compare.line.diagonalDown": "d'un coin à l'autre, vers le bas",
+    "fold-and-compare.line.offLeft": "près du bord gauche",
+    "fold-and-compare.line.offTop": "près du bord du haut",
+    "fold-and-compare.halfEdges": "Les bords ne se rejoignent pas. Plie pour que les deux parts soient pareilles.",
+    "fold-and-compare.quarterLines": "Deux plis font des quarts seulement s'ils passent tous les deux par le milieu.",
+    "fold-and-compare.same": "2 quarts recouvrent la même place qu'1 moitié.",
+    "fair-halves-sort.zoneA": "assiette un",
+    "fair-halves-sort.zoneB": "assiette deux",
+    "fair-halves-sort.zoneNo": "partage impossible",
+    "fair-halves-sort.moveOne": "Une assiette en a plus. Passe-en un de l'autre côté.",
+    "fair-halves-sort.odd": "Il en reste un, donc le partage juste est impossible.",
+    "fair-halves-sort.even": "Ça se partage juste. Mets autant sur les deux assiettes.",
+    "fair-halves-sort.all": "Mets chaque objet sur une assiette.",
+    "quarter-the-cubes.zoneTray": "plateau",
+    "quarter-the-cubes.unequal": "Les plateaux doivent avoir le même nombre de cubes.",
+    "quarter-the-cubes.all": "Mets chaque cube dans un plateau.",
+    "quarter-the-cubes.fraction": "Un quart, c'est un des 4 plateaux égaux.",
+    "quarter-the-cubes.third": "Un tiers, c'est un des 3 plateaux égaux.",
+    "count-the-halves-hop.same": "Chaque saut a la même taille. Compte les sauts : demi, entier, un et demi.",
+    "count-the-halves-hop.quarters": "Chaque saut est un quart. Quatre quarts font un entier.",
+    "count-the-halves-hop.order": "Les nombres grandissent à mesure que la grenouille saute.",
+    "odd-even-pairing-trains.zoneSeats": "places par deux",
+    "odd-even-pairing-trains.zoneStanding": "debout tout seul",
+    "odd-even-pairing-trains.lone": "Il en reste un, donc c'est impair.",
+    "odd-even-pairing-trains.none": "Il n'en reste aucun, donc c'est pair.",
+    "odd-even-pairing-trains.twoSeats": "Une place double accueille exactement deux passagers.",
+    "odd-even-pairing-trains.finish": "Assieds chaque passager ou laisse-en un debout.",
+    "pair-up-party.zoneFloor": "paires de danse",
+    "pair-up-party.zoneOut": "reste seul",
+    "pair-up-party.zoneEven": "piste des pairs",
+    "pair-up-party.zoneOdd": "piste des impairs",
+    "pair-up-party.lone": "Quelqu'un n'a pas de partenaire, donc c'est impair.",
+    "pair-up-party.none": "Tout le monde a un partenaire, donc c'est pair.",
+    "pair-up-party.twoEach": "Une paire de danse, ce sont exactement deux invités.",
+    "pair-up-party.sort": "Des paires sans reste, c'est pair. Un qui reste, c'est impair.",
+    "hundred-square-patterns.wrongSet": "Regarde le dernier chiffre : 0, 2, 4, 6 et 8 sont pairs, 1, 3, 5, 7 et 9 sont impairs.",
+    "hundred-square-patterns.extra": "Un nombre colorié n'a rien à faire là. Vérifie son dernier chiffre.",
+    "hundred-square-patterns.missing": "Il reste un nombre à colorier. Regarde tous les derniers chiffres.",
+    "last-digit-sorter.zoneEven": "pair",
+    "last-digit-sorter.zoneOdd": "impair",
+    "last-digit-sorter.lens": "Regarde seulement le dernier chiffre : 0, 2, 4, 6, 8 est pair, 1, 3, 5, 7, 9 est impair.",
+    "last-digit-sorter.digit0": "Un nombre qui finit par 0 est pair.",
+    "last-digit-sorter.digit1": "Un nombre qui finit par 1 est impair.",
+    "last-digit-sorter.digit2": "Un nombre qui finit par 2 est pair.",
+    "last-digit-sorter.digit3": "Un nombre qui finit par 3 est impair.",
+    "last-digit-sorter.digit4": "Un nombre qui finit par 4 est pair.",
+    "last-digit-sorter.digit5": "Un nombre qui finit par 5 est impair.",
+    "last-digit-sorter.digit6": "Un nombre qui finit par 6 est pair.",
+    "last-digit-sorter.digit7": "Un nombre qui finit par 7 est impair.",
+    "last-digit-sorter.digit8": "Un nombre qui finit par 8 est pair.",
+    "last-digit-sorter.digit9": "Un nombre qui finit par 9 est impair.",
+    "double-it-split.zoneA": "première moitié",
+    "double-it-split.zoneB": "seconde moitié",
+    "double-it-split.zoneNo": "pas de partage égal",
+    "double-it-split.unequal": "Les deux groupes doivent avoir la même taille.",
+    "double-it-split.oddNoHalves": "Ce nombre est impair. Il n'y a pas deux moitiés égales, donc il en reste un.",
+    "double-it-split.evenSplits": "Un nombre pair se partage en deux groupes égaux sans reste.",
+    "double-it-split.all": "Mets chaque jeton dans un groupe.",
+    "double-it-split.doubleEven": "Un double, ce sont deux groupes égaux, donc c'est toujours pair.",
     "oneMoreLess.hint.same": "C’est le même nombre. Un de plus, ou un de moins, change le nombre.",
     "oneMoreLess.hint.wrongWay": "Vérifie le sens : plus, c’est un en plus ; moins, c’est un en moins.",
     "oneMoreLess.hint.tooFar": "C’est trop loin. Il n’y a qu’un pas : recompte.",

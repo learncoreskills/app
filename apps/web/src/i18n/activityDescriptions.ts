@@ -1041,4 +1041,316 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
     en: "Guess how many beads are in the jar, then move them into rows to check.",
     fr: "Devine combien de perles sont dans le bocal, puis range-les en rangées pour vérifier.",
   },
+  "odd-even-pairing-trains": {
+    en: "Sit passengers in pairs and see if one is left standing: that makes the number odd.",
+    fr: "Assieds les passagers deux par deux et regarde s'il en reste un debout : le nombre est alors impair.",
+  },
+  "pair-up-party": {
+    en: "Make dance pairs, find who is left out, then sort numbers onto the even and odd floors.",
+    fr: "Forme des paires de danse, trouve qui reste seul, puis range les nombres sur la piste des pairs et des impairs.",
+  },
+  "hundred-square-patterns": {
+    en: "Paint the even or odd numbers on a number chart and watch the stripes appear.",
+    fr: "Colorie les nombres pairs ou impairs sur un tableau de nombres et regarde les bandes apparaître.",
+  },
+  "last-digit-sorter": {
+    en: "Look only at the last digit to send each number to the even or the odd bin.",
+    fr: "Regarde seulement le dernier chiffre pour ranger chaque nombre chez les pairs ou les impairs.",
+  },
+  "double-it-split": {
+    en: "Split counters into two equal groups, and see that an odd number always leaves one over.",
+    fr: "Partage des jetons en deux groupes égaux et vois qu'un nombre impair laisse toujours un reste.",
+  },
+  "shape-splitter": {
+    en: "Cut a shape into equal parts, and sort cut shapes into equal and not equal.",
+    fr: "Coupe une forme en parts égales et trie des formes coupées en parts égales ou inégales.",
+  },
+  "same-share-different-shape": {
+    en: "Sort shapes cut in different ways into halves, thirds and quarters.",
+    fr: "Trie des formes coupées de différentes façons en moitiés, tiers et quarts.",
+  },
+  "fraction-card-match": {
+    en: "Match each shaded picture to the fraction written for it.",
+    fr: "Associe chaque image coloriée à la fraction écrite qui lui correspond.",
+  },
+  "shade-three-quarters": {
+    en: "Shade one, two or three of four equal parts.",
+    fr: "Colorie une, deux ou trois parts sur quatre parts égales.",
+  },
+  "fraction-pizza-orders": {
+    en: "Serve customers exactly the quarter slices they ordered.",
+    fr: "Sers aux clients exactement les parts de quart qu'ils ont commandées.",
+  },
+  "two-quarters-make-a-half": {
+    en: "Cover a half with quarter pieces and see that two quarters fit.",
+    fr: "Recouvre une moitié avec des quarts et vois que deux quarts suffisent.",
+  },
+  "fold-and-compare": {
+    en: "Fold shapes into halves and quarters and compare the space they cover.",
+    fr: "Plie des formes en moitiés et en quarts et compare la place qu'ils recouvrent.",
+  },
+  "fair-halves-sort": {
+    en: "Share items onto two plates until both have the same.",
+    fr: "Partage des objets sur deux assiettes jusqu'à ce qu'elles en aient autant.",
+  },
+  "quarter-the-cubes": {
+    en: "Share cubes into equal trays and name one tray as a quarter.",
+    fr: "Partage des cubes en plateaux égaux et nomme un plateau comme un quart.",
+  },
+  "count-the-halves-hop": {
+    en: "Put the numbers a frog lands on in order, hopping in halves and quarters.",
+    fr: "Mets dans l'ordre les nombres où tombe une grenouille qui saute par demis et par quarts.",
+  },
+  "balance-the-scale": {
+    en: "Move counters onto the right pan until both pans hold the same.",
+    fr: "Déplace des jetons sur le plateau de droite jusqu'à ce que les deux plateaux en contiennent autant.",
+  },
+  "true-or-false-sentences": {
+    en: "Sort number sentences into the true box and the false box.",
+    fr: "Trie des phrases de nombres dans la boîte des vraies et celle des fausses.",
+  },
+  "equation-sorter": {
+    en: "Add or take away counters to turn a false number sentence into a true one.",
+    fr: "Ajoute ou enlève des jetons pour changer une phrase de nombres fausse en phrase vraie.",
+  },
+  "mystery-box-sums": {
+    en: "Fill the mystery box with the missing part so the sum comes out right.",
+    fr: "Remplis la boîte mystère avec la partie qui manque pour que la somme soit juste.",
+  },
+  "hidden-start-puzzles": {
+    en: "Read a story and rebuild the hidden pile it started with.",
+    fr: "Lis une histoire et reconstruis le tas caché du départ.",
+  },
+  "pattern-train-builder": {
+    en: "Add wagons to carry on a repeating pattern.",
+    fr: "Ajoute des wagons pour continuer un motif qui se répète.",
+  },
+  "pattern-detective": {
+    en: "Find the jump in a number pattern and fill the gaps.",
+    fr: "Trouve le saut d'une suite de nombres et complète les trous.",
+  },
+  "rule-machine-peek": {
+    en: "Watch numbers go through a machine, work out its rule and finish the pairs.",
+    fr: "Regarde des nombres passer dans une machine, trouve sa règle et termine les paires.",
+  },
+  "growing-tile-staircase": {
+    en: "Build the next step of a staircase that grows by the same amount each time.",
+    fr: "Construis la marche suivante d'un escalier qui grandit de la même quantité à chaque fois.",
+  },
+  "next-shape-builder": {
+    en: "Paint the next shape in a growing sequence on a grid.",
+    fr: "Colorie sur une grille la forme suivante d'une suite qui grandit.",
+  },
+  "g1-compare-order-length": {
+    en: "Put ribbons in order from the shortest to the longest, starting from the same line.",
+    fr: "Range des rubans du plus court au plus long, en partant de la même ligne.",
+  },
+  "string-stick-compare": {
+    en: "Carry a string from one object to another to see which is longer.",
+    fr: "Reporte une ficelle d'un objet à l'autre pour voir lequel est le plus long.",
+  },
+  "fit-through-the-door": {
+    en: "Hold a stick up to a door and say which one is longer.",
+    fr: "Place un bâton contre une porte et dis lequel est le plus long.",
+  },
+  "lay-it-end-to-end": {
+    en: "Lay clips end to end along an object with no gaps and no overlaps.",
+    fr: "Pose des trombones bout à bout le long d'un objet, sans trou ni chevauchement.",
+  },
+  "g1-nonstandard-units": {
+    en: "Tap each unit in a chain and count how many it takes to measure an object.",
+    fr: "Touche chaque unité d'une chaîne et compte combien il en faut pour mesurer un objet.",
+  },
+  "gaps-and-overlaps-error-hunt": {
+    en: "Find the clips that leave a gap or overlap in a measuring row.",
+    fr: "Trouve les trombones qui laissent un trou ou se chevauchent dans une rangée de mesure.",
+  },
+  "g1-mass-balance": {
+    en: "Weigh two things on a balance and say which is heavier.",
+    fr: "Pèse deux choses sur une balance et dis laquelle est la plus lourde.",
+  },
+  "cubes-to-balance": {
+    en: "Put cubes on a pan until it is level with the object on the other pan.",
+    fr: "Mets des cubes sur un plateau jusqu'à ce qu'il soit en équilibre avec l'objet de l'autre plateau.",
+  },
+  "how-many-cubes-weigh": {
+    en: "Read a level balance and count the cubes to find how heavy an object is.",
+    fr: "Lis une balance en équilibre et compte les cubes pour savoir combien pèse un objet.",
+  },
+  "g1-capacity-pouring": {
+    en: "Pour one container into another to see which holds more.",
+    fr: "Verse un récipient dans un autre pour voir lequel contient le plus.",
+  },
+  "full-half-empty-fill": {
+    en: "Match each container to the word that tells how full it is.",
+    fr: "Associe chaque récipient au mot qui dit à quel point il est rempli.",
+  },
+  "set-the-clock-hour": {
+    en: "Move the short hand to show an o'clock time.",
+    fr: "Déplace la petite aiguille pour montrer une heure pile.",
+  },
+  "half-past-clock-set": {
+    en: "Set both hands to show a half past time.",
+    fr: "Règle les deux aiguilles pour montrer une heure et demie.",
+  },
+  "hour-or-half-sort": {
+    en: "Sort clock faces into o'clock and half past.",
+    fr: "Trie des horloges en heure pile et en heure et demie.",
+  },
+  "clock-match-snap": {
+    en: "Match each clock to the digital time that shows the same.",
+    fr: "Associe chaque horloge à l'heure en chiffres qui montre la même chose.",
+  },
+  "digital-twin-writer": {
+    en: "Read an analogue clock and pick the digital time that matches.",
+    fr: "Lis une horloge à aiguilles et choisis l'heure en chiffres qui correspond.",
+  },
+  "race-the-sand-timer": {
+    en: "Start two activities and say which one takes longer, with no clock to beat.",
+    fr: "Lance deux activités et dis laquelle dure le plus longtemps, sans chronomètre à battre.",
+  },
+  "seconds-minutes-hours-sort": {
+    en: "Sort everyday activities by how long they take.",
+    fr: "Trie des activités de tous les jours selon leur durée.",
+  },
+  "how-long-does-it-take": {
+    en: "Give each activity a time word: seconds, minutes or hours.",
+    fr: "Donne à chaque activité un mot de temps : secondes, minutes ou heures.",
+  },
+  "days-of-week-order": {
+    en: "Put the days of the week in order.",
+    fr: "Mets les jours de la semaine dans l'ordre.",
+  },
+  "yesterday-today-tomorrow": {
+    en: "Put the labels yesterday, today and tomorrow on the right days of the week.",
+    fr: "Mets les étiquettes hier, aujourd'hui et demain sur les bons jours de la semaine.",
+  },
+  "year-wheel-builder": {
+    en: "Put the months and seasons in order round the year.",
+    fr: "Mets les mois et les saisons dans l'ordre sur le tour de l'année.",
+  },
+  "coin-snap": {
+    en: "Say if two coins show the same value, and spot the odd coin out.",
+    fr: "Dis si deux pièces ont la même valeur et trouve la pièce intruse.",
+  },
+  "coin-value-sort": {
+    en: "Put each coin and note on the shelf of its value.",
+    fr: "Mets chaque pièce et chaque billet sur l'étagère de sa valeur.",
+  },
+  "coin-swap-shop": {
+    en: "Swap a coin for coins that are worth the same.",
+    fr: "Échange une pièce contre des pièces qui valent pareil.",
+  },
+  "count-the-fives-purse": {
+    en: "Tap the coins in a row and count on in fives, twos or tens.",
+    fr: "Touche les pièces d'une rangée et compte de 5 en 5, de 2 en 2 ou de 10 en 10.",
+  },
+  "coin-row-race": {
+    en: "Line up coins of one kind to reach a target.",
+    fr: "Aligne des pièces du même genre pour atteindre un but.",
+  },
+  "purse-total-puzzle": {
+    en: "Count a purse by putting the biggest coin first, then pick the total.",
+    fr: "Compte une bourse en mettant la plus grosse pièce d'abord, puis choisis le total.",
+  },
+  "corner-shop-pay": {
+    en: "Put coins on the counter to pay the exact price.",
+    fr: "Mets des pièces sur le comptoir pour payer le prix exact.",
+  },
+  "purse-or-price": {
+    en: "Compare your purse with the price tags and sort what you can buy.",
+    fr: "Compare ta bourse avec les prix et trie ce que tu peux acheter.",
+  },
+  "enough-or-short": {
+    en: "Sort customers who have enough from those who are short, and find how much more.",
+    fr: "Trie les clients qui ont assez de ceux qui n'ont pas assez, et trouve combien il leur en faut de plus.",
+  },
+  "shape-name-hunt": {
+    en: "Hear a shape name and tap every one you can find in the picture.",
+    fr: "Écoute le nom d'une forme et touche toutes celles que tu trouves dans l'image.",
+  },
+  "tilted-shape-sort": {
+    en: "Sort shapes that are turned, upside down or stretched by their names.",
+    fr: "Trie par nom des formes tournées, à l'envers ou étirées.",
+  },
+  "what-makes-a-triangle": {
+    en: "Tap the sides and corners of a triangle and spot the real triangle among look-alikes.",
+    fr: "Touche les côtés et les coins d'un triangle et repère le vrai triangle parmi des formes qui lui ressemblent.",
+  },
+  "sides-and-corners-count": {
+    en: "Count the sides of each shape and drop it on the matching number.",
+    fr: "Compte les côtés de chaque forme et dépose-la sur le bon nombre.",
+  },
+  "mystery-solid-bag": {
+    en: "Feel the solid shapes in the bag and drop each one on its name.",
+    fr: "Touche les solides du sac et dépose chacun sur son nom.",
+  },
+  "shape-scavenger-hunt": {
+    en: "Find the object in the room that is shaped like a given solid.",
+    fr: "Trouve dans la pièce l'objet qui a la forme d'un solide donné.",
+  },
+  "tangram-house": {
+    en: "Fit shapes into a house silhouette to build the whole house.",
+    fr: "Place des formes dans la silhouette d'une maison pour la construire entièrement.",
+  },
+  "dot-paper-twin": {
+    en: "Copy a figure of dots onto empty dot paper.",
+    fr: "Copie une figure de points sur du papier pointé vide.",
+  },
+  "curved-or-straight-sort": {
+    en: "Sort lines and edges into straight and curved.",
+    fr: "Trie des lignes et des bords en droits et en courbes.",
+  },
+  "left-right-simon": {
+    en: "Listen to Simon's left and right calls and press the hands in the same order.",
+    fr: "Écoute les appels gauche et droite de Simon et appuie sur les mains dans le même ordre.",
+  },
+  "follow-my-steps": {
+    en: "Tap forward and back step cards to walk to the right place.",
+    fr: "Touche des cartes de pas en avant et en arrière pour marcher jusqu'au bon endroit.",
+  },
+  "turn-the-puppet": {
+    en: "Line up quarter and half turns so the puppet faces the target.",
+    fr: "Aligne des quarts de tour et des demi-tours pour que la marionnette regarde la cible.",
+  },
+  "g1-route-robot-grid": {
+    en: "Line up arrow cards and press Go to move the robot to the token.",
+    fr: "Aligne des cartes flèches et appuie sur Vas-y pour conduire le robot jusqu'au jeton.",
+  },
+  "floor-robot-obstacle-course": {
+    en: "Program the robot to the token, going around the rocks.",
+    fr: "Programme le robot jusqu'au jeton en contournant les rochers.",
+  },
+  "classroom-plan-hunt": {
+    en: "Read the position clues and put the cat in the right place on the plan.",
+    fr: "Lis les indices de position et place le chat au bon endroit sur le plan.",
+  },
+  "mystery-rule-sort": {
+    en: "Find the secret rule from two examples and sort the cards to match.",
+    fr: "Trouve la règle secrète grâce à deux exemples et trie les cartes pour qu'elles leur ressemblent.",
+  },
+  "carroll-table-fill": {
+    en: "Put each item in the cell where its row and column words are both true.",
+    fr: "Mets chaque objet dans la case où les mots de sa ligne et de sa colonne sont vrais.",
+  },
+  "venn-hoops-sort": {
+    en: "Sort items into two hoops that overlap, with a place for items that fit both or neither.",
+    fr: "Trie des objets dans deux cerceaux qui se chevauchent, avec une place pour ceux qui vont dans les deux ou dans aucun.",
+  },
+  "pictogram-build": {
+    en: "Build a picture graph with one picture for each item.",
+    fr: "Construis un pictogramme avec une image pour chaque élément.",
+  },
+  "block-graph-stack": {
+    en: "Stack one block for each vote and say which column is the shortest.",
+    fr: "Empile un bloc pour chaque vote et dis quelle colonne est la plus courte.",
+  },
+  "more-or-fewer-detective": {
+    en: "Pair two bars off to find which has more and by how many.",
+    fr: "Associe deux barres pour trouver laquelle en a le plus et de combien.",
+  },
+  "bag-of-colours-guess": {
+    en: "Look in a bag and guess which colour will come out most often. There is no wrong guess to worry about.",
+    fr: "Regarde dans un sac et devine quelle couleur sortira le plus souvent. Pas de mauvaise réponse à craindre.",
+  },
 };
