@@ -1353,4 +1353,36 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
     en: "Look in a bag and guess which colour will come out most often. There is no wrong guess to worry about.",
     fr: "Regarde dans un sac et devine quelle couleur sortira le plus souvent. Pas de mauvaise réponse à craindre.",
   },
+  "plus-or-minus-story-sort": {
+    en: "Sort short stories into the ones that join things and the ones that take them away.",
+    fr: "Trie de courtes histoires : celles qui ajoutent et celles qui enlèvent.",
+  },
+  "story-type-detective": {
+    en: "Work out what kind of story it is: join, take away, part and whole, or compare.",
+    fr: "Trouve de quelle sorte d'histoire il s'agit : ajouter, enlever, parties et tout, ou comparer.",
+  },
+  "hidden-number-stories": {
+    en: "Put counters under a cup until the story balances.",
+    fr: "Mets des jetons sous un gobelet jusqu'à ce que l'histoire soit équilibrée.",
+  },
+  "cube-bar-story": {
+    en: "Build a two-part bar of cubes that shows the story.",
+    fr: "Construis une barre de cubes en deux parties qui montre l'histoire.",
+  },
+  "story-to-sentence-match": {
+    en: "Drag numbers and signs into a number sentence that fits the story.",
+    fr: "Glisse des nombres et des signes pour faire une phrase de nombres qui correspond à l'histoire.",
+  },
+  "tell-how-you-know": {
+    en: "Put the steps in the order you would tell how you found a sum.",
+    fr: "Mets les étapes dans l'ordre où tu raconterais comment tu as trouvé une somme.",
+  },
+  "explain-it-to-the-puppet": {
+    en: "Look at the counters and pick the sentence that tells the puppet what they show.",
+    fr: "Regarde les jetons et choisis la phrase qui dit à la marionnette ce qu'ils montrent.",
+  },
+  "spot-the-wrong-answer": {
+    en: "Check the puppet's answer another way and put the right number in.",
+    fr: "Vérifie la réponse de la marionnette d'une autre façon et mets le bon nombre.",
+  },
 };

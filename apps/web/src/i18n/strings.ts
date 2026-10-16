@@ -730,6 +730,94 @@ export type PlainStringKey =
   | "partition-and-jump.onesOnly"
   | "partition-and-jump.tensAsOnes"
   | "partition-and-jump.wrongWay"
+  | "plus-or-minus-story-sort.zoneJoin"
+  | "plus-or-minus-story-sort.zoneTake"
+  | "plus-or-minus-story-sort.hint"
+  | "plus-or-minus-story-sort.join0"
+  | "plus-or-minus-story-sort.join1"
+  | "plus-or-minus-story-sort.join2"
+  | "plus-or-minus-story-sort.join3"
+  | "plus-or-minus-story-sort.join4"
+  | "plus-or-minus-story-sort.join5"
+  | "plus-or-minus-story-sort.join6"
+  | "plus-or-minus-story-sort.join7"
+  | "plus-or-minus-story-sort.take0"
+  | "plus-or-minus-story-sort.take1"
+  | "plus-or-minus-story-sort.take2"
+  | "plus-or-minus-story-sort.take3"
+  | "plus-or-minus-story-sort.take4"
+  | "plus-or-minus-story-sort.take5"
+  | "plus-or-minus-story-sort.take6"
+  | "plus-or-minus-story-sort.take7"
+  | "plus-or-minus-story-sort.part0"
+  | "plus-or-minus-story-sort.part1"
+  | "plus-or-minus-story-sort.part2"
+  | "plus-or-minus-story-sort.part3"
+  | "plus-or-minus-story-sort.part4"
+  | "plus-or-minus-story-sort.part5"
+  | "plus-or-minus-story-sort.compare0"
+  | "plus-or-minus-story-sort.compare1"
+  | "plus-or-minus-story-sort.compare2"
+  | "plus-or-minus-story-sort.compare3"
+  | "plus-or-minus-story-sort.compare4"
+  | "plus-or-minus-story-sort.compare5"
+  | "story-type-detective.zoneJoin"
+  | "story-type-detective.zoneTake"
+  | "story-type-detective.zonePart"
+  | "story-type-detective.zoneCompare"
+  | "story-type-detective.hint"
+  | "story-type-detective.join0"
+  | "story-type-detective.join1"
+  | "story-type-detective.join2"
+  | "story-type-detective.join3"
+  | "story-type-detective.join4"
+  | "story-type-detective.join5"
+  | "story-type-detective.join6"
+  | "story-type-detective.join7"
+  | "story-type-detective.take0"
+  | "story-type-detective.take1"
+  | "story-type-detective.take2"
+  | "story-type-detective.take3"
+  | "story-type-detective.take4"
+  | "story-type-detective.take5"
+  | "story-type-detective.take6"
+  | "story-type-detective.take7"
+  | "story-type-detective.part0"
+  | "story-type-detective.part1"
+  | "story-type-detective.part2"
+  | "story-type-detective.part3"
+  | "story-type-detective.part4"
+  | "story-type-detective.part5"
+  | "story-type-detective.compare0"
+  | "story-type-detective.compare1"
+  | "story-type-detective.compare2"
+  | "story-type-detective.compare3"
+  | "story-type-detective.compare4"
+  | "story-type-detective.compare5"
+  | "hidden-number-stories.zoneCup"
+  | "hidden-number-stories.zoneKnown"
+  | "hidden-number-stories.zonePile"
+  | "hidden-number-stories.tooFew"
+  | "hidden-number-stories.tooMany"
+  | "cube-bar-story.zoneOne"
+  | "cube-bar-story.zoneTwo"
+  | "cube-bar-story.zonePile"
+  | "cube-bar-story.tooFew"
+  | "cube-bar-story.tooMany"
+  | "story-to-sentence-match.sign"
+  | "story-to-sentence-match.order"
+  | "story-to-sentence-match.total"
+  | "story-to-sentence-match.hidden"
+  | "tell-how-you-know.start"
+  | "tell-how-you-know.order"
+  | "tell-how-you-know.spare"
+  | "explain-it-to-the-puppet.count"
+  | "explain-it-to-the-puppet.puppet"
+  | "explain-it-to-the-puppet.sign"
+  | "spot-the-wrong-answer.countBack"
+  | "spot-the-wrong-answer.swap"
+  | "spot-the-wrong-answer.draw"
+  | "spot-the-wrong-answer.puppet"
   | "mystery-rule-sort.groupA"
   | "mystery-rule-sort.groupB"
   | "mystery-rule-sort.other"
@@ -2514,6 +2602,94 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "partition-and-jump.onesOnly": "You jumped only the ones. Jump the tens too.",
     "partition-and-jump.tensAsOnes": "A jump of tens is 10 each time.",
     "partition-and-jump.wrongWay": "Taking away: the number gets smaller.",
+    "plus-or-minus-story-sort.zoneJoin": "+ join (more)",
+    "plus-or-minus-story-sort.zoneTake": "- take away (fewer)",
+    "plus-or-minus-story-sort.hint": "Joining makes more. Taking away makes fewer.",
+    "plus-or-minus-story-sort.join0": "5 birds. 3 more come.",
+    "plus-or-minus-story-sort.join1": "Mia has 4 stars. She gets 2 more.",
+    "plus-or-minus-story-sort.join2": "6 ducks. 4 more swim in.",
+    "plus-or-minus-story-sort.join3": "Leo has 7 marbles. He finds 3.",
+    "plus-or-minus-story-sort.join4": "8 children play. 6 more join.",
+    "plus-or-minus-story-sort.join5": "9 books. 4 more are added.",
+    "plus-or-minus-story-sort.join6": "Sam picks 10 flowers, then 7 more.",
+    "plus-or-minus-story-sort.join7": "11 cars. 3 more drive in.",
+    "plus-or-minus-story-sort.take0": "7 cookies. 3 are eaten.",
+    "plus-or-minus-story-sort.take1": "9 balloons. 4 fly away.",
+    "plus-or-minus-story-sort.take2": "Tom has 8 sweets. He gives 2 away.",
+    "plus-or-minus-story-sort.take3": "10 ducks. 6 swim away.",
+    "plus-or-minus-story-sort.take4": "12 pencils. 5 are taken out.",
+    "plus-or-minus-story-sort.take5": "Zoe has 14 stickers. She uses 6.",
+    "plus-or-minus-story-sort.take6": "15 children on a bus. 8 get off.",
+    "plus-or-minus-story-sort.take7": "11 fish. 4 move to another tank.",
+    "plus-or-minus-story-sort.part0": "3 red cars and 4 blue cars.",
+    "plus-or-minus-story-sort.part1": "8 girls and 7 boys.",
+    "plus-or-minus-story-sort.part2": "5 green apples and 6 red apples.",
+    "plus-or-minus-story-sort.part3": "9 cows and 5 sheep.",
+    "plus-or-minus-story-sort.part4": "4 cats and 6 dogs.",
+    "plus-or-minus-story-sort.part5": "7 red beads and 8 blue beads.",
+    "plus-or-minus-story-sort.compare0": "Ben has 9 cards. Ella has 5.",
+    "plus-or-minus-story-sort.compare1": "A red tower has 8 cubes. A blue one has 12.",
+    "plus-or-minus-story-sort.compare2": "Kim has 10 shells. Raj has 7.",
+    "plus-or-minus-story-sort.compare3": "14 boys and 9 girls.",
+    "plus-or-minus-story-sort.compare4": "Nina has 13 stickers. Omar has 8.",
+    "plus-or-minus-story-sort.compare5": "A dog has 4 toys. A cat has 11.",
+    "story-type-detective.zoneJoin": "join",
+    "story-type-detective.zoneTake": "take away",
+    "story-type-detective.zonePart": "part and part make the whole",
+    "story-type-detective.zoneCompare": "compare",
+    "story-type-detective.hint": "Two groups that stay together make a whole. Something that changes joins or leaves. Comparing asks how many more.",
+    "story-type-detective.join0": "5 birds. 3 more come.",
+    "story-type-detective.join1": "Mia has 4 stars. She gets 2 more.",
+    "story-type-detective.join2": "6 ducks. 4 more swim in.",
+    "story-type-detective.join3": "Leo has 7 marbles. He finds 3.",
+    "story-type-detective.join4": "8 children play. 6 more join.",
+    "story-type-detective.join5": "9 books. 4 more are added.",
+    "story-type-detective.join6": "Sam picks 10 flowers, then 7 more.",
+    "story-type-detective.join7": "11 cars. 3 more drive in.",
+    "story-type-detective.take0": "7 cookies. 3 are eaten.",
+    "story-type-detective.take1": "9 balloons. 4 fly away.",
+    "story-type-detective.take2": "Tom has 8 sweets. He gives 2 away.",
+    "story-type-detective.take3": "10 ducks. 6 swim away.",
+    "story-type-detective.take4": "12 pencils. 5 are taken out.",
+    "story-type-detective.take5": "Zoe has 14 stickers. She uses 6.",
+    "story-type-detective.take6": "15 children on a bus. 8 get off.",
+    "story-type-detective.take7": "11 fish. 4 move to another tank.",
+    "story-type-detective.part0": "3 red cars and 4 blue cars.",
+    "story-type-detective.part1": "8 girls and 7 boys.",
+    "story-type-detective.part2": "5 green apples and 6 red apples.",
+    "story-type-detective.part3": "9 cows and 5 sheep.",
+    "story-type-detective.part4": "4 cats and 6 dogs.",
+    "story-type-detective.part5": "7 red beads and 8 blue beads.",
+    "story-type-detective.compare0": "Ben has 9 cards. Ella has 5.",
+    "story-type-detective.compare1": "A red tower has 8 cubes. A blue one has 12.",
+    "story-type-detective.compare2": "Kim has 10 shells. Raj has 7.",
+    "story-type-detective.compare3": "14 boys and 9 girls.",
+    "story-type-detective.compare4": "Nina has 13 stickers. Omar has 8.",
+    "story-type-detective.compare5": "A dog has 4 toys. A cat has 11.",
+    "hidden-number-stories.zoneCup": "under the cup",
+    "hidden-number-stories.zoneKnown": "outside the cup",
+    "hidden-number-stories.zonePile": "spare counters",
+    "hidden-number-stories.tooFew": "The story does not balance yet. Put more under the cup.",
+    "hidden-number-stories.tooMany": "That is too many. Try fewer under the cup.",
+    "cube-bar-story.zoneOne": "first part",
+    "cube-bar-story.zoneTwo": "second part",
+    "cube-bar-story.zonePile": "cubes",
+    "cube-bar-story.tooFew": "The bar should show the total. Add cubes to this part.",
+    "cube-bar-story.tooMany": "The bar is too long. Take cubes off this part.",
+    "story-to-sentence-match.sign": "Join means plus. Take away means minus.",
+    "story-to-sentence-match.order": "Read the story again. Which number comes first?",
+    "story-to-sentence-match.total": "The total goes after the equals sign.",
+    "story-to-sentence-match.hidden": "The number you do not know goes in the empty place.",
+    "tell-how-you-know.start": "First we start with the number we have.",
+    "tell-how-you-know.order": "Tell it in order: start, then add or take, then the answer.",
+    "tell-how-you-know.spare": "One card does not belong to this story. Leave it out.",
+    "explain-it-to-the-puppet.count": "Count the counters again, one by one.",
+    "explain-it-to-the-puppet.puppet": "The puppet counted wrong. Count every counter once.",
+    "explain-it-to-the-puppet.sign": "Check the sign: joining is plus, taking away is minus.",
+    "spot-the-wrong-answer.countBack": "Count back again to check the answer.",
+    "spot-the-wrong-answer.swap": "Swap the numbers: the total must be the same.",
+    "spot-the-wrong-answer.draw": "Draw it and count again to check.",
+    "spot-the-wrong-answer.puppet": "That is the puppet's answer. It is not right. Check again.",
     "mystery-rule-sort.groupA": "like the first example",
     "mystery-rule-sort.groupB": "like the second example",
     "mystery-rule-sort.other": "other",
@@ -4415,6 +4591,94 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "partition-and-jump.onesOnly": "Tu as sauté seulement les unités. Saute aussi les dizaines.",
     "partition-and-jump.tensAsOnes": "Un saut de dizaines vaut 10 à chaque fois.",
     "partition-and-jump.wrongWay": "Quand on enlève, le nombre devient plus petit.",
+    "plus-or-minus-story-sort.zoneJoin": "+ ajouter (plus)",
+    "plus-or-minus-story-sort.zoneTake": "- enlever (moins)",
+    "plus-or-minus-story-sort.hint": "Ajouter fait plus. Enlever fait moins.",
+    "plus-or-minus-story-sort.join0": "5 oiseaux. 3 de plus arrivent.",
+    "plus-or-minus-story-sort.join1": "Mia a 4 étoiles. Elle en reçoit 2.",
+    "plus-or-minus-story-sort.join2": "6 canards. 4 de plus arrivent.",
+    "plus-or-minus-story-sort.join3": "Léo a 7 billes. Il en trouve 3.",
+    "plus-or-minus-story-sort.join4": "8 enfants jouent. 6 de plus se joignent à eux.",
+    "plus-or-minus-story-sort.join5": "9 livres. On en ajoute 4.",
+    "plus-or-minus-story-sort.join6": "Sam cueille 10 fleurs, puis 7 de plus.",
+    "plus-or-minus-story-sort.join7": "11 voitures. 3 de plus arrivent.",
+    "plus-or-minus-story-sort.take0": "7 biscuits. On en mange 3.",
+    "plus-or-minus-story-sort.take1": "9 ballons. 4 s'envolent.",
+    "plus-or-minus-story-sort.take2": "Tom a 8 bonbons. Il en donne 2.",
+    "plus-or-minus-story-sort.take3": "10 canards. 6 s'en vont.",
+    "plus-or-minus-story-sort.take4": "12 crayons. On en sort 5.",
+    "plus-or-minus-story-sort.take5": "Zoé a 14 autocollants. Elle en utilise 6.",
+    "plus-or-minus-story-sort.take6": "15 enfants dans un bus. 8 descendent.",
+    "plus-or-minus-story-sort.take7": "11 poissons. 4 vont dans un autre aquarium.",
+    "plus-or-minus-story-sort.part0": "3 voitures rouges et 4 bleues.",
+    "plus-or-minus-story-sort.part1": "8 filles et 7 garçons.",
+    "plus-or-minus-story-sort.part2": "5 pommes vertes et 6 rouges.",
+    "plus-or-minus-story-sort.part3": "9 vaches et 5 moutons.",
+    "plus-or-minus-story-sort.part4": "4 chats et 6 chiens.",
+    "plus-or-minus-story-sort.part5": "7 perles rouges et 8 bleues.",
+    "plus-or-minus-story-sort.compare0": "Ben a 9 cartes. Ella en a 5.",
+    "plus-or-minus-story-sort.compare1": "Une tour rouge a 8 cubes. Une bleue en a 12.",
+    "plus-or-minus-story-sort.compare2": "Kim a 10 coquillages. Raj en a 7.",
+    "plus-or-minus-story-sort.compare3": "14 garçons et 9 filles.",
+    "plus-or-minus-story-sort.compare4": "Nina a 13 autocollants. Omar en a 8.",
+    "plus-or-minus-story-sort.compare5": "Un chien a 4 jouets. Un chat en a 11.",
+    "story-type-detective.zoneJoin": "ajouter",
+    "story-type-detective.zoneTake": "enlever",
+    "story-type-detective.zonePart": "deux parties font le tout",
+    "story-type-detective.zoneCompare": "comparer",
+    "story-type-detective.hint": "Deux groupes qui restent ensemble font un tout. Ce qui change arrive ou part. Comparer demande combien de plus.",
+    "story-type-detective.join0": "5 oiseaux. 3 de plus arrivent.",
+    "story-type-detective.join1": "Mia a 4 étoiles. Elle en reçoit 2.",
+    "story-type-detective.join2": "6 canards. 4 de plus arrivent.",
+    "story-type-detective.join3": "Léo a 7 billes. Il en trouve 3.",
+    "story-type-detective.join4": "8 enfants jouent. 6 de plus se joignent à eux.",
+    "story-type-detective.join5": "9 livres. On en ajoute 4.",
+    "story-type-detective.join6": "Sam cueille 10 fleurs, puis 7 de plus.",
+    "story-type-detective.join7": "11 voitures. 3 de plus arrivent.",
+    "story-type-detective.take0": "7 biscuits. On en mange 3.",
+    "story-type-detective.take1": "9 ballons. 4 s'envolent.",
+    "story-type-detective.take2": "Tom a 8 bonbons. Il en donne 2.",
+    "story-type-detective.take3": "10 canards. 6 s'en vont.",
+    "story-type-detective.take4": "12 crayons. On en sort 5.",
+    "story-type-detective.take5": "Zoé a 14 autocollants. Elle en utilise 6.",
+    "story-type-detective.take6": "15 enfants dans un bus. 8 descendent.",
+    "story-type-detective.take7": "11 poissons. 4 vont dans un autre aquarium.",
+    "story-type-detective.part0": "3 voitures rouges et 4 bleues.",
+    "story-type-detective.part1": "8 filles et 7 garçons.",
+    "story-type-detective.part2": "5 pommes vertes et 6 rouges.",
+    "story-type-detective.part3": "9 vaches et 5 moutons.",
+    "story-type-detective.part4": "4 chats et 6 chiens.",
+    "story-type-detective.part5": "7 perles rouges et 8 bleues.",
+    "story-type-detective.compare0": "Ben a 9 cartes. Ella en a 5.",
+    "story-type-detective.compare1": "Une tour rouge a 8 cubes. Une bleue en a 12.",
+    "story-type-detective.compare2": "Kim a 10 coquillages. Raj en a 7.",
+    "story-type-detective.compare3": "14 garçons et 9 filles.",
+    "story-type-detective.compare4": "Nina a 13 autocollants. Omar en a 8.",
+    "story-type-detective.compare5": "Un chien a 4 jouets. Un chat en a 11.",
+    "hidden-number-stories.zoneCup": "sous le gobelet",
+    "hidden-number-stories.zoneKnown": "à côté du gobelet",
+    "hidden-number-stories.zonePile": "jetons de réserve",
+    "hidden-number-stories.tooFew": "L'histoire n'est pas encore équilibrée. Mets-en plus sous le gobelet.",
+    "hidden-number-stories.tooMany": "C'est trop. Essaie d'en mettre moins sous le gobelet.",
+    "cube-bar-story.zoneOne": "première partie",
+    "cube-bar-story.zoneTwo": "seconde partie",
+    "cube-bar-story.zonePile": "cubes",
+    "cube-bar-story.tooFew": "La barre doit montrer le total. Ajoute des cubes à cette partie.",
+    "cube-bar-story.tooMany": "La barre est trop longue. Enlève des cubes de cette partie.",
+    "story-to-sentence-match.sign": "Ajouter veut dire plus. Enlever veut dire moins.",
+    "story-to-sentence-match.order": "Relis l'histoire. Quel nombre vient en premier ?",
+    "story-to-sentence-match.total": "Le total va après le signe égal.",
+    "story-to-sentence-match.hidden": "Le nombre que tu ne connais pas va dans la place vide.",
+    "tell-how-you-know.start": "D'abord, on part du nombre qu'on a.",
+    "tell-how-you-know.order": "Raconte dans l'ordre : le départ, puis ajouter ou enlever, puis la réponse.",
+    "tell-how-you-know.spare": "Une carte n'appartient pas à cette histoire. Laisse-la de côté.",
+    "explain-it-to-the-puppet.count": "Recompte les jetons, un par un.",
+    "explain-it-to-the-puppet.puppet": "La marionnette s'est trompée. Compte chaque jeton une seule fois.",
+    "explain-it-to-the-puppet.sign": "Regarde le signe : ajouter, c'est plus, enlever, c'est moins.",
+    "spot-the-wrong-answer.countBack": "Recompte à rebours pour vérifier la réponse.",
+    "spot-the-wrong-answer.swap": "Échange les nombres : le total doit être le même.",
+    "spot-the-wrong-answer.draw": "Dessine-le et recompte pour vérifier.",
+    "spot-the-wrong-answer.puppet": "C'est la réponse de la marionnette. Elle n'est pas juste. Revérifie.",
     "mystery-rule-sort.groupA": "comme le premier exemple",
     "mystery-rule-sort.groupB": "comme le second exemple",
     "mystery-rule-sort.other": "autre",

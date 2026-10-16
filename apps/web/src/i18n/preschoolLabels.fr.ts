@@ -323,6 +323,14 @@ const unprefixedNames: Record<string, string> = {
   "block-graph-stack": "Graphique en blocs",
   "more-or-fewer-detective": "Détective plus ou moins",
   "bag-of-colours-guess": "Devine la couleur",
+  "plus-or-minus-story-sort": "Tri plus ou moins",
+  "story-type-detective": "Détective des histoires",
+  "hidden-number-stories": "Histoires à nombre caché",
+  "cube-bar-story": "Histoire en barres de cubes",
+  "story-to-sentence-match": "De l'histoire à l'opération",
+  "tell-how-you-know": "Dis comment tu sais",
+  "explain-it-to-the-puppet": "Explique à la marionnette",
+  "spot-the-wrong-answer": "Repère la mauvaise réponse",
 };
 
 export const preschoolLabelsFr: Record<string, string> = {
