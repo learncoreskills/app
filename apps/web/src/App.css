@@ -1297,6 +1297,124 @@ body {
   animation: shake 0.35s ease;
 }
 
+/* Illustration motion: subject card and topic tile art. Gentle loops, off for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .subject-card-illustration .art-drift,
+  .topic-tile-illustration .art-drift {
+    transform-box: view-box;
+    animation: art-drift 9s ease-in-out infinite;
+  }
+
+  .subject-card-illustration .art-drift-alt,
+  .topic-tile-illustration .art-drift-alt {
+    animation-duration: 11s;
+    animation-delay: -4s;
+  }
+
+  .subject-card-illustration .art-bob,
+  .topic-tile-illustration .art-glyphs > g {
+    animation: art-bob 3.2s ease-in-out infinite;
+  }
+
+  .topic-tile-illustration .art-glyphs > g:nth-child(2n) {
+    animation-delay: -1.6s;
+  }
+
+  .topic-tile-illustration .art-glyphs > g:nth-child(3n) {
+    animation-delay: -0.8s;
+  }
+
+  .subject-card-illustration .art-hop {
+    transform-box: fill-box;
+    animation: art-hop 2.4s ease-in-out infinite;
+  }
+
+  .subject-card-illustration .art-hop-alt {
+    animation-delay: -1.2s;
+  }
+
+  .subject-card-illustration .art-wiggle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: art-wiggle 2.6s ease-in-out infinite;
+  }
+
+  .subject-card-illustration .art-wiggle-alt {
+    animation-delay: -1.3s;
+  }
+
+  .subject-card-illustration .art-twinkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: art-twinkle 2.4s ease-in-out infinite;
+  }
+
+  .topic-tile-illustration .art-hand {
+    transform-box: view-box;
+    transform-origin: 160px 48px;
+    animation: art-spin 12s linear infinite;
+  }
+}
+
+@keyframes art-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes art-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-8px);
+  }
+  60% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes art-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-5px, 4px);
+  }
+}
+
+@keyframes art-wiggle {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes art-twinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.18) rotate(12deg);
+  }
+}
+
+@keyframes art-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Animations */
 
 @keyframes bob {

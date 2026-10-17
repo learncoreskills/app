@@ -43,42 +43,59 @@ function MathIllustration() {
       focusable="false"
     >
       <rect width="320" height="180" fill="#7c4dff" />
-      <circle cx="285" cy="20" r="70" fill="#5e35d8" />
-      <circle cx="20" cy="175" r="60" fill="#8e66ff" />
+      <circle className="art-drift" cx="285" cy="20" r="70" fill="#5e35d8" />
+      <circle className="art-drift art-drift-alt" cx="20" cy="175" r="60" fill="#8e66ff" />
       <rect x="86" y="22" width="148" height="136" rx="18" fill="#fff" />
       <rect x="86" y="22" width="148" height="34" rx="18" fill="#ffc93c" />
       <rect x="86" y="40" width="148" height="16" fill="#ffc93c" />
       <circle cx="106" cy="39" r="5" fill="#fff" opacity="0.8" />
       <circle cx="122" cy="39" r="5" fill="#fff" opacity="0.8" />
-      <rect x="102" y="70" width="34" height="34" rx="8" fill="#3fa9f5" />
-      <rect x="143" y="70" width="34" height="34" rx="8" fill="#3ecf6e" />
-      <rect x="184" y="70" width="34" height="34" rx="8" fill="#ff6f9c" />
-      <g
-        fill="#fff"
-        fontFamily="Baloo 2, Nunito, system-ui, sans-serif"
-        fontWeight="800"
-        fontSize="22"
-        textAnchor="middle"
-      >
-        <text x="119" y="94">3</text>
-        <text x="160" y="94">+</text>
-        <text x="201" y="94">4</text>
+      <g className="art-bob">
+        <rect x="102" y="70" width="34" height="34" rx="8" fill="#3fa9f5" />
+        <rect x="143" y="70" width="34" height="34" rx="8" fill="#3ecf6e" />
+        <rect x="184" y="70" width="34" height="34" rx="8" fill="#ff6f9c" />
+        <g
+          fill="#fff"
+          fontFamily="Baloo 2, Nunito, system-ui, sans-serif"
+          fontWeight="800"
+          fontSize="22"
+          textAnchor="middle"
+        >
+          <text x="119" y="94">3</text>
+          <text x="160" y="94">+</text>
+          <text x="201" y="94">4</text>
+        </g>
       </g>
-      <circle cx="120" cy="132" r="16" fill="#ff8a3d" />
-      <path d="M150 148l20-34 20 34z" fill="#7c4dff" />
-      <rect x="200" y="118" width="22" height="22" rx="5" fill="#00c2a8" />
+      <g className="art-hop">
+        <circle cx="120" cy="132" r="16" fill="#ff8a3d" />
+      </g>
+      <g className="art-hop art-hop-alt">
+        <path d="M150 148l20-34 20 34z" fill="#7c4dff" />
+      </g>
+      <g className="art-hop">
+        <rect x="200" y="118" width="22" height="22" rx="5" fill="#00c2a8" />
+      </g>
       <g
         fill="#fff"
         fontFamily="Baloo 2, Nunito, system-ui, sans-serif"
         fontWeight="800"
         textAnchor="middle"
       >
-        <rect x="24" y="52" width="40" height="40" rx="10" fill="#ff5d6c" transform="rotate(-10 44 72)" />
-        <text x="44" y="82" fontSize="26" transform="rotate(-10 44 72)">7</text>
-        <rect x="256" y="96" width="40" height="40" rx="10" fill="#3ecf6e" transform="rotate(9 276 116)" />
-        <text x="276" y="126" fontSize="26" transform="rotate(9 276 116)">9</text>
+        <g transform="rotate(-10 44 72)">
+          <g className="art-wiggle">
+            <rect x="24" y="52" width="40" height="40" rx="10" fill="#ff5d6c" />
+            <text x="44" y="82" fontSize="26">7</text>
+          </g>
+        </g>
+        <g transform="rotate(9 276 116)">
+          <g className="art-wiggle art-wiggle-alt">
+            <rect x="256" y="96" width="40" height="40" rx="10" fill="#3ecf6e" />
+            <text x="276" y="126" fontSize="26">9</text>
+          </g>
+        </g>
       </g>
       <path
+        className="art-twinkle"
         d="M262 30l6 13 14 2-10 10 3 14-13-7-13 7 3-14-10-10 14-2z"
         fill="#ffc93c"
       />

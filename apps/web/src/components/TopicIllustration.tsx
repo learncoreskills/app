@@ -125,7 +125,7 @@ const ART: Record<string, Art> = {
       <>
         <circle cx="160" cy="48" r="34" fill="#fff" />
         <circle cx="160" cy="48" r="29" fill="none" stroke="#5c6bc0" strokeWidth="3" />
-        <path d="M160 48V28M160 48l14 8" stroke="#ff5d6c" strokeWidth="5" strokeLinecap="round" fill="none" />
+        <path className="art-hand" d="M160 48V28M160 48l14 8" stroke="#ff5d6c" strokeWidth="5" strokeLinecap="round" fill="none" />
         <circle cx="160" cy="48" r="4" fill="#5e35d8" />
       </>
     ),
@@ -223,9 +223,9 @@ export function TopicIllustration({ topicId }: { topicId: string }) {
       focusable="false"
     >
       <rect width="320" height="96" fill={art.bg} />
-      <circle cx="295" cy="10" r="52" fill={art.dark} />
-      <circle cx="15" cy="92" r="42" fill={art.light} />
-      {art.glyphs}
+      <circle className="art-drift" cx="295" cy="10" r="52" fill={art.dark} />
+      <circle className="art-drift art-drift-alt" cx="15" cy="92" r="42" fill={art.light} />
+      <g className="art-glyphs">{art.glyphs}</g>
     </svg>
   );
 }
