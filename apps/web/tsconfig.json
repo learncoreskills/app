@@ -15,7 +15,8 @@
       "@learncoreskills/number-sense-*": ["../../node_modules/@learncoreskills/subject-math/packages/number-sense-*/src/index.ts"],
       "@learncoreskills/place-value-*": ["../../node_modules/@learncoreskills/subject-math/packages/place-value-*/src/index.ts"],
       "@learncoreskills/syllabus-content-*": ["../../node_modules/@learncoreskills/subject-math/packages/syllabus-content-*/src/index.ts"],
-      "@learncoreskills/template-*": ["../../node_modules/@learncoreskills/subject-math/packages/template-*/src/index.ts"]
+      "@learncoreskills/template-*": ["../../node_modules/@learncoreskills/subject-math/packages/template-*/src/index.ts"],
+      "@learncoreskills/topic-kit": ["../../node_modules/@learncoreskills/subject-math/packages/topic-kit/src/index.ts"]
     }
   },
   "include": ["src", "vite.config.ts", "scripts"]
