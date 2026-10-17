@@ -1385,4 +1385,704 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
     en: "Check the puppet's answer another way and put the right number in.",
     fr: "Vérifie la réponse de la marionnette d'une autre façon et mets le bon nombre.",
   },
+  "place-value-billion-reader": {
+    en: "Read a number into the billions in words and drag the digits into boxes grouped by billions, millions, thousands and ones.",
+    fr: "Lis un nombre jusqu'aux milliards en mots et glisse les chiffres dans des cases groupées en milliards, millions, milliers et unités.",
+  },
+  "billion-scale-explorer": {
+    en: "Stack thousands and millions: fill the missing number to build a billion out of 1 000s.",
+    fr: "Empile des milliers et des millions : complète le nombre manquant pour construire un milliard avec des 1 000.",
+  },
+  "how-long-is-a-billion-seconds": {
+    en: "Match a number of seconds to how long it really lasts, from minutes to years.",
+    fr: "Associe un nombre de secondes à sa vraie durée, des minutes aux années.",
+  },
+  "big-number-duel": {
+    en: "Two big numbers face each other: drag the sign that shows which one is bigger.",
+    fr: "Deux grands nombres s'affrontent : glisse le signe qui montre le plus grand.",
+  },
+  "population-ranking-board": {
+    en: "Rank towns by their number of people, from the smallest to the biggest or the other way round.",
+    fr: "Classe des villes selon leur nombre d'habitants, du plus petit au plus grand ou l'inverse.",
+  },
+  "round-the-headline": {
+    en: "Rewrite a news number with a round number, to the place the headline needs.",
+    fr: "Réécris un nombre d'actualité avec un nombre rond, à la position qu'il faut pour le titre.",
+  },
+  "about-how-many-sign": {
+    en: "Sort rounded numbers under the rounding they come from, as on signs and posters.",
+    fr: "Trie des nombres arrondis selon l'arrondi dont ils viennent, comme sur les panneaux et les affiches.",
+  },
+  "temperature-ladder-order": {
+    en: "Put temperatures above and below zero in order, from the coldest to the warmest.",
+    fr: "Mets des températures au-dessus et en dessous de zéro dans l'ordre, du plus froid au plus chaud.",
+  },
+  "integer-lift-game": {
+    en: "Read a signed card and ride the lift up or down, through floor zero, to the right floor.",
+    fr: "Lis une carte avec un signe et fais monter ou descendre l'ascenseur, en passant par l'étage zéro, jusqu'au bon étage.",
+  },
+  "hop-the-line-integers": {
+    en: "Work out sums like −3 + 5 and 2 − 6 by hopping on the line, then write the result with its sign.",
+    fr: "Calcule des sommes comme −3 + 5 et 2 − 6 en sautant sur la droite, puis écris le résultat avec son signe.",
+  },
+  "one-line-zoom": {
+    en: "Put fractions, decimals and whole numbers on one line, in the right order.",
+    fr: "Place des fractions, des décimaux et des entiers sur une seule droite, dans le bon ordre.",
+  },
+  "which-number-is-hiding": {
+    en: "Find the number hiding between two marks from a clue, and drag it into place.",
+    fr: "Trouve le nombre caché entre deux repères grâce à un indice, et glisse-le à sa place.",
+  },
+  "work-backwards-puzzles": {
+    en: "Undo a chain of steps from the end to find where a story started.",
+    fr: "Défais une chaîne d'étapes à partir de la fin pour trouver le début d'une histoire.",
+  },
+  "try-a-simpler-case": {
+    en: "Solve small cases first, spot the pattern, then use it for the big case.",
+    fr: "Résous d'abord de petits cas, repère la régularité, puis utilise-la pour le grand cas.",
+  },
+  "look-for-a-pattern-puzzles": {
+    en: "Find the pattern in a sequence, then use it to reach a far term.",
+    fr: "Trouve la régularité d'une suite, puis utilise-la pour atteindre un terme éloigné.",
+  },
+  "what-do-we-need-to-know": {
+    en: "Sort the facts of a story into needed, not needed and missing.",
+    fr: "Trie les informations d'une histoire en nécessaires, inutiles et manquantes.",
+  },
+  "spot-the-slip-worked-solution": {
+    en: "Check a worked solution line by line and find the step where it slips.",
+    fr: "Vérifie une solution rédigée ligne par ligne et trouve l'étape où elle se trompe.",
+  },
+  "shop-trip-puzzles": {
+    en: "Plan a shop trip with a fraction of the money and a percent of what is left.",
+    fr: "Planifie une sortie au magasin avec une fraction de l'argent et un pourcentage du reste.",
+  },
+  "draw-the-bar-first": {
+    en: "Draw the bar model in equal parts first, then find one part and the whole.",
+    fr: "Dessine d'abord le modèle en barres en parts égales, puis trouve une part et le tout.",
+  },
+  "sense-check-stamp": {
+    en: "Stamp each answer as sensible or not by comparing with real life.",
+    fr: "Tamponne chaque réponse raisonnable ou non en la comparant à la vie réelle.",
+  },
+  "calculator-keystroke-detective": {
+    en: "Sort calculator keystrokes into those that give the right output and those that do not.",
+    fr: "Trie des suites de touches de calculatrice : celles qui donnent le bon résultat et les autres.",
+  },
+  "probability-line-sorter": {
+    en: "Put events on the 0 to 1 line, from impossible to certain.",
+    fr: "Place des événements sur la droite de 0 à 1, de l'impossible au certain.",
+  },
+  "spinner-fraction-maker": {
+    en: "Name the chance of a spinner colour as a fraction of all the sectors.",
+    fr: "Nomme la chance d'une couleur de la roue en fraction de tous les secteurs.",
+  },
+  "bag-of-marbles-fraction": {
+    en: "Name the chance of a marble from the contents of a bag.",
+    fr: "Nomme la chance de piocher une bille à partir du contenu d'un sac.",
+  },
+  "fair-spinner-designer": {
+    en: "Add sectors so every colour has the same chance.",
+    fr: "Ajoute des secteurs pour que chaque couleur ait la même chance.",
+  },
+  "fair-or-unfair-sorter": {
+    en: "Sort games into fair ones and unfair ones.",
+    fr: "Trie des jeux en jeux équitables et jeux inéquitables.",
+  },
+  "predict-then-roll-lab": {
+    en: "Count the ways to make a total with two dice and predict how often it comes up.",
+    fr: "Compte les façons de faire un total avec deux dés et prévois sa fréquence.",
+  },
+  "trials-slider-lab": {
+    en: "Rank experiment results from the furthest to the closest to the prediction.",
+    fr: "Classe des résultats d'expériences du plus éloigné au plus proche de la prévision.",
+  },
+  "fair-or-rigged-detective": {
+    en: "Read the tally of die rolls and sort fair dice from rigged ones.",
+    fr: "Lis le décompte de lancers de dé et trie les dés équitables et les dés truqués.",
+  },
+  "data-set-mode-range-cards": {
+    en: "Read a data set and drag the mode, the biggest, the smallest and the range into place.",
+    fr: "Lis une série de données et glisse le mode, le plus grand, le plus petit et l'étendue à leur place.",
+  },
+  "level-the-towers-mean": {
+    en: "Share towers of blocks out equally to find the mean.",
+    fr: "Partage des tours de blocs également pour trouver la moyenne.",
+  },
+  "outlier-mean-trap": {
+    en: "Add one extreme value to a data set and see how far the mean moves.",
+    fr: "Ajoute une valeur extrême à une série et vois de combien la moyenne bouge.",
+  },
+  "which-average-best": {
+    en: "Sort data sets under the fairest summary: mean, median or mode.",
+    fr: "Trie des séries sous le résumé le plus juste : moyenne, médiane ou mode.",
+  },
+  "median-line-up-queue": {
+    en: "Line values up in order and find the one in the middle.",
+    fr: "Range des valeurs dans l'ordre et trouve celle du milieu.",
+  },
+  "pie-slice-percent-match": {
+    en: "Match pie slices given as fractions to their percentages.",
+    fr: "Associe des parts de tarte données en fractions à leurs pourcentages.",
+  },
+  "build-a-pie-from-percentages": {
+    en: "Add the sectors so far to find where each divider of a pie goes.",
+    fr: "Additionne les secteurs jusque-là pour trouver où va chaque séparateur d'une tarte.",
+  },
+  "pie-from-fractions-strip": {
+    en: "Fold a strip of squares into a pie and give each sector its squares.",
+    fr: "Plie une bande de carrés en tarte et donne à chaque secteur ses carrés.",
+  },
+  "estimate-between-points": {
+    en: "Estimate the value of a line graph between two marked readings.",
+    fr: "Estime la valeur d'un graphique linéaire entre deux mesures marquées.",
+  },
+  "best-graph-chooser": {
+    en: "Sort questions under the graph that answers them best: bar, line or pie.",
+    fr: "Trie des questions sous le graphique qui y répond le mieux : barres, ligne ou cercle.",
+  },
+  "same-data-three-graphs": {
+    en: "Turn the bars of a bar chart into the percents of a pie chart.",
+    fr: "Transforme les barres d'un diagramme en barres en pourcentages d'un diagramme circulaire.",
+  },
+  "truncated-axis-lens": {
+    en: "Sort graphs and surveys into the honest ones and the misleading ones.",
+    fr: "Trie des graphiques et des sondages en honnêtes et en trompeurs.",
+  },
+  "four-quadrant-battleship": {
+    en: "Find hidden ships on a grid with four quadrants using their coordinates.",
+    fr: "Trouve des bateaux cachés sur une grille à quatre quadrants avec leurs coordonnées.",
+  },
+  "complete-the-rectangle": {
+    en: "Three corners of a rectangle or parallelogram are shown: paint the fourth.",
+    fr: "Trois coins d'un rectangle ou d'un parallélogramme sont montrés : colorie le quatrième.",
+  },
+  "mirror-point-hunt": {
+    en: "Reflect a point in an axis and paint its mirror image.",
+    fr: "Fais la symétrie d'un point par rapport à un axe et colorie son image.",
+  },
+  "map-distance-measurer": {
+    en: "Use a map scale to turn centimetres on the map into real distances, and back.",
+    fr: "Utilise l'échelle d'une carte pour passer des centimètres de la carte aux distances réelles, et inversement.",
+  },
+  "scale-a-room-plan": {
+    en: "Draw a room to scale on a grid, using what one square stands for.",
+    fr: "Dessine une pièce à l'échelle sur une grille, avec ce que représente un carré.",
+  },
+  "scale-ratio-match": {
+    en: "Match a scale and a length on a map to the real distance.",
+    fr: "Associe une échelle et une longueur sur une carte à la distance réelle.",
+  },
+  "slide-to-target-grid": {
+    en: "Slide a shape by a given move and paint where it lands.",
+    fr: "Fais glisser une forme selon un déplacement donné et colorie où elle arrive.",
+  },
+  "mirror-line-grid-reflector": {
+    en: "Reflect a shape in a mirror line on a grid and paint the image.",
+    fr: "Fais la symétrie d'une forme par rapport à une droite miroir sur une grille et colorie l'image.",
+  },
+  "reflect-in-axes-coordinates": {
+    en: "Reflect points in the axes and write the new coordinates.",
+    fr: "Fais la symétrie de points dans les axes et écris les nouvelles coordonnées.",
+  },
+  "turn-it-90-explorer": {
+    en: "Turn a point a quarter turn or a half turn about the origin and write where it lands.",
+    fr: "Fais tourner un point d'un quart de tour ou d'un demi-tour autour de l'origine et écris où il arrive.",
+  },
+  "shape-family-tree-builder": {
+    en: "Sort shapes into the families they belong to: every square is also a rectangle and a rhombus.",
+    fr: "Trie des formes dans les familles auxquelles elles appartiennent : tout carré est aussi un rectangle et un losange.",
+  },
+  "mystery-shape-twenty-questions": {
+    en: "Match clues about sides, parallels and right angles to the mystery shape.",
+    fr: "Associe des indices sur les côtés, les parallèles et les angles droits à la forme mystère.",
+  },
+  "diagonal-detective": {
+    en: "Sort shapes by what their diagonals do: equal, crossing at right angles, both or neither.",
+    fr: "Trie des formes selon leurs diagonales : égales, perpendiculaires, les deux ou aucune.",
+  },
+  "circle-label-and-measure": {
+    en: "Match each description to centre, radius, diameter or circumference.",
+    fr: "Associe chaque description au centre, au rayon, au diamètre ou à la circonférence.",
+  },
+  "radius-diameter-flipper": {
+    en: "Flip between radius and diameter by doubling or halving.",
+    fr: "Passe du rayon au diamètre en doublant ou en prenant la moitié.",
+  },
+  "circle-in-a-box-measure": {
+    en: "A circle fits a box exactly: read the box to find its diameter and radius.",
+    fr: "Un cercle remplit exactement une boîte : lis la boîte pour trouver son diamètre et son rayon.",
+  },
+  "missing-angle-triangle-puzzle": {
+    en: "Find the missing angle of a triangle: the three angles make 180°.",
+    fr: "Trouve l'angle manquant d'un triangle : les trois angles font 180°.",
+  },
+  "quad-angle-tear-and-fit": {
+    en: "Fit the angles of a quadrilateral round a point: they make 360°.",
+    fr: "Rassemble les angles d'un quadrilatère autour d'un point : ils font 360°.",
+  },
+  "crossing-lines-angle-pairs": {
+    en: "Two lines cross: find the opposite angle and the angles beside it.",
+    fr: "Deux droites se croisent : trouve l'angle opposé et les angles voisins.",
+  },
+  "find-the-crossed-angle": {
+    en: "Find an unknown angle at a crossing or on a straight line.",
+    fr: "Trouve un angle inconnu à un croisement ou sur une droite.",
+  },
+  "protractor-triangle-builder": {
+    en: "Put the steps of drawing a triangle from a side and two angles in the right order.",
+    fr: "Mets dans l'ordre les étapes pour tracer un triangle à partir d'un côté et de deux angles.",
+  },
+  "net-fold-tester": {
+    en: "Read the faces of a net and sort it under the solid it folds into.",
+    fr: "Lis les faces d'un patron et trie-le sous le solide qu'il forme.",
+  },
+  "top-front-side-match": {
+    en: "Match each solid to its top, front and side views.",
+    fr: "Associe chaque solide à ses vues de dessus, de face et de côté.",
+  },
+  "build-from-views": {
+    en: "Read a top plan of stacked cubes to find the front view and the total.",
+    fr: "Lis un plan de dessus de piles de cubes pour trouver la vue de face et le total.",
+  },
+  "best-buy-shelf": {
+    en: "Rank shelf offers from the best buy to the dearest by finding the price of one.",
+    fr: "Classe des offres de l'étagère de la meilleure affaire à la plus chère en trouvant le prix d'un.",
+  },
+  "sale-price-calculator-shop": {
+    en: "Work out the discount and the new price shown on the sale sign.",
+    fr: "Calcule la remise et le nouveau prix affiché sur le panneau de soldes.",
+  },
+  "discount-ladder": {
+    en: "Match 10%, 20% and 25% discounts of one item to the prices they give.",
+    fr: "Associe des remises de 10 %, 20 % et 25 % d'un même article aux prix qu'elles donnent.",
+  },
+  "twenty-euro-basket": {
+    en: "Work out the new prices and fill the basket without going over the budget.",
+    fr: "Calcule les nouveaux prix et remplis le panier sans dépasser le budget.",
+  },
+  "receipt-error-hunt": {
+    en: "Find the wrong lines on a till receipt: bad total, bad discount or bad addition.",
+    fr: "Trouve les lignes fausses d'un ticket de caisse : mauvais total, mauvaise remise ou mauvaise addition.",
+  },
+  "change-check-till": {
+    en: "Add up the items, then check the change handed back.",
+    fr: "Additionne les articles, puis vérifie la monnaie rendue.",
+  },
+  "decimal-hours-converter": {
+    en: "Slide between decimal hours like 2.5 h and hours and minutes.",
+    fr: "Passe des heures décimales comme 2,5 h aux heures et minutes.",
+  },
+  "minutes-to-hours-and-minutes": {
+    en: "Add and subtract times in hours and minutes, carrying and borrowing an hour.",
+    fr: "Additionne et soustrais des durées en heures et minutes, avec retenue et emprunt d'une heure.",
+  },
+  "timetable-detective": {
+    en: "Read departure and arrival times and match them to how long the trip takes.",
+    fr: "Lis les heures de départ et d'arrivée et associe-les à la durée du trajet.",
+  },
+  "journey-duration-calculator": {
+    en: "Hop through the stops of a journey and add the legs to find the total time.",
+    fr: "Passe d'arrêt en arrêt et additionne les étapes pour trouver la durée totale.",
+  },
+  "overnight-train-planner": {
+    en: "Plan a night journey, find the arrival time and track the change of date.",
+    fr: "Planifie un voyage de nuit, trouve l'heure d'arrivée et suis le changement de date.",
+  },
+  "world-clock-sun-map": {
+    en: "Find the time in another city and see if the sun is up or it is night.",
+    fr: "Trouve l'heure dans une autre ville et vois s'il fait jour ou nuit.",
+  },
+  "schedule-the-call": {
+    en: "Sort call times into the ones that work for two cities and the ones that do not.",
+    fr: "Trie des heures d'appel : celles qui conviennent à deux villes et celles qui ne conviennent pas.",
+  },
+  "time-difference-ruler": {
+    en: "Slide a clock strip by the time difference to read the hours of another city.",
+    fr: "Fais glisser une bande d'horloges du décalage horaire pour lire les heures d'une autre ville.",
+  },
+  "decimal-unit-converter": {
+    en: "Convert decimal lengths, masses and volumes by moving the decimal point.",
+    fr: "Convertis des longueurs, des masses et des volumes décimaux en déplaçant la virgule.",
+  },
+  "unit-ladder-climb": {
+    en: "Climb the ladder of metric units, filling the factor of every rung.",
+    fr: "Monte l'échelle des unités métriques en remplissant le facteur de chaque barreau.",
+  },
+  "which-unit-matchmaker": {
+    en: "Sort real objects under the unit that fits them: mm, cm, m, km, g, kg or tonnes.",
+    fr: "Trie des objets réels sous l'unité qui leur convient : mm, cm, m, km, g, kg ou tonnes.",
+  },
+  "pound-or-kilo-guess": {
+    en: "Guess which is bigger, using rough equivalents like 1 lb ≈ 450 g and 1 mile ≈ 1.6 km.",
+    fr: "Devine lequel est le plus grand, avec des équivalents approchés comme 1 lb ≈ 450 g et 1 mille ≈ 1,6 km.",
+  },
+  "pace-it-out-estimator": {
+    en: "Estimate a length from the length of your own pace or hand span.",
+    fr: "Estime une longueur à partir de la longueur de ton propre pas ou de ta main.",
+  },
+  "shear-the-rectangle": {
+    en: "Slide a slice of a parallelogram to make a rectangle, then find its area.",
+    fr: "Glisse une tranche d'un parallélogramme pour faire un rectangle, puis trouve son aire.",
+  },
+  "base-and-height-hunt": {
+    en: "Sort the sides of parallelograms into base, height and slanted side.",
+    fr: "Trie les côtés de parallélogrammes en base, hauteur et côté penché.",
+  },
+  "half-a-rectangle-triangle": {
+    en: "Copy a triangle to make a rectangle, then halve it to find the triangle's area.",
+    fr: "Copie un triangle pour faire un rectangle, puis prends la moitié pour trouver l'aire du triangle.",
+  },
+  "l-shape-garden-planner": {
+    en: "Plan an L-shaped garden: find its area, its fence length and the cost.",
+    fr: "Planifie un jardin en L : trouve son aire, la longueur de sa clôture et le coût.",
+  },
+  "stack-the-unit-cubes": {
+    en: "Fill a box with unit cubes layer by layer to find its volume.",
+    fr: "Remplis une boîte de cubes unités couche par couche pour trouver son volume.",
+  },
+  "fill-the-tank-capacity": {
+    en: "Find a tank's volume in cm³ and turn it into litres.",
+    fr: "Trouve le volume d'un réservoir en cm³ et change-le en litres.",
+  },
+  "expression-story-match": {
+    en: "Match a sentence like '5 more than a number' to the expression with a letter.",
+    fr: "Associe une phrase comme « 5 de plus qu'un nombre » à l'expression avec une lettre.",
+  },
+  "formula-machine": {
+    en: "Put values into a formula like P = 2 × (l + w) and read the output.",
+    fr: "Mets des valeurs dans une formule comme P = 2 × (l + w) et lis le résultat.",
+  },
+  "balance-scale-equation-puzzle": {
+    en: "Keep the scale level by doing the opposite operation on both sides, then find n.",
+    fr: "Garde la balance en équilibre en faisant l'opération contraire des deux côtés, puis trouve n.",
+  },
+  "two-step-mystery-number": {
+    en: "Undo two steps of a clue, one at a time, to find the mystery number.",
+    fr: "Défais les deux étapes d'un indice, une à la fois, pour trouver le nombre mystère.",
+  },
+  "undo-the-steps-machine": {
+    en: "Put the undo steps in the right order to run a number machine backwards.",
+    fr: "Mets les étapes contraires dans le bon ordre pour faire marcher une machine à nombres à l'envers.",
+  },
+  "sum-ten-pairs-grid": {
+    en: "Paint every pair of numbers on a grid that fits a rule like a + b = 10.",
+    fr: "Colorie sur une grille toutes les paires de nombres qui respectent une règle comme a + b = 10.",
+  },
+  "matchstick-pattern-rule": {
+    en: "Find the rule that gives the number of sticks in any figure of a pattern.",
+    fr: "Trouve la règle qui donne le nombre d'allumettes de n'importe quelle figure d'un motif.",
+  },
+  "term-fifty-predictor": {
+    en: "Use a rule to jump straight to the 50th (or 100th) term of a pattern.",
+    fr: "Utilise une règle pour aller droit au 50e (ou au 100e) terme d'un motif.",
+  },
+  "rule-to-term-machine": {
+    en: "Enter a position into a rule and match it to the term it gives.",
+    fr: "Mets une position dans une règle et associe-la au terme obtenu.",
+  },
+  "twin-pattern-table": {
+    en: "Fill a table from two rules and read across to see the pairs.",
+    fr: "Remplis un tableau à partir de deux règles et lis en travers pour voir les paires.",
+  },
+  "plot-the-twin-patterns": {
+    en: "Plot the pairs of two patterns as points and watch them line up.",
+    fr: "Place les paires de deux motifs en points et regarde-les s'aligner.",
+  },
+  "pair-relationship-spotter": {
+    en: "Name the link between two patterns, such as times 2 or plus 3.",
+    fr: "Nomme le lien entre deux motifs, comme fois 2 ou plus 3.",
+  },
+  "fraction-to-decimal-machine": {
+    en: "Divide the top by the bottom of a fraction and watch the decimal and the percent appear.",
+    fr: "Divise le haut par le bas d'une fraction et regarde apparaître le décimal et le pourcentage.",
+  },
+  "fdp-ranking-ladder": {
+    en: "Climb a ladder by putting fractions, decimals and percents in order.",
+    fr: "Monte une échelle en rangeant des fractions, des décimaux et des pourcentages dans l'ordre.",
+  },
+  "closest-to-half-sorter": {
+    en: "Sort fractions, decimals and percents by how they compare with one half.",
+    fr: "Trie des fractions, des décimaux et des pourcentages selon leur place par rapport à un demi.",
+  },
+  "percent-by-building-blocks": {
+    en: "Build any percent of an amount from 10%, 5% and 1% blocks.",
+    fr: "Construis n'importe quel pourcentage d'une quantité avec des blocs de 10 %, 5 % et 1 %.",
+  },
+  "sale-sign-puzzle": {
+    en: "Match shop signs like 25% off or 10% more to the new price.",
+    fr: "Associe des panneaux comme 25 % de remise ou 10 % de plus au nouveau prix.",
+  },
+  "what-percent-spinner": {
+    en: "Turn a part and a whole into a fraction, then into a percent.",
+    fr: "Transforme une partie et un tout en fraction, puis en pourcentage.",
+  },
+  "test-score-percent-cards": {
+    en: "Match test scores like 18 out of 24 to their percent.",
+    fr: "Associe des notes comme 18 sur 24 à leur pourcentage.",
+  },
+  "percent-detective": {
+    en: "A clue gives a part and its percent: find one block, then deduce the whole.",
+    fr: "Un indice donne une partie et son pourcentage : trouve un bloc, puis déduis le tout.",
+  },
+  "reverse-the-sale": {
+    en: "From the sale price and the discount, work back to the original price.",
+    fr: "À partir du prix soldé et de la remise, retrouve le prix de départ.",
+  },
+  "ratio-tower-match": {
+    en: "Match towers of coloured blocks to their a:b or a:b:c ratio cards.",
+    fr: "Associe des tours de blocs colorés à leurs cartes de rapport a:b ou a:b:c.",
+  },
+  "ratio-simplify-race": {
+    en: "Divide every part of a ratio by the same number to reach its simplest form.",
+    fr: "Divise chaque terme d'un rapport par le même nombre pour atteindre sa forme la plus simple.",
+  },
+  "share-the-prize-ratio": {
+    en: "Split a prize in a ratio, then check the shares add back up.",
+    fr: "Partage un prix selon un rapport, puis vérifie que les parts redonnent le total.",
+  },
+  "recipe-ratio-mixer": {
+    en: "Scale a recipe up or down by the same factor so it keeps its taste.",
+    fr: "Agrandis ou réduis une recette du même facteur pour qu'elle garde son goût.",
+  },
+  "speed-and-rate-race": {
+    en: "Find a speed from a distance and a time, then predict a new distance.",
+    fr: "Trouve une vitesse à partir d'une distance et d'un temps, puis prévois une nouvelle distance.",
+  },
+  "unit-rate-grocery": {
+    en: "Find the cost of one item, then use it to price any amount.",
+    fr: "Trouve le prix d'un article, puis utilise-le pour fixer le prix de n'importe quelle quantité.",
+  },
+  "unit-conversion-ratio-puzzle": {
+    en: "Convert lengths, masses, times and speeds one unit at a time.",
+    fr: "Convertis des longueurs, des masses, des durées et des vitesses une unité à la fois.",
+  },
+  "conversion-chain-builder": {
+    en: "Match each conversion to the chain of factors that does it.",
+    fr: "Associe chaque conversion à la chaîne de facteurs qui la réalise.",
+  },
+  "common-denominator-matcher": {
+    en: "Match two fractions to their versions cut into the same-size pieces.",
+    fr: "Associe deux fractions à leurs versions découpées en parts de même taille.",
+  },
+  "fraction-wall-find-the-match": {
+    en: "Sort bars of a fraction wall under the fraction they are equal to.",
+    fr: "Trie les barres d'un mur de fractions sous la fraction à laquelle elles sont égales.",
+  },
+  "fraction-sum-race": {
+    en: "Add and subtract fractions with different denominators, step by step, then simplify.",
+    fr: "Additionne et soustrais des fractions de dénominateurs différents, étape par étape, puis simplifie.",
+  },
+  "mixed-number-error-hunt": {
+    en: "Sort the steps of a mixed-number sum into the correct ones and the slips.",
+    fr: "Trie les étapes d'un calcul de nombres mixtes en étapes justes et en erreurs.",
+  },
+  "fraction-number-line-sorter": {
+    en: "Put fractions and mixed numbers above 1 in order on a line.",
+    fr: "Range sur une droite des fractions et des nombres mixtes plus grands que 1.",
+  },
+  "share-pizzas-fairly": {
+    en: "Share pizzas fairly and write each share as a fraction or a mixed number.",
+    fr: "Partage des pizzas équitablement et écris chaque part en fraction ou en nombre mixte.",
+  },
+  "fraction-of-a-crowd": {
+    en: "Find a fraction of a group: one part first, then as many parts as you need.",
+    fr: "Trouve une fraction d'un groupe : une part d'abord, puis autant de parts qu'il faut.",
+  },
+  "times-whole-bar": {
+    en: "See a whole number times a fraction as the same fraction added again and again.",
+    fr: "Vois un entier fois une fraction comme la même fraction ajoutée plusieurs fois.",
+  },
+  "area-model-fraction-grid": {
+    en: "Shade a fraction of the width and of the height; the double-shaded part is the product.",
+    fr: "Colorie une fraction de la largeur et de la hauteur ; la partie doublement coloriée est le produit.",
+  },
+  "share-a-slice-fairly": {
+    en: "Split one slice among friends, or count how many slices fit, and name the answer.",
+    fr: "Partage une part entre amis, ou compte combien de parts y entrent, et nomme le résultat.",
+  },
+  "fraction-strip-division": {
+    en: "Rename two fractions with the same denominator to see how many of one fit in the other.",
+    fr: "Réécris deux fractions avec le même dénominateur pour voir combien de l'une entrent dans l'autre.",
+  },
+  "how-many-fit-tracks": {
+    en: "Match each track and piece length to the number of pieces that fit.",
+    fr: "Associe chaque longueur de piste et de morceau au nombre de morceaux qui y entrent.",
+  },
+  "find-the-whole-bar-puzzle": {
+    en: "A shaded part of a bar is given: find one piece, then rebuild the whole bar.",
+    fr: "On donne une partie coloriée d'une barre : trouve un morceau, puis reconstruis toute la barre.",
+  },
+  "part-to-whole-restorer": {
+    en: "Match each fraction clue to the full amount it comes from.",
+    fr: "Associe chaque indice de fraction au tout dont il vient.",
+  },
+  "simplify-with-common-factors": {
+    en: "Find the common factor, divide the top and the bottom, and reach lowest terms.",
+    fr: "Trouve le facteur commun, divise le haut et le bas, et arrive à la forme irréductible.",
+  },
+  "lowest-terms-fraction-wall": {
+    en: "Sort fractions into those already in lowest terms and those that can be simplified.",
+    fr: "Trie des fractions : celles déjà irréductibles et celles qui peuvent se simplifier.",
+  },
+  "prime-sieve-race": {
+    en: "Strike out the multiples of small primes, or paint the primes below 100, on a number chart.",
+    fr: "Barre les multiples des petits nombres premiers, ou colorie les nombres premiers de moins de 100, sur une grille.",
+  },
+  "prime-or-composite-sorter": {
+    en: "Sort numbers into prime and composite, and see a factor of every composite.",
+    fr: "Trie des nombres en premiers et composés, et vois un facteur de chaque nombre composé.",
+  },
+  "factor-tree-builder": {
+    en: "Split a number down the tree and write its prime factors from smallest to biggest.",
+    fr: "Coupe un nombre le long de l'arbre et écris ses facteurs premiers du plus petit au plus grand.",
+  },
+  "prime-factor-fingerprint": {
+    en: "Match each number to its prime-factor fingerprint.",
+    fr: "Associe chaque nombre à son empreinte de facteurs premiers.",
+  },
+  "tile-the-floor-hcf": {
+    en: "Find the biggest square tile that fits a floor exactly, the highest common factor.",
+    fr: "Trouve le plus grand carreau carré qui couvre exactement un sol : le plus grand facteur commun.",
+  },
+  "coprime-matchmaker": {
+    en: "Pair each number with the partner that shares no factor with it except 1.",
+    fr: "Associe chaque nombre au partenaire avec qui il n'a aucun facteur commun autre que 1.",
+  },
+  "hcf-lcm-word-puzzles": {
+    en: "Sort the minutes when two buses or lights come back to find when they meet again.",
+    fr: "Trie les minutes où deux bus ou deux lumières reviennent, pour trouver quand ils se retrouvent.",
+  },
+  "lcm-lights-flash": {
+    en: "Two lights flash at different rates: paint the seconds when they flash together.",
+    fr: "Deux lumières clignotent à des rythmes différents : colorie les secondes où elles clignotent ensemble.",
+  },
+  "divisible-or-not-sorter": {
+    en: "Slide numbers into the right bins using the divisibility tests, without dividing.",
+    fr: "Fais glisser les nombres dans les bonnes cases avec les critères de divisibilité, sans diviser.",
+  },
+  "explore-divisible-by-8-and-11": {
+    en: "A guided lab for two new tests: the last three digits for 8 and the alternating sum for 11.",
+    fr: "Un labo guidé pour deux nouveaux critères : les trois derniers chiffres pour 8 et la somme alternée pour 11.",
+  },
+  "divisibility-detective": {
+    en: "Use divisibility clues to name the mystery number among the suspects.",
+    fr: "Utilise des indices de divisibilité pour nommer le nombre mystère parmi les suspects.",
+  },
+  "square-cube-staircase": {
+    en: "Build squares and cubes from their factors and read off the number.",
+    fr: "Construis des carrés et des cubes avec leurs facteurs et lis le nombre obtenu.",
+  },
+  "square-and-cube-flashmatch": {
+    en: "Match each square or cube card to its value.",
+    fr: "Associe chaque carte carré ou cube à sa valeur.",
+  },
+  "triangular-number-stairs": {
+    en: "Stack dots in triangles and use the pattern to find triangular numbers.",
+    fr: "Empile des points en triangles et utilise la régularité pour trouver les nombres triangulaires.",
+  },
+  "handshake-triangle-numbers": {
+    en: "Match a group size to its number of handshakes and spot the triangular numbers.",
+    fr: "Associe la taille d'un groupe à son nombre de poignées de main et repère les nombres triangulaires.",
+  },
+  "split-and-multiply-race": {
+    en: "Split a 2-digit number into tens and ones, multiply each part, then add the two products.",
+    fr: "Sépare un nombre à 2 chiffres en dizaines et unités, multiplie chaque partie, puis additionne les deux produits.",
+  },
+  "zeros-sidestep": {
+    en: "Step the zeros aside, do the basic fact, then put the zeros back on the answer.",
+    fr: "Mets les zéros de côté, fais le calcul de base, puis remets les zéros sur la réponse.",
+  },
+  "tens-and-hundreds-blitz": {
+    en: "Match products of multiples of 10 and 100 to their answers, with no timer.",
+    fr: "Associe des produits de multiples de 10 et de 100 à leurs réponses, sans chronomètre.",
+  },
+  "decimal-pairs-to-one": {
+    en: "Find the decimal partner that makes 1 or 10, then drop it on its sum.",
+    fr: "Trouve le partenaire décimal qui complète 1 ou 10, puis dépose-le sur sa somme.",
+  },
+  "known-fact-derive-puzzle": {
+    en: "Use a known fact like 4 × 3 = 12 to work out 4 × 0.3 or 40 × 30.",
+    fr: "Utilise un calcul connu comme 4 × 3 = 12 pour trouver 4 × 0,3 ou 40 × 30.",
+  },
+  "unit-fraction-first": {
+    en: "Find one share of an amount, then use it to find several shares, like 3/8 from 1/8.",
+    fr: "Trouve une part d'une quantité, puis utilise-la pour plusieurs parts, comme 3/8 à partir de 1/8.",
+  },
+  "quarter-and-three-quarters-shop": {
+    en: "Shop signs offer 25% or 75% of a price: halve and halve again, or take three quarters.",
+    fr: "Les panneaux annoncent 25 % ou 75 % d'un prix : prends la moitié de la moitié, ou trois quarts.",
+  },
+  "halve-the-halve": {
+    en: "Match 25%, 50% and 75% of an amount to the answers by halving.",
+    fr: "Associe 25 %, 50 % et 75 % d'une quantité aux réponses en prenant des moitiés.",
+  },
+  "round-then-calc-estimator": {
+    en: "Round the numbers to easy ones, work out the estimate and drag it into place.",
+    fr: "Arrondis les nombres à des nombres faciles, calcule l'estimation et glisse-la à sa place.",
+  },
+  "ten-times-too-big-spotter": {
+    en: "Sort answers into the sensible one and those that are out by a power of ten.",
+    fr: "Trie les réponses : la raisonnable et celles décalées d'une puissance de dix.",
+  },
+  "answer-in-the-right-ballpark": {
+    en: "Match each calculation to the size of its answer before you work it out.",
+    fr: "Associe chaque calcul à la taille de sa réponse avant de le résoudre.",
+  },
+  "partial-products-grid": {
+    en: "Multiply by the ones, then by the tens, drag each partial product into its row and add them up.",
+    fr: "Multiplie par les unités, puis par les dizaines, glisse chaque produit partiel dans sa ligne et additionne.",
+  },
+  "money-times-whole-machine": {
+    en: "Buy several items with a decimal price, or share a bill, and drag the exact amount into place.",
+    fr: "Achète plusieurs articles à prix décimal, ou partage une addition, et glisse le montant exact à sa place.",
+  },
+  "decimal-scaling-machine": {
+    en: "Scale decimals into whole numbers, multiply, then scale back to find a decimal product.",
+    fr: "Transforme des décimaux en entiers, multiplie, puis remets à l'échelle pour trouver un produit décimal.",
+  },
+  "area-of-a-decimal-rectangle": {
+    en: "Shade a rectangle on a 100-square to see a decimal times a decimal as an area.",
+    fr: "Colorie un rectangle sur un carré de 100 pour voir un décimal fois un décimal comme une aire.",
+  },
+  "long-division-error-hunt": {
+    en: "Sort the steps of a long division into correct steps and slips.",
+    fr: "Trie les étapes d'une division posée en étapes justes et en erreurs.",
+  },
+  "remainder-in-the-story": {
+    en: "Decide whether a story needs a remainder, a fraction or a decimal for its leftover.",
+    fr: "Décide si une histoire demande un reste, une fraction ou un décimal pour ce qui reste.",
+  },
+  "share-the-leftover": {
+    en: "Divide, then turn the remainder into a fraction of the share.",
+    fr: "Divise, puis transforme le reste en fraction de la part.",
+  },
+  "equal-quotient-pairs": {
+    en: "Match divisions with decimals to the whole-number divisions that give the same answer.",
+    fr: "Associe des divisions de décimaux aux divisions d'entiers qui donnent la même réponse.",
+  },
+  "how-many-quarters-fit": {
+    en: "Scale both numbers to whole numbers to count how many small glasses fill a jug.",
+    fr: "Transforme les deux nombres en entiers pour compter combien de petits verres remplissent une carafe.",
+  },
+  "expression-tower-puzzle": {
+    en: "Place the brackets so the calculation reaches the target.",
+    fr: "Place les parenthèses pour que le calcul atteigne le but.",
+  },
+  "power-first-spotter": {
+    en: "Put the steps of an expression with brackets and powers in the order you would do them.",
+    fr: "Mets les étapes d'une expression avec parenthèses et puissances dans l'ordre où on les fait.",
+  },
+  "method-matchmaker": {
+    en: "Send each calculation to the tool that suits it: head, paper or calculator.",
+    fr: "Envoie chaque calcul vers l'outil qui lui convient : tête, papier ou calculatrice.",
+  },
+  "line-up-the-point-columns": {
+    en: "Add and subtract decimals of different lengths in columns, with the place of every digit named.",
+    fr: "Additionne et soustrais des décimaux de longueurs différentes en colonnes, avec le nom de chaque position.",
+  },
+  "column-slip-hunt": {
+    en: "Sort worked decimal sums into the ones that are right and the ones with a slip.",
+    fr: "Trie des calculs de décimaux en ceux qui sont justes et ceux qui contiennent une erreur.",
+  },
 };

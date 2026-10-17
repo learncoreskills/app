@@ -730,6 +730,712 @@ export type PlainStringKey =
   | "partition-and-jump.onesOnly"
   | "partition-and-jump.tensAsOnes"
   | "partition-and-jump.wrongWay"
+  | "place-value-billion-reader.ones"
+  | "place-value-billion-reader.thousands"
+  | "place-value-billion-reader.millions"
+  | "place-value-billion-reader.billions"
+  | "place-value-billion-reader.groups"
+  | "place-value-billion-reader.zeros"
+  | "billion-scale-explorer.times"
+  | "billion-scale-explorer.zeros"
+  | "how-long-is-a-billion-seconds.s3"
+  | "how-long-is-a-billion-seconds.s4"
+  | "how-long-is-a-billion-seconds.s5"
+  | "how-long-is-a-billion-seconds.s6"
+  | "how-long-is-a-billion-seconds.s7"
+  | "how-long-is-a-billion-seconds.s8"
+  | "how-long-is-a-billion-seconds.s9"
+  | "how-long-is-a-billion-seconds.hint"
+  | "big-number-duel.digits"
+  | "big-number-duel.left"
+  | "big-number-duel.equal"
+  | "population-ranking-board.length"
+  | "population-ranking-board.left"
+  | "population-ranking-board.way"
+  | "round-the-headline.next"
+  | "round-the-headline.place"
+  | "about-how-many-sign.p10"
+  | "about-how-many-sign.p100"
+  | "about-how-many-sign.p1000"
+  | "about-how-many-sign.p10000"
+  | "about-how-many-sign.p100000"
+  | "about-how-many-sign.p1000000"
+  | "about-how-many-sign.p10000000"
+  | "about-how-many-sign.rule"
+  | "about-how-many-sign.next"
+  | "temperature-ladder-order.below"
+  | "temperature-ladder-order.way"
+  | "integer-lift-game.short"
+  | "integer-lift-game.zero"
+  | "integer-lift-game.way"
+  | "hop-the-line-integers.sign"
+  | "hop-the-line-integers.zero"
+  | "one-line-zoom.compare"
+  | "one-line-zoom.neg"
+  | "one-line-zoom.way"
+  | "which-number-is-hiding.half"
+  | "which-number-is-hiding.quarter"
+  | "which-number-is-hiding.between"
+  | "work-backwards-puzzles.undo"
+  | "work-backwards-puzzles.order"
+  | "try-a-simpler-case.small"
+  | "try-a-simpler-case.rule"
+  | "look-for-a-pattern-puzzles.next"
+  | "look-for-a-pattern-puzzles.term"
+  | "what-do-we-need-to-know.need"
+  | "what-do-we-need-to-know.extra"
+  | "what-do-we-need-to-know.missing"
+  | "what-do-we-need-to-know.hintNeed"
+  | "what-do-we-need-to-know.hintExtra"
+  | "what-do-we-need-to-know.hintMissing"
+  | "spot-the-slip-worked-solution.check"
+  | "spot-the-slip-worked-solution.first"
+  | "shop-trip-puzzles.fraction"
+  | "shop-trip-puzzles.percent"
+  | "draw-the-bar-first.parts"
+  | "draw-the-bar-first.one"
+  | "draw-the-bar-first.whole"
+  | "sense-check-stamp.ok"
+  | "sense-check-stamp.no"
+  | "sense-check-stamp.hintOk"
+  | "sense-check-stamp.hintNo"
+  | "sense-check-stamp.c1"
+  | "sense-check-stamp.c2"
+  | "sense-check-stamp.c3"
+  | "sense-check-stamp.c4"
+  | "sense-check-stamp.c5"
+  | "sense-check-stamp.c6"
+  | "sense-check-stamp.n1"
+  | "sense-check-stamp.n2"
+  | "sense-check-stamp.n3"
+  | "sense-check-stamp.n4"
+  | "sense-check-stamp.n5"
+  | "sense-check-stamp.n6"
+  | "calculator-keystroke-detective.right"
+  | "calculator-keystroke-detective.wrong"
+  | "calculator-keystroke-detective.brackets"
+  | "calculator-keystroke-detective.point"
+  | "calculator-keystroke-detective.percent"
+  | "calculator-keystroke-detective.key"
+  | "calculator-keystroke-detective.estimate"
+  | "probability-line-sorter.imp"
+  | "probability-line-sorter.sixth"
+  | "probability-line-sorter.third"
+  | "probability-line-sorter.half"
+  | "probability-line-sorter.twothirds"
+  | "probability-line-sorter.threeq"
+  | "probability-line-sorter.ninety"
+  | "probability-line-sorter.sure"
+  | "probability-line-sorter.hint"
+  | "probability-line-sorter.way"
+  | "spinner-fraction-maker.parts"
+  | "spinner-fraction-maker.flip"
+  | "spinner-fraction-maker.simplify"
+  | "bag-of-marbles-fraction.parts"
+  | "bag-of-marbles-fraction.total"
+  | "bag-of-marbles-fraction.not"
+  | "fair-spinner-designer.equal"
+  | "fair-spinner-designer.count"
+  | "fair-or-unfair-sorter.fair"
+  | "fair-or-unfair-sorter.unfair"
+  | "fair-or-unfair-sorter.f1"
+  | "fair-or-unfair-sorter.f2"
+  | "fair-or-unfair-sorter.f3"
+  | "fair-or-unfair-sorter.f4"
+  | "fair-or-unfair-sorter.f5"
+  | "fair-or-unfair-sorter.u1"
+  | "fair-or-unfair-sorter.u2"
+  | "fair-or-unfair-sorter.u3"
+  | "fair-or-unfair-sorter.u4"
+  | "fair-or-unfair-sorter.u5"
+  | "fair-or-unfair-sorter.hintFair"
+  | "fair-or-unfair-sorter.hintUnfair"
+  | "predict-then-roll-lab.ways"
+  | "predict-then-roll-lab.predict"
+  | "trials-slider-lab.closer"
+  | "trials-slider-lab.way"
+  | "fair-or-rigged-detective.fair"
+  | "fair-or-rigged-detective.rigged"
+  | "fair-or-rigged-detective.fairHint"
+  | "fair-or-rigged-detective.riggedHint"
+  | "data-set-mode-range-cards.mode"
+  | "data-set-mode-range-cards.high"
+  | "data-set-mode-range-cards.low"
+  | "data-set-mode-range-cards.range"
+  | "data-set-mode-range-cards.modeHint"
+  | "data-set-mode-range-cards.rangeHint"
+  | "level-the-towers-mean.total"
+  | "level-the-towers-mean.count"
+  | "outlier-mean-trap.add"
+  | "outlier-mean-trap.count"
+  | "which-average-best.mean"
+  | "which-average-best.median"
+  | "which-average-best.mode"
+  | "which-average-best.meanHint"
+  | "which-average-best.medianHint"
+  | "which-average-best.modeHint"
+  | "median-line-up-queue.sort"
+  | "median-line-up-queue.middle"
+  | "pie-slice-percent-match.hint"
+  | "build-a-pie-from-percentages.sum"
+  | "build-a-pie-from-percentages.start"
+  | "pie-from-fractions-strip.squares"
+  | "pie-from-fractions-strip.whole"
+  | "estimate-between-points.way"
+  | "estimate-between-points.half"
+  | "best-graph-chooser.bar"
+  | "best-graph-chooser.line"
+  | "best-graph-chooser.pie"
+  | "best-graph-chooser.q1"
+  | "best-graph-chooser.q2"
+  | "best-graph-chooser.q3"
+  | "best-graph-chooser.q4"
+  | "best-graph-chooser.q5"
+  | "best-graph-chooser.q6"
+  | "best-graph-chooser.q7"
+  | "best-graph-chooser.q8"
+  | "best-graph-chooser.q9"
+  | "best-graph-chooser.lineHint"
+  | "best-graph-chooser.barHint"
+  | "best-graph-chooser.pieHint"
+  | "same-data-three-graphs.percent"
+  | "same-data-three-graphs.total"
+  | "truncated-axis-lens.fair"
+  | "truncated-axis-lens.tricky"
+  | "truncated-axis-lens.f1"
+  | "truncated-axis-lens.f2"
+  | "truncated-axis-lens.f3"
+  | "truncated-axis-lens.f4"
+  | "truncated-axis-lens.f5"
+  | "truncated-axis-lens.m1"
+  | "truncated-axis-lens.m2"
+  | "truncated-axis-lens.m3"
+  | "truncated-axis-lens.m4"
+  | "truncated-axis-lens.m5"
+  | "truncated-axis-lens.axis"
+  | "truncated-axis-lens.data"
+  | "truncated-axis-lens.sample"
+  | "truncated-axis-lens.ok"
+  | "four-quadrant-battleship.order"
+  | "four-quadrant-battleship.sign"
+  | "complete-the-rectangle.fourth"
+  | "complete-the-rectangle.parallel"
+  | "mirror-point-hunt.y"
+  | "mirror-point-hunt.x"
+  | "mirror-point-hunt.same"
+  | "map-distance-measurer.times"
+  | "map-distance-measurer.back"
+  | "scale-a-room-plan.scale"
+  | "scale-a-room-plan.swap"
+  | "scale-ratio-match.hint"
+  | "slide-to-target-grid.both"
+  | "slide-to-target-grid.way"
+  | "mirror-line-grid-reflector.line"
+  | "mirror-line-grid-reflector.flip"
+  | "reflect-in-axes-coordinates.y"
+  | "reflect-in-axes-coordinates.x"
+  | "reflect-in-axes-coordinates.twice"
+  | "turn-it-90-explorer.half"
+  | "turn-it-90-explorer.quarter"
+  | "shape-family-tree-builder.rect"
+  | "shape-family-tree-builder.notRect"
+  | "shape-family-tree-builder.par"
+  | "shape-family-tree-builder.notPar"
+  | "shape-family-tree-builder.rhomb"
+  | "shape-family-tree-builder.notRhomb"
+  | "shape-family-tree-builder.onlyRect"
+  | "shape-family-tree-builder.onlyRhomb"
+  | "shape-family-tree-builder.both"
+  | "shape-family-tree-builder.neither"
+  | "shape-family-tree-builder.hintRect"
+  | "shape-family-tree-builder.hintPar"
+  | "shape-family-tree-builder.hintRhomb"
+  | "mystery-shape-twenty-questions.square"
+  | "mystery-shape-twenty-questions.rectangle"
+  | "mystery-shape-twenty-questions.rhombus"
+  | "mystery-shape-twenty-questions.parallelogram"
+  | "mystery-shape-twenty-questions.trapezium"
+  | "mystery-shape-twenty-questions.kite"
+  | "mystery-shape-twenty-questions.hint"
+  | "diagonal-detective.equal"
+  | "diagonal-detective.right"
+  | "diagonal-detective.both"
+  | "diagonal-detective.neither"
+  | "diagonal-detective.yesEqual"
+  | "diagonal-detective.noEqual"
+  | "diagonal-detective.yesRight"
+  | "diagonal-detective.noRight"
+  | "diagonal-detective.hint"
+  | "circle-label-and-measure.centre"
+  | "circle-label-and-measure.radius"
+  | "circle-label-and-measure.diameter"
+  | "circle-label-and-measure.circumference"
+  | "circle-label-and-measure.centre0"
+  | "circle-label-and-measure.radius0"
+  | "circle-label-and-measure.diameter0"
+  | "circle-label-and-measure.circumference0"
+  | "circle-label-and-measure.centre1"
+  | "circle-label-and-measure.radius1"
+  | "circle-label-and-measure.diameter1"
+  | "circle-label-and-measure.circumference1"
+  | "circle-label-and-measure.centre2"
+  | "circle-label-and-measure.radius2"
+  | "circle-label-and-measure.diameter2"
+  | "circle-label-and-measure.circumference2"
+  | "circle-label-and-measure.hint"
+  | "radius-diameter-flipper.double"
+  | "radius-diameter-flipper.half"
+  | "circle-in-a-box-measure.width"
+  | "circle-in-a-box-measure.half"
+  | "circle-in-a-box-measure.share"
+  | "missing-angle-triangle-puzzle.sum"
+  | "missing-angle-triangle-puzzle.right"
+  | "missing-angle-triangle-puzzle.twin"
+  | "quad-angle-tear-and-fit.sum"
+  | "quad-angle-tear-and-fit.take"
+  | "crossing-lines-angle-pairs.opposite"
+  | "crossing-lines-angle-pairs.line"
+  | "find-the-crossed-angle.opposite"
+  | "find-the-crossed-angle.line"
+  | "protractor-triangle-builder.order"
+  | "net-fold-tester.cube"
+  | "net-fold-tester.cuboid"
+  | "net-fold-tester.prism"
+  | "net-fold-tester.pyramid"
+  | "net-fold-tester.tetra"
+  | "net-fold-tester.cylinder"
+  | "net-fold-tester.hint"
+  | "top-front-side-match.hint"
+  | "build-from-views.front"
+  | "build-from-views.side"
+  | "build-from-views.total"
+  | "best-buy-shelf.unit"
+  | "best-buy-shelf.way"
+  | "sale-price-calculator-shop.percent"
+  | "sale-price-calculator-shop.take"
+  | "discount-ladder.hint"
+  | "twenty-euro-basket.in"
+  | "twenty-euro-basket.out"
+  | "twenty-euro-basket.hint"
+  | "twenty-euro-basket.cheap"
+  | "twenty-euro-basket.dear"
+  | "receipt-error-hunt.fine"
+  | "receipt-error-hunt.wrong"
+  | "receipt-error-hunt.times"
+  | "receipt-error-hunt.off"
+  | "receipt-error-hunt.add"
+  | "change-check-till.total"
+  | "change-check-till.change"
+  | "decimal-hours-converter.part"
+  | "decimal-hours-converter.digits"
+  | "decimal-hours-converter.back"
+  | "minutes-to-hours-and-minutes.carry"
+  | "minutes-to-hours-and-minutes.borrow"
+  | "minutes-to-hours-and-minutes.parts"
+  | "timetable-detective.hint"
+  | "journey-duration-calculator.leg"
+  | "journey-duration-calculator.total"
+  | "overnight-train-planner.day"
+  | "overnight-train-planner.clock"
+  | "world-clock-sun-map.ahead"
+  | "world-clock-sun-map.sun"
+  | "world-clock-sun-map.day"
+  | "schedule-the-call.good"
+  | "schedule-the-call.bad"
+  | "schedule-the-call.hint"
+  | "time-difference-ruler.shift"
+  | "time-difference-ruler.midnight"
+  | "decimal-unit-converter.smaller"
+  | "decimal-unit-converter.bigger"
+  | "decimal-unit-converter.step"
+  | "unit-ladder-climb.rung"
+  | "unit-ladder-climb.total"
+  | "which-unit-matchmaker.mm"
+  | "which-unit-matchmaker.cm"
+  | "which-unit-matchmaker.m"
+  | "which-unit-matchmaker.km"
+  | "which-unit-matchmaker.g"
+  | "which-unit-matchmaker.kg"
+  | "which-unit-matchmaker.t"
+  | "which-unit-matchmaker.ant"
+  | "which-unit-matchmaker.rice"
+  | "which-unit-matchmaker.coin"
+  | "which-unit-matchmaker.pencil"
+  | "which-unit-matchmaker.phone"
+  | "which-unit-matchmaker.key"
+  | "which-unit-matchmaker.door"
+  | "which-unit-matchmaker.room"
+  | "which-unit-matchmaker.bus"
+  | "which-unit-matchmaker.drive"
+  | "which-unit-matchmaker.marathon"
+  | "which-unit-matchmaker.mountain"
+  | "which-unit-matchmaker.clip"
+  | "which-unit-matchmaker.berry"
+  | "which-unit-matchmaker.egg"
+  | "which-unit-matchmaker.bag"
+  | "which-unit-matchmaker.flour"
+  | "which-unit-matchmaker.melon"
+  | "which-unit-matchmaker.car"
+  | "which-unit-matchmaker.elephant"
+  | "which-unit-matchmaker.truck"
+  | "which-unit-matchmaker.hint"
+  | "which-unit-matchmaker.heavy"
+  | "pound-or-kilo-guess.mass"
+  | "pound-or-kilo-guess.length"
+  | "pound-or-kilo-guess.volume"
+  | "pace-it-out-estimator.total"
+  | "pace-it-out-estimator.metres"
+  | "shear-the-rectangle.height"
+  | "shear-the-rectangle.area"
+  | "base-and-height-hunt.base"
+  | "base-and-height-hunt.height"
+  | "base-and-height-hunt.slant"
+  | "base-and-height-hunt.hintBase"
+  | "base-and-height-hunt.hintHeight"
+  | "base-and-height-hunt.hintSlant"
+  | "half-a-rectangle-triangle.half"
+  | "half-a-rectangle-triangle.rect"
+  | "l-shape-garden-planner.split"
+  | "l-shape-garden-planner.perimeter"
+  | "l-shape-garden-planner.cost"
+  | "stack-the-unit-cubes.layer"
+  | "stack-the-unit-cubes.join"
+  | "fill-the-tank-capacity.volume"
+  | "fill-the-tank-capacity.litres"
+  | "expression-story-match.more5"
+  | "expression-story-match.times3"
+  | "expression-story-match.less4"
+  | "expression-story-match.half"
+  | "expression-story-match.doublePlus1"
+  | "expression-story-match.triple"
+  | "expression-story-match.addThenDouble"
+  | "expression-story-match.thirdPlus"
+  | "expression-story-match.from10"
+  | "expression-story-match.hint"
+  | "formula-machine.order"
+  | "formula-machine.bracket"
+  | "balance-scale-equation-puzzle.inverse"
+  | "balance-scale-equation-puzzle.value"
+  | "two-step-mystery-number.undo"
+  | "two-step-mystery-number.check"
+  | "undo-the-steps-machine.reverse"
+  | "sum-ten-pairs-grid.both"
+  | "sum-ten-pairs-grid.order"
+  | "matchstick-pattern-rule.rule"
+  | "matchstick-pattern-rule.start"
+  | "term-fifty-predictor.times"
+  | "term-fifty-predictor.skip"
+  | "rule-to-term-machine.hint"
+  | "twin-pattern-table.rule"
+  | "twin-pattern-table.start"
+  | "plot-the-twin-patterns.across"
+  | "plot-the-twin-patterns.line"
+  | "pair-relationship-spotter.hint"
+  | "fraction-to-decimal-machine.divide"
+  | "fraction-to-decimal-machine.percent"
+  | "fdp-ranking-ladder.convert"
+  | "fdp-ranking-ladder.way"
+  | "closest-to-half-sorter.less"
+  | "closest-to-half-sorter.equal"
+  | "closest-to-half-sorter.more"
+  | "closest-to-half-sorter.hint"
+  | "percent-by-building-blocks.half"
+  | "percent-by-building-blocks.count"
+  | "sale-sign-puzzle.both"
+  | "sale-sign-puzzle.off"
+  | "sale-sign-puzzle.more"
+  | "what-percent-spinner.fraction"
+  | "what-percent-spinner.hundred"
+  | "test-score-percent-cards.hint"
+  | "percent-detective.unit"
+  | "percent-detective.whole"
+  | "reverse-the-sale.pay"
+  | "reverse-the-sale.whole"
+  | "ratio-tower-match.hint"
+  | "ratio-simplify-race.common"
+  | "ratio-simplify-race.more"
+  | "share-the-prize-ratio.parts"
+  | "share-the-prize-ratio.back"
+  | "recipe-ratio-mixer.factor"
+  | "recipe-ratio-mixer.both"
+  | "speed-and-rate-race.speed"
+  | "speed-and-rate-race.predict"
+  | "unit-rate-grocery.one"
+  | "unit-rate-grocery.many"
+  | "unit-conversion-ratio-puzzle.step"
+  | "unit-conversion-ratio-puzzle.scale"
+  | "conversion-chain-builder.hint"
+  | "common-denominator-matcher.lcm"
+  | "common-denominator-matcher.top"
+  | "fraction-wall-find-the-match.half"
+  | "fraction-wall-find-the-match.third"
+  | "fraction-wall-find-the-match.twoThirds"
+  | "fraction-wall-find-the-match.threeQuarters"
+  | "fraction-wall-find-the-match.quarter"
+  | "fraction-wall-find-the-match.twoFifths"
+  | "fraction-wall-find-the-match.fiveSixths"
+  | "fraction-wall-find-the-match.hint"
+  | "fraction-sum-race.rename"
+  | "fraction-sum-race.denominator"
+  | "fraction-sum-race.simplify"
+  | "mixed-number-error-hunt.fine"
+  | "mixed-number-error-hunt.slip"
+  | "mixed-number-error-hunt.rename"
+  | "mixed-number-error-hunt.whole"
+  | "mixed-number-error-hunt.fractions"
+  | "mixed-number-error-hunt.regroup"
+  | "mixed-number-error-hunt.final"
+  | "fraction-number-line-sorter.compare"
+  | "fraction-number-line-sorter.way"
+  | "share-pizzas-fairly.divide"
+  | "share-pizzas-fairly.mixed"
+  | "share-pizzas-fairly.order"
+  | "fraction-of-a-crowd.one"
+  | "fraction-of-a-crowd.take"
+  | "fraction-of-a-crowd.whole"
+  | "times-whole-bar.add"
+  | "times-whole-bar.mixed"
+  | "area-model-fraction-grid.swap"
+  | "area-model-fraction-grid.both"
+  | "share-a-slice-fairly.share"
+  | "share-a-slice-fairly.fit"
+  | "fraction-strip-division.same"
+  | "fraction-strip-division.count"
+  | "how-many-fit-tracks.fit"
+  | "find-the-whole-bar-puzzle.one"
+  | "find-the-whole-bar-puzzle.all"
+  | "part-to-whole-restorer.hint"
+  | "simplify-with-common-factors.factor"
+  | "simplify-with-common-factors.more"
+  | "lowest-terms-fraction-wall.lowest"
+  | "lowest-terms-fraction-wall.more"
+  | "lowest-terms-fraction-wall.h6_8"
+  | "lowest-terms-fraction-wall.h3_4"
+  | "lowest-terms-fraction-wall.h10_15"
+  | "lowest-terms-fraction-wall.h2_3"
+  | "lowest-terms-fraction-wall.h9_12"
+  | "lowest-terms-fraction-wall.h5_7"
+  | "lowest-terms-fraction-wall.h4_10"
+  | "lowest-terms-fraction-wall.h3_5"
+  | "lowest-terms-fraction-wall.h8_12"
+  | "lowest-terms-fraction-wall.h7_9"
+  | "lowest-terms-fraction-wall.h12_18"
+  | "lowest-terms-fraction-wall.h5_6"
+  | "lowest-terms-fraction-wall.h14_21"
+  | "lowest-terms-fraction-wall.h11_12"
+  | "lowest-terms-fraction-wall.h15_20"
+  | "lowest-terms-fraction-wall.h7_8"
+  | "lowest-terms-fraction-wall.h16_24"
+  | "lowest-terms-fraction-wall.h13_18"
+  | "lowest-terms-fraction-wall.h18_24"
+  | "lowest-terms-fraction-wall.h5_8"
+  | "lowest-terms-fraction-wall.h9_15"
+  | "lowest-terms-fraction-wall.h4_9"
+  | "lowest-terms-fraction-wall.h20_30"
+  | "lowest-terms-fraction-wall.h17_20"
+  | "prime-sieve-race.wrong"
+  | "prime-sieve-race.extra"
+  | "prime-sieve-race.missing"
+  | "prime-or-composite-sorter.prime"
+  | "prime-or-composite-sorter.composite"
+  | "prime-or-composite-sorter.primeHint"
+  | "prime-or-composite-sorter.f4"
+  | "prime-or-composite-sorter.f6"
+  | "prime-or-composite-sorter.f8"
+  | "prime-or-composite-sorter.f9"
+  | "prime-or-composite-sorter.f10"
+  | "prime-or-composite-sorter.f12"
+  | "prime-or-composite-sorter.f14"
+  | "prime-or-composite-sorter.f15"
+  | "prime-or-composite-sorter.f16"
+  | "prime-or-composite-sorter.f18"
+  | "prime-or-composite-sorter.f20"
+  | "prime-or-composite-sorter.f21"
+  | "prime-or-composite-sorter.f22"
+  | "prime-or-composite-sorter.f24"
+  | "prime-or-composite-sorter.f25"
+  | "prime-or-composite-sorter.f26"
+  | "prime-or-composite-sorter.f27"
+  | "prime-or-composite-sorter.f28"
+  | "prime-or-composite-sorter.f30"
+  | "prime-or-composite-sorter.f32"
+  | "prime-or-composite-sorter.f33"
+  | "prime-or-composite-sorter.f34"
+  | "prime-or-composite-sorter.f35"
+  | "prime-or-composite-sorter.f36"
+  | "prime-or-composite-sorter.f38"
+  | "prime-or-composite-sorter.f39"
+  | "prime-or-composite-sorter.f40"
+  | "prime-or-composite-sorter.f42"
+  | "prime-or-composite-sorter.f44"
+  | "prime-or-composite-sorter.f45"
+  | "prime-or-composite-sorter.f46"
+  | "prime-or-composite-sorter.f48"
+  | "prime-or-composite-sorter.f49"
+  | "prime-or-composite-sorter.f50"
+  | "prime-or-composite-sorter.f51"
+  | "prime-or-composite-sorter.f52"
+  | "prime-or-composite-sorter.f54"
+  | "prime-or-composite-sorter.f55"
+  | "prime-or-composite-sorter.f56"
+  | "prime-or-composite-sorter.f57"
+  | "prime-or-composite-sorter.f58"
+  | "prime-or-composite-sorter.f60"
+  | "prime-or-composite-sorter.f62"
+  | "prime-or-composite-sorter.f63"
+  | "prime-or-composite-sorter.f64"
+  | "prime-or-composite-sorter.f65"
+  | "prime-or-composite-sorter.f66"
+  | "prime-or-composite-sorter.f68"
+  | "prime-or-composite-sorter.f69"
+  | "prime-or-composite-sorter.f70"
+  | "prime-or-composite-sorter.f72"
+  | "prime-or-composite-sorter.f74"
+  | "prime-or-composite-sorter.f75"
+  | "prime-or-composite-sorter.f76"
+  | "prime-or-composite-sorter.f77"
+  | "prime-or-composite-sorter.f78"
+  | "prime-or-composite-sorter.f80"
+  | "prime-or-composite-sorter.f81"
+  | "prime-or-composite-sorter.f82"
+  | "prime-or-composite-sorter.f84"
+  | "prime-or-composite-sorter.f85"
+  | "prime-or-composite-sorter.f86"
+  | "prime-or-composite-sorter.f87"
+  | "prime-or-composite-sorter.f88"
+  | "prime-or-composite-sorter.f90"
+  | "prime-or-composite-sorter.f91"
+  | "prime-or-composite-sorter.f92"
+  | "prime-or-composite-sorter.f93"
+  | "prime-or-composite-sorter.f94"
+  | "prime-or-composite-sorter.f95"
+  | "prime-or-composite-sorter.f96"
+  | "prime-or-composite-sorter.f98"
+  | "prime-or-composite-sorter.f99"
+  | "factor-tree-builder.split"
+  | "factor-tree-builder.prime"
+  | "prime-factor-fingerprint.fully"
+  | "tile-the-floor-hcf.both"
+  | "tile-the-floor-hcf.big"
+  | "coprime-matchmaker.share"
+  | "hcf-lcm-word-puzzles.first"
+  | "hcf-lcm-word-puzzles.second"
+  | "hcf-lcm-word-puzzles.both"
+  | "hcf-lcm-word-puzzles.hint"
+  | "lcm-lights-flash.wrong"
+  | "lcm-lights-flash.extra"
+  | "lcm-lights-flash.missing"
+  | "divisible-or-not-sorter.both"
+  | "divisible-or-not-sorter.neither"
+  | "divisible-or-not-sorter.only2"
+  | "divisible-or-not-sorter.only3"
+  | "divisible-or-not-sorter.only4"
+  | "divisible-or-not-sorter.only5"
+  | "divisible-or-not-sorter.only6"
+  | "divisible-or-not-sorter.only9"
+  | "divisible-or-not-sorter.only10"
+  | "divisible-or-not-sorter.rule2"
+  | "divisible-or-not-sorter.rule3"
+  | "divisible-or-not-sorter.rule4"
+  | "divisible-or-not-sorter.rule5"
+  | "divisible-or-not-sorter.rule6"
+  | "divisible-or-not-sorter.rule9"
+  | "divisible-or-not-sorter.rule10"
+  | "explore-divisible-by-8-and-11.eight"
+  | "explore-divisible-by-8-and-11.eleven"
+  | "explore-divisible-by-8-and-11.verdict"
+  | "divisibility-detective.both"
+  | "divisibility-detective.range"
+  | "square-cube-staircase.times"
+  | "square-cube-staircase.double"
+  | "square-and-cube-flashmatch.power"
+  | "triangular-number-stairs.add"
+  | "triangular-number-stairs.next"
+  | "triangular-number-stairs.square"
+  | "handshake-triangle-numbers.hint"
+  | "split-and-multiply-race.parts"
+  | "split-and-multiply-race.zero"
+  | "zeros-sidestep.fact"
+  | "zeros-sidestep.count"
+  | "tens-and-hundreds-blitz.zeros"
+  | "decimal-pairs-to-one.partner"
+  | "decimal-pairs-to-one.places"
+  | "known-fact-derive-puzzle.scale"
+  | "known-fact-derive-puzzle.fact"
+  | "unit-fraction-first.one"
+  | "unit-fraction-first.take"
+  | "quarter-and-three-quarters-shop.half"
+  | "quarter-and-three-quarters-shop.three"
+  | "halve-the-halve.half"
+  | "round-then-calc-estimator.near"
+  | "round-then-calc-estimator.zeros"
+  | "ten-times-too-big-spotter.sensible"
+  | "ten-times-too-big-spotter.off"
+  | "ten-times-too-big-spotter.big"
+  | "ten-times-too-big-spotter.small"
+  | "ten-times-too-big-spotter.keep"
+  | "answer-in-the-right-ballpark.hint"
+  | "partial-products-grid.zeros"
+  | "partial-products-grid.rows"
+  | "money-times-whole-machine.shift"
+  | "money-times-whole-machine.parts"
+  | "money-times-whole-machine.share"
+  | "decimal-scaling-machine.power"
+  | "decimal-scaling-machine.result"
+  | "area-of-a-decimal-rectangle.swap"
+  | "area-of-a-decimal-rectangle.size"
+  | "long-division-error-hunt.right"
+  | "long-division-error-hunt.slip"
+  | "long-division-error-hunt.divide"
+  | "long-division-error-hunt.multiply"
+  | "long-division-error-hunt.subtract"
+  | "long-division-error-hunt.bring"
+  | "long-division-error-hunt.answer"
+  | "remainder-in-the-story.rem"
+  | "remainder-in-the-story.frac"
+  | "remainder-in-the-story.dec"
+  | "remainder-in-the-story.r1"
+  | "remainder-in-the-story.r2"
+  | "remainder-in-the-story.r3"
+  | "remainder-in-the-story.f1"
+  | "remainder-in-the-story.f2"
+  | "remainder-in-the-story.f3"
+  | "remainder-in-the-story.d1"
+  | "remainder-in-the-story.d2"
+  | "remainder-in-the-story.d3"
+  | "remainder-in-the-story.hintRem"
+  | "remainder-in-the-story.hintFrac"
+  | "remainder-in-the-story.hintDec"
+  | "share-the-leftover.fill"
+  | "share-the-leftover.parts"
+  | "equal-quotient-pairs.same"
+  | "how-many-quarters-fit.scale"
+  | "how-many-quarters-fit.count"
+  | "expression-tower-puzzle.brackets"
+  | "expression-tower-puzzle.none"
+  | "expression-tower-puzzle.blank"
+  | "power-first-spotter.order"
+  | "power-first-spotter.power"
+  | "method-matchmaker.head"
+  | "method-matchmaker.paper"
+  | "method-matchmaker.calc"
+  | "method-matchmaker.hintHead"
+  | "method-matchmaker.hintPaper"
+  | "method-matchmaker.hintCalc"
+  | "line-up-the-point-columns.ones"
+  | "line-up-the-point-columns.tens"
+  | "line-up-the-point-columns.hundreds"
+  | "line-up-the-point-columns.tenths"
+  | "line-up-the-point-columns.hundredths"
+  | "line-up-the-point-columns.thousandths"
+  | "line-up-the-point-columns.carry"
+  | "line-up-the-point-columns.borrow"
+  | "line-up-the-point-columns.digits"
+  | "column-slip-hunt.fine"
+  | "column-slip-hunt.bad"
+  | "column-slip-hunt.point"
+  | "column-slip-hunt.regroup"
+  | "column-slip-hunt.place"
   | "plus-or-minus-story-sort.zoneJoin"
   | "plus-or-minus-story-sort.zoneTake"
   | "plus-or-minus-story-sort.hint"
@@ -2602,6 +3308,712 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "partition-and-jump.onesOnly": "You jumped only the ones. Jump the tens too.",
     "partition-and-jump.tensAsOnes": "A jump of tens is 10 each time.",
     "partition-and-jump.wrongWay": "Taking away: the number gets smaller.",
+    "place-value-billion-reader.ones": "ones",
+    "place-value-billion-reader.thousands": "thousands",
+    "place-value-billion-reader.millions": "millions",
+    "place-value-billion-reader.billions": "billions",
+    "place-value-billion-reader.groups": "Say each group of three: billions, millions, thousands, ones. Write each one in its own three boxes.",
+    "place-value-billion-reader.zeros": "A group that is not said is three zeros.",
+    "billion-scale-explorer.times": "A thousand thousands make a million, and a thousand millions make a billion.",
+    "billion-scale-explorer.zeros": "Each step of 1 000 adds three zeros. Count the zeros of the answer.",
+    "how-long-is-a-billion-seconds.s3": "about 17 minutes",
+    "how-long-is-a-billion-seconds.s4": "about 3 hours",
+    "how-long-is-a-billion-seconds.s5": "about 1 day",
+    "how-long-is-a-billion-seconds.s6": "about 12 days",
+    "how-long-is-a-billion-seconds.s7": "about 4 months",
+    "how-long-is-a-billion-seconds.s8": "about 3 years",
+    "how-long-is-a-billion-seconds.s9": "about 32 years",
+    "how-long-is-a-billion-seconds.hint": "A day is about 86 000 seconds. A million seconds is about 12 days; a billion seconds is 1 000 times more.",
+    "big-number-duel.digits": "More digits means a bigger number.",
+    "big-number-duel.left": "Same number of digits: compare from the left. The first different digit decides.",
+    "big-number-duel.equal": "These two numbers are not the same: find the first digit that differs.",
+    "population-ranking-board.length": "More digits means more people.",
+    "population-ranking-board.left": "Same number of digits: the first different digit from the left decides.",
+    "population-ranking-board.way": "Check which way the board goes: smallest first or biggest first.",
+    "round-the-headline.next": "Look at the digit right after the place you round to: 5 or more rounds up, 4 or less stays.",
+    "round-the-headline.place": "Check the place the headline asks for, then keep zeros after it.",
+    "about-how-many-sign.p10": "nearest 10",
+    "about-how-many-sign.p100": "nearest 100",
+    "about-how-many-sign.p1000": "nearest 1 000",
+    "about-how-many-sign.p10000": "nearest 10 000",
+    "about-how-many-sign.p100000": "nearest 100 000",
+    "about-how-many-sign.p1000000": "nearest million",
+    "about-how-many-sign.p10000000": "nearest 10 million",
+    "about-how-many-sign.rule": "Rounding to a bigger place leaves fewer digits that are not zero.",
+    "about-how-many-sign.next": "Look at the digit right after the place you round to: 5 or more rounds up.",
+    "temperature-ladder-order.below": "The further below zero, the colder: −9 is colder than −2.",
+    "temperature-ladder-order.way": "Check which way the ladder goes: coldest at the bottom, warmest at the top.",
+    "integer-lift-game.short": "Not on the right floor yet. Count the floors between the start and the goal.",
+    "integer-lift-game.zero": "Floor 0 counts as a step: going from −3 to 2 is 5 floors.",
+    "integer-lift-game.way": "Adding goes up, subtracting goes down.",
+    "hop-the-line-integers.sign": "Hop right to add and left to subtract. Landing left of zero means a minus sign.",
+    "hop-the-line-integers.zero": "Hop to zero first, then use the hops that are left.",
+    "one-line-zoom.compare": "Turn every number into a decimal to compare. 3/4 is 0.75, and 0.7 is less than 0.75.",
+    "one-line-zoom.neg": "Negative numbers sit left of zero: −1.5 is further left than −1.",
+    "one-line-zoom.way": "The line grows from left to right.",
+    "which-number-is-hiding.half": "Halfway: add both ends and share in two.",
+    "which-number-is-hiding.quarter": "A quarter of the way: split the gap in four equal jumps and take one.",
+    "which-number-is-hiding.between": "The hidden number must sit between the two marks.",
+    "work-backwards-puzzles.undo": "Work backwards: start from the end and undo the last step first, with the opposite operation.",
+    "work-backwards-puzzles.order": "Undo the steps in reverse order, from the last one to the first.",
+    "try-a-simpler-case.small": "Solve the small cases first and write down the answers: they show the pattern.",
+    "try-a-simpler-case.rule": "Find how the answer grows from one case to the next, then use that rule for the big case.",
+    "look-for-a-pattern-puzzles.next": "Look at the gaps between the numbers: do they stay the same, double, or grow?",
+    "look-for-a-pattern-puzzles.term": "Use the rule you found to jump straight to the far term, do not count up one by one.",
+    "what-do-we-need-to-know.need": "Needed",
+    "what-do-we-need-to-know.extra": "Not needed",
+    "what-do-we-need-to-know.missing": "Missing",
+    "what-do-we-need-to-know.hintNeed": "You need this fact to answer the question.",
+    "what-do-we-need-to-know.hintExtra": "This fact does not change the answer, so you can ignore it.",
+    "what-do-we-need-to-know.hintMissing": "You would need this fact, but the story does not give it.",
+    "spot-the-slip-worked-solution.check": "Redo each line in your head and find the first line that is wrong.",
+    "spot-the-slip-worked-solution.first": "A slip early on carries into the lines after it: look for the first wrong line.",
+    "shop-trip-puzzles.fraction": "Find the fraction of the money first, then take it away to see what is left.",
+    "shop-trip-puzzles.percent": "Spending a percent of what is left means keeping the rest: 25% spent leaves 75%.",
+    "draw-the-bar-first.parts": "Draw the bar in equal parts first: red parts, then blue parts.",
+    "draw-the-bar-first.one": "Divide what you know by the number of parts it covers to find one part.",
+    "draw-the-bar-first.whole": "The whole bar is one part times all the parts.",
+    "sense-check-stamp.ok": "Sensible",
+    "sense-check-stamp.no": "Not sensible",
+    "sense-check-stamp.hintOk": "Compare with something you know in real life: this is about the right size.",
+    "sense-check-stamp.hintNo": "Compare with something you know in real life: this answer is far too big or too small.",
+    "sense-check-stamp.c1": "A cat weighs about 4 kg",
+    "sense-check-stamp.c2": "A school day lasts about 6 hours",
+    "sense-check-stamp.c3": "A bike costs about $120",
+    "sense-check-stamp.c4": "A class has about 25 pupils",
+    "sense-check-stamp.c5": "A bottle holds about 1 litre",
+    "sense-check-stamp.c6": "A door is about 2 m tall",
+    "sense-check-stamp.n1": "A cat weighs about 400 kg",
+    "sense-check-stamp.n2": "A school day lasts about 60 hours",
+    "sense-check-stamp.n3": "A bike costs about $12 000",
+    "sense-check-stamp.n4": "A class has about 2 500 pupils",
+    "sense-check-stamp.n5": "A bottle holds about 100 litres",
+    "sense-check-stamp.n6": "A door is about 20 m tall",
+    "calculator-keystroke-detective.right": "Gives the right answer",
+    "calculator-keystroke-detective.wrong": "Gives a wrong output",
+    "calculator-keystroke-detective.brackets": "Without the brackets the calculator does the division first, so the answer changes.",
+    "calculator-keystroke-detective.point": "The decimal point key is missing, so the number is typed as a whole number.",
+    "calculator-keystroke-detective.percent": "To take a percent of an amount, multiply by the percent written as a decimal.",
+    "calculator-keystroke-detective.key": "A wrong operation key was pressed.",
+    "calculator-keystroke-detective.estimate": "Always check the output with an estimate.",
+    "probability-line-sorter.imp": "Rolling a 7 on a normal die",
+    "probability-line-sorter.sixth": "Rolling a 6 on a normal die",
+    "probability-line-sorter.third": "Rolling a 1 or a 2 on a normal die",
+    "probability-line-sorter.half": "A coin lands on heads",
+    "probability-line-sorter.twothirds": "Rolling more than 2 on a normal die",
+    "probability-line-sorter.threeq": "Picking blue from 3 blue and 1 red marbles",
+    "probability-line-sorter.ninety": "Picking red from 9 red and 1 blue marbles",
+    "probability-line-sorter.sure": "The sun rises tomorrow",
+    "probability-line-sorter.hint": "Impossible is 0 and certain is 1. Even chance is 1/2, in the middle. More ways to happen means closer to 1.",
+    "probability-line-sorter.way": "Check which way the line goes: impossible at 0 on the left, certain at 1 on the right.",
+    "spinner-fraction-maker.parts": "The chance is the sectors of that colour over all the sectors.",
+    "spinner-fraction-maker.flip": "The total number of sectors goes at the bottom.",
+    "spinner-fraction-maker.simplify": "Count all the sectors, not only the other colours.",
+    "bag-of-marbles-fraction.parts": "The chance is the marbles you want over all the marbles in the bag.",
+    "bag-of-marbles-fraction.total": "Add every colour to find how many marbles are in the bag.",
+    "bag-of-marbles-fraction.not": "'Not blue' means all the marbles that are not blue.",
+    "fair-spinner-designer.equal": "A fair spinner has the same number of sectors of every colour.",
+    "fair-spinner-designer.count": "Count each colour and fill up the ones that have fewer sectors.",
+    "fair-or-unfair-sorter.fair": "Fair",
+    "fair-or-unfair-sorter.unfair": "Unfair",
+    "fair-or-unfair-sorter.f1": "Heads you win, tails I win",
+    "fair-or-unfair-sorter.f2": "Roll a die: even you win, odd I win",
+    "fair-or-unfair-sorter.f3": "Spinner with 2 red and 2 blue sectors: red you win, blue I win",
+    "fair-or-unfair-sorter.f4": "Pick a card: red you win, black I win",
+    "fair-or-unfair-sorter.f5": "Roll a die: 1 to 3 you win, 4 to 6 I win",
+    "fair-or-unfair-sorter.u1": "Roll a die: a 6 you win, anything else I win",
+    "fair-or-unfair-sorter.u2": "Spinner with 3 red and 1 blue sector: blue you win, red I win",
+    "fair-or-unfair-sorter.u3": "Bag of 5 red and 1 blue marbles: blue you win, red I win",
+    "fair-or-unfair-sorter.u4": "Roll a die: 1 or 2 you win, 3 to 6 I win",
+    "fair-or-unfair-sorter.u5": "Pick a card: a heart you win, any other suit I win",
+    "fair-or-unfair-sorter.hintFair": "Both players have the same number of ways to win, so it is fair.",
+    "fair-or-unfair-sorter.hintUnfair": "One player has more ways to win than the other, so it is unfair.",
+    "predict-then-roll-lab.ways": "Count the pairs of dice that make this total, out of 36 pairs in all.",
+    "predict-then-roll-lab.predict": "In 100 rolls, expect about ways ÷ 36 of 100.",
+    "trials-slider-lab.closer": "With more trials the result gets closer to the prediction of 50%.",
+    "trials-slider-lab.way": "Check the order: furthest from 50% first, closest last.",
+    "fair-or-rigged-detective.fair": "Looks fair",
+    "fair-or-rigged-detective.rigged": "Looks rigged",
+    "fair-or-rigged-detective.fairHint": "Every face is close to the same count, so the die looks fair.",
+    "fair-or-rigged-detective.riggedHint": "One face comes up far more often than the others, so the die looks rigged.",
+    "data-set-mode-range-cards.mode": "most often",
+    "data-set-mode-range-cards.high": "biggest",
+    "data-set-mode-range-cards.low": "smallest",
+    "data-set-mode-range-cards.range": "range",
+    "data-set-mode-range-cards.modeHint": "The mode is the value that appears most often.",
+    "data-set-mode-range-cards.rangeHint": "The range is the biggest value minus the smallest.",
+    "level-the-towers-mean.total": "Add all the towers, then share the total equally: divide by the number of towers.",
+    "level-the-towers-mean.count": "Divide by how many towers there are, not by the total.",
+    "outlier-mean-trap.add": "Add the extreme value to the total, then divide by one more.",
+    "outlier-mean-trap.count": "There is one more value now, so divide by one more.",
+    "which-average-best.mean": "Mean",
+    "which-average-best.median": "Median",
+    "which-average-best.mode": "Mode",
+    "which-average-best.meanHint": "When the values are close together, the mean is fair.",
+    "which-average-best.medianHint": "One very big value pulls the mean up, so the median is fairer.",
+    "which-average-best.modeHint": "For the most popular size or choice, the mode is the right summary.",
+    "median-line-up-queue.sort": "Line the values up from smallest to biggest first.",
+    "median-line-up-queue.middle": "The median is the middle value; with two middle values, it is halfway between them.",
+    "pie-slice-percent-match.hint": "A whole pie is 100%. A half is 50%, a quarter 25%, a tenth 10%.",
+    "build-a-pie-from-percentages.sum": "A divider sits where the sectors before it add up: add the percents so far.",
+    "build-a-pie-from-percentages.start": "Start from the top of the pie and add the sectors one after the other.",
+    "pie-from-fractions-strip.squares": "A fraction of the strip is that fraction of its squares: divide the strip by the bottom number.",
+    "pie-from-fractions-strip.whole": "All the sectors together make the whole strip.",
+    "estimate-between-points.way": "Find how far the point is from the first reading, then add that part of the gap.",
+    "estimate-between-points.half": "Halfway between two readings is their middle value.",
+    "best-graph-chooser.bar": "Bar chart",
+    "best-graph-chooser.line": "Line graph",
+    "best-graph-chooser.pie": "Pie chart",
+    "best-graph-chooser.q1": "How did the temperature change through the day?",
+    "best-graph-chooser.q2": "How tall was the plant each week?",
+    "best-graph-chooser.q3": "How did the town's population change over ten years?",
+    "best-graph-chooser.q4": "Which pet is the favourite of the class?",
+    "best-graph-chooser.q5": "How many goals did each team score?",
+    "best-graph-chooser.q6": "How many books did each class read?",
+    "best-graph-chooser.q7": "What share of the pocket money goes on each thing?",
+    "best-graph-chooser.q8": "What share of the votes did each candidate win?",
+    "best-graph-chooser.q9": "How is a day split between sleep, school and play?",
+    "best-graph-chooser.lineHint": "A line graph shows how something changes over time.",
+    "best-graph-chooser.barHint": "A bar chart compares separate groups.",
+    "best-graph-chooser.pieHint": "A pie chart shows how a whole is shared out.",
+    "same-data-three-graphs.percent": "The pie shows each value as a part of the total: value divided by total, times 100.",
+    "same-data-three-graphs.total": "Add the bars to find the total first.",
+    "truncated-axis-lens.fair": "Fair graph",
+    "truncated-axis-lens.tricky": "Misleading graph",
+    "truncated-axis-lens.f1": "The bars start at 0",
+    "truncated-axis-lens.f2": "The axis has equal steps and numbers",
+    "truncated-axis-lens.f3": "The whole year of data is shown",
+    "truncated-axis-lens.f4": "The survey asked a random sample of pupils",
+    "truncated-axis-lens.f5": "The title, the scale and the units are shown",
+    "truncated-axis-lens.m1": "The bars start at 50, so small differences look huge",
+    "truncated-axis-lens.m2": "There are no numbers on the axis",
+    "truncated-axis-lens.m3": "Only the best month of sales is shown",
+    "truncated-axis-lens.m4": "The axis steps get bigger halfway up",
+    "truncated-axis-lens.m5": "Only the school football team was asked about favourite sports",
+    "truncated-axis-lens.axis": "Check where the axis starts: bars should start at 0 and steps should be equal.",
+    "truncated-axis-lens.data": "Check that all the data is shown, not only the best part.",
+    "truncated-axis-lens.sample": "A fair survey asks a random mix of people, not only one group.",
+    "truncated-axis-lens.ok": "This graph shows the data honestly.",
+    "four-quadrant-battleship.order": "A point is (across, up): the first number goes right or left of the star, the second goes up or down.",
+    "four-quadrant-battleship.sign": "A minus sign means left (first number) or down (second number).",
+    "complete-the-rectangle.fourth": "Opposite corners of a rectangle share their across and up numbers with the corners beside them.",
+    "complete-the-rectangle.parallel": "For a parallelogram, the missing corner is found by making opposite sides move the same way.",
+    "mirror-point-hunt.y": "In the y-axis (the up line), across flips sign and up stays: (3, 2) becomes (−3, 2).",
+    "mirror-point-hunt.x": "In the x-axis (the across line), up flips sign and across stays: (3, 2) becomes (3, −2).",
+    "mirror-point-hunt.same": "A mirror image is the same distance from the mirror line, on the other side.",
+    "map-distance-measurer.times": "Multiply the map distance by the scale: 1 cm stands for the real distance given.",
+    "map-distance-measurer.back": "To find the map distance from the real one, divide by the scale.",
+    "scale-a-room-plan.scale": "Divide each real length by what one square stands for.",
+    "scale-a-room-plan.swap": "The length goes across and the width goes up.",
+    "scale-ratio-match.hint": "Multiply the map length by what 1 cm stands for to get the real distance.",
+    "slide-to-target-grid.both": "Slide every square the same way: across by the first number, up by the second.",
+    "slide-to-target-grid.way": "Right and up are positive; left and down are negative.",
+    "mirror-line-grid-reflector.line": "Each square lands the same distance from the mirror line, but on the other side.",
+    "mirror-line-grid-reflector.flip": "A reflection flips the shape: it does not just slide it across.",
+    "reflect-in-axes-coordinates.y": "In the y-axis: the first number changes sign, the second stays.",
+    "reflect-in-axes-coordinates.x": "In the x-axis: the second number changes sign, the first stays.",
+    "reflect-in-axes-coordinates.twice": "Do the reflections one after the other: the second one starts from the first answer.",
+    "turn-it-90-explorer.half": "A half-turn (180°) about the origin changes both signs: (3, 1) becomes (−3, −1).",
+    "turn-it-90-explorer.quarter": "A quarter turn anticlockwise (90°) sends (x, y) to (−y, x); clockwise sends it to (y, −x).",
+    "shape-family-tree-builder.rect": "Rectangles",
+    "shape-family-tree-builder.notRect": "Not rectangles",
+    "shape-family-tree-builder.par": "Parallelograms",
+    "shape-family-tree-builder.notPar": "Not parallelograms",
+    "shape-family-tree-builder.rhomb": "Rhombuses",
+    "shape-family-tree-builder.notRhomb": "Not rhombuses",
+    "shape-family-tree-builder.onlyRect": "Rectangle only",
+    "shape-family-tree-builder.onlyRhomb": "Rhombus only",
+    "shape-family-tree-builder.both": "Both: a square",
+    "shape-family-tree-builder.neither": "Neither",
+    "shape-family-tree-builder.hintRect": "A rectangle has four right angles, so every square is a rectangle too.",
+    "shape-family-tree-builder.hintPar": "A parallelogram has two pairs of parallel sides: rectangles, rhombuses and squares all have them.",
+    "shape-family-tree-builder.hintRhomb": "A rhombus has four equal sides, so a square is a rhombus too.",
+    "mystery-shape-twenty-questions.square": "4 equal sides and 4 right angles",
+    "mystery-shape-twenty-questions.rectangle": "4 right angles, but the sides are not all equal",
+    "mystery-shape-twenty-questions.rhombus": "4 equal sides, but no right angles",
+    "mystery-shape-twenty-questions.parallelogram": "2 pairs of parallel sides, no right angles, sides not all equal",
+    "mystery-shape-twenty-questions.trapezium": "exactly 1 pair of parallel sides",
+    "mystery-shape-twenty-questions.kite": "2 pairs of equal sides next to each other, no parallel sides",
+    "mystery-shape-twenty-questions.hint": "Ask yourself: are the sides equal? are any parallel? are there right angles?",
+    "diagonal-detective.equal": "Equal diagonals only",
+    "diagonal-detective.right": "Cross at right angles only",
+    "diagonal-detective.both": "Both",
+    "diagonal-detective.neither": "Neither",
+    "diagonal-detective.yesEqual": "Diagonals equal",
+    "diagonal-detective.noEqual": "Diagonals not equal",
+    "diagonal-detective.yesRight": "Diagonals cross at right angles",
+    "diagonal-detective.noRight": "Diagonals do not cross at right angles",
+    "diagonal-detective.hint": "Rectangles have equal diagonals; rhombuses and kites have diagonals that cross at right angles; a square has both.",
+    "circle-label-and-measure.centre": "centre",
+    "circle-label-and-measure.radius": "radius",
+    "circle-label-and-measure.diameter": "diameter",
+    "circle-label-and-measure.circumference": "circumference",
+    "circle-label-and-measure.centre0": "the middle point of the circle",
+    "circle-label-and-measure.radius0": "from the middle to the edge",
+    "circle-label-and-measure.diameter0": "straight across, through the middle",
+    "circle-label-and-measure.circumference0": "the distance all the way round",
+    "circle-label-and-measure.centre1": "where the compass point sits",
+    "circle-label-and-measure.radius1": "a spoke of a wheel",
+    "circle-label-and-measure.diameter1": "the widest line across a coin",
+    "circle-label-and-measure.circumference1": "the length of the rim of a wheel",
+    "circle-label-and-measure.centre2": "the axle of a wheel",
+    "circle-label-and-measure.radius2": "half of the diameter",
+    "circle-label-and-measure.diameter2": "twice the radius",
+    "circle-label-and-measure.circumference2": "the edge of the circle",
+    "circle-label-and-measure.hint": "The centre is the middle. The radius goes from the centre to the edge. The diameter goes across through the centre. The circumference is the edge all round.",
+    "radius-diameter-flipper.double": "The diameter is twice the radius: d = 2 × r.",
+    "radius-diameter-flipper.half": "The radius is half the diameter: r = d ÷ 2.",
+    "circle-in-a-box-measure.width": "A circle that fits snugly touches both sides of the box, so its diameter is the box width.",
+    "circle-in-a-box-measure.half": "The radius is half the diameter.",
+    "circle-in-a-box-measure.share": "Several circles side by side share the box width: divide it by how many circles.",
+    "missing-angle-triangle-puzzle.sum": "The three angles of a triangle add up to 180°.",
+    "missing-angle-triangle-puzzle.right": "A right angle is 90°. The other two angles share 90°.",
+    "missing-angle-triangle-puzzle.twin": "In an isosceles triangle the two base angles are equal: share what is left.",
+    "quad-angle-tear-and-fit.sum": "The four angles of a quadrilateral fit round a point: they add up to 360°.",
+    "quad-angle-tear-and-fit.take": "Add the three angles you know, then take the total away from 360°.",
+    "crossing-lines-angle-pairs.opposite": "Opposite angles at a crossing are equal.",
+    "crossing-lines-angle-pairs.line": "Angles side by side on a straight line add up to 180°.",
+    "find-the-crossed-angle.opposite": "The opposite angle is equal.",
+    "find-the-crossed-angle.line": "Angles on a straight line add up to 180°: take the known angles away from 180°.",
+    "protractor-triangle-builder.order": "Draw the side first, then measure the angle at the left end, then at the right end, and mark where the lines meet.",
+    "net-fold-tester.cube": "cube",
+    "net-fold-tester.cuboid": "cuboid",
+    "net-fold-tester.prism": "triangular prism",
+    "net-fold-tester.pyramid": "square pyramid",
+    "net-fold-tester.tetra": "triangular pyramid",
+    "net-fold-tester.cylinder": "cylinder",
+    "net-fold-tester.hint": "Count and name the faces of the net: they are the faces of the solid it folds into.",
+    "top-front-side-match.hint": "Look at the solid from above, from the front and from the side: what flat shape do you see each time?",
+    "build-from-views.front": "From the front you see the tallest stack in each column.",
+    "build-from-views.side": "From the side you see the tallest stack in each row.",
+    "build-from-views.total": "Add every stack of the top plan to count all the cubes.",
+    "best-buy-shelf.unit": "Divide the price by the number to get the price for one. The cheapest one is the best buy.",
+    "best-buy-shelf.way": "Check which way the shelf goes: best buy first, dearest last.",
+    "sale-price-calculator-shop.percent": "Find the discount first: the percent of the price. Then take it off.",
+    "sale-price-calculator-shop.take": "The new price is the old price minus the discount.",
+    "discount-ladder.hint": "A bigger discount gives a smaller price. Find each discount, then subtract it.",
+    "twenty-euro-basket.in": "In the basket",
+    "twenty-euro-basket.out": "Back on the shelf",
+    "twenty-euro-basket.hint": "Work out each new price first. Add the cheapest ones until the next one would go over the budget.",
+    "twenty-euro-basket.cheap": "This one is among the cheapest after the discount, so it fits in the budget.",
+    "twenty-euro-basket.dear": "Adding this one would go over the budget.",
+    "receipt-error-hunt.fine": "Line is right",
+    "receipt-error-hunt.wrong": "Wrong line",
+    "receipt-error-hunt.times": "Check the multiplication: quantity times the price of one.",
+    "receipt-error-hunt.off": "Check the discount: take the percent of the price, then subtract it.",
+    "receipt-error-hunt.add": "Check the addition of the lines.",
+    "change-check-till.total": "Add all the items first to get the total.",
+    "change-check-till.change": "Change = money paid minus the total.",
+    "decimal-hours-converter.part": "A decimal part of an hour is a fraction of 60 minutes: 0.5 h is 30 min, 0.25 h is 15 min.",
+    "decimal-hours-converter.digits": "0.75 h is not 75 minutes: multiply the decimal part by 60.",
+    "decimal-hours-converter.back": "To go back, divide the minutes by 60.",
+    "minutes-to-hours-and-minutes.carry": "60 minutes make 1 hour: when the minutes pass 60, carry 1 hour.",
+    "minutes-to-hours-and-minutes.borrow": "If there are not enough minutes to take away, borrow 1 hour as 60 minutes.",
+    "minutes-to-hours-and-minutes.parts": "Add the hours and the minutes separately, then tidy the minutes.",
+    "timetable-detective.hint": "Count on from the start: to the next hour, then the minutes after it.",
+    "journey-duration-calculator.leg": "Each leg is the time from one stop to the next: count up to the next hour, then on.",
+    "journey-duration-calculator.total": "Add the legs in minutes, then turn the minutes into hours and minutes.",
+    "overnight-train-planner.day": "Passing midnight (24:00) means the next day: write +1.",
+    "overnight-train-planner.clock": "Add the hours, then the minutes, and take away 24 hours when you pass midnight.",
+    "world-clock-sun-map.ahead": "A city further east is ahead: add the difference. A city further west is behind: subtract it.",
+    "world-clock-sun-map.sun": "Between 07:00 and 18:59 the sun is up; otherwise it is night.",
+    "world-clock-sun-map.day": "If the time goes past midnight, it is the next day (+1); before 00:00 it is the day before (−1).",
+    "schedule-the-call.good": "Good for both",
+    "schedule-the-call.bad": "Too early or too late",
+    "schedule-the-call.hint": "Work out the other city's time for each slot. A call is good when both times are between 08:00 and 19:59.",
+    "time-difference-ruler.shift": "Slide the whole strip by the same difference: every hour shifts the same amount.",
+    "time-difference-ruler.midnight": "After 23:00 comes 00:00 of the next day.",
+    "decimal-unit-converter.smaller": "Going to a smaller unit makes the number bigger: the point moves right.",
+    "decimal-unit-converter.bigger": "Going to a bigger unit makes the number smaller: the point moves left.",
+    "decimal-unit-converter.step": "Convert one unit at a time and count the places the point moves.",
+    "unit-ladder-climb.rung": "Each rung of the ladder has its own factor: 10, 100 or 1 000.",
+    "unit-ladder-climb.total": "Multiply the factors of the rungs you climb to get the whole factor.",
+    "which-unit-matchmaker.mm": "mm",
+    "which-unit-matchmaker.cm": "cm",
+    "which-unit-matchmaker.m": "m",
+    "which-unit-matchmaker.km": "km",
+    "which-unit-matchmaker.g": "g",
+    "which-unit-matchmaker.kg": "kg",
+    "which-unit-matchmaker.t": "tonnes",
+    "which-unit-matchmaker.ant": "an ant",
+    "which-unit-matchmaker.rice": "a grain of rice",
+    "which-unit-matchmaker.coin": "a coin's thickness",
+    "which-unit-matchmaker.pencil": "a pencil",
+    "which-unit-matchmaker.phone": "a phone",
+    "which-unit-matchmaker.key": "a key",
+    "which-unit-matchmaker.door": "a door",
+    "which-unit-matchmaker.room": "a classroom",
+    "which-unit-matchmaker.bus": "a bus",
+    "which-unit-matchmaker.drive": "a drive to the next town",
+    "which-unit-matchmaker.marathon": "a marathon",
+    "which-unit-matchmaker.mountain": "a mountain's height",
+    "which-unit-matchmaker.clip": "a paperclip",
+    "which-unit-matchmaker.berry": "a strawberry",
+    "which-unit-matchmaker.egg": "an egg",
+    "which-unit-matchmaker.bag": "a school bag",
+    "which-unit-matchmaker.flour": "a bag of flour",
+    "which-unit-matchmaker.melon": "a watermelon",
+    "which-unit-matchmaker.car": "a car",
+    "which-unit-matchmaker.elephant": "an elephant",
+    "which-unit-matchmaker.truck": "a big truck",
+    "which-unit-matchmaker.hint": "Picture the real object: small things in mm or g, hand-sized things in cm, rooms in m, journeys in km.",
+    "which-unit-matchmaker.heavy": "Picture how heavy it is: light things in g, bags in kg, vehicles and big animals in tonnes.",
+    "pound-or-kilo-guess.mass": "A pound is about 450 g, so 2 pounds is a bit less than 1 kg.",
+    "pound-or-kilo-guess.length": "An inch is about 2.5 cm, a foot about 30 cm, a mile about 1.6 km.",
+    "pound-or-kilo-guess.volume": "A pint is about 570 ml, a bit more than half a litre.",
+    "pace-it-out-estimator.total": "Multiply the number of paces by the length of one pace.",
+    "pace-it-out-estimator.metres": "100 cm make 1 m: move the point two places left.",
+    "shear-the-rectangle.height": "Slide the slice: the rectangle is as wide as the base and as tall as the straight-up height, not the slanted side.",
+    "shear-the-rectangle.area": "Area of a parallelogram = base × height.",
+    "base-and-height-hunt.base": "Base",
+    "base-and-height-hunt.height": "Height",
+    "base-and-height-hunt.slant": "Slanted side (not used)",
+    "base-and-height-hunt.hintBase": "The base is the side the height stands on.",
+    "base-and-height-hunt.hintHeight": "The height is the straight-up distance between the base and the opposite side.",
+    "base-and-height-hunt.hintSlant": "The slanted side is longer than the height and is not used for the area.",
+    "half-a-rectangle-triangle.half": "Two copies of the triangle make a rectangle, so the triangle is half of base × height.",
+    "half-a-rectangle-triangle.rect": "First find the rectangle: base × height, then halve it.",
+    "l-shape-garden-planner.split": "Area of the L = big rectangle minus the corner that is cut out.",
+    "l-shape-garden-planner.perimeter": "The fence goes all round: the L has the same perimeter as the big rectangle.",
+    "l-shape-garden-planner.cost": "Cost = length of fence × price for each metre.",
+    "stack-the-unit-cubes.layer": "One layer holds length × width cubes; the height tells how many layers.",
+    "stack-the-unit-cubes.join": "Split the joined box into two cuboids, find each volume, then add.",
+    "fill-the-tank-capacity.volume": "Volume in cm³ = length × width × height.",
+    "fill-the-tank-capacity.litres": "1 000 cm³ is 1 litre: divide by 1 000.",
+    "expression-story-match.more5": "5 more than a number",
+    "expression-story-match.times3": "3 times a number",
+    "expression-story-match.less4": "4 less than a number",
+    "expression-story-match.half": "a number shared equally by 2",
+    "expression-story-match.doublePlus1": "double a number, then add 1",
+    "expression-story-match.triple": "3 times a number, minus 2",
+    "expression-story-match.addThenDouble": "add 4 to a number, then double it",
+    "expression-story-match.thirdPlus": "a number divided by 3, then add 1",
+    "expression-story-match.from10": "a number taken away from 10",
+    "expression-story-match.hint": "Words like more, less, times and shared tell the operation. The letter stands for the number.",
+    "formula-machine.order": "Replace each letter by its value, then follow the order of operations.",
+    "formula-machine.bracket": "Do the bracket first: l + w, then double it.",
+    "balance-scale-equation-puzzle.inverse": "To keep the scale level, undo the operation with its opposite on both sides.",
+    "balance-scale-equation-puzzle.value": "Do the same to both sides, then work out the number.",
+    "two-step-mystery-number.undo": "Undo the last step first, then the first step, using opposite operations.",
+    "two-step-mystery-number.check": "Check by putting your number back in the clue.",
+    "undo-the-steps-machine.reverse": "To run a machine backwards, undo the last step first, and use the opposite operation.",
+    "sum-ten-pairs-grid.both": "Paint every square that fits the rule, and only those.",
+    "sum-ten-pairs-grid.order": "Across is the first number, up is the second. Check which one is bigger.",
+    "matchstick-pattern-rule.rule": "Each new figure adds the same number of sticks: that is the number before n. Check figure 1.",
+    "matchstick-pattern-rule.start": "Check the rule on figure 1 and figure 2 before you decide.",
+    "term-fifty-predictor.times": "Put the position in place of n: multiply first, then add or subtract.",
+    "term-fifty-predictor.skip": "Do not count up to the 50th term: the rule jumps straight there.",
+    "rule-to-term-machine.hint": "Put the position in place of n in the rule, multiply first, then add or subtract.",
+    "twin-pattern-table.rule": "Each row follows its own rule: add the same amount to get from one column to the next.",
+    "twin-pattern-table.start": "Start from the first term and keep adding the step of that row.",
+    "plot-the-twin-patterns.across": "A pair is (across, up): the first pattern goes across and the second goes up.",
+    "plot-the-twin-patterns.line": "The points make a straight line when the second pattern always changes by the same rule.",
+    "pair-relationship-spotter.hint": "Compare each pair: what do you do to the first number to get the second, every time?",
+    "fraction-to-decimal-machine.divide": "A fraction is a division: divide the top by the bottom to get the decimal.",
+    "fraction-to-decimal-machine.percent": "Percent means out of 100: multiply the decimal by 100.",
+    "fdp-ranking-ladder.convert": "Turn every card into a decimal first: 3/5 is 0.6 and 61% is 0.61.",
+    "fdp-ranking-ladder.way": "Check which way the ladder goes: smallest at the bottom or at the top.",
+    "closest-to-half-sorter.less": "less than 1/2",
+    "closest-to-half-sorter.equal": "equal to 1/2",
+    "closest-to-half-sorter.more": "more than 1/2",
+    "closest-to-half-sorter.hint": "Compare with one half: 0.5, 50%, or the top is half the bottom.",
+    "percent-by-building-blocks.half": "5% is half of 10%, and 1% is a tenth of 10%.",
+    "percent-by-building-blocks.count": "Count how many blocks of each kind you need, then add them all.",
+    "sale-sign-puzzle.both": "Work out the percent first. A discount is taken away, an increase is added.",
+    "sale-sign-puzzle.off": "A discount takes that percent away: find it, then subtract it from the price.",
+    "sale-sign-puzzle.more": "An increase adds that percent: find it, then add it to the price.",
+    "what-percent-spinner.fraction": "Write part over whole, simplify, then turn it into a percent out of 100.",
+    "what-percent-spinner.hundred": "Percent means out of 100: scale the fraction so the bottom is 100.",
+    "test-score-percent-cards.hint": "Divide the score by the total, then multiply by 100.",
+    "percent-detective.unit": "Divide the part by how many blocks of the percent it holds to find one block.",
+    "percent-detective.whole": "The whole is 100%: scale one block up to 100%.",
+    "reverse-the-sale.pay": "After a discount you pay what is left of 100%: 25% off means you pay 75%.",
+    "reverse-the-sale.whole": "Find one 5% block of the sale price, then take 20 of them for the original price.",
+    "ratio-tower-match.hint": "Count each colour from the left: the ratio lists the counts in that order.",
+    "ratio-simplify-race.common": "Divide every part of the ratio by the same number, as big as you can.",
+    "ratio-simplify-race.more": "That works but it is not the biggest: the ratio can be simplified further.",
+    "share-the-prize-ratio.parts": "Add the parts of the ratio to count the equal shares, then divide the prize by that count.",
+    "share-the-prize-ratio.back": "Check: the shares must add back up to the whole prize.",
+    "recipe-ratio-mixer.factor": "Multiply or divide both amounts by the same number so the taste stays the same.",
+    "recipe-ratio-mixer.both": "Change both amounts: if one is tripled, the other is tripled too.",
+    "speed-and-rate-race.speed": "Speed is distance divided by time: how far in one hour?",
+    "speed-and-rate-race.predict": "Then multiply the speed by the new time to predict the distance.",
+    "unit-rate-grocery.one": "Find the cost of ONE first: divide the price by how many you get.",
+    "unit-rate-grocery.many": "Then multiply the cost of one by how many you want.",
+    "unit-conversion-ratio-puzzle.step": "Convert one unit at a time. Going to a smaller unit gives a bigger number.",
+    "unit-conversion-ratio-puzzle.scale": "Check the factor: 1 km is 1 000 m, 1 m is 100 cm, 1 h is 60 min, 1 min is 60 s.",
+    "conversion-chain-builder.hint": "Write the units and cancel them: each factor must turn one unit into the next.",
+    "common-denominator-matcher.lcm": "Find a number both denominators divide into, then rename each fraction with it.",
+    "common-denominator-matcher.top": "Multiply the top and the bottom by the same number so the fraction keeps its value.",
+    "fraction-wall-find-the-match.half": "= 1/2",
+    "fraction-wall-find-the-match.third": "= 1/3",
+    "fraction-wall-find-the-match.twoThirds": "= 2/3",
+    "fraction-wall-find-the-match.threeQuarters": "= 3/4",
+    "fraction-wall-find-the-match.quarter": "= 1/4",
+    "fraction-wall-find-the-match.twoFifths": "= 2/5",
+    "fraction-wall-find-the-match.fiveSixths": "= 5/6",
+    "fraction-wall-find-the-match.hint": "Equal fractions cover the same length of the wall. Divide or multiply the top and bottom by the same number.",
+    "fraction-sum-race.rename": "Rename both fractions with the same denominator before you add or subtract.",
+    "fraction-sum-race.denominator": "Add only the tops: the denominator stays the same.",
+    "fraction-sum-race.simplify": "Finish by simplifying, or turn an improper fraction into a mixed number.",
+    "mixed-number-error-hunt.fine": "Correct step",
+    "mixed-number-error-hunt.slip": "Slip",
+    "mixed-number-error-hunt.rename": "Renaming a fraction keeps its value: multiply the top and the bottom by the same number.",
+    "mixed-number-error-hunt.whole": "Check the whole numbers: add or subtract them on their own.",
+    "mixed-number-error-hunt.fractions": "With the same denominator, add or subtract only the tops.",
+    "mixed-number-error-hunt.regroup": "When the top fraction is too small, regroup: take 1 whole and add it as parts.",
+    "mixed-number-error-hunt.final": "Put the whole and the fraction back together, and simplify.",
+    "fraction-number-line-sorter.compare": "Change fractions above 1 to mixed numbers, then compare the wholes first, then the fractions.",
+    "fraction-number-line-sorter.way": "Check which way the line goes: smallest first or biggest first.",
+    "share-pizzas-fairly.divide": "A fraction is a division: the top is shared by the bottom. 3 ÷ 4 is 3/4.",
+    "share-pizzas-fairly.mixed": "Share the whole pizzas first, then split what is left: 5 ÷ 2 is 2 and 1/2.",
+    "share-pizzas-fairly.order": "The number being shared goes on top, the number of people at the bottom.",
+    "fraction-of-a-crowd.one": "Divide the crowd by the bottom number to find one part, then take as many parts as the top says.",
+    "fraction-of-a-crowd.take": "Multiply one part by the top number of the fraction.",
+    "fraction-of-a-crowd.whole": "A whole number times a fraction is the fraction added that many times.",
+    "times-whole-bar.add": "Adding the same fraction again and again: the tops add up, the bottom stays.",
+    "times-whole-bar.mixed": "An improper fraction becomes a mixed number: how many wholes fit in it?",
+    "area-model-fraction-grid.swap": "The first fraction cuts the width, the second cuts the height.",
+    "area-model-fraction-grid.both": "The product is only the part that is shaded in BOTH directions.",
+    "share-a-slice-fairly.share": "Splitting a piece into more parts makes each part smaller: 1/3 shared by 2 is 1/6.",
+    "share-a-slice-fairly.fit": "How many pieces fit: each whole holds as many pieces as the bottom number says.",
+    "fraction-strip-division.same": "Rename both with the same denominator, then count how many of the small tops fit in the big one.",
+    "fraction-strip-division.count": "Divide the tops: how many of the second fit in the first?",
+    "how-many-fit-tracks.fit": "Count how many pieces fit along the track: divide the track length by the piece length.",
+    "find-the-whole-bar-puzzle.one": "The shaded part is a number of equal pieces. Divide it by the top number to find one piece.",
+    "find-the-whole-bar-puzzle.all": "Then multiply one piece by the bottom number to rebuild the whole bar.",
+    "part-to-whole-restorer.hint": "Find one part first, then take all the parts to restore the whole.",
+    "simplify-with-common-factors.factor": "Divide the top and the bottom by their biggest common factor.",
+    "simplify-with-common-factors.more": "That factor works but it is not the biggest: the fraction can still be simplified.",
+    "lowest-terms-fraction-wall.lowest": "Lowest terms",
+    "lowest-terms-fraction-wall.more": "Can be simplified",
+    "lowest-terms-fraction-wall.h6_8": "6/8: both numbers divide by 2, so it simplifies.",
+    "lowest-terms-fraction-wall.h3_4": "3/4: no number but 1 divides both, so it is in lowest terms.",
+    "lowest-terms-fraction-wall.h10_15": "10/15: both numbers divide by 5, so it simplifies.",
+    "lowest-terms-fraction-wall.h2_3": "2/3: no number but 1 divides both, so it is in lowest terms.",
+    "lowest-terms-fraction-wall.h9_12": "9/12: both numbers divide by 3, so it simplifies.",
+    "lowest-terms-fraction-wall.h5_7": "5/7: no number but 1 divides both, so it is in lowest terms.",
+    "lowest-terms-fraction-wall.h4_10": "4/10: both numbers divide by 2, so it simplifies.",
+    "lowest-terms-fraction-wall.h3_5": "3/5: no number but 1 divides both, so it is in lowest terms.",
+    "lowest-terms-fraction-wall.h8_12": "8/12: both numbers divide by 4, so it simplifies.",
+    "lowest-terms-fraction-wall.h7_9": "7/9: no number but 1 divides both, so it is in lowest terms.",
+    "lowest-terms-fraction-wall.h12_18": "12/18: both numbers divide by 6, so it simplifies.",
+    "lowest-terms-fraction-wall.h5_6": "5/6: no number but 1 divides both, so it is in lowest terms.",
+    "lowest-terms-fraction-wall.h14_21": "14/21: both numbers divide by 7, so it simplifies.",
+    "lowest-terms-fraction-wall.h11_12": "11/12: no number but 1 divides both, so it is in lowest terms.",
+    "lowest-terms-fraction-wall.h15_20": "15/20: both numbers divide by 5, so it simplifies.",
+    "lowest-terms-fraction-wall.h7_8": "7/8: no number but 1 divides both, so it is in lowest terms.",
+    "lowest-terms-fraction-wall.h16_24": "16/24: both numbers divide by 8, so it simplifies.",
+    "lowest-terms-fraction-wall.h13_18": "13/18: no number but 1 divides both, so it is in lowest terms.",
+    "lowest-terms-fraction-wall.h18_24": "18/24: both numbers divide by 6, so it simplifies.",
+    "lowest-terms-fraction-wall.h5_8": "5/8: no number but 1 divides both, so it is in lowest terms.",
+    "lowest-terms-fraction-wall.h9_15": "9/15: both numbers divide by 3, so it simplifies.",
+    "lowest-terms-fraction-wall.h4_9": "4/9: no number but 1 divides both, so it is in lowest terms.",
+    "lowest-terms-fraction-wall.h20_30": "20/30: both numbers divide by 10, so it simplifies.",
+    "lowest-terms-fraction-wall.h17_20": "17/20: no number but 1 divides both, so it is in lowest terms.",
+    "prime-sieve-race.wrong": "Strike only the numbers that have a smaller factor: the prime itself stays.",
+    "prime-sieve-race.extra": "A prime has no factor except 1 and itself, so it must not be struck out.",
+    "prime-sieve-race.missing": "Some multiples are still not struck out: check each table again.",
+    "prime-or-composite-sorter.prime": "Prime",
+    "prime-or-composite-sorter.composite": "Composite",
+    "prime-or-composite-sorter.primeHint": "A prime has exactly two factors, 1 and itself. Test the small primes 2, 3, 5, 7.",
+    "prime-or-composite-sorter.f4": "4 = 2 × 2, so it is composite.",
+    "prime-or-composite-sorter.f6": "6 = 2 × 3, so it is composite.",
+    "prime-or-composite-sorter.f8": "8 = 2 × 4, so it is composite.",
+    "prime-or-composite-sorter.f9": "9 = 3 × 3, so it is composite.",
+    "prime-or-composite-sorter.f10": "10 = 2 × 5, so it is composite.",
+    "prime-or-composite-sorter.f12": "12 = 2 × 6, so it is composite.",
+    "prime-or-composite-sorter.f14": "14 = 2 × 7, so it is composite.",
+    "prime-or-composite-sorter.f15": "15 = 3 × 5, so it is composite.",
+    "prime-or-composite-sorter.f16": "16 = 2 × 8, so it is composite.",
+    "prime-or-composite-sorter.f18": "18 = 2 × 9, so it is composite.",
+    "prime-or-composite-sorter.f20": "20 = 2 × 10, so it is composite.",
+    "prime-or-composite-sorter.f21": "21 = 3 × 7, so it is composite.",
+    "prime-or-composite-sorter.f22": "22 = 2 × 11, so it is composite.",
+    "prime-or-composite-sorter.f24": "24 = 2 × 12, so it is composite.",
+    "prime-or-composite-sorter.f25": "25 = 5 × 5, so it is composite.",
+    "prime-or-composite-sorter.f26": "26 = 2 × 13, so it is composite.",
+    "prime-or-composite-sorter.f27": "27 = 3 × 9, so it is composite.",
+    "prime-or-composite-sorter.f28": "28 = 2 × 14, so it is composite.",
+    "prime-or-composite-sorter.f30": "30 = 2 × 15, so it is composite.",
+    "prime-or-composite-sorter.f32": "32 = 2 × 16, so it is composite.",
+    "prime-or-composite-sorter.f33": "33 = 3 × 11, so it is composite.",
+    "prime-or-composite-sorter.f34": "34 = 2 × 17, so it is composite.",
+    "prime-or-composite-sorter.f35": "35 = 5 × 7, so it is composite.",
+    "prime-or-composite-sorter.f36": "36 = 2 × 18, so it is composite.",
+    "prime-or-composite-sorter.f38": "38 = 2 × 19, so it is composite.",
+    "prime-or-composite-sorter.f39": "39 = 3 × 13, so it is composite.",
+    "prime-or-composite-sorter.f40": "40 = 2 × 20, so it is composite.",
+    "prime-or-composite-sorter.f42": "42 = 2 × 21, so it is composite.",
+    "prime-or-composite-sorter.f44": "44 = 2 × 22, so it is composite.",
+    "prime-or-composite-sorter.f45": "45 = 3 × 15, so it is composite.",
+    "prime-or-composite-sorter.f46": "46 = 2 × 23, so it is composite.",
+    "prime-or-composite-sorter.f48": "48 = 2 × 24, so it is composite.",
+    "prime-or-composite-sorter.f49": "49 = 7 × 7, so it is composite.",
+    "prime-or-composite-sorter.f50": "50 = 2 × 25, so it is composite.",
+    "prime-or-composite-sorter.f51": "51 = 3 × 17, so it is composite.",
+    "prime-or-composite-sorter.f52": "52 = 2 × 26, so it is composite.",
+    "prime-or-composite-sorter.f54": "54 = 2 × 27, so it is composite.",
+    "prime-or-composite-sorter.f55": "55 = 5 × 11, so it is composite.",
+    "prime-or-composite-sorter.f56": "56 = 2 × 28, so it is composite.",
+    "prime-or-composite-sorter.f57": "57 = 3 × 19, so it is composite.",
+    "prime-or-composite-sorter.f58": "58 = 2 × 29, so it is composite.",
+    "prime-or-composite-sorter.f60": "60 = 2 × 30, so it is composite.",
+    "prime-or-composite-sorter.f62": "62 = 2 × 31, so it is composite.",
+    "prime-or-composite-sorter.f63": "63 = 3 × 21, so it is composite.",
+    "prime-or-composite-sorter.f64": "64 = 2 × 32, so it is composite.",
+    "prime-or-composite-sorter.f65": "65 = 5 × 13, so it is composite.",
+    "prime-or-composite-sorter.f66": "66 = 2 × 33, so it is composite.",
+    "prime-or-composite-sorter.f68": "68 = 2 × 34, so it is composite.",
+    "prime-or-composite-sorter.f69": "69 = 3 × 23, so it is composite.",
+    "prime-or-composite-sorter.f70": "70 = 2 × 35, so it is composite.",
+    "prime-or-composite-sorter.f72": "72 = 2 × 36, so it is composite.",
+    "prime-or-composite-sorter.f74": "74 = 2 × 37, so it is composite.",
+    "prime-or-composite-sorter.f75": "75 = 3 × 25, so it is composite.",
+    "prime-or-composite-sorter.f76": "76 = 2 × 38, so it is composite.",
+    "prime-or-composite-sorter.f77": "77 = 7 × 11, so it is composite.",
+    "prime-or-composite-sorter.f78": "78 = 2 × 39, so it is composite.",
+    "prime-or-composite-sorter.f80": "80 = 2 × 40, so it is composite.",
+    "prime-or-composite-sorter.f81": "81 = 3 × 27, so it is composite.",
+    "prime-or-composite-sorter.f82": "82 = 2 × 41, so it is composite.",
+    "prime-or-composite-sorter.f84": "84 = 2 × 42, so it is composite.",
+    "prime-or-composite-sorter.f85": "85 = 5 × 17, so it is composite.",
+    "prime-or-composite-sorter.f86": "86 = 2 × 43, so it is composite.",
+    "prime-or-composite-sorter.f87": "87 = 3 × 29, so it is composite.",
+    "prime-or-composite-sorter.f88": "88 = 2 × 44, so it is composite.",
+    "prime-or-composite-sorter.f90": "90 = 2 × 45, so it is composite.",
+    "prime-or-composite-sorter.f91": "91 = 7 × 13, so it is composite.",
+    "prime-or-composite-sorter.f92": "92 = 2 × 46, so it is composite.",
+    "prime-or-composite-sorter.f93": "93 = 3 × 31, so it is composite.",
+    "prime-or-composite-sorter.f94": "94 = 2 × 47, so it is composite.",
+    "prime-or-composite-sorter.f95": "95 = 5 × 19, so it is composite.",
+    "prime-or-composite-sorter.f96": "96 = 2 × 48, so it is composite.",
+    "prime-or-composite-sorter.f98": "98 = 2 × 49, so it is composite.",
+    "prime-or-composite-sorter.f99": "99 = 3 × 33, so it is composite.",
+    "factor-tree-builder.split": "Keep splitting until every number left is prime. Write them smallest first.",
+    "factor-tree-builder.prime": "A box holds a prime: a number with no factor except 1 and itself.",
+    "prime-factor-fingerprint.fully": "A fingerprint has only primes. Break every number down until it cannot be split.",
+    "tile-the-floor-hcf.both": "The tile side must divide both sides of the floor exactly.",
+    "tile-the-floor-hcf.big": "This tile fits, but a bigger one fits too: look for the biggest common factor.",
+    "coprime-matchmaker.share": "Co-prime numbers share no factor except 1. List the factors of both and look for a shared one.",
+    "hcf-lcm-word-puzzles.first": "Only the first",
+    "hcf-lcm-word-puzzles.second": "Only the second",
+    "hcf-lcm-word-puzzles.both": "Both together",
+    "hcf-lcm-word-puzzles.hint": "List the multiples of each number. A number in both lists is a common multiple: the first one is the lowest.",
+    "lcm-lights-flash.wrong": "Paint only the seconds when both lights flash together.",
+    "lcm-lights-flash.extra": "That second only has one light flashing. Both must flash at the same time.",
+    "lcm-lights-flash.missing": "Some shared flashes are missing: the shared flashes repeat every lowest common multiple.",
+    "divisible-or-not-sorter.both": "by both",
+    "divisible-or-not-sorter.neither": "by neither",
+    "divisible-or-not-sorter.only2": "only by 2",
+    "divisible-or-not-sorter.only3": "only by 3",
+    "divisible-or-not-sorter.only4": "only by 4",
+    "divisible-or-not-sorter.only5": "only by 5",
+    "divisible-or-not-sorter.only6": "only by 6",
+    "divisible-or-not-sorter.only9": "only by 9",
+    "divisible-or-not-sorter.only10": "only by 10",
+    "divisible-or-not-sorter.rule2": "Divisible by 2: the last digit is even.",
+    "divisible-or-not-sorter.rule3": "Divisible by 3: the digits add up to a multiple of 3.",
+    "divisible-or-not-sorter.rule4": "Divisible by 4: the last two digits make a multiple of 4.",
+    "divisible-or-not-sorter.rule5": "Divisible by 5: the last digit is 0 or 5.",
+    "divisible-or-not-sorter.rule6": "Divisible by 6: even, and the digits add up to a multiple of 3.",
+    "divisible-or-not-sorter.rule9": "Divisible by 9: the digits add up to a multiple of 9.",
+    "divisible-or-not-sorter.rule10": "Divisible by 10: the last digit is 0.",
+    "explore-divisible-by-8-and-11.eight": "By 8: divide only the last three digits by 8. If there is no remainder, the whole number is divisible.",
+    "explore-divisible-by-8-and-11.eleven": "By 11: add and subtract the digits in turn. If you get 0 (or a multiple of 11), it is divisible.",
+    "explore-divisible-by-8-and-11.verdict": "The verdict follows the result: no remainder, or a total of 0, means yes.",
+    "divisibility-detective.both": "The mystery number is divisible by every number in the clues. Test each candidate.",
+    "divisibility-detective.range": "A candidate that fits the divisors may still be outside the range of the clue.",
+    "square-cube-staircase.times": "A square is the number times itself; a cube is the number times itself three times.",
+    "square-cube-staircase.double": "n² is n × n, not n + n.",
+    "square-and-cube-flashmatch.power": "Square: multiply the number by itself. Cube: multiply it by itself twice more.",
+    "triangular-number-stairs.add": "Each step adds one more dot than the step before: add 1, 2, 3, 4 ...",
+    "triangular-number-stairs.next": "The gaps between triangular numbers grow by 1 each time.",
+    "triangular-number-stairs.square": "Two neighbouring triangular numbers add up to a square number.",
+    "handshake-triangle-numbers.hint": "Each person shakes hands with everyone else, but a handshake counts once: add (n − 1) + ... + 2 + 1.",
+    "split-and-multiply-race.parts": "Split the number into tens and ones, multiply each part, then add.",
+    "split-and-multiply-race.zero": "The tens part is 40, not 4: 40 × 6 is 240.",
+    "zeros-sidestep.fact": "Cover the zeros, do the basic fact, then put the zeros back.",
+    "zeros-sidestep.count": "Count all the zeros in both numbers: they all go back on the answer.",
+    "tens-and-hundreds-blitz.zeros": "Do the basic fact first, then add the zeros of both numbers.",
+    "decimal-pairs-to-one.partner": "A partner makes the whole: what must be added to reach the total?",
+    "decimal-pairs-to-one.places": "Look at each decimal place: the tenths make 9 and the last place makes 10.",
+    "known-fact-derive-puzzle.scale": "Count how many places each number moved. The answer moves the same total.",
+    "known-fact-derive-puzzle.fact": "Start from the known fact, then shift the digits, not the numbers.",
+    "unit-fraction-first.one": "Find one share first (divide by the bottom number), then take that many.",
+    "unit-fraction-first.take": "Multiply one share by the top number of the fraction.",
+    "quarter-and-three-quarters-shop.half": "25% is a quarter: halve the price, then halve again.",
+    "quarter-and-three-quarters-shop.three": "75% is three quarters: find one quarter, then take it three times.",
+    "halve-the-halve.half": "Halve once for 50%, halve again for 25%. 75% is 50% + 25%.",
+    "round-then-calc-estimator.near": "Round each number to one you can multiply or divide easily.",
+    "round-then-calc-estimator.zeros": "Count the zeros: 5 × 50 has one zero in 250.",
+    "ten-times-too-big-spotter.sensible": "Sensible",
+    "ten-times-too-big-spotter.off": "Out by a power of ten",
+    "ten-times-too-big-spotter.big": "Too big: compare with the estimate. This answer is ten times too big or more.",
+    "ten-times-too-big-spotter.small": "Too small: compare with the estimate. This answer is ten times too small or less.",
+    "ten-times-too-big-spotter.keep": "This one is close to the estimate, so it is sensible.",
+    "answer-in-the-right-ballpark.hint": "Round both numbers first and count the zeros: that gives the size of the answer.",
+    "partial-products-grid.zeros": "The tens digit counts as tens: 20 × 482, not 2 × 482. Keep the zero.",
+    "partial-products-grid.rows": "Multiply by the ones first, then by the tens, then add the two rows.",
+    "money-times-whole-machine.shift": "Cents are hundredths: the answer needs two digits after the point.",
+    "money-times-whole-machine.parts": "Multiply the dollars and the cents separately, then add them, or multiply the price in cents.",
+    "money-times-whole-machine.share": "To share a bill, divide the amount by the number of people: check by multiplying back.",
+    "decimal-scaling-machine.power": "Count the decimal places in both numbers: that many zeros go in the power of ten.",
+    "decimal-scaling-machine.result": "Divide the whole-number product by the power of ten: the point moves left.",
+    "area-of-a-decimal-rectangle.swap": "The first number is the width (across) and the second is the height (up).",
+    "area-of-a-decimal-rectangle.size": "Each row or column of the 100-square is one tenth: 0.3 is three of them.",
+    "long-division-error-hunt.right": "Correct step",
+    "long-division-error-hunt.slip": "Slip",
+    "long-division-error-hunt.divide": "Check how many times the divisor fits into the first digits.",
+    "long-division-error-hunt.multiply": "Redo the multiplication: divisor times the quotient digit.",
+    "long-division-error-hunt.subtract": "Redo the subtraction under the line.",
+    "long-division-error-hunt.bring": "Bring down the next digit and put it after the remainder.",
+    "long-division-error-hunt.answer": "Put the quotient digits and the remainder together again.",
+    "remainder-in-the-story.rem": "as a remainder",
+    "remainder-in-the-story.frac": "as a fraction",
+    "remainder-in-the-story.dec": "as a decimal",
+    "remainder-in-the-story.r1": "50 sweets in 8 bags",
+    "remainder-in-the-story.r2": "47 children, 6 on a team",
+    "remainder-in-the-story.r3": "29 cards dealt to 4 players",
+    "remainder-in-the-story.f1": "3 cakes cut for 4 friends",
+    "remainder-in-the-story.f2": "5 pizzas for 2 friends",
+    "remainder-in-the-story.f3": "7 m of ribbon in 3 pieces",
+    "remainder-in-the-story.d1": "a $50 prize for 8 winners",
+    "remainder-in-the-story.d2": "a $9 bill split 4 ways",
+    "remainder-in-the-story.d3": "6 kg of rice in 5 bags",
+    "remainder-in-the-story.hintRem": "Things that cannot be cut, like sweets or people, keep a remainder.",
+    "remainder-in-the-story.hintFrac": "Things that can be cut into equal pieces, like cakes or ribbon, give a fraction.",
+    "remainder-in-the-story.hintDec": "Money and measures are written as decimals.",
+    "share-the-leftover.fill": "The remainder over the divisor is the fraction left: 2 left to share among 8 is 2/8.",
+    "share-the-leftover.parts": "Quotient first, then remainder: whole shares, then what is left.",
+    "equal-quotient-pairs.same": "Multiply both numbers by the same power of ten: the answer stays the same.",
+    "how-many-quarters-fit.scale": "Multiply both by the same power of ten until both are whole numbers.",
+    "how-many-quarters-fit.count": "The answer counts how many small amounts fit in the big one.",
+    "expression-tower-puzzle.brackets": "Brackets go first. Only one pair of brackets gives the target.",
+    "expression-tower-puzzle.none": "Without brackets, multiply or divide before you add or subtract.",
+    "expression-tower-puzzle.blank": "A dot means no bracket in that place.",
+    "power-first-spotter.order": "Brackets first, then powers, then × and ÷, then + and −.",
+    "power-first-spotter.power": "A power only touches the number right before it: 3² × 4 is 9 × 4.",
+    "method-matchmaker.head": "In my head",
+    "method-matchmaker.paper": "On paper",
+    "method-matchmaker.calc": "Calculator",
+    "method-matchmaker.hintHead": "Friendly numbers (round, doubles, near a round number) are quick to do in your head.",
+    "method-matchmaker.hintPaper": "A few digits that are not friendly: use a written method.",
+    "method-matchmaker.hintCalc": "Big or awkward numbers with decimals: a calculator saves time. Check it with an estimate.",
+    "line-up-the-point-columns.ones": "ones",
+    "line-up-the-point-columns.tens": "tens",
+    "line-up-the-point-columns.hundreds": "hundreds",
+    "line-up-the-point-columns.tenths": "tenths",
+    "line-up-the-point-columns.hundredths": "hundredths",
+    "line-up-the-point-columns.thousandths": "thousandths",
+    "line-up-the-point-columns.carry": "When a column makes 10 or more, carry 1 to the next place on the left.",
+    "line-up-the-point-columns.borrow": "If the top digit is smaller, borrow 1 from the place on the left.",
+    "line-up-the-point-columns.digits": "Line up tenths under tenths, hundredths under hundredths. Pad with zeros.",
+    "column-slip-hunt.fine": "Lined up and right",
+    "column-slip-hunt.bad": "Has a slip",
+    "column-slip-hunt.point": "The point was not lined up: the digits must sit in matching places.",
+    "column-slip-hunt.regroup": "A carry or a borrow was forgotten in one column.",
+    "column-slip-hunt.place": "The point in the answer is in the wrong place.",
     "plus-or-minus-story-sort.zoneJoin": "+ join (more)",
     "plus-or-minus-story-sort.zoneTake": "- take away (fewer)",
     "plus-or-minus-story-sort.hint": "Joining makes more. Taking away makes fewer.",
@@ -4591,6 +6003,712 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "partition-and-jump.onesOnly": "Tu as sauté seulement les unités. Saute aussi les dizaines.",
     "partition-and-jump.tensAsOnes": "Un saut de dizaines vaut 10 à chaque fois.",
     "partition-and-jump.wrongWay": "Quand on enlève, le nombre devient plus petit.",
+    "place-value-billion-reader.ones": "unités",
+    "place-value-billion-reader.thousands": "milliers",
+    "place-value-billion-reader.millions": "millions",
+    "place-value-billion-reader.billions": "milliards",
+    "place-value-billion-reader.groups": "Dis chaque tranche de trois : milliards, millions, milliers, unités. Écris chacune dans ses trois cases.",
+    "place-value-billion-reader.zeros": "Une tranche qu'on ne dit pas, ce sont trois zéros.",
+    "billion-scale-explorer.times": "Mille milliers font un million, et mille millions font un milliard.",
+    "billion-scale-explorer.zeros": "Chaque pas de 1 000 ajoute trois zéros. Compte les zéros de la réponse.",
+    "how-long-is-a-billion-seconds.s3": "environ 17 minutes",
+    "how-long-is-a-billion-seconds.s4": "environ 3 heures",
+    "how-long-is-a-billion-seconds.s5": "environ 1 jour",
+    "how-long-is-a-billion-seconds.s6": "environ 12 jours",
+    "how-long-is-a-billion-seconds.s7": "environ 4 mois",
+    "how-long-is-a-billion-seconds.s8": "environ 3 ans",
+    "how-long-is-a-billion-seconds.s9": "environ 32 ans",
+    "how-long-is-a-billion-seconds.hint": "Un jour dure environ 86 000 secondes. Un million de secondes, c'est environ 12 jours ; un milliard, c'est 1 000 fois plus.",
+    "big-number-duel.digits": "Plus de chiffres, c'est un plus grand nombre.",
+    "big-number-duel.left": "Même nombre de chiffres : compare depuis la gauche. Le premier chiffre différent décide.",
+    "big-number-duel.equal": "Ces deux nombres ne sont pas égaux : cherche le premier chiffre différent.",
+    "population-ranking-board.length": "Plus de chiffres, c'est plus d'habitants.",
+    "population-ranking-board.left": "Même nombre de chiffres : le premier chiffre différent depuis la gauche décide.",
+    "population-ranking-board.way": "Vérifie le sens du tableau : le plus petit d'abord ou le plus grand d'abord.",
+    "round-the-headline.next": "Regarde le chiffre juste après la position d'arrondi : 5 ou plus on monte, 4 ou moins on garde.",
+    "round-the-headline.place": "Vérifie la position demandée, puis mets des zéros après.",
+    "about-how-many-sign.p10": "à la dizaine près",
+    "about-how-many-sign.p100": "à la centaine près",
+    "about-how-many-sign.p1000": "au millier près",
+    "about-how-many-sign.p10000": "à la dizaine de mille près",
+    "about-how-many-sign.p100000": "à la centaine de mille près",
+    "about-how-many-sign.p1000000": "au million près",
+    "about-how-many-sign.p10000000": "à la dizaine de millions près",
+    "about-how-many-sign.rule": "Arrondir à une plus grande position laisse moins de chiffres qui ne sont pas des zéros.",
+    "about-how-many-sign.next": "Regarde le chiffre juste après la position d'arrondi : 5 ou plus, on monte.",
+    "temperature-ladder-order.below": "Plus on est loin sous zéro, plus il fait froid : −9 est plus froid que −2.",
+    "temperature-ladder-order.way": "Vérifie le sens de l'échelle : le plus froid en bas, le plus chaud en haut.",
+    "integer-lift-game.short": "Pas encore au bon étage. Compte les étages entre le départ et le but.",
+    "integer-lift-game.zero": "L'étage 0 compte pour un pas : aller de −3 à 2, c'est 5 étages.",
+    "integer-lift-game.way": "Ajouter fait monter, soustraire fait descendre.",
+    "hop-the-line-integers.sign": "Saute à droite pour ajouter, à gauche pour soustraire. Atterrir à gauche de zéro, c'est un signe moins.",
+    "hop-the-line-integers.zero": "Saute d'abord jusqu'à zéro, puis fais les sauts qui restent.",
+    "one-line-zoom.compare": "Écris chaque nombre en décimal pour comparer. 3/4 vaut 0,75, et 0,7 est plus petit que 0,75.",
+    "one-line-zoom.neg": "Les nombres négatifs sont à gauche de zéro : −1,5 est plus à gauche que −1.",
+    "one-line-zoom.way": "La droite grandit de gauche à droite.",
+    "which-number-is-hiding.half": "Le milieu : additionne les deux bouts et partage en deux.",
+    "which-number-is-hiding.quarter": "Un quart du chemin : coupe l'écart en quatre sauts égaux et prends-en un.",
+    "which-number-is-hiding.between": "Le nombre caché doit se trouver entre les deux repères.",
+    "work-backwards-puzzles.undo": "Remonte en arrière : pars de la fin et défais d'abord la dernière étape, avec l'opération contraire.",
+    "work-backwards-puzzles.order": "Défais les étapes dans l'ordre inverse, de la dernière à la première.",
+    "try-a-simpler-case.small": "Résous d'abord les petits cas et note les réponses : elles montrent la régularité.",
+    "try-a-simpler-case.rule": "Trouve comment la réponse grandit d'un cas au suivant, puis utilise cette règle pour le grand cas.",
+    "look-for-a-pattern-puzzles.next": "Regarde les écarts entre les nombres : restent-ils les mêmes, doublent-ils, ou grandissent-ils ?",
+    "look-for-a-pattern-puzzles.term": "Utilise la règle trouvée pour aller droit au terme éloigné, sans compter un par un.",
+    "what-do-we-need-to-know.need": "Nécessaire",
+    "what-do-we-need-to-know.extra": "Inutile",
+    "what-do-we-need-to-know.missing": "Manquant",
+    "what-do-we-need-to-know.hintNeed": "Tu as besoin de cette information pour répondre à la question.",
+    "what-do-we-need-to-know.hintExtra": "Cette information ne change pas la réponse, tu peux l'ignorer.",
+    "what-do-we-need-to-know.hintMissing": "Il te faudrait cette information, mais l'histoire ne la donne pas.",
+    "spot-the-slip-worked-solution.check": "Refais chaque ligne dans ta tête et trouve la première ligne fausse.",
+    "spot-the-slip-worked-solution.first": "Une erreur au début se retrouve dans les lignes suivantes : cherche la première ligne fausse.",
+    "shop-trip-puzzles.fraction": "Trouve d'abord la fraction de l'argent, puis enlève-la pour voir ce qui reste.",
+    "shop-trip-puzzles.percent": "Dépenser un pourcentage de ce qui reste, c'est garder le reste : 25 % dépensés laisse 75 %.",
+    "draw-the-bar-first.parts": "Dessine d'abord la barre en parts égales : les parts rouges, puis les parts bleues.",
+    "draw-the-bar-first.one": "Divise ce que tu connais par le nombre de parts qu'il couvre pour trouver une part.",
+    "draw-the-bar-first.whole": "La barre entière, c'est une part fois toutes les parts.",
+    "sense-check-stamp.ok": "Raisonnable",
+    "sense-check-stamp.no": "Pas raisonnable",
+    "sense-check-stamp.hintOk": "Compare avec quelque chose que tu connais dans la vie : c'est à peu près la bonne taille.",
+    "sense-check-stamp.hintNo": "Compare avec quelque chose que tu connais dans la vie : cette réponse est bien trop grande ou trop petite.",
+    "sense-check-stamp.c1": "Un chat pèse environ 4 kg",
+    "sense-check-stamp.c2": "Une journée d'école dure environ 6 heures",
+    "sense-check-stamp.c3": "Un vélo coûte environ 120 $",
+    "sense-check-stamp.c4": "Une classe compte environ 25 élèves",
+    "sense-check-stamp.c5": "Une bouteille contient environ 1 litre",
+    "sense-check-stamp.c6": "Une porte mesure environ 2 m de haut",
+    "sense-check-stamp.n1": "Un chat pèse environ 400 kg",
+    "sense-check-stamp.n2": "Une journée d'école dure environ 60 heures",
+    "sense-check-stamp.n3": "Un vélo coûte environ 12 000 $",
+    "sense-check-stamp.n4": "Une classe compte environ 2 500 élèves",
+    "sense-check-stamp.n5": "Une bouteille contient environ 100 litres",
+    "sense-check-stamp.n6": "Une porte mesure environ 20 m de haut",
+    "calculator-keystroke-detective.right": "Donne la bonne réponse",
+    "calculator-keystroke-detective.wrong": "Donne un mauvais résultat",
+    "calculator-keystroke-detective.brackets": "Sans les parenthèses la calculatrice fait d'abord la division, donc le résultat change.",
+    "calculator-keystroke-detective.point": "La touche de la virgule manque, donc le nombre est tapé comme un entier.",
+    "calculator-keystroke-detective.percent": "Pour prendre un pourcentage d'une quantité, multiplie par le pourcentage écrit en décimal.",
+    "calculator-keystroke-detective.key": "Une mauvaise touche d'opération a été pressée.",
+    "calculator-keystroke-detective.estimate": "Vérifie toujours le résultat avec une estimation.",
+    "probability-line-sorter.imp": "Faire 7 avec un dé normal",
+    "probability-line-sorter.sixth": "Faire 6 avec un dé normal",
+    "probability-line-sorter.third": "Faire 1 ou 2 avec un dé normal",
+    "probability-line-sorter.half": "Une pièce tombe sur pile",
+    "probability-line-sorter.twothirds": "Faire plus de 2 avec un dé normal",
+    "probability-line-sorter.threeq": "Piocher une bille bleue parmi 3 bleues et 1 rouge",
+    "probability-line-sorter.ninety": "Piocher une bille rouge parmi 9 rouges et 1 bleue",
+    "probability-line-sorter.sure": "Le soleil se lève demain",
+    "probability-line-sorter.hint": "Impossible vaut 0 et certain vaut 1. Une chance sur deux vaut 1/2, au milieu. Plus il y a de façons, plus on est près de 1.",
+    "probability-line-sorter.way": "Vérifie le sens de la droite : l'impossible à 0 à gauche, le certain à 1 à droite.",
+    "spinner-fraction-maker.parts": "La chance, c'est les secteurs de cette couleur sur tous les secteurs.",
+    "spinner-fraction-maker.flip": "Le nombre total de secteurs va en bas.",
+    "spinner-fraction-maker.simplify": "Compte tous les secteurs, pas seulement les autres couleurs.",
+    "bag-of-marbles-fraction.parts": "La chance, c'est les billes voulues sur toutes les billes du sac.",
+    "bag-of-marbles-fraction.total": "Additionne toutes les couleurs pour savoir combien il y a de billes dans le sac.",
+    "bag-of-marbles-fraction.not": "« Pas bleue » veut dire toutes les billes qui ne sont pas bleues.",
+    "fair-spinner-designer.equal": "Une roue équitable a le même nombre de secteurs de chaque couleur.",
+    "fair-spinner-designer.count": "Compte chaque couleur et complète celles qui ont moins de secteurs.",
+    "fair-or-unfair-sorter.fair": "Équitable",
+    "fair-or-unfair-sorter.unfair": "Pas équitable",
+    "fair-or-unfair-sorter.f1": "Pile tu gagnes, face je gagne",
+    "fair-or-unfair-sorter.f2": "Lance un dé : pair tu gagnes, impair je gagne",
+    "fair-or-unfair-sorter.f3": "Roue de 2 secteurs rouges et 2 bleus : rouge tu gagnes, bleu je gagne",
+    "fair-or-unfair-sorter.f4": "Pioche une carte : rouge tu gagnes, noire je gagne",
+    "fair-or-unfair-sorter.f5": "Lance un dé : de 1 à 3 tu gagnes, de 4 à 6 je gagne",
+    "fair-or-unfair-sorter.u1": "Lance un dé : un 6 tu gagnes, autre chose je gagne",
+    "fair-or-unfair-sorter.u2": "Roue de 3 secteurs rouges et 1 bleu : bleu tu gagnes, rouge je gagne",
+    "fair-or-unfair-sorter.u3": "Sac de 5 billes rouges et 1 bleue : bleue tu gagnes, rouge je gagne",
+    "fair-or-unfair-sorter.u4": "Lance un dé : 1 ou 2 tu gagnes, de 3 à 6 je gagne",
+    "fair-or-unfair-sorter.u5": "Pioche une carte : un cœur tu gagnes, une autre couleur je gagne",
+    "fair-or-unfair-sorter.hintFair": "Les deux joueurs ont autant de façons de gagner, donc c'est équitable.",
+    "fair-or-unfair-sorter.hintUnfair": "Un joueur a plus de façons de gagner que l'autre, donc ce n'est pas équitable.",
+    "predict-then-roll-lab.ways": "Compte les paires de dés qui font ce total, sur 36 paires en tout.",
+    "predict-then-roll-lab.predict": "Sur 100 lancers, attends-toi à environ façons ÷ 36 de 100.",
+    "trials-slider-lab.closer": "Avec plus d'essais le résultat se rapproche de la prévision de 50 %.",
+    "trials-slider-lab.way": "Vérifie l'ordre : le plus éloigné de 50 % d'abord, le plus proche à la fin.",
+    "fair-or-rigged-detective.fair": "A l'air équitable",
+    "fair-or-rigged-detective.rigged": "A l'air truqué",
+    "fair-or-rigged-detective.fairHint": "Chaque face est proche du même nombre, le dé a l'air équitable.",
+    "fair-or-rigged-detective.riggedHint": "Une face sort bien plus souvent que les autres, le dé a l'air truqué.",
+    "data-set-mode-range-cards.mode": "le plus souvent",
+    "data-set-mode-range-cards.high": "le plus grand",
+    "data-set-mode-range-cards.low": "le plus petit",
+    "data-set-mode-range-cards.range": "étendue",
+    "data-set-mode-range-cards.modeHint": "Le mode est la valeur qui apparaît le plus souvent.",
+    "data-set-mode-range-cards.rangeHint": "L'étendue est la plus grande valeur moins la plus petite.",
+    "level-the-towers-mean.total": "Additionne toutes les tours, puis partage le total également : divise par le nombre de tours.",
+    "level-the-towers-mean.count": "Divise par le nombre de tours, pas par le total.",
+    "outlier-mean-trap.add": "Ajoute la valeur extrême au total, puis divise par un de plus.",
+    "outlier-mean-trap.count": "Il y a une valeur de plus maintenant, divise donc par un de plus.",
+    "which-average-best.mean": "Moyenne",
+    "which-average-best.median": "Médiane",
+    "which-average-best.mode": "Mode",
+    "which-average-best.meanHint": "Quand les valeurs sont proches, la moyenne est juste.",
+    "which-average-best.medianHint": "Une valeur très grande tire la moyenne vers le haut, la médiane est donc plus juste.",
+    "which-average-best.modeHint": "Pour la taille ou le choix le plus populaire, le mode est le bon résumé.",
+    "median-line-up-queue.sort": "Range d'abord les valeurs du plus petit au plus grand.",
+    "median-line-up-queue.middle": "La médiane est la valeur du milieu ; avec deux valeurs au milieu, elle est à mi-chemin entre elles.",
+    "pie-slice-percent-match.hint": "Une tarte entière vaut 100 %. Un demi fait 50 %, un quart 25 %, un dixième 10 %.",
+    "build-a-pie-from-percentages.sum": "Un séparateur se place là où les secteurs avant lui s'additionnent : additionne les pourcentages jusque-là.",
+    "build-a-pie-from-percentages.start": "Pars du haut de la tarte et additionne les secteurs l'un après l'autre.",
+    "pie-from-fractions-strip.squares": "Une fraction de la bande est cette fraction de ses carrés : divise la bande par le dénominateur.",
+    "pie-from-fractions-strip.whole": "Tous les secteurs ensemble font toute la bande.",
+    "estimate-between-points.way": "Trouve à quelle distance le point se trouve de la première mesure, puis ajoute cette part de l'écart.",
+    "estimate-between-points.half": "À mi-chemin entre deux mesures, c'est leur valeur du milieu.",
+    "best-graph-chooser.bar": "Diagramme en barres",
+    "best-graph-chooser.line": "Graphique linéaire",
+    "best-graph-chooser.pie": "Diagramme circulaire",
+    "best-graph-chooser.q1": "Comment la température a-t-elle changé dans la journée ?",
+    "best-graph-chooser.q2": "Quelle était la hauteur de la plante chaque semaine ?",
+    "best-graph-chooser.q3": "Comment la population de la ville a-t-elle changé en dix ans ?",
+    "best-graph-chooser.q4": "Quel animal est le préféré de la classe ?",
+    "best-graph-chooser.q5": "Combien de buts chaque équipe a-t-elle marqués ?",
+    "best-graph-chooser.q6": "Combien de livres chaque classe a-t-elle lus ?",
+    "best-graph-chooser.q7": "Quelle part de l'argent de poche va à chaque chose ?",
+    "best-graph-chooser.q8": "Quelle part des voix chaque candidat a-t-il obtenue ?",
+    "best-graph-chooser.q9": "Comment une journée se partage-t-elle entre sommeil, école et jeu ?",
+    "best-graph-chooser.lineHint": "Un graphique linéaire montre comment quelque chose change dans le temps.",
+    "best-graph-chooser.barHint": "Un diagramme en barres compare des groupes séparés.",
+    "best-graph-chooser.pieHint": "Un diagramme circulaire montre comment un tout est partagé.",
+    "same-data-three-graphs.percent": "Le diagramme circulaire montre chaque valeur comme une part du total : valeur divisée par total, fois 100.",
+    "same-data-three-graphs.total": "Additionne les barres pour trouver d'abord le total.",
+    "truncated-axis-lens.fair": "Graphique honnête",
+    "truncated-axis-lens.tricky": "Graphique trompeur",
+    "truncated-axis-lens.f1": "Les barres commencent à 0",
+    "truncated-axis-lens.f2": "L'axe a des pas égaux et des nombres",
+    "truncated-axis-lens.f3": "Toute l'année de données est montrée",
+    "truncated-axis-lens.f4": "Le sondage a interrogé un échantillon au hasard d'élèves",
+    "truncated-axis-lens.f5": "Le titre, l'échelle et les unités sont indiqués",
+    "truncated-axis-lens.m1": "Les barres commencent à 50, donc de petites différences paraissent énormes",
+    "truncated-axis-lens.m2": "Il n'y a pas de nombres sur l'axe",
+    "truncated-axis-lens.m3": "Seul le meilleur mois de ventes est montré",
+    "truncated-axis-lens.m4": "Les pas de l'axe grandissent à mi-hauteur",
+    "truncated-axis-lens.m5": "Seule l'équipe de football de l'école a été interrogée sur les sports préférés",
+    "truncated-axis-lens.axis": "Regarde où commence l'axe : les barres doivent commencer à 0 et les pas être égaux.",
+    "truncated-axis-lens.data": "Vérifie que toutes les données sont montrées, pas seulement la meilleure partie.",
+    "truncated-axis-lens.sample": "Un sondage honnête interroge un mélange de personnes au hasard, pas un seul groupe.",
+    "truncated-axis-lens.ok": "Ce graphique montre les données honnêtement.",
+    "four-quadrant-battleship.order": "Un point s'écrit (en travers, en hauteur) : le premier nombre va à droite ou à gauche de l'étoile, le second en haut ou en bas.",
+    "four-quadrant-battleship.sign": "Un signe moins veut dire à gauche (premier nombre) ou en bas (second nombre).",
+    "complete-the-rectangle.fourth": "Les coins d'un rectangle partagent leurs nombres avec les coins voisins.",
+    "complete-the-rectangle.parallel": "Pour un parallélogramme, le coin manquant se trouve en faisant bouger les côtés opposés de la même façon.",
+    "mirror-point-hunt.y": "Dans l'axe des y (la droite verticale), le nombre en travers change de signe et la hauteur reste : (3, 2) devient (−3, 2).",
+    "mirror-point-hunt.x": "Dans l'axe des x (la droite horizontale), la hauteur change de signe et le nombre en travers reste : (3, 2) devient (3, −2).",
+    "mirror-point-hunt.same": "Une image miroir est à la même distance de la droite, de l'autre côté.",
+    "map-distance-measurer.times": "Multiplie la distance sur la carte par l'échelle : 1 cm représente la distance réelle donnée.",
+    "map-distance-measurer.back": "Pour trouver la distance sur la carte à partir de la réelle, divise par l'échelle.",
+    "scale-a-room-plan.scale": "Divise chaque longueur réelle par ce que représente un carré.",
+    "scale-a-room-plan.swap": "La longueur va en travers et la largeur en hauteur.",
+    "scale-ratio-match.hint": "Multiplie la longueur sur la carte par ce que représente 1 cm pour avoir la distance réelle.",
+    "slide-to-target-grid.both": "Fais glisser chaque carré de la même façon : en travers du premier nombre, en hauteur du second.",
+    "slide-to-target-grid.way": "Droite et haut sont positifs ; gauche et bas sont négatifs.",
+    "mirror-line-grid-reflector.line": "Chaque carré tombe à la même distance de la droite miroir, mais de l'autre côté.",
+    "mirror-line-grid-reflector.flip": "Une symétrie retourne la forme : elle ne la fait pas seulement glisser.",
+    "reflect-in-axes-coordinates.y": "Dans l'axe des y : le premier nombre change de signe, le second reste.",
+    "reflect-in-axes-coordinates.x": "Dans l'axe des x : le second nombre change de signe, le premier reste.",
+    "reflect-in-axes-coordinates.twice": "Fais les symétries l'une après l'autre : la seconde part de la première réponse.",
+    "turn-it-90-explorer.half": "Un demi-tour (180°) autour de l'origine change les deux signes : (3, 1) devient (−3, −1).",
+    "turn-it-90-explorer.quarter": "Un quart de tour dans le sens contraire des aiguilles (90°) envoie (x, y) en (−y, x) ; dans le sens des aiguilles, en (y, −x).",
+    "shape-family-tree-builder.rect": "Rectangles",
+    "shape-family-tree-builder.notRect": "Pas des rectangles",
+    "shape-family-tree-builder.par": "Parallélogrammes",
+    "shape-family-tree-builder.notPar": "Pas des parallélogrammes",
+    "shape-family-tree-builder.rhomb": "Losanges",
+    "shape-family-tree-builder.notRhomb": "Pas des losanges",
+    "shape-family-tree-builder.onlyRect": "Rectangle seulement",
+    "shape-family-tree-builder.onlyRhomb": "Losange seulement",
+    "shape-family-tree-builder.both": "Les deux : un carré",
+    "shape-family-tree-builder.neither": "Aucun des deux",
+    "shape-family-tree-builder.hintRect": "Un rectangle a quatre angles droits, donc tout carré est aussi un rectangle.",
+    "shape-family-tree-builder.hintPar": "Un parallélogramme a deux paires de côtés parallèles : les rectangles, les losanges et les carrés en ont.",
+    "shape-family-tree-builder.hintRhomb": "Un losange a quatre côtés égaux, donc un carré est aussi un losange.",
+    "mystery-shape-twenty-questions.square": "4 côtés égaux et 4 angles droits",
+    "mystery-shape-twenty-questions.rectangle": "4 angles droits, mais les côtés ne sont pas tous égaux",
+    "mystery-shape-twenty-questions.rhombus": "4 côtés égaux, mais pas d'angle droit",
+    "mystery-shape-twenty-questions.parallelogram": "2 paires de côtés parallèles, pas d'angle droit, côtés pas tous égaux",
+    "mystery-shape-twenty-questions.trapezium": "exactement 1 paire de côtés parallèles",
+    "mystery-shape-twenty-questions.kite": "2 paires de côtés égaux voisins, aucun côté parallèle",
+    "mystery-shape-twenty-questions.hint": "Demande-toi : les côtés sont-ils égaux ? y en a-t-il de parallèles ? y a-t-il des angles droits ?",
+    "diagonal-detective.equal": "Diagonales égales seulement",
+    "diagonal-detective.right": "Se coupent à angle droit seulement",
+    "diagonal-detective.both": "Les deux",
+    "diagonal-detective.neither": "Aucune des deux",
+    "diagonal-detective.yesEqual": "Diagonales égales",
+    "diagonal-detective.noEqual": "Diagonales inégales",
+    "diagonal-detective.yesRight": "Diagonales perpendiculaires",
+    "diagonal-detective.noRight": "Diagonales non perpendiculaires",
+    "diagonal-detective.hint": "Les rectangles ont des diagonales égales ; les losanges et les cerfs-volants ont des diagonales perpendiculaires ; le carré a les deux.",
+    "circle-label-and-measure.centre": "centre",
+    "circle-label-and-measure.radius": "rayon",
+    "circle-label-and-measure.diameter": "diamètre",
+    "circle-label-and-measure.circumference": "circonférence",
+    "circle-label-and-measure.centre0": "le point du milieu du cercle",
+    "circle-label-and-measure.radius0": "du milieu jusqu'au bord",
+    "circle-label-and-measure.diameter0": "tout droit d'un bord à l'autre, par le milieu",
+    "circle-label-and-measure.circumference0": "la distance tout autour",
+    "circle-label-and-measure.centre1": "là où se pose la pointe du compas",
+    "circle-label-and-measure.radius1": "un rayon de roue",
+    "circle-label-and-measure.diameter1": "la plus longue ligne qui traverse une pièce",
+    "circle-label-and-measure.circumference1": "la longueur de la jante d'une roue",
+    "circle-label-and-measure.centre2": "l'essieu d'une roue",
+    "circle-label-and-measure.radius2": "la moitié du diamètre",
+    "circle-label-and-measure.diameter2": "le double du rayon",
+    "circle-label-and-measure.circumference2": "le bord du cercle",
+    "circle-label-and-measure.hint": "Le centre est le milieu. Le rayon va du centre au bord. Le diamètre traverse en passant par le centre. La circonférence est le bord tout autour.",
+    "radius-diameter-flipper.double": "Le diamètre est le double du rayon : d = 2 × r.",
+    "radius-diameter-flipper.half": "Le rayon est la moitié du diamètre : r = d ÷ 2.",
+    "circle-in-a-box-measure.width": "Un cercle qui touche les deux côtés de la boîte a pour diamètre la largeur de la boîte.",
+    "circle-in-a-box-measure.half": "Le rayon est la moitié du diamètre.",
+    "circle-in-a-box-measure.share": "Plusieurs cercles côte à côte se partagent la largeur de la boîte : divise-la par leur nombre.",
+    "missing-angle-triangle-puzzle.sum": "Les trois angles d'un triangle font 180° au total.",
+    "missing-angle-triangle-puzzle.right": "Un angle droit mesure 90°. Les deux autres angles se partagent 90°.",
+    "missing-angle-triangle-puzzle.twin": "Dans un triangle isocèle, les deux angles à la base sont égaux : partage ce qui reste.",
+    "quad-angle-tear-and-fit.sum": "Les quatre angles d'un quadrilatère se rejoignent autour d'un point : ils font 360° au total.",
+    "quad-angle-tear-and-fit.take": "Additionne les trois angles que tu connais, puis enlève le total de 360°.",
+    "crossing-lines-angle-pairs.opposite": "Les angles opposés à un croisement sont égaux.",
+    "crossing-lines-angle-pairs.line": "Des angles côte à côte sur une droite font 180° au total.",
+    "find-the-crossed-angle.opposite": "L'angle opposé est égal.",
+    "find-the-crossed-angle.line": "Les angles sur une droite font 180° : enlève les angles connus de 180°.",
+    "protractor-triangle-builder.order": "Trace d'abord le côté, puis mesure l'angle à l'extrémité gauche, puis à droite, et marque où les droites se croisent.",
+    "net-fold-tester.cube": "cube",
+    "net-fold-tester.cuboid": "pavé droit",
+    "net-fold-tester.prism": "prisme à base triangulaire",
+    "net-fold-tester.pyramid": "pyramide à base carrée",
+    "net-fold-tester.tetra": "pyramide à base triangulaire",
+    "net-fold-tester.cylinder": "cylindre",
+    "net-fold-tester.hint": "Compte et nomme les faces du patron : ce sont les faces du solide qu'il forme.",
+    "top-front-side-match.hint": "Regarde le solide de dessus, de face et de côté : quelle forme plate vois-tu à chaque fois ?",
+    "build-from-views.front": "De face, on voit la pile la plus haute de chaque colonne.",
+    "build-from-views.side": "De côté, on voit la pile la plus haute de chaque rangée.",
+    "build-from-views.total": "Additionne toutes les piles du plan de dessus pour compter tous les cubes.",
+    "best-buy-shelf.unit": "Divise le prix par le nombre pour avoir le prix d'un. Le moins cher est la meilleure affaire.",
+    "best-buy-shelf.way": "Vérifie le sens de l'étagère : la meilleure affaire d'abord, la plus chère à la fin.",
+    "sale-price-calculator-shop.percent": "Trouve d'abord la remise : le pourcentage du prix. Puis enlève-la.",
+    "sale-price-calculator-shop.take": "Le nouveau prix est l'ancien prix moins la remise.",
+    "discount-ladder.hint": "Une plus grande remise donne un plus petit prix. Trouve chaque remise, puis soustrais-la.",
+    "twenty-euro-basket.in": "Dans le panier",
+    "twenty-euro-basket.out": "Remis en rayon",
+    "twenty-euro-basket.hint": "Calcule d'abord chaque nouveau prix. Ajoute les moins chers jusqu'à ce que le suivant dépasse le budget.",
+    "twenty-euro-basket.cheap": "Celui-ci est parmi les moins chers après la remise, donc il rentre dans le budget.",
+    "twenty-euro-basket.dear": "L'ajouter ferait dépasser le budget.",
+    "receipt-error-hunt.fine": "Ligne juste",
+    "receipt-error-hunt.wrong": "Ligne fausse",
+    "receipt-error-hunt.times": "Vérifie la multiplication : la quantité fois le prix d'un.",
+    "receipt-error-hunt.off": "Vérifie la remise : calcule le pourcentage du prix, puis soustrais-le.",
+    "receipt-error-hunt.add": "Vérifie l'addition des lignes.",
+    "change-check-till.total": "Additionne d'abord tous les articles pour avoir le total.",
+    "change-check-till.change": "Monnaie = argent donné moins le total.",
+    "decimal-hours-converter.part": "Une partie décimale d'heure est une fraction de 60 minutes : 0,5 h fait 30 min, 0,25 h fait 15 min.",
+    "decimal-hours-converter.digits": "0,75 h ne fait pas 75 minutes : multiplie la partie décimale par 60.",
+    "decimal-hours-converter.back": "Pour revenir en arrière, divise les minutes par 60.",
+    "minutes-to-hours-and-minutes.carry": "60 minutes font 1 heure : quand les minutes dépassent 60, retiens 1 heure.",
+    "minutes-to-hours-and-minutes.borrow": "S'il n'y a pas assez de minutes à enlever, emprunte 1 heure comme 60 minutes.",
+    "minutes-to-hours-and-minutes.parts": "Additionne les heures et les minutes séparément, puis range les minutes.",
+    "timetable-detective.hint": "Compte à partir du départ : jusqu'à l'heure suivante, puis les minutes après.",
+    "journey-duration-calculator.leg": "Chaque étape est le temps d'un arrêt au suivant : compte jusqu'à l'heure suivante, puis la suite.",
+    "journey-duration-calculator.total": "Additionne les étapes en minutes, puis change les minutes en heures et minutes.",
+    "overnight-train-planner.day": "Passer minuit (24 h) veut dire le jour suivant : écris +1.",
+    "overnight-train-planner.clock": "Ajoute les heures, puis les minutes, et enlève 24 heures quand tu passes minuit.",
+    "world-clock-sun-map.ahead": "Une ville plus à l'est est en avance : ajoute la différence. Une ville plus à l'ouest est en retard : soustrais-la.",
+    "world-clock-sun-map.sun": "Entre 07 h et 18 h 59 le soleil est levé ; sinon c'est la nuit.",
+    "world-clock-sun-map.day": "Si l'heure dépasse minuit, c'est le lendemain (+1) ; avant 00 h, c'est la veille (−1).",
+    "schedule-the-call.good": "Bien pour les deux",
+    "schedule-the-call.bad": "Trop tôt ou trop tard",
+    "schedule-the-call.hint": "Calcule l'heure de l'autre ville pour chaque créneau. Un appel convient quand les deux heures sont entre 08 h et 19 h 59.",
+    "time-difference-ruler.shift": "Fais glisser toute la bande de la même différence : chaque heure se décale du même nombre.",
+    "time-difference-ruler.midnight": "Après 23 h vient 00 h du jour suivant.",
+    "decimal-unit-converter.smaller": "Passer à une plus petite unité agrandit le nombre : la virgule avance vers la droite.",
+    "decimal-unit-converter.bigger": "Passer à une plus grande unité rapetisse le nombre : la virgule recule vers la gauche.",
+    "decimal-unit-converter.step": "Convertis une unité à la fois et compte les positions dont la virgule bouge.",
+    "unit-ladder-climb.rung": "Chaque barreau de l'échelle a son propre facteur : 10, 100 ou 1 000.",
+    "unit-ladder-climb.total": "Multiplie les facteurs des barreaux que tu montes pour avoir le facteur total.",
+    "which-unit-matchmaker.mm": "mm",
+    "which-unit-matchmaker.cm": "cm",
+    "which-unit-matchmaker.m": "m",
+    "which-unit-matchmaker.km": "km",
+    "which-unit-matchmaker.g": "g",
+    "which-unit-matchmaker.kg": "kg",
+    "which-unit-matchmaker.t": "tonnes",
+    "which-unit-matchmaker.ant": "une fourmi",
+    "which-unit-matchmaker.rice": "un grain de riz",
+    "which-unit-matchmaker.coin": "l'épaisseur d'une pièce",
+    "which-unit-matchmaker.pencil": "un crayon",
+    "which-unit-matchmaker.phone": "un téléphone",
+    "which-unit-matchmaker.key": "une clé",
+    "which-unit-matchmaker.door": "une porte",
+    "which-unit-matchmaker.room": "une salle de classe",
+    "which-unit-matchmaker.bus": "un bus",
+    "which-unit-matchmaker.drive": "un trajet jusqu'à la ville voisine",
+    "which-unit-matchmaker.marathon": "un marathon",
+    "which-unit-matchmaker.mountain": "la hauteur d'une montagne",
+    "which-unit-matchmaker.clip": "un trombone",
+    "which-unit-matchmaker.berry": "une fraise",
+    "which-unit-matchmaker.egg": "un œuf",
+    "which-unit-matchmaker.bag": "un cartable",
+    "which-unit-matchmaker.flour": "un sac de farine",
+    "which-unit-matchmaker.melon": "une pastèque",
+    "which-unit-matchmaker.car": "une voiture",
+    "which-unit-matchmaker.elephant": "un éléphant",
+    "which-unit-matchmaker.truck": "un gros camion",
+    "which-unit-matchmaker.hint": "Imagine l'objet : les petites choses en mm ou g, les objets de la main en cm, les pièces en m, les trajets en km.",
+    "which-unit-matchmaker.heavy": "Imagine son poids : les choses légères en g, les sacs en kg, les véhicules et gros animaux en tonnes.",
+    "pound-or-kilo-guess.mass": "Une livre fait environ 450 g, donc 2 livres font un peu moins de 1 kg.",
+    "pound-or-kilo-guess.length": "Un pouce fait environ 2,5 cm, un pied environ 30 cm, un mille environ 1,6 km.",
+    "pound-or-kilo-guess.volume": "Une pinte fait environ 570 ml, un peu plus d'un demi-litre.",
+    "pace-it-out-estimator.total": "Multiplie le nombre de pas par la longueur d'un pas.",
+    "pace-it-out-estimator.metres": "100 cm font 1 m : recule la virgule de deux positions.",
+    "shear-the-rectangle.height": "Glisse la tranche : le rectangle a la largeur de la base et la hauteur droite, pas le côté penché.",
+    "shear-the-rectangle.area": "Aire d'un parallélogramme = base × hauteur.",
+    "base-and-height-hunt.base": "Base",
+    "base-and-height-hunt.height": "Hauteur",
+    "base-and-height-hunt.slant": "Côté penché (non utilisé)",
+    "base-and-height-hunt.hintBase": "La base est le côté sur lequel la hauteur repose.",
+    "base-and-height-hunt.hintHeight": "La hauteur est la distance en ligne droite entre la base et le côté opposé.",
+    "base-and-height-hunt.hintSlant": "Le côté penché est plus long que la hauteur et ne sert pas pour l'aire.",
+    "half-a-rectangle-triangle.half": "Deux copies du triangle font un rectangle, donc le triangle est la moitié de base × hauteur.",
+    "half-a-rectangle-triangle.rect": "Trouve d'abord le rectangle : base × hauteur, puis prends la moitié.",
+    "l-shape-garden-planner.split": "Aire du L = grand rectangle moins le coin enlevé.",
+    "l-shape-garden-planner.perimeter": "La clôture fait tout le tour : le L a le même périmètre que le grand rectangle.",
+    "l-shape-garden-planner.cost": "Coût = longueur de clôture × prix du mètre.",
+    "stack-the-unit-cubes.layer": "Une couche contient longueur × largeur cubes ; la hauteur dit combien de couches.",
+    "stack-the-unit-cubes.join": "Sépare la boîte en deux pavés, trouve chaque volume, puis additionne.",
+    "fill-the-tank-capacity.volume": "Volume en cm³ = longueur × largeur × hauteur.",
+    "fill-the-tank-capacity.litres": "1 000 cm³ font 1 litre : divise par 1 000.",
+    "expression-story-match.more5": "5 de plus qu'un nombre",
+    "expression-story-match.times3": "3 fois un nombre",
+    "expression-story-match.less4": "4 de moins qu'un nombre",
+    "expression-story-match.half": "un nombre partagé également en 2",
+    "expression-story-match.doublePlus1": "le double d'un nombre, plus 1",
+    "expression-story-match.triple": "3 fois un nombre, moins 2",
+    "expression-story-match.addThenDouble": "ajoute 4 à un nombre, puis double",
+    "expression-story-match.thirdPlus": "un nombre divisé par 3, plus 1",
+    "expression-story-match.from10": "un nombre enlevé de 10",
+    "expression-story-match.hint": "Les mots plus, moins, fois et partagé donnent l'opération. La lettre remplace le nombre.",
+    "formula-machine.order": "Remplace chaque lettre par sa valeur, puis suis la priorité des opérations.",
+    "formula-machine.bracket": "Fais d'abord la parenthèse : l + w, puis double.",
+    "balance-scale-equation-puzzle.inverse": "Pour garder la balance en équilibre, défais l'opération avec son contraire des deux côtés.",
+    "balance-scale-equation-puzzle.value": "Fais la même chose des deux côtés, puis calcule le nombre.",
+    "two-step-mystery-number.undo": "Défais d'abord la dernière étape, puis la première, avec les opérations contraires.",
+    "two-step-mystery-number.check": "Vérifie en remettant ton nombre dans l'indice.",
+    "undo-the-steps-machine.reverse": "Pour faire marcher une machine à l'envers, défais d'abord la dernière étape, avec l'opération contraire.",
+    "sum-ten-pairs-grid.both": "Colorie tous les carrés qui respectent la règle, et seulement ceux-là.",
+    "sum-ten-pairs-grid.order": "En travers, c'est le premier nombre ; en hauteur, le second. Vérifie lequel est le plus grand.",
+    "matchstick-pattern-rule.rule": "Chaque nouvelle figure ajoute le même nombre d'allumettes : c'est le nombre devant n. Vérifie la figure 1.",
+    "matchstick-pattern-rule.start": "Vérifie la règle sur la figure 1 et la figure 2 avant de décider.",
+    "term-fifty-predictor.times": "Mets la position à la place de n : multiplie d'abord, puis ajoute ou soustrais.",
+    "term-fifty-predictor.skip": "Ne compte pas jusqu'au 50e terme : la règle y va directement.",
+    "rule-to-term-machine.hint": "Mets la position à la place de n dans la règle, multiplie d'abord, puis ajoute ou soustrais.",
+    "twin-pattern-table.rule": "Chaque ligne suit sa propre règle : ajoute la même quantité pour passer d'une colonne à la suivante.",
+    "twin-pattern-table.start": "Pars du premier terme et continue d'ajouter le pas de cette ligne.",
+    "plot-the-twin-patterns.across": "Une paire est (en travers, en haut) : le premier motif va en travers et le second en haut.",
+    "plot-the-twin-patterns.line": "Les points forment une droite quand le second motif suit toujours la même règle.",
+    "pair-relationship-spotter.hint": "Compare chaque paire : que fais-tu au premier nombre pour obtenir le second, à chaque fois ?",
+    "fraction-to-decimal-machine.divide": "Une fraction est une division : divise le haut par le bas pour avoir le décimal.",
+    "fraction-to-decimal-machine.percent": "Pour cent veut dire sur 100 : multiplie le décimal par 100.",
+    "fdp-ranking-ladder.convert": "Écris d'abord chaque carte en décimal : 3/5 vaut 0,6 et 61 % vaut 0,61.",
+    "fdp-ranking-ladder.way": "Vérifie le sens de l'échelle : le plus petit en bas ou en haut.",
+    "closest-to-half-sorter.less": "moins de 1/2",
+    "closest-to-half-sorter.equal": "égal à 1/2",
+    "closest-to-half-sorter.more": "plus de 1/2",
+    "closest-to-half-sorter.hint": "Compare avec un demi : 0,5, 50 %, ou le haut est la moitié du bas.",
+    "percent-by-building-blocks.half": "5 % c'est la moitié de 10 %, et 1 % c'est un dixième de 10 %.",
+    "percent-by-building-blocks.count": "Compte combien de blocs de chaque sorte il faut, puis additionne tout.",
+    "sale-sign-puzzle.both": "Calcule d'abord le pourcentage. Une remise s'enlève, une hausse s'ajoute.",
+    "sale-sign-puzzle.off": "Une remise enlève ce pourcentage : calcule-le, puis soustrais-le du prix.",
+    "sale-sign-puzzle.more": "Une hausse ajoute ce pourcentage : calcule-le, puis ajoute-le au prix.",
+    "what-percent-spinner.fraction": "Écris partie sur tout, simplifie, puis passe en pourcentage sur 100.",
+    "what-percent-spinner.hundred": "Pour cent veut dire sur 100 : agrandis la fraction pour que le bas soit 100.",
+    "test-score-percent-cards.hint": "Divise le score par le total, puis multiplie par 100.",
+    "percent-detective.unit": "Divise la partie par le nombre de blocs de ce pourcentage pour trouver un bloc.",
+    "percent-detective.whole": "Le tout vaut 100 % : agrandis un bloc jusqu'à 100 %.",
+    "reverse-the-sale.pay": "Après une remise tu paies ce qui reste de 100 % : 25 % de remise, tu paies 75 %.",
+    "reverse-the-sale.whole": "Trouve un bloc de 5 % du prix soldé, puis prends-en 20 pour le prix de départ.",
+    "ratio-tower-match.hint": "Compte chaque couleur : le rapport donne les nombres dans cet ordre.",
+    "ratio-simplify-race.common": "Divise chaque terme du rapport par le même nombre, le plus grand possible.",
+    "ratio-simplify-race.more": "Ça marche mais ce n'est pas le plus grand : le rapport peut encore se simplifier.",
+    "share-the-prize-ratio.parts": "Additionne les termes du rapport pour compter les parts égales, puis divise le prix par ce nombre.",
+    "share-the-prize-ratio.back": "Vérifie : les parts doivent se rajouter pour refaire tout le prix.",
+    "recipe-ratio-mixer.factor": "Multiplie ou divise les deux quantités par le même nombre pour que le goût reste le même.",
+    "recipe-ratio-mixer.both": "Change les deux quantités : si l'une est triplée, l'autre l'est aussi.",
+    "speed-and-rate-race.speed": "La vitesse est la distance divisée par le temps : quelle distance en une heure ?",
+    "speed-and-rate-race.predict": "Puis multiplie la vitesse par le nouveau temps pour prévoir la distance.",
+    "unit-rate-grocery.one": "Trouve d'abord le prix d'UN : divise le prix par le nombre d'articles.",
+    "unit-rate-grocery.many": "Puis multiplie le prix d'un par le nombre que tu veux.",
+    "unit-conversion-ratio-puzzle.step": "Convertis une unité à la fois. Aller vers une plus petite unité donne un plus grand nombre.",
+    "unit-conversion-ratio-puzzle.scale": "Vérifie le facteur : 1 km = 1 000 m, 1 m = 100 cm, 1 h = 60 min, 1 min = 60 s.",
+    "conversion-chain-builder.hint": "Écris les unités et simplifie-les : chaque facteur doit changer une unité en la suivante.",
+    "common-denominator-matcher.lcm": "Trouve un nombre que les deux dénominateurs divisent, puis réécris chaque fraction avec lui.",
+    "common-denominator-matcher.top": "Multiplie le haut et le bas par le même nombre pour que la fraction garde sa valeur.",
+    "fraction-wall-find-the-match.half": "= 1/2",
+    "fraction-wall-find-the-match.third": "= 1/3",
+    "fraction-wall-find-the-match.twoThirds": "= 2/3",
+    "fraction-wall-find-the-match.threeQuarters": "= 3/4",
+    "fraction-wall-find-the-match.quarter": "= 1/4",
+    "fraction-wall-find-the-match.twoFifths": "= 2/5",
+    "fraction-wall-find-the-match.fiveSixths": "= 5/6",
+    "fraction-wall-find-the-match.hint": "Des fractions égales couvrent la même longueur du mur. Divise ou multiplie le haut et le bas par le même nombre.",
+    "fraction-sum-race.rename": "Réécris les deux fractions avec le même dénominateur avant d'additionner ou de soustraire.",
+    "fraction-sum-race.denominator": "Additionne seulement les numérateurs : le dénominateur reste le même.",
+    "fraction-sum-race.simplify": "Termine en simplifiant, ou en changeant une fraction impropre en nombre mixte.",
+    "mixed-number-error-hunt.fine": "Étape juste",
+    "mixed-number-error-hunt.slip": "Erreur",
+    "mixed-number-error-hunt.rename": "Réécrire une fraction garde sa valeur : multiplie le haut et le bas par le même nombre.",
+    "mixed-number-error-hunt.whole": "Vérifie les nombres entiers : additionne-les ou soustrais-les à part.",
+    "mixed-number-error-hunt.fractions": "Avec le même dénominateur, additionne ou soustrais seulement les numérateurs.",
+    "mixed-number-error-hunt.regroup": "Quand la fraction du haut est trop petite, regroupe : prends 1 entier et ajoute-le en parts.",
+    "mixed-number-error-hunt.final": "Remets ensemble l'entier et la fraction, et simplifie.",
+    "fraction-number-line-sorter.compare": "Change les fractions supérieures à 1 en nombres mixtes, puis compare d'abord les entiers, puis les fractions.",
+    "fraction-number-line-sorter.way": "Vérifie le sens de la droite : le plus petit d'abord ou le plus grand d'abord.",
+    "share-pizzas-fairly.divide": "Une fraction est une division : le haut est partagé par le bas. 3 ÷ 4 vaut 3/4.",
+    "share-pizzas-fairly.mixed": "Partage d'abord les pizzas entières, puis coupe ce qui reste : 5 ÷ 2 fait 2 et 1/2.",
+    "share-pizzas-fairly.order": "Le nombre à partager va en haut, le nombre de personnes en bas.",
+    "fraction-of-a-crowd.one": "Divise la foule par le dénominateur pour trouver une part, puis prends autant de parts que le numérateur.",
+    "fraction-of-a-crowd.take": "Multiplie une part par le numérateur de la fraction.",
+    "fraction-of-a-crowd.whole": "Un entier fois une fraction, c'est la fraction ajoutée autant de fois.",
+    "times-whole-bar.add": "On ajoute la même fraction plusieurs fois : les numérateurs s'additionnent, le dénominateur reste.",
+    "times-whole-bar.mixed": "Une fraction impropre devient un nombre mixte : combien d'entiers contient-elle ?",
+    "area-model-fraction-grid.swap": "La première fraction coupe la largeur, la seconde coupe la hauteur.",
+    "area-model-fraction-grid.both": "Le produit, c'est seulement la partie coloriée dans les DEUX sens.",
+    "share-a-slice-fairly.share": "Couper un morceau en plus de parts rend chaque part plus petite : 1/3 partagé en 2 donne 1/6.",
+    "share-a-slice-fairly.fit": "Combien de morceaux y entrent : chaque entier contient autant de morceaux que le dénominateur.",
+    "fraction-strip-division.same": "Réécris les deux avec le même dénominateur, puis compte combien de petits numérateurs entrent dans le grand.",
+    "fraction-strip-division.count": "Divise les numérateurs : combien de fois le second entre dans le premier ?",
+    "how-many-fit-tracks.fit": "Compte combien de morceaux entrent sur la piste : divise la longueur de la piste par celle du morceau.",
+    "find-the-whole-bar-puzzle.one": "La partie coloriée est un nombre de morceaux égaux. Divise-la par le numérateur pour trouver un morceau.",
+    "find-the-whole-bar-puzzle.all": "Puis multiplie un morceau par le dénominateur pour reconstruire toute la barre.",
+    "part-to-whole-restorer.hint": "Trouve d'abord une part, puis prends toutes les parts pour retrouver le tout.",
+    "simplify-with-common-factors.factor": "Divise le haut et le bas par leur plus grand facteur commun.",
+    "simplify-with-common-factors.more": "Ce facteur convient mais ce n'est pas le plus grand : la fraction peut encore se simplifier.",
+    "lowest-terms-fraction-wall.lowest": "Forme irréductible",
+    "lowest-terms-fraction-wall.more": "Peut se simplifier",
+    "lowest-terms-fraction-wall.h6_8": "6/8 : les deux nombres se divisent par 2, donc elle se simplifie.",
+    "lowest-terms-fraction-wall.h3_4": "3/4 : seul 1 divise les deux nombres, donc elle est irréductible.",
+    "lowest-terms-fraction-wall.h10_15": "10/15 : les deux nombres se divisent par 5, donc elle se simplifie.",
+    "lowest-terms-fraction-wall.h2_3": "2/3 : seul 1 divise les deux nombres, donc elle est irréductible.",
+    "lowest-terms-fraction-wall.h9_12": "9/12 : les deux nombres se divisent par 3, donc elle se simplifie.",
+    "lowest-terms-fraction-wall.h5_7": "5/7 : seul 1 divise les deux nombres, donc elle est irréductible.",
+    "lowest-terms-fraction-wall.h4_10": "4/10 : les deux nombres se divisent par 2, donc elle se simplifie.",
+    "lowest-terms-fraction-wall.h3_5": "3/5 : seul 1 divise les deux nombres, donc elle est irréductible.",
+    "lowest-terms-fraction-wall.h8_12": "8/12 : les deux nombres se divisent par 4, donc elle se simplifie.",
+    "lowest-terms-fraction-wall.h7_9": "7/9 : seul 1 divise les deux nombres, donc elle est irréductible.",
+    "lowest-terms-fraction-wall.h12_18": "12/18 : les deux nombres se divisent par 6, donc elle se simplifie.",
+    "lowest-terms-fraction-wall.h5_6": "5/6 : seul 1 divise les deux nombres, donc elle est irréductible.",
+    "lowest-terms-fraction-wall.h14_21": "14/21 : les deux nombres se divisent par 7, donc elle se simplifie.",
+    "lowest-terms-fraction-wall.h11_12": "11/12 : seul 1 divise les deux nombres, donc elle est irréductible.",
+    "lowest-terms-fraction-wall.h15_20": "15/20 : les deux nombres se divisent par 5, donc elle se simplifie.",
+    "lowest-terms-fraction-wall.h7_8": "7/8 : seul 1 divise les deux nombres, donc elle est irréductible.",
+    "lowest-terms-fraction-wall.h16_24": "16/24 : les deux nombres se divisent par 8, donc elle se simplifie.",
+    "lowest-terms-fraction-wall.h13_18": "13/18 : seul 1 divise les deux nombres, donc elle est irréductible.",
+    "lowest-terms-fraction-wall.h18_24": "18/24 : les deux nombres se divisent par 6, donc elle se simplifie.",
+    "lowest-terms-fraction-wall.h5_8": "5/8 : seul 1 divise les deux nombres, donc elle est irréductible.",
+    "lowest-terms-fraction-wall.h9_15": "9/15 : les deux nombres se divisent par 3, donc elle se simplifie.",
+    "lowest-terms-fraction-wall.h4_9": "4/9 : seul 1 divise les deux nombres, donc elle est irréductible.",
+    "lowest-terms-fraction-wall.h20_30": "20/30 : les deux nombres se divisent par 10, donc elle se simplifie.",
+    "lowest-terms-fraction-wall.h17_20": "17/20 : seul 1 divise les deux nombres, donc elle est irréductible.",
+    "prime-sieve-race.wrong": "Barre seulement les nombres qui ont un plus petit facteur : le nombre premier reste.",
+    "prime-sieve-race.extra": "Un nombre premier n'a d'autre facteur que 1 et lui-même : il ne doit pas être barré.",
+    "prime-sieve-race.missing": "Il reste des multiples non barrés : repasse chaque table.",
+    "prime-or-composite-sorter.prime": "Premier",
+    "prime-or-composite-sorter.composite": "Composé",
+    "prime-or-composite-sorter.primeHint": "Un nombre premier a exactement deux facteurs, 1 et lui-même. Essaie les petits premiers 2, 3, 5, 7.",
+    "prime-or-composite-sorter.f4": "4 = 2 × 2, donc il est composé.",
+    "prime-or-composite-sorter.f6": "6 = 2 × 3, donc il est composé.",
+    "prime-or-composite-sorter.f8": "8 = 2 × 4, donc il est composé.",
+    "prime-or-composite-sorter.f9": "9 = 3 × 3, donc il est composé.",
+    "prime-or-composite-sorter.f10": "10 = 2 × 5, donc il est composé.",
+    "prime-or-composite-sorter.f12": "12 = 2 × 6, donc il est composé.",
+    "prime-or-composite-sorter.f14": "14 = 2 × 7, donc il est composé.",
+    "prime-or-composite-sorter.f15": "15 = 3 × 5, donc il est composé.",
+    "prime-or-composite-sorter.f16": "16 = 2 × 8, donc il est composé.",
+    "prime-or-composite-sorter.f18": "18 = 2 × 9, donc il est composé.",
+    "prime-or-composite-sorter.f20": "20 = 2 × 10, donc il est composé.",
+    "prime-or-composite-sorter.f21": "21 = 3 × 7, donc il est composé.",
+    "prime-or-composite-sorter.f22": "22 = 2 × 11, donc il est composé.",
+    "prime-or-composite-sorter.f24": "24 = 2 × 12, donc il est composé.",
+    "prime-or-composite-sorter.f25": "25 = 5 × 5, donc il est composé.",
+    "prime-or-composite-sorter.f26": "26 = 2 × 13, donc il est composé.",
+    "prime-or-composite-sorter.f27": "27 = 3 × 9, donc il est composé.",
+    "prime-or-composite-sorter.f28": "28 = 2 × 14, donc il est composé.",
+    "prime-or-composite-sorter.f30": "30 = 2 × 15, donc il est composé.",
+    "prime-or-composite-sorter.f32": "32 = 2 × 16, donc il est composé.",
+    "prime-or-composite-sorter.f33": "33 = 3 × 11, donc il est composé.",
+    "prime-or-composite-sorter.f34": "34 = 2 × 17, donc il est composé.",
+    "prime-or-composite-sorter.f35": "35 = 5 × 7, donc il est composé.",
+    "prime-or-composite-sorter.f36": "36 = 2 × 18, donc il est composé.",
+    "prime-or-composite-sorter.f38": "38 = 2 × 19, donc il est composé.",
+    "prime-or-composite-sorter.f39": "39 = 3 × 13, donc il est composé.",
+    "prime-or-composite-sorter.f40": "40 = 2 × 20, donc il est composé.",
+    "prime-or-composite-sorter.f42": "42 = 2 × 21, donc il est composé.",
+    "prime-or-composite-sorter.f44": "44 = 2 × 22, donc il est composé.",
+    "prime-or-composite-sorter.f45": "45 = 3 × 15, donc il est composé.",
+    "prime-or-composite-sorter.f46": "46 = 2 × 23, donc il est composé.",
+    "prime-or-composite-sorter.f48": "48 = 2 × 24, donc il est composé.",
+    "prime-or-composite-sorter.f49": "49 = 7 × 7, donc il est composé.",
+    "prime-or-composite-sorter.f50": "50 = 2 × 25, donc il est composé.",
+    "prime-or-composite-sorter.f51": "51 = 3 × 17, donc il est composé.",
+    "prime-or-composite-sorter.f52": "52 = 2 × 26, donc il est composé.",
+    "prime-or-composite-sorter.f54": "54 = 2 × 27, donc il est composé.",
+    "prime-or-composite-sorter.f55": "55 = 5 × 11, donc il est composé.",
+    "prime-or-composite-sorter.f56": "56 = 2 × 28, donc il est composé.",
+    "prime-or-composite-sorter.f57": "57 = 3 × 19, donc il est composé.",
+    "prime-or-composite-sorter.f58": "58 = 2 × 29, donc il est composé.",
+    "prime-or-composite-sorter.f60": "60 = 2 × 30, donc il est composé.",
+    "prime-or-composite-sorter.f62": "62 = 2 × 31, donc il est composé.",
+    "prime-or-composite-sorter.f63": "63 = 3 × 21, donc il est composé.",
+    "prime-or-composite-sorter.f64": "64 = 2 × 32, donc il est composé.",
+    "prime-or-composite-sorter.f65": "65 = 5 × 13, donc il est composé.",
+    "prime-or-composite-sorter.f66": "66 = 2 × 33, donc il est composé.",
+    "prime-or-composite-sorter.f68": "68 = 2 × 34, donc il est composé.",
+    "prime-or-composite-sorter.f69": "69 = 3 × 23, donc il est composé.",
+    "prime-or-composite-sorter.f70": "70 = 2 × 35, donc il est composé.",
+    "prime-or-composite-sorter.f72": "72 = 2 × 36, donc il est composé.",
+    "prime-or-composite-sorter.f74": "74 = 2 × 37, donc il est composé.",
+    "prime-or-composite-sorter.f75": "75 = 3 × 25, donc il est composé.",
+    "prime-or-composite-sorter.f76": "76 = 2 × 38, donc il est composé.",
+    "prime-or-composite-sorter.f77": "77 = 7 × 11, donc il est composé.",
+    "prime-or-composite-sorter.f78": "78 = 2 × 39, donc il est composé.",
+    "prime-or-composite-sorter.f80": "80 = 2 × 40, donc il est composé.",
+    "prime-or-composite-sorter.f81": "81 = 3 × 27, donc il est composé.",
+    "prime-or-composite-sorter.f82": "82 = 2 × 41, donc il est composé.",
+    "prime-or-composite-sorter.f84": "84 = 2 × 42, donc il est composé.",
+    "prime-or-composite-sorter.f85": "85 = 5 × 17, donc il est composé.",
+    "prime-or-composite-sorter.f86": "86 = 2 × 43, donc il est composé.",
+    "prime-or-composite-sorter.f87": "87 = 3 × 29, donc il est composé.",
+    "prime-or-composite-sorter.f88": "88 = 2 × 44, donc il est composé.",
+    "prime-or-composite-sorter.f90": "90 = 2 × 45, donc il est composé.",
+    "prime-or-composite-sorter.f91": "91 = 7 × 13, donc il est composé.",
+    "prime-or-composite-sorter.f92": "92 = 2 × 46, donc il est composé.",
+    "prime-or-composite-sorter.f93": "93 = 3 × 31, donc il est composé.",
+    "prime-or-composite-sorter.f94": "94 = 2 × 47, donc il est composé.",
+    "prime-or-composite-sorter.f95": "95 = 5 × 19, donc il est composé.",
+    "prime-or-composite-sorter.f96": "96 = 2 × 48, donc il est composé.",
+    "prime-or-composite-sorter.f98": "98 = 2 × 49, donc il est composé.",
+    "prime-or-composite-sorter.f99": "99 = 3 × 33, donc il est composé.",
+    "factor-tree-builder.split": "Continue à couper jusqu'à ce que tous les nombres soient premiers. Écris-les du plus petit au plus grand.",
+    "factor-tree-builder.prime": "Une case contient un nombre premier : un nombre sans autre facteur que 1 et lui-même.",
+    "prime-factor-fingerprint.fully": "Une empreinte ne contient que des nombres premiers. Décompose chaque nombre jusqu'à ne plus pouvoir le couper.",
+    "tile-the-floor-hcf.both": "Le côté du carreau doit diviser exactement les deux côtés du sol.",
+    "tile-the-floor-hcf.big": "Ce carreau convient, mais un plus grand convient aussi : cherche le plus grand facteur commun.",
+    "coprime-matchmaker.share": "Des nombres premiers entre eux n'ont aucun facteur commun autre que 1. Liste les facteurs des deux et cherche un facteur commun.",
+    "hcf-lcm-word-puzzles.first": "Seulement le premier",
+    "hcf-lcm-word-puzzles.second": "Seulement le second",
+    "hcf-lcm-word-puzzles.both": "Les deux ensemble",
+    "hcf-lcm-word-puzzles.hint": "Liste les multiples de chaque nombre. Un nombre présent dans les deux listes est un multiple commun : le premier est le plus petit.",
+    "lcm-lights-flash.wrong": "Colorie seulement les secondes où les deux lumières clignotent ensemble.",
+    "lcm-lights-flash.extra": "À cette seconde, une seule lumière clignote. Les deux doivent clignoter en même temps.",
+    "lcm-lights-flash.missing": "Il manque des clignotements communs : ils reviennent tous les plus petits multiples communs.",
+    "divisible-or-not-sorter.both": "par les deux",
+    "divisible-or-not-sorter.neither": "par aucun",
+    "divisible-or-not-sorter.only2": "seulement par 2",
+    "divisible-or-not-sorter.only3": "seulement par 3",
+    "divisible-or-not-sorter.only4": "seulement par 4",
+    "divisible-or-not-sorter.only5": "seulement par 5",
+    "divisible-or-not-sorter.only6": "seulement par 6",
+    "divisible-or-not-sorter.only9": "seulement par 9",
+    "divisible-or-not-sorter.only10": "seulement par 10",
+    "divisible-or-not-sorter.rule2": "Divisible par 2 : le dernier chiffre est pair.",
+    "divisible-or-not-sorter.rule3": "Divisible par 3 : la somme des chiffres est un multiple de 3.",
+    "divisible-or-not-sorter.rule4": "Divisible par 4 : les deux derniers chiffres forment un multiple de 4.",
+    "divisible-or-not-sorter.rule5": "Divisible par 5 : le dernier chiffre est 0 ou 5.",
+    "divisible-or-not-sorter.rule6": "Divisible par 6 : pair, et la somme des chiffres est un multiple de 3.",
+    "divisible-or-not-sorter.rule9": "Divisible par 9 : la somme des chiffres est un multiple de 9.",
+    "divisible-or-not-sorter.rule10": "Divisible par 10 : le dernier chiffre est 0.",
+    "explore-divisible-by-8-and-11.eight": "Par 8 : divise seulement les trois derniers chiffres par 8. S'il n'y a pas de reste, le nombre entier est divisible.",
+    "explore-divisible-by-8-and-11.eleven": "Par 11 : additionne et soustrais les chiffres tour à tour. Si tu obtiens 0 (ou un multiple de 11), c'est divisible.",
+    "explore-divisible-by-8-and-11.verdict": "Le verdict suit le résultat : pas de reste, ou un total de 0, veut dire oui.",
+    "divisibility-detective.both": "Le nombre mystère est divisible par tous les nombres des indices. Teste chaque candidat.",
+    "divisibility-detective.range": "Un candidat qui convient aux diviseurs peut quand même sortir de l'intervalle de l'indice.",
+    "square-cube-staircase.times": "Un carré est le nombre fois lui-même ; un cube est le nombre multiplié trois fois.",
+    "square-cube-staircase.double": "n² vaut n × n, pas n + n.",
+    "square-and-cube-flashmatch.power": "Carré : multiplie le nombre par lui-même. Cube : multiplie-le encore deux fois.",
+    "triangular-number-stairs.add": "Chaque marche ajoute un point de plus que la précédente : ajoute 1, 2, 3, 4 ...",
+    "triangular-number-stairs.next": "Les écarts entre nombres triangulaires augmentent de 1 à chaque fois.",
+    "triangular-number-stairs.square": "Deux nombres triangulaires voisins ont pour somme un nombre carré.",
+    "handshake-triangle-numbers.hint": "Chaque personne serre la main de tous les autres, mais une poignée de main compte une fois : additionne (n − 1) + ... + 2 + 1.",
+    "split-and-multiply-race.parts": "Sépare le nombre en dizaines et unités, multiplie chaque partie, puis additionne.",
+    "split-and-multiply-race.zero": "La partie des dizaines est 40, pas 4 : 40 × 6 fait 240.",
+    "zeros-sidestep.fact": "Cache les zéros, fais le calcul de base, puis remets les zéros.",
+    "zeros-sidestep.count": "Compte tous les zéros des deux nombres : ils reviennent tous dans la réponse.",
+    "tens-and-hundreds-blitz.zeros": "Fais d'abord le calcul de base, puis ajoute les zéros des deux nombres.",
+    "decimal-pairs-to-one.partner": "Un partenaire complète le tout : que faut-il ajouter pour atteindre le total ?",
+    "decimal-pairs-to-one.places": "Regarde chaque position : les dixièmes font 9 et la dernière position fait 10.",
+    "known-fact-derive-puzzle.scale": "Compte de combien de positions chaque nombre a bougé. La réponse bouge du même total.",
+    "known-fact-derive-puzzle.fact": "Pars du calcul connu, puis décale les chiffres, pas les nombres.",
+    "unit-fraction-first.one": "Trouve d'abord une part (divise par le dénominateur), puis prends-en autant.",
+    "unit-fraction-first.take": "Multiplie une part par le numérateur de la fraction.",
+    "quarter-and-three-quarters-shop.half": "25 % c'est un quart : prends la moitié du prix, puis encore la moitié.",
+    "quarter-and-three-quarters-shop.three": "75 % c'est trois quarts : trouve un quart, puis prends-le trois fois.",
+    "halve-the-halve.half": "Une moitié pour 50 %, encore une moitié pour 25 %. 75 % c'est 50 % + 25 %.",
+    "round-then-calc-estimator.near": "Arrondis chaque nombre à un nombre facile à multiplier ou à diviser.",
+    "round-then-calc-estimator.zeros": "Compte les zéros : 5 × 50 a un zéro dans 250.",
+    "ten-times-too-big-spotter.sensible": "Raisonnable",
+    "ten-times-too-big-spotter.off": "Décalé d'une puissance de dix",
+    "ten-times-too-big-spotter.big": "Trop grand : compare avec l'estimation. Cette réponse est dix fois trop grande ou plus.",
+    "ten-times-too-big-spotter.small": "Trop petit : compare avec l'estimation. Cette réponse est dix fois trop petite ou moins.",
+    "ten-times-too-big-spotter.keep": "Celle-ci est proche de l'estimation : elle est raisonnable.",
+    "answer-in-the-right-ballpark.hint": "Arrondis d'abord les deux nombres et compte les zéros : cela donne la taille de la réponse.",
+    "partial-products-grid.zeros": "Le chiffre des dizaines compte pour des dizaines : 20 × 482, pas 2 × 482. Garde le zéro.",
+    "partial-products-grid.rows": "Multiplie d'abord par les unités, puis par les dizaines, puis additionne les deux lignes.",
+    "money-times-whole-machine.shift": "Les centimes sont des centièmes : la réponse a deux chiffres après la virgule.",
+    "money-times-whole-machine.parts": "Multiplie les dollars et les centimes séparément puis additionne, ou multiplie le prix en centimes.",
+    "money-times-whole-machine.share": "Pour partager une addition, divise le montant par le nombre de personnes : vérifie en multipliant.",
+    "decimal-scaling-machine.power": "Compte les chiffres après la virgule des deux nombres : autant de zéros dans la puissance de dix.",
+    "decimal-scaling-machine.result": "Divise le produit entier par la puissance de dix : la virgule recule vers la gauche.",
+    "area-of-a-decimal-rectangle.swap": "Le premier nombre est la largeur (en travers) et le second la hauteur (en haut).",
+    "area-of-a-decimal-rectangle.size": "Chaque rangée ou colonne du carré de 100 vaut un dixième : 0,3 en fait trois.",
+    "long-division-error-hunt.right": "Étape juste",
+    "long-division-error-hunt.slip": "Erreur",
+    "long-division-error-hunt.divide": "Vérifie combien de fois le diviseur entre dans les premiers chiffres.",
+    "long-division-error-hunt.multiply": "Refais la multiplication : diviseur fois le chiffre du quotient.",
+    "long-division-error-hunt.subtract": "Refais la soustraction sous la ligne.",
+    "long-division-error-hunt.bring": "Abaisse le chiffre suivant et mets-le après le reste.",
+    "long-division-error-hunt.answer": "Rassemble les chiffres du quotient et le reste.",
+    "remainder-in-the-story.rem": "avec un reste",
+    "remainder-in-the-story.frac": "en fraction",
+    "remainder-in-the-story.dec": "en décimal",
+    "remainder-in-the-story.r1": "50 bonbons dans 8 sacs",
+    "remainder-in-the-story.r2": "47 enfants, 6 par équipe",
+    "remainder-in-the-story.r3": "29 cartes pour 4 joueurs",
+    "remainder-in-the-story.f1": "3 gâteaux coupés pour 4 amis",
+    "remainder-in-the-story.f2": "5 pizzas pour 2 amis",
+    "remainder-in-the-story.f3": "7 m de ruban en 3 morceaux",
+    "remainder-in-the-story.d1": "un prix de 50 $ pour 8 gagnants",
+    "remainder-in-the-story.d2": "une addition de 9 $ à 4",
+    "remainder-in-the-story.d3": "6 kg de riz dans 5 sacs",
+    "remainder-in-the-story.hintRem": "Ce qu'on ne peut pas couper, comme des bonbons ou des personnes, garde un reste.",
+    "remainder-in-the-story.hintFrac": "Ce qu'on peut couper en parts égales, comme des gâteaux ou du ruban, donne une fraction.",
+    "remainder-in-the-story.hintDec": "L'argent et les mesures s'écrivent en décimaux.",
+    "share-the-leftover.fill": "Le reste sur le diviseur est la fraction qui reste : 2 à partager entre 8, c'est 2/8.",
+    "share-the-leftover.parts": "Le quotient d'abord, puis le reste : les parts entières, puis ce qui reste.",
+    "equal-quotient-pairs.same": "Multiplie les deux nombres par la même puissance de dix : la réponse ne change pas.",
+    "how-many-quarters-fit.scale": "Multiplie les deux par la même puissance de dix jusqu'à avoir des entiers.",
+    "how-many-quarters-fit.count": "La réponse compte combien de petites quantités entrent dans la grande.",
+    "expression-tower-puzzle.brackets": "Les parenthèses passent d'abord. Une seule paire de parenthèses donne le but.",
+    "expression-tower-puzzle.none": "Sans parenthèses, on multiplie ou on divise avant d'additionner ou de soustraire.",
+    "expression-tower-puzzle.blank": "Un point veut dire pas de parenthèse à cet endroit.",
+    "power-first-spotter.order": "Parenthèses d'abord, puis puissances, puis × et ÷, puis + et −.",
+    "power-first-spotter.power": "Une puissance ne concerne que le nombre juste avant : 3² × 4 vaut 9 × 4.",
+    "method-matchmaker.head": "Dans ma tête",
+    "method-matchmaker.paper": "Sur papier",
+    "method-matchmaker.calc": "Calculatrice",
+    "method-matchmaker.hintHead": "Les nombres amis (ronds, doubles, proches d'un nombre rond) se calculent vite dans la tête.",
+    "method-matchmaker.hintPaper": "Quelques chiffres peu amicaux : utilise une méthode écrite.",
+    "method-matchmaker.hintCalc": "De grands nombres ou des décimaux compliqués : la calculatrice fait gagner du temps. Vérifie avec une estimation.",
+    "line-up-the-point-columns.ones": "unités",
+    "line-up-the-point-columns.tens": "dizaines",
+    "line-up-the-point-columns.hundreds": "centaines",
+    "line-up-the-point-columns.tenths": "dixièmes",
+    "line-up-the-point-columns.hundredths": "centièmes",
+    "line-up-the-point-columns.thousandths": "millièmes",
+    "line-up-the-point-columns.carry": "Quand une colonne fait 10 ou plus, retiens 1 pour la place suivante à gauche.",
+    "line-up-the-point-columns.borrow": "Si le chiffre du haut est plus petit, emprunte 1 à la place de gauche.",
+    "line-up-the-point-columns.digits": "Aligne les dixièmes sous les dixièmes, les centièmes sous les centièmes. Complète avec des zéros.",
+    "column-slip-hunt.fine": "Aligné et juste",
+    "column-slip-hunt.bad": "Contient une erreur",
+    "column-slip-hunt.point": "La virgule n'était pas alignée : les chiffres doivent être dans les mêmes positions.",
+    "column-slip-hunt.regroup": "Une retenue ou un emprunt a été oublié dans une colonne.",
+    "column-slip-hunt.place": "La virgule de la réponse n'est pas au bon endroit.",
     "plus-or-minus-story-sort.zoneJoin": "+ ajouter (plus)",
     "plus-or-minus-story-sort.zoneTake": "- enlever (moins)",
     "plus-or-minus-story-sort.hint": "Ajouter fait plus. Enlever fait moins.",
