@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 
-import { Art, artLabelKey, parseArtKey } from "./index.js";
+import { Art, artLabelKey, parseArtKey } from "../src/art/index.js";
 
 describe("parseArtKey", () => {
   it("parses families, stretch, near-miss, rotation and fill", () => {

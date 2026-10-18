@@ -4,10 +4,10 @@ import { describe, expect, it, vi } from "vitest";
 
 import type { SlotOrderScene as SlotOrderData } from "@learncoreskills/plugin-engine";
 
-import { keyParityGaps, keysWithPrefix } from "../i18n/keyParity.js";
-import { slotOrderFlaw } from "./scenes/SlotOrderScene.js";
-import { SceneView } from "./SceneView.js";
-import type { SceneOutcome } from "./sceneTypes.js";
+import { keyParityGaps, keysWithPrefix } from "@web-i18n/keyParity.js";
+import { slotOrderFlaw } from "../src/scenes/SlotOrderScene.js";
+import { SceneView } from "../src/SceneView.js";
+import type { SceneOutcome } from "../src/sceneTypes.js";
 
 const week: SlotOrderData = {
   type: "slot-order",

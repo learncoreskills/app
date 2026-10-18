@@ -6,8 +6,8 @@ import {
   type BuildSetScene as BuildSetSceneData,
 } from "@learncoreskills/plugin-engine";
 
-import type { PlainStringKey } from "../../i18n/strings.js";
-import { useTranslation } from "../../i18n/useTranslation.js";
+import type { PlainStringKey } from "../translation.js";
+import { useTranslation } from "../translation.js";
 import { Art } from "../art/index.js";
 import { parseArtKey } from "../art/keys.js";
 import { DoneButton, useAnnounce, useDragTap } from "../scene-kit/index.js";

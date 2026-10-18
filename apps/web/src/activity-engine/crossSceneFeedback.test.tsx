@@ -6,9 +6,9 @@ import type { QuestionPresentation } from "../domain/session/exerciseRegistry.js
 import { keyParityGaps } from "../i18n/keyParity.js";
 import { strings } from "../i18n/strings.js";
 import { ActivityStage } from "./ActivityStage.js";
-import { NEW_SCENES } from "./sceneFixtures.js";
-import { SceneView } from "./SceneView.js";
-import type { SceneOutcome } from "./sceneTypes.js";
+import { NEW_SCENES } from "../../../../packages/core/activity-ui/tests/sceneFixtures.js";
+import { SceneView } from "@learncoreskills/activity-ui";
+import type { SceneOutcome } from "@learncoreskills/activity-ui";
 
 // 051 T110: for every new scene, a wrong answer shows its specific misconception message, leaves the
 // scene ready to try again (a new question mounts fresh, never a dead end), keeps explaining across

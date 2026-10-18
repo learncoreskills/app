@@ -4,10 +4,10 @@ import { describe, expect, it, vi } from "vitest";
 
 import type { BuildSetScene as BuildSetData } from "@learncoreskills/plugin-engine";
 
-import { keyParityGaps, keysWithPrefix } from "../i18n/keyParity.js";
-import { buildSetFlaw, nextZoneId, zoneCounts } from "./scenes/BuildSetScene.js";
-import { SceneView } from "./SceneView.js";
-import type { SceneOutcome } from "./sceneTypes.js";
+import { keyParityGaps, keysWithPrefix } from "@web-i18n/keyParity.js";
+import { buildSetFlaw, nextZoneId, zoneCounts } from "../src/scenes/BuildSetScene.js";
+import { SceneView } from "../src/SceneView.js";
+import type { SceneOutcome } from "../src/sceneTypes.js";
 
 const items = (zone: string, n: number, prefix = zone) =>
   Array.from({ length: n }, (_, i) => ({ id: `${prefix}${i}`, glyph: "🍎", zone }));

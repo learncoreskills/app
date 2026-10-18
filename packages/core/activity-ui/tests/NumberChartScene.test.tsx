@@ -4,9 +4,9 @@ import { describe, expect, it, vi } from "vitest";
 
 import type { NumberChartScene as NumberChartData } from "@learncoreskills/plugin-engine";
 
-import { keyParityGaps, keysWithPrefix } from "../i18n/keyParity.js";
-import { isAnsweringScene, isSceneSupported, SceneView } from "./SceneView.js";
-import type { SceneOutcome } from "./sceneTypes.js";
+import { keyParityGaps, keysWithPrefix } from "@web-i18n/keyParity.js";
+import { isAnsweringScene, isSceneSupported, SceneView } from "../src/SceneView.js";
+import type { SceneOutcome } from "../src/sceneTypes.js";
 
 const patch: NumberChartData = {
   type: "number-chart",

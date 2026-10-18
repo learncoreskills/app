@@ -69,7 +69,7 @@ describe("051 key parity", () => {
 });
 
 describe("French text grows and wraps instead of clipping", () => {
-  const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../activity-engine/activityEngine.css"), "utf8");
+  const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../../../../packages/core/activity-ui/src/activityEngine.css"), "utf8");
   const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ selector: m[1]!.trim(), body: m[2]! }));
 
   it("never truncates text with an ellipsis", () => {

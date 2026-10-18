@@ -7,13 +7,13 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ALL_SCENES, type SceneFixture } from "./sceneFixtures.js";
-import { SceneView } from "./SceneView.js";
-import type { SceneOutcome } from "./sceneTypes.js";
+import { SceneView } from "../src/SceneView.js";
+import type { SceneOutcome } from "../src/sceneTypes.js";
 
 // 051 T112: every new / extended scene is operable by everyone: named controls, 44px targets, one
 // primary action, a text label for the whole scene, and no timers under reduced motion.
 
-const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "activityEngine.css"), "utf8");
+const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../src/activityEngine.css"), "utf8");
 const REM = 16;
 
 /** Smallest min-width / min-height (px) any rule for this class gives, or 0 when none does. */

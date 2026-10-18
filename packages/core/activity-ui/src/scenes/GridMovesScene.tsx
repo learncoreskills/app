@@ -8,8 +8,8 @@ import {
   simulateGridMoves,
   type GridMovesScene as GridMovesData,
 } from "@learncoreskills/plugin-engine";
-import type { PlainStringKey } from "../../i18n/strings.js";
-import { useTranslation } from "../../i18n/useTranslation.js";
+import type { PlainStringKey } from "../translation.js";
+import { useTranslation } from "../translation.js";
 import { Art } from "../art/index.js";
 import { artLabelKey } from "../art/keys.js";
 import { DoneButton, useAnnounce } from "../scene-kit/index.js";

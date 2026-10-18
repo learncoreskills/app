@@ -4,10 +4,10 @@ import { describe, expect, it, vi } from "vitest";
 
 import type { MeasureCompareScene as MeasureCompareData } from "@learncoreskills/plugin-engine";
 
-import { keyParityGaps, keysWithPrefix } from "../i18n/keyParity.js";
-import { measureCompareFlaw } from "./scenes/MeasureCompareScene.js";
-import { SceneView } from "./SceneView.js";
-import type { SceneOutcome } from "./sceneTypes.js";
+import { keyParityGaps, keysWithPrefix } from "@web-i18n/keyParity.js";
+import { measureCompareFlaw } from "../src/scenes/MeasureCompareScene.js";
+import { SceneView } from "../src/SceneView.js";
+import type { SceneOutcome } from "../src/sceneTypes.js";
 
 const base: MeasureCompareData = {
   type: "measure-compare",

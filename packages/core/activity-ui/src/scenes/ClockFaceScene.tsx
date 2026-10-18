@@ -1,6 +1,6 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { encodeClockTime, type ClockFaceScene as ClockFaceData } from "@learncoreskills/plugin-engine";
-import { useTranslation } from "../../i18n/useTranslation.js";
+import { useTranslation } from "../translation.js";
 import { DoneButton, useAnnounce } from "../scene-kit/index.js";
 import type { SceneRendererProps } from "../sceneTypes.js";
 

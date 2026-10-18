@@ -3,8 +3,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { QuestionPresentation } from "../domain/session/exerciseRegistry.js";
 import { ActivityStage } from "./ActivityStage.js";
-import { isAnsweringScene, isSceneSupported } from "./SceneView.js";
-import type { SceneOutcome } from "./sceneTypes.js";
+import { isAnsweringScene, isSceneSupported } from "@learncoreskills/activity-ui";
+import type { SceneOutcome } from "@learncoreskills/activity-ui";
 
 function renderStage(
   presentation: QuestionPresentation,

@@ -4,16 +4,16 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { TONES } from "./scenes/ShapeBoardScene.js";
+import { TONES } from "../src/scenes/ShapeBoardScene.js";
 
 // 051 T113: WCAG AA for the colours the new scenes and art use. Text >= 4.5:1; drawn shapes need their
 // outline (>= 3:1) against both the fill and the white card they sit on.
 
 const here = dirname(fileURLToPath(import.meta.url));
 const read = (p: string) => readFileSync(join(here, p), "utf8");
-const css = read("activityEngine.css");
-const appCss = read("../App.css");
-const art = read("art/Art.tsx");
+const css = read("../src/activityEngine.css");
+const appCss = read("../../../../apps/web/src/App.css");
+const art = read("../src/art/Art.tsx");
 
 type Rgb = [number, number, number];
 

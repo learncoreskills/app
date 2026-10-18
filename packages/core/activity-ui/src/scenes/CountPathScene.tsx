@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react
 
 import type { CountPathScene as CountPathSceneData } from "@learncoreskills/plugin-engine";
 
-import { useTranslation } from "../../i18n/useTranslation.js";
+import { useTranslation } from "../translation.js";
 import { useAnnounce } from "../scene-kit/index.js";
 import { COUNT_PATH_HOP_MS, COUNT_PATH_STUMBLE_MS } from "../sceneTiming.js";
 import type { SceneRendererProps } from "../sceneTypes.js";

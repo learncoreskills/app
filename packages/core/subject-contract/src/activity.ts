@@ -1,0 +1,56 @@
+import type { MasterySignal, Plugin, Question } from "@learncoreskills/plugin-engine";
+
+/** The activity interface version this framework build supports (072). Bumped on a breaking change. */
+export const INTERFACE_VERSION = 1;
+
+/** Which answer-format base an activity extends. */
+export type ActivityFormat = "choice" | "numeric" | "scene";
+
+/** Defaults an activity declares (and a catalogue entry may override). */
+export interface ActivityDefaults {
+  /** 1-30. */
+  questionCount?: number;
+  /** Milliseconds per question, >= 0; 0 = untimed. */
+  timeLimitMs?: number;
+}
+
+/** The parsed `activities/<id>/activity.json`. */
+export interface ActivityManifest {
+  /** kebab-case, equals the folder name. */
+  id: string;
+  /** semver. */
+  version: string;
+  interfaceVersion: number;
+  format: ActivityFormat;
+  /** Each must exist in the subject's competency pool (>= 1). */
+  competencyIds: string[];
+  /** Tiers within each competency's own 1..gradeCount scale (>= 1). */
+  tiers: number[];
+  /** Emoji or art key. */
+  icon: string;
+  defaults?: ActivityDefaults;
+  /** JSON Schema fragment describing the settings a catalogue entry may pass. */
+  settings?: Record<string, unknown>;
+}
+
+/** Per-session overrides: catalogue entry override beats manifest default beats the base default (10). */
+export interface SessionOptions {
+  questionCount?: number;
+  timeLimitMs?: number;
+  settings?: unknown;
+}
+
+/** What `defineActivity` returns: a `Plugin` at runtime plus the manifest, strings and session helpers. */
+export interface ActivityModule<Q extends Question = Question, A = unknown> extends Plugin<Q, A> {
+  manifest: ActivityManifest;
+  strings: { en: Record<string, string>; fr: Record<string, string> };
+  createSession(tier: number, seed: number, opts?: SessionOptions): { grade: number; questions: Q[] };
+  createMasterySignal(
+    q: Q,
+    correct: boolean,
+    timeMs: number,
+    timestamp: number,
+    submitted: A | string,
+    endReason?: "correct" | "wrong-answer" | "timeout",
+  ): MasterySignal;
+}

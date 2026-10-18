@@ -4,8 +4,8 @@ import { describe, expect, it, vi } from "vitest";
 
 import type { QuestionPresentation } from "../domain/session/exerciseRegistry.js";
 import { ActivityStage } from "./ActivityStage.js";
-import type { SceneOutcome } from "./sceneTypes.js";
-import { linedPoint, scatterPoints, seededRandom, shuffled } from "./seededLayout.js";
+import type { SceneOutcome } from "@learncoreskills/activity-ui";
+import { linedPoint, scatterPoints, seededRandom, shuffled } from "@learncoreskills/activity-ui";
 
 const presentation: QuestionPresentation = {
   kind: "choice",

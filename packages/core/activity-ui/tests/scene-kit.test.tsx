@@ -2,7 +2,7 @@ import { act, fireEvent, render, renderHook, screen } from "@testing-library/rea
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { DoneButton, Slot, Tray, pairingSteps, useAnnounce, useDragTap, useRevealStep } from "./index.js";
+import { DoneButton, Slot, Tray, pairingSteps, useAnnounce, useDragTap, useRevealStep } from "../src/scene-kit/index.js";
 
 function Probe({
   onActivate,

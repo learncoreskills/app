@@ -1,13 +1,13 @@
 import { useState, type ReactNode } from "react";
 
 import { useTranslation } from "../i18n/useTranslation.js";
+import "./registerUi.js";
 import type { QuestionPresentation } from "../domain/session/exerciseRegistry.js";
-import { Confetti } from "./Confetti.js";
-import { isAnsweringScene, isSceneSupported, isTapGated, SceneView } from "./SceneView.js";
-import type { SceneOutcome } from "./sceneTypes.js";
-import { useReducedMotion } from "./useReducedMotion.js";
+import { Confetti } from "@learncoreskills/activity-ui";
+import { isAnsweringScene, isSceneSupported, isTapGated, SceneView } from "@learncoreskills/activity-ui";
+import type { SceneOutcome } from "@learncoreskills/activity-ui";
+import { useReducedMotion } from "@learncoreskills/activity-ui";
 
-import "./activityEngine.css";
 
 export interface ActivityStageProps {
   /** Re-keys the stage so every new question gets a fresh entrance animation and scene state. */

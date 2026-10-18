@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import type { TenFrameScene as TenFrameSceneData } from "@learncoreskills/plugin-engine";
 
-import { useTranslation } from "../../i18n/useTranslation.js";
+import { useTranslation } from "../translation.js";
 import { DoneButton, useAnnounce } from "../scene-kit/index.js";
 import type { SceneRendererProps } from "../sceneTypes.js";
 import { useFlash } from "../useFlash.js";

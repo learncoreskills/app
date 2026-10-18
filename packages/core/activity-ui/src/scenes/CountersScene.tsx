@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import type { CountersScene as CountersSceneData } from "@learncoreskills/plugin-engine";
 
-import { useTranslation } from "../../i18n/useTranslation.js";
+import { useTranslation } from "../translation.js";
 import { useAnnounce } from "../scene-kit/index.js";
 import type { SceneRendererProps } from "../sceneTypes.js";
 import { scatterPoints, seededRandom } from "../seededLayout.js";

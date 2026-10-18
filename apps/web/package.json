@@ -12,6 +12,7 @@
     "coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "@learncoreskills/activity-ui": "*",
     "@learncoreskills/child-export": "*",
     "@learncoreskills/competency-model": "*",
     "@learncoreskills/mastery-engine": "*",

@@ -1,7 +1,7 @@
 import { useId, type ReactElement } from "react";
 
-import { useTranslation } from "../../i18n/useTranslation.js";
-import type { PlainStringKey } from "../../i18n/strings.js";
+import { useTranslation } from "../translation.js";
+import type { PlainStringKey } from "../translation.js";
 import { artLabelKey, parseArtKey, type ParsedArt } from "./keys.js";
 
 const INK = "#3b2f63";

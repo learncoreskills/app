@@ -5,9 +5,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { QuestionPresentation } from "../domain/session/exerciseRegistry.js";
 import { ActivityStage } from "./ActivityStage.js";
-import { COUNT_PATH_HOP_MS, sceneFeedbackHoldMs } from "./sceneTiming.js";
-import type { SceneOutcome } from "./sceneTypes.js";
-import { findFlaw } from "./scenes/CountPathScene.js";
+import { COUNT_PATH_HOP_MS, sceneFeedbackHoldMs } from "@learncoreskills/activity-ui";
+import type { SceneOutcome } from "@learncoreskills/activity-ui";
+import { findFlaw } from "@learncoreskills/activity-ui";
 import { strings } from "../i18n/strings.js";
 
 const presentation: QuestionPresentation = {

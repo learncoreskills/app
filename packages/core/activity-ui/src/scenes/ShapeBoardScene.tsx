@@ -5,8 +5,8 @@ import {
   encodeShapeTrace,
   type ShapeBoardScene as ShapeBoardSceneData,
 } from "@learncoreskills/plugin-engine";
-import type { PlainStringKey } from "../../i18n/strings.js";
-import { useTranslation } from "../../i18n/useTranslation.js";
+import type { PlainStringKey } from "../translation.js";
+import { useTranslation } from "../translation.js";
 import { Art, shapeOutline } from "../art/index.js";
 import { artLabelKey, parseArtKey } from "../art/keys.js";
 import { DoneButton, Slot, useAnnounce, useDragTap } from "../scene-kit/index.js";

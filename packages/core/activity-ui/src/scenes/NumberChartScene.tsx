@@ -5,7 +5,7 @@ import {
   encodeSlotOrder,
   type NumberChartScene as NumberChartData,
 } from "@learncoreskills/plugin-engine";
-import { useTranslation } from "../../i18n/useTranslation.js";
+import { useTranslation } from "../translation.js";
 import { DoneButton, Slot, useAnnounce, useDragTap } from "../scene-kit/index.js";
 import type { SceneRendererProps } from "../sceneTypes.js";
 import { seededRandom, shuffled } from "../seededLayout.js";

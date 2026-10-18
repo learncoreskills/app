@@ -2,15 +2,11 @@
   "extends": "../../../tsconfig.base.json",
   "compilerOptions": {
     "outDir": "dist",
-    "rootDir": ".",
+    "rootDir": "../../..",
     "jsx": "react-jsx",
-    "lib": [
-      "ES2022",
-      "DOM"
-    ]
+    "lib": ["ES2022", "DOM"],
+    "types": ["node"],
+    "paths": { "@web-i18n/*": ["../../../apps/web/src/i18n/*"] }
   },
-  "include": [
-    "src",
-    "tests"
-  ]
+  "include": ["src", "tests", "../../../apps/web/src/i18n/useTranslation.ts", "../../../apps/web/src/i18n/keyParity.ts"]
 }

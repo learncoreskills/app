@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { keyParityGaps, keysWithPrefix } from "./keyParity.js";
-import { artLabelKey, BALANCE_NAMES, CHAR_NAMES, THING_NAMES, SHAPE_NAMES, SOLID_NAMES, VESSEL_NAMES } from "../activity-engine/art/index.js";
+import { artLabelKey, BALANCE_NAMES, CHAR_NAMES, THING_NAMES, SHAPE_NAMES, SOLID_NAMES, VESSEL_NAMES } from "@learncoreskills/activity-ui";
 
 describe("keyParityGaps", () => {
   it("finds the shared scene namespace complete in en and fr", () => {

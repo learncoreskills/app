@@ -2,7 +2,7 @@ import { useMemo, useState, type CSSProperties } from "react";
 
 import type { PickGroupScene as PickGroupSceneData } from "@learncoreskills/plugin-engine";
 
-import { useTranslation } from "../../i18n/useTranslation.js";
+import { useTranslation } from "../translation.js";
 import { Art } from "../art/index.js";
 import { DoneButton } from "../scene-kit/index.js";
 import type { SceneRendererProps } from "../sceneTypes.js";

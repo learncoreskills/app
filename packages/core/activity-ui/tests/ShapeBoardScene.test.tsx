@@ -4,11 +4,11 @@ import { describe, expect, it, vi } from "vitest";
 
 import type { ShapeBoardScene as ShapeBoardData } from "@learncoreskills/plugin-engine";
 
-import { keyParityGaps, keysWithPrefix } from "../i18n/keyParity.js";
-import { shapeOutline } from "./art/index.js";
-import { kindOf, shapeBoardFlaw } from "./scenes/ShapeBoardScene.js";
-import { SceneView } from "./SceneView.js";
-import type { SceneOutcome } from "./sceneTypes.js";
+import { keyParityGaps, keysWithPrefix } from "@web-i18n/keyParity.js";
+import { shapeOutline } from "../src/art/index.js";
+import { kindOf, shapeBoardFlaw } from "../src/scenes/ShapeBoardScene.js";
+import { SceneView } from "../src/SceneView.js";
+import type { SceneOutcome } from "../src/sceneTypes.js";
 
 const find: ShapeBoardData = {
   type: "shape-board",

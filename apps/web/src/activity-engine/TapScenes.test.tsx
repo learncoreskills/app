@@ -7,9 +7,9 @@ import type { CountersScene, CountPathScene, TenFrameScene } from "@learncoreski
 import type { QuestionPresentation } from "../domain/session/exerciseRegistry.js";
 import { keyParityGaps, keysWithPrefix } from "../i18n/keyParity.js";
 import { ActivityStage } from "./ActivityStage.js";
-import { SceneView } from "./SceneView.js";
-import { tapTag } from "./scenes/CountersScene.js";
-import type { SceneOutcome } from "./sceneTypes.js";
+import { SceneView } from "@learncoreskills/activity-ui";
+import { tapTag } from "@learncoreskills/activity-ui";
+import type { SceneOutcome } from "@learncoreskills/activity-ui";
 
 const counters = (extra: Partial<CountersScene> = {}): CountersScene => ({
   type: "counters",

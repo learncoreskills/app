@@ -4,10 +4,10 @@ import { describe, expect, it, vi } from "vitest";
 
 import type { ClockFaceScene as ClockFaceData } from "@learncoreskills/plugin-engine";
 
-import { keyParityGaps, keysWithPrefix } from "../i18n/keyParity.js";
-import { hourHandAngle, minuteHandAngle, snapAngle } from "./scenes/ClockFaceScene.js";
-import { isAnsweringScene, isSceneSupported, SceneView } from "./SceneView.js";
-import type { SceneOutcome } from "./sceneTypes.js";
+import { keyParityGaps, keysWithPrefix } from "@web-i18n/keyParity.js";
+import { hourHandAngle, minuteHandAngle, snapAngle } from "../src/scenes/ClockFaceScene.js";
+import { isAnsweringScene, isSceneSupported, SceneView } from "../src/SceneView.js";
+import type { SceneOutcome } from "../src/sceneTypes.js";
 
 const set: ClockFaceData = { type: "clock-face", hour: 3, minute: 30, mode: "set", layoutSeed: 1 };
 const show: ClockFaceData = { ...set, mode: "show" };
