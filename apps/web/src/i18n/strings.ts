@@ -730,6 +730,1151 @@ export type PlainStringKey =
   | "partition-and-jump.onesOnly"
   | "partition-and-jump.tensAsOnes"
   | "partition-and-jump.wrongWay"
+  | "sign-rules-tug-of-war.same"
+  | "sign-rules-tug-of-war.diff"
+  | "sign-rules-tug-of-war.size"
+  | "sign-pattern-detective.climb"
+  | "sign-pattern-detective.step"
+  | "divide-and-check-machine.sign"
+  | "divide-and-check-machine.same"
+  | "divide-and-check-machine.size"
+  | "sign-slip-hunt.right"
+  | "sign-slip-hunt.slip"
+  | "sign-slip-hunt.checks"
+  | "sign-slip-hunt.sign"
+  | "sign-sprint.sign"
+  | "sign-chain-relay.sign"
+  | "rational-line-lander.left"
+  | "rational-line-lander.equiv"
+  | "rational-line-lander.way"
+  | "order-the-rationals.neg"
+  | "order-the-rationals.convert"
+  | "order-the-rationals.way"
+  | "rational-arithmetic-relay.dir"
+  | "rational-arithmetic-relay.align"
+  | "rational-jump-walk.sum"
+  | "rational-jump-walk.dir"
+  | "number-family-sort.nat"
+  | "number-family-sort.int"
+  | "number-family-sort.rat"
+  | "number-family-sort.irr"
+  | "number-family-sort.smallest"
+  | "number-family-sort.simplify"
+  | "which-family-wall.yes"
+  | "which-family-wall.no"
+  | "which-family-wall.c1"
+  | "which-family-wall.w1"
+  | "which-family-wall.c2"
+  | "which-family-wall.w2"
+  | "which-family-wall.c3"
+  | "which-family-wall.w3"
+  | "which-family-wall.c4"
+  | "which-family-wall.w4"
+  | "which-family-wall.c5"
+  | "which-family-wall.w5"
+  | "which-family-wall.c6"
+  | "which-family-wall.w6"
+  | "which-family-wall.c7"
+  | "which-family-wall.w7"
+  | "which-family-wall.c8"
+  | "which-family-wall.w8"
+  | "which-family-wall.c9"
+  | "which-family-wall.w9"
+  | "which-family-wall.c10"
+  | "which-family-wall.w10"
+  | "which-family-wall.c11"
+  | "which-family-wall.w11"
+  | "which-family-wall.c12"
+  | "which-family-wall.w12"
+  | "which-family-wall.c13"
+  | "which-family-wall.w13"
+  | "which-family-wall.c14"
+  | "which-family-wall.w14"
+  | "between-any-two.ends"
+  | "between-any-two.out"
+  | "between-any-two.order"
+  | "midpoint-hunt.half"
+  | "midpoint-hunt.add"
+  | "midpoint-hunt.place"
+  | "distance-across-zero.op"
+  | "distance-across-zero.sign"
+  | "distance-across-zero.order"
+  | "elevator-gap.cross"
+  | "prove-it-with-dots.half"
+  | "prove-it-with-dots.left"
+  | "prove-it-with-dots.count"
+  | "picture-proof-match.look"
+  | "letters-prove-it.write"
+  | "letters-prove-it.add"
+  | "letters-prove-it.square"
+  | "letters-prove-it.factor"
+  | "letters-prove-it.conclude"
+  | "letters-prove-it.follow"
+  | "letters-prove-it.way"
+  | "consecutive-sum-lab.constant"
+  | "consecutive-sum-lab.middle"
+  | "consecutive-sum-lab.factor"
+  | "counterexample-court.stand"
+  | "counterexample-court.fits"
+  | "true-or-find-a-counter.none"
+  | "true-or-find-a-counter.who"
+  | "true-or-find-a-counter.true"
+  | "true-or-find-a-counter.false"
+  | "true-or-find-a-counter.fits"
+  | "pattern-claim-lab.no"
+  | "pattern-claim-lab.unsure"
+  | "pattern-claim-lab.yes"
+  | "pattern-claim-lab.examples"
+  | "pattern-claim-lab.nobreak"
+  | "pattern-claim-lab.broke"
+  | "pattern-claim-lab.calc"
+  | "enough-evidence-sort.yes"
+  | "enough-evidence-sort.no"
+  | "enough-evidence-sort.unsure"
+  | "enough-evidence-sort.t"
+  | "enough-evidence-sort.f"
+  | "enough-evidence-sort.u"
+  | "enough-evidence-sort.s1"
+  | "enough-evidence-sort.s2"
+  | "enough-evidence-sort.s3"
+  | "enough-evidence-sort.s4"
+  | "enough-evidence-sort.s5"
+  | "enough-evidence-sort.s6"
+  | "enough-evidence-sort.s7"
+  | "enough-evidence-sort.s8"
+  | "enough-evidence-sort.s9"
+  | "enough-evidence-sort.s10"
+  | "enough-evidence-sort.s11"
+  | "enough-evidence-sort.s12"
+  | "mistake-museum.flag"
+  | "mistake-museum.ok"
+  | "mistake-museum.sign"
+  | "mistake-museum.place"
+  | "mistake-museum.carry"
+  | "mistake-museum.unit"
+  | "mistake-museum.tag"
+  | "error-type-sort.sign"
+  | "error-type-sort.place"
+  | "error-type-sort.carry"
+  | "error-type-sort.unit"
+  | "error-type-sort.hint"
+  | "fix-the-student.value"
+  | "fix-the-student.reason"
+  | "fix-the-student.why1"
+  | "fix-the-student.why2"
+  | "fix-the-student.why3"
+  | "fix-the-student.why4"
+  | "fix-the-student.why5"
+  | "fix-the-student.why6"
+  | "fix-the-student.why7"
+  | "fix-the-student.why8"
+  | "fix-the-student.why9"
+  | "fix-the-student.why10"
+  | "fix-the-student.why11"
+  | "fix-the-student.why12"
+  | "teach-it-back.hint"
+  | "teach-it-back.t1"
+  | "teach-it-back.t2"
+  | "teach-it-back.t3"
+  | "teach-it-back.t4"
+  | "teach-it-back.t5"
+  | "teach-it-back.t6"
+  | "teach-it-back.t7"
+  | "teach-it-back.t8"
+  | "teach-it-back.t9"
+  | "teach-it-back.t10"
+  | "teach-it-back.t11"
+  | "teach-it-back.t12"
+  | "teach-it-back.t13"
+  | "teach-it-back.t14"
+  | "teach-it-back.t15"
+  | "teach-it-back.t16"
+  | "teach-it-back.t17"
+  | "teach-it-back.t18"
+  | "teach-it-back.t19"
+  | "teach-it-back.t20"
+  | "teach-it-back.t21"
+  | "teach-it-back.t22"
+  | "teach-it-back.t23"
+  | "teach-it-back.t24"
+  | "missing-outcome-hunt.order"
+  | "missing-outcome-hunt.repeat"
+  | "two-dice-grid.missing"
+  | "two-dice-grid.extra"
+  | "two-dice-grid.shift"
+  | "two-dice-grid.half"
+  | "sum-frequency-chart.wrong"
+  | "sum-frequency-chart.reversed"
+  | "tree-diagram-maze.multiply"
+  | "tree-diagram-maze.add"
+  | "tree-diagram-maze.both"
+  | "tree-diagram-maze.paths"
+  | "grow-the-tree.hint"
+  | "probability-card-match.hint"
+  | "all-outcomes-add-up.hint"
+  | "all-outcomes-add-up.total"
+  | "all-outcomes-add-up.split"
+  | "roll-it-many-times.wrong"
+  | "roll-it-many-times.reversed"
+  | "lucky-streak-detective.c-6-10"
+  | "lucky-streak-detective.c-4-10"
+  | "lucky-streak-detective.c-7-10"
+  | "lucky-streak-detective.c-52-100"
+  | "lucky-streak-detective.c-47-100"
+  | "lucky-streak-detective.c-58-100"
+  | "lucky-streak-detective.c-495-1000"
+  | "lucky-streak-detective.c-520-1000"
+  | "lucky-streak-detective.c-470-1000"
+  | "lucky-streak-detective.c-10-10"
+  | "lucky-streak-detective.c-0-10"
+  | "lucky-streak-detective.c-80-100"
+  | "lucky-streak-detective.c-20-100"
+  | "lucky-streak-detective.c-70-100"
+  | "lucky-streak-detective.c-650-1000"
+  | "lucky-streak-detective.c-15-100"
+  | "lucky-streak-detective.c-590-1000"
+  | "lucky-streak-detective.c-30-100"
+  | "lucky-streak-detective.luck"
+  | "lucky-streak-detective.fishy"
+  | "lucky-streak-detective.luckHint"
+  | "lucky-streak-detective.fishyHint"
+  | "fair-game-designer.total"
+  | "fair-game-designer.equal"
+  | "rigged-or-fair.g1"
+  | "rigged-or-fair.g2"
+  | "rigged-or-fair.g3"
+  | "rigged-or-fair.g4"
+  | "rigged-or-fair.g5"
+  | "rigged-or-fair.g6"
+  | "rigged-or-fair.g7"
+  | "rigged-or-fair.g8"
+  | "rigged-or-fair.g9"
+  | "rigged-or-fair.g10"
+  | "rigged-or-fair.g11"
+  | "rigged-or-fair.g12"
+  | "rigged-or-fair.g13"
+  | "rigged-or-fair.g14"
+  | "rigged-or-fair.g15"
+  | "rigged-or-fair.g16"
+  | "rigged-or-fair.fair"
+  | "rigged-or-fair.rigged"
+  | "rigged-or-fair.fairHint"
+  | "rigged-or-fair.riggedHint"
+  | "height-vs-armspan.swap"
+  | "height-vs-armspan.scale"
+  | "height-vs-armspan.missing"
+  | "scatter-builder.v-hours"
+  | "scatter-builder.v-score"
+  | "scatter-builder.v-temp"
+  | "scatter-builder.v-icecream"
+  | "scatter-builder.v-age"
+  | "scatter-builder.v-height"
+  | "scatter-builder.v-rain"
+  | "scatter-builder.v-umbrellas"
+  | "scatter-builder.v-sun"
+  | "scatter-builder.v-plant"
+  | "scatter-builder.v-shoe"
+  | "scatter-builder.v-foot"
+  | "scatter-builder.v-reading"
+  | "scatter-builder.v-pages"
+  | "scatter-builder.v-players"
+  | "scatter-builder.v-pizzas"
+  | "scatter-builder.across"
+  | "scatter-builder.up"
+  | "scatter-builder.x"
+  | "scatter-builder.y"
+  | "scatter-builder.axes"
+  | "scatter-builder.order"
+  | "correlation-sort.p-p1"
+  | "correlation-sort.p-p2"
+  | "correlation-sort.p-p3"
+  | "correlation-sort.p-p4"
+  | "correlation-sort.p-p5"
+  | "correlation-sort.p-p6"
+  | "correlation-sort.p-n1"
+  | "correlation-sort.p-n2"
+  | "correlation-sort.p-n3"
+  | "correlation-sort.p-n4"
+  | "correlation-sort.p-n5"
+  | "correlation-sort.p-n6"
+  | "correlation-sort.p-z1"
+  | "correlation-sort.p-z2"
+  | "correlation-sort.p-z3"
+  | "correlation-sort.p-z4"
+  | "correlation-sort.p-z5"
+  | "correlation-sort.p-z6"
+  | "correlation-sort.p-o1"
+  | "correlation-sort.p-o2"
+  | "correlation-sort.p-o3"
+  | "correlation-sort.p-o4"
+  | "correlation-sort.positive"
+  | "correlation-sort.negative"
+  | "correlation-sort.none"
+  | "correlation-sort.outlier"
+  | "correlation-sort.positiveHint"
+  | "correlation-sort.negativeHint"
+  | "correlation-sort.noneHint"
+  | "correlation-sort.outlierHint"
+  | "story-to-scatter.s-sp1"
+  | "story-to-scatter.s-sp2"
+  | "story-to-scatter.s-sp3"
+  | "story-to-scatter.s-sp4"
+  | "story-to-scatter.s-sp5"
+  | "story-to-scatter.s-sp6"
+  | "story-to-scatter.s-sn1"
+  | "story-to-scatter.s-sn2"
+  | "story-to-scatter.s-sn3"
+  | "story-to-scatter.s-sn4"
+  | "story-to-scatter.s-sn5"
+  | "story-to-scatter.s-sn6"
+  | "story-to-scatter.s-sz1"
+  | "story-to-scatter.s-sz2"
+  | "story-to-scatter.s-sz3"
+  | "story-to-scatter.s-sz4"
+  | "story-to-scatter.s-sz5"
+  | "story-to-scatter.s-sz6"
+  | "story-to-scatter.positive"
+  | "story-to-scatter.negative"
+  | "story-to-scatter.none"
+  | "story-to-scatter.hint"
+  | "best-fit-slider.balance"
+  | "best-fit-slider.shift"
+  | "best-fit-slider.direction"
+  | "best-fit-slider.join"
+  | "estimate-from-the-line.column"
+  | "estimate-from-the-line.row"
+  | "estimate-from-the-line.step"
+  | "correlation-or-cause.c-ll1"
+  | "correlation-or-cause.c-ll2"
+  | "correlation-or-cause.c-ll3"
+  | "correlation-or-cause.c-ll4"
+  | "correlation-or-cause.c-ll5"
+  | "correlation-or-cause.c-ll6"
+  | "correlation-or-cause.c-cc1"
+  | "correlation-or-cause.c-cc2"
+  | "correlation-or-cause.c-cc3"
+  | "correlation-or-cause.c-cc4"
+  | "correlation-or-cause.c-cc5"
+  | "correlation-or-cause.c-cc6"
+  | "correlation-or-cause.link"
+  | "correlation-or-cause.cause"
+  | "correlation-or-cause.linkHint"
+  | "correlation-or-cause.causeHint"
+  | "hidden-third-thing.s-t1"
+  | "hidden-third-thing.s-t2"
+  | "hidden-third-thing.s-t3"
+  | "hidden-third-thing.s-t4"
+  | "hidden-third-thing.s-t5"
+  | "hidden-third-thing.s-t6"
+  | "hidden-third-thing.s-t7"
+  | "hidden-third-thing.s-t8"
+  | "hidden-third-thing.t-t1"
+  | "hidden-third-thing.t-t2"
+  | "hidden-third-thing.t-t3"
+  | "hidden-third-thing.t-t4"
+  | "hidden-third-thing.t-t5"
+  | "hidden-third-thing.t-t6"
+  | "hidden-third-thing.t-t7"
+  | "hidden-third-thing.t-t8"
+  | "hidden-third-thing.decoy"
+  | "hidden-third-thing.hint"
+  | "which-team-is-better.mean"
+  | "which-team-is-better.range"
+  | "which-team-is-better.steadier"
+  | "which-team-is-better.teamA"
+  | "which-team-is-better.teamB"
+  | "which-team-is-better.swap"
+  | "which-team-is-better.max"
+  | "which-team-is-better.steady"
+  | "which-team-is-better.higher"
+  | "same-mean-different-spread.mean"
+  | "same-mean-different-spread.range"
+  | "weighted-grade-lab.weights"
+  | "weighted-grade-lab.divide"
+  | "weighted-grade-lab.simple"
+  | "fair-average-or-not.c-fs1"
+  | "fair-average-or-not.c-fs2"
+  | "fair-average-or-not.c-fs3"
+  | "fair-average-or-not.c-fs4"
+  | "fair-average-or-not.c-fs5"
+  | "fair-average-or-not.c-fs6"
+  | "fair-average-or-not.c-fw1"
+  | "fair-average-or-not.c-fw2"
+  | "fair-average-or-not.c-fw3"
+  | "fair-average-or-not.c-fw4"
+  | "fair-average-or-not.c-fw5"
+  | "fair-average-or-not.c-fw6"
+  | "fair-average-or-not.simple"
+  | "fair-average-or-not.weighted"
+  | "fair-average-or-not.simpleHint"
+  | "fair-average-or-not.weightedHint"
+  | "enlarge-from-centre.pos"
+  | "enlarge-from-centre.size"
+  | "enlarge-from-centre.factor"
+  | "ray-and-measure.times"
+  | "ray-and-measure.add"
+  | "ray-and-measure.same"
+  | "shrink-ray.pos"
+  | "shrink-ray.size"
+  | "shrink-ray.factor"
+  | "similar-or-not.up"
+  | "similar-or-not.down"
+  | "similar-or-not.not"
+  | "similar-or-not.same"
+  | "similar-or-not.add"
+  | "photocopier-puzzle.length"
+  | "photocopier-puzzle.area"
+  | "square-count-grow.k"
+  | "square-count-grow.sq"
+  | "square-count-grow.root"
+  | "angle-chase.line"
+  | "angle-chase.point"
+  | "angle-chase.half"
+  | "line-and-point-fill.line"
+  | "line-and-point-fill.point"
+  | "line-and-point-fill.neither"
+  | "line-and-point-fill.hint"
+  | "cross-lines-explorer.opposite"
+  | "cross-lines-explorer.beside"
+  | "cross-lines-explorer.hint"
+  | "opposite-or-not.opposite"
+  | "opposite-or-not.beside"
+  | "opposite-or-not.neither"
+  | "opposite-or-not.hintLetters"
+  | "opposite-or-not.hintValues"
+  | "parallel-lines-explorer.hint.corr"
+  | "parallel-lines-explorer.hint.altInt"
+  | "parallel-lines-explorer.hint.coInt"
+  | "parallel-lines-explorer.hint.vertical"
+  | "parallel-lines-explorer.hint.line"
+  | "f-or-z-hunt.f"
+  | "f-or-z-hunt.z"
+  | "f-or-z-hunt.c"
+  | "f-or-z-hunt.hint"
+  | "angle-chain-puzzle.hint.corr"
+  | "angle-chain-puzzle.hint.altInt"
+  | "angle-chain-puzzle.hint.coInt"
+  | "angle-chain-puzzle.hint.vertical"
+  | "angle-chain-puzzle.hint.line"
+  | "co-interior-check.slot"
+  | "co-interior-check.hint"
+  | "co-interior-check.equal"
+  | "reason-or-wrong.line.equal"
+  | "reason-or-wrong.line.ninety"
+  | "reason-or-wrong.line.oneEighty"
+  | "reason-or-wrong.line.threeSixty"
+  | "reason-or-wrong.point.equal"
+  | "reason-or-wrong.point.ninety"
+  | "reason-or-wrong.point.oneEighty"
+  | "reason-or-wrong.point.threeSixty"
+  | "reason-or-wrong.opposite.equal"
+  | "reason-or-wrong.opposite.ninety"
+  | "reason-or-wrong.opposite.oneEighty"
+  | "reason-or-wrong.opposite.threeSixty"
+  | "reason-or-wrong.corr.equal"
+  | "reason-or-wrong.corr.ninety"
+  | "reason-or-wrong.corr.oneEighty"
+  | "reason-or-wrong.corr.threeSixty"
+  | "reason-or-wrong.alt.equal"
+  | "reason-or-wrong.alt.ninety"
+  | "reason-or-wrong.alt.oneEighty"
+  | "reason-or-wrong.alt.threeSixty"
+  | "reason-or-wrong.coInt.equal"
+  | "reason-or-wrong.coInt.ninety"
+  | "reason-or-wrong.coInt.oneEighty"
+  | "reason-or-wrong.coInt.threeSixty"
+  | "reason-or-wrong.triangle.equal"
+  | "reason-or-wrong.triangle.ninety"
+  | "reason-or-wrong.triangle.oneEighty"
+  | "reason-or-wrong.triangle.threeSixty"
+  | "reason-or-wrong.valid"
+  | "reason-or-wrong.total"
+  | "reason-or-wrong.link"
+  | "reason-or-wrong.invalid"
+  | "reason-or-wrong.hint"
+  | "reason-or-wrong.hintTotal"
+  | "reason-or-wrong.hintLink"
+  | "reason-card-match.sit.line"
+  | "reason-card-match.sit.point"
+  | "reason-card-match.sit.opposite"
+  | "reason-card-match.sit.corr"
+  | "reason-card-match.sit.alt"
+  | "reason-card-match.sit.coInt"
+  | "reason-card-match.sit.triangle"
+  | "reason-card-match.rule.line"
+  | "reason-card-match.rule.point"
+  | "reason-card-match.rule.opposite"
+  | "reason-card-match.rule.corr"
+  | "reason-card-match.rule.alt"
+  | "reason-card-match.rule.coInt"
+  | "reason-card-match.rule.triangle"
+  | "reason-card-match.hint"
+  | "compass-studio.pb1"
+  | "compass-studio.pb1Hint"
+  | "compass-studio.pb2"
+  | "compass-studio.pb2Hint"
+  | "compass-studio.pb3"
+  | "compass-studio.pb3Hint"
+  | "compass-studio.pb4"
+  | "compass-studio.pb4Hint"
+  | "compass-studio.pb5"
+  | "compass-studio.pb5Hint"
+  | "compass-studio.ab1"
+  | "compass-studio.ab1Hint"
+  | "compass-studio.ab2"
+  | "compass-studio.ab2Hint"
+  | "compass-studio.ab3"
+  | "compass-studio.ab3Hint"
+  | "compass-studio.ab4"
+  | "compass-studio.ab4Hint"
+  | "compass-studio.spareWidth"
+  | "compass-studio.spareWidthHint"
+  | "compass-studio.spareJoin"
+  | "compass-studio.spareJoinHint"
+  | "compass-studio.spareArm"
+  | "compass-studio.spareArmHint"
+  | "compass-studio.hint"
+  | "treasure-by-bisector.midpoint"
+  | "treasure-by-bisector.through"
+  | "treasure-by-bisector.missing"
+  | "treasure-by-bisector.extra"
+  | "treasure-by-bisector.parallel"
+  | "arc-triangle-builder.order"
+  | "arc-triangle-builder.check"
+  | "stick-triangle-lab.pile"
+  | "stick-triangle-lab.base"
+  | "stick-triangle-lab.left"
+  | "stick-triangle-lab.right"
+  | "stick-triangle-lab.sides"
+  | "stick-triangle-lab.equal"
+  | "stick-triangle-lab.total"
+  | "stick-triangle-lab.gap"
+  | "will-it-close.closes"
+  | "will-it-close.doesNot"
+  | "will-it-close.flat"
+  | "will-it-close.gap"
+  | "will-it-close.hintCloses"
+  | "will-it-close.hintFlat"
+  | "will-it-close.hintGap"
+  | "longest-side-limit.hintMin"
+  | "longest-side-limit.hintMax"
+  | "longest-side-limit.hintBoth"
+  | "same-triangle-sorter.same"
+  | "same-triangle-sorter.different"
+  | "same-triangle-sorter.impossible"
+  | "same-triangle-sorter.hint"
+  | "same-triangle-sorter.hintImpossible"
+  | "flexible-frame.triangle0"
+  | "flexible-frame.square0"
+  | "flexible-frame.square1"
+  | "flexible-frame.pentagon0"
+  | "flexible-frame.pentagon1"
+  | "flexible-frame.pentagon2"
+  | "flexible-frame.hexagon0"
+  | "flexible-frame.hexagon1"
+  | "flexible-frame.hexagon2"
+  | "flexible-frame.hexagon3"
+  | "flexible-frame.rigid"
+  | "flexible-frame.wobbly"
+  | "flexible-frame.little"
+  | "flexible-frame.lot"
+  | "flexible-frame.hintRigid"
+  | "flexible-frame.hintWobbly"
+  | "flexible-frame.hintCount"
+  | "wheel-roll-pi.divide"
+  | "wheel-roll-pi.flip"
+  | "wheel-roll-pi.rough"
+  | "wheel-roll-pi.radius"
+  | "wheel-roll-pi.diameter"
+  | "string-around-it.radius"
+  | "string-around-it.diameter"
+  | "string-around-it.circumference"
+  | "string-around-it.binHint"
+  | "string-around-it.cardRadius"
+  | "string-around-it.cardDiameter"
+  | "string-around-it.cardCircumference"
+  | "string-around-it.divide"
+  | "string-around-it.half"
+  | "fence-the-circle.once"
+  | "fence-the-circle.add"
+  | "fence-the-circle.radius"
+  | "fence-the-circle.twice"
+  | "fence-the-circle.cost"
+  | "circumference-estimate-check.order"
+  | "circumference-estimate-check.exact"
+  | "circumference-estimate-check.add"
+  | "circle-cut-and-unroll.sq"
+  | "circle-cut-and-unroll.pi"
+  | "circle-cut-and-unroll.diam"
+  | "radius-or-diameter-hunt.right"
+  | "radius-or-diameter-hunt.usedD"
+  | "radius-or-diameter-hunt.doubled"
+  | "radius-or-diameter-hunt.hint"
+  | "radius-or-diameter-hunt.cardRight"
+  | "radius-or-diameter-hunt.cardDiameter"
+  | "radius-or-diameter-hunt.cardDoubled"
+  | "pizza-or-two.bigger"
+  | "pizza-or-two.swapped"
+  | "pizza-or-two.edge"
+  | "pizza-or-two.diameter"
+  | "pizza-or-two.two"
+  | "which-circle-bigger.square"
+  | "which-circle-bigger.plain"
+  | "which-circle-bigger.twice"
+  | "prism-stack.layer"
+  | "prism-stack.add"
+  | "prism-stack.total"
+  | "prism-stack.layers"
+  | "layer-counter.divide"
+  | "layer-counter.check"
+  | "layer-counter.layer"
+  | "prism-or-not-sort.prism"
+  | "prism-or-not-sort.notPrism"
+  | "prism-or-not-sort.rect"
+  | "prism-or-not-sort.tri"
+  | "prism-or-not-sort.circ"
+  | "prism-or-not-sort.hintPrism"
+  | "prism-or-not-sort.hintCross"
+  | "prism-or-not-sort.box"
+  | "prism-or-not-sort.brick"
+  | "prism-or-not-sort.book"
+  | "prism-or-not-sort.cube"
+  | "prism-or-not-sort.door"
+  | "prism-or-not-sort.tent"
+  | "prism-or-not-sort.wedge"
+  | "prism-or-not-sort.can"
+  | "prism-or-not-sort.log"
+  | "prism-or-not-sort.battery"
+  | "prism-or-not-sort.drum"
+  | "prism-or-not-sort.barrel"
+  | "prism-or-not-sort.ball"
+  | "prism-or-not-sort.cone"
+  | "prism-or-not-sort.globe"
+  | "prism-or-not-sort.balloon"
+  | "prism-or-not-sort.pool"
+  | "slice-the-prism.length"
+  | "slice-the-prism.multiply"
+  | "slice-the-prism.area"
+  | "slice-the-prism.half"
+  | "tent-volume.half"
+  | "tent-volume.length"
+  | "tent-volume.share"
+  | "can-or-box.volume"
+  | "can-or-box.sign"
+  | "can-or-box.swapped"
+  | "can-or-box.diameter"
+  | "can-or-box.base"
+  | "stack-of-coins.stack"
+  | "stack-of-coins.square"
+  | "stack-of-coins.radius"
+  | "sprinter-vs-cyclist.speed"
+  | "sprinter-vs-cyclist.sign"
+  | "sprinter-vs-cyclist.units"
+  | "dst-triangle-sort.binSpeed"
+  | "dst-triangle-sort.binDistance"
+  | "dst-triangle-sort.binTime"
+  | "dst-triangle-sort.hint"
+  | "dst-triangle-sort.cardSpeed"
+  | "dst-triangle-sort.cardDistance"
+  | "dst-triangle-sort.cardTime"
+  | "speed-converter-race.kmh"
+  | "speed-converter-race.ms"
+  | "speed-converter-race.mph"
+  | "unit-chain-puzzle.cancel"
+  | "unit-chain-puzzle.every"
+  | "unit-chain-puzzle.size"
+  | "word-to-expression-match.more5"
+  | "word-to-expression-match.less4"
+  | "word-to-expression-match.times3"
+  | "word-to-expression-match.half"
+  | "word-to-expression-match.from10"
+  | "word-to-expression-match.dbl3"
+  | "word-to-expression-match.dblLess"
+  | "word-to-expression-match.fiveLess"
+  | "word-to-expression-match.addDbl"
+  | "word-to-expression-match.quarter"
+  | "word-to-expression-match.sumTimes"
+  | "word-to-expression-match.tenLess"
+  | "word-to-expression-match.hint"
+  | "function-machine-build.order"
+  | "function-machine-build.number"
+  | "function-machine-build.step"
+  | "like-terms-sorter.yes.x"
+  | "like-terms-sorter.yes.y"
+  | "like-terms-sorter.yes.a"
+  | "like-terms-sorter.yes.b"
+  | "like-terms-sorter.yes.ab"
+  | "like-terms-sorter.yes.x2"
+  | "like-terms-sorter.no"
+  | "like-terms-sorter.hint"
+  | "algebra-tiles-lab.coefX"
+  | "algebra-tiles-lab.coefY"
+  | "algebra-tiles-lab.constant"
+  | "algebra-tiles-lab.count"
+  | "algebra-tiles-lab.sign"
+  | "algebra-tiles-lab.which"
+  | "algebra-tiles-lab.countHint"
+  | "tile-collector.mix"
+  | "tile-collector.sign"
+  | "tile-collector.add"
+  | "tile-collector.like"
+  | "simplify-slip-hunt.right"
+  | "simplify-slip-hunt.slip"
+  | "simplify-slip-hunt.hint"
+  | "substitution-scavenger.times"
+  | "substitution-scavenger.minus"
+  | "substitution-scavenger.total"
+  | "value-or-not.hint"
+  | "negative-sub-sprint.times"
+  | "negative-sub-sprint.square"
+  | "negative-sub-sprint.total"
+  | "bracket-your-negative.right"
+  | "bracket-your-negative.slip"
+  | "bracket-your-negative.hint"
+  | "bracket-boxes.both"
+  | "bracket-boxes.sign"
+  | "bracket-boxes.add"
+  | "expand-slip-hunt.right"
+  | "expand-slip-hunt.slip"
+  | "expand-slip-hunt.hint"
+  | "function-machine-reverse.inverse"
+  | "function-machine-reverse.order"
+  | "function-machine-reverse.check"
+  | "mystery-machine-guess.grow"
+  | "mystery-machine-guess.sign"
+  | "mystery-machine-guess.check"
+  | "balance-scales-two-step.opposite"
+  | "balance-scales-two-step.divide"
+  | "balance-scales-two-step.check"
+  | "check-your-x.yes"
+  | "check-your-x.no"
+  | "check-your-x.hint"
+  | "equation-from-story.words"
+  | "equation-from-story.divide"
+  | "equation-from-story.undo"
+  | "think-of-a-number.r1"
+  | "think-of-a-number.r2"
+  | "think-of-a-number.r3"
+  | "think-of-a-number.r4"
+  | "think-of-a-number.r5"
+  | "think-of-a-number.r6"
+  | "think-of-a-number.r7"
+  | "think-of-a-number.r8"
+  | "think-of-a-number.r9"
+  | "think-of-a-number.r10"
+  | "think-of-a-number.hint"
+  | "nth-term-matchsticks.step"
+  | "nth-term-matchsticks.far"
+  | "nth-term-matchsticks.count"
+  | "nth-term-matchsticks.sign"
+  | "difference-detective.dLabel"
+  | "difference-detective.zeroLabel"
+  | "difference-detective.sign"
+  | "difference-detective.zero"
+  | "difference-detective.back"
+  | "multiplier-machine.whole"
+  | "multiplier-machine.way"
+  | "multiplier-machine.place"
+  | "percent-to-multiplier-match.hint"
+  | "why-not-back-to-start.newBase"
+  | "why-not-back-to-start.points"
+  | "why-not-back-to-start.first"
+  | "chain-the-change.add"
+  | "chain-the-change.times"
+  | "chain-the-change.part"
+  | "undo-the-percent.divide"
+  | "undo-the-percent.way"
+  | "undo-the-percent.base"
+  | "sale-detective.hint"
+  | "percent-error-dartboard.truth"
+  | "percent-error-dartboard.hundred"
+  | "estimate-then-error.close"
+  | "estimate-then-error.far"
+  | "estimate-then-error.hint"
+  | "ratio-simplifier.first"
+  | "ratio-simplifier.divide"
+  | "which-mix-is-stronger.hint"
+  | "which-mix-is-stronger.way"
+  | "three-part-share.terms"
+  | "three-part-share.order"
+  | "three-part-share.parts"
+  | "ratio-recipe-split.hint"
+  | "find-the-k.diff"
+  | "find-the-k.inverse"
+  | "find-the-k.divide"
+  | "proportion-table-fill.add"
+  | "proportion-table-fill.divide"
+  | "direct-or-inverse.direct"
+  | "direct-or-inverse.inverse"
+  | "direct-or-inverse.hint"
+  | "workers-and-days.fewer"
+  | "workers-and-days.add"
+  | "workers-and-days.product"
+  | "recipe-scaler-trap.add"
+  | "recipe-scaler-trap.both"
+  | "add-or-multiply-sort.times"
+  | "add-or-multiply-sort.plus"
+  | "add-or-multiply-sort.hint"
+  | "fraction-balance-signs.rename"
+  | "fraction-balance-signs.sign"
+  | "fraction-balance-signs.denominator"
+  | "fraction-balance-signs.flip"
+  | "signed-fraction-walk.hint"
+  | "how-many-quarters.sign"
+  | "how-many-quarters.count"
+  | "how-many-quarters.flip"
+  | "sign-fraction-slip-hunt.fine"
+  | "sign-fraction-slip-hunt.slip"
+  | "sign-fraction-slip-hunt.right"
+  | "sign-fraction-slip-hunt.wrong"
+  | "signed-decimal-mixer.hint"
+  | "signed-decimal-mixer.point"
+  | "fraction-of-fraction-folds.multiply"
+  | "fraction-of-fraction-folds.add"
+  | "fraction-of-fraction-folds.cross"
+  | "overlap-grid-fractions.stripe"
+  | "overlap-grid-fractions.swap"
+  | "stacked-fraction-solver.flip"
+  | "stacked-fraction-solver.upside"
+  | "complex-match.hint"
+  | "slow-snail-rates.inv"
+  | "slow-snail-rates.scale"
+  | "rate-per-one-cards.hint"
+  | "rate-per-one-cards.upside"
+  | "cross-multiply-duel.cross"
+  | "cross-multiply-duel.symbol"
+  | "cross-why-explorer.cross"
+  | "cross-why-explorer.winner"
+  | "recurring-detective.digits"
+  | "recurring-detective.round"
+  | "terminate-or-repeat-sort.ends"
+  | "terminate-or-repeat-sort.repeats"
+  | "terminate-or-repeat-sort.endsHint"
+  | "terminate-or-repeat-sort.repeatsHint"
+  | "is-point-nine-nine-one.hint"
+  | "is-point-nine-nine-one.last"
+  | "five-faces-of-a-fraction.hint"
+  | "five-faces-of-a-fraction.f1_2"
+  | "five-faces-of-a-fraction.f1_3"
+  | "five-faces-of-a-fraction.f2_3"
+  | "five-faces-of-a-fraction.f1_4"
+  | "five-faces-of-a-fraction.f3_4"
+  | "five-faces-of-a-fraction.f1_6"
+  | "five-faces-of-a-fraction.f5_6"
+  | "five-faces-of-a-fraction.f3_8"
+  | "five-faces-of-a-fraction.f5_8"
+  | "five-faces-of-a-fraction.f3_5"
+  | "five-faces-of-a-fraction.f2_5"
+  | "five-faces-of-a-fraction.f7_8"
+  | "square-garden.half"
+  | "square-garden.check"
+  | "square-garden.area"
+  | "root-or-not-wall.square"
+  | "root-or-not-wall.cube"
+  | "root-or-not-wall.both"
+  | "root-or-not-wall.none"
+  | "root-or-not-wall.squareHint"
+  | "root-or-not-wall.cubeHint"
+  | "root-or-not-wall.bothHint"
+  | "root-or-not-wall.noneHint"
+  | "cube-stack-builder.third"
+  | "cube-stack-builder.check"
+  | "cube-stack-builder.triple"
+  | "root-match-up.hint"
+  | "root-squeeze.trap"
+  | "root-squeeze.order"
+  | "root-squeeze.tenth"
+  | "guess-and-square.raise"
+  | "guess-and-square.lower"
+  | "guess-and-square.square"
+  | "guess-and-square.verdict"
+  | "guess-and-square.places"
+  | "factor-tree-forest.order"
+  | "factor-tree-forest.expo"
+  | "factor-tree-forest.count"
+  | "prime-or-break.stop"
+  | "prime-or-break.split"
+  | "prime-or-break.prime"
+  | "prime-or-break.f4"
+  | "prime-or-break.f6"
+  | "prime-or-break.f8"
+  | "prime-or-break.f9"
+  | "prime-or-break.f10"
+  | "prime-or-break.f12"
+  | "prime-or-break.f14"
+  | "prime-or-break.f15"
+  | "prime-or-break.f16"
+  | "prime-or-break.f18"
+  | "prime-or-break.f20"
+  | "prime-or-break.f21"
+  | "prime-or-break.f22"
+  | "prime-or-break.f24"
+  | "prime-or-break.f25"
+  | "prime-or-break.f26"
+  | "prime-or-break.f27"
+  | "prime-or-break.f28"
+  | "prime-or-break.f30"
+  | "prime-or-break.f32"
+  | "prime-or-break.f33"
+  | "prime-or-break.f34"
+  | "prime-or-break.f35"
+  | "prime-or-break.f36"
+  | "prime-or-break.f38"
+  | "prime-or-break.f39"
+  | "prime-or-break.f40"
+  | "prime-or-break.f42"
+  | "prime-or-break.f44"
+  | "prime-or-break.f45"
+  | "prime-or-break.f46"
+  | "prime-or-break.f48"
+  | "prime-or-break.f49"
+  | "prime-or-break.f50"
+  | "prime-or-break.f51"
+  | "prime-or-break.f52"
+  | "prime-or-break.f54"
+  | "prime-or-break.f55"
+  | "prime-or-break.f56"
+  | "prime-or-break.f57"
+  | "prime-or-break.f58"
+  | "prime-or-break.f60"
+  | "prime-or-break.f62"
+  | "prime-or-break.f63"
+  | "prime-or-break.f64"
+  | "prime-or-break.f65"
+  | "prime-or-break.f66"
+  | "prime-or-break.f68"
+  | "prime-or-break.f69"
+  | "prime-or-break.f70"
+  | "prime-or-break.f72"
+  | "prime-or-break.f74"
+  | "prime-or-break.f75"
+  | "prime-or-break.f76"
+  | "prime-or-break.f77"
+  | "prime-or-break.f78"
+  | "prime-or-break.f80"
+  | "prime-or-break.f81"
+  | "prime-or-break.f82"
+  | "prime-or-break.f84"
+  | "prime-or-break.f85"
+  | "prime-or-break.f86"
+  | "prime-or-break.f87"
+  | "prime-or-break.f88"
+  | "prime-or-break.f90"
+  | "prime-or-break.f91"
+  | "prime-or-break.f92"
+  | "prime-or-break.f93"
+  | "prime-or-break.f94"
+  | "prime-or-break.f95"
+  | "prime-or-break.f96"
+  | "prime-or-break.f98"
+  | "prime-or-break.f99"
+  | "prime-or-break.f100"
+  | "prime-or-break.f102"
+  | "prime-or-break.f104"
+  | "prime-or-break.f105"
+  | "prime-or-break.f106"
+  | "prime-or-break.f108"
+  | "prime-or-break.f110"
+  | "prime-or-break.f111"
+  | "prime-or-break.f112"
+  | "prime-or-break.f114"
+  | "prime-or-break.f115"
+  | "prime-or-break.f116"
+  | "prime-or-break.f117"
+  | "prime-or-break.f118"
+  | "prime-or-break.f119"
+  | "prime-or-break.f120"
+  | "prime-or-break.f121"
+  | "prime-or-break.f122"
+  | "prime-or-break.f123"
+  | "prime-or-break.f124"
+  | "prime-or-break.f125"
+  | "prime-or-break.f126"
+  | "prime-or-break.f128"
+  | "prime-or-break.f129"
+  | "prime-or-break.f130"
+  | "prime-or-break.f132"
+  | "prime-or-break.f133"
+  | "prime-or-break.f134"
+  | "prime-or-break.f135"
+  | "prime-or-break.f136"
+  | "prime-or-break.f138"
+  | "prime-or-break.f140"
+  | "prime-or-break.f141"
+  | "prime-or-break.f142"
+  | "prime-or-break.f143"
+  | "prime-or-break.f144"
+  | "prime-or-break.f145"
+  | "prime-or-break.f146"
+  | "prime-or-break.f147"
+  | "prime-or-break.f148"
+  | "prime-or-break.f150"
+  | "overlap-circles-hcf.shared"
+  | "overlap-circles-hcf.big"
+  | "overlap-circles-hcf.all"
+  | "overlap-circles-hcf.times"
+  | "biggest-tile.best"
+  | "biggest-tile.smaller"
+  | "biggest-tile.nofit"
+  | "biggest-tile.bestHint"
+  | "biggest-tile.smallerHint"
+  | "biggest-tile.nofitHint"
+  | "gear-meet.turnsA"
+  | "gear-meet.teeth"
+  | "gear-meet.turnsB"
+  | "gear-meet.lowest"
+  | "gear-meet.swap"
+  | "overlap-circles-lcm.high"
+  | "overlap-circles-lcm.big"
+  | "overlap-circles-lcm.multiple"
+  | "root-by-factors.pair"
+  | "root-by-factors.expo"
+  | "root-by-factors.divide"
+  | "root-by-factors.times"
+  | "perfect-power-test.square"
+  | "perfect-power-test.cube"
+  | "perfect-power-test.both"
+  | "perfect-power-test.none"
+  | "perfect-power-test.squareHint"
+  | "perfect-power-test.cubeHint"
+  | "perfect-power-test.bothHint"
+  | "perfect-power-test.noneHint"
+  | "euclid-rectangles.squares"
+  | "euclid-rectangles.left"
+  | "euclid-rectangles.quot"
+  | "euclid-rectangles.rem"
+  | "euclid-rectangles.last"
+  | "factor-count-predictor.plus1"
+  | "factor-count-predictor.times"
+  | "clock-remainders.start"
+  | "clock-remainders.remainder"
+  | "clock-remainders.forward"
+  | "sieve-and-pattern-hunt.wrong"
+  | "sieve-and-pattern-hunt.extra"
+  | "sieve-and-pattern-hunt.missing"
+  | "nines-check-clock.again"
+  | "nines-check-clock.recount"
+  | "nines-check-clock.tens"
+  | "square-sprint.row"
+  | "square-sprint.times"
+  | "square-sprint.exp"
+  | "square-memory-pairs.pair"
+  | "doubling-ladder.r1"
+  | "doubling-ladder.r2"
+  | "doubling-ladder.r3"
+  | "doubling-ladder.r4"
+  | "doubling-ladder.r5"
+  | "doubling-ladder.r6"
+  | "doubling-ladder.r7"
+  | "doubling-ladder.r8"
+  | "doubling-ladder.r9"
+  | "doubling-ladder.r10"
+  | "doubling-ladder.double"
+  | "doubling-ladder.up"
+  | "chessboard-grains.double"
+  | "chessboard-grains.add"
+  | "chessboard-grains.step"
+  | "chessboard-grains.start"
+  | "chessboard-grains.value"
+  | "fermi-quest.library.f0"
+  | "fermi-quest.library.f1"
+  | "fermi-quest.library.f2"
+  | "fermi-quest.library.r0"
+  | "fermi-quest.library.r1"
+  | "fermi-quest.school.f0"
+  | "fermi-quest.school.f1"
+  | "fermi-quest.school.f2"
+  | "fermi-quest.school.r0"
+  | "fermi-quest.school.r1"
+  | "fermi-quest.bus.f0"
+  | "fermi-quest.bus.f1"
+  | "fermi-quest.bus.f2"
+  | "fermi-quest.bus.r0"
+  | "fermi-quest.bus.r1"
+  | "fermi-quest.sweets.f0"
+  | "fermi-quest.sweets.f1"
+  | "fermi-quest.sweets.f2"
+  | "fermi-quest.sweets.r0"
+  | "fermi-quest.sweets.r1"
+  | "fermi-quest.round"
+  | "fermi-quest.zeros"
+  | "fermi-chain-builder.chain"
+  | "fermi-chain-builder.skip"
+  | "fermi-chain-builder.need"
+  | "fermi-chain-builder.d24"
+  | "fermi-chain-builder.m60"
+  | "fermi-chain-builder.s60"
+  | "fermi-chain-builder.w7"
+  | "fermi-chain-builder.y365"
+  | "fermi-chain-builder.y12"
+  | "fermi-chain-builder.mo30"
+  | "fermi-chain-builder.w52"
+  | "ballpark-bouncer.in"
+  | "ballpark-bouncer.out"
+  | "ballpark-bouncer.round"
+  | "ballpark-bouncer.big"
+  | "ballpark-bouncer.small"
+  | "ballpark-bouncer.slip"
+  | "estimate-before-you-press.round"
+  | "estimate-before-you-press.order"
+  | "estimate-before-you-press.size"
+  | "three-way-check.pass"
+  | "three-way-check.fail"
+  | "three-way-check.same"
+  | "three-way-check.differ"
+  | "three-way-check.div"
+  | "three-way-check.mul"
+  | "three-way-check.add"
+  | "three-way-check.sub"
+  | "three-way-check.method"
+  | "undo-to-verify.back"
+  | "undo-to-verify.check"
+  | "undo-to-verify.order"
+  | "undo-to-verify.both"
+  | "bracket-bandit.right"
+  | "bracket-bandit.slip"
+  | "bracket-bandit.sign"
+  | "bracket-bandit.op"
+  | "bracket-bandit.order"
+  | "order-chain-builder.s1"
+  | "order-chain-builder.s2"
+  | "order-chain-builder.s3"
+  | "order-chain-builder.first"
+  | "order-chain-builder.next"
+  | "order-chain-builder.rule"
+  | "power-order-puzzle.order"
+  | "which-first-sort.first"
+  | "which-first-sort.second"
+  | "which-first-sort.last"
+  | "which-first-sort.times"
+  | "which-first-sort.divide"
+  | "which-first-sort.plus"
+  | "which-first-sort.minus"
+  | "which-first-sort.order"
+  | "which-first-sort.h1"
+  | "which-first-sort.h2"
+  | "which-first-sort.h3"
+  | "column-why.tt"
+  | "column-why.to"
+  | "column-why.ot"
+  | "column-why.oo"
+  | "column-why.piece"
+  | "distribute-detective.right"
+  | "distribute-detective.broken"
+  | "distribute-detective.small"
+  | "distribute-detective.sign"
+  | "binomial-area-lab.swap"
+  | "binomial-area-lab.add"
+  | "binomial-area-lab.square"
+  | "binomial-area-lab.bare"
+  | "match-area-to-product.middle"
+  | "index-law-machine.add"
+  | "index-law-machine.base"
+  | "index-law-slip-hunt.right"
+  | "index-law-slip-hunt.slip"
+  | "index-law-slip-hunt.add"
+  | "index-law-slip-hunt.base"
+  | "index-law-slip-hunt.count"
   | "place-value-billion-reader.ones"
   | "place-value-billion-reader.thousands"
   | "place-value-billion-reader.millions"
@@ -3308,6 +4453,1151 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "partition-and-jump.onesOnly": "You jumped only the ones. Jump the tens too.",
     "partition-and-jump.tensAsOnes": "A jump of tens is 10 each time.",
     "partition-and-jump.wrongWay": "Taking away: the number gets smaller.",
+    "sign-rules-tug-of-war.same": "The two numbers have the same sign, so the + team wins the pull: the product is positive.",
+    "sign-rules-tug-of-war.diff": "The signs are different, so the − team wins the pull: the product is negative.",
+    "sign-rules-tug-of-war.size": "The size of the product comes from multiplying the two sizes, not adding them.",
+    "sign-pattern-detective.climb": "The answers keep climbing by the same step. After 0 comes a positive number, so − times − gives +.",
+    "sign-pattern-detective.step": "Each line goes up by exactly the size of the second factor: use that step from the line before.",
+    "divide-and-check-machine.sign": "Check by multiplying back: the answer times the divisor must give the dividend. Same signs give +, different signs give −.",
+    "divide-and-check-machine.same": "Both boxes hold the same number: the answer you found is the one you multiply back.",
+    "divide-and-check-machine.size": "Check the size: how many times does the divisor fit into the dividend?",
+    "sign-slip-hunt.right": "Checks out",
+    "sign-slip-hunt.slip": "A sign slipped",
+    "sign-slip-hunt.checks": "This one checks out: multiply the answer by the divisor and the dividend comes back.",
+    "sign-slip-hunt.sign": "Multiply back to check. Same signs give +, different signs give −: this answer has the wrong sign.",
+    "sign-sprint.sign": "Same signs give +, different signs give −. Zero has no sign.",
+    "sign-chain-relay.sign": "Each leg starts from the last answer. Check the sign of every leg before you pass the baton.",
+    "rational-line-lander.left": "Left is smaller, right is bigger. −3/4 is to the left of −1/2.",
+    "rational-line-lander.equiv": "Change the card into the same kind of number as the ticks (fractions to decimals) to find its tick.",
+    "rational-line-lander.way": "Negative numbers grow smaller as you go left: the line does not run backwards.",
+    "order-the-rationals.neg": "With negatives, the one farther from zero is smaller: −3/4 is smaller than −1/2.",
+    "order-the-rationals.convert": "Turn every card into a decimal, then compare them on the line.",
+    "order-the-rationals.way": "Check which way the row goes: smallest first or biggest first.",
+    "rational-arithmetic-relay.dir": "Rise (+) goes up the scale, fall (−) goes down. Check the direction of each leg.",
+    "rational-arithmetic-relay.align": "Line up the decimal point: tenths with tenths, hundredths with hundredths.",
+    "rational-jump-walk.sum": "Add the two jumps to the start: they must land exactly on the flag.",
+    "rational-jump-walk.dir": "These jumps go the wrong way: look at which side of the start the flag is.",
+    "number-family-sort.nat": "Natural: 1, 2, 3…",
+    "number-family-sort.int": "Integers: …−2, −1, 0, 1…",
+    "number-family-sort.rat": "Fractions and decimals that stop",
+    "number-family-sort.irr": "Not a fraction",
+    "number-family-sort.smallest": "Choose the smallest family that fits: natural, then integer, then fraction. π and most roots are not fractions.",
+    "number-family-sort.simplify": "Work it out first: 8/4 is 2 and √16 is 4, so they are natural numbers.",
+    "which-family-wall.yes": "True",
+    "which-family-wall.no": "False",
+    "which-family-wall.c1": "Every natural number is an integer.",
+    "which-family-wall.w1": "1, 2, 3… are also integers.",
+    "which-family-wall.c2": "Every integer is a rational number.",
+    "which-family-wall.w2": "Any integer n is the fraction n/1.",
+    "which-family-wall.c3": "−3/4 is an integer.",
+    "which-family-wall.w3": "−3/4 sits between −1 and 0: it is not a whole number.",
+    "which-family-wall.c4": "0.5 is a rational number.",
+    "which-family-wall.w4": "0.5 is the fraction 1/2.",
+    "which-family-wall.c5": "Every rational number is an integer.",
+    "which-family-wall.w5": "1/2 is rational but it is not an integer.",
+    "which-family-wall.c6": "√2 can be written as a fraction.",
+    "which-family-wall.w6": "Its decimals never stop and never repeat: it is not a fraction.",
+    "which-family-wall.c7": "−7 is a natural number.",
+    "which-family-wall.w7": "Natural numbers have no negatives.",
+    "which-family-wall.c8": "8/4 is a natural number.",
+    "which-family-wall.w8": "8/4 = 2, a natural number.",
+    "which-family-wall.c9": "3.14 is exactly π.",
+    "which-family-wall.w9": "3.14 = 314/100 is a fraction, but π is not.",
+    "which-family-wall.c10": "A negative number can be rational.",
+    "which-family-wall.w10": "−3/4 is negative and rational.",
+    "which-family-wall.c11": "Every decimal that stops is rational.",
+    "which-family-wall.w11": "0.25 = 25/100: a stopping decimal is a fraction.",
+    "which-family-wall.c12": "Every natural number is rational.",
+    "which-family-wall.w12": "5 = 5/1, and so on for every natural number.",
+    "which-family-wall.c13": "Some rational numbers are not integers.",
+    "which-family-wall.w13": "1/2, 0.5 and −3/4 are rational but not whole.",
+    "which-family-wall.c14": "π is a rational number.",
+    "which-family-wall.w14": "π is not a fraction, so it is not rational.",
+    "between-any-two.ends": "Strictly between means not equal to either end. Pick a number inside the two ends.",
+    "between-any-two.out": "That number is outside the two ends. Look at which side it falls on.",
+    "between-any-two.order": "Smaller first: the numbers must grow from left to right.",
+    "midpoint-hunt.half": "Do not stop at the sum: divide it by 2 to get the number halfway.",
+    "midpoint-hunt.add": "The midpoint adds the two numbers first (not their difference), then halves.",
+    "midpoint-hunt.place": "Check the size of the answer: it must sit between the two numbers.",
+    "distance-across-zero.op": "Across zero, add the two parts. On the same side of zero, subtract the smaller part from the bigger one.",
+    "distance-across-zero.sign": "A distance is never negative: it counts the steps, not the direction.",
+    "distance-across-zero.order": "First box: the walk from the first number to zero. Second box: from zero to the second number.",
+    "elevator-gap.cross": "Across ground, add the floors below and above it. On the same side, subtract. Going down is the same distance as going up.",
+    "prove-it-with-dots.half": "An odd number is pairs of dots plus one left over: 5 dots are 2 pairs and 1 left over.",
+    "prove-it-with-dots.left": "The two left-over dots make one more pair: count it too.",
+    "prove-it-with-dots.count": "Add the pairs of both numbers, then the pair made by the two left-overs.",
+    "picture-proof-match.look": "Count the dots in each row and each column: the picture must show the same numbers as the claim.",
+    "letters-prove-it.write": "Write with letters",
+    "letters-prove-it.add": "Add",
+    "letters-prove-it.square": "Square",
+    "letters-prove-it.factor": "Factor",
+    "letters-prove-it.conclude": "Conclude",
+    "letters-prove-it.follow": "Each line must follow from the line before. One card is a wrong step: do not use it.",
+    "letters-prove-it.way": "A proof goes from the start to the conclusion, never backwards.",
+    "consecutive-sum-lab.constant": "Add up the extra bits: 0 + 1 + 2 + … The total is the constant at the end.",
+    "consecutive-sum-lab.middle": "The sum is the number of terms times the middle number.",
+    "consecutive-sum-lab.factor": "Factor out the number of terms: k n + c = k × (n + c ÷ k).",
+    "counterexample-court.stand": "On the stand",
+    "counterexample-court.fits": "This example fits the claim, so it cannot break it. A counterexample must make the claim false.",
+    "true-or-find-a-counter.none": "No counterexample",
+    "true-or-find-a-counter.who": "Counterexample",
+    "true-or-find-a-counter.true": "No number breaks this claim: it is always true.",
+    "true-or-find-a-counter.false": "A number breaks this claim. Try zero, a decimal and a negative number to find it.",
+    "true-or-find-a-counter.fits": "That number fits the claim. A counterexample must break it.",
+    "pattern-claim-lab.no": "False",
+    "pattern-claim-lab.unsure": "Not proven yet",
+    "pattern-claim-lab.yes": "True",
+    "pattern-claim-lab.examples": "Examples that work cannot prove a claim for every number. Only a proof can say true.",
+    "pattern-claim-lab.nobreak": "No tested case broke the claim, so you cannot say it is false yet. Try more cases or look for a proof.",
+    "pattern-claim-lab.broke": "One of the cases broke the claim: that is a counterexample, so the claim is false.",
+    "pattern-claim-lab.calc": "Recompute the value for each n: put the number into the expression and work it out.",
+    "enough-evidence-sort.yes": "Proves it true",
+    "enough-evidence-sort.no": "Proves it false",
+    "enough-evidence-sort.unsure": "Not enough",
+    "enough-evidence-sort.t": "A proof with a letter or a picture covers every case, so it proves the claim.",
+    "enough-evidence-sort.f": "One counterexample is enough to show a claim is false.",
+    "enough-evidence-sort.u": "Examples that work can never cover every case: this is not a proof yet.",
+    "enough-evidence-sort.s1": "It worked for 3 cases.",
+    "enough-evidence-sort.s2": "It worked for the first 20 numbers.",
+    "enough-evidence-sort.s3": "A friend says it is obviously true.",
+    "enough-evidence-sort.s4": "It worked for every case you tried up to 100.",
+    "enough-evidence-sort.s5": "You found one case where it fails.",
+    "enough-evidence-sort.s6": "A pupil tried n = 0.5 and the claim broke.",
+    "enough-evidence-sort.s7": "You wrote it with a letter n, standing for any number, and it works.",
+    "enough-evidence-sort.s8": "A dot picture shows it for every size of n.",
+    "enough-evidence-sort.s9": "It worked 99 times and failed once.",
+    "enough-evidence-sort.s10": "You only tried even numbers and it worked.",
+    "enough-evidence-sort.s11": "It looks like the pattern in the table.",
+    "enough-evidence-sort.s12": "It works for 1 000 cases but fails for one.",
+    "mistake-museum.flag": "First wrong step",
+    "mistake-museum.ok": "Step is fine",
+    "mistake-museum.sign": "Sign slip",
+    "mistake-museum.place": "Place value slip",
+    "mistake-museum.carry": "Carry or borrow slip",
+    "mistake-museum.unit": "Unit slip",
+    "mistake-museum.tag": "Find the first step that goes wrong, then name the kind of slip: a sign, a place value, a carry or a unit.",
+    "error-type-sort.sign": "Sign slip",
+    "error-type-sort.place": "Place value slip",
+    "error-type-sort.carry": "Carry or borrow slip",
+    "error-type-sort.unit": "Unit slip",
+    "error-type-sort.hint": "Ask what went wrong: a plus or minus sign, a digit in the wrong place, a carry that was forgotten, or a unit that was not changed.",
+    "fix-the-student.value": "Redo the line step by step. Check each operation and each sign before you write the new answer.",
+    "fix-the-student.reason": "The new answer is right, but the reason does not explain it. Choose the rule that really gives the correction.",
+    "fix-the-student.why1": "A negative times a negative is positive.",
+    "fix-the-student.why2": "The 2 multiplies every term inside the bracket.",
+    "fix-the-student.why3": "20 minutes is 20 out of 60, a third of an hour, not 0.2 h.",
+    "fix-the-student.why4": "Change the centimetres to metres first: 50 cm = 0.5 m.",
+    "fix-the-student.why5": "Fractions need a common denominator before you add the numerators.",
+    "fix-the-student.why6": "7 + 8 = 15: write the 5 and carry the ten to the tens column.",
+    "fix-the-student.why7": "Multiplying by 10 moves every digit one place left: 0.3 becomes 3.",
+    "fix-the-student.why8": "Taking away a negative adds: 5 − (−2) is 5 + 2.",
+    "fix-the-student.why9": "Squaring means multiplying the number by itself: (−3) × (−3) = 9.",
+    "fix-the-student.why10": "Multiplication comes before subtraction.",
+    "fix-the-student.why11": "Line up the places: 0.50 + 0.25 = 0.75.",
+    "fix-the-student.why12": "Divide by the denominator first (4), then multiply by the numerator (3).",
+    "teach-it-back.hint": "Match each line of working to the sentence that says what it does. A card with no sentence is a wrong step.",
+    "teach-it-back.t1": "Make the units the same.",
+    "teach-it-back.t2": "Add the numbers.",
+    "teach-it-back.t3": "Write the unit with the answer.",
+    "teach-it-back.t4": "Start with the bracket.",
+    "teach-it-back.t5": "Multiply each part inside by 2.",
+    "teach-it-back.t6": "Tidy up the result.",
+    "teach-it-back.t7": "Find a common denominator.",
+    "teach-it-back.t8": "Rewrite each fraction.",
+    "teach-it-back.t9": "Add the numerators.",
+    "teach-it-back.t10": "Spot the double negative.",
+    "teach-it-back.t11": "Taking away a negative adds.",
+    "teach-it-back.t12": "Add.",
+    "teach-it-back.t13": "Add the ones.",
+    "teach-it-back.t14": "Add the tens and the carried ten.",
+    "teach-it-back.t15": "Put the digits together.",
+    "teach-it-back.t16": "Turn the percent into a fraction.",
+    "teach-it-back.t17": "Take a quarter.",
+    "teach-it-back.t18": "Read the answer.",
+    "teach-it-back.t19": "Multiply first.",
+    "teach-it-back.t20": "Then subtract.",
+    "teach-it-back.t21": "Write the answer.",
+    "teach-it-back.t22": "Add all the values.",
+    "teach-it-back.t23": "Divide by how many values.",
+    "teach-it-back.t24": "That is the mean.",
+    "missing-outcome-hunt.order": "Follow the order of the list: the first event first, then the second event.",
+    "missing-outcome-hunt.repeat": "Each outcome appears once. This one is already in the list, so something else is missing.",
+    "two-dice-grid.missing": "Count again: one square that matches is not painted.",
+    "two-dice-grid.extra": "One painted square does not match. Check its row (first die) and its column (second die).",
+    "two-dice-grid.shift": "Check the numbers: rows are the first die and columns the second die, both starting at 1.",
+    "two-dice-grid.half": "Look at the whole table: every square that matches counts, not only some of them.",
+    "sum-frequency-chart.wrong": "Count the pairs of dice that make each sum: more pairs means more likely.",
+    "sum-frequency-chart.reversed": "Check the direction: the order goes by the number of pairs, from fewest to most or from most to fewest.",
+    "tree-diagram-maze.multiply": "Walk the path and multiply the chances on its branches.",
+    "tree-diagram-maze.add": "Along one path you multiply the chances. You add only when there are different paths.",
+    "tree-diagram-maze.both": "Both branches of the path count: the path has two steps.",
+    "tree-diagram-maze.paths": "Two different paths win: find the chance of each path, then add them.",
+    "grow-the-tree.hint": "The chance of a leaf is the chance of its first branch times the chance of its second branch.",
+    "probability-card-match.hint": "Chance = marbles that match ÷ all the marbles in the bag. Write it as a simplified fraction.",
+    "all-outcomes-add-up.hint": "All the chances together make 1. The missing one is 1 minus the others.",
+    "all-outcomes-add-up.total": "That is what the others add up to. The missing chance fills up to 1.",
+    "all-outcomes-add-up.split": "Two outcomes are equally likely: share what is left between them.",
+    "roll-it-many-times.wrong": "Turn each result into a fraction of its runs and see how far it is from the theory.",
+    "roll-it-many-times.reversed": "Check the direction asked: furthest from the theory first, or closest first.",
+    "lucky-streak-detective.c-6-10": "6 heads in 10 flips",
+    "lucky-streak-detective.c-4-10": "4 heads in 10 flips",
+    "lucky-streak-detective.c-7-10": "7 heads in 10 flips",
+    "lucky-streak-detective.c-52-100": "52 heads in 100 flips",
+    "lucky-streak-detective.c-47-100": "47 heads in 100 flips",
+    "lucky-streak-detective.c-58-100": "58 heads in 100 flips",
+    "lucky-streak-detective.c-495-1000": "495 heads in 1000 flips",
+    "lucky-streak-detective.c-520-1000": "520 heads in 1000 flips",
+    "lucky-streak-detective.c-470-1000": "470 heads in 1000 flips",
+    "lucky-streak-detective.c-10-10": "10 heads in 10 flips",
+    "lucky-streak-detective.c-0-10": "0 heads in 10 flips",
+    "lucky-streak-detective.c-80-100": "80 heads in 100 flips",
+    "lucky-streak-detective.c-20-100": "20 heads in 100 flips",
+    "lucky-streak-detective.c-70-100": "70 heads in 100 flips",
+    "lucky-streak-detective.c-650-1000": "650 heads in 1000 flips",
+    "lucky-streak-detective.c-15-100": "15 heads in 100 flips",
+    "lucky-streak-detective.c-590-1000": "590 heads in 1000 flips",
+    "lucky-streak-detective.c-30-100": "30 heads in 100 flips",
+    "lucky-streak-detective.luck": "Just luck",
+    "lucky-streak-detective.fishy": "Suspicious",
+    "lucky-streak-detective.luckHint": "This is close enough to what we expect: chance alone can do it, especially with few tries.",
+    "lucky-streak-detective.fishyHint": "Far, far from what we expect for that many tries: something is probably wrong with the game.",
+    "fair-game-designer.total": "All the sectors together must still add up to the total of the spinner.",
+    "fair-game-designer.equal": "A fair game gives both players the same number of winning sectors.",
+    "rigged-or-fair.g1": "Two coins. A wins if they match, B wins if they differ.",
+    "rigged-or-fair.g2": "One die. A wins on an even number, B wins on 1, 3 or 5.",
+    "rigged-or-fair.g3": "One die. A wins on a 6, B wins on 1 or 2.",
+    "rigged-or-fair.g4": "Two coins. A wins on two heads, B wins if there is any tail.",
+    "rigged-or-fair.g5": "One die. A wins on 1 or 2, B wins on 5 or 6.",
+    "rigged-or-fair.g6": "A spinner with 8 equal sectors. A wins on red (3 sectors), B wins on blue (4 sectors).",
+    "rigged-or-fair.g7": "Two dice. A wins on a sum of 7, B wins on a sum of 2 or 12.",
+    "rigged-or-fair.g8": "Two dice. A wins on a double, B wins on a sum of 7.",
+    "rigged-or-fair.g9": "Two dice. A wins if the sum is under 7, B wins if the sum is over 7.",
+    "rigged-or-fair.g10": "Two dice. A wins on a sum of 6, B wins on a sum of 8.",
+    "rigged-or-fair.g11": "Two dice. A wins if there is at least one 6, B wins if there is no 6.",
+    "rigged-or-fair.g12": "Two dice. A wins if the sum is even, B wins if the sum is odd.",
+    "rigged-or-fair.g13": "Two dice. A wins if the product is odd, B wins if it is even.",
+    "rigged-or-fair.g14": "Three coins. A wins if all three match, B wins if they do not.",
+    "rigged-or-fair.g15": "Two dice. A wins if the sum is under 6, B wins if the sum is over 8.",
+    "rigged-or-fair.g16": "One die. A wins on a prime number (2, 3 or 5), B wins on 1, 4 or 6.",
+    "rigged-or-fair.fair": "Fair",
+    "rigged-or-fair.rigged": "Rigged",
+    "rigged-or-fair.fairHint": "Count the ways to win for 🅰️ and for 🅱️: here they are the same, so the game is fair.",
+    "rigged-or-fair.riggedHint": "Count the ways to win for 🅰️ and for 🅱️: they are not the same, so the game is not fair.",
+    "height-vs-armspan.swap": "Height goes across (x) and armspan goes up (y): the first number of a point is the one across.",
+    "height-vs-armspan.scale": "Count the squares from the star: every square is the same number of centimetres.",
+    "height-vs-armspan.missing": "Plot one dot for every child in the table, no more and no fewer.",
+    "scatter-builder.v-hours": "hours studied",
+    "scatter-builder.v-score": "test score",
+    "scatter-builder.v-temp": "temperature",
+    "scatter-builder.v-icecream": "ice creams sold",
+    "scatter-builder.v-age": "age",
+    "scatter-builder.v-height": "height",
+    "scatter-builder.v-rain": "rainfall",
+    "scatter-builder.v-umbrellas": "umbrellas sold",
+    "scatter-builder.v-sun": "hours of sun",
+    "scatter-builder.v-plant": "plant height",
+    "scatter-builder.v-shoe": "shoe size",
+    "scatter-builder.v-foot": "foot length",
+    "scatter-builder.v-reading": "minutes reading",
+    "scatter-builder.v-pages": "pages read",
+    "scatter-builder.v-players": "players",
+    "scatter-builder.v-pizzas": "pizzas ordered",
+    "scatter-builder.across": "Across (x)",
+    "scatter-builder.up": "Up (y)",
+    "scatter-builder.x": "x",
+    "scatter-builder.y": "y",
+    "scatter-builder.axes": "The thing that comes first, or that may change the other, goes across (x). The result goes up (y).",
+    "scatter-builder.order": "A point is written (x, y): the value across comes first.",
+    "correlation-sort.p-p1": "x: 1 2 3 4 5 · y: 2 3 5 6 8",
+    "correlation-sort.p-p2": "x: 1 2 3 4 5 · y: 1 3 4 6 7",
+    "correlation-sort.p-p3": "x: 1 2 3 4 5 · y: 3 4 4 6 7",
+    "correlation-sort.p-p4": "x: 1 2 3 4 5 · y: 2 2 4 5 7",
+    "correlation-sort.p-p5": "x: 1 2 3 4 5 6 · y: 1 2 4 5 6 8",
+    "correlation-sort.p-p6": "x: 1 2 3 4 5 · y: 2 4 5 5 7",
+    "correlation-sort.p-n1": "x: 1 2 3 4 5 · y: 8 6 5 3 2",
+    "correlation-sort.p-n2": "x: 1 2 3 4 5 · y: 7 6 4 3 1",
+    "correlation-sort.p-n3": "x: 1 2 3 4 5 · y: 7 6 6 4 3",
+    "correlation-sort.p-n4": "x: 1 2 3 4 5 · y: 8 7 5 4 2",
+    "correlation-sort.p-n5": "x: 1 2 3 4 5 6 · y: 8 6 5 3 2 1",
+    "correlation-sort.p-n6": "x: 1 2 3 4 5 · y: 7 7 5 4 2",
+    "correlation-sort.p-z1": "x: 1 2 3 4 5 · y: 4 7 3 6 4",
+    "correlation-sort.p-z2": "x: 1 2 3 4 5 · y: 5 2 6 3 5",
+    "correlation-sort.p-z3": "x: 1 2 3 4 5 · y: 3 6 4 7 3",
+    "correlation-sort.p-z4": "x: 1 2 3 4 5 · y: 6 3 5 4 6",
+    "correlation-sort.p-z5": "x: 1 2 3 4 5 · y: 4 4 6 3 5",
+    "correlation-sort.p-z6": "x: 1 2 3 4 5 · y: 5 3 6 4 4",
+    "correlation-sort.p-o1": "x: 1 2 3 4 5 · y: 2 3 8 4 5",
+    "correlation-sort.p-o2": "x: 1 2 3 4 5 · y: 4 5 1 6 7",
+    "correlation-sort.p-o3": "x: 1 2 3 4 5 · y: 3 3 4 8 4",
+    "correlation-sort.p-o4": "x: 1 2 3 4 5 · y: 5 6 2 7 8",
+    "correlation-sort.positive": "Positive",
+    "correlation-sort.negative": "Negative",
+    "correlation-sort.none": "No correlation",
+    "correlation-sort.outlier": "Has an outlier",
+    "correlation-sort.positiveHint": "The points climb from left to right: when x grows, y grows too. That is a positive correlation.",
+    "correlation-sort.negativeHint": "The points fall from left to right: when x grows, y shrinks. That is a negative correlation.",
+    "correlation-sort.noneHint": "The points go up and down with no direction: there is no correlation.",
+    "correlation-sort.outlierHint": "One point is far from all the others: that is an outlier.",
+    "story-to-scatter.s-sp1": "Hours of football practice and goals scored",
+    "story-to-scatter.s-sp2": "Shoe size and foot length",
+    "story-to-scatter.s-sp3": "Pages read and time spent reading",
+    "story-to-scatter.s-sp4": "Hot days and cold drinks sold",
+    "story-to-scatter.s-sp5": "Age of a plant and its height",
+    "story-to-scatter.s-sp6": "Distance driven and fuel used",
+    "story-to-scatter.s-sn1": "Rainy days and hours of sunshine",
+    "story-to-scatter.s-sn2": "Time a candle burns and its length",
+    "story-to-scatter.s-sn3": "Steepness of a hill and cycling speed",
+    "story-to-scatter.s-sn4": "Age of a car and its price",
+    "story-to-scatter.s-sn5": "Hours of play and battery left",
+    "story-to-scatter.s-sn6": "Time in the sun and ice left",
+    "story-to-scatter.s-sz1": "Birth month and test score",
+    "story-to-scatter.s-sz2": "Shoe size and number of siblings",
+    "story-to-scatter.s-sz3": "Hair length and maths mark",
+    "story-to-scatter.s-sz4": "Lucky number and height",
+    "story-to-scatter.s-sz5": "Favourite colour and running speed",
+    "story-to-scatter.s-sz6": "Sock colour and spelling score",
+    "story-to-scatter.positive": "Positive",
+    "story-to-scatter.negative": "Negative",
+    "story-to-scatter.none": "None",
+    "story-to-scatter.hint": "Ask yourself: when the first thing grows, does the second grow, shrink, or do nothing in particular?",
+    "best-fit-slider.balance": "A line of best fit has about as many points above it as below it.",
+    "best-fit-slider.shift": "This line sits too high or too low: the points should fall on both sides of it.",
+    "best-fit-slider.direction": "Follow the direction of the points: if they climb, the line climbs; if they fall, the line falls.",
+    "best-fit-slider.join": "A line of best fit smooths the points out. It does not join them one by one.",
+    "estimate-from-the-line.column": "Go along the bottom to the x value, then up until you meet the line.",
+    "estimate-from-the-line.row": "Read the height of the line at the x value. Do not use the x number as the height.",
+    "estimate-from-the-line.step": "Follow the line one column at a time: it changes by the same amount at every step.",
+    "correlation-or-cause.c-ll1": "Ice cream sales and sunburns both rise in summer.",
+    "correlation-or-cause.c-ll2": "Cities with more churches have more crime.",
+    "correlation-or-cause.c-ll3": "Children with bigger shoes read better.",
+    "correlation-or-cause.c-ll4": "Towns with more storks have more babies.",
+    "correlation-or-cause.c-ll5": "People carrying umbrellas are wet more often.",
+    "correlation-or-cause.c-ll6": "Cities with more pizza shops have more traffic jams.",
+    "correlation-or-cause.c-cc1": "Flipping the switch makes the light turn on.",
+    "correlation-or-cause.c-cc2": "In a fair test, plants given water grow taller than plants given none.",
+    "correlation-or-cause.c-cc3": "Pushing a swing harder makes it go higher.",
+    "correlation-or-cause.c-cc4": "Heating a pot of water makes the water warm up.",
+    "correlation-or-cause.c-cc5": "A magnet touching iron nails makes the nails stick.",
+    "correlation-or-cause.c-cc6": "Letting go of a helium balloon makes it rise.",
+    "correlation-or-cause.link": "Only a link",
+    "correlation-or-cause.cause": "One causes the other",
+    "correlation-or-cause.linkHint": "The two things go together, but nothing shows that one makes the other happen: something else may explain both.",
+    "correlation-or-cause.causeHint": "Here the action itself makes the change happen, and we can see how: that is a real cause.",
+    "hidden-third-thing.s-t1": "Ice cream sales and swimming accidents both rise.",
+    "hidden-third-thing.s-t2": "Shoe size and reading score rise together.",
+    "hidden-third-thing.s-t3": "Fire trucks sent and damage done rise together.",
+    "hidden-third-thing.s-t4": "Umbrellas sold and traffic jams rise together.",
+    "hidden-third-thing.s-t5": "Gloves sold and hot chocolate sold rise together.",
+    "hidden-third-thing.s-t6": "School bags sold and pencils sold rise together.",
+    "hidden-third-thing.s-t7": "Sunglasses sold and sunscreen sold rise together.",
+    "hidden-third-thing.s-t8": "Ambulance calls and hospital visits rise together.",
+    "hidden-third-thing.t-t1": "Hot weather",
+    "hidden-third-thing.t-t2": "Age",
+    "hidden-third-thing.t-t3": "Size of the fire",
+    "hidden-third-thing.t-t4": "Rainy weather",
+    "hidden-third-thing.t-t5": "Cold weather",
+    "hidden-third-thing.t-t6": "Back-to-school time",
+    "hidden-third-thing.t-t7": "Summer holidays",
+    "hidden-third-thing.t-t8": "A flu outbreak",
+    "hidden-third-thing.decoy": "The colour of the shop",
+    "hidden-third-thing.hint": "Look for something that could change both things at the same time, so they rise together without one causing the other.",
+    "which-team-is-better.mean": "Mean",
+    "which-team-is-better.range": "Range",
+    "which-team-is-better.steadier": "Winner",
+    "which-team-is-better.teamA": "Team A",
+    "which-team-is-better.teamB": "Team B",
+    "which-team-is-better.swap": "The mean is the total shared out equally. The range is the biggest score minus the smallest.",
+    "which-team-is-better.max": "The range is the biggest score minus the smallest, not just the biggest score.",
+    "which-team-is-better.steady": "A steadier team has a smaller range, even if its mean is lower.",
+    "which-team-is-better.higher": "A higher mean means more goals on average, steady or not. Compare the means.",
+    "same-mean-different-spread.mean": "The mean is the total shared out equally: check that your numbers add up to the right total.",
+    "same-mean-different-spread.range": "The range is the biggest number minus the smallest: check the distance between your two ends.",
+    "weighted-grade-lab.weights": "A weight says how many times a score counts: multiply each score by its weight, then add.",
+    "weighted-grade-lab.divide": "Divide by the total of the weights, not by the number of scores.",
+    "weighted-grade-lab.simple": "A simple mean treats every score alike. Here the heavier score pulls the mean towards it.",
+    "fair-average-or-not.c-fs1": "Heights of six friends",
+    "fair-average-or-not.c-fs2": "Rainfall each day of a week",
+    "fair-average-or-not.c-fs3": "Five quizzes that all count the same",
+    "fair-average-or-not.c-fs4": "Minutes of homework each night",
+    "fair-average-or-not.c-fs5": "Scores in four rounds worth the same",
+    "fair-average-or-not.c-fs6": "Weights of apples picked from one tree",
+    "fair-average-or-not.c-fw1": "A final exam that counts triple and a quiz that counts once",
+    "fair-average-or-not.c-fw2": "Class A has 10 children, class B has 30: the school mean",
+    "fair-average-or-not.c-fw3": "A shop sells 100 cheap pens and 5 gold pens: the mean price paid",
+    "fair-average-or-not.c-fw4": "Tests worth 50, 30 and 20 percent of the final mark",
+    "fair-average-or-not.c-fw5": "Two towns of very different size: the average vote",
+    "fair-average-or-not.c-fw6": "A project that counts twice as much as each homework",
+    "fair-average-or-not.simple": "A simple mean is fair",
+    "fair-average-or-not.weighted": "Use a weighted mean",
+    "fair-average-or-not.simpleHint": "Every value counts the same here, so adding them and sharing equally is fair.",
+    "fair-average-or-not.weightedHint": "Some values count more, or stand for more people, so a simple mean would mislead: weight them.",
+    "enlarge-from-centre.pos": "Every square moves away from the star too: its distance from the star is multiplied by the scale factor, not only its size.",
+    "enlarge-from-centre.size": "Each square of the shape becomes a bigger block: both its width and its height are multiplied by the scale factor.",
+    "enlarge-from-centre.factor": "That is the same shape or the wrong size. Count the squares of one block: its side must be the scale factor.",
+    "ray-and-measure.times": "Multiply BOTH distances from the star (across and up) by the scale factor: the image stays on the ray from the star through the point.",
+    "ray-and-measure.add": "A scale factor multiplies the distances, it does not add to them.",
+    "ray-and-measure.same": "That is the point itself. The image must be farther from (or nearer to) the star, on the same ray.",
+    "shrink-ray.pos": "The shape also moves toward the star: its distance from the star is divided by the scale factor, not only its size.",
+    "shrink-ray.size": "Each block becomes a smaller block: both its width and its height shrink by the scale factor.",
+    "shrink-ray.factor": "That is the original shape again. A scale factor below 1 makes the shape smaller.",
+    "similar-or-not.up": "Enlargement",
+    "similar-or-not.down": "Reduction",
+    "similar-or-not.not": "Not the same shape",
+    "similar-or-not.same": "Divide each new side by the old side. If both give the same number, it is an enlargement (above 1) or a reduction (below 1).",
+    "similar-or-not.add": "The two sides did not change by the same factor, so the shape is stretched. Adding the same amount to both sides does not keep the shape.",
+    "photocopier-puzzle.length": "A photocopier multiplies every length by the scale factor: multiply, do not add.",
+    "photocopier-puzzle.area": "Area is length times width. Both are multiplied by the scale factor, so the area is multiplied by that factor twice.",
+    "square-count-grow.k": "Count the squares of the bigger copy: a copy with sides 2 times longer holds 2 × 2 = 4 times as many squares, not 2 times.",
+    "square-count-grow.sq": "When the lengths are multiplied by k, the number of squares is multiplied by k × k.",
+    "square-count-grow.root": "The area grew by k × k. Find the number that multiplied by itself gives the growth, and that is k.",
+    "angle-chase.line": "Angles on a straight line add to 180°, so subtract what you know from 180.",
+    "angle-chase.point": "Angles round a point add to 360°, so subtract the angles you know from 360.",
+    "angle-chase.half": "The two x angles are equal: share what is left between them (divide by 2).",
+    "line-and-point-fill.line": "On a straight line: add to 180°",
+    "line-and-point-fill.point": "Round a point: add to 360°",
+    "line-and-point-fill.neither": "Neither 180° nor 360°",
+    "line-and-point-fill.hint": "Add the angles on the card: 180° means a straight line, 360° means a full turn round a point.",
+    "cross-lines-explorer.opposite": "the angle opposite",
+    "cross-lines-explorer.beside": "the angle beside (on a line)",
+    "cross-lines-explorer.hint": "Opposite angles at a crossing are equal; an angle beside it makes a straight line with it, so the two add to 180°.",
+    "opposite-or-not.opposite": "Opposite angles: equal",
+    "opposite-or-not.beside": "Beside each other: add to 180°",
+    "opposite-or-not.neither": "Not a pair from one crossing",
+    "opposite-or-not.hintLetters": "Opposite angles face each other across the crossing point; angles that touch along a line are beside each other.",
+    "opposite-or-not.hintValues": "Equal angles are opposite; two angles that add to 180° are beside each other; anything else is not a pair.",
+    "parallel-lines-explorer.hint.corr": "Corresponding angles (the F shape) are equal.",
+    "parallel-lines-explorer.hint.altInt": "Alternate angles (the Z shape) are equal.",
+    "parallel-lines-explorer.hint.coInt": "Co-interior angles (the C shape) add to 180°.",
+    "parallel-lines-explorer.hint.vertical": "Vertically opposite angles are equal.",
+    "parallel-lines-explorer.hint.line": "Angles side by side on a straight line add to 180°.",
+    "f-or-z-hunt.f": "F shape: corresponding (equal)",
+    "f-or-z-hunt.z": "Z shape: alternate (equal)",
+    "f-or-z-hunt.c": "C shape: co-interior (add to 180°)",
+    "f-or-z-hunt.hint": "Same corner on both lines is an F (equal); the two corners between the lines on opposite sides make a Z (equal); on the same side they make a C (add to 180°).",
+    "angle-chain-puzzle.hint.corr": "Corresponding angles (the F shape) are equal.",
+    "angle-chain-puzzle.hint.altInt": "Alternate angles (the Z shape) are equal.",
+    "angle-chain-puzzle.hint.coInt": "Co-interior angles (the C shape) add to 180°.",
+    "angle-chain-puzzle.hint.vertical": "Vertically opposite angles are equal.",
+    "angle-chain-puzzle.hint.line": "Angles side by side on a straight line add to 180°.",
+    "co-interior-check.slot": "co-interior partner: the two add to 180°",
+    "co-interior-check.hint": "Co-interior angles between parallel lines add to 180°: take the angle away from 180.",
+    "co-interior-check.equal": "Co-interior angles are not equal (unless both are 90°): they add to 180°.",
+    "reason-or-wrong.line.equal": "Angles on a straight line are equal",
+    "reason-or-wrong.line.ninety": "Angles on a straight line add to 90°",
+    "reason-or-wrong.line.oneEighty": "Angles on a straight line add to 180°",
+    "reason-or-wrong.line.threeSixty": "Angles on a straight line add to 360°",
+    "reason-or-wrong.point.equal": "Angles round a point are equal",
+    "reason-or-wrong.point.ninety": "Angles round a point add to 90°",
+    "reason-or-wrong.point.oneEighty": "Angles round a point add to 180°",
+    "reason-or-wrong.point.threeSixty": "Angles round a point add to 360°",
+    "reason-or-wrong.opposite.equal": "Vertically opposite angles are equal",
+    "reason-or-wrong.opposite.ninety": "Vertically opposite angles add to 90°",
+    "reason-or-wrong.opposite.oneEighty": "Vertically opposite angles add to 180°",
+    "reason-or-wrong.opposite.threeSixty": "Vertically opposite angles add to 360°",
+    "reason-or-wrong.corr.equal": "Corresponding angles are equal",
+    "reason-or-wrong.corr.ninety": "Corresponding angles add to 90°",
+    "reason-or-wrong.corr.oneEighty": "Corresponding angles add to 180°",
+    "reason-or-wrong.corr.threeSixty": "Corresponding angles add to 360°",
+    "reason-or-wrong.alt.equal": "Alternate angles are equal",
+    "reason-or-wrong.alt.ninety": "Alternate angles add to 90°",
+    "reason-or-wrong.alt.oneEighty": "Alternate angles add to 180°",
+    "reason-or-wrong.alt.threeSixty": "Alternate angles add to 360°",
+    "reason-or-wrong.coInt.equal": "Co-interior angles are equal",
+    "reason-or-wrong.coInt.ninety": "Co-interior angles add to 90°",
+    "reason-or-wrong.coInt.oneEighty": "Co-interior angles add to 180°",
+    "reason-or-wrong.coInt.threeSixty": "Co-interior angles add to 360°",
+    "reason-or-wrong.triangle.equal": "Angles in a triangle are equal",
+    "reason-or-wrong.triangle.ninety": "Angles in a triangle add to 90°",
+    "reason-or-wrong.triangle.oneEighty": "Angles in a triangle add to 180°",
+    "reason-or-wrong.triangle.threeSixty": "Angles in a triangle add to 360°",
+    "reason-or-wrong.valid": "Valid reason",
+    "reason-or-wrong.total": "Wrong total",
+    "reason-or-wrong.link": "Equal or add up? Mixed up",
+    "reason-or-wrong.invalid": "Wrong reason",
+    "reason-or-wrong.hint": "Check the rule: straight line 180°, round a point 360°, triangle 180°; opposite, corresponding and alternate angles are equal; co-interior angles add to 180°.",
+    "reason-or-wrong.hintTotal": "The rule is right but the total is wrong: a line and a triangle make 180°, a full turn makes 360°.",
+    "reason-or-wrong.hintLink": "Some angle pairs are equal and some add to 180°: opposite, corresponding and alternate are equal; co-interior add up.",
+    "reason-card-match.sit.line": "x sits on a straight line beside a known angle",
+    "reason-card-match.sit.point": "x is one of the angles round a point",
+    "reason-card-match.sit.opposite": "x is opposite the known angle at a crossing",
+    "reason-card-match.sit.corr": "x is in the same corner of the next parallel line (F shape)",
+    "reason-card-match.sit.alt": "x is on the other side of the line, between the parallels (Z shape)",
+    "reason-card-match.sit.coInt": "x is between the parallels on the same side (C shape)",
+    "reason-card-match.sit.triangle": "x is the last angle of a triangle",
+    "reason-card-match.rule.line": "Angles on a line add to 180°",
+    "reason-card-match.rule.point": "Angles round a point add to 360°",
+    "reason-card-match.rule.opposite": "Vertically opposite angles are equal",
+    "reason-card-match.rule.corr": "Corresponding angles are equal",
+    "reason-card-match.rule.alt": "Alternate angles are equal",
+    "reason-card-match.rule.coInt": "Co-interior angles add to 180°",
+    "reason-card-match.rule.triangle": "Angles in a triangle add to 180°",
+    "reason-card-match.hint": "Read how x sits in the picture: on a line, round a point, across a crossing, between parallels or inside a triangle. Then pick the rule that says why.",
+    "compass-studio.pb1": "Mark the two ends of the segment",
+    "compass-studio.pb1Hint": "First of all mark the two ends of the segment.",
+    "compass-studio.pb2": "Open the compass wider than half the segment",
+    "compass-studio.pb2Hint": "Before any arc, set the compass wider than half the segment.",
+    "compass-studio.pb3": "From one end draw an arc above and below",
+    "compass-studio.pb3Hint": "Next, from one end draw an arc above and below the segment.",
+    "compass-studio.pb4": "Same width: from the other end draw arcs that cross the first ones",
+    "compass-studio.pb4Hint": "Then, keeping the same width, draw arcs from the other end so they cross the first ones.",
+    "compass-studio.pb5": "Join the two crossing points with a ruler",
+    "compass-studio.pb5Hint": "Last, join the two crossing points with the ruler.",
+    "compass-studio.ab1": "Draw the angle and find its corner (the vertex)",
+    "compass-studio.ab1Hint": "First draw the angle and find its corner.",
+    "compass-studio.ab2": "Compass point on the vertex: draw an arc across both arms",
+    "compass-studio.ab2Hint": "Next, put the compass point on the vertex and draw an arc across both arms.",
+    "compass-studio.ab3": "Same width from each cut: draw two arcs inside the angle that cross",
+    "compass-studio.ab3Hint": "Then, from each cut, keep the same width and draw two arcs inside the angle that cross.",
+    "compass-studio.ab4": "Join the vertex to the crossing with a ruler",
+    "compass-studio.ab4Hint": "Last, join the vertex to the crossing of the arcs with the ruler.",
+    "compass-studio.spareWidth": "Change the compass width between the two arcs",
+    "compass-studio.spareWidthHint": "The compass width must not change between the two arcs: leave this card out.",
+    "compass-studio.spareJoin": "Join the two ends of the segment",
+    "compass-studio.spareJoinHint": "Joining the ends only redraws the segment: leave this card out.",
+    "compass-studio.spareArm": "Measure one arm with a ruler",
+    "compass-studio.spareArmHint": "A bisector needs no measuring: leave this card out.",
+    "compass-studio.hint": "A construction goes in a set order: points first, then the compass arcs, then the ruler line.",
+    "treasure-by-bisector.midpoint": "The middle point is one place the treasure could be, but every point equally far from both marks counts: they make a whole line.",
+    "treasure-by-bisector.through": "That line joins the two marks. The treasure is the same distance from each mark, so look for the line that cuts it in half at a right angle.",
+    "treasure-by-bisector.missing": "Some squares of the line are still empty: every square the same distance from both marks is on it.",
+    "treasure-by-bisector.extra": "One painted square is nearer to one mark than to the other: count the steps to each mark.",
+    "treasure-by-bisector.parallel": "That line is parallel to the right one but not in the middle: the squares are not equally far from both marks.",
+    "arc-triangle-builder.order": "Draw the base first, then the arc from the left end, then the arc from the right end, and last mark where they cross.",
+    "arc-triangle-builder.check": "Check the two sides add to more than the base before you draw the arcs, or they will not cross.",
+    "stick-triangle-lab.pile": "Pile of sticks",
+    "stick-triangle-lab.base": "Base",
+    "stick-triangle-lab.left": "Left side",
+    "stick-triangle-lab.right": "Right side",
+    "stick-triangle-lab.sides": "Count the sticks of each side on its own: read which side is which.",
+    "stick-triangle-lab.equal": "An isosceles triangle has two equal sides: share what is left after the base into two equal parts.",
+    "stick-triangle-lab.total": "All the sides together use exactly the sticks you were given: check the total.",
+    "stick-triangle-lab.gap": "Two shorter sides must add to more than the longest one, or the triangle will not close.",
+    "will-it-close.closes": "Closes into a triangle",
+    "will-it-close.doesNot": "Does not close",
+    "will-it-close.flat": "Lies flat: a line, no triangle",
+    "will-it-close.gap": "Too short: the ends cannot meet",
+    "will-it-close.hintCloses": "The two shorter sticks add to more than the longest, so the ends meet and the triangle closes.",
+    "will-it-close.hintFlat": "The two shorter sticks add up to exactly the longest, so they lie flat along it: no triangle.",
+    "will-it-close.hintGap": "The two shorter sticks add to less than the longest, so they cannot reach each other.",
+    "longest-side-limit.hintMin": "The third side must be longer than the gap between the two sides (their difference), or the triangle falls flat.",
+    "longest-side-limit.hintMax": "The third side must be shorter than the two sides added together; as a whole number it stops one below the sum.",
+    "longest-side-limit.hintBoth": "The third side is between the difference and the sum of the other two, and never equal to them.",
+    "same-triangle-sorter.same": "Same triangle (congruent)",
+    "same-triangle-sorter.different": "A different triangle",
+    "same-triangle-sorter.impossible": "Not a triangle at all",
+    "same-triangle-sorter.hint": "Three equal sides force the same triangle, whatever order you read them in. Different sides, even with the same total, make a different one.",
+    "same-triangle-sorter.hintImpossible": "Check the two shorter sides add to more than the longest. If not, the sticks cannot close.",
+    "flexible-frame.triangle0": "Triangle frame, no brace",
+    "flexible-frame.square0": "Square frame, no brace",
+    "flexible-frame.square1": "Square frame, 1 brace",
+    "flexible-frame.pentagon0": "Pentagon frame, no brace",
+    "flexible-frame.pentagon1": "Pentagon frame, 1 brace",
+    "flexible-frame.pentagon2": "Pentagon frame, 2 braces",
+    "flexible-frame.hexagon0": "Hexagon frame, no brace",
+    "flexible-frame.hexagon1": "Hexagon frame, 1 brace",
+    "flexible-frame.hexagon2": "Hexagon frame, 2 braces",
+    "flexible-frame.hexagon3": "Hexagon frame, 3 braces",
+    "flexible-frame.rigid": "Rigid: cannot change shape",
+    "flexible-frame.wobbly": "Wobbly: can change shape",
+    "flexible-frame.little": "Wobbles a little: one brace short",
+    "flexible-frame.lot": "Wobbles a lot: two or more braces short",
+    "flexible-frame.hintRigid": "A frame is rigid when braces cut it into triangles only: a triangle cannot change shape because its three sides fix it.",
+    "flexible-frame.hintWobbly": "If any part is still a four-sided or bigger shape, the frame can still be pushed out of shape.",
+    "flexible-frame.hintCount": "Count how many braces are missing: a frame with n sides needs n − 3 braces to be all triangles.",
+    "wheel-roll-pi.divide": "Divide the distance rolled by the diameter: C ÷ d.",
+    "wheel-roll-pi.flip": "You divided the wrong way round: the distance rolled (C) goes on top, the diameter (d) underneath.",
+    "wheel-roll-pi.rough": "3 is only a rough guess. C ÷ d is a little more than 3: about 3.14, called π.",
+    "wheel-roll-pi.radius": "The diameter is twice the radius: double r first.",
+    "wheel-roll-pi.diameter": "Divide by the diameter (all the way across), not by the radius.",
+    "string-around-it.radius": "Radius",
+    "string-around-it.diameter": "Diameter",
+    "string-around-it.circumference": "Circumference",
+    "string-around-it.binHint": "Radius: centre to edge. Diameter: all the way across, twice the radius. Circumference: all the way round, about 3.14 diameters.",
+    "string-around-it.cardRadius": "The radius goes from the centre to the edge: it is half of the diameter.",
+    "string-around-it.cardDiameter": "The diameter goes straight across through the centre.",
+    "string-around-it.cardCircumference": "The circumference is the distance all the way round: a bit more than 3 diameters.",
+    "string-around-it.divide": "The string is the circumference. To get back to the diameter, divide by 3.14.",
+    "string-around-it.half": "The radius is half of the diameter: divide it by 2.",
+    "fence-the-circle.once": "Circumference = 3.14 × diameter: the diameter goes in once, not twice.",
+    "fence-the-circle.add": "Multiply by 3.14, don't add it.",
+    "fence-the-circle.radius": "You have the radius: double it first (2 × r = d), then multiply by 3.14.",
+    "fence-the-circle.twice": "The radius is used once: C = 2 × 3.14 × r. Using r twice gives an area.",
+    "fence-the-circle.cost": "Cost = length of edging × price for each metre.",
+    "circumference-estimate-check.order": "Estimate first with 3, then work out the exact answer with 3.14.",
+    "circumference-estimate-check.exact": "3.14 is a little more than 3, so the exact answer is a little more than the estimate.",
+    "circumference-estimate-check.add": "Multiply by the diameter, don't add.",
+    "circle-cut-and-unroll.sq": "r² means r × r, not r × 2.",
+    "circle-cut-and-unroll.pi": "Area = 3.14 × r × r: don't forget the 3.14.",
+    "circle-cut-and-unroll.diam": "Use the radius, which is half of the diameter.",
+    "radius-or-diameter-hunt.right": "Right",
+    "radius-or-diameter-hunt.usedD": "Used the diameter",
+    "radius-or-diameter-hunt.doubled": "Doubled, not squared",
+    "radius-or-diameter-hunt.hint": "Area = 3.14 × r × r. Check which number each pupil used, and how many times.",
+    "radius-or-diameter-hunt.cardRight": "This working is right: the radius used twice, times 3.14.",
+    "radius-or-diameter-hunt.cardDiameter": "This pupil used the diameter (twice the radius) in place of r.",
+    "radius-or-diameter-hunt.cardDoubled": "This pupil multiplied r by 2 instead of by r.",
+    "pizza-or-two.bigger": "Compare the two areas: the bigger number is the bigger helping.",
+    "pizza-or-two.swapped": "Check which area belongs to which pizza before you compare.",
+    "pizza-or-two.edge": "Area = 3.14 × r × r. 2 × 3.14 × r is the crust, not the pizza.",
+    "pizza-or-two.diameter": "Halve the diameter first to get the radius, then work out the area.",
+    "pizza-or-two.two": "Two pizzas: work out one area, then double it.",
+    "which-circle-bigger.square": "The area grows with r × r: if the radius is multiplied by k, the area is multiplied by k × k.",
+    "which-circle-bigger.plain": "The area is not multiplied by the same number as the radius: that number is used twice.",
+    "which-circle-bigger.twice": "Multiply k by itself (k × k), don't double it.",
+    "prism-stack.layer": "A layer holds length × width cubes; the height tells how many layers.",
+    "prism-stack.add": "Multiply the length by the width to fill a layer, don't add them.",
+    "prism-stack.total": "Volume = cubes in one layer × number of layers. Layers of the same size stack by multiplying.",
+    "prism-stack.layers": "The height tells how many layers there are, not the length.",
+    "layer-counter.divide": "Total ÷ cubes in one layer = number of layers. Divide, don't subtract.",
+    "layer-counter.check": "Check by stacking back up: number of layers × cubes in a layer must give the total.",
+    "layer-counter.layer": "First find the cubes in one layer: length × width.",
+    "prism-or-not-sort.prism": "Prism",
+    "prism-or-not-sort.notPrism": "Not a prism",
+    "prism-or-not-sort.rect": "Rectangle",
+    "prism-or-not-sort.tri": "Triangle",
+    "prism-or-not-sort.circ": "Circle",
+    "prism-or-not-sort.hintPrism": "A prism has the same shape all the way along. Balls and cones change shape as you go along.",
+    "prism-or-not-sort.hintCross": "Slice the solid across: the shape you see is its cross-section. Balls and cones are not prisms.",
+    "prism-or-not-sort.box": "a box",
+    "prism-or-not-sort.brick": "a brick",
+    "prism-or-not-sort.book": "a book",
+    "prism-or-not-sort.cube": "a cube",
+    "prism-or-not-sort.door": "a door",
+    "prism-or-not-sort.tent": "a tent",
+    "prism-or-not-sort.wedge": "a wedge of cheese",
+    "prism-or-not-sort.can": "a can",
+    "prism-or-not-sort.log": "a log",
+    "prism-or-not-sort.battery": "a battery",
+    "prism-or-not-sort.drum": "a drum",
+    "prism-or-not-sort.barrel": "a barrel",
+    "prism-or-not-sort.ball": "a football",
+    "prism-or-not-sort.cone": "an ice-cream cone",
+    "prism-or-not-sort.globe": "a globe",
+    "prism-or-not-sort.balloon": "a balloon",
+    "prism-or-not-sort.pool": "a pool ball",
+    "slice-the-prism.length": "Volume = area of the triangle end × length of the prism.",
+    "slice-the-prism.multiply": "Slide the triangle along the length: multiply the area by the length, don't add.",
+    "slice-the-prism.area": "The area is already the triangle's area. Multiply it by the length once, with no extra halving or doubling.",
+    "slice-the-prism.half": "A triangle is half of a rectangle: area = base × height ÷ 2.",
+    "tent-volume.half": "The end of the tent is a triangle: base × height ÷ 2, not base × height.",
+    "tent-volume.length": "Volume = area of the triangle × length of the tent. Multiply, don't add.",
+    "tent-volume.share": "Share the air between the campers: divide the volume by their number.",
+    "can-or-box.volume": "Volume = area of the base × height. For a can the base is a circle: 3.14 × r × r.",
+    "can-or-box.sign": "The open side of the sign faces the bigger volume. Check which number is bigger.",
+    "can-or-box.swapped": "Box first, can second: put each volume next to its own picture.",
+    "can-or-box.diameter": "Use the radius, half of the diameter, when you square it.",
+    "can-or-box.base": "The base of a can has area 3.14 × r × r: use r twice.",
+    "stack-of-coins.stack": "Each coin adds the same area: volume = area of one coin × number of coins.",
+    "stack-of-coins.square": "The area of one coin is 3.14 × r × r, with r used twice.",
+    "stack-of-coins.radius": "Use the radius, which is half of the diameter.",
+    "sprinter-vs-cyclist.speed": "Speed = distance ÷ time.",
+    "sprinter-vs-cyclist.sign": "The open side of the sign faces the faster racer, who has the bigger speed.",
+    "sprinter-vs-cyclist.units": "Put both speeds in the same unit (km/h) before you compare: 1 m/s is 3.6 km/h.",
+    "dst-triangle-sort.binSpeed": "Speed = d ÷ t",
+    "dst-triangle-sort.binDistance": "Distance = s × t",
+    "dst-triangle-sort.binTime": "Time = d ÷ s",
+    "dst-triangle-sort.hint": "Look at the units on the card: km and time gives a speed; km/h and time gives a distance; km and km/h gives a time.",
+    "dst-triangle-sort.cardSpeed": "A distance and a time are known, so find the speed: d ÷ t.",
+    "dst-triangle-sort.cardDistance": "A speed and a time are known, so find the distance: s × t.",
+    "dst-triangle-sort.cardTime": "A distance and a speed are known, so find the time: d ÷ s.",
+    "speed-converter-race.kmh": "1 m/s is 3.6 km/h, so km/h ÷ 3.6 gives m/s.",
+    "speed-converter-race.ms": "1 m/s is 3.6 km/h, so m/s × 3.6 gives km/h.",
+    "speed-converter-race.mph": "1 mile is about 1.6 km, so mph × 1.6 gives km/h.",
+    "unit-chain-puzzle.cancel": "Write each unit fraction so the old unit cancels: if it is on the top, the fraction divides it away.",
+    "unit-chain-puzzle.every": "Use every unit fraction of the chain, one after the other.",
+    "unit-chain-puzzle.size": "Check the size of each fraction: 1 km = 1 000 m, 1 h = 60 min = 3 600 s, 1 kg = 1 000 g, 1 m = 100 cm.",
+    "word-to-expression-match.more5": "5 more than a number",
+    "word-to-expression-match.less4": "4 less than a number",
+    "word-to-expression-match.times3": "3 times a number",
+    "word-to-expression-match.half": "a number shared equally by 2",
+    "word-to-expression-match.from10": "a number taken away from 10",
+    "word-to-expression-match.dbl3": "double a number, then add 3",
+    "word-to-expression-match.dblLess": "double a number, then take away 4",
+    "word-to-expression-match.fiveLess": "5 less than 3 times a number",
+    "word-to-expression-match.addDbl": "add 2 to a number, then double the result",
+    "word-to-expression-match.quarter": "a number divided by 4, then add 1",
+    "word-to-expression-match.sumTimes": "the sum of a number and 3, times 4",
+    "word-to-expression-match.tenLess": "10 less than double a number",
+    "word-to-expression-match.hint": "Words like more, less, times and shared tell the operation. The letter x stands for the number, and the order of the words is the order of the steps.",
+    "function-machine-build.order": "The machine does its steps in order, left to right. Check what x becomes after each step.",
+    "function-machine-build.number": "Each step keeps its own number: the expression tells you which number goes with which operation.",
+    "function-machine-build.step": "Read the expression again: which operation, and which number, comes last?",
+    "like-terms-sorter.yes.x": "Same family as x",
+    "like-terms-sorter.yes.y": "Same family as y",
+    "like-terms-sorter.yes.a": "Same family as a",
+    "like-terms-sorter.yes.b": "Same family as b",
+    "like-terms-sorter.yes.ab": "Same family as ab",
+    "like-terms-sorter.yes.x2": "Same family as x²",
+    "like-terms-sorter.no": "Another family",
+    "like-terms-sorter.hint": "Like terms have exactly the same letters with the same powers. Only the number in front may differ. x, x² and xy are three different families.",
+    "algebra-tiles-lab.coefX": "number in front of x",
+    "algebra-tiles-lab.coefY": "number in front of y",
+    "algebra-tiles-lab.constant": "number on its own",
+    "algebra-tiles-lab.count": "how many terms",
+    "algebra-tiles-lab.sign": "The sign belongs to the term: in x − 5 the number on its own is −5. A letter alone, like x, has 1 in front.",
+    "algebra-tiles-lab.which": "The coefficient is the number in front of the letter. The number on its own is the constant term.",
+    "algebra-tiles-lab.countHint": "Count every term, the number on its own included. Terms are separated by + and −.",
+    "tile-collector.mix": "Letters stay apart: x tiles and y tiles do not join. Only tiles of the same letter go together.",
+    "tile-collector.sign": "Keep the signs. A minus tile and a plus tile of the same letter cancel each other out.",
+    "tile-collector.add": "Add the numbers in front, do not multiply them: 3x + 4x is 7x.",
+    "tile-collector.like": "Count the tiles of each letter again, one letter at a time, with their signs.",
+    "simplify-slip-hunt.right": "Correct",
+    "simplify-slip-hunt.slip": "Slip",
+    "simplify-slip-hunt.hint": "Only like terms join: 3a + 2b stays 3a + 2b, and 2p + 3p is 5p, not 5p². Add the numbers in front and keep the letter as it is.",
+    "substitution-scavenger.times": "2l means 2 × l: with l = 5 that is 2 × 5 = 10, not 25.",
+    "substitution-scavenger.minus": "Follow the signs of the formula: a term with a minus is taken away, not added.",
+    "substitution-scavenger.total": "Check each product, then add or take away the boxes in order to get the total.",
+    "value-or-not.hint": "Put the value of x in place of the letter, square or multiply first, then add or take away.",
+    "negative-sub-sprint.times": "Negative times positive is negative; negative times negative is positive.",
+    "negative-sub-sprint.square": "x² means x × x. With x = −4 that is (−4) × (−4) = 16, which is positive.",
+    "negative-sub-sprint.total": "Now add or take away from the product, watching the signs on the number line.",
+    "bracket-your-negative.right": "Correct",
+    "bracket-your-negative.slip": "Slip",
+    "bracket-your-negative.hint": "Put a negative value in brackets: (−4)² = (−4) × (−4) = 16. Without the bracket you would square only the 4.",
+    "bracket-boxes.both": "The number outside multiplies every term inside the bracket, not only the first one.",
+    "bracket-boxes.sign": "Multiplying by a negative number flips the sign of every term inside the bracket.",
+    "bracket-boxes.add": "Multiply, do not add: 2 × 3 is 6, not 2 + 3.",
+    "expand-slip-hunt.right": "Correct",
+    "expand-slip-hunt.slip": "Slip",
+    "expand-slip-hunt.hint": "The number outside multiplies every term inside the bracket, and a negative number flips both signs.",
+    "function-machine-reverse.inverse": "To undo a step use the opposite operation: + and − undo each other, × and ÷ undo each other.",
+    "function-machine-reverse.order": "Undo the last step first, then work back towards the start of the machine.",
+    "function-machine-reverse.check": "Check by running your answer forwards through the machine.",
+    "mystery-machine-guess.grow": "Look at how much the output grows when the input goes up by 1: that is the number you multiply by.",
+    "mystery-machine-guess.sign": "Multiply first, then compare with the output: is something added, or taken away?",
+    "mystery-machine-guess.check": "Test your rule on every pair, not only the first one.",
+    "balance-scales-two-step.opposite": "To keep the scales level, undo the + or − with its opposite on both pans.",
+    "balance-scales-two-step.divide": "Then undo the multiplication with a division on both pans.",
+    "balance-scales-two-step.check": "Check by putting your x back in the equation.",
+    "check-your-x.yes": "Solution",
+    "check-your-x.no": "Not a solution",
+    "check-your-x.hint": "Put the value in place of x and work out the left side. It is a solution only if both sides are equal. Squares can have two solutions.",
+    "equation-from-story.words": "Read the story in order: plus means +, minus means −, and the number is written n.",
+    "equation-from-story.divide": "Undo the + or − first, then divide by the number in front of n.",
+    "equation-from-story.undo": "Use the opposite operation to undo: if the story adds, you take away.",
+    "think-of-a-number.r1": "I think of a number, double it and add 6. I get 20.",
+    "think-of-a-number.r2": "I think of a number and take away 9. I get 4.",
+    "think-of-a-number.r3": "I think of a number, triple it and take away 5. I get 16.",
+    "think-of-a-number.r4": "I think of a number and add 8. I get 21.",
+    "think-of-a-number.r5": "I think of a number, multiply it by 4 and add 3. I get 19.",
+    "think-of-a-number.r6": "I think of a number, multiply it by 5 and take away 7. I get 28.",
+    "think-of-a-number.r7": "I think of a number, double it and take away 3. I get 11.",
+    "think-of-a-number.r8": "I think of a number, multiply it by 6 and add 2. I get 26.",
+    "think-of-a-number.r9": "I think of a number, multiply it by 8 and add 5. I get 61.",
+    "think-of-a-number.r10": "I think of a number, multiply it by 9 and take away 4. I get 50.",
+    "think-of-a-number.hint": "Write each step of the riddle in order with n for the number: the steps, then = and the number you get.",
+    "nth-term-matchsticks.step": "The number in front of n is how much the pattern grows each figure. Check figure 1 as well.",
+    "nth-term-matchsticks.far": "Put 50 in place of n: multiply first, then add or take away the last number of the rule.",
+    "nth-term-matchsticks.count": "Figure 50 means n = 50, not 49 or 51.",
+    "nth-term-matchsticks.sign": "Test your rule on figure 1: does it give the first number of the pattern?",
+    "difference-detective.dLabel": "the step d",
+    "difference-detective.zeroLabel": "the zero term",
+    "difference-detective.sign": "d is what you add each time. If the terms go down, d is negative.",
+    "difference-detective.zero": "The zero term is one step before the first term: take d away from the first term.",
+    "difference-detective.back": "Go back one step, not forward: first term minus d.",
+    "multiplier-machine.whole": "Keep the whole: +20% is 100% + 20% = 120% = 1.2, and −20% is 100% − 20% = 80% = 0.8.",
+    "multiplier-machine.way": "A rise makes the number bigger (multiplier above 1), a fall makes it smaller (multiplier below 1).",
+    "multiplier-machine.place": "Check the decimal place: 20% is 0.20, so +20% is 1.20, not 1.02.",
+    "percent-to-multiplier-match.hint": "Start from 1 (the whole): add the percent for a rise, take it away for a fall. +5% is 1.05, −5% is 0.95.",
+    "why-not-back-to-start.newBase": "The second percent is taken of the NEW value, not of the start, so you do not land back where you began.",
+    "why-not-back-to-start.points": "A percent is a share of the number, not a number to subtract: find the percent of the new value first.",
+    "why-not-back-to-start.first": "The first step too: 10% of the start is a share of it, not 10 added.",
+    "chain-the-change.add": "Do not add the percents. Each change acts on the result of the one before, so multiply the two multipliers.",
+    "chain-the-change.times": "Multiply the multipliers, do not add them: +10% then +10% is 1.1 × 1.1 = 1.21.",
+    "chain-the-change.part": "A multiplier is 1 plus or minus the percent: +20% is 1.2, −10% is 0.9.",
+    "undo-the-percent.divide": "To undo a multiplication, divide: original = new value ÷ multiplier.",
+    "undo-the-percent.way": "Use the multiplier of the change itself (−20% is 0.8), not its opposite.",
+    "undo-the-percent.base": "The percent was taken of the ORIGINAL, so you cannot add it back to the new value: divide by the multiplier.",
+    "sale-detective.hint": "Work backwards: divide the price after by the multiplier (−25% is 0.75) to get the price before.",
+    "percent-error-dartboard.truth": "Divide the gap by the TRUE value, not by the guess: the error is measured against the truth.",
+    "percent-error-dartboard.hundred": "Turn the fraction into a percent: multiply by 100. 0.25 is 25%.",
+    "estimate-then-error.close": "close guess",
+    "estimate-then-error.far": "far guess",
+    "estimate-then-error.hint": "Find the gap, divide it by the TRUE value (the second number), then compare with the limit in percent.",
+    "ratio-simplifier.first": "To get 1 on the left, divide both sides by the FIRST number.",
+    "ratio-simplifier.divide": "Divide both sides by the same number: a ratio is scaled with × or ÷, never with + or −.",
+    "which-mix-is-stronger.hint": "Write each mix as 1 : n by dividing both sides by the juice. The smaller n, the less water, the stronger the mix.",
+    "which-mix-is-stronger.way": "Check which way the strip goes: weakest first or strongest first.",
+    "three-part-share.terms": "The ratio terms count parts, not amounts: multiply each term by the size of one part.",
+    "three-part-share.order": "Keep the order of the ratio: the first term gets the first share, the last term gets the last.",
+    "three-part-share.parts": "Add all three terms to count the equal parts, then divide the whole by that count.",
+    "ratio-recipe-split.hint": "Add the three terms to count the equal parts, divide the weight by it, then multiply by each term.",
+    "find-the-k.diff": "k is not a difference. In y = kx, k multiplies x: divide y by x.",
+    "find-the-k.inverse": "k = y ÷ x, with y on top. Dividing the other way gives the wrong constant.",
+    "find-the-k.divide": "k = y ÷ x. Then every new y is k times its x.",
+    "proportion-table-fill.add": "In a proportion table y is k times x, not x plus a number: the gap between y and x grows.",
+    "proportion-table-fill.divide": "Find k = y ÷ x from the first column, then multiply every x by k.",
+    "direct-or-inverse.direct": "direct: y ÷ x stays the same",
+    "direct-or-inverse.inverse": "inverse: x × y stays the same",
+    "direct-or-inverse.hint": "Test two pairs: divide y by x, then multiply x by y. Whichever gives the same number each time is the rule.",
+    "workers-and-days.fewer": "More workers means FEWER days: workers × days stays the same, so divide it by the new number of workers.",
+    "workers-and-days.add": "Do not add or subtract: the job size (workers × days) stays the same, so divide it by the new number of workers.",
+    "workers-and-days.product": "Multiply, do not add: the job size is workers × days.",
+    "recipe-scaler-trap.add": "Adding the same amount to each part changes the ratio. To keep the taste, multiply both parts by the same factor.",
+    "recipe-scaler-trap.both": "The factor must scale BOTH parts: multiply the second part too, do not add to it.",
+    "add-or-multiply-sort.times": "times the same number (×)",
+    "add-or-multiply-sort.plus": "plus the same number (+)",
+    "add-or-multiply-sort.hint": "Compare the two examples: if y − x is the same each time the rule adds; if y ÷ x is the same each time it multiplies.",
+    "fraction-balance-signs.rename": "Rename both fractions with the same denominator first, and keep each sign.",
+    "fraction-balance-signs.sign": "The minus sign belongs to the fraction: keep it when you rename and when you combine.",
+    "fraction-balance-signs.denominator": "Combine only the tops: the denominator stays the same.",
+    "fraction-balance-signs.flip": "Compare the two sizes: the heavier side decides the sign of the answer.",
+    "signed-fraction-walk.hint": "Add each hop to where you stand: a minus hop goes left, a plus hop goes right.",
+    "how-many-quarters.sign": "Same signs give a positive answer; different signs give a negative one.",
+    "how-many-quarters.count": "Count how many pieces of the second fraction fit in the first one: that is the first box.",
+    "how-many-quarters.flip": "To divide by a fraction, multiply by its flipped version.",
+    "sign-fraction-slip-hunt.fine": "Correct",
+    "sign-fraction-slip-hunt.slip": "Slip",
+    "sign-fraction-slip-hunt.right": "This one is correct. Check the sign and, for a division, the flip again.",
+    "sign-fraction-slip-hunt.wrong": "A slip hides here: same signs give +, different signs give −, and a division flips the second fraction.",
+    "signed-decimal-mixer.hint": "Sign first (same signs +, different signs −), then the size. Estimate to check the decimal point.",
+    "signed-decimal-mixer.point": "Estimate first: does the size look right? Check the decimal point.",
+    "fraction-of-fraction-folds.multiply": "A fraction of a fraction is a product: multiply the tops together and the bottoms together.",
+    "fraction-of-fraction-folds.add": "Folding a piece again makes smaller pieces: multiply, do not add.",
+    "fraction-of-fraction-folds.cross": "Top times top, bottom times bottom: not across.",
+    "overlap-grid-fractions.stripe": "A whole stripe shows only one of the two fractions. The answer is the overlap of both shaded parts.",
+    "overlap-grid-fractions.swap": "Check which fraction is for the rows and which is for the columns.",
+    "stacked-fraction-solver.flip": "Dividing by a fraction is multiplying by its flipped version: swap the top and bottom of the lower fraction.",
+    "stacked-fraction-solver.upside": "Keep the order: the upper fraction's top stays on top of the answer.",
+    "complex-match.hint": "Read the stacked fraction as a division: the upper fraction divided by the lower one. Flip the lower one and multiply.",
+    "slow-snail-rates.inv": "How many of the small time pieces fit in 1? Divide 1 by the time: flip it.",
+    "slow-snail-rates.scale": "Multiply the distance by that many to get the amount for 1.",
+    "rate-per-one-cards.hint": "For one, divide the cost by the quantity (cost ÷ quantity).",
+    "rate-per-one-cards.upside": "Upside down: the price of one is the cost divided by the quantity, not the other way round.",
+    "cross-multiply-duel.cross": "Multiply each top by the OTHER fraction's bottom.",
+    "cross-multiply-duel.symbol": "The bigger product belongs to the bigger fraction. Equal products mean equal fractions.",
+    "cross-why-explorer.cross": "Over the same bottom, the tops are a × d and c × b: multiply each top by the other bottom.",
+    "cross-why-explorer.winner": "With the same bottom, the fraction with the bigger top is the bigger fraction.",
+    "recurring-detective.digits": "Divide the top by the bottom, one digit at a time: bring down a 0 each time.",
+    "recurring-detective.round": "Do not round: write the digit the division gives.",
+    "terminate-or-repeat-sort.ends": "Ends",
+    "terminate-or-repeat-sort.repeats": "Repeats forever",
+    "terminate-or-repeat-sort.endsHint": "Simplify first: when the bottom has only 2s and 5s as prime factors, the decimal stops.",
+    "terminate-or-repeat-sort.repeatsHint": "Simplify first: a prime factor other than 2 or 5 in the bottom (3, 7, 11…) makes the decimal repeat.",
+    "is-point-nine-nine-one.hint": "A proof goes step by step: what we know, what we do with it, then what we conclude.",
+    "is-point-nine-nine-one.last": "The conclusion comes last, after the steps that lead to it.",
+    "five-faces-of-a-fraction.hint": "Every card is another way to write the same number: a division, a decimal, a percent, a ratio, a picture or a fraction of a group.",
+    "five-faces-of-a-fraction.f1_2": "= 1/2",
+    "five-faces-of-a-fraction.f1_3": "= 1/3",
+    "five-faces-of-a-fraction.f2_3": "= 2/3",
+    "five-faces-of-a-fraction.f1_4": "= 1/4",
+    "five-faces-of-a-fraction.f3_4": "= 3/4",
+    "five-faces-of-a-fraction.f1_6": "= 1/6",
+    "five-faces-of-a-fraction.f5_6": "= 5/6",
+    "five-faces-of-a-fraction.f3_8": "= 3/8",
+    "five-faces-of-a-fraction.f5_8": "= 5/8",
+    "five-faces-of-a-fraction.f3_5": "= 3/5",
+    "five-faces-of-a-fraction.f2_5": "= 2/5",
+    "five-faces-of-a-fraction.f7_8": "= 7/8",
+    "square-garden.half": "The root is the length of one side of the square, not half of the tiles.",
+    "square-garden.check": "Check: side × side must give exactly the number of tiles.",
+    "square-garden.area": "The square root is the side, not the number of tiles.",
+    "root-or-not-wall.square": "Perfect square",
+    "root-or-not-wall.cube": "Perfect cube",
+    "root-or-not-wall.both": "Square and cube",
+    "root-or-not-wall.none": "Neither",
+    "root-or-not-wall.squareHint": "A perfect square is a whole number times itself, like 7 × 7 = 49.",
+    "root-or-not-wall.cubeHint": "A perfect cube is a whole number used three times, like 4 × 4 × 4 = 64.",
+    "root-or-not-wall.bothHint": "This number is a perfect square and a perfect cube at once: try both.",
+    "root-or-not-wall.noneHint": "No whole number times itself, or used three times, gives it: it sits between two squares.",
+    "cube-stack-builder.third": "The cube root is the edge of the cube, not the number of blocks shared into 3.",
+    "cube-stack-builder.check": "Check: edge × edge × edge must give exactly the number of blocks.",
+    "cube-stack-builder.triple": "The cube root is the edge itself: it does not triple anything.",
+    "root-match-up.hint": "Cube a card to test it: 5 × 5 × 5 = 125. A square root needs two equal factors, a cube root needs three.",
+    "root-squeeze.trap": "Square the two numbers: the smaller square must stay under the number, the bigger one must go over it.",
+    "root-squeeze.order": "The smaller number goes on the left, the bigger one on the right.",
+    "root-squeeze.tenth": "Square each decimal: the lower one must stay under the number, the next tenth must go over it.",
+    "guess-and-square.raise": "Raise the guess",
+    "guess-and-square.lower": "Lower the guess",
+    "guess-and-square.square": "Multiply the guess by itself, then compare the result with the number.",
+    "guess-and-square.verdict": "If the square is smaller than the number, raise the guess. If it is bigger, lower it.",
+    "guess-and-square.places": "Watch the decimal point: 4.4 × 4.4 is about 19, not 193 or 1.9.",
+    "factor-tree-forest.order": "Write the prime factors from the smallest to the biggest.",
+    "factor-tree-forest.expo": "The little number counts how many times the prime is used: 2³ is 2 × 2 × 2.",
+    "factor-tree-forest.count": "The index is a count of repeats, not a product: 2³ is 8, not 2 × 3.",
+    "prime-or-break.stop": "Stop: prime",
+    "prime-or-break.split": "Split again",
+    "prime-or-break.prime": "A prime has no factor except 1 and itself: this branch is finished.",
+    "prime-or-break.f4": "4 = 2 × 2, so this branch splits again.",
+    "prime-or-break.f6": "6 = 2 × 3, so this branch splits again.",
+    "prime-or-break.f8": "8 = 2 × 4, so this branch splits again.",
+    "prime-or-break.f9": "9 = 3 × 3, so this branch splits again.",
+    "prime-or-break.f10": "10 = 2 × 5, so this branch splits again.",
+    "prime-or-break.f12": "12 = 2 × 6, so this branch splits again.",
+    "prime-or-break.f14": "14 = 2 × 7, so this branch splits again.",
+    "prime-or-break.f15": "15 = 3 × 5, so this branch splits again.",
+    "prime-or-break.f16": "16 = 2 × 8, so this branch splits again.",
+    "prime-or-break.f18": "18 = 2 × 9, so this branch splits again.",
+    "prime-or-break.f20": "20 = 2 × 10, so this branch splits again.",
+    "prime-or-break.f21": "21 = 3 × 7, so this branch splits again.",
+    "prime-or-break.f22": "22 = 2 × 11, so this branch splits again.",
+    "prime-or-break.f24": "24 = 2 × 12, so this branch splits again.",
+    "prime-or-break.f25": "25 = 5 × 5, so this branch splits again.",
+    "prime-or-break.f26": "26 = 2 × 13, so this branch splits again.",
+    "prime-or-break.f27": "27 = 3 × 9, so this branch splits again.",
+    "prime-or-break.f28": "28 = 2 × 14, so this branch splits again.",
+    "prime-or-break.f30": "30 = 2 × 15, so this branch splits again.",
+    "prime-or-break.f32": "32 = 2 × 16, so this branch splits again.",
+    "prime-or-break.f33": "33 = 3 × 11, so this branch splits again.",
+    "prime-or-break.f34": "34 = 2 × 17, so this branch splits again.",
+    "prime-or-break.f35": "35 = 5 × 7, so this branch splits again.",
+    "prime-or-break.f36": "36 = 2 × 18, so this branch splits again.",
+    "prime-or-break.f38": "38 = 2 × 19, so this branch splits again.",
+    "prime-or-break.f39": "39 = 3 × 13, so this branch splits again.",
+    "prime-or-break.f40": "40 = 2 × 20, so this branch splits again.",
+    "prime-or-break.f42": "42 = 2 × 21, so this branch splits again.",
+    "prime-or-break.f44": "44 = 2 × 22, so this branch splits again.",
+    "prime-or-break.f45": "45 = 3 × 15, so this branch splits again.",
+    "prime-or-break.f46": "46 = 2 × 23, so this branch splits again.",
+    "prime-or-break.f48": "48 = 2 × 24, so this branch splits again.",
+    "prime-or-break.f49": "49 = 7 × 7, so this branch splits again.",
+    "prime-or-break.f50": "50 = 2 × 25, so this branch splits again.",
+    "prime-or-break.f51": "51 = 3 × 17, so this branch splits again.",
+    "prime-or-break.f52": "52 = 2 × 26, so this branch splits again.",
+    "prime-or-break.f54": "54 = 2 × 27, so this branch splits again.",
+    "prime-or-break.f55": "55 = 5 × 11, so this branch splits again.",
+    "prime-or-break.f56": "56 = 2 × 28, so this branch splits again.",
+    "prime-or-break.f57": "57 = 3 × 19, so this branch splits again.",
+    "prime-or-break.f58": "58 = 2 × 29, so this branch splits again.",
+    "prime-or-break.f60": "60 = 2 × 30, so this branch splits again.",
+    "prime-or-break.f62": "62 = 2 × 31, so this branch splits again.",
+    "prime-or-break.f63": "63 = 3 × 21, so this branch splits again.",
+    "prime-or-break.f64": "64 = 2 × 32, so this branch splits again.",
+    "prime-or-break.f65": "65 = 5 × 13, so this branch splits again.",
+    "prime-or-break.f66": "66 = 2 × 33, so this branch splits again.",
+    "prime-or-break.f68": "68 = 2 × 34, so this branch splits again.",
+    "prime-or-break.f69": "69 = 3 × 23, so this branch splits again.",
+    "prime-or-break.f70": "70 = 2 × 35, so this branch splits again.",
+    "prime-or-break.f72": "72 = 2 × 36, so this branch splits again.",
+    "prime-or-break.f74": "74 = 2 × 37, so this branch splits again.",
+    "prime-or-break.f75": "75 = 3 × 25, so this branch splits again.",
+    "prime-or-break.f76": "76 = 2 × 38, so this branch splits again.",
+    "prime-or-break.f77": "77 = 7 × 11, so this branch splits again.",
+    "prime-or-break.f78": "78 = 2 × 39, so this branch splits again.",
+    "prime-or-break.f80": "80 = 2 × 40, so this branch splits again.",
+    "prime-or-break.f81": "81 = 3 × 27, so this branch splits again.",
+    "prime-or-break.f82": "82 = 2 × 41, so this branch splits again.",
+    "prime-or-break.f84": "84 = 2 × 42, so this branch splits again.",
+    "prime-or-break.f85": "85 = 5 × 17, so this branch splits again.",
+    "prime-or-break.f86": "86 = 2 × 43, so this branch splits again.",
+    "prime-or-break.f87": "87 = 3 × 29, so this branch splits again.",
+    "prime-or-break.f88": "88 = 2 × 44, so this branch splits again.",
+    "prime-or-break.f90": "90 = 2 × 45, so this branch splits again.",
+    "prime-or-break.f91": "91 = 7 × 13, so this branch splits again.",
+    "prime-or-break.f92": "92 = 2 × 46, so this branch splits again.",
+    "prime-or-break.f93": "93 = 3 × 31, so this branch splits again.",
+    "prime-or-break.f94": "94 = 2 × 47, so this branch splits again.",
+    "prime-or-break.f95": "95 = 5 × 19, so this branch splits again.",
+    "prime-or-break.f96": "96 = 2 × 48, so this branch splits again.",
+    "prime-or-break.f98": "98 = 2 × 49, so this branch splits again.",
+    "prime-or-break.f99": "99 = 3 × 33, so this branch splits again.",
+    "prime-or-break.f100": "100 = 2 × 50, so this branch splits again.",
+    "prime-or-break.f102": "102 = 2 × 51, so this branch splits again.",
+    "prime-or-break.f104": "104 = 2 × 52, so this branch splits again.",
+    "prime-or-break.f105": "105 = 3 × 35, so this branch splits again.",
+    "prime-or-break.f106": "106 = 2 × 53, so this branch splits again.",
+    "prime-or-break.f108": "108 = 2 × 54, so this branch splits again.",
+    "prime-or-break.f110": "110 = 2 × 55, so this branch splits again.",
+    "prime-or-break.f111": "111 = 3 × 37, so this branch splits again.",
+    "prime-or-break.f112": "112 = 2 × 56, so this branch splits again.",
+    "prime-or-break.f114": "114 = 2 × 57, so this branch splits again.",
+    "prime-or-break.f115": "115 = 5 × 23, so this branch splits again.",
+    "prime-or-break.f116": "116 = 2 × 58, so this branch splits again.",
+    "prime-or-break.f117": "117 = 3 × 39, so this branch splits again.",
+    "prime-or-break.f118": "118 = 2 × 59, so this branch splits again.",
+    "prime-or-break.f119": "119 = 7 × 17, so this branch splits again.",
+    "prime-or-break.f120": "120 = 2 × 60, so this branch splits again.",
+    "prime-or-break.f121": "121 = 11 × 11, so this branch splits again.",
+    "prime-or-break.f122": "122 = 2 × 61, so this branch splits again.",
+    "prime-or-break.f123": "123 = 3 × 41, so this branch splits again.",
+    "prime-or-break.f124": "124 = 2 × 62, so this branch splits again.",
+    "prime-or-break.f125": "125 = 5 × 25, so this branch splits again.",
+    "prime-or-break.f126": "126 = 2 × 63, so this branch splits again.",
+    "prime-or-break.f128": "128 = 2 × 64, so this branch splits again.",
+    "prime-or-break.f129": "129 = 3 × 43, so this branch splits again.",
+    "prime-or-break.f130": "130 = 2 × 65, so this branch splits again.",
+    "prime-or-break.f132": "132 = 2 × 66, so this branch splits again.",
+    "prime-or-break.f133": "133 = 7 × 19, so this branch splits again.",
+    "prime-or-break.f134": "134 = 2 × 67, so this branch splits again.",
+    "prime-or-break.f135": "135 = 3 × 45, so this branch splits again.",
+    "prime-or-break.f136": "136 = 2 × 68, so this branch splits again.",
+    "prime-or-break.f138": "138 = 2 × 69, so this branch splits again.",
+    "prime-or-break.f140": "140 = 2 × 70, so this branch splits again.",
+    "prime-or-break.f141": "141 = 3 × 47, so this branch splits again.",
+    "prime-or-break.f142": "142 = 2 × 71, so this branch splits again.",
+    "prime-or-break.f143": "143 = 11 × 13, so this branch splits again.",
+    "prime-or-break.f144": "144 = 2 × 72, so this branch splits again.",
+    "prime-or-break.f145": "145 = 5 × 29, so this branch splits again.",
+    "prime-or-break.f146": "146 = 2 × 73, so this branch splits again.",
+    "prime-or-break.f147": "147 = 3 × 49, so this branch splits again.",
+    "prime-or-break.f148": "148 = 2 × 74, so this branch splits again.",
+    "prime-or-break.f150": "150 = 2 × 75, so this branch splits again.",
+    "overlap-circles-hcf.shared": "Only primes found in both numbers go in the overlap, as many times as both numbers have them.",
+    "overlap-circles-hcf.big": "The HCF divides both numbers, so it cannot be bigger than the smaller one.",
+    "overlap-circles-hcf.all": "Multiply every shared prime: a smaller common factor still divides both, but it is not the highest.",
+    "overlap-circles-hcf.times": "Multiply the shared primes, do not add them.",
+    "biggest-tile.best": "Biggest tile",
+    "biggest-tile.smaller": "Fits, but smaller",
+    "biggest-tile.nofit": "Does not fit",
+    "biggest-tile.bestHint": "The biggest square tile that fits has a side equal to the highest common factor of both floor sides.",
+    "biggest-tile.smallerHint": "This tile fits, but a bigger one fits too: look for the biggest shared factor.",
+    "biggest-tile.nofitHint": "A tile fits only if its side divides both sides of the floor exactly.",
+    "gear-meet.turnsA": "Turns of gear A",
+    "gear-meet.teeth": "Teeth passed",
+    "gear-meet.turnsB": "Turns of gear B",
+    "gear-meet.lowest": "They touch again at a common multiple of the teeth, but look for the lowest one.",
+    "gear-meet.swap": "Turns of a gear × its own teeth = the teeth that passed. Match each gear with its own teeth.",
+    "overlap-circles-lcm.high": "Take every prime at the highest power it has in either number.",
+    "overlap-circles-lcm.big": "Multiplying the two numbers gives a common multiple, but shared primes only count once in the lowest one.",
+    "overlap-circles-lcm.multiple": "The LCM must be a multiple of both numbers, so it is at least as big as the bigger one.",
+    "root-by-factors.pair": "Group the equal primes in pairs (in threes for a cube): one prime of each group goes under the root.",
+    "root-by-factors.expo": "Halve the exponent (a third for a cube): do not multiply the prime.",
+    "root-by-factors.divide": "The root is not the number divided by 2 or 3: it is the product of one prime from each group.",
+    "root-by-factors.times": "Multiply the primes under the root, do not add them.",
+    "perfect-power-test.square": "Perfect square",
+    "perfect-power-test.cube": "Perfect cube",
+    "perfect-power-test.both": "Square and cube",
+    "perfect-power-test.none": "Neither",
+    "perfect-power-test.squareHint": "A perfect square has every exponent even.",
+    "perfect-power-test.cubeHint": "A perfect cube has every exponent a multiple of 3.",
+    "perfect-power-test.bothHint": "Exponents that are multiples of 6 make a number that is a square and a cube at once.",
+    "perfect-power-test.noneHint": "Some exponent is odd and not a multiple of 3, so no whole root exists.",
+    "euclid-rectangles.squares": "Squares",
+    "euclid-rectangles.left": "Left over",
+    "euclid-rectangles.quot": "Count how many whole squares fit before you write the leftover strip.",
+    "euclid-rectangles.rem": "The leftover is what remains after the squares: number − squares × side.",
+    "euclid-rectangles.last": "The HCF is the side of the last square, the last leftover that is not 0.",
+    "factor-count-predictor.plus1": "Add 1 to each exponent: using a prime 0 times counts as a choice too.",
+    "factor-count-predictor.times": "The choices for each prime multiply: multiply the (exponent + 1) numbers, do not add them.",
+    "clock-remainders.start": "Start from the hour shown, then move the hand round the clock.",
+    "clock-remainders.remainder": "12 hours bring the hand back to the same hour: only the remainder of the hours ÷ 12 counts.",
+    "clock-remainders.forward": "Later in time means forward: add the hours, do not take them away.",
+    "sieve-and-pattern-hunt.wrong": "Paint only the numbers that leave the asked remainder when you divide them.",
+    "sieve-and-pattern-hunt.extra": "That number leaves a different remainder. Divide it to check.",
+    "sieve-and-pattern-hunt.missing": "Some numbers are missing: the pattern comes back again and again until the end of the chart.",
+    "nines-check-clock.again": "Keep adding the digits until only one digit is left.",
+    "nines-check-clock.recount": "Recount: add the digits one by one, left to right.",
+    "nines-check-clock.tens": "Add the two digits of the sum (1 + 8), do not keep just its last digit.",
+    "square-sprint.row": "Check each answer against its own row: the power tells you which number it belongs to.",
+    "square-sprint.times": "A little 2 means the number times itself (6² = 6 × 6), not the number times 2.",
+    "square-sprint.exp": "The little number counts the factors: 2 for a square, 3 for a cube.",
+    "square-memory-pairs.pair": "A square is a number times itself and a cube is a number times itself twice: 5² = 25 and 5³ = 125.",
+    "doubling-ladder.r1": "Rung 2 to the power 1",
+    "doubling-ladder.r2": "Rung 2 to the power 2",
+    "doubling-ladder.r3": "Rung 2 to the power 3",
+    "doubling-ladder.r4": "Rung 2 to the power 4",
+    "doubling-ladder.r5": "Rung 2 to the power 5",
+    "doubling-ladder.r6": "Rung 2 to the power 6",
+    "doubling-ladder.r7": "Rung 2 to the power 7",
+    "doubling-ladder.r8": "Rung 2 to the power 8",
+    "doubling-ladder.r9": "Rung 2 to the power 9",
+    "doubling-ladder.r10": "Rung 2 to the power 10",
+    "doubling-ladder.double": "Every rung is double the one before: 2⁴ = 16, so 2⁵ = 32.",
+    "doubling-ladder.up": "The ladder climbs: the smallest number is at the bottom and each rung doubles.",
+    "chessboard-grains.double": "Each square holds double the grains of the square before.",
+    "chessboard-grains.add": "Doubling is not adding 2: 4, 8, 16, 32 grow faster and faster.",
+    "chessboard-grains.step": "Take one step at a time: you went one square too far.",
+    "chessboard-grains.start": "Square 1 holds 1 grain = 2⁰, so square n holds 2 to the power n − 1.",
+    "chessboard-grains.value": "Match the power to its value: 2 to the power 6 is 64, not 6 × 2.",
+    "fermi-quest.library.f0": "pages in a book",
+    "fermi-quest.library.f1": "books on a shelf",
+    "fermi-quest.library.f2": "shelves",
+    "fermi-quest.library.r0": "pages on a shelf",
+    "fermi-quest.library.r1": "pages in the library",
+    "fermi-quest.school.f0": "pupils in a class",
+    "fermi-quest.school.f1": "classes in a school",
+    "fermi-quest.school.f2": "schools",
+    "fermi-quest.school.r0": "pupils in a school",
+    "fermi-quest.school.r1": "pupils in the town",
+    "fermi-quest.bus.f0": "seats on a bus",
+    "fermi-quest.bus.f1": "buses in a depot",
+    "fermi-quest.bus.f2": "depots",
+    "fermi-quest.bus.r0": "seats in a depot",
+    "fermi-quest.bus.r1": "seats in the city",
+    "fermi-quest.sweets.f0": "sweets in a bag",
+    "fermi-quest.sweets.f1": "bags in a box",
+    "fermi-quest.sweets.f2": "boxes",
+    "fermi-quest.sweets.r0": "sweets in a box",
+    "fermi-quest.sweets.r1": "sweets in the shop",
+    "fermi-quest.round": "Round each fact to 1 significant figure first: keep one digit, then zeros (212 becomes 200).",
+    "fermi-quest.zeros": "Count the zeros: multiply the digits, then put back all the zeros of the rounded numbers.",
+    "fermi-chain-builder.chain": "In the chain",
+    "fermi-chain-builder.skip": "Not needed",
+    "fermi-chain-builder.need": "Multiply the facts that turn the unit you start with into the unit you want, one step after another.",
+    "fermi-chain-builder.d24": "24 hours in a day",
+    "fermi-chain-builder.m60": "60 minutes in an hour",
+    "fermi-chain-builder.s60": "60 seconds in a minute",
+    "fermi-chain-builder.w7": "7 days in a week",
+    "fermi-chain-builder.y365": "365 days in a year",
+    "fermi-chain-builder.y12": "12 months in a year",
+    "fermi-chain-builder.mo30": "about 30 days in a month",
+    "fermi-chain-builder.w52": "52 weeks in a year",
+    "ballpark-bouncer.in": "Let in",
+    "ballpark-bouncer.out": "Bounce",
+    "ballpark-bouncer.round": "Round the numbers first: the real answer must be near that estimate.",
+    "ballpark-bouncer.big": "Too big: the estimate shows an answer ten times smaller, so a zero too many.",
+    "ballpark-bouncer.small": "Too small: the estimate shows an answer ten times bigger, so a zero is missing.",
+    "ballpark-bouncer.slip": "Check the operation: this answer comes from adding (or multiplying) instead of the operation asked.",
+    "estimate-before-you-press.round": "Round each number to an easy one, work out the estimate, then compare with the exact answer.",
+    "estimate-before-you-press.order": "Predict first (≈), then the exact answer: the estimate is the rougher one.",
+    "estimate-before-you-press.size": "The exact answer should be close to the estimate: check the number of zeros.",
+    "three-way-check.pass": "Check works",
+    "three-way-check.fail": "Check fails",
+    "three-way-check.same": "Same answer",
+    "three-way-check.differ": "Different answer",
+    "three-way-check.div": "Undo a division by multiplying: the answer times the divisor must give back the starting number.",
+    "three-way-check.mul": "Undo a multiplication by dividing: the answer divided by one factor must give the other factor.",
+    "three-way-check.add": "Undo an addition by subtracting: the answer minus one number must give the other.",
+    "three-way-check.sub": "Undo a subtraction by adding: the answer plus the number taken away must give back the start.",
+    "three-way-check.method": "A second method must give the same product: work out each one and compare it with the answer.",
+    "undo-to-verify.back": "Undo with the opposite operation: add undoes subtract, multiply undoes divide.",
+    "undo-to-verify.check": "Put your answer back through the operation: it must give the number you were told.",
+    "undo-to-verify.order": "Undo the last step first, then the step before it.",
+    "undo-to-verify.both": "Both steps need undoing: the second row undoes the first step.",
+    "bracket-bandit.right": "Right step",
+    "bracket-bandit.slip": "Slip",
+    "bracket-bandit.sign": "Check the signs: a positive times a negative is negative, and adding a negative number takes away.",
+    "bracket-bandit.op": "Subtracting a negative number adds, and adding a negative number subtracts: follow the sign of the product.",
+    "bracket-bandit.order": "Multiplication comes before addition and subtraction: do the product first, then add or subtract.",
+    "order-chain-builder.s1": "Step 1",
+    "order-chain-builder.s2": "Step 2",
+    "order-chain-builder.s3": "Step 3",
+    "order-chain-builder.first": "Start with what is inside the brackets, or with the multiplication or division when there are none.",
+    "order-chain-builder.next": "Each step uses the answer of the step before: brackets, then × and ÷, then + and − from left to right.",
+    "order-chain-builder.rule": "Brackets first, then × and ÷, then + and − from left to right.",
+    "power-order-puzzle.order": "Brackets first, then powers and roots, then × and ÷, then + and −. A power only reaches what it touches.",
+    "which-first-sort.first": "Do first",
+    "which-first-sort.second": "Do second",
+    "which-first-sort.last": "Do last",
+    "which-first-sort.times": "times",
+    "which-first-sort.divide": "divided by",
+    "which-first-sort.plus": "plus",
+    "which-first-sort.minus": "minus",
+    "which-first-sort.order": "The order of work: brackets, powers and roots first, then × and ÷, then + and −.",
+    "which-first-sort.h1": "Brackets, powers and roots are done first.",
+    "which-first-sort.h2": "Multiplication and division come second, from left to right.",
+    "which-first-sort.h3": "Addition and subtraction come last, from left to right.",
+    "column-why.tt": "tens by tens",
+    "column-why.to": "tens by ones",
+    "column-why.ot": "ones by tens",
+    "column-why.oo": "ones by ones",
+    "column-why.piece": "Each piece is a tens or ones part of one number times a tens or ones part of the other: keep the zeros of the tens.",
+    "distribute-detective.right": "Works",
+    "distribute-detective.broken": "Broken",
+    "distribute-detective.small": "Multiply every part: the small part needs its own times too, a × (r − d) = a × r − a × d.",
+    "distribute-detective.sign": "When the number is below the round one, take the extra away; when it is above, add it.",
+    "binomial-area-lab.swap": "Each tile is one side times the other: the top side crosses the left side.",
+    "binomial-area-lab.add": "The corner tile is the two numbers multiplied, not added.",
+    "binomial-area-lab.square": "x times x is x², the big square tile.",
+    "binomial-area-lab.bare": "A tile with x on one side keeps its x: the tile for x times 3 is 3x.",
+    "match-area-to-product.middle": "A rectangle with two bracket sides has four pieces: x², two x pieces that join in the middle, and a number piece.",
+    "index-law-machine.add": "Write out the factors and count them: the exponents add, they are not multiplied.",
+    "index-law-machine.base": "The base stays the same: only the number of factors changes.",
+    "index-law-slip-hunt.right": "Right",
+    "index-law-slip-hunt.slip": "Slip",
+    "index-law-slip-hunt.add": "Count the factors: the exponents add, they are not multiplied.",
+    "index-law-slip-hunt.base": "The base stays the same: 2³ × 2⁴ is a power of 2, not a power of 4.",
+    "index-law-slip-hunt.count": "Count all the factors: the exponents add up exactly, with none lost.",
     "place-value-billion-reader.ones": "ones",
     "place-value-billion-reader.thousands": "thousands",
     "place-value-billion-reader.millions": "millions",
@@ -6003,6 +8293,1151 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "partition-and-jump.onesOnly": "Tu as sauté seulement les unités. Saute aussi les dizaines.",
     "partition-and-jump.tensAsOnes": "Un saut de dizaines vaut 10 à chaque fois.",
     "partition-and-jump.wrongWay": "Quand on enlève, le nombre devient plus petit.",
+    "sign-rules-tug-of-war.same": "Les deux nombres ont le même signe : l'équipe + gagne, le produit est positif.",
+    "sign-rules-tug-of-war.diff": "Les signes sont différents : l'équipe − gagne, le produit est négatif.",
+    "sign-rules-tug-of-war.size": "La taille du produit vient de la multiplication des deux tailles, pas de leur addition.",
+    "sign-pattern-detective.climb": "Les réponses montent toujours du même pas. Après 0 vient un nombre positif : − fois − donne +.",
+    "sign-pattern-detective.step": "Chaque ligne monte exactement de la taille du second facteur : utilise ce pas à partir de la ligne d'avant.",
+    "divide-and-check-machine.sign": "Vérifie en multipliant : la réponse fois le diviseur doit redonner le dividende. Mêmes signes : +, signes différents : −.",
+    "divide-and-check-machine.same": "Les deux cases contiennent le même nombre : la réponse trouvée est celle qu'on multiplie en retour.",
+    "divide-and-check-machine.size": "Vérifie la taille : combien de fois le diviseur entre-t-il dans le dividende ?",
+    "sign-slip-hunt.right": "C'est juste",
+    "sign-slip-hunt.slip": "Un signe a glissé",
+    "sign-slip-hunt.checks": "Celle-ci est juste : en multipliant la réponse par le diviseur, on retrouve le dividende.",
+    "sign-slip-hunt.sign": "Multiplie pour vérifier. Mêmes signes : +, signes différents : −. Cette réponse a le mauvais signe.",
+    "sign-sprint.sign": "Mêmes signes : +, signes différents : −. Zéro n'a pas de signe.",
+    "sign-chain-relay.sign": "Chaque étape part de la dernière réponse. Vérifie le signe de chaque étape avant de passer le témoin.",
+    "rational-line-lander.left": "À gauche, c'est plus petit ; à droite, plus grand. −3/4 est à gauche de −1/2.",
+    "rational-line-lander.equiv": "Transforme la carte comme les graduations (fraction en décimal) pour trouver sa graduation.",
+    "rational-line-lander.way": "Les nombres négatifs deviennent plus petits vers la gauche : la droite ne va pas à l'envers.",
+    "order-the-rationals.neg": "Avec des négatifs, celui qui est le plus loin de zéro est le plus petit : −3/4 est plus petit que −1/2.",
+    "order-the-rationals.convert": "Transforme chaque carte en décimal, puis compare-les sur la droite.",
+    "order-the-rationals.way": "Vérifie le sens de la rangée : le plus petit d'abord ou le plus grand d'abord.",
+    "rational-arithmetic-relay.dir": "Une montée (+) va vers le haut, une descente (−) vers le bas. Vérifie le sens de chaque étape.",
+    "rational-arithmetic-relay.align": "Aligne les virgules : dixièmes avec dixièmes, centièmes avec centièmes.",
+    "rational-jump-walk.sum": "Additionne les deux sauts au départ : ils doivent atterrir exactement sur le drapeau.",
+    "rational-jump-walk.dir": "Ces sauts vont dans le mauvais sens : regarde de quel côté du départ se trouve le drapeau.",
+    "number-family-sort.nat": "Naturels : 1, 2, 3…",
+    "number-family-sort.int": "Entiers : …−2, −1, 0, 1…",
+    "number-family-sort.rat": "Fractions et décimaux qui s'arrêtent",
+    "number-family-sort.irr": "Pas une fraction",
+    "number-family-sort.smallest": "Choisis la plus petite famille possible : naturel, puis entier, puis fraction. π et la plupart des racines ne sont pas des fractions.",
+    "number-family-sort.simplify": "Calcule d'abord : 8/4 vaut 2 et √16 vaut 4, ce sont des nombres naturels.",
+    "which-family-wall.yes": "Vrai",
+    "which-family-wall.no": "Faux",
+    "which-family-wall.c1": "Tout nombre naturel est un entier.",
+    "which-family-wall.w1": "1, 2, 3… sont aussi des entiers.",
+    "which-family-wall.c2": "Tout entier est un nombre rationnel.",
+    "which-family-wall.w2": "Tout entier n est la fraction n/1.",
+    "which-family-wall.c3": "−3/4 est un entier.",
+    "which-family-wall.w3": "−3/4 est entre −1 et 0 : ce n'est pas un nombre entier.",
+    "which-family-wall.c4": "0,5 est un nombre rationnel.",
+    "which-family-wall.w4": "0,5 est la fraction 1/2.",
+    "which-family-wall.c5": "Tout nombre rationnel est un entier.",
+    "which-family-wall.w5": "1/2 est rationnel mais n'est pas un entier.",
+    "which-family-wall.c6": "√2 peut s'écrire comme une fraction.",
+    "which-family-wall.w6": "Ses décimales ne s'arrêtent ni ne se répètent : ce n'est pas une fraction.",
+    "which-family-wall.c7": "−7 est un nombre naturel.",
+    "which-family-wall.w7": "Les nombres naturels n'ont pas de négatifs.",
+    "which-family-wall.c8": "8/4 est un nombre naturel.",
+    "which-family-wall.w8": "8/4 = 2, un nombre naturel.",
+    "which-family-wall.c9": "3,14 est exactement π.",
+    "which-family-wall.w9": "3,14 = 314/100 est une fraction, mais π n'en est pas une.",
+    "which-family-wall.c10": "Un nombre négatif peut être rationnel.",
+    "which-family-wall.w10": "−3/4 est négatif et rationnel.",
+    "which-family-wall.c11": "Tout décimal qui s'arrête est rationnel.",
+    "which-family-wall.w11": "0,25 = 25/100 : un décimal qui s'arrête est une fraction.",
+    "which-family-wall.c12": "Tout nombre naturel est rationnel.",
+    "which-family-wall.w12": "5 = 5/1, et ainsi de suite pour chaque nombre naturel.",
+    "which-family-wall.c13": "Certains nombres rationnels ne sont pas des entiers.",
+    "which-family-wall.w13": "1/2, 0,5 et −3/4 sont rationnels mais pas entiers.",
+    "which-family-wall.c14": "π est un nombre rationnel.",
+    "which-family-wall.w14": "π n'est pas une fraction, donc il n'est pas rationnel.",
+    "between-any-two.ends": "Strictement entre veut dire différent des deux bouts. Choisis un nombre à l'intérieur.",
+    "between-any-two.out": "Ce nombre est en dehors des deux bouts. Regarde de quel côté il tombe.",
+    "between-any-two.order": "Le plus petit d'abord : les nombres doivent grandir de gauche à droite.",
+    "midpoint-hunt.half": "Ne t'arrête pas à la somme : divise-la par 2 pour trouver le milieu.",
+    "midpoint-hunt.add": "Le milieu additionne d'abord les deux nombres (pas leur différence), puis prend la moitié.",
+    "midpoint-hunt.place": "Vérifie la taille de la réponse : elle doit être entre les deux nombres.",
+    "distance-across-zero.op": "De part et d'autre de zéro, additionne les deux parties. Du même côté, soustrais la petite de la grande.",
+    "distance-across-zero.sign": "Une distance n'est jamais négative : elle compte les pas, pas le sens.",
+    "distance-across-zero.order": "Première case : le trajet du premier nombre à zéro. Seconde case : de zéro au second nombre.",
+    "elevator-gap.cross": "En passant par le rez-de-chaussée, additionne les étages dessous et dessus. Du même côté, soustrais. Descendre fait la même distance que monter.",
+    "prove-it-with-dots.half": "Un nombre impair, ce sont des paires de points plus un point seul : 5 points font 2 paires et 1 point seul.",
+    "prove-it-with-dots.left": "Les deux points seuls forment une paire de plus : compte-la aussi.",
+    "prove-it-with-dots.count": "Additionne les paires des deux nombres, puis la paire formée par les deux points seuls.",
+    "picture-proof-match.look": "Compte les points de chaque rangée et de chaque colonne : l'image doit montrer les mêmes nombres que l'affirmation.",
+    "letters-prove-it.write": "Écrire avec des lettres",
+    "letters-prove-it.add": "Additionner",
+    "letters-prove-it.square": "Mettre au carré",
+    "letters-prove-it.factor": "Factoriser",
+    "letters-prove-it.conclude": "Conclure",
+    "letters-prove-it.follow": "Chaque ligne doit découler de la précédente. Une carte est une étape fausse : ne l'utilise pas.",
+    "letters-prove-it.way": "Une preuve va du début à la conclusion, jamais à l'envers.",
+    "consecutive-sum-lab.constant": "Additionne les petits ajouts : 0 + 1 + 2 + … Le total est la constante à la fin.",
+    "consecutive-sum-lab.middle": "La somme est le nombre de termes fois le nombre du milieu.",
+    "consecutive-sum-lab.factor": "Factorise par le nombre de termes : k n + c = k × (n + c ÷ k).",
+    "counterexample-court.stand": "À la barre",
+    "counterexample-court.fits": "Cet exemple respecte l'affirmation, il ne peut donc pas la contredire. Un contre-exemple doit la rendre fausse.",
+    "true-or-find-a-counter.none": "Pas de contre-exemple",
+    "true-or-find-a-counter.who": "Contre-exemple",
+    "true-or-find-a-counter.true": "Aucun nombre ne contredit cette affirmation : elle est toujours vraie.",
+    "true-or-find-a-counter.false": "Un nombre contredit cette affirmation. Essaie zéro, un décimal et un négatif pour le trouver.",
+    "true-or-find-a-counter.fits": "Ce nombre respecte l'affirmation. Un contre-exemple doit la contredire.",
+    "pattern-claim-lab.no": "Faux",
+    "pattern-claim-lab.unsure": "Pas encore prouvé",
+    "pattern-claim-lab.yes": "Vrai",
+    "pattern-claim-lab.examples": "Des exemples qui marchent ne prouvent pas une affirmation pour tous les nombres. Seule une preuve peut dire vrai.",
+    "pattern-claim-lab.nobreak": "Aucun cas testé ne contredit l'affirmation : tu ne peux pas dire qu'elle est fausse. Teste d'autres cas ou cherche une preuve.",
+    "pattern-claim-lab.broke": "Un des cas contredit l'affirmation : c'est un contre-exemple, elle est donc fausse.",
+    "pattern-claim-lab.calc": "Recalcule la valeur pour chaque n : remplace n dans l'expression et calcule.",
+    "enough-evidence-sort.yes": "Prouve que c'est vrai",
+    "enough-evidence-sort.no": "Prouve que c'est faux",
+    "enough-evidence-sort.unsure": "Pas assez",
+    "enough-evidence-sort.t": "Une preuve avec une lettre ou une image couvre tous les cas : elle prouve l'affirmation.",
+    "enough-evidence-sort.f": "Un seul contre-exemple suffit à montrer qu'une affirmation est fausse.",
+    "enough-evidence-sort.u": "Des exemples qui marchent ne couvrent jamais tous les cas : ce n'est pas encore une preuve.",
+    "enough-evidence-sort.s1": "Ça a marché pour 3 cas.",
+    "enough-evidence-sort.s2": "Ça a marché pour les 20 premiers nombres.",
+    "enough-evidence-sort.s3": "Un ami dit que c'est évidemment vrai.",
+    "enough-evidence-sort.s4": "Ça a marché pour tous les cas essayés jusqu'à 100.",
+    "enough-evidence-sort.s5": "Tu as trouvé un cas où ça ne marche pas.",
+    "enough-evidence-sort.s6": "Un élève a essayé n = 0,5 et l'affirmation est tombée.",
+    "enough-evidence-sort.s7": "Tu l'as écrit avec une lettre n, pour n'importe quel nombre, et ça marche.",
+    "enough-evidence-sort.s8": "Une image de points le montre pour toutes les tailles de n.",
+    "enough-evidence-sort.s9": "Ça a marché 99 fois et raté une fois.",
+    "enough-evidence-sort.s10": "Tu n'as essayé que des nombres pairs et ça a marché.",
+    "enough-evidence-sort.s11": "Ça ressemble à la suite du tableau.",
+    "enough-evidence-sort.s12": "Ça marche pour 1 000 cas mais rate pour un seul.",
+    "mistake-museum.flag": "Première étape fausse",
+    "mistake-museum.ok": "Étape correcte",
+    "mistake-museum.sign": "Erreur de signe",
+    "mistake-museum.place": "Erreur de valeur de position",
+    "mistake-museum.carry": "Erreur de retenue",
+    "mistake-museum.unit": "Erreur d'unité",
+    "mistake-museum.tag": "Trouve la première étape fausse, puis nomme le genre d'erreur : un signe, une valeur de position, une retenue ou une unité.",
+    "error-type-sort.sign": "Erreur de signe",
+    "error-type-sort.place": "Erreur de valeur de position",
+    "error-type-sort.carry": "Erreur de retenue",
+    "error-type-sort.unit": "Erreur d'unité",
+    "error-type-sort.hint": "Demande-toi ce qui a mal tourné : un signe plus ou moins, un chiffre au mauvais rang, une retenue oubliée ou une unité qui n'a pas été convertie.",
+    "fix-the-student.value": "Refais la ligne pas à pas. Vérifie chaque opération et chaque signe avant d'écrire la nouvelle réponse.",
+    "fix-the-student.reason": "La nouvelle réponse est juste, mais la raison ne l'explique pas. Choisis la règle qui donne vraiment la correction.",
+    "fix-the-student.why1": "Un négatif fois un négatif est positif.",
+    "fix-the-student.why2": "Le 2 multiplie chaque terme de la parenthèse.",
+    "fix-the-student.why3": "20 minutes, c'est 20 sur 60, un tiers d'heure, pas 0,2 h.",
+    "fix-the-student.why4": "Convertis d'abord les centimètres en mètres : 50 cm = 0,5 m.",
+    "fix-the-student.why5": "Il faut un dénominateur commun avant d'additionner les numérateurs.",
+    "fix-the-student.why6": "7 + 8 = 15 : écris 5 et retiens la dizaine pour la colonne des dizaines.",
+    "fix-the-student.why7": "Multiplier par 10 déplace chaque chiffre d'un rang vers la gauche : 0,3 devient 3.",
+    "fix-the-student.why8": "Retirer un négatif revient à ajouter : 5 − (−2) égale 5 + 2.",
+    "fix-the-student.why9": "Mettre au carré, c'est multiplier le nombre par lui-même : (−3) × (−3) = 9.",
+    "fix-the-student.why10": "La multiplication passe avant la soustraction.",
+    "fix-the-student.why11": "Aligne les rangs : 0,50 + 0,25 = 0,75.",
+    "fix-the-student.why12": "Divise d'abord par le dénominateur (4), puis multiplie par le numérateur (3).",
+    "teach-it-back.hint": "Associe chaque ligne de calcul à la phrase qui dit ce qu'elle fait. Une carte sans phrase est une étape fausse.",
+    "teach-it-back.t1": "Mets les unités pareilles.",
+    "teach-it-back.t2": "Additionne les nombres.",
+    "teach-it-back.t3": "Écris l'unité avec la réponse.",
+    "teach-it-back.t4": "Commence par la parenthèse.",
+    "teach-it-back.t5": "Multiplie chaque terme à l'intérieur par 2.",
+    "teach-it-back.t6": "Range le résultat.",
+    "teach-it-back.t7": "Trouve un dénominateur commun.",
+    "teach-it-back.t8": "Récris chaque fraction.",
+    "teach-it-back.t9": "Additionne les numérateurs.",
+    "teach-it-back.t10": "Repère le double négatif.",
+    "teach-it-back.t11": "Retirer un négatif revient à ajouter.",
+    "teach-it-back.t12": "Additionne.",
+    "teach-it-back.t13": "Additionne les unités.",
+    "teach-it-back.t14": "Additionne les dizaines et la dizaine retenue.",
+    "teach-it-back.t15": "Assemble les chiffres.",
+    "teach-it-back.t16": "Transforme le pourcentage en fraction.",
+    "teach-it-back.t17": "Prends un quart.",
+    "teach-it-back.t18": "Lis la réponse.",
+    "teach-it-back.t19": "Multiplie d'abord.",
+    "teach-it-back.t20": "Puis soustrais.",
+    "teach-it-back.t21": "Écris la réponse.",
+    "teach-it-back.t22": "Additionne toutes les valeurs.",
+    "teach-it-back.t23": "Divise par le nombre de valeurs.",
+    "teach-it-back.t24": "C'est la moyenne.",
+    "missing-outcome-hunt.order": "Suis l'ordre de la liste : le premier événement d'abord, puis le deuxième.",
+    "missing-outcome-hunt.repeat": "Chaque issue apparaît une seule fois. Celle-ci est déjà dans la liste : c'est donc une autre qui manque.",
+    "two-dice-grid.missing": "Compte encore : une case qui convient n'est pas coloriée.",
+    "two-dice-grid.extra": "Une case coloriée ne convient pas. Vérifie sa ligne (premier dé) et sa colonne (deuxième dé).",
+    "two-dice-grid.shift": "Vérifie les nombres : les lignes sont le premier dé et les colonnes le deuxième dé, tous deux à partir de 1.",
+    "two-dice-grid.half": "Regarde tout le tableau : toutes les cases qui conviennent comptent, pas seulement certaines.",
+    "sum-frequency-chart.wrong": "Compte les paires de dés qui font chaque somme : plus de paires, plus probable.",
+    "sum-frequency-chart.reversed": "Vérifie le sens : l'ordre suit le nombre de paires, du plus petit au plus grand ou l'inverse.",
+    "tree-diagram-maze.multiply": "Suis le chemin et multiplie les chances de ses branches.",
+    "tree-diagram-maze.add": "Le long d'un chemin, on multiplie les chances. On additionne seulement des chemins différents.",
+    "tree-diagram-maze.both": "Les deux branches du chemin comptent : le chemin a deux étapes.",
+    "tree-diagram-maze.paths": "Deux chemins différents gagnent : trouve la chance de chaque chemin, puis additionne-les.",
+    "grow-the-tree.hint": "La chance d'une feuille est la chance de sa première branche fois la chance de sa deuxième branche.",
+    "probability-card-match.hint": "Chance = billes qui conviennent ÷ toutes les billes du sac. Écris-la en fraction simplifiée.",
+    "all-outcomes-add-up.hint": "Toutes les chances ensemble font 1. Celle qui manque est 1 moins les autres.",
+    "all-outcomes-add-up.total": "C'est ce que font les autres chances ensemble. La chance qui manque complète jusqu'à 1.",
+    "all-outcomes-add-up.split": "Deux issues sont aussi probables l'une que l'autre : partage ce qui reste entre elles.",
+    "roll-it-many-times.wrong": "Transforme chaque résultat en fraction de ses essais et regarde sa distance à la théorie.",
+    "roll-it-many-times.reversed": "Vérifie le sens demandé : le plus loin de la théorie d'abord, ou le plus proche d'abord.",
+    "lucky-streak-detective.c-6-10": "6 fois face sur 10 lancers",
+    "lucky-streak-detective.c-4-10": "4 fois face sur 10 lancers",
+    "lucky-streak-detective.c-7-10": "7 fois face sur 10 lancers",
+    "lucky-streak-detective.c-52-100": "52 fois face sur 100 lancers",
+    "lucky-streak-detective.c-47-100": "47 fois face sur 100 lancers",
+    "lucky-streak-detective.c-58-100": "58 fois face sur 100 lancers",
+    "lucky-streak-detective.c-495-1000": "495 fois face sur 1000 lancers",
+    "lucky-streak-detective.c-520-1000": "520 fois face sur 1000 lancers",
+    "lucky-streak-detective.c-470-1000": "470 fois face sur 1000 lancers",
+    "lucky-streak-detective.c-10-10": "10 fois face sur 10 lancers",
+    "lucky-streak-detective.c-0-10": "0 fois face sur 10 lancers",
+    "lucky-streak-detective.c-80-100": "80 fois face sur 100 lancers",
+    "lucky-streak-detective.c-20-100": "20 fois face sur 100 lancers",
+    "lucky-streak-detective.c-70-100": "70 fois face sur 100 lancers",
+    "lucky-streak-detective.c-650-1000": "650 fois face sur 1000 lancers",
+    "lucky-streak-detective.c-15-100": "15 fois face sur 100 lancers",
+    "lucky-streak-detective.c-590-1000": "590 fois face sur 1000 lancers",
+    "lucky-streak-detective.c-30-100": "30 fois face sur 100 lancers",
+    "lucky-streak-detective.luck": "Simple hasard",
+    "lucky-streak-detective.fishy": "Suspect",
+    "lucky-streak-detective.luckHint": "C'est assez proche de ce qu'on attend : le hasard seul peut le faire, surtout avec peu d'essais.",
+    "lucky-streak-detective.fishyHint": "Très très loin de ce qu'on attend pour autant d'essais : il y a sans doute un problème avec le jeu.",
+    "fair-game-designer.total": "Tous les secteurs ensemble doivent toujours faire le total de la roulette.",
+    "fair-game-designer.equal": "Un jeu équitable donne aux deux joueurs le même nombre de secteurs gagnants.",
+    "rigged-or-fair.g1": "Deux pièces. A gagne si elles sont pareilles, B gagne si elles sont différentes.",
+    "rigged-or-fair.g2": "Un dé. A gagne sur un nombre pair, B gagne sur 1, 3 ou 5.",
+    "rigged-or-fair.g3": "Un dé. A gagne sur un 6, B gagne sur 1 ou 2.",
+    "rigged-or-fair.g4": "Deux pièces. A gagne sur deux faces, B gagne s'il y a au moins un pile.",
+    "rigged-or-fair.g5": "Un dé. A gagne sur 1 ou 2, B gagne sur 5 ou 6.",
+    "rigged-or-fair.g6": "Une roue de 8 secteurs égaux. A gagne sur le rouge (3 secteurs), B gagne sur le bleu (4 secteurs).",
+    "rigged-or-fair.g7": "Deux dés. A gagne sur une somme de 7, B gagne sur une somme de 2 ou 12.",
+    "rigged-or-fair.g8": "Deux dés. A gagne sur un double, B gagne sur une somme de 7.",
+    "rigged-or-fair.g9": "Deux dés. A gagne si la somme est inférieure à 7, B gagne si elle est supérieure à 7.",
+    "rigged-or-fair.g10": "Deux dés. A gagne sur une somme de 6, B gagne sur une somme de 8.",
+    "rigged-or-fair.g11": "Deux dés. A gagne s'il y a au moins un 6, B gagne s'il n'y a aucun 6.",
+    "rigged-or-fair.g12": "Deux dés. A gagne si la somme est paire, B gagne si elle est impaire.",
+    "rigged-or-fair.g13": "Deux dés. A gagne si le produit est impair, B gagne s'il est pair.",
+    "rigged-or-fair.g14": "Trois pièces. A gagne si les trois sont pareilles, B gagne sinon.",
+    "rigged-or-fair.g15": "Deux dés. A gagne si la somme est inférieure à 6, B gagne si elle est supérieure à 8.",
+    "rigged-or-fair.g16": "Un dé. A gagne sur un nombre premier (2, 3 ou 5), B gagne sur 1, 4 ou 6.",
+    "rigged-or-fair.fair": "Équitable",
+    "rigged-or-fair.rigged": "Truqué",
+    "rigged-or-fair.fairHint": "Compte les façons de gagner pour 🅰️ et pour 🅱️ : ici c'est pareil, le jeu est donc équitable.",
+    "rigged-or-fair.riggedHint": "Compte les façons de gagner pour 🅰️ et pour 🅱️ : ce n'est pas pareil, le jeu n'est donc pas équitable.",
+    "height-vs-armspan.swap": "La taille va sur l'axe horizontal (x) et l'envergure sur l'axe vertical (y) : le premier nombre d'un point est celui de l'horizontale.",
+    "height-vs-armspan.scale": "Compte les cases à partir de l'étoile : chaque case vaut le même nombre de centimètres.",
+    "height-vs-armspan.missing": "Place un point pour chaque enfant du tableau, ni plus, ni moins.",
+    "scatter-builder.v-hours": "heures d'étude",
+    "scatter-builder.v-score": "note au contrôle",
+    "scatter-builder.v-temp": "température",
+    "scatter-builder.v-icecream": "glaces vendues",
+    "scatter-builder.v-age": "âge",
+    "scatter-builder.v-height": "taille",
+    "scatter-builder.v-rain": "pluie tombée",
+    "scatter-builder.v-umbrellas": "parapluies vendus",
+    "scatter-builder.v-sun": "heures de soleil",
+    "scatter-builder.v-plant": "hauteur de la plante",
+    "scatter-builder.v-shoe": "pointure",
+    "scatter-builder.v-foot": "longueur du pied",
+    "scatter-builder.v-reading": "minutes de lecture",
+    "scatter-builder.v-pages": "pages lues",
+    "scatter-builder.v-players": "joueurs",
+    "scatter-builder.v-pizzas": "pizzas commandées",
+    "scatter-builder.across": "Horizontal (x)",
+    "scatter-builder.up": "Vertical (y)",
+    "scatter-builder.x": "x",
+    "scatter-builder.y": "y",
+    "scatter-builder.axes": "Ce qui vient en premier, ou qui peut faire varier l'autre, va sur l'axe horizontal (x). Le résultat va sur l'axe vertical (y).",
+    "scatter-builder.order": "Un point s'écrit (x, y) : la valeur de l'horizontale vient en premier.",
+    "correlation-sort.p-p1": "x: 1 2 3 4 5 · y: 2 3 5 6 8",
+    "correlation-sort.p-p2": "x: 1 2 3 4 5 · y: 1 3 4 6 7",
+    "correlation-sort.p-p3": "x: 1 2 3 4 5 · y: 3 4 4 6 7",
+    "correlation-sort.p-p4": "x: 1 2 3 4 5 · y: 2 2 4 5 7",
+    "correlation-sort.p-p5": "x: 1 2 3 4 5 6 · y: 1 2 4 5 6 8",
+    "correlation-sort.p-p6": "x: 1 2 3 4 5 · y: 2 4 5 5 7",
+    "correlation-sort.p-n1": "x: 1 2 3 4 5 · y: 8 6 5 3 2",
+    "correlation-sort.p-n2": "x: 1 2 3 4 5 · y: 7 6 4 3 1",
+    "correlation-sort.p-n3": "x: 1 2 3 4 5 · y: 7 6 6 4 3",
+    "correlation-sort.p-n4": "x: 1 2 3 4 5 · y: 8 7 5 4 2",
+    "correlation-sort.p-n5": "x: 1 2 3 4 5 6 · y: 8 6 5 3 2 1",
+    "correlation-sort.p-n6": "x: 1 2 3 4 5 · y: 7 7 5 4 2",
+    "correlation-sort.p-z1": "x: 1 2 3 4 5 · y: 4 7 3 6 4",
+    "correlation-sort.p-z2": "x: 1 2 3 4 5 · y: 5 2 6 3 5",
+    "correlation-sort.p-z3": "x: 1 2 3 4 5 · y: 3 6 4 7 3",
+    "correlation-sort.p-z4": "x: 1 2 3 4 5 · y: 6 3 5 4 6",
+    "correlation-sort.p-z5": "x: 1 2 3 4 5 · y: 4 4 6 3 5",
+    "correlation-sort.p-z6": "x: 1 2 3 4 5 · y: 5 3 6 4 4",
+    "correlation-sort.p-o1": "x: 1 2 3 4 5 · y: 2 3 8 4 5",
+    "correlation-sort.p-o2": "x: 1 2 3 4 5 · y: 4 5 1 6 7",
+    "correlation-sort.p-o3": "x: 1 2 3 4 5 · y: 3 3 4 8 4",
+    "correlation-sort.p-o4": "x: 1 2 3 4 5 · y: 5 6 2 7 8",
+    "correlation-sort.positive": "Positive",
+    "correlation-sort.negative": "Négative",
+    "correlation-sort.none": "Aucune corrélation",
+    "correlation-sort.outlier": "A une valeur aberrante",
+    "correlation-sort.positiveHint": "Les points montent de gauche à droite : quand x augmente, y augmente aussi. C'est une corrélation positive.",
+    "correlation-sort.negativeHint": "Les points descendent de gauche à droite : quand x augmente, y diminue. C'est une corrélation négative.",
+    "correlation-sort.noneHint": "Les points montent et descendent sans direction : il n'y a pas de corrélation.",
+    "correlation-sort.outlierHint": "Un point est loin de tous les autres : c'est une valeur aberrante.",
+    "story-to-scatter.s-sp1": "Heures d'entraînement au football et buts marqués",
+    "story-to-scatter.s-sp2": "Pointure et longueur du pied",
+    "story-to-scatter.s-sp3": "Pages lues et temps passé à lire",
+    "story-to-scatter.s-sp4": "Jours de chaleur et boissons fraîches vendues",
+    "story-to-scatter.s-sp5": "Âge d'une plante et sa hauteur",
+    "story-to-scatter.s-sp6": "Distance parcourue et carburant utilisé",
+    "story-to-scatter.s-sn1": "Jours de pluie et heures de soleil",
+    "story-to-scatter.s-sn2": "Durée d'allumage d'une bougie et sa longueur",
+    "story-to-scatter.s-sn3": "Pente d'une côte et vitesse à vélo",
+    "story-to-scatter.s-sn4": "Âge d'une voiture et son prix",
+    "story-to-scatter.s-sn5": "Heures de jeu et batterie restante",
+    "story-to-scatter.s-sn6": "Temps au soleil et glace restante",
+    "story-to-scatter.s-sz1": "Mois de naissance et note à un contrôle",
+    "story-to-scatter.s-sz2": "Pointure et nombre de frères et sœurs",
+    "story-to-scatter.s-sz3": "Longueur des cheveux et note de maths",
+    "story-to-scatter.s-sz4": "Nombre porte-bonheur et taille",
+    "story-to-scatter.s-sz5": "Couleur préférée et vitesse de course",
+    "story-to-scatter.s-sz6": "Couleur des chaussettes et note d'orthographe",
+    "story-to-scatter.positive": "Positive",
+    "story-to-scatter.negative": "Négative",
+    "story-to-scatter.none": "Aucune",
+    "story-to-scatter.hint": "Demande-toi : quand la première grandeur augmente, la seconde augmente-t-elle, diminue-t-elle, ou rien de particulier ?",
+    "best-fit-slider.balance": "Une droite d'ajustement a à peu près autant de points au-dessus qu'en dessous.",
+    "best-fit-slider.shift": "Cette droite est trop haute ou trop basse : les points doivent se trouver des deux côtés.",
+    "best-fit-slider.direction": "Suis la direction des points : s'ils montent, la droite monte ; s'ils descendent, la droite descend.",
+    "best-fit-slider.join": "Une droite d'ajustement lisse les points. Elle ne les relie pas un par un.",
+    "estimate-from-the-line.column": "Va le long du bas jusqu'à la valeur de x, puis monte jusqu'à rencontrer la droite.",
+    "estimate-from-the-line.row": "Lis la hauteur de la droite à la valeur de x. N'utilise pas le nombre x comme hauteur.",
+    "estimate-from-the-line.step": "Suis la droite colonne après colonne : elle change de la même quantité à chaque pas.",
+    "correlation-or-cause.c-ll1": "Les ventes de glaces et les coups de soleil augmentent tous deux en été.",
+    "correlation-or-cause.c-ll2": "Les villes avec plus d'églises ont plus de délits.",
+    "correlation-or-cause.c-ll3": "Les enfants qui ont de plus grandes chaussures lisent mieux.",
+    "correlation-or-cause.c-ll4": "Les villes avec plus de cigognes ont plus de bébés.",
+    "correlation-or-cause.c-ll5": "Les gens qui portent un parapluie sont plus souvent mouillés.",
+    "correlation-or-cause.c-ll6": "Les villes avec plus de pizzerias ont plus d'embouteillages.",
+    "correlation-or-cause.c-cc1": "Appuyer sur l'interrupteur allume la lumière.",
+    "correlation-or-cause.c-cc2": "Dans un test équitable, les plantes arrosées poussent plus haut que celles qui ne le sont pas.",
+    "correlation-or-cause.c-cc3": "Pousser une balançoire plus fort la fait monter plus haut.",
+    "correlation-or-cause.c-cc4": "Chauffer une casserole d'eau réchauffe l'eau.",
+    "correlation-or-cause.c-cc5": "Un aimant au contact de clous en fer les fait coller.",
+    "correlation-or-cause.c-cc6": "Lâcher un ballon gonflé à l'hélium le fait monter.",
+    "correlation-or-cause.link": "Seulement un lien",
+    "correlation-or-cause.cause": "L'un cause l'autre",
+    "correlation-or-cause.linkHint": "Les deux choses vont ensemble, mais rien ne montre que l'une provoque l'autre : autre chose peut expliquer les deux.",
+    "correlation-or-cause.causeHint": "Ici, c'est l'action elle-même qui provoque le changement, et on voit comment : c'est une vraie cause.",
+    "hidden-third-thing.s-t1": "Les ventes de glaces et les accidents de baignade augmentent ensemble.",
+    "hidden-third-thing.s-t2": "La pointure et la note de lecture augmentent ensemble.",
+    "hidden-third-thing.s-t3": "Le nombre de camions de pompiers et les dégâts augmentent ensemble.",
+    "hidden-third-thing.s-t4": "Les parapluies vendus et les embouteillages augmentent ensemble.",
+    "hidden-third-thing.s-t5": "Les gants vendus et les chocolats chauds vendus augmentent ensemble.",
+    "hidden-third-thing.s-t6": "Les cartables vendus et les crayons vendus augmentent ensemble.",
+    "hidden-third-thing.s-t7": "Les lunettes de soleil vendues et la crème solaire vendue augmentent ensemble.",
+    "hidden-third-thing.s-t8": "Les appels d'ambulance et les visites à l'hôpital augmentent ensemble.",
+    "hidden-third-thing.t-t1": "Temps chaud",
+    "hidden-third-thing.t-t2": "Âge",
+    "hidden-third-thing.t-t3": "Taille de l'incendie",
+    "hidden-third-thing.t-t4": "Temps pluvieux",
+    "hidden-third-thing.t-t5": "Temps froid",
+    "hidden-third-thing.t-t6": "La rentrée scolaire",
+    "hidden-third-thing.t-t7": "Les vacances d'été",
+    "hidden-third-thing.t-t8": "Une épidémie de grippe",
+    "hidden-third-thing.decoy": "La couleur du magasin",
+    "hidden-third-thing.hint": "Cherche ce qui peut faire varier les deux choses en même temps, pour qu'elles augmentent ensemble sans que l'une cause l'autre.",
+    "which-team-is-better.mean": "Moyenne",
+    "which-team-is-better.range": "Étendue",
+    "which-team-is-better.steadier": "Gagnante",
+    "which-team-is-better.teamA": "Équipe A",
+    "which-team-is-better.teamB": "Équipe B",
+    "which-team-is-better.swap": "La moyenne est le total partagé également. L'étendue est le plus grand score moins le plus petit.",
+    "which-team-is-better.max": "L'étendue est le plus grand score moins le plus petit, pas seulement le plus grand.",
+    "which-team-is-better.steady": "Une équipe plus régulière a une étendue plus petite, même si sa moyenne est plus basse.",
+    "which-team-is-better.higher": "Une moyenne plus haute veut dire plus de buts en moyenne, régulière ou non. Compare les moyennes.",
+    "same-mean-different-spread.mean": "La moyenne est le total partagé également : vérifie que tes nombres ont le bon total.",
+    "same-mean-different-spread.range": "L'étendue est le plus grand nombre moins le plus petit : vérifie la distance entre tes deux extrémités.",
+    "weighted-grade-lab.weights": "Un coefficient dit combien de fois une note compte : multiplie chaque note par son coefficient, puis additionne.",
+    "weighted-grade-lab.divide": "Divise par le total des coefficients, pas par le nombre de notes.",
+    "weighted-grade-lab.simple": "Une moyenne simple traite toutes les notes pareil. Ici, la note qui pèse plus attire la moyenne vers elle.",
+    "fair-average-or-not.c-fs1": "Tailles de six amis",
+    "fair-average-or-not.c-fs2": "Pluie tombée chaque jour d'une semaine",
+    "fair-average-or-not.c-fs3": "Cinq quiz qui comptent tous pareil",
+    "fair-average-or-not.c-fs4": "Minutes de devoirs chaque soir",
+    "fair-average-or-not.c-fs5": "Scores de quatre manches qui valent pareil",
+    "fair-average-or-not.c-fs6": "Poids de pommes cueillies sur un arbre",
+    "fair-average-or-not.c-fw1": "Un examen final qui compte triple et un quiz qui compte une fois",
+    "fair-average-or-not.c-fw2": "La classe A a 10 enfants, la classe B en a 30 : la moyenne de l'école",
+    "fair-average-or-not.c-fw3": "Une boutique vend 100 stylos bon marché et 5 stylos en or : le prix moyen payé",
+    "fair-average-or-not.c-fw4": "Des épreuves qui valent 50, 30 et 20 pour cent de la note finale",
+    "fair-average-or-not.c-fw5": "Deux villes de tailles très différentes : le vote moyen",
+    "fair-average-or-not.c-fw6": "Un projet qui compte deux fois plus que chaque devoir",
+    "fair-average-or-not.simple": "Une moyenne simple convient",
+    "fair-average-or-not.weighted": "Il faut une moyenne pondérée",
+    "fair-average-or-not.simpleHint": "Ici, chaque valeur compte pareil : les additionner et partager également est équitable.",
+    "fair-average-or-not.weightedHint": "Certaines valeurs comptent plus, ou représentent plus de personnes : une moyenne simple tromperait, il faut les pondérer.",
+    "enlarge-from-centre.pos": "Chaque carré s'éloigne aussi de l'étoile : sa distance à l'étoile est multipliée par le facteur d'échelle, pas seulement sa taille.",
+    "enlarge-from-centre.size": "Chaque carré de la figure devient un bloc plus grand : sa largeur et sa hauteur sont multipliées par le facteur d'échelle.",
+    "enlarge-from-centre.factor": "C'est la même figure ou la mauvaise taille. Compte les carrés d'un bloc : son côté doit valoir le facteur d'échelle.",
+    "ray-and-measure.times": "Multiplie les DEUX distances à l'étoile (vers la droite et vers le haut) par le facteur d'échelle : l'image reste sur la demi-droite qui part de l'étoile et passe par le point.",
+    "ray-and-measure.add": "Un facteur d'échelle multiplie les distances, il ne les additionne pas.",
+    "ray-and-measure.same": "C'est le point lui-même. L'image doit être plus loin de l'étoile (ou plus proche), sur la même demi-droite.",
+    "shrink-ray.pos": "La figure se rapproche aussi de l'étoile : sa distance à l'étoile est divisée par le facteur d'échelle, pas seulement sa taille.",
+    "shrink-ray.size": "Chaque bloc devient plus petit : sa largeur et sa hauteur diminuent selon le facteur d'échelle.",
+    "shrink-ray.factor": "C'est de nouveau la figure de départ. Un facteur d'échelle inférieur à 1 rend la figure plus petite.",
+    "similar-or-not.up": "Agrandissement",
+    "similar-or-not.down": "Réduction",
+    "similar-or-not.not": "Pas la même forme",
+    "similar-or-not.same": "Divise chaque nouveau côté par l'ancien. Si les deux donnent le même nombre, c'est un agrandissement (plus grand que 1) ou une réduction (plus petit que 1).",
+    "similar-or-not.add": "Les deux côtés n'ont pas changé du même facteur : la figure est déformée. Ajouter la même quantité aux deux côtés ne garde pas la forme.",
+    "photocopier-puzzle.length": "Un photocopieur multiplie chaque longueur par le facteur d'échelle : multiplie, n'additionne pas.",
+    "photocopier-puzzle.area": "L'aire est la longueur fois la largeur. Les deux sont multipliées par le facteur d'échelle : l'aire est donc multipliée deux fois par ce facteur.",
+    "square-count-grow.k": "Compte les carrés de la grande copie : si les côtés sont 2 fois plus longs, il y a 2 × 2 = 4 fois plus de carrés, pas 2 fois.",
+    "square-count-grow.sq": "Quand les longueurs sont multipliées par k, le nombre de carrés est multiplié par k × k.",
+    "square-count-grow.root": "L'aire a été multipliée par k × k. Cherche le nombre qui, multiplié par lui-même, donne ce facteur : c'est k.",
+    "angle-chase.line": "Les angles sur une droite font 180°, donc retranche ce que tu connais de 180.",
+    "angle-chase.point": "Les angles autour d'un point font 360°, donc retranche les angles connus de 360.",
+    "angle-chase.half": "Les deux angles x sont égaux : partage ce qui reste entre eux (divise par 2).",
+    "line-and-point-fill.line": "Sur une droite : font 180°",
+    "line-and-point-fill.point": "Autour d'un point : font 360°",
+    "line-and-point-fill.neither": "Ni 180° ni 360°",
+    "line-and-point-fill.hint": "Additionne les angles de la carte : 180° c'est une droite, 360° c'est un tour complet autour d'un point.",
+    "cross-lines-explorer.opposite": "l'angle opposé",
+    "cross-lines-explorer.beside": "l'angle voisin (sur une droite)",
+    "cross-lines-explorer.hint": "Les angles opposés par le sommet sont égaux ; un angle voisin forme une droite avec lui, donc les deux font 180°.",
+    "opposite-or-not.opposite": "Angles opposés : égaux",
+    "opposite-or-not.beside": "Angles voisins : font 180°",
+    "opposite-or-not.neither": "Pas une paire d'un même croisement",
+    "opposite-or-not.hintLetters": "Les angles opposés se font face de part et d'autre du point de croisement ; ceux qui se touchent le long d'une droite sont voisins.",
+    "opposite-or-not.hintValues": "Deux angles égaux sont opposés ; deux angles qui font 180° sont voisins ; tout le reste n'est pas une paire.",
+    "parallel-lines-explorer.hint.corr": "Les angles correspondants (la forme en F) sont égaux.",
+    "parallel-lines-explorer.hint.altInt": "Les angles alternes-internes (la forme en Z) sont égaux.",
+    "parallel-lines-explorer.hint.coInt": "Les angles co-internes (la forme en C) font 180° ensemble.",
+    "parallel-lines-explorer.hint.vertical": "Les angles opposés par le sommet sont égaux.",
+    "parallel-lines-explorer.hint.line": "Les angles voisins sur une droite font 180° ensemble.",
+    "f-or-z-hunt.f": "Forme en F : correspondants (égaux)",
+    "f-or-z-hunt.z": "Forme en Z : alternes-internes (égaux)",
+    "f-or-z-hunt.c": "Forme en C : co-internes (font 180°)",
+    "f-or-z-hunt.hint": "Le même coin sur les deux droites est un F (égaux) ; deux coins entre les droites de côtés opposés forment un Z (égaux) ; du même côté, un C (font 180°).",
+    "angle-chain-puzzle.hint.corr": "Les angles correspondants (la forme en F) sont égaux.",
+    "angle-chain-puzzle.hint.altInt": "Les angles alternes-internes (la forme en Z) sont égaux.",
+    "angle-chain-puzzle.hint.coInt": "Les angles co-internes (la forme en C) font 180° ensemble.",
+    "angle-chain-puzzle.hint.vertical": "Les angles opposés par le sommet sont égaux.",
+    "angle-chain-puzzle.hint.line": "Les angles voisins sur une droite font 180° ensemble.",
+    "co-interior-check.slot": "partenaire co-interne : les deux font 180°",
+    "co-interior-check.hint": "Les angles co-internes entre des parallèles font 180° : retranche l'angle de 180.",
+    "co-interior-check.equal": "Les angles co-internes ne sont pas égaux (sauf deux angles droits) : ils font 180° ensemble.",
+    "reason-or-wrong.line.equal": "Les angles sur une droite sont égaux",
+    "reason-or-wrong.line.ninety": "Les angles sur une droite font 90°",
+    "reason-or-wrong.line.oneEighty": "Les angles sur une droite font 180°",
+    "reason-or-wrong.line.threeSixty": "Les angles sur une droite font 360°",
+    "reason-or-wrong.point.equal": "Les angles autour d'un point sont égaux",
+    "reason-or-wrong.point.ninety": "Les angles autour d'un point font 90°",
+    "reason-or-wrong.point.oneEighty": "Les angles autour d'un point font 180°",
+    "reason-or-wrong.point.threeSixty": "Les angles autour d'un point font 360°",
+    "reason-or-wrong.opposite.equal": "Les angles opposés par le sommet sont égaux",
+    "reason-or-wrong.opposite.ninety": "Les angles opposés par le sommet font 90°",
+    "reason-or-wrong.opposite.oneEighty": "Les angles opposés par le sommet font 180°",
+    "reason-or-wrong.opposite.threeSixty": "Les angles opposés par le sommet font 360°",
+    "reason-or-wrong.corr.equal": "Les angles correspondants sont égaux",
+    "reason-or-wrong.corr.ninety": "Les angles correspondants font 90°",
+    "reason-or-wrong.corr.oneEighty": "Les angles correspondants font 180°",
+    "reason-or-wrong.corr.threeSixty": "Les angles correspondants font 360°",
+    "reason-or-wrong.alt.equal": "Les angles alternes-internes sont égaux",
+    "reason-or-wrong.alt.ninety": "Les angles alternes-internes font 90°",
+    "reason-or-wrong.alt.oneEighty": "Les angles alternes-internes font 180°",
+    "reason-or-wrong.alt.threeSixty": "Les angles alternes-internes font 360°",
+    "reason-or-wrong.coInt.equal": "Les angles co-internes sont égaux",
+    "reason-or-wrong.coInt.ninety": "Les angles co-internes font 90°",
+    "reason-or-wrong.coInt.oneEighty": "Les angles co-internes font 180°",
+    "reason-or-wrong.coInt.threeSixty": "Les angles co-internes font 360°",
+    "reason-or-wrong.triangle.equal": "Les angles d'un triangle sont égaux",
+    "reason-or-wrong.triangle.ninety": "Les angles d'un triangle font 90°",
+    "reason-or-wrong.triangle.oneEighty": "Les angles d'un triangle font 180°",
+    "reason-or-wrong.triangle.threeSixty": "Les angles d'un triangle font 360°",
+    "reason-or-wrong.valid": "Raison valable",
+    "reason-or-wrong.total": "Mauvais total",
+    "reason-or-wrong.link": "Égaux ou somme ? Confondu",
+    "reason-or-wrong.invalid": "Raison fausse",
+    "reason-or-wrong.hint": "Vérifie la règle : droite 180°, autour d'un point 360°, triangle 180° ; angles opposés, correspondants et alternes-internes égaux ; co-internes 180°.",
+    "reason-or-wrong.hintTotal": "La règle est bonne mais le total est faux : une droite et un triangle font 180°, un tour complet 360°.",
+    "reason-or-wrong.hintLink": "Certaines paires d'angles sont égales et d'autres font 180° : opposés, correspondants et alternes sont égaux ; les co-internes s'additionnent.",
+    "reason-card-match.sit.line": "x est sur une droite, à côté d'un angle connu",
+    "reason-card-match.sit.point": "x est l'un des angles autour d'un point",
+    "reason-card-match.sit.opposite": "x est opposé à l'angle connu à un croisement",
+    "reason-card-match.sit.corr": "x est dans le même coin de l'autre parallèle (forme en F)",
+    "reason-card-match.sit.alt": "x est de l'autre côté de la sécante, entre les parallèles (forme en Z)",
+    "reason-card-match.sit.coInt": "x est entre les parallèles, du même côté (forme en C)",
+    "reason-card-match.sit.triangle": "x est le dernier angle d'un triangle",
+    "reason-card-match.rule.line": "Les angles sur une droite font 180°",
+    "reason-card-match.rule.point": "Les angles autour d'un point font 360°",
+    "reason-card-match.rule.opposite": "Les angles opposés par le sommet sont égaux",
+    "reason-card-match.rule.corr": "Les angles correspondants sont égaux",
+    "reason-card-match.rule.alt": "Les angles alternes-internes sont égaux",
+    "reason-card-match.rule.coInt": "Les angles co-internes font 180°",
+    "reason-card-match.rule.triangle": "Les angles d'un triangle font 180°",
+    "reason-card-match.hint": "Regarde où se trouve x : sur une droite, autour d'un point, à un croisement, entre des parallèles ou dans un triangle. Choisis ensuite la règle qui l'explique.",
+    "compass-studio.pb1": "Marque les deux extrémités du segment",
+    "compass-studio.pb1Hint": "Commence par marquer les deux extrémités du segment.",
+    "compass-studio.pb2": "Ouvre le compas plus que la moitié du segment",
+    "compass-studio.pb2Hint": "Avant tout arc, ouvre le compas plus que la moitié du segment.",
+    "compass-studio.pb3": "D'une extrémité, trace un arc au-dessus et au-dessous",
+    "compass-studio.pb3Hint": "Ensuite, d'une extrémité, trace un arc au-dessus et au-dessous du segment.",
+    "compass-studio.pb4": "Même ouverture : de l'autre extrémité, trace des arcs qui coupent les premiers",
+    "compass-studio.pb4Hint": "Puis, avec la même ouverture, trace des arcs de l'autre extrémité qui coupent les premiers.",
+    "compass-studio.pb5": "Relie les deux points de croisement avec la règle",
+    "compass-studio.pb5Hint": "Enfin, relie les deux points de croisement avec la règle.",
+    "compass-studio.ab1": "Trace l'angle et repère son sommet",
+    "compass-studio.ab1Hint": "Commence par tracer l'angle et repérer son sommet.",
+    "compass-studio.ab2": "Pointe du compas sur le sommet : trace un arc qui coupe les deux côtés",
+    "compass-studio.ab2Hint": "Ensuite, pose la pointe du compas sur le sommet et trace un arc qui coupe les deux côtés.",
+    "compass-studio.ab3": "Même ouverture depuis chaque point coupé : trace deux arcs dans l'angle qui se croisent",
+    "compass-studio.ab3Hint": "Puis, depuis chaque point coupé, garde la même ouverture et trace deux arcs dans l'angle qui se croisent.",
+    "compass-studio.ab4": "Relie le sommet au croisement avec la règle",
+    "compass-studio.ab4Hint": "Enfin, relie le sommet au croisement des arcs avec la règle.",
+    "compass-studio.spareWidth": "Change l'ouverture du compas entre les deux arcs",
+    "compass-studio.spareWidthHint": "L'ouverture du compas ne doit pas changer entre les deux arcs : laisse cette carte de côté.",
+    "compass-studio.spareJoin": "Relie les deux extrémités du segment",
+    "compass-studio.spareJoinHint": "Relier les extrémités ne fait que retracer le segment : laisse cette carte de côté.",
+    "compass-studio.spareArm": "Mesure un côté avec la règle",
+    "compass-studio.spareArmHint": "Une bissectrice n'a pas besoin de mesure : laisse cette carte de côté.",
+    "compass-studio.hint": "Une construction suit un ordre : d'abord les points, puis les arcs de compas, puis le trait à la règle.",
+    "treasure-by-bisector.midpoint": "Le milieu est un endroit possible, mais tous les points à égale distance des deux repères comptent : ils forment une droite entière.",
+    "treasure-by-bisector.through": "Cette droite relie les deux repères. Le trésor est à la même distance de chacun : cherche la droite qui coupe le trajet en deux à angle droit.",
+    "treasure-by-bisector.missing": "Il manque des cases sur la droite : toutes les cases à égale distance des deux repères en font partie.",
+    "treasure-by-bisector.extra": "Une case coloriée est plus proche d'un repère que de l'autre : compte les pas jusqu'à chaque repère.",
+    "treasure-by-bisector.parallel": "Cette droite est parallèle à la bonne mais pas au milieu : les cases ne sont pas à égale distance des deux repères.",
+    "arc-triangle-builder.order": "Trace d'abord la base, puis l'arc de l'extrémité gauche, puis celui de l'extrémité droite, et enfin marque leur croisement.",
+    "arc-triangle-builder.check": "Vérifie que les deux côtés font plus que la base avant de tracer les arcs, sinon ils ne se croisent pas.",
+    "stick-triangle-lab.pile": "Tas de baguettes",
+    "stick-triangle-lab.base": "Base",
+    "stick-triangle-lab.left": "Côté gauche",
+    "stick-triangle-lab.right": "Côté droit",
+    "stick-triangle-lab.sides": "Compte les baguettes de chaque côté séparément : lis bien quel côté est lequel.",
+    "stick-triangle-lab.equal": "Un triangle isocèle a deux côtés égaux : partage en deux parts égales ce qui reste après la base.",
+    "stick-triangle-lab.total": "Tous les côtés ensemble utilisent exactement les baguettes données : vérifie le total.",
+    "stick-triangle-lab.gap": "Les deux côtés les plus courts doivent faire plus que le plus long, sinon le triangle ne se ferme pas.",
+    "will-it-close.closes": "Se referme en triangle",
+    "will-it-close.doesNot": "Ne se referme pas",
+    "will-it-close.flat": "S'aplatit : une droite, pas de triangle",
+    "will-it-close.gap": "Trop court : les bouts ne se rejoignent pas",
+    "will-it-close.hintCloses": "Les deux baguettes les plus courtes font plus que la plus longue : les bouts se rejoignent et le triangle se ferme.",
+    "will-it-close.hintFlat": "Les deux baguettes les plus courtes font exactement la plus longue : elles s'aplatissent le long d'elle, pas de triangle.",
+    "will-it-close.hintGap": "Les deux baguettes les plus courtes font moins que la plus longue : elles ne peuvent pas se rejoindre.",
+    "longest-side-limit.hintMin": "Le troisième côté doit être plus long que l'écart entre les deux côtés (leur différence), sinon le triangle s'aplatit.",
+    "longest-side-limit.hintMax": "Le troisième côté doit être plus court que la somme des deux côtés ; en nombre entier, il s'arrête un cran sous la somme.",
+    "longest-side-limit.hintBoth": "Le troisième côté est entre la différence et la somme des deux autres, sans jamais être égal à l'une ou à l'autre.",
+    "same-triangle-sorter.same": "Même triangle (superposable)",
+    "same-triangle-sorter.different": "Un autre triangle",
+    "same-triangle-sorter.impossible": "Pas un triangle",
+    "same-triangle-sorter.hint": "Trois côtés égaux imposent le même triangle, quel que soit l'ordre de lecture. Des côtés différents, même avec le même total, donnent un autre triangle.",
+    "same-triangle-sorter.hintImpossible": "Vérifie que les deux côtés les plus courts font plus que le plus long. Sinon, les baguettes ne se ferment pas.",
+    "flexible-frame.triangle0": "Cadre triangulaire, sans barre",
+    "flexible-frame.square0": "Cadre carré, sans barre",
+    "flexible-frame.square1": "Cadre carré, 1 barre",
+    "flexible-frame.pentagon0": "Cadre pentagonal, sans barre",
+    "flexible-frame.pentagon1": "Cadre pentagonal, 1 barre",
+    "flexible-frame.pentagon2": "Cadre pentagonal, 2 barres",
+    "flexible-frame.hexagon0": "Cadre hexagonal, sans barre",
+    "flexible-frame.hexagon1": "Cadre hexagonal, 1 barre",
+    "flexible-frame.hexagon2": "Cadre hexagonal, 2 barres",
+    "flexible-frame.hexagon3": "Cadre hexagonal, 3 barres",
+    "flexible-frame.rigid": "Rigide : ne change pas de forme",
+    "flexible-frame.wobbly": "Souple : peut changer de forme",
+    "flexible-frame.little": "Bouge un peu : il manque une barre",
+    "flexible-frame.lot": "Bouge beaucoup : il manque deux barres ou plus",
+    "flexible-frame.hintRigid": "Un cadre est rigide quand les barres le découpent en triangles seulement : un triangle ne change pas de forme car ses trois côtés le fixent.",
+    "flexible-frame.hintWobbly": "S'il reste une partie à quatre côtés ou plus, on peut encore déformer le cadre.",
+    "flexible-frame.hintCount": "Compte les barres qui manquent : un cadre à n côtés en demande n − 3 pour n'avoir que des triangles.",
+    "wheel-roll-pi.divide": "Divise la distance parcourue par le diamètre : C ÷ d.",
+    "wheel-roll-pi.flip": "Tu as divisé dans le mauvais sens : la distance parcourue (C) est dessus, le diamètre (d) dessous.",
+    "wheel-roll-pi.rough": "3 n'est qu'une estimation. C ÷ d vaut un peu plus de 3 : environ 3,14, qu'on appelle π.",
+    "wheel-roll-pi.radius": "Le diamètre est le double du rayon : double d'abord r.",
+    "wheel-roll-pi.diameter": "Divise par le diamètre (tout le travers), pas par le rayon.",
+    "string-around-it.radius": "Rayon",
+    "string-around-it.diameter": "Diamètre",
+    "string-around-it.circumference": "Circonférence",
+    "string-around-it.binHint": "Rayon : du centre au bord. Diamètre : tout le travers, le double du rayon. Circonférence : tout le tour, environ 3,14 diamètres.",
+    "string-around-it.cardRadius": "Le rayon va du centre au bord : c'est la moitié du diamètre.",
+    "string-around-it.cardDiameter": "Le diamètre traverse le cercle en passant par le centre.",
+    "string-around-it.cardCircumference": "La circonférence est la distance tout autour : un peu plus de 3 diamètres.",
+    "string-around-it.divide": "La ficelle est la circonférence. Pour retrouver le diamètre, divise par 3,14.",
+    "string-around-it.half": "Le rayon est la moitié du diamètre : divise-le par 2.",
+    "fence-the-circle.once": "Circonférence = 3,14 × diamètre : le diamètre n'entre qu'une fois.",
+    "fence-the-circle.add": "Multiplie par 3,14, ne l'ajoute pas.",
+    "fence-the-circle.radius": "Tu as le rayon : double-le d'abord (2 × r = d), puis multiplie par 3,14.",
+    "fence-the-circle.twice": "Le rayon n'est utilisé qu'une fois : C = 2 × 3,14 × r. Deux fois r donne une aire.",
+    "fence-the-circle.cost": "Coût = longueur de bordure × prix du mètre.",
+    "circumference-estimate-check.order": "Estime d'abord avec 3, puis calcule la réponse exacte avec 3,14.",
+    "circumference-estimate-check.exact": "3,14 est un peu plus que 3, donc la réponse exacte est un peu plus grande que l'estimation.",
+    "circumference-estimate-check.add": "Multiplie par le diamètre, n'additionne pas.",
+    "circle-cut-and-unroll.sq": "r² veut dire r × r, pas r × 2.",
+    "circle-cut-and-unroll.pi": "Aire = 3,14 × r × r : n'oublie pas le 3,14.",
+    "circle-cut-and-unroll.diam": "Utilise le rayon, qui est la moitié du diamètre.",
+    "radius-or-diameter-hunt.right": "Juste",
+    "radius-or-diameter-hunt.usedD": "A pris le diamètre",
+    "radius-or-diameter-hunt.doubled": "A doublé au lieu du carré",
+    "radius-or-diameter-hunt.hint": "Aire = 3,14 × r × r. Regarde quel nombre chaque élève a utilisé, et combien de fois.",
+    "radius-or-diameter-hunt.cardRight": "Ce calcul est juste : le rayon utilisé deux fois, fois 3,14.",
+    "radius-or-diameter-hunt.cardDiameter": "Cet élève a pris le diamètre (le double du rayon) à la place de r.",
+    "radius-or-diameter-hunt.cardDoubled": "Cet élève a multiplié r par 2 au lieu de le multiplier par r.",
+    "pizza-or-two.bigger": "Compare les deux aires : le plus grand nombre est la plus grande part.",
+    "pizza-or-two.swapped": "Vérifie quelle aire va avec quelle pizza avant de comparer.",
+    "pizza-or-two.edge": "Aire = 3,14 × r × r. 2 × 3,14 × r, c'est la croûte, pas la pizza.",
+    "pizza-or-two.diameter": "Prends d'abord la moitié du diamètre pour avoir le rayon, puis calcule l'aire.",
+    "pizza-or-two.two": "Deux pizzas : calcule une aire, puis double-la.",
+    "which-circle-bigger.square": "L'aire grandit avec r × r : si le rayon est multiplié par k, l'aire est multipliée par k × k.",
+    "which-circle-bigger.plain": "L'aire n'est pas multipliée par le même nombre que le rayon : ce nombre intervient deux fois.",
+    "which-circle-bigger.twice": "Multiplie k par lui-même (k × k), ne le double pas.",
+    "prism-stack.layer": "Une couche contient longueur × largeur cubes ; la hauteur dit combien de couches.",
+    "prism-stack.add": "Multiplie la longueur par la largeur pour remplir une couche, ne les additionne pas.",
+    "prism-stack.total": "Volume = cubes d'une couche × nombre de couches. Des couches égales s'empilent en multipliant.",
+    "prism-stack.layers": "C'est la hauteur qui dit combien il y a de couches, pas la longueur.",
+    "layer-counter.divide": "Total ÷ cubes d'une couche = nombre de couches. Divise, ne soustrais pas.",
+    "layer-counter.check": "Vérifie en empilant : nombre de couches × cubes d'une couche doit donner le total.",
+    "layer-counter.layer": "Trouve d'abord les cubes d'une couche : longueur × largeur.",
+    "prism-or-not-sort.prism": "Prisme",
+    "prism-or-not-sort.notPrism": "Pas un prisme",
+    "prism-or-not-sort.rect": "Rectangle",
+    "prism-or-not-sort.tri": "Triangle",
+    "prism-or-not-sort.circ": "Cercle",
+    "prism-or-not-sort.hintPrism": "Un prisme a la même forme sur toute sa longueur. Les boules et les cônes changent de forme.",
+    "prism-or-not-sort.hintCross": "Coupe le solide en travers : la forme que tu vois est sa section. Les boules et les cônes ne sont pas des prismes.",
+    "prism-or-not-sort.box": "une boîte",
+    "prism-or-not-sort.brick": "une brique",
+    "prism-or-not-sort.book": "un livre",
+    "prism-or-not-sort.cube": "un cube",
+    "prism-or-not-sort.door": "une porte",
+    "prism-or-not-sort.tent": "une tente",
+    "prism-or-not-sort.wedge": "un morceau de fromage en coin",
+    "prism-or-not-sort.can": "une boîte de conserve",
+    "prism-or-not-sort.log": "une bûche",
+    "prism-or-not-sort.battery": "une pile",
+    "prism-or-not-sort.drum": "un tambour",
+    "prism-or-not-sort.barrel": "un baril",
+    "prism-or-not-sort.ball": "un ballon",
+    "prism-or-not-sort.cone": "un cornet de glace",
+    "prism-or-not-sort.globe": "un globe",
+    "prism-or-not-sort.balloon": "un ballon gonflable",
+    "prism-or-not-sort.pool": "une boule de billard",
+    "slice-the-prism.length": "Volume = aire du bout triangulaire × longueur du prisme.",
+    "slice-the-prism.multiply": "Fais glisser le triangle sur la longueur : multiplie l'aire par la longueur, n'additionne pas.",
+    "slice-the-prism.area": "L'aire est déjà celle du triangle. Multiplie-la une seule fois par la longueur, sans la moitié ni le double.",
+    "slice-the-prism.half": "Un triangle est la moitié d'un rectangle : aire = base × hauteur ÷ 2.",
+    "tent-volume.half": "Le bout de la tente est un triangle : base × hauteur ÷ 2, pas base × hauteur.",
+    "tent-volume.length": "Volume = aire du triangle × longueur de la tente. Multiplie, n'additionne pas.",
+    "tent-volume.share": "Partage l'air entre les campeurs : divise le volume par leur nombre.",
+    "can-or-box.volume": "Volume = aire de la base × hauteur. Pour une boîte de conserve, la base est un disque : 3,14 × r × r.",
+    "can-or-box.sign": "Le côté ouvert du signe est tourné vers le plus grand volume. Vérifie quel nombre est le plus grand.",
+    "can-or-box.swapped": "La boîte d'abord, la conserve ensuite : place chaque volume à côté de son dessin.",
+    "can-or-box.diameter": "Utilise le rayon, la moitié du diamètre, quand tu le multiplies par lui-même.",
+    "can-or-box.base": "La base d'une conserve a pour aire 3,14 × r × r : utilise r deux fois.",
+    "stack-of-coins.stack": "Chaque pièce ajoute la même aire : volume = aire d'une pièce × nombre de pièces.",
+    "stack-of-coins.square": "L'aire d'une pièce est 3,14 × r × r, avec r utilisé deux fois.",
+    "stack-of-coins.radius": "Utilise le rayon, qui est la moitié du diamètre.",
+    "sprinter-vs-cyclist.speed": "Vitesse = distance ÷ durée.",
+    "sprinter-vs-cyclist.sign": "Le côté ouvert du signe est tourné vers le plus rapide, qui a la plus grande vitesse.",
+    "sprinter-vs-cyclist.units": "Mets les deux vitesses dans la même unité (km/h) avant de comparer : 1 m/s fait 3,6 km/h.",
+    "dst-triangle-sort.binSpeed": "Vitesse = d ÷ t",
+    "dst-triangle-sort.binDistance": "Distance = v × t",
+    "dst-triangle-sort.binTime": "Durée = d ÷ v",
+    "dst-triangle-sort.hint": "Regarde les unités de la carte : des km et une durée donnent une vitesse ; des km/h et une durée donnent une distance ; des km et des km/h donnent une durée.",
+    "dst-triangle-sort.cardSpeed": "On connaît une distance et une durée : cherche la vitesse, d ÷ t.",
+    "dst-triangle-sort.cardDistance": "On connaît une vitesse et une durée : cherche la distance, v × t.",
+    "dst-triangle-sort.cardTime": "On connaît une distance et une vitesse : cherche la durée, d ÷ v.",
+    "speed-converter-race.kmh": "1 m/s fait 3,6 km/h, donc km/h ÷ 3,6 donne des m/s.",
+    "speed-converter-race.ms": "1 m/s fait 3,6 km/h, donc m/s × 3,6 donne des km/h.",
+    "speed-converter-race.mph": "1 mille vaut environ 1,6 km, donc mph × 1,6 donne des km/h.",
+    "unit-chain-puzzle.cancel": "Écris chaque fraction d'unités pour que l'ancienne unité se simplifie : si elle est en haut, la fraction l'élimine.",
+    "unit-chain-puzzle.every": "Utilise toutes les fractions d'unités de la chaîne, l'une après l'autre.",
+    "unit-chain-puzzle.size": "Vérifie la taille de chaque fraction : 1 km = 1 000 m, 1 h = 60 min = 3 600 s, 1 kg = 1 000 g, 1 m = 100 cm.",
+    "word-to-expression-match.more5": "5 de plus qu'un nombre",
+    "word-to-expression-match.less4": "4 de moins qu'un nombre",
+    "word-to-expression-match.times3": "3 fois un nombre",
+    "word-to-expression-match.half": "un nombre partagé également en 2",
+    "word-to-expression-match.from10": "un nombre enlevé de 10",
+    "word-to-expression-match.dbl3": "le double d'un nombre, plus 3",
+    "word-to-expression-match.dblLess": "le double d'un nombre, moins 4",
+    "word-to-expression-match.fiveLess": "5 de moins que 3 fois un nombre",
+    "word-to-expression-match.addDbl": "ajoute 2 à un nombre, puis double le résultat",
+    "word-to-expression-match.quarter": "un nombre divisé par 4, plus 1",
+    "word-to-expression-match.sumTimes": "la somme d'un nombre et de 3, fois 4",
+    "word-to-expression-match.tenLess": "10 de moins que le double d'un nombre",
+    "word-to-expression-match.hint": "Les mots plus, moins, fois et partagé donnent l'opération. La lettre x remplace le nombre, et l'ordre des mots est l'ordre des étapes.",
+    "function-machine-build.order": "La machine fait ses étapes dans l'ordre, de gauche à droite. Regarde ce que devient x après chaque étape.",
+    "function-machine-build.number": "Chaque étape garde son nombre : l'expression te dit quel nombre va avec quelle opération.",
+    "function-machine-build.step": "Relis l'expression : quelle opération, avec quel nombre, vient en dernier ?",
+    "like-terms-sorter.yes.x": "Même famille que x",
+    "like-terms-sorter.yes.y": "Même famille que y",
+    "like-terms-sorter.yes.a": "Même famille que a",
+    "like-terms-sorter.yes.b": "Même famille que b",
+    "like-terms-sorter.yes.ab": "Même famille que ab",
+    "like-terms-sorter.yes.x2": "Même famille que x²",
+    "like-terms-sorter.no": "Une autre famille",
+    "like-terms-sorter.hint": "Des termes semblables ont exactement les mêmes lettres avec les mêmes puissances. Seul le nombre devant peut changer. x, x² et xy sont trois familles différentes.",
+    "algebra-tiles-lab.coefX": "nombre devant x",
+    "algebra-tiles-lab.coefY": "nombre devant y",
+    "algebra-tiles-lab.constant": "nombre tout seul",
+    "algebra-tiles-lab.count": "combien de termes",
+    "algebra-tiles-lab.sign": "Le signe fait partie du terme : dans x − 5, le nombre tout seul est −5. Une lettre seule, comme x, a 1 devant.",
+    "algebra-tiles-lab.which": "Le coefficient est le nombre devant la lettre. Le nombre tout seul est le terme constant.",
+    "algebra-tiles-lab.countHint": "Compte chaque terme, le nombre tout seul compris. Les termes sont séparés par + et −.",
+    "tile-collector.mix": "Les lettres restent séparées : les tuiles x et les tuiles y ne se joignent pas. Seules les tuiles de la même lettre vont ensemble.",
+    "tile-collector.sign": "Garde les signes. Une tuile moins et une tuile plus de la même lettre s'annulent.",
+    "tile-collector.add": "Additionne les nombres devant, ne les multiplie pas : 3x + 4x font 7x.",
+    "tile-collector.like": "Recompte les tuiles de chaque lettre, une lettre à la fois, avec leurs signes.",
+    "simplify-slip-hunt.right": "Juste",
+    "simplify-slip-hunt.slip": "Erreur",
+    "simplify-slip-hunt.hint": "Seuls les termes semblables se joignent : 3a + 2b reste 3a + 2b, et 2p + 3p font 5p, pas 5p². Additionne les nombres devant et garde la lettre telle quelle.",
+    "substitution-scavenger.times": "2l veut dire 2 × l : avec l = 5, c'est 2 × 5 = 10, pas 25.",
+    "substitution-scavenger.minus": "Suis les signes de la formule : un terme avec un moins se retranche, il ne s'ajoute pas.",
+    "substitution-scavenger.total": "Vérifie chaque produit, puis ajoute ou retranche les boîtes dans l'ordre pour obtenir le total.",
+    "value-or-not.hint": "Mets la valeur de x à la place de la lettre, élève au carré ou multiplie d'abord, puis ajoute ou retranche.",
+    "negative-sub-sprint.times": "Négatif fois positif donne négatif ; négatif fois négatif donne positif.",
+    "negative-sub-sprint.square": "x² veut dire x × x. Avec x = −4, c'est (−4) × (−4) = 16, un nombre positif.",
+    "negative-sub-sprint.total": "Ajoute ou retranche maintenant au produit, en surveillant les signes sur la droite numérique.",
+    "bracket-your-negative.right": "Juste",
+    "bracket-your-negative.slip": "Erreur",
+    "bracket-your-negative.hint": "Mets une valeur négative entre parenthèses : (−4)² = (−4) × (−4) = 16. Sans parenthèse, on n'élèverait au carré que le 4.",
+    "bracket-boxes.both": "Le nombre à l'extérieur multiplie chaque terme de la parenthèse, pas seulement le premier.",
+    "bracket-boxes.sign": "Multiplier par un nombre négatif change le signe de chaque terme de la parenthèse.",
+    "bracket-boxes.add": "Multiplie, n'additionne pas : 2 × 3 font 6, pas 2 + 3.",
+    "expand-slip-hunt.right": "Juste",
+    "expand-slip-hunt.slip": "Erreur",
+    "expand-slip-hunt.hint": "Le nombre à l'extérieur multiplie chaque terme de la parenthèse, et un nombre négatif change les deux signes.",
+    "function-machine-reverse.inverse": "Pour défaire une étape, utilise l'opération contraire : + et − se défont, × et ÷ se défont.",
+    "function-machine-reverse.order": "Défais d'abord la dernière étape, puis remonte vers le début de la machine.",
+    "function-machine-reverse.check": "Vérifie en faisant passer ta réponse dans la machine, dans le sens normal.",
+    "mystery-machine-guess.grow": "Regarde de combien la sortie augmente quand l'entrée augmente de 1 : c'est le nombre par lequel on multiplie.",
+    "mystery-machine-guess.sign": "Multiplie d'abord, puis compare avec la sortie : ajoute-t-on ou retranche-t-on quelque chose ?",
+    "mystery-machine-guess.check": "Teste ta règle sur chaque paire, pas seulement sur la première.",
+    "balance-scales-two-step.opposite": "Pour garder la balance en équilibre, défais le + ou le − avec son contraire sur les deux plateaux.",
+    "balance-scales-two-step.divide": "Défais ensuite la multiplication par une division sur les deux plateaux.",
+    "balance-scales-two-step.check": "Vérifie en remettant ton x dans l'équation.",
+    "check-your-x.yes": "Solution",
+    "check-your-x.no": "Pas une solution",
+    "check-your-x.hint": "Mets la valeur à la place de x et calcule le membre de gauche. C'est une solution seulement si les deux membres sont égaux. Un carré peut avoir deux solutions.",
+    "equation-from-story.words": "Lis l'histoire dans l'ordre : plus veut dire +, moins veut dire −, et le nombre s'écrit n.",
+    "equation-from-story.divide": "Défais d'abord le + ou le −, puis divise par le nombre devant n.",
+    "equation-from-story.undo": "Utilise l'opération contraire pour défaire : si l'histoire ajoute, tu retranches.",
+    "think-of-a-number.r1": "Je pense à un nombre, je le double et j'ajoute 6. J'obtiens 20.",
+    "think-of-a-number.r2": "Je pense à un nombre et j'enlève 9. J'obtiens 4.",
+    "think-of-a-number.r3": "Je pense à un nombre, je le triple et j'enlève 5. J'obtiens 16.",
+    "think-of-a-number.r4": "Je pense à un nombre et j'ajoute 8. J'obtiens 21.",
+    "think-of-a-number.r5": "Je pense à un nombre, je le multiplie par 4 et j'ajoute 3. J'obtiens 19.",
+    "think-of-a-number.r6": "Je pense à un nombre, je le multiplie par 5 et j'enlève 7. J'obtiens 28.",
+    "think-of-a-number.r7": "Je pense à un nombre, je le double et j'enlève 3. J'obtiens 11.",
+    "think-of-a-number.r8": "Je pense à un nombre, je le multiplie par 6 et j'ajoute 2. J'obtiens 26.",
+    "think-of-a-number.r9": "Je pense à un nombre, je le multiplie par 8 et j'ajoute 5. J'obtiens 61.",
+    "think-of-a-number.r10": "Je pense à un nombre, je le multiplie par 9 et j'enlève 4. J'obtiens 50.",
+    "think-of-a-number.hint": "Écris chaque étape de l'énigme dans l'ordre avec n pour le nombre : les étapes, puis = et le nombre obtenu.",
+    "nth-term-matchsticks.step": "Le nombre devant n est la croissance du motif à chaque figure. Vérifie aussi la figure 1.",
+    "nth-term-matchsticks.far": "Mets 50 à la place de n : multiplie d'abord, puis ajoute ou retranche le dernier nombre de la règle.",
+    "nth-term-matchsticks.count": "La figure 50 veut dire n = 50, pas 49 ni 51.",
+    "nth-term-matchsticks.sign": "Teste ta règle sur la figure 1 : donne-t-elle le premier nombre du motif ?",
+    "difference-detective.dLabel": "le pas d",
+    "difference-detective.zeroLabel": "le terme zéro",
+    "difference-detective.sign": "d est ce qu'on ajoute à chaque fois. Si les termes diminuent, d est négatif.",
+    "difference-detective.zero": "Le terme zéro est un pas avant le premier terme : retranche d du premier terme.",
+    "difference-detective.back": "Recule d'un pas, n'avance pas : premier terme moins d.",
+    "multiplier-machine.whole": "Garde le tout : +20 % c'est 100 % + 20 % = 120 % = 1,2, et −20 % c'est 100 % − 20 % = 80 % = 0,8.",
+    "multiplier-machine.way": "Une hausse agrandit le nombre (multiplicateur plus grand que 1), une baisse le rapetisse (multiplicateur plus petit que 1).",
+    "multiplier-machine.place": "Vérifie la virgule : 20 % c'est 0,20, donc +20 % c'est 1,20 et non 1,02.",
+    "percent-to-multiplier-match.hint": "Pars de 1 (le tout) : ajoute le pourcentage pour une hausse, enlève-le pour une baisse. +5 % donne 1,05, −5 % donne 0,95.",
+    "why-not-back-to-start.newBase": "Le second pourcentage se prend sur la NOUVELLE valeur, pas sur le départ : tu ne reviens pas au point de départ.",
+    "why-not-back-to-start.points": "Un pourcentage est une part du nombre, pas un nombre à soustraire : calcule d'abord le pourcentage de la nouvelle valeur.",
+    "why-not-back-to-start.first": "Même pour la première étape : 10 % du départ est une part de ce nombre, pas 10 ajoutés.",
+    "chain-the-change.add": "N'additionne pas les pourcentages. Chaque variation agit sur le résultat de la précédente : multiplie les deux multiplicateurs.",
+    "chain-the-change.times": "Multiplie les multiplicateurs, ne les additionne pas : +10 % puis +10 % donne 1,1 × 1,1 = 1,21.",
+    "chain-the-change.part": "Un multiplicateur vaut 1 plus ou moins le pourcentage : +20 % donne 1,2, −10 % donne 0,9.",
+    "undo-the-percent.divide": "Pour défaire une multiplication, divise : départ = nouvelle valeur ÷ multiplicateur.",
+    "undo-the-percent.way": "Utilise le multiplicateur de la variation elle-même (−20 % donne 0,8), pas son contraire.",
+    "undo-the-percent.base": "Le pourcentage a été pris sur le DÉPART : on ne peut pas le rajouter à la nouvelle valeur, divise par le multiplicateur.",
+    "sale-detective.hint": "Remonte le temps : divise le prix après par le multiplicateur (−25 % donne 0,75) pour trouver le prix avant.",
+    "percent-error-dartboard.truth": "Divise l'écart par la VRAIE valeur, pas par l'estimation : l'erreur se mesure par rapport à la vérité.",
+    "percent-error-dartboard.hundred": "Transforme la fraction en pourcentage : multiplie par 100. 0,25 vaut 25 %.",
+    "estimate-then-error.close": "estimation proche",
+    "estimate-then-error.far": "estimation éloignée",
+    "estimate-then-error.hint": "Trouve l'écart, divise-le par la VRAIE valeur (le second nombre), puis compare avec la limite en pourcentage.",
+    "ratio-simplifier.first": "Pour avoir 1 à gauche, divise les deux termes par le PREMIER nombre.",
+    "ratio-simplifier.divide": "Divise les deux termes par le même nombre : un rapport se change avec × ou ÷, jamais avec + ou −.",
+    "which-mix-is-stronger.hint": "Écris chaque mélange sous la forme 1 : n en divisant par le jus. Plus n est petit, moins il y a d'eau, plus le mélange est fort.",
+    "which-mix-is-stronger.way": "Vérifie le sens de la bande : le plus faible d'abord ou le plus fort d'abord.",
+    "three-part-share.terms": "Les termes du rapport comptent des parts, pas des quantités : multiplie chaque terme par la taille d'une part.",
+    "three-part-share.order": "Garde l'ordre du rapport : le premier terme reçoit la première part, le dernier terme la dernière.",
+    "three-part-share.parts": "Additionne les trois termes pour compter les parts égales, puis divise le total par ce nombre.",
+    "ratio-recipe-split.hint": "Additionne les trois termes pour compter les parts égales, divise le poids par ce nombre, puis multiplie par chaque terme.",
+    "find-the-k.diff": "k n'est pas une différence. Dans y = kx, k multiplie x : divise y par x.",
+    "find-the-k.inverse": "k = y ÷ x, avec y en haut. Diviser dans l'autre sens donne une mauvaise constante.",
+    "find-the-k.divide": "k = y ÷ x. Ensuite chaque nouveau y vaut k fois son x.",
+    "proportion-table-fill.add": "Dans un tableau de proportionnalité, y vaut k fois x, pas x plus un nombre : l'écart entre y et x grandit.",
+    "proportion-table-fill.divide": "Trouve k = y ÷ x avec la première colonne, puis multiplie chaque x par k.",
+    "direct-or-inverse.direct": "directe : y ÷ x reste le même",
+    "direct-or-inverse.inverse": "inverse : x × y reste le même",
+    "direct-or-inverse.hint": "Teste deux couples : divise y par x, puis multiplie x par y. Ce qui donne le même nombre à chaque fois est la règle.",
+    "workers-and-days.fewer": "Plus d'ouvriers veut dire MOINS de jours : ouvriers × jours reste le même, donc divise par le nouveau nombre d'ouvriers.",
+    "workers-and-days.add": "N'ajoute pas et ne soustrais pas : la taille du travail (ouvriers × jours) reste la même, divise-la par le nouveau nombre d'ouvriers.",
+    "workers-and-days.product": "Multiplie, n'ajoute pas : la taille du travail vaut ouvriers × jours.",
+    "recipe-scaler-trap.add": "Ajouter la même quantité à chaque terme change le rapport. Pour garder le goût, multiplie les deux termes par le même facteur.",
+    "recipe-scaler-trap.both": "Le facteur doit agir sur les DEUX termes : multiplie aussi le second, ne lui ajoute rien.",
+    "add-or-multiply-sort.times": "fois le même nombre (×)",
+    "add-or-multiply-sort.plus": "plus le même nombre (+)",
+    "add-or-multiply-sort.hint": "Compare les deux exemples : si y − x est le même à chaque fois, la règle ajoute ; si y ÷ x est le même, elle multiplie.",
+    "fraction-balance-signs.rename": "Réécris d'abord les deux fractions avec le même dénominateur, en gardant chaque signe.",
+    "fraction-balance-signs.sign": "Le signe moins appartient à la fraction : garde-le quand tu réécris et quand tu combines.",
+    "fraction-balance-signs.denominator": "Combine seulement les numérateurs : le dénominateur reste le même.",
+    "fraction-balance-signs.flip": "Compare les deux grandeurs : le côté le plus lourd décide du signe de la réponse.",
+    "signed-fraction-walk.hint": "Ajoute chaque saut à ta position : un saut moins va à gauche, un saut plus va à droite.",
+    "how-many-quarters.sign": "Des signes pareils donnent une réponse positive ; des signes différents, une réponse négative.",
+    "how-many-quarters.count": "Compte combien de morceaux de la deuxième fraction entrent dans la première : c'est la première case.",
+    "how-many-quarters.flip": "Pour diviser par une fraction, multiplie par son inverse.",
+    "sign-fraction-slip-hunt.fine": "Juste",
+    "sign-fraction-slip-hunt.slip": "Erreur",
+    "sign-fraction-slip-hunt.right": "Celle-ci est juste. Revérifie le signe et, pour une division, l'inversion.",
+    "sign-fraction-slip-hunt.wrong": "Une erreur se cache ici : signes pareils donnent +, signes différents donnent −, et une division inverse la deuxième fraction.",
+    "signed-decimal-mixer.hint": "Le signe d'abord (signes pareils +, différents −), puis la grandeur. Estime pour vérifier la virgule.",
+    "signed-decimal-mixer.point": "Estime d'abord : la grandeur est-elle plausible ? Vérifie la virgule.",
+    "fraction-of-fraction-folds.multiply": "Une fraction d'une fraction est un produit : multiplie les numérateurs entre eux et les dénominateurs entre eux.",
+    "fraction-of-fraction-folds.add": "Replier une part donne des parts plus petites : multiplie, n'additionne pas.",
+    "fraction-of-fraction-folds.cross": "Haut fois haut, bas fois bas : pas en croix.",
+    "overlap-grid-fractions.stripe": "Une bande entière ne montre qu'une des deux fractions. La réponse est le chevauchement des deux parties coloriées.",
+    "overlap-grid-fractions.swap": "Vérifie quelle fraction est pour les lignes et laquelle est pour les colonnes.",
+    "stacked-fraction-solver.flip": "Diviser par une fraction, c'est multiplier par son inverse : échange le haut et le bas de la fraction du bas.",
+    "stacked-fraction-solver.upside": "Garde l'ordre : le haut de la fraction du dessus reste en haut de la réponse.",
+    "complex-match.hint": "Lis la fraction empilée comme une division : la fraction du dessus divisée par celle du dessous. Inverse celle du dessous et multiplie.",
+    "slow-snail-rates.inv": "Combien de petits morceaux de temps entrent dans 1 ? Divise 1 par le temps : inverse-le.",
+    "slow-snail-rates.scale": "Multiplie la distance par ce nombre pour avoir la quantité pour 1.",
+    "rate-per-one-cards.hint": "Pour un seul, divise le coût par la quantité (coût ÷ quantité).",
+    "rate-per-one-cards.upside": "À l'envers : le prix d'un seul est le coût divisé par la quantité, pas l'inverse.",
+    "cross-multiply-duel.cross": "Multiplie chaque numérateur par le dénominateur de l'AUTRE fraction.",
+    "cross-multiply-duel.symbol": "Le plus grand produit appartient à la plus grande fraction. Des produits égaux donnent des fractions égales.",
+    "cross-why-explorer.cross": "Sur le même dénominateur, les numérateurs sont a × d et c × b : multiplie chaque numérateur par l'autre dénominateur.",
+    "cross-why-explorer.winner": "Avec le même dénominateur, la fraction au plus grand numérateur est la plus grande.",
+    "recurring-detective.digits": "Divise le haut par le bas, un chiffre à la fois : abaisse un 0 à chaque fois.",
+    "recurring-detective.round": "N'arrondis pas : écris le chiffre que donne la division.",
+    "terminate-or-repeat-sort.ends": "Se termine",
+    "terminate-or-repeat-sort.repeats": "Se répète",
+    "terminate-or-repeat-sort.endsHint": "Simplifie d'abord : quand le dénominateur n'a que des facteurs premiers 2 et 5, le décimal s'arrête.",
+    "terminate-or-repeat-sort.repeatsHint": "Simplifie d'abord : un facteur premier autre que 2 ou 5 au dénominateur (3, 7, 11…) rend le décimal périodique.",
+    "is-point-nine-nine-one.hint": "Une preuve avance pas à pas : ce qu'on sait, ce qu'on en fait, puis ce qu'on conclut.",
+    "is-point-nine-nine-one.last": "La conclusion vient en dernier, après les étapes qui y mènent.",
+    "five-faces-of-a-fraction.hint": "Chaque carte est une autre façon d'écrire le même nombre : une division, un décimal, un pourcentage, un rapport, une image ou une fraction d'un groupe.",
+    "five-faces-of-a-fraction.f1_2": "= 1/2",
+    "five-faces-of-a-fraction.f1_3": "= 1/3",
+    "five-faces-of-a-fraction.f2_3": "= 2/3",
+    "five-faces-of-a-fraction.f1_4": "= 1/4",
+    "five-faces-of-a-fraction.f3_4": "= 3/4",
+    "five-faces-of-a-fraction.f1_6": "= 1/6",
+    "five-faces-of-a-fraction.f5_6": "= 5/6",
+    "five-faces-of-a-fraction.f3_8": "= 3/8",
+    "five-faces-of-a-fraction.f5_8": "= 5/8",
+    "five-faces-of-a-fraction.f3_5": "= 3/5",
+    "five-faces-of-a-fraction.f2_5": "= 2/5",
+    "five-faces-of-a-fraction.f7_8": "= 7/8",
+    "square-garden.half": "La racine est la longueur d'un côté du carré, pas la moitié des carreaux.",
+    "square-garden.check": "Vérifie : côté × côté doit donner exactement le nombre de carreaux.",
+    "square-garden.area": "La racine carrée est le côté, pas le nombre de carreaux.",
+    "root-or-not-wall.square": "Carré parfait",
+    "root-or-not-wall.cube": "Cube parfait",
+    "root-or-not-wall.both": "Carré et cube",
+    "root-or-not-wall.none": "Ni l'un ni l'autre",
+    "root-or-not-wall.squareHint": "Un carré parfait est un entier multiplié par lui-même, comme 7 × 7 = 49.",
+    "root-or-not-wall.cubeHint": "Un cube parfait est un entier utilisé trois fois, comme 4 × 4 × 4 = 64.",
+    "root-or-not-wall.bothHint": "Ce nombre est à la fois un carré parfait et un cube parfait : essaie les deux.",
+    "root-or-not-wall.noneHint": "Aucun entier multiplié par lui-même, ou utilisé trois fois, ne le donne : il se trouve entre deux carrés.",
+    "cube-stack-builder.third": "La racine cubique est l'arête du cube, pas le nombre de blocs partagé en 3.",
+    "cube-stack-builder.check": "Vérifie : arête × arête × arête doit donner exactement le nombre de blocs.",
+    "cube-stack-builder.triple": "La racine cubique est l'arête elle-même : on ne triple rien.",
+    "root-match-up.hint": "Mets une carte au cube pour la tester : 5 × 5 × 5 = 125. Une racine carrée demande deux facteurs égaux, une racine cubique en demande trois.",
+    "root-squeeze.trap": "Élève les deux nombres au carré : le plus petit carré doit rester sous le nombre, le plus grand doit le dépasser.",
+    "root-squeeze.order": "Le plus petit nombre va à gauche, le plus grand à droite.",
+    "root-squeeze.tenth": "Élève chaque décimal au carré : le plus bas doit rester sous le nombre, le dixième suivant doit le dépasser.",
+    "guess-and-square.raise": "Monter l'essai",
+    "guess-and-square.lower": "Baisser l'essai",
+    "guess-and-square.square": "Multiplie l'essai par lui-même, puis compare le résultat au nombre.",
+    "guess-and-square.verdict": "Si le carré est plus petit que le nombre, monte l'essai. S'il est plus grand, baisse-le.",
+    "guess-and-square.places": "Surveille la virgule : 4,4 × 4,4 vaut environ 19, pas 193 ni 1,9.",
+    "factor-tree-forest.order": "Écris les facteurs premiers du plus petit au plus grand.",
+    "factor-tree-forest.expo": "Le petit nombre compte combien de fois le nombre premier est utilisé : 2³ est 2 × 2 × 2.",
+    "factor-tree-forest.count": "L'exposant compte les répétitions, ce n'est pas un produit : 2³ vaut 8, pas 2 × 3.",
+    "prime-or-break.stop": "Stop : premier",
+    "prime-or-break.split": "Couper encore",
+    "prime-or-break.prime": "Un nombre premier n'a d'autre facteur que 1 et lui-même : cette branche est finie.",
+    "prime-or-break.f4": "4 = 2 × 2, donc cette branche se coupe encore.",
+    "prime-or-break.f6": "6 = 2 × 3, donc cette branche se coupe encore.",
+    "prime-or-break.f8": "8 = 2 × 4, donc cette branche se coupe encore.",
+    "prime-or-break.f9": "9 = 3 × 3, donc cette branche se coupe encore.",
+    "prime-or-break.f10": "10 = 2 × 5, donc cette branche se coupe encore.",
+    "prime-or-break.f12": "12 = 2 × 6, donc cette branche se coupe encore.",
+    "prime-or-break.f14": "14 = 2 × 7, donc cette branche se coupe encore.",
+    "prime-or-break.f15": "15 = 3 × 5, donc cette branche se coupe encore.",
+    "prime-or-break.f16": "16 = 2 × 8, donc cette branche se coupe encore.",
+    "prime-or-break.f18": "18 = 2 × 9, donc cette branche se coupe encore.",
+    "prime-or-break.f20": "20 = 2 × 10, donc cette branche se coupe encore.",
+    "prime-or-break.f21": "21 = 3 × 7, donc cette branche se coupe encore.",
+    "prime-or-break.f22": "22 = 2 × 11, donc cette branche se coupe encore.",
+    "prime-or-break.f24": "24 = 2 × 12, donc cette branche se coupe encore.",
+    "prime-or-break.f25": "25 = 5 × 5, donc cette branche se coupe encore.",
+    "prime-or-break.f26": "26 = 2 × 13, donc cette branche se coupe encore.",
+    "prime-or-break.f27": "27 = 3 × 9, donc cette branche se coupe encore.",
+    "prime-or-break.f28": "28 = 2 × 14, donc cette branche se coupe encore.",
+    "prime-or-break.f30": "30 = 2 × 15, donc cette branche se coupe encore.",
+    "prime-or-break.f32": "32 = 2 × 16, donc cette branche se coupe encore.",
+    "prime-or-break.f33": "33 = 3 × 11, donc cette branche se coupe encore.",
+    "prime-or-break.f34": "34 = 2 × 17, donc cette branche se coupe encore.",
+    "prime-or-break.f35": "35 = 5 × 7, donc cette branche se coupe encore.",
+    "prime-or-break.f36": "36 = 2 × 18, donc cette branche se coupe encore.",
+    "prime-or-break.f38": "38 = 2 × 19, donc cette branche se coupe encore.",
+    "prime-or-break.f39": "39 = 3 × 13, donc cette branche se coupe encore.",
+    "prime-or-break.f40": "40 = 2 × 20, donc cette branche se coupe encore.",
+    "prime-or-break.f42": "42 = 2 × 21, donc cette branche se coupe encore.",
+    "prime-or-break.f44": "44 = 2 × 22, donc cette branche se coupe encore.",
+    "prime-or-break.f45": "45 = 3 × 15, donc cette branche se coupe encore.",
+    "prime-or-break.f46": "46 = 2 × 23, donc cette branche se coupe encore.",
+    "prime-or-break.f48": "48 = 2 × 24, donc cette branche se coupe encore.",
+    "prime-or-break.f49": "49 = 7 × 7, donc cette branche se coupe encore.",
+    "prime-or-break.f50": "50 = 2 × 25, donc cette branche se coupe encore.",
+    "prime-or-break.f51": "51 = 3 × 17, donc cette branche se coupe encore.",
+    "prime-or-break.f52": "52 = 2 × 26, donc cette branche se coupe encore.",
+    "prime-or-break.f54": "54 = 2 × 27, donc cette branche se coupe encore.",
+    "prime-or-break.f55": "55 = 5 × 11, donc cette branche se coupe encore.",
+    "prime-or-break.f56": "56 = 2 × 28, donc cette branche se coupe encore.",
+    "prime-or-break.f57": "57 = 3 × 19, donc cette branche se coupe encore.",
+    "prime-or-break.f58": "58 = 2 × 29, donc cette branche se coupe encore.",
+    "prime-or-break.f60": "60 = 2 × 30, donc cette branche se coupe encore.",
+    "prime-or-break.f62": "62 = 2 × 31, donc cette branche se coupe encore.",
+    "prime-or-break.f63": "63 = 3 × 21, donc cette branche se coupe encore.",
+    "prime-or-break.f64": "64 = 2 × 32, donc cette branche se coupe encore.",
+    "prime-or-break.f65": "65 = 5 × 13, donc cette branche se coupe encore.",
+    "prime-or-break.f66": "66 = 2 × 33, donc cette branche se coupe encore.",
+    "prime-or-break.f68": "68 = 2 × 34, donc cette branche se coupe encore.",
+    "prime-or-break.f69": "69 = 3 × 23, donc cette branche se coupe encore.",
+    "prime-or-break.f70": "70 = 2 × 35, donc cette branche se coupe encore.",
+    "prime-or-break.f72": "72 = 2 × 36, donc cette branche se coupe encore.",
+    "prime-or-break.f74": "74 = 2 × 37, donc cette branche se coupe encore.",
+    "prime-or-break.f75": "75 = 3 × 25, donc cette branche se coupe encore.",
+    "prime-or-break.f76": "76 = 2 × 38, donc cette branche se coupe encore.",
+    "prime-or-break.f77": "77 = 7 × 11, donc cette branche se coupe encore.",
+    "prime-or-break.f78": "78 = 2 × 39, donc cette branche se coupe encore.",
+    "prime-or-break.f80": "80 = 2 × 40, donc cette branche se coupe encore.",
+    "prime-or-break.f81": "81 = 3 × 27, donc cette branche se coupe encore.",
+    "prime-or-break.f82": "82 = 2 × 41, donc cette branche se coupe encore.",
+    "prime-or-break.f84": "84 = 2 × 42, donc cette branche se coupe encore.",
+    "prime-or-break.f85": "85 = 5 × 17, donc cette branche se coupe encore.",
+    "prime-or-break.f86": "86 = 2 × 43, donc cette branche se coupe encore.",
+    "prime-or-break.f87": "87 = 3 × 29, donc cette branche se coupe encore.",
+    "prime-or-break.f88": "88 = 2 × 44, donc cette branche se coupe encore.",
+    "prime-or-break.f90": "90 = 2 × 45, donc cette branche se coupe encore.",
+    "prime-or-break.f91": "91 = 7 × 13, donc cette branche se coupe encore.",
+    "prime-or-break.f92": "92 = 2 × 46, donc cette branche se coupe encore.",
+    "prime-or-break.f93": "93 = 3 × 31, donc cette branche se coupe encore.",
+    "prime-or-break.f94": "94 = 2 × 47, donc cette branche se coupe encore.",
+    "prime-or-break.f95": "95 = 5 × 19, donc cette branche se coupe encore.",
+    "prime-or-break.f96": "96 = 2 × 48, donc cette branche se coupe encore.",
+    "prime-or-break.f98": "98 = 2 × 49, donc cette branche se coupe encore.",
+    "prime-or-break.f99": "99 = 3 × 33, donc cette branche se coupe encore.",
+    "prime-or-break.f100": "100 = 2 × 50, donc cette branche se coupe encore.",
+    "prime-or-break.f102": "102 = 2 × 51, donc cette branche se coupe encore.",
+    "prime-or-break.f104": "104 = 2 × 52, donc cette branche se coupe encore.",
+    "prime-or-break.f105": "105 = 3 × 35, donc cette branche se coupe encore.",
+    "prime-or-break.f106": "106 = 2 × 53, donc cette branche se coupe encore.",
+    "prime-or-break.f108": "108 = 2 × 54, donc cette branche se coupe encore.",
+    "prime-or-break.f110": "110 = 2 × 55, donc cette branche se coupe encore.",
+    "prime-or-break.f111": "111 = 3 × 37, donc cette branche se coupe encore.",
+    "prime-or-break.f112": "112 = 2 × 56, donc cette branche se coupe encore.",
+    "prime-or-break.f114": "114 = 2 × 57, donc cette branche se coupe encore.",
+    "prime-or-break.f115": "115 = 5 × 23, donc cette branche se coupe encore.",
+    "prime-or-break.f116": "116 = 2 × 58, donc cette branche se coupe encore.",
+    "prime-or-break.f117": "117 = 3 × 39, donc cette branche se coupe encore.",
+    "prime-or-break.f118": "118 = 2 × 59, donc cette branche se coupe encore.",
+    "prime-or-break.f119": "119 = 7 × 17, donc cette branche se coupe encore.",
+    "prime-or-break.f120": "120 = 2 × 60, donc cette branche se coupe encore.",
+    "prime-or-break.f121": "121 = 11 × 11, donc cette branche se coupe encore.",
+    "prime-or-break.f122": "122 = 2 × 61, donc cette branche se coupe encore.",
+    "prime-or-break.f123": "123 = 3 × 41, donc cette branche se coupe encore.",
+    "prime-or-break.f124": "124 = 2 × 62, donc cette branche se coupe encore.",
+    "prime-or-break.f125": "125 = 5 × 25, donc cette branche se coupe encore.",
+    "prime-or-break.f126": "126 = 2 × 63, donc cette branche se coupe encore.",
+    "prime-or-break.f128": "128 = 2 × 64, donc cette branche se coupe encore.",
+    "prime-or-break.f129": "129 = 3 × 43, donc cette branche se coupe encore.",
+    "prime-or-break.f130": "130 = 2 × 65, donc cette branche se coupe encore.",
+    "prime-or-break.f132": "132 = 2 × 66, donc cette branche se coupe encore.",
+    "prime-or-break.f133": "133 = 7 × 19, donc cette branche se coupe encore.",
+    "prime-or-break.f134": "134 = 2 × 67, donc cette branche se coupe encore.",
+    "prime-or-break.f135": "135 = 3 × 45, donc cette branche se coupe encore.",
+    "prime-or-break.f136": "136 = 2 × 68, donc cette branche se coupe encore.",
+    "prime-or-break.f138": "138 = 2 × 69, donc cette branche se coupe encore.",
+    "prime-or-break.f140": "140 = 2 × 70, donc cette branche se coupe encore.",
+    "prime-or-break.f141": "141 = 3 × 47, donc cette branche se coupe encore.",
+    "prime-or-break.f142": "142 = 2 × 71, donc cette branche se coupe encore.",
+    "prime-or-break.f143": "143 = 11 × 13, donc cette branche se coupe encore.",
+    "prime-or-break.f144": "144 = 2 × 72, donc cette branche se coupe encore.",
+    "prime-or-break.f145": "145 = 5 × 29, donc cette branche se coupe encore.",
+    "prime-or-break.f146": "146 = 2 × 73, donc cette branche se coupe encore.",
+    "prime-or-break.f147": "147 = 3 × 49, donc cette branche se coupe encore.",
+    "prime-or-break.f148": "148 = 2 × 74, donc cette branche se coupe encore.",
+    "prime-or-break.f150": "150 = 2 × 75, donc cette branche se coupe encore.",
+    "overlap-circles-hcf.shared": "Seuls les nombres premiers présents dans les deux nombres vont dans la zone commune, autant de fois que les deux nombres les ont.",
+    "overlap-circles-hcf.big": "Le PGCD divise les deux nombres, donc il ne peut pas être plus grand que le plus petit.",
+    "overlap-circles-hcf.all": "Multiplie tous les nombres premiers communs : un diviseur commun plus petit divise aussi les deux, mais ce n'est pas le plus grand.",
+    "overlap-circles-hcf.times": "Multiplie les nombres premiers communs, ne les additionne pas.",
+    "biggest-tile.best": "Le plus grand carreau",
+    "biggest-tile.smaller": "Convient, en plus petit",
+    "biggest-tile.nofit": "Ne convient pas",
+    "biggest-tile.bestHint": "Le plus grand carreau carré qui convient a pour côté le plus grand facteur commun des deux côtés du sol.",
+    "biggest-tile.smallerHint": "Ce carreau convient, mais un plus grand convient aussi : cherche le plus grand facteur commun.",
+    "biggest-tile.nofitHint": "Un carreau convient seulement si son côté divise exactement les deux côtés du sol.",
+    "gear-meet.turnsA": "Tours de l'engrenage A",
+    "gear-meet.teeth": "Dents passées",
+    "gear-meet.turnsB": "Tours de l'engrenage B",
+    "gear-meet.lowest": "Les marques se retrouvent à un multiple commun des dents, mais cherche le plus petit.",
+    "gear-meet.swap": "Tours d'un engrenage × ses propres dents = les dents passées. Associe chaque engrenage à ses dents.",
+    "overlap-circles-lcm.high": "Prends chaque nombre premier avec la plus grande puissance qu'il a dans l'un des deux nombres.",
+    "overlap-circles-lcm.big": "Multiplier les deux nombres donne un multiple commun, mais dans le plus petit, les nombres premiers communs ne comptent qu'une fois.",
+    "overlap-circles-lcm.multiple": "Le PPCM est un multiple des deux nombres, donc au moins aussi grand que le plus grand.",
+    "root-by-factors.pair": "Groupe les nombres premiers égaux par deux (par trois pour un cube) : un nombre de chaque groupe passe sous la racine.",
+    "root-by-factors.expo": "Divise l'exposant par 2 (par 3 pour un cube) : ne multiplie pas le nombre premier.",
+    "root-by-factors.divide": "La racine n'est pas le nombre divisé par 2 ou par 3 : c'est le produit d'un nombre de chaque groupe.",
+    "root-by-factors.times": "Multiplie les nombres premiers sous la racine, ne les additionne pas.",
+    "perfect-power-test.square": "Carré parfait",
+    "perfect-power-test.cube": "Cube parfait",
+    "perfect-power-test.both": "Carré et cube",
+    "perfect-power-test.none": "Ni l'un ni l'autre",
+    "perfect-power-test.squareHint": "Un carré parfait a tous ses exposants pairs.",
+    "perfect-power-test.cubeHint": "Un cube parfait a tous ses exposants multiples de 3.",
+    "perfect-power-test.bothHint": "Des exposants multiples de 6 donnent un nombre à la fois carré et cube.",
+    "perfect-power-test.noneHint": "Un exposant est impair et n'est pas multiple de 3 : il n'y a pas de racine entière.",
+    "euclid-rectangles.squares": "Carrés",
+    "euclid-rectangles.left": "Reste",
+    "euclid-rectangles.quot": "Compte combien de carrés entiers rentrent avant d'écrire la bande qui reste.",
+    "euclid-rectangles.rem": "Le reste est ce qui reste après les carrés : nombre − carrés × côté.",
+    "euclid-rectangles.last": "Le PGCD est le côté du dernier carré, le dernier reste qui n'est pas 0.",
+    "factor-count-predictor.plus1": "Ajoute 1 à chaque exposant : utiliser un nombre premier 0 fois compte aussi comme un choix.",
+    "factor-count-predictor.times": "Les choix pour chaque nombre premier se multiplient : multiplie les nombres (exposant + 1), ne les additionne pas.",
+    "clock-remainders.start": "Pars de l'heure affichée, puis fais avancer l'aiguille sur le cadran.",
+    "clock-remainders.remainder": "12 heures ramènent l'aiguille à la même heure : seul compte le reste des heures ÷ 12.",
+    "clock-remainders.forward": "Plus tard veut dire en avant : ajoute les heures, ne les retire pas.",
+    "sieve-and-pattern-hunt.wrong": "Colorie seulement les nombres qui laissent le reste demandé quand on les divise.",
+    "sieve-and-pattern-hunt.extra": "Ce nombre laisse un autre reste. Divise-le pour vérifier.",
+    "sieve-and-pattern-hunt.missing": "Il manque des nombres : la régularité revient encore et encore jusqu'à la fin de la grille.",
+    "nines-check-clock.again": "Continue à additionner les chiffres jusqu'à ce qu'il n'en reste qu'un.",
+    "nines-check-clock.recount": "Recompte : additionne les chiffres un par un, de gauche à droite.",
+    "nines-check-clock.tens": "Additionne les deux chiffres de la somme (1 + 8), ne garde pas seulement son dernier chiffre.",
+    "square-sprint.row": "Vérifie chaque réponse avec sa propre ligne : la puissance te dit à quel nombre elle va.",
+    "square-sprint.times": "Un petit 2 veut dire le nombre fois lui-même (6² = 6 × 6), pas le nombre fois 2.",
+    "square-sprint.exp": "Le petit nombre compte les facteurs : 2 pour un carré, 3 pour un cube.",
+    "square-memory-pairs.pair": "Un carré est un nombre fois lui-même et un cube est un nombre fois lui-même deux fois : 5² = 25 et 5³ = 125.",
+    "doubling-ladder.r1": "Barreau 2 puissance 1",
+    "doubling-ladder.r2": "Barreau 2 puissance 2",
+    "doubling-ladder.r3": "Barreau 2 puissance 3",
+    "doubling-ladder.r4": "Barreau 2 puissance 4",
+    "doubling-ladder.r5": "Barreau 2 puissance 5",
+    "doubling-ladder.r6": "Barreau 2 puissance 6",
+    "doubling-ladder.r7": "Barreau 2 puissance 7",
+    "doubling-ladder.r8": "Barreau 2 puissance 8",
+    "doubling-ladder.r9": "Barreau 2 puissance 9",
+    "doubling-ladder.r10": "Barreau 2 puissance 10",
+    "doubling-ladder.double": "Chaque barreau est le double du précédent : 2⁴ = 16, donc 2⁵ = 32.",
+    "doubling-ladder.up": "L'échelle monte : le plus petit nombre est en bas et chaque barreau double.",
+    "chessboard-grains.double": "Chaque case contient le double des grains de la case précédente.",
+    "chessboard-grains.add": "Doubler n'est pas ajouter 2 : 4, 8, 16, 32 grandissent de plus en plus vite.",
+    "chessboard-grains.step": "Avance d'une case à la fois : tu as été une case trop loin.",
+    "chessboard-grains.start": "La case 1 contient 1 grain = 2⁰, donc la case n contient 2 puissance n − 1.",
+    "chessboard-grains.value": "Associe la puissance à sa valeur : 2 puissance 6 vaut 64, pas 6 × 2.",
+    "fermi-quest.library.f0": "pages d'un livre",
+    "fermi-quest.library.f1": "livres par étagère",
+    "fermi-quest.library.f2": "étagères",
+    "fermi-quest.library.r0": "pages sur une étagère",
+    "fermi-quest.library.r1": "pages dans la bibliothèque",
+    "fermi-quest.school.f0": "élèves par classe",
+    "fermi-quest.school.f1": "classes par école",
+    "fermi-quest.school.f2": "écoles",
+    "fermi-quest.school.r0": "élèves dans une école",
+    "fermi-quest.school.r1": "élèves dans la ville",
+    "fermi-quest.bus.f0": "places par autobus",
+    "fermi-quest.bus.f1": "autobus par dépôt",
+    "fermi-quest.bus.f2": "dépôts",
+    "fermi-quest.bus.r0": "places dans un dépôt",
+    "fermi-quest.bus.r1": "places dans la ville",
+    "fermi-quest.sweets.f0": "bonbons par sachet",
+    "fermi-quest.sweets.f1": "sachets par boîte",
+    "fermi-quest.sweets.f2": "boîtes",
+    "fermi-quest.sweets.r0": "bonbons dans une boîte",
+    "fermi-quest.sweets.r1": "bonbons dans la boutique",
+    "fermi-quest.round": "Arrondis d'abord chaque donnée à 1 chiffre significatif : garde un chiffre, puis des zéros (212 devient 200).",
+    "fermi-quest.zeros": "Compte les zéros : multiplie les chiffres, puis remets tous les zéros des nombres arrondis.",
+    "fermi-chain-builder.chain": "Dans la chaîne",
+    "fermi-chain-builder.skip": "Pas nécessaire",
+    "fermi-chain-builder.need": "Multiplie les données qui transforment l'unité de départ en l'unité voulue, une étape après l'autre.",
+    "fermi-chain-builder.d24": "24 heures dans une journée",
+    "fermi-chain-builder.m60": "60 minutes dans une heure",
+    "fermi-chain-builder.s60": "60 secondes dans une minute",
+    "fermi-chain-builder.w7": "7 jours dans une semaine",
+    "fermi-chain-builder.y365": "365 jours dans une année",
+    "fermi-chain-builder.y12": "12 mois dans une année",
+    "fermi-chain-builder.mo30": "environ 30 jours dans un mois",
+    "fermi-chain-builder.w52": "52 semaines dans une année",
+    "ballpark-bouncer.in": "Laisser entrer",
+    "ballpark-bouncer.out": "Refouler",
+    "ballpark-bouncer.round": "Arrondis d'abord les nombres : la vraie réponse doit être près de l'estimation.",
+    "ballpark-bouncer.big": "Trop grand : l'estimation donne une réponse dix fois plus petite, donc un zéro de trop.",
+    "ballpark-bouncer.small": "Trop petit : l'estimation donne une réponse dix fois plus grande, donc il manque un zéro.",
+    "ballpark-bouncer.slip": "Vérifie l'opération : cette réponse vient d'une addition (ou d'une multiplication) au lieu de l'opération demandée.",
+    "estimate-before-you-press.round": "Arrondis chaque nombre à un nombre facile, calcule l'estimation, puis compare avec la réponse exacte.",
+    "estimate-before-you-press.order": "Prédis d'abord (≈), puis la réponse exacte : l'estimation est la plus grossière.",
+    "estimate-before-you-press.size": "La réponse exacte doit être proche de l'estimation : vérifie le nombre de zéros.",
+    "three-way-check.pass": "La vérification marche",
+    "three-way-check.fail": "La vérification échoue",
+    "three-way-check.same": "Même réponse",
+    "three-way-check.differ": "Réponse différente",
+    "three-way-check.div": "Défais une division par une multiplication : la réponse fois le diviseur doit redonner le nombre de départ.",
+    "three-way-check.mul": "Défais une multiplication par une division : la réponse divisée par un facteur doit donner l'autre facteur.",
+    "three-way-check.add": "Défais une addition par une soustraction : la réponse moins un nombre doit donner l'autre.",
+    "three-way-check.sub": "Défais une soustraction par une addition : la réponse plus le nombre retiré doit redonner le départ.",
+    "three-way-check.method": "Une deuxième méthode doit donner le même produit : calcule chacune et compare avec la réponse.",
+    "undo-to-verify.back": "Défais avec l'opération contraire : l'addition défait la soustraction, la multiplication défait la division.",
+    "undo-to-verify.check": "Repasse ta réponse dans l'opération : elle doit donner le nombre annoncé.",
+    "undo-to-verify.order": "Défais d'abord la dernière étape, puis celle d'avant.",
+    "undo-to-verify.both": "Il faut défaire les deux étapes : la deuxième ligne défait la première étape.",
+    "bracket-bandit.right": "Étape juste",
+    "bracket-bandit.slip": "Erreur",
+    "bracket-bandit.sign": "Vérifie les signes : un positif fois un négatif donne un négatif, et ajouter un nombre négatif retire.",
+    "bracket-bandit.op": "Soustraire un nombre négatif ajoute, et ajouter un nombre négatif soustrait : suis le signe du produit.",
+    "bracket-bandit.order": "La multiplication passe avant l'addition et la soustraction : fais d'abord le produit, puis additionne ou soustrais.",
+    "order-chain-builder.s1": "Étape 1",
+    "order-chain-builder.s2": "Étape 2",
+    "order-chain-builder.s3": "Étape 3",
+    "order-chain-builder.first": "Commence par ce qui est entre parenthèses, ou par la multiplication ou la division s'il n'y en a pas.",
+    "order-chain-builder.next": "Chaque étape utilise la réponse de la précédente : parenthèses, puis × et ÷, puis + et − de gauche à droite.",
+    "order-chain-builder.rule": "Les parenthèses d'abord, puis × et ÷, puis + et − de gauche à droite.",
+    "power-order-puzzle.order": "Les parenthèses d'abord, puis les puissances et racines, puis × et ÷, puis + et −. Une puissance ne touche que ce qui est juste avant elle.",
+    "which-first-sort.first": "À faire en premier",
+    "which-first-sort.second": "À faire en deuxième",
+    "which-first-sort.last": "À faire en dernier",
+    "which-first-sort.times": "fois",
+    "which-first-sort.divide": "divisé par",
+    "which-first-sort.plus": "plus",
+    "which-first-sort.minus": "moins",
+    "which-first-sort.order": "L'ordre du calcul : parenthèses, puissances et racines d'abord, puis × et ÷, puis + et −.",
+    "which-first-sort.h1": "Les parenthèses, puissances et racines se calculent en premier.",
+    "which-first-sort.h2": "La multiplication et la division viennent ensuite, de gauche à droite.",
+    "which-first-sort.h3": "L'addition et la soustraction viennent en dernier, de gauche à droite.",
+    "column-why.tt": "dizaines par dizaines",
+    "column-why.to": "dizaines par unités",
+    "column-why.ot": "unités par dizaines",
+    "column-why.oo": "unités par unités",
+    "column-why.piece": "Chaque morceau est une partie en dizaines ou en unités d'un nombre fois une partie de l'autre : garde les zéros des dizaines.",
+    "distribute-detective.right": "Ça marche",
+    "distribute-detective.broken": "Cassée",
+    "distribute-detective.small": "Multiplie chaque partie : la petite partie doit aussi être multipliée, a × (r − d) = a × r − a × d.",
+    "distribute-detective.sign": "Quand le nombre est sous le nombre rond, on retire l'excédent ; quand il est au-dessus, on l'ajoute.",
+    "binomial-area-lab.swap": "Chaque tuile est un côté fois l'autre : le côté du haut croise le côté de gauche.",
+    "binomial-area-lab.add": "La tuile du coin est le produit des deux nombres, pas leur somme.",
+    "binomial-area-lab.square": "x fois x donne x², la grande tuile carrée.",
+    "binomial-area-lab.bare": "Une tuile avec x sur un côté garde son x : la tuile de x fois 3 est 3x.",
+    "match-area-to-product.middle": "Un rectangle à deux côtés entre parenthèses a quatre morceaux : x², deux morceaux en x qui se rejoignent au milieu, et un morceau de nombre.",
+    "index-law-machine.add": "Écris les facteurs et compte-les : les exposants s'additionnent, ils ne se multiplient pas.",
+    "index-law-machine.base": "La base reste la même : seul le nombre de facteurs change.",
+    "index-law-slip-hunt.right": "Juste",
+    "index-law-slip-hunt.slip": "Erreur",
+    "index-law-slip-hunt.add": "Compte les facteurs : les exposants s'additionnent, ils ne se multiplient pas.",
+    "index-law-slip-hunt.base": "La base reste la même : 2³ × 2⁴ est une puissance de 2, pas de 4.",
+    "index-law-slip-hunt.count": "Compte tous les facteurs : les exposants s'additionnent exactement, sans en perdre.",
     "place-value-billion-reader.ones": "unités",
     "place-value-billion-reader.thousands": "milliers",
     "place-value-billion-reader.millions": "millions",

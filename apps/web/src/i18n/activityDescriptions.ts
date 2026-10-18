@@ -2085,4 +2085,756 @@ export const activityDescriptions: Record<string, { en: string; fr: string }> = 
     en: "Sort worked decimal sums into the ones that are right and the ones with a slip.",
     fr: "Trie des calculs de décimaux en ceux qui sont justes et ceux qui contiennent une erreur.",
   },
+  "sign-rules-tug-of-war": {
+    en: "Build the product of two integers: the sign decides which team wins the pull.",
+    fr: "Construis le produit de deux entiers : le signe décide quelle équipe gagne.",
+  },
+  "sign-pattern-detective": {
+    en: "Extend a times-table pattern past zero and discover why a negative times a negative is positive.",
+    fr: "Prolonge une table de multiplication au-delà de zéro et découvre pourquoi − fois − donne +.",
+  },
+  "divide-and-check-machine": {
+    en: "Divide two integers, then multiply back in the machine to check the answer.",
+    fr: "Divise deux entiers, puis multiplie en retour dans la machine pour vérifier.",
+  },
+  "sign-slip-hunt": {
+    en: "Sort worked divisions into the ones that check out and the ones where a sign slipped.",
+    fr: "Trie des divisions résolues : celles qui sont justes et celles où un signe a glissé.",
+  },
+  "sign-sprint": {
+    en: "Race through a row of signed products and quotients, dropping each answer in its box.",
+    fr: "Cours à travers une rangée de produits et de quotients signés en déposant chaque réponse.",
+  },
+  "sign-chain-relay": {
+    en: "Pass the baton through three signed operations to reach the final number.",
+    fr: "Passe le témoin à travers trois opérations signées pour atteindre le nombre final.",
+  },
+  "rational-line-lander": {
+    en: "Land fraction and decimal cards on the right ticks of a number line, negatives included.",
+    fr: "Dépose des cartes de fractions et de décimaux sur les bonnes graduations, négatifs compris.",
+  },
+  "order-the-rationals": {
+    en: "Order mixed fractions, decimals and negatives from smallest to biggest or the reverse.",
+    fr: "Range des fractions, des décimaux et des négatifs du plus petit au plus grand, ou l'inverse.",
+  },
+  "rational-arithmetic-relay": {
+    en: "Follow a temperature or sea level through rises and falls of decimals, one leg at a time.",
+    fr: "Suis une température ou un niveau de la mer à travers des montées et des descentes décimales.",
+  },
+  "rational-jump-walk": {
+    en: "Choose two signed jumps that carry the frog from its start to the flag.",
+    fr: "Choisis deux sauts signés qui mènent la grenouille de son départ au drapeau.",
+  },
+  "number-family-sort": {
+    en: "Drop numbers into their smallest family: natural, integer, fraction or not a fraction.",
+    fr: "Dépose chaque nombre dans sa plus petite famille : naturel, entier, fraction ou pas une fraction.",
+  },
+  "which-family-wall": {
+    en: "Mark each claim about number families true or false.",
+    fr: "Marque chaque affirmation sur les familles de nombres vraie ou fausse.",
+  },
+  "between-any-two": {
+    en: "Squeeze numbers strictly between two decimals and see that there is always room for more.",
+    fr: "Glisse des nombres strictement entre deux décimaux et vois qu'il y a toujours de la place.",
+  },
+  "midpoint-hunt": {
+    en: "Add two numbers, halve the sum and land exactly halfway between them.",
+    fr: "Additionne deux nombres, prends la moitié de la somme et tombe pile entre eux.",
+  },
+  "distance-across-zero": {
+    en: "Walk from a number to zero and on to the other number, then read the distance.",
+    fr: "Va d'un nombre jusqu'à zéro puis jusqu'à l'autre nombre, et lis la distance.",
+  },
+  "elevator-gap": {
+    en: "Match each lift trip, above and below ground, with the number of floors it covers.",
+    fr: "Associe chaque trajet d'ascenseur, au-dessus et au-dessous du sol, au nombre d'étages parcourus.",
+  },
+  "prove-it-with-dots": {
+    en: "Split two odd numbers into pairs of dots and see why their sum is always even.",
+    fr: "Découpe deux nombres impairs en paires de points et vois pourquoi leur somme est toujours paire.",
+  },
+  "picture-proof-match": {
+    en: "Match each dot picture to the number claim it proves.",
+    fr: "Associe chaque image de points à l'affirmation numérique qu'elle prouve.",
+  },
+  "letters-prove-it": {
+    en: "Put the steps of a proof with letters in order and leave out the wrong step.",
+    fr: "Remets dans l'ordre les étapes d'une preuve avec des lettres et écarte l'étape fausse.",
+  },
+  "consecutive-sum-lab": {
+    en: "Try sums of consecutive numbers, spot the pattern, then prove it with n.",
+    fr: "Essaie des sommes de nombres consécutifs, repère la régularité, puis prouve-la avec n.",
+  },
+  "counterexample-court": {
+    en: "Call the one number to the stand that breaks a false claim.",
+    fr: "Appelle à la barre le seul nombre qui contredit une affirmation fausse.",
+  },
+  "true-or-find-a-counter": {
+    en: "Decide if each claim is always true, and if not, drop a number that breaks it.",
+    fr: "Décide si chaque affirmation est toujours vraie et, sinon, dépose un nombre qui la contredit.",
+  },
+  "pattern-claim-lab": {
+    en: "Test a pattern claim on several cases, then decide: false, or not proven yet.",
+    fr: "Teste une affirmation sur plusieurs cas, puis décide : fausse, ou pas encore prouvée.",
+  },
+  "enough-evidence-sort": {
+    en: "Sort pieces of evidence into proves it true, proves it false and not enough.",
+    fr: "Trie des indices : prouve que c'est vrai, prouve que c'est faux, ou pas assez.",
+  },
+  "mistake-museum": {
+    en: "Visit wrong worked lines and hang the right tag on each: sign, place value, carry or unit.",
+    fr: "Visite des calculs faux et accroche la bonne étiquette : signe, valeur de position, retenue ou unité.",
+  },
+  "error-type-sort": {
+    en: "Sort wrong worked lines into boxes by the kind of slip they hide.",
+    fr: "Trie des calculs faux dans des cases selon le genre d'erreur qu'ils cachent.",
+  },
+  "fix-the-student": {
+    en: "Fix a student's wrong line and pick the rule that explains the correction.",
+    fr: "Corrige la ligne fausse d'un élève et choisis la règle qui explique la correction.",
+  },
+  "teach-it-back": {
+    en: "Match each line of working to the sentence that explains it, as if teaching a classmate.",
+    fr: "Associe chaque ligne de calcul à la phrase qui l'explique, comme pour enseigner à un camarade.",
+  },
+  "missing-outcome-hunt": {
+    en: "Find the outcomes missing from a list of a coin, a spinner or a die, without repeats.",
+    fr: "Trouve les issues qui manquent dans une liste de pièce, de roulette ou de dé, sans répétition.",
+  },
+  "two-dice-grid": {
+    en: "Paint the squares of a two-dice table that match a rule, then read the chance.",
+    fr: "Colorie les cases d'un tableau à deux dés qui suivent une règle, puis lis la chance.",
+  },
+  "sum-frequency-chart": {
+    en: "Put the sums of two dice in order by how many pairs make them.",
+    fr: "Range les sommes de deux dés selon le nombre de paires qui les donnent.",
+  },
+  "tree-diagram-maze": {
+    en: "Walk the branches of a tree and multiply their chances, then add winning paths.",
+    fr: "Parcours les branches d'un arbre et multiplie leurs chances, puis additionne les chemins gagnants.",
+  },
+  "grow-the-tree": {
+    en: "Give every leaf of a tree its chance by multiplying along its branches.",
+    fr: "Donne à chaque feuille d'un arbre sa chance en multipliant le long de ses branches.",
+  },
+  "probability-card-match": {
+    en: "Match each event with a bag of marbles to its chance as a simplified fraction.",
+    fr: "Associe chaque événement d'un sac de billes à sa chance en fraction simplifiée.",
+  },
+  "all-outcomes-add-up": {
+    en: "Fill in the missing chances so that all of them add up to 1.",
+    fr: "Complète les chances manquantes pour que toutes ensemble fassent 1.",
+  },
+  "roll-it-many-times": {
+    en: "Order runs of 10, 100, 1000 tries by how close they get to the theory.",
+    fr: "Range des séries de 10, 100, 1000 essais selon leur proximité avec la théorie.",
+  },
+  "lucky-streak-detective": {
+    en: "Decide which results are just luck and which look suspicious.",
+    fr: "Décide quels résultats relèvent du simple hasard et lesquels semblent suspects.",
+  },
+  "fair-game-designer": {
+    en: "Give the second player the right number of spinner sectors to make the game fair.",
+    fr: "Donne au deuxième joueur le bon nombre de secteurs de roulette pour rendre le jeu équitable.",
+  },
+  "rigged-or-fair": {
+    en: "Sort games into the fair ones and the rigged ones by counting the ways to win.",
+    fr: "Trie des jeux en jeux équitables et jeux truqués en comptant les façons de gagner.",
+  },
+  "height-vs-armspan": {
+    en: "Plot each child's height and armspan as a dot on a grid with a sensible scale.",
+    fr: "Place la taille et l'envergure de chaque enfant comme un point sur une grille avec une échelle adaptée.",
+  },
+  "scatter-builder": {
+    en: "Choose which variable goes across and which goes up, then read a point from the table.",
+    fr: "Choisis quelle variable va en horizontal et laquelle en vertical, puis lis un point du tableau.",
+  },
+  "correlation-sort": {
+    en: "Sort graphs of points into positive, negative, no correlation, or with an outlier.",
+    fr: "Trie des nuages de points en corrélation positive, négative, nulle, ou avec une valeur aberrante.",
+  },
+  "story-to-scatter": {
+    en: "Match each real-life situation to the pattern its scatter graph would show.",
+    fr: "Associe chaque situation de la vie à la tendance que montrerait son nuage de points.",
+  },
+  "best-fit-slider": {
+    en: "Paint a line of best fit through scattered dots, with points on both sides.",
+    fr: "Colorie une droite d'ajustement à travers des points dispersés, avec des points de chaque côté.",
+  },
+  "estimate-from-the-line": {
+    en: "Use a line of best fit to find the missing value or to predict the next one.",
+    fr: "Utilise une droite d'ajustement pour trouver une valeur manquante ou prévoir la suivante.",
+  },
+  "correlation-or-cause": {
+    en: "Sort claims: which only show a link, and which really show one thing causing another?",
+    fr: "Trie des affirmations : lesquelles montrent seulement un lien, lesquelles montrent une vraie cause ?",
+  },
+  "hidden-third-thing": {
+    en: "Find the hidden third thing that makes two things rise together.",
+    fr: "Trouve le troisième facteur caché qui fait augmenter deux choses ensemble.",
+  },
+  "which-team-is-better": {
+    en: "Work out the mean and range of two teams, then back up your claim.",
+    fr: "Calcule la moyenne et l'étendue de deux équipes, puis appuie ton affirmation.",
+  },
+  "same-mean-different-spread": {
+    en: "Build a data set with the same mean as another but a different range.",
+    fr: "Construis une série qui a la même moyenne qu'une autre mais une étendue différente.",
+  },
+  "weighted-grade-lab": {
+    en: "Count each score as many times as its weight and see how the mean moves.",
+    fr: "Compte chaque note autant de fois que son coefficient et vois comment la moyenne bouge.",
+  },
+  "fair-average-or-not": {
+    en: "Decide when a simple mean is fair and when a weighted mean is needed.",
+    fr: "Décide quand une moyenne simple est juste et quand il faut une moyenne pondérée.",
+  },
+  "enlarge-from-centre": {
+    en: "Enlarge a shape from the star by a whole-number scale factor and paint the bigger copy.",
+    fr: "Agrandis une figure depuis l'étoile avec un facteur d'échelle entier et colorie la grande copie.",
+  },
+  "ray-and-measure": {
+    en: "Follow the ray from the star through a point and paint where its enlargement lands.",
+    fr: "Suis la demi-droite qui part de l'étoile et passe par un point, puis colorie où son agrandissement arrive.",
+  },
+  "shrink-ray": {
+    en: "Shrink a shape toward the star by a fractional scale factor and paint the small copy.",
+    fr: "Réduis une figure vers l'étoile avec un facteur d'échelle fractionnaire et colorie la petite copie.",
+  },
+  "similar-or-not": {
+    en: "Sort pairs of rectangles into enlargements, reductions and shapes that are only stretched.",
+    fr: "Trie des paires de rectangles en agrandissements, réductions et figures simplement déformées.",
+  },
+  "photocopier-puzzle": {
+    en: "Scale a rectangle's lengths and see how its area changes: by the scale factor times itself.",
+    fr: "Change les longueurs d'un rectangle et vois comment son aire change : le facteur d'échelle fois lui-même.",
+  },
+  "square-count-grow": {
+    en: "Count how many squares bigger copies cover, or find the scale factor from the areas.",
+    fr: "Compte combien de carrés couvrent des copies plus grandes, ou retrouve le facteur d'échelle à partir des aires.",
+  },
+  "angle-chase": {
+    en: "Chase the missing angle on a straight line and round a point, using 180° and 360°.",
+    fr: "Poursuis l'angle manquant sur une droite et autour d'un point avec 180° et 360°.",
+  },
+  "line-and-point-fill": {
+    en: "Sort sets of angles by what they add to: a straight line, a full turn or neither.",
+    fr: "Trie des angles selon leur somme : une droite, un tour complet ou ni l'un ni l'autre.",
+  },
+  "cross-lines-explorer": {
+    en: "Two lines cross: drop each angle on the opposite or beside place it belongs to.",
+    fr: "Deux droites se croisent : dépose chaque angle à sa place d'angle opposé ou voisin.",
+  },
+  "opposite-or-not": {
+    en: "Sort pairs of angles at a crossing into opposite (equal) and beside (add to 180°).",
+    fr: "Trie des paires d'angles d'un croisement : opposés (égaux) et voisins (font 180°).",
+  },
+  "parallel-lines-explorer": {
+    en: "Two parallel lines are cut by a third: fill in the angles that stay equal.",
+    fr: "Deux parallèles sont coupées par une sécante : complète les angles qui restent égaux.",
+  },
+  "f-or-z-hunt": {
+    en: "Spot the F, Z and C shapes of parallel lines and sort the angle pairs.",
+    fr: "Repère les formes en F, en Z et en C des parallèles et trie les paires d'angles.",
+  },
+  "angle-chain-puzzle": {
+    en: "Hop from angle to angle on parallel lines, using a different rule at each step.",
+    fr: "Saute d'un angle à l'autre sur des parallèles, avec une règle différente à chaque pas.",
+  },
+  "co-interior-check": {
+    en: "Predict the co-interior partner of each angle, then match it to its measure.",
+    fr: "Prédis le partenaire co-interne de chaque angle, puis associe-le à sa mesure.",
+  },
+  "reason-or-wrong": {
+    en: "Hunt the wrong reasons: sort angle statements into valid and invalid.",
+    fr: "Chasse les raisons fausses : trie des phrases sur les angles en valables et invalides.",
+  },
+  "reason-card-match": {
+    en: "Match each angle situation to the reason that explains it.",
+    fr: "Associe chaque situation d'angle à la raison qui l'explique.",
+  },
+  "compass-studio": {
+    en: "Put the steps of a bisector construction in order with compass and ruler.",
+    fr: "Mets dans l'ordre les étapes d'une construction de médiatrice ou de bissectrice au compas.",
+  },
+  "treasure-by-bisector": {
+    en: "Paint every square the same distance from two marks and watch the bisector appear.",
+    fr: "Colorie toutes les cases à égale distance de deux repères et vois apparaître la médiatrice.",
+  },
+  "arc-triangle-builder": {
+    en: "Order the compass-arc steps that build a triangle from its three sides.",
+    fr: "Mets dans l'ordre les arcs de compas qui construisent un triangle à partir de ses trois côtés.",
+  },
+  "stick-triangle-lab": {
+    en: "Lay sticks along the base and the two sides to make a triangle of given sides.",
+    fr: "Place des baguettes sur la base et les deux côtés pour faire un triangle aux côtés donnés.",
+  },
+  "will-it-close": {
+    en: "Sort stick sets by whether they close into a triangle, lie flat or fall short.",
+    fr: "Trie des jeux de baguettes : ils se referment en triangle, s'aplatissent ou sont trop courts.",
+  },
+  "longest-side-limit": {
+    en: "Find the smallest and the largest whole third side that still closes a triangle.",
+    fr: "Trouve le plus petit et le plus grand troisième côté entier qui ferme encore un triangle.",
+  },
+  "same-triangle-sorter": {
+    en: "Sort triangles by their three sides: same triangle, different, or impossible.",
+    fr: "Trie des triangles selon leurs trois côtés : même triangle, autre triangle ou impossible.",
+  },
+  "flexible-frame": {
+    en: "Sort braced frames into rigid and wobbly: triangles hold their shape.",
+    fr: "Trie des cadres avec barres en rigides et souples : les triangles gardent leur forme.",
+  },
+  "wheel-roll-pi": {
+    en: "Roll a wheel one turn and divide the distance by its diameter to discover pi.",
+    fr: "Fais rouler une roue d'un tour et divise la distance par son diamètre pour découvrir pi.",
+  },
+  "string-around-it": {
+    en: "Name the radius, diameter and circumference, then use a string's length to find the diameter.",
+    fr: "Nomme le rayon, le diamètre et la circonférence, puis trouve le diamètre à partir de la longueur d'une ficelle.",
+  },
+  "fence-the-circle": {
+    en: "Work out the edging for a round pond with 3.14, then its cost.",
+    fr: "Calcule la bordure d'un bassin rond avec 3,14, puis son coût.",
+  },
+  "circumference-estimate-check": {
+    en: "Estimate a circumference with 3, then check it with 3.14.",
+    fr: "Estime une circonférence avec 3, puis vérifie-la avec 3,14.",
+  },
+  "circle-cut-and-unroll": {
+    en: "Cut a circle into wedges, lay them out as a rectangle and find the area.",
+    fr: "Découpe un disque en parts, dispose-les en rectangle et trouve l'aire.",
+  },
+  "radius-or-diameter-hunt": {
+    en: "Sort pupils' circle-area working into right, used the diameter, or doubled instead of squared.",
+    fr: "Trie les calculs d'aire de disque d'élèves : juste, diamètre pris pour le rayon, ou doublé au lieu du carré.",
+  },
+  "pizza-or-two": {
+    en: "Work out pizza areas and drag the sign to see who gets more.",
+    fr: "Calcule des aires de pizzas et glisse le signe pour voir qui en a le plus.",
+  },
+  "which-circle-bigger": {
+    en: "Scale a circle's radius and predict how many times bigger or smaller its area gets.",
+    fr: "Change le rayon d'un cercle et prédis combien de fois son aire devient plus grande ou plus petite.",
+  },
+  "prism-stack": {
+    en: "Fill one layer, then stack the layers to read the volume of a cuboid.",
+    fr: "Remplis une couche, puis empile les couches pour lire le volume d'un pavé.",
+  },
+  "layer-counter": {
+    en: "Count how many layers make a total volume, then check by stacking them back up.",
+    fr: "Compte combien de couches font un volume total, puis vérifie en les empilant de nouveau.",
+  },
+  "prism-or-not-sort": {
+    en: "Sort solids as prism or not, then by the shape of their cross-section.",
+    fr: "Trie des solides en prisme ou pas, puis selon la forme de leur section.",
+  },
+  "slice-the-prism": {
+    en: "Slide a triangle along a prism: area of the triangle times the length gives the volume.",
+    fr: "Fais glisser un triangle le long d'un prisme : l'aire du triangle fois la longueur donne le volume.",
+  },
+  "tent-volume": {
+    en: "Find the air inside a tent whose end is a triangle, and each camper's share.",
+    fr: "Trouve l'air contenu dans une tente à bout triangulaire, et la part de chaque campeur.",
+  },
+  "can-or-box": {
+    en: "Work out the volume of a can and of a box and drag the sign to see which holds more.",
+    fr: "Calcule le volume d'une conserve et d'une boîte et glisse le signe pour voir laquelle contient le plus.",
+  },
+  "stack-of-coins": {
+    en: "Stack circles to build a cylinder: base area times the number of coins is the volume.",
+    fr: "Empile des disques pour construire un cylindre : l'aire de la base fois le nombre de pièces donne le volume.",
+  },
+  "sprinter-vs-cyclist": {
+    en: "Work out each racer's speed in the same unit and drag the sign to name the winner.",
+    fr: "Calcule la vitesse de chaque coureur dans la même unité et glisse le signe pour nommer le gagnant.",
+  },
+  "dst-triangle-sort": {
+    en: "Sort each story under the formula that finds its unknown: speed, distance or time.",
+    fr: "Trie chaque histoire sous la formule qui trouve son inconnue : vitesse, distance ou durée.",
+  },
+  "speed-converter-race": {
+    en: "Match speeds in km/h, m/s and mph that are the same.",
+    fr: "Associe les vitesses en km/h, m/s et mph qui sont les mêmes.",
+  },
+  "unit-chain-puzzle": {
+    en: "Build a chain of unit fractions that cancels the old units and gives the new ones.",
+    fr: "Construis une chaîne de fractions d'unités qui élimine les anciennes unités et donne les nouvelles.",
+  },
+  "word-to-expression-match": {
+    en: "Match a sentence like '5 more than a number' to the expression with the letter x.",
+    fr: "Associe une phrase comme « 5 de plus qu'un nombre » à l'expression avec la lettre x.",
+  },
+  "function-machine-build": {
+    en: "Drag the steps into a machine so that it turns x into the given expression.",
+    fr: "Glisse les étapes dans une machine pour qu'elle transforme x en l'expression donnée.",
+  },
+  "like-terms-sorter": {
+    en: "Sort term tiles into the bag of their family: same letters, same powers.",
+    fr: "Trie des tuiles dans le sac de leur famille : mêmes lettres, mêmes puissances.",
+  },
+  "algebra-tiles-lab": {
+    en: "Name the parts of an expression: coefficients, the constant and the number of terms.",
+    fr: "Nomme les parties d'une expression : coefficients, constante et nombre de termes.",
+  },
+  "tile-collector": {
+    en: "Collect matching tiles together and let opposite tiles cancel to simplify an expression.",
+    fr: "Rassemble les tuiles semblables et laisse les tuiles opposées s'annuler pour réduire une expression.",
+  },
+  "simplify-slip-hunt": {
+    en: "Hunt the slips: sort pupils' simplifications into correct ones and mistakes.",
+    fr: "Traque les erreurs : trie des réductions d'élèves entre justes et fausses.",
+  },
+  "substitution-scavenger": {
+    en: "Plug real measures into a formula such as P = 2l + 2w and fill in each step.",
+    fr: "Mets de vraies mesures dans une formule comme P = 2l + 2w et remplis chaque étape.",
+  },
+  "value-or-not": {
+    en: "Match each expression, with its value of x, to the number it gives.",
+    fr: "Associe chaque expression, avec sa valeur de x, au nombre qu'elle donne.",
+  },
+  "negative-sub-sprint": {
+    en: "Put negative numbers into expressions and fill in each step with the right signs.",
+    fr: "Mets des nombres négatifs dans des expressions et remplis chaque étape avec les bons signes.",
+  },
+  "bracket-your-negative": {
+    en: "Hunt the missing bracket: sort substitutions with negative numbers into right and wrong.",
+    fr: "Traque la parenthèse oubliée : trie des remplacements par des nombres négatifs entre justes et faux.",
+  },
+  "bracket-boxes": {
+    en: "Expand a bracket by multiplying every term inside, box by box.",
+    fr: "Développe une parenthèse en multipliant chaque terme, boîte par boîte.",
+  },
+  "expand-slip-hunt": {
+    en: "Hunt the term the bracket missed: sort expansions into correct ones and slips.",
+    fr: "Traque le terme oublié : trie des développements entre justes et erreurs.",
+  },
+  "function-machine-reverse": {
+    en: "Read the output of a machine and work back to the input by undoing each step.",
+    fr: "Lis la sortie d'une machine et remonte jusqu'à l'entrée en défaisant chaque étape.",
+  },
+  "mystery-machine-guess": {
+    en: "Look at the inputs and outputs and find the rule hidden inside the machine.",
+    fr: "Observe les entrées et les sorties et trouve la règle cachée dans la machine.",
+  },
+  "balance-scales-two-step": {
+    en: "Keep the scales level: undo two steps on both pans to find x.",
+    fr: "Garde la balance en équilibre : défais deux étapes sur les deux plateaux pour trouver x.",
+  },
+  "check-your-x": {
+    en: "Test values in an equation and sort them into solutions and non-solutions.",
+    fr: "Teste des valeurs dans une équation et trie-les entre solutions et non-solutions.",
+  },
+  "equation-from-story": {
+    en: "Build the equation a story describes, then solve it for n.",
+    fr: "Construis l'équation que décrit une histoire, puis résous-la pour trouver n.",
+  },
+  "think-of-a-number": {
+    en: "Match each think-of-a-number riddle to the equation that hides inside it.",
+    fr: "Associe chaque énigme « je pense à un nombre » à l'équation qu'elle cache.",
+  },
+  "nth-term-matchsticks": {
+    en: "Find the rule of a matchstick pattern, then use it to predict figure 50.",
+    fr: "Trouve la règle d'un motif d'allumettes, puis prédis la figure 50.",
+  },
+  "difference-detective": {
+    en: "Find the step d of a sequence and its zero term, the two clues to the nth term.",
+    fr: "Trouve le pas d d'une suite et son terme zéro, les deux indices du terme général.",
+  },
+  "multiplier-machine": {
+    en: "Turn a percent change into its multiplier, then run a number through the machine.",
+    fr: "Transforme une variation en pourcentage en multiplicateur, puis fais passer un nombre dans la machine.",
+  },
+  "percent-to-multiplier-match": {
+    en: "Match each change like +40% or −15% to the number you multiply by.",
+    fr: "Associe chaque variation comme +40 % ou −15 % au nombre par lequel on multiplie.",
+  },
+  "why-not-back-to-start": {
+    en: "Go up a percent, then down the same percent, and discover you do not land back at the start.",
+    fr: "Monte d'un pourcentage, redescends du même, et découvre que tu ne reviens pas au départ.",
+  },
+  "chain-the-change": {
+    en: "Chain two percent changes into one multiplier by multiplying their multipliers.",
+    fr: "Enchaîne deux variations en un seul multiplicateur en multipliant leurs multiplicateurs.",
+  },
+  "undo-the-percent": {
+    en: "Know the value after a percent change and divide by the multiplier to find the original.",
+    fr: "Connais la valeur après une variation et divise par le multiplicateur pour retrouver le départ.",
+  },
+  "sale-detective": {
+    en: "Match sale signs to the price before the change by working backwards.",
+    fr: "Associe des panneaux de soldes au prix d'avant la variation en remontant le temps.",
+  },
+  "percent-error-dartboard": {
+    en: "Find how far off a guess is, as a percent of the true value.",
+    fr: "Trouve de combien une estimation se trompe, en pourcentage de la vraie valeur.",
+  },
+  "estimate-then-error": {
+    en: "Sort guesses into close and far by their percent error.",
+    fr: "Trie des estimations en proches et éloignées selon leur erreur en pourcentage.",
+  },
+  "ratio-simplifier": {
+    en: "Write a ratio a : b as 1 : n by dividing both sides by the first number.",
+    fr: "Écris un rapport a : b sous la forme 1 : n en divisant les deux termes par le premier nombre.",
+  },
+  "which-mix-is-stronger": {
+    en: "Put juice and water mixes in order of strength by comparing them as 1 : n.",
+    fr: "Range des mélanges de jus et d'eau par force en les comparant sous la forme 1 : n.",
+  },
+  "three-part-share": {
+    en: "Share a quantity in a three-part ratio and check the shares add back up.",
+    fr: "Partage une quantité selon un rapport à trois parts et vérifie que le total revient.",
+  },
+  "ratio-recipe-split": {
+    en: "Match each ingredient of a recipe to its amount from a three-part ratio.",
+    fr: "Associe chaque ingrédient d'une recette à sa quantité grâce à un rapport à trois parts.",
+  },
+  "find-the-k": {
+    en: "Find the constant k of a mystery machine, then predict its next answer.",
+    fr: "Trouve la constante k d'une machine mystère, puis prévois sa prochaine réponse.",
+  },
+  "proportion-table-fill": {
+    en: "Find k from one column and complete a proportion table.",
+    fr: "Trouve k avec une colonne et complète un tableau de proportionnalité.",
+  },
+  "direct-or-inverse": {
+    en: "Sort tables of pairs into direct and inverse proportion.",
+    fr: "Trie des tableaux de couples en proportionnalité directe et inverse.",
+  },
+  "workers-and-days": {
+    en: "More workers, fewer days: keep the product the same and find the new time.",
+    fr: "Plus d'ouvriers, moins de jours : garde le produit et trouve la nouvelle durée.",
+  },
+  "recipe-scaler-trap": {
+    en: "Fix a recipe a pupil scaled by adding, using one multiplying factor instead.",
+    fr: "Corrige une recette qu'un élève a agrandie en ajoutant, avec un seul facteur multiplicatif.",
+  },
+  "add-or-multiply-sort": {
+    en: "Sort rules shown by two examples into adding the same number or multiplying by it.",
+    fr: "Trie des règles montrées par deux exemples : ajouter le même nombre ou multiplier par lui.",
+  },
+  "fraction-balance-signs": {
+    en: "Rename signed fractions to the same denominator, then combine them on the balance.",
+    fr: "Réécris des fractions signées avec le même dénominateur, puis combine-les sur la balance.",
+  },
+  "signed-fraction-walk": {
+    en: "Match each trip of fraction hops on the number line to where it ends.",
+    fr: "Associe chaque trajet de sauts fractionnaires sur la droite numérique à son point d'arrivée.",
+  },
+  "how-many-quarters": {
+    en: "Divide signed fractions by counting pieces first, then fixing the sign.",
+    fr: "Divise des fractions signées en comptant d'abord les morceaux, puis en réglant le signe.",
+  },
+  "sign-fraction-slip-hunt": {
+    en: "Sort worked products and quotients of signed fractions into correct ones and slips.",
+    fr: "Trie des produits et des quotients de fractions signées en calculs justes et en erreurs.",
+  },
+  "signed-decimal-mixer": {
+    en: "Match signed decimal and fraction calculations to their results: sign first, then size.",
+    fr: "Associe des calculs de décimaux et de fractions signés à leurs résultats : le signe d'abord, puis la grandeur.",
+  },
+  "fraction-of-fraction-folds": {
+    en: "Fold a fraction into a fraction: multiply the tops and the bottoms, then simplify.",
+    fr: "Plie une fraction en fraction : multiplie les numérateurs et les dénominateurs, puis simplifie.",
+  },
+  "overlap-grid-fractions": {
+    en: "Shade a fraction of the columns and of the rows; the overlap is the product.",
+    fr: "Colorie une fraction des colonnes et des lignes ; le chevauchement est le produit.",
+  },
+  "stacked-fraction-solver": {
+    en: "Rewrite a fraction over a fraction as a division, flip, multiply and simplify.",
+    fr: "Réécris une fraction sur une fraction en division, inverse, multiplie et simplifie.",
+  },
+  "complex-match": {
+    en: "Match each stacked fraction to its simple value.",
+    fr: "Associe chaque fraction empilée à sa valeur simple.",
+  },
+  "slow-snail-rates": {
+    en: "Find the amount for one hour from a fractional amount and a fractional time.",
+    fr: "Trouve la quantité pour une heure à partir d'une quantité et d'un temps fractionnaires.",
+  },
+  "rate-per-one-cards": {
+    en: "Match each fractional quantity and cost to the price of one.",
+    fr: "Associe chaque quantité et chaque coût fractionnaires au prix d'un seul.",
+  },
+  "cross-multiply-duel": {
+    en: "Cross-multiply two fractions and drop the symbol that says which one wins.",
+    fr: "Fais le produit en croix de deux fractions et dépose le symbole qui dit laquelle gagne.",
+  },
+  "cross-why-explorer": {
+    en: "See cross-multiplying as renaming both fractions over the same bottom.",
+    fr: "Vois le produit en croix comme une réécriture des deux fractions sur le même dénominateur.",
+  },
+  "recurring-detective": {
+    en: "Divide a fraction digit by digit and spot when the decimal stops or repeats.",
+    fr: "Divise une fraction chiffre par chiffre et repère quand le décimal s'arrête ou se répète.",
+  },
+  "terminate-or-repeat-sort": {
+    en: "Predict from the denominator whether each fraction ends or repeats, and sort them.",
+    fr: "Prédis d'après le dénominateur si chaque fraction se termine ou se répète, et trie-les.",
+  },
+  "is-point-nine-nine-one": {
+    en: "Put the steps of a proof that 0.999… = 1 in order.",
+    fr: "Remets dans l'ordre les étapes d'une preuve que 0,999… = 1.",
+  },
+  "five-faces-of-a-fraction": {
+    en: "Sort cards showing a fraction as a division, a decimal, a percent, a ratio or a picture.",
+    fr: "Trie des cartes qui montrent une fraction en division, décimal, pourcentage, rapport ou image.",
+  },
+  "square-garden": {
+    en: "Lay square tiles as one big square and read the root as the length of its side.",
+    fr: "Dispose des carreaux en un grand carré et lis la racine comme la longueur de son côté.",
+  },
+  "root-or-not-wall": {
+    en: "Sort numbers into perfect squares, perfect cubes, both or neither.",
+    fr: "Trie des nombres en carrés parfaits, cubes parfaits, les deux ou aucun.",
+  },
+  "cube-stack-builder": {
+    en: "Build a cube from unit blocks and read the cube root as the length of its edge.",
+    fr: "Construis un cube avec des blocs et lis la racine cubique comme la longueur de son arête.",
+  },
+  "root-match-up": {
+    en: "Match each square root or cube root card with the number it comes from.",
+    fr: "Associe chaque carte de racine carrée ou cubique au nombre dont elle vient.",
+  },
+  "root-squeeze": {
+    en: "Trap a root between two neighbouring whole numbers, then between two tenths.",
+    fr: "Coince une racine entre deux entiers voisins, puis entre deux dixièmes.",
+  },
+  "guess-and-square": {
+    en: "Square your guess and decide whether to raise it or lower it, closing in on a root.",
+    fr: "Élève ton essai au carré et décide de le monter ou de le baisser, pour approcher une racine.",
+  },
+  "factor-tree-forest": {
+    en: "Grow a factor tree and write the number with prime factors and indices, like 2³ × 3² × 5.",
+    fr: "Fais pousser un arbre de facteurs et écris le nombre avec ses facteurs premiers et exposants, comme 2³ × 3² × 5.",
+  },
+  "prime-or-break": {
+    en: "Decide for each branch of a factor tree: it is prime so stop, or it splits again.",
+    fr: "Pour chaque branche d'un arbre de facteurs : elle est première et on s'arrête, ou on la coupe encore.",
+  },
+  "overlap-circles-hcf": {
+    en: "Put the shared primes in the overlap of two circles and multiply them to get the HCF.",
+    fr: "Mets les nombres premiers communs dans la zone commune de deux cercles et multiplie-les pour obtenir le PGCD.",
+  },
+  "biggest-tile": {
+    en: "Sort tile sizes: the biggest square tile that covers a floor exactly, the ones that fit but are smaller, and the ones that do not fit.",
+    fr: "Trie des tailles de carreaux : le plus grand qui couvre exactement un sol, ceux qui conviennent en plus petit, et ceux qui ne conviennent pas.",
+  },
+  "gear-meet": {
+    en: "Two gears with different teeth: find after how many teeth their marks touch again, the LCM.",
+    fr: "Deux engrenages avec un nombre de dents différent : trouve après combien de dents leurs repères se retouchent, le PPCM.",
+  },
+  "overlap-circles-lcm": {
+    en: "Build the LCM from the prime factors of both numbers, shared primes counted once.",
+    fr: "Construis le PPCM avec les facteurs premiers des deux nombres, les nombres communs comptés une seule fois.",
+  },
+  "root-by-factors": {
+    en: "Group the prime factors in pairs or threes and take one of each group to find a root.",
+    fr: "Groupe les facteurs premiers par deux ou par trois et prends-en un de chaque groupe pour trouver une racine.",
+  },
+  "perfect-power-test": {
+    en: "Look at the exponents of a factorised number and sort it: square, cube, both or neither.",
+    fr: "Regarde les exposants d'un nombre factorisé et trie-le : carré, cube, les deux ou aucun.",
+  },
+  "euclid-rectangles": {
+    en: "Tile a rectangle with the biggest squares again and again to find the HCF.",
+    fr: "Pave un rectangle avec les plus grands carrés, encore et encore, pour trouver le PGCD.",
+  },
+  "factor-count-predictor": {
+    en: "Add 1 to each exponent and multiply to predict how many factors a number has.",
+    fr: "Ajoute 1 à chaque exposant et multiplie pour prédire combien de diviseurs a un nombre.",
+  },
+  "clock-remainders": {
+    en: "Move the clock hand forward by many hours and use the remainder of the division by 12.",
+    fr: "Avance l'aiguille de l'horloge de beaucoup d'heures et utilise le reste de la division par 12.",
+  },
+  "sieve-and-pattern-hunt": {
+    en: "Paint the numbers that leave a given remainder and spot the pattern they make on the chart.",
+    fr: "Colorie les nombres qui laissent un reste donné et repère la régularité qu'ils dessinent sur la grille.",
+  },
+  "nines-check-clock": {
+    en: "Add the digits again and again to find the digital root of a number.",
+    fr: "Additionne les chiffres encore et encore pour trouver la racine numérique d'un nombre.",
+  },
+  "square-sprint": {
+    en: "Drop the answers for a stack of squares and cubes, with no clock.",
+    fr: "Dépose les réponses d'une pile de carrés et de cubes, sans chronomètre.",
+  },
+  "square-memory-pairs": {
+    en: "Find the pairs: match each square or cube with its value.",
+    fr: "Trouve les paires : associe chaque carré ou cube à sa valeur.",
+  },
+  "doubling-ladder": {
+    en: "Climb the powers of 2: put the numbers on the rungs, each double the one below.",
+    fr: "Monte les puissances de 2 : place les nombres sur les barreaux, chacun double du précédent.",
+  },
+  "chessboard-grains": {
+    en: "The grains double on every square: fill in the squares and find how fast it grows.",
+    fr: "Les grains doublent à chaque case : remplis les cases et vois comme ça grandit vite.",
+  },
+  "fermi-quest": {
+    en: "Round each fact to 1 significant figure and multiply to estimate a big number.",
+    fr: "Arrondis chaque donnée à 1 chiffre significatif et multiplie pour estimer un grand nombre.",
+  },
+  "fermi-chain-builder": {
+    en: "Pick the facts that make the chain for a big question, and leave out the others.",
+    fr: "Choisis les données qui forment la chaîne d'une grande question, et laisse les autres.",
+  },
+  "ballpark-bouncer": {
+    en: "Check claimed answers with a quick estimate: let in the near ones, bounce the far ones.",
+    fr: "Vérifie des réponses avec une estimation rapide : laisse entrer les proches, refoule les éloignées.",
+  },
+  "estimate-before-you-press": {
+    en: "Predict with rounded numbers, then reveal the exact answer and compare.",
+    fr: "Prédis avec des nombres arrondis, puis révèle la réponse exacte et compare.",
+  },
+  "three-way-check": {
+    en: "Friends disagree: test each answer by undoing the operation or with a second method.",
+    fr: "Des amis ne sont pas d'accord : teste chaque réponse en défaisant l'opération ou avec une autre méthode.",
+  },
+  "undo-to-verify": {
+    en: "Undo the operations, last step first, to get back to the starting number.",
+    fr: "Défais les opérations, la dernière étape d'abord, pour retrouver le nombre de départ.",
+  },
+  "bracket-bandit": {
+    en: "Catch the slip in a worked calculation with negatives and brackets.",
+    fr: "Attrape l'erreur dans un calcul résolu avec des négatifs et des parenthèses.",
+  },
+  "order-chain-builder": {
+    en: "Put the steps of a calculation in the order you would do them.",
+    fr: "Mets les étapes d'un calcul dans l'ordre où tu les ferais.",
+  },
+  "power-order-puzzle": {
+    en: "The same numbers with brackets in different places: match each expression to its value.",
+    fr: "Les mêmes nombres avec des parenthèses ailleurs : associe chaque expression à sa valeur.",
+  },
+  "which-first-sort": {
+    en: "Sort the operations of an expression into what is done first, second and last.",
+    fr: "Trie les opérations d'une expression : en premier, en deuxième et en dernier.",
+  },
+  "column-why": {
+    en: "Match each piece of an area model to a partial product of the column method.",
+    fr: "Associe chaque morceau d'un modèle d'aire à un produit partiel de la multiplication posée.",
+  },
+  "distribute-detective": {
+    en: "Sort mental maths tricks into the ones that work and the broken ones.",
+    fr: "Trie des astuces de calcul mental : celles qui marchent et celles qui sont cassées.",
+  },
+  "binomial-area-lab": {
+    en: "Build the rectangle of (x + p)(x + q) and read its four area parts.",
+    fr: "Construis le rectangle de (x + p)(x + q) et lis ses quatre aires.",
+  },
+  "match-area-to-product": {
+    en: "Match each product of two brackets to the sum of its four area pieces.",
+    fr: "Associe chaque produit de deux parenthèses à la somme de ses quatre aires.",
+  },
+  "index-law-machine": {
+    en: "Write out the factors, then drop in the power the machine makes.",
+    fr: "Écris les facteurs, puis dépose la puissance que la machine fabrique.",
+  },
+  "index-law-slip-hunt": {
+    en: "Hunt the slips among products of powers with the same base.",
+    fr: "Chasse les erreurs parmi des produits de puissances de même base.",
+  },
 };
