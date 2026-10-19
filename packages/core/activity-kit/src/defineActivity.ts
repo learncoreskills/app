@@ -60,7 +60,7 @@ export function defineActivity(definition: ActivityDefinition): Activity {
       data.competencyId !== undefined && manifest.competencyIds.includes(data.competencyId)
         ? data.competencyId
         : manifest.competencyIds[0]!;
-    return { ...data, id: `${manifest.id}-${tier}-${seed}`, grade: tier, competencyId };
+    return { ...data, id: `${manifest.id}-${typeof data.idPart === "string" ? `${data.idPart}-` : ""}${tier}-${seed}`, grade: tier, competencyId };
   }
 
   function presentation(question: ActivityQuestion, lang: "en" | "fr"): QuestionPresentationResult {

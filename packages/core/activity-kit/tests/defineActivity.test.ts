@@ -197,3 +197,10 @@ describe("preschool tier", () => {
     expect(() => a.generateQuestion("Q" as never, 1)).toThrow(/not offered/);
   });
 });
+
+describe("idPart", () => {
+  it("inserts the variant label in the question id", () => {
+    const a = defineActivity(numericDefinition({ generate: () => ({ idPart: "sub", correctValue: 1 }) }));
+    expect(a.generateQuestion(1, 7).id).toBe("add-small-sub-1-7");
+  });
+});

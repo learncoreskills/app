@@ -14,6 +14,8 @@ export type Translate = (key: string, vars?: Record<string, string | number>) =>
 export interface ActivityQuestion extends Question {
   grade: number | "P";
   competencyId: string;
+  /** Optional: a variant label inserted in the question id (`<id>-<idPart>-<tier>-<seed>`), for ids that predate the activity folder. */
+  idPart?: string;
   correctId?: string;
   optionIds?: string[];
   correctValue?: number;
@@ -25,6 +27,8 @@ export interface ActivityQuestion extends Question {
 export interface QuestionData {
   /** Optional: one of the manifest competencyIds (default: the first). */
   competencyId?: string;
+  /** Optional: a variant label inserted in the question id (`<id>-<idPart>-<tier>-<seed>`), for ids that predate the activity folder. */
+  idPart?: string;
   correctId?: string;
   optionIds?: string[];
   correctValue?: number;
