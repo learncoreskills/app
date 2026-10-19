@@ -29,6 +29,11 @@ export default defineConfig({
         find: /^@learncoreskills\/((?:baseline|mental|number-sense|place-value|syllabus-content|template)-[a-z0-9-]+)$/,
         replacement: `${new URL("../../node_modules/@learncoreskills/subject-math/packages/", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")}$1/src/index.ts`,
       },
+      {
+        // topic-kit is a workspace of the tarball too (mirrors tsconfig.json's path).
+        find: /^@learncoreskills\/topic-kit$/,
+        replacement: new URL("../../node_modules/@learncoreskills/subject-math/packages/topic-kit/src/index.ts", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"),
+      },
     ],
   },
   test: {
