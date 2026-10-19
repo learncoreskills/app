@@ -26,6 +26,12 @@ export interface ActivityManifest {
   competencyIds: string[];
   /** Tiers within each competency's own 1..gradeCount scale (>= 1). */
   tiers: (number | "P")[];
+  /** Optional: the exercise key when it differs from the id (kept for routes that predate the activity folder). */
+  key?: string;
+  /** Optional: share of the skill score this activity carries (default 1). */
+  weight?: number;
+  /** Optional: a short label per competency id, for activities that train several. */
+  competencyLabels?: Record<string, string>;
   /** Emoji or art key. */
   icon: string;
   defaults?: ActivityDefaults;

@@ -75,3 +75,14 @@ describe("preschool tier", () => {
     expect(validateManifest({ ...base, tiers: ["Q"] as unknown as number[] }).length).toBeGreaterThan(0);
   });
 });
+
+describe("exercise metadata fields", () => {
+  it("accepts key, weight and competencyLabels and rejects bad values", () => {
+    const ok = { ...numericManifest, key: "addition", weight: 0.5, competencyLabels: { "c-add": "Adding" } };
+    expect(validateManifest(ok)).toEqual([]);
+    expect(validateManifest({ ...ok, key: "Not Kebab" })).toContain("key must be kebab-case");
+    expect(validateManifest({ ...ok, weight: 0 })).toContain("weight must be a number > 0");
+    expect(validateManifest({ ...ok, competencyLabels: { a: 1 } })).toContain("competencyLabels must map competency ids to text");
+    expect(validateManifest({ ...ok, competencyLabels: [] })).toContain("competencyLabels must map competency ids to text");
+  });
+});

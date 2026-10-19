@@ -13,6 +13,9 @@
     "competencyIds": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
     "tiers": { "type": "array", "minItems": 1, "items": { "oneOf": [{ "type": "integer", "minimum": 1 }, { "const": "P" }] } },
     "icon": { "type": "string", "minLength": 1 },
+    "key": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "weight": { "type": "number", "exclusiveMinimum": 0 },
+    "competencyLabels": { "type": "object", "additionalProperties": { "type": "string" } },
     "defaults": {
       "type": "object",
       "additionalProperties": false,

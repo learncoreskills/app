@@ -3,7 +3,7 @@ import { INTERFACE_VERSION, type ActivityManifest } from "@learncoreskills/subje
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const SEMVER = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$/;
 const FORMATS = ["choice", "numeric", "scene"];
-const KEYS = ["id", "version", "interfaceVersion", "format", "competencyIds", "tiers", "icon", "defaults", "settings"];
+const KEYS = ["id", "version", "interfaceVersion", "format", "competencyIds", "tiers", "icon", "key", "weight", "competencyLabels", "defaults", "settings"];
 
 /** Base limits for per-session question counts. */
 export const MIN_QUESTION_COUNT = 1;
@@ -63,6 +63,11 @@ export function validateManifest(manifest: unknown): string[] {
     problems.push("tiers must be a non-empty array of positive integers or \"P\"");
   }
   if (typeof m.icon !== "string" || m.icon === "") problems.push("icon must be a non-empty string");
+  if (m.key !== undefined && (typeof m.key !== "string" || !KEBAB.test(m.key))) problems.push("key must be kebab-case");
+  if (m.weight !== undefined && (typeof m.weight !== "number" || !(m.weight > 0))) problems.push("weight must be a number > 0");
+  if (m.competencyLabels !== undefined && (!isPlainObject(m.competencyLabels) || Object.values(m.competencyLabels).some((v) => typeof v !== "string"))) {
+    problems.push("competencyLabels must map competency ids to text");
+  }
   if (m.defaults !== undefined) problems.push(...validateDefaults(m.defaults));
   if (m.settings !== undefined && !isPlainObject(m.settings)) problems.push("settings must be an object");
   return problems;
