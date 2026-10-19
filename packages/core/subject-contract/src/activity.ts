@@ -50,6 +50,7 @@ export interface SessionOptions {
 export interface ActivityModule<Q extends Question = Question, A = unknown> extends Plugin<Q, A> {
   manifest: ActivityManifest;
   strings: { en: Record<string, string>; fr: Record<string, string> };
+  generateQuestion(tier: number | "P", seed: number): Q;
   createSession(tier: number | "P", seed: number, opts?: SessionOptions): { grade: number | "P"; questions: Q[] };
   createMasterySignal(
     q: Q,
