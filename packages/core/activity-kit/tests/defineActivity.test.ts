@@ -204,3 +204,16 @@ describe("idPart", () => {
     expect(a.generateQuestion(1, 7).id).toBe("add-small-sub-1-7");
   });
 });
+
+describe("mixed presentation kind", () => {
+  it("lets a choice activity show an equation question", () => {
+    const a = defineActivity(
+      choiceDefinition({ present: (q, t) => ({ ...choiceDefinition().present(q, t), kind: "equation", correctAnswer: 3 }) }),
+    );
+    const out = a.toPresentation!(a.generateQuestion(1, 1), "en");
+    expect(out.presentation.kind).toBe("equation");
+    expect(out.correctAnswer).toBe(3);
+    const b = defineActivity(numericDefinition({ present: (q, t) => ({ ...numericDefinition().present(q, t), kind: "choice", options: [] }) }));
+    expect(b.toPresentation!(b.generateQuestion(1, 1), "en").presentation.kind).toBe("choice");
+  });
+});

@@ -65,7 +65,8 @@ export function defineActivity(definition: ActivityDefinition): Activity {
 
   function presentation(question: ActivityQuestion, lang: "en" | "fr"): QuestionPresentationResult {
     const p: ActivityPresentation = definition.present(question, t[lang]);
-    return format.toResult(p, p.correctAnswer ?? format.correctAnswer(question));
+    const shaper = p.kind === undefined ? format : FORMATS[p.kind === "equation" ? "numeric" : "choice"];
+    return shaper.toResult(p, p.correctAnswer ?? format.correctAnswer(question));
   }
 
   function createSession(tier: number | "P", seed: number, opts: SessionOptions = {}) {

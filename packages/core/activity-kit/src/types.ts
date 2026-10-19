@@ -38,6 +38,8 @@ export interface QuestionData {
 
 /** What `present` returns. `correctAnswer` defaults to the format's own (correctId / correctValue). */
 export interface ActivityPresentation {
+  /** Optional: show this question as a typed equation or a choice whatever the activity format (activities that mix both). */
+  kind?: "equation" | "choice";
   prompt: string;
   options?: { id: string; label: string; icon?: string }[];
   scene?: Scene;
