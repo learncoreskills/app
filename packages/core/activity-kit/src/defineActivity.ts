@@ -50,12 +50,12 @@ export function defineActivity(definition: ActivityDefinition): Activity {
   const check = definition.check ?? format.check;
   const t = { en: translator(strings.en, "en", manifest.id), fr: translator(strings.fr, "fr", manifest.id) };
 
-  function build(tier: number, seed: number, settings: unknown): ActivityQuestion {
-    if (!Number.isInteger(tier) || !manifest.tiers.includes(tier)) {
+  function build(tier: number | "P", seed: number, settings: unknown): ActivityQuestion {
+    if (!manifest.tiers.includes(tier)) {
       throw new Error(`tier ${String(tier)} is not offered by activity ${manifest.id} (tiers: ${manifest.tiers.join(", ")})`);
     }
     const rng = createRng(seed);
-    const data: QuestionData = format.prepare(definition.generate(tier, rng, settings), rng);
+    const data: QuestionData = format.prepare(definition.generate(tier === "P" ? 0 : tier, rng, settings), rng);
     const competencyId =
       data.competencyId !== undefined && manifest.competencyIds.includes(data.competencyId)
         ? data.competencyId
@@ -68,7 +68,7 @@ export function defineActivity(definition: ActivityDefinition): Activity {
     return format.toResult(p, p.correctAnswer ?? format.correctAnswer(question));
   }
 
-  function createSession(tier: number, seed: number, opts: SessionOptions = {}) {
+  function createSession(tier: number | "P", seed: number, opts: SessionOptions = {}) {
     const count = opts.questionCount ?? manifest.defaults?.questionCount ?? DEFAULT_QUESTION_COUNT;
     if (!isValidQuestionCount(count)) throw new Error(`questionCount ${String(count)} is outside 1-30`);
     if (opts.timeLimitMs !== undefined && !isValidTimeLimit(opts.timeLimitMs)) {
@@ -92,7 +92,7 @@ export function defineActivity(definition: ActivityDefinition): Activity {
   ): MasterySignal {
     return {
       competencyId: question.competencyId,
-      grade: question.grade,
+      grade: question.grade as number, // "P" passes through at runtime like the legacy baseline plugins
       correct,
       timeMs,
       timestamp,

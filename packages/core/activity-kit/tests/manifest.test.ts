@@ -67,3 +67,11 @@ describe("validateManifest", () => {
     expect(new RegExp(props.id!.pattern as string).test("Add")).toBe(false);
   });
 });
+
+describe("preschool tier", () => {
+  it("accepts \"P\" next to numeric tiers and rejects other strings", () => {
+    const base = { ...numericManifest, tiers: ["P", 1] as unknown as number[] };
+    expect(validateManifest(base)).toEqual([]);
+    expect(validateManifest({ ...base, tiers: ["Q"] as unknown as number[] }).length).toBeGreaterThan(0);
+  });
+});

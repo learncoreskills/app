@@ -52,8 +52,8 @@ export function runConformance(activity: Activity, options: ConformanceOptions =
     for (let seed = 1; seed <= seeds; seed++) {
       const where = `tier ${tier} seed ${seed}`;
       try {
-        const q = activity.generateQuestion(tier, seed);
-        if (JSON.stringify(q) !== JSON.stringify(activity.generateQuestion(tier, seed))) {
+        const q = activity.generateQuestion(tier as number, seed);
+        if (JSON.stringify(q) !== JSON.stringify(activity.generateQuestion(tier as number, seed))) {
           failures.push(`${where}: generation is not deterministic`);
         }
         const en = activity.toPresentation!(q, "en");

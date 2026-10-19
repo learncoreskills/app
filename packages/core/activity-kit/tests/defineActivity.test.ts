@@ -187,3 +187,13 @@ describe("defineActivity (base activity)", () => {
     expect(numericActivity().strings).toBe(strings);
   });
 });
+
+describe("preschool tier", () => {
+  it("offers \"P\", keeps it as the grade and generates at tier 0", () => {
+    const a = defineActivity(numericDefinition({ manifest: { ...numericManifest, tiers: ["P", 1] } }));
+    const q = a.generateQuestion("P" as never, 1);
+    expect(q.grade).toBe("P");
+    expect(q.id).toBe("add-small-P-1");
+    expect(() => a.generateQuestion("Q" as never, 1)).toThrow(/not offered/);
+  });
+});

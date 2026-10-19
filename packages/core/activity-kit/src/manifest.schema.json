@@ -11,7 +11,7 @@
     "interfaceVersion": { "type": "integer", "minimum": 1 },
     "format": { "enum": ["choice", "numeric", "scene"] },
     "competencyIds": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
-    "tiers": { "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 1 } },
+    "tiers": { "type": "array", "minItems": 1, "items": { "oneOf": [{ "type": "integer", "minimum": 1 }, { "const": "P" }] } },
     "icon": { "type": "string", "minLength": 1 },
     "defaults": {
       "type": "object",

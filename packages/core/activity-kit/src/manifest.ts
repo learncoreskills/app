@@ -59,8 +59,8 @@ export function validateManifest(manifest: unknown): string[] {
   if (!Array.isArray(m.competencyIds) || m.competencyIds.length < 1 || m.competencyIds.some((c) => typeof c !== "string" || c === "")) {
     problems.push("competencyIds must be a non-empty array of ids");
   }
-  if (!Array.isArray(m.tiers) || m.tiers.length < 1 || m.tiers.some((t) => !Number.isInteger(t) || (t as number) < 1)) {
-    problems.push("tiers must be a non-empty array of positive integers");
+  if (!Array.isArray(m.tiers) || m.tiers.length < 1 || m.tiers.some((t) => t !== "P" && (!Number.isInteger(t) || (t as number) < 1))) {
+    problems.push("tiers must be a non-empty array of positive integers or \"P\"");
   }
   if (typeof m.icon !== "string" || m.icon === "") problems.push("icon must be a non-empty string");
   if (m.defaults !== undefined) problems.push(...validateDefaults(m.defaults));

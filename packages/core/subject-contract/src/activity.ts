@@ -25,7 +25,7 @@ export interface ActivityManifest {
   /** Each must exist in the subject's competency pool (>= 1). */
   competencyIds: string[];
   /** Tiers within each competency's own 1..gradeCount scale (>= 1). */
-  tiers: number[];
+  tiers: (number | "P")[];
   /** Emoji or art key. */
   icon: string;
   defaults?: ActivityDefaults;
@@ -44,7 +44,7 @@ export interface SessionOptions {
 export interface ActivityModule<Q extends Question = Question, A = unknown> extends Plugin<Q, A> {
   manifest: ActivityManifest;
   strings: { en: Record<string, string>; fr: Record<string, string> };
-  createSession(tier: number, seed: number, opts?: SessionOptions): { grade: number; questions: Q[] };
+  createSession(tier: number | "P", seed: number, opts?: SessionOptions): { grade: number | "P"; questions: Q[] };
   createMasterySignal(
     q: Q,
     correct: boolean,

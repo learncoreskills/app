@@ -12,7 +12,7 @@ export type Translate = (key: string, vars?: Record<string, string | number>) =>
  * - numeric: `correctValue`
  */
 export interface ActivityQuestion extends Question {
-  grade: number;
+  grade: number | "P";
   competencyId: string;
   correctId?: string;
   optionIds?: string[];
