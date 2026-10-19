@@ -11,6 +11,9 @@ import {
 import { createRng, type Rng } from "./rng.js";
 import type { ActivityPresentation, ActivityQuestion, QuestionData, Translate } from "./types.js";
 
+/** How many redraws a session tries to find a question it has not used yet. */
+const UNIQUE_ATTEMPTS = 200;
+
 export interface ActivityDefinition {
   /** Parsed `activity.json`; validated at define time. */
   manifest: ActivityManifest;
@@ -21,6 +24,11 @@ export interface ActivityDefinition {
   check?(question: ActivityQuestion, answer: unknown): boolean;
   /** Turns a question into its prompt/options/scene using `t` (the activity's own strings). */
   present(question: ActivityQuestion, t: Translate): ActivityPresentation;
+  /**
+   * Optional: no two questions of a session may share this key. `true` keys a question by its English
+   * presentation; a function gives its own key. A session redraws (up to 200 times) until the key is new.
+   */
+  unique?: boolean | ((question: ActivityQuestion) => string);
 }
 
 export type Activity = ActivityModule<ActivityQuestion, unknown>;
@@ -77,8 +85,29 @@ export function defineActivity(definition: ActivityDefinition): Activity {
     }
     const rng = createRng(seed);
     const questions: ActivityQuestion[] = [];
+    const keyOf =
+      definition.unique === undefined || definition.unique === false
+        ? undefined
+        : definition.unique === true
+          ? (q: ActivityQuestion) => JSON.stringify(presentation(q, "en").presentation)
+          : definition.unique;
+    const seen = new Set<string>();
     for (let i = 0; i < count; i++) {
-      questions.push(build(tier, Math.floor(rng() * 0xffffffff), opts.settings));
+      if (keyOf === undefined) {
+        questions.push(build(tier, Math.floor(rng() * 0xffffffff), opts.settings));
+        continue;
+      }
+      let drawn: ActivityQuestion | undefined;
+      for (let attempt = 0; attempt < UNIQUE_ATTEMPTS && drawn === undefined; attempt++) {
+        const candidate = build(tier, Math.floor(rng() * 0xffffffff), opts.settings);
+        const key = keyOf(candidate);
+        if (!seen.has(key)) {
+          seen.add(key);
+          drawn = candidate;
+        }
+      }
+      if (drawn === undefined) throw new Error(`activity ${manifest.id}: not enough distinct questions for one session`);
+      questions.push(drawn);
     }
     return { grade: tier, questions };
   }

@@ -217,3 +217,17 @@ describe("mixed presentation kind", () => {
     expect(b.toPresentation!(b.generateQuestion(1, 1), "en").presentation.kind).toBe("choice");
   });
 });
+
+describe("unique sessions", () => {
+  it("redraws until each question differs, and fails when the pool is too small", () => {
+    const small = defineActivity(numericDefinition({ generate: (_tier, rng) => ({ correctValue: 1 + Math.floor(rng() * 12), a: 1, b: 1 }), unique: (q) => String(q.correctValue) }));
+    const values = small.createSession(1, 5, { questionCount: 10 }).questions.map((q) => q.correctValue);
+    expect(new Set(values).size).toBe(10);
+    const byText = defineActivity(numericDefinition({ generate: (_tier, rng) => ({ a: 1 + Math.floor(rng() * 20), b: 1, correctValue: 2 }), unique: true }));
+    expect(new Set(byText.createSession(1, 5, { questionCount: 10 }).questions.map((q) => q.a)).size).toBe(10);
+    const tiny = defineActivity(numericDefinition({ generate: () => ({ a: 1, b: 1, correctValue: 2 }), unique: true }));
+    expect(() => tiny.createSession(1, 5, { questionCount: 10 })).toThrow(/not enough distinct/);
+    const off = defineActivity(numericDefinition({ unique: false }));
+    expect(off.createSession(1, 5, { questionCount: 10 }).questions).toHaveLength(10);
+  });
+});
