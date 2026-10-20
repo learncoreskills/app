@@ -40,6 +40,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: app
+          lfs: true
 
       # learncoreskills/specs is a separate private repo, so the default GITHUB_TOKEN (scoped to
       # only this repo) can't see it — actions/checkout 404s resolving its default branch without
@@ -78,6 +79,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: app
+          lfs: true
 
       # apps/web/src/content/loadSpecs.ts build-time-globs the sibling specs repo (see the
       # `quality` job above) — the spec-status feature tracker's tests need this checked out too,
@@ -120,6 +122,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: app
+          lfs: true
 
       # See the same checkout in the `quality` job above for why READ_TOKEN is needed here for
       # cross-repo read access to the private learncoreskills/specs repo.
