@@ -37,6 +37,8 @@ export default defineConfig({
     ],
   },
   test: {
+    // Test workers load the whole subject and content index; the CI runner's default heap is too small.
+    execArgv: ["--max-old-space-size=4096"],
     environment: "jsdom",
     setupFiles: ["./src/test-setup.ts"],
     testTimeout: 60000,
