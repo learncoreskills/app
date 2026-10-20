@@ -4,6 +4,7 @@
  * app's own `vite build`), then executed under plain Node. Kept separate from `prerender.ts`
  * itself so the bundling driver stays a thin, un-bundled Node script.
  */
+import type { Language } from "@learncoreskills/preferences";
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
@@ -21,8 +22,15 @@ import {
 import { blogPosts } from "../src/content/index.js";
 import { fetchBlogBodiesForPrerender } from "../src/content/loadBlog.js";
 import type { LegalPageId } from "../src/content/loadLegal.js";
-import { subjectLabelFor } from "../src/domain/curriculum/subjectSyllabus.js";
+import { buildMathematicsSyllabusGrade } from "../src/domain/curriculum/syllabus.js";
+import type { SkillsFrameworkTier } from "../src/domain/curriculum/skillsFrameworkSkills.js";
+import {
+  buildReferenceSyllabusGrade,
+  subjectLabelFor,
+  type SyllabusRow,
+} from "../src/domain/curriculum/subjectSyllabus.js";
 import { pageMetadataFor } from "../src/seo/pageMetadata.js";
+import { subjectPageBodyHtml, type SubjectPageContext } from "../src/seo/prerenderSubjectBody.js";
 import { allRoutes } from "../src/seo/routes.js";
 import { buildRobotsTxt } from "../src/seo/robots.js";
 import { buildSitemapXml, sitemapEntriesFrom } from "../src/seo/sitemap.js";
@@ -337,6 +345,13 @@ function homeStaticFor(lang: "en" | "fr", description: string, subjects: [string
       </main>`;
 }
 
+/** A subject's grade rows at build time. Competencies load asynchronously in the app, so the static
+ *  pages use the framework's reference rows (the same rows the app shows before its data loads). */
+function rowsForPrerender(subjectId: string, tier: SkillsFrameworkTier, lang: Language): SyllabusRow[] {
+  if (subjectId === "mathematics") return buildMathematicsSyllabusGrade([], [], tier, () => {}, lang).rows;
+  return buildReferenceSyllabusGrade(subjectId, tier, lang);
+}
+
 /** Subject pages for the home page's link list, in route order. */
 function subjectLinksFor(routes: readonly RouteDescriptor[], lang: "en" | "fr"): [string, string][] {
   return routes
@@ -414,6 +429,7 @@ export async function runPrerender(distDir: string): Promise<void> {
   );
   const legacyRoutes = routes.filter((r) => r.kind === "legacyRedirect");
 
+  const subjectCtx: SubjectPageContext = { routes: canonicalRoutes, rowsFor: rowsForPrerender };
   for (const route of canonicalRoutes) {
     const metadata = pageMetadataFor(route);
     let html = pageHtmlFor(shellHtml, metadata);
@@ -426,7 +442,7 @@ export async function runPrerender(distDir: string): Promise<void> {
             ? blogBodyFor(route)
             : route.kind === "blogIndex"
               ? blogIndexBodyHtml(blogPosts, route.lang)
-              : "";
+              : subjectPageBodyHtml(route, subjectCtx) ?? "";
     html = withRootContent(html, `${bodyHtml}${footerHtml(route.lang)}`);
     writeFile(outputPathFor(distDir, route.lang, route.path), html);
   }

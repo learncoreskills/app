@@ -347,7 +347,7 @@ describe("PracticeSession", () => {
     const right = Array.from({ length: n }, (_, i) => String(i + 1)).join(", ");
     await user.click(screen.getByRole("button", { name: right }));
 
-    expect(screen.getByText("Correct!")).toBeInTheDocument();
+    expect(await screen.findByText("Correct!")).toBeInTheDocument();
     await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
     await flushMicrotasks();
     const answers = await getRecentAnswers(childId, subjectIdFor(exerciseKey));
