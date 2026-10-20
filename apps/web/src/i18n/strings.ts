@@ -3593,6 +3593,17 @@ export type PlainStringKey =
   | "activity.holdsMore.lessHint"
   | "nav.documentation"
   | "nav.blog"
+  | "nav.mentalMath"
+  | "mentalMath.heading"
+  | "mentalMath.site"
+  | "mentalMath.intro"
+  | "mentalMath.date"
+  | "mentalMath.start"
+  | "mentalMath.end"
+  | "mentalMath.score"
+  | "mentalMath.answers"
+  | "mentalMath.print"
+  | "mentalMath.newSheet"
   | "nav.parentArea"
   | "docsIndex.heading"
   | "docsIndex.intro"
@@ -7329,6 +7340,17 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "activity.holdsMore.lessHint": "Less means a smaller amount. Pick the one that holds the smaller amount.",
     "nav.documentation": "Documentation",
     "nav.blog": "Blog",
+    "nav.mentalMath": "Mental math sheet",
+    "mentalMath.heading": "Daily mental-math sheet",
+    "mentalMath.site": "LearnCoreSkills.com",
+    "mentalMath.intro": "A printable sheet of 100 mental-math exercises (addition, subtraction, multiplication, division) with an answers page. The same sheet shows all day; press New sheet for another.",
+    "mentalMath.date": "Date:",
+    "mentalMath.start": "Start time:",
+    "mentalMath.end": "End time:",
+    "mentalMath.score": "Score:",
+    "mentalMath.answers": "Answers",
+    "mentalMath.print": "Print",
+    "mentalMath.newSheet": "New sheet",
     "nav.parentArea": "Parent Area",
     "docsIndex.heading": "Documentation",
     "docsIndex.intro":
@@ -11169,6 +11191,17 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "activity.holdsMore.lessHint": "Moins veut dire une plus petite quantité. Choisis celui qui contient la plus petite quantité.",
     "nav.documentation": "Docs",
     "nav.blog": "Blogue",
+    "nav.mentalMath": "Calcul mental",
+    "mentalMath.heading": "Feuille de calcul mental du jour",
+    "mentalMath.site": "LearnCoreSkills.com",
+    "mentalMath.intro": "Une feuille imprimable de 100 exercices de calcul mental (addition, soustraction, multiplication, division) avec une page de réponses. La même feuille s'affiche toute la journée ; appuyez sur Nouvelle feuille pour en obtenir une autre.",
+    "mentalMath.date": "Date :",
+    "mentalMath.start": "Heure de début :",
+    "mentalMath.end": "Heure de fin :",
+    "mentalMath.score": "Score :",
+    "mentalMath.answers": "Réponses",
+    "mentalMath.print": "Imprimer",
+    "mentalMath.newSheet": "Nouvelle feuille",
     "nav.parentArea": "Espace parent",
     "docsIndex.heading": "Documentation technique",
     "docsIndex.intro":

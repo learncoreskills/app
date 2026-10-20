@@ -64,7 +64,10 @@ describe("route classification", () => {
     ["/en/blog/2026-10-20-place-value.en", "article"],
     ["/en/mathematics", "syllabusList"],
     ["/en/mathematics/g1", "syllabusList"],
-    ["/en/mathematics/g1/activity", "syllabusList"],
+    ["/en/mathematics/g1/syllabus", "syllabusList"],
+    ["/en/mathematics/g1/activity", "syllabusDeep"],
+    ["/en/mathematics/k/pos", "syllabusDeep"],
+    ["/en/mathematics/k/pos/syllabus", "syllabusDeep"],
     ["/en/mathematics/g1/num/count-to-10/activities/counting-game", "activity"],
     ["/en/mathematics/g1/activity/counting-game.html", "activity"],
   ] as const)("classifies %s as %s", (path, kind) => {

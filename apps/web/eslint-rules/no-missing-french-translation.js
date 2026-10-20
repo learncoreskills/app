@@ -21,6 +21,9 @@
  *  proper noun (brand name) that is not translated, rather than a forgotten translation. */
 const BRAND_NAME_KEYS = new Set([
   "appNav.brandName",
+  // 073: the printable sheet's title is the brand name (LearnCoreSkills.com), same in both languages.
+  "mentalMath.heading",
+  "mentalMath.site",
   // 051: true English/French cognates (same spelling in both languages), not forgotten translations.
   "art.shape.rect",
   "art.shape.triangle",

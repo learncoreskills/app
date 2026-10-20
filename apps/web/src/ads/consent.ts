@@ -9,10 +9,11 @@ declare global {
   }
 }
 
-/** Regions where consent is required before analytics storage (EEA, UK, Switzerland). */
+/** Regions where consent is required before analytics storage (EEA, UK, Switzerland, and Canada/Quebec
+ *  (Law 25), which the privacy policy already promises). */
 export const CONSENT_REGIONS = [
   "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT",
-  "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH",
+  "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH", "CA", "CA-QC",
 ] as const;
 
 /** Google's `gtag` command queue. GTM only understands the `arguments` object, not an array. */
@@ -65,8 +66,8 @@ export function consentScriptSrc(config: Pick<SiteConfig, "adClient"> = siteConf
   return `https://fundingchoicesmessages.google.com/i/${config.adClient.replace(/^ca-/, "")}?ers=1`;
 }
 
-/** Loads Google's certified consent message (AdSense Privacy & messaging) once. Called only when an
- *  ad-eligible page mounts (research.md section 11, fallback path); never when ads are disabled. */
+/** Loads Google's certified consent message (AdSense Privacy & messaging) once. Called from the app
+ *  shell on every route (research.md section 11, primary path); never when ads are disabled. */
 export function loadConsentManager(config: SiteConfig = siteConfig): boolean {
   if (!config.adsEnabled) return false;
   if (managerLoaded) return true;

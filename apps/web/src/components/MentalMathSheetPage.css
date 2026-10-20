@@ -1,0 +1,29 @@
+.mental-math { padding: 0 16px; max-width: 900px; margin: 0 auto; }
+.mental-math-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.mental-math-page { background: #fff; color: #000; border: 1px solid #ccc; padding: 12px; margin: 12px 0; }
+.mental-math-site { margin: 0; font-size: 0.8rem; }
+.mental-math-page h1 { margin: 0 0 8px; font-size: 1.3rem; }
+.mental-math-header { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 8px; }
+.mental-math-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 8px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.mental-math-grid > div { min-height: 1.8em; display: flex; align-items: center; overflow: hidden; }
+
+@media (max-width: 600px) {
+  .mental-math-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media print {
+  @page { size: A4 portrait; margin: 15mm; }
+  nav, header, footer, aside, .app-nav, .site-footer, .build-info, .house-banner, .ad-card, .context-bar, .mental-math-actions, .mental-math-intro { display: none !important; }
+  body { background: #fff; }
+  .mental-math { max-width: none; padding: 0; margin: 0; }
+  .mental-math-page { border: 0; padding: 0; margin: 0; }
+  .mental-math-grid { grid-template-columns: repeat(4, 1fr); font-size: 10.5pt; }
+  .mental-math-grid > div { height: 8.5mm; min-height: 0; }
+  .mental-math-answers { break-before: page; page-break-before: always; }
+}

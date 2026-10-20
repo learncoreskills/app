@@ -7,9 +7,9 @@ export interface SiteConfig {
   /** Kill-switch: false ⇒ no ad script is ever injected and no ad slot renders. */
   adsEnabled: boolean;
   publisherName: string;
-  /** TODO(owner, Q2): country/region shown on the About page. */
+  /** Region shown on the About page (owner decision 2026-10-20). */
   region: string;
-  /** TODO(owner, Q2): public contact address shown on the Contact page. */
+  /** Public contact address shown on the Contact page. */
   contactEmail: string;
   /** TODO(owner, Q4): donation destination. Empty ⇒ the house banner is hidden. */
   donationUrl: string;
@@ -25,7 +25,7 @@ export const CONTACT_EMAIL_PLACEHOLDER = "__CONTACT_EMAIL__";
 export const siteConfig: SiteConfig = {
   adsEnabled: true,
   publisherName: "learnCoreSkills",
-  region: "Europe",
+  region: "Europe / France",
   contactEmail: "mail@learncoreskills.com",
   donationUrl: "",
   adClient: "ca-pub-2503112416832365",

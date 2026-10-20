@@ -375,3 +375,18 @@ describe("English/French round trip (028-french-localization, US2 FR-002/FR-007)
     expect(screen.queryByText("Français")).not.toBeInTheDocument();
   });
 });
+
+describe("AppNav mental-math sheet link (073, FR-001)", () => {
+  it.each([
+    ["en", "Toggle menu", "Mental math sheet"],
+    ["fr", "Ouvrir le menu", "Calcul mental"],
+  ] as const)("menu links to the sheet page in %s", async (lang, toggle, label) => {
+    const user = userEvent.setup();
+    renderAtLang(lang, "/docs");
+    await user.click(screen.getByRole("button", { name: toggle }));
+    expect(screen.getByRole("link", { name: new RegExp(label) })).toHaveAttribute(
+      "href",
+      `/${lang}/mathematics/mental-math`,
+    );
+  });
+});

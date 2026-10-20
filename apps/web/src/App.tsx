@@ -7,6 +7,7 @@ import { useMathematicsProgress } from "./hooks/useMathematicsProgress.js";
 import { useRouteMetadata } from "./hooks/useRouteMetadata.js";
 import { BuildInfo } from "./components/BuildInfo.js";
 import { useAnalytics } from "./ads/analytics.js";
+import { loadConsentManager } from "./ads/consent.js";
 import { useAdNavigationGuard } from "./ads/adScript.js";
 import { HouseBanner } from "./ads/HouseBanner.js";
 import { LegalPage } from "./components/LegalPage.js";
@@ -43,6 +44,9 @@ const DocsLayout = lazy(() =>
 );
 const ParentArea = lazy(() =>
   import("./components/parent/ParentArea.js").then((m) => ({ default: m.ParentArea })),
+);
+const MentalMathSheetPage = lazy(() =>
+  import("./components/MentalMathSheetPage.js").then((m) => ({ default: m.MentalMathSheetPage })),
 );
 const SubjectPracticePage = lazy(() =>
   import("./components/SubjectPracticePage.js").then((m) => ({ default: m.SubjectPracticePage })),
@@ -123,6 +127,7 @@ function LanguageRoutes() {
     <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/mathematics/mental-math" element={<MentalMathSheetPage />} />
         <Route path="/:subjectId" element={<SubjectPracticePage />} />
         {/* Grade and tab are part of the URL: `/:subjectId/:grade` is the Syllabus tab and
          *  `/:subjectId/:grade/activity` the Activity tab, so a refresh or shared link keeps both.
@@ -255,6 +260,11 @@ function RouteMetadata() {
   useAdNavigationGuard();
   const { activeChildId } = useProfiles();
   useAnalytics(undefined, undefined, activeChildId !== null);
+  // Primary consent path (research.md section 11, owner choice 2026-10-20): the Google Privacy &
+  // messaging loader runs on every route; it is a no-op when ads are disabled.
+  useEffect(() => {
+    loadConsentManager();
+  }, []);
   return null;
 }
 

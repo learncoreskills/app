@@ -15,15 +15,17 @@ export type AdRouteKind =
   | "news"
   | "article"
   | "syllabusList"
+  | "syllabusDeep"
   | "notFound"
   | "redirect"
   | "loading";
 
 export type AdMode = "article" | "list" | "none";
 
-/** Only parent-facing articles, the syllabus/activity lists and the home page may show an ad
- *  (061-home-marketing-ad: home is now eligible, in `list` mode, once its marketing text clears the
- *  word threshold). Every other kind never does: activities, parent area, docs, legal pages, news,
+/** Only parent-facing articles and the main pages may show an ad: the home page, a subject's and a
+ *  grade's syllabus (061-home-marketing-ad: home is eligible, in `list` mode, once its marketing text
+ *  clears the word threshold). Deep syllabus screens (topic lists, topic-level syllabus, activity
+ *  lists) never do, nor does anything else: activities, parent area, docs, legal pages, news,
  *  error/redirect/loading. */
 export const AD_POLICY: Record<AdRouteKind, AdMode> = {
   home: "list",
@@ -34,6 +36,7 @@ export const AD_POLICY: Record<AdRouteKind, AdMode> = {
   news: "none",
   article: "article",
   syllabusList: "list",
+  syllabusDeep: "none",
   notFound: "none",
   redirect: "none",
   loading: "none",
@@ -46,7 +49,7 @@ export const ROUTE_KIND_AD_KIND: Record<RouteDescriptor["kind"], AdRouteKind | "
   home: "home",
   subject: "syllabusList",
   subjectGrade: "syllabusList",
-  syllabusEntry: "syllabusList",
+  syllabusEntry: "syllabusDeep",
   activity: "activity",
   docsIndex: "docs",
   doc: "docs",
@@ -77,12 +80,14 @@ export function adRouteKindForPath(pathname: string, newsIds: ReadonlySet<string
     return newsIds.has(second) ? "news" : "article";
   }
   // Subject pages: one activity's own page (`.../activities/<slug>` or `.../activity/<slug>.html`)
-  // is an activity; everything else under a subject is a syllabus/activity list.
+  // is an activity. The main pages are a subject (`/<subject>`) and a grade (`/<subject>/<grade>`)
+  // and the grade's syllabus tab (`/<subject>/<grade>/syllabus`); any deeper page is a topic screen.
   for (const marker of ["activities", "activity"]) {
     const at = segments.indexOf(marker);
     if (at !== -1 && at < segments.length - 1) return "activity";
   }
-  return "syllabusList";
+  const isMain = segments.length <= 2 || (segments.length === 3 && segments[2] === "syllabus");
+  return isMain ? "syllabusList" : "syllabusDeep";
 }
 
 /** `none` when ads are switched off, the screen kind is ineligible, or the page has too little

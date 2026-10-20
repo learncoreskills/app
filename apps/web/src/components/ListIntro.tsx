@@ -9,12 +9,14 @@ import { MarkdownContent } from "./docs/MarkdownContent.js";
 export function ListIntro({ kind, topic }: { kind: IntroKind; topic?: string | undefined }) {
   const { lang } = useTranslation();
   const text = loadIntro(kind, lang, topic);
+  // Only the grade's main syllabus is a main page; topic and activity lists are deep screens.
+  const adKind = kind === "syllabus" && topic === undefined ? "syllabusList" : "syllabusDeep";
   return (
     <>
       <section className="card list-intro">
         <MarkdownContent content={text} />
       </section>
-      <AdSlot kind="syllabusList" visibleText={text} />
+      <AdSlot kind={adKind} visibleText={text} />
     </>
   );
 }
