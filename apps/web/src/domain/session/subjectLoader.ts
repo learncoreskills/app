@@ -1,15 +1,18 @@
-import { isCompatible, type SubjectManifest, type SubjectModule } from "@learncoreskills/subject-contract";
+import {
+  isCompatible,
+  SUBJECT_CONTRACT_VERSION,
+  type SubjectManifest,
+  type SubjectModule,
+} from "@learncoreskills/subject-contract";
 
 import type { SubjectLoadState } from "./subjectLoadState.js";
 import type { SubjectsIndex } from "./subjectsIndex.js";
 
-/** The framework's own accepted @learncoreskills/subject-contract version range — pinned to the
- *  version apps/web itself depends on (package.json). A subject is compatible iff its manifest's
- *  contractVersion satisfies isCompatible(subjectContractVersion, this value) — contracts/
- *  subject-contract.md §3. Kept as a literal here (rather than reading package.json at runtime,
- *  which isn't available in the browser) — bump this whenever apps/web's own subject-contract
- *  dependency's major/minor changes. */
-export const FRAMEWORK_ACCEPTED_SUBJECT_CONTRACT_VERSION = "0.1.0";
+/** The framework's own accepted @learncoreskills/subject-contract version range. A subject is
+ *  compatible iff its manifest's contractVersion satisfies isCompatible(subjectContractVersion, this
+ *  value) — contracts/subject-contract.md §3. Taken from the subject-contract package itself, so
+ *  bumping that package is the only change needed. */
+export const FRAMEWORK_ACCEPTED_SUBJECT_CONTRACT_VERSION = SUBJECT_CONTRACT_VERSION;
 
 /** How long to wait for a subject's manifest+bundle fetch before forcing `unavailable`
  *  (research.md Decision 4) — well beyond a normal same-origin static-asset fetch, so it never
