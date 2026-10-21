@@ -4,6 +4,7 @@ import { blogPosts, documentationEntries } from "../content/index.js";
 import { extractSummary } from "../content/extractSummary.js";
 import { counterpart } from "../content/loadBlog.js";
 import { isIndexable } from "./thinPages.js";
+import { getGuide } from "../content/loadGuides.js";
 import { legalTitle, loadLegal, type LegalPageId } from "../content/loadLegal.js";
 import { subjectLabelFor } from "../domain/curriculum/subjectSyllabus.js";
 import {
@@ -255,6 +256,23 @@ export function pageMetadataFor(route: RouteDescriptor): PageMetadata {
     case "docsIndex": {
       const copy = SITE_COPY[route.lang].docsIndex;
       return buildMetadata(route, copy.title, copy.description, { type: "website" });
+    }
+
+    case "guide": {
+      const guide = getGuide(route.sourceId ?? "", route.lang);
+      const title = `${guide?.title ?? route.sourceId ?? "Guide"} — ${SITE_NAME}`;
+      const summary = guide?.summary ?? "";
+      const description =
+        summary.length > 0 ? truncateForMeta(summary) : fallbackDescription(guide?.title ?? "Guide", route.lang);
+      return buildMetadata(route, title, description, {
+        type: "article",
+        structuredData: {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: guide?.title ?? route.sourceId ?? "Guide",
+          inLanguage: route.lang,
+        },
+      });
     }
 
     case "blogIndex": {

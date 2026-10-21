@@ -4,21 +4,38 @@ import { Link } from "react-router-dom";
 import { useBlogIndex } from "../../hooks/useBlogIndex.js";
 import { splitPosts } from "../../content/loadBlog.js";
 import type { BlogPost } from "../../content/types.js";
+import "../../docs-help.css";
+import { readingMinutes } from "../../content/loadGuides.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 
 const POSTS_PER_PAGE = 5;
 
+function ArticleCards({ posts }: { posts: BlogPost[] }) {
+  const { t, lang } = useTranslation();
+  return (
+    <ul className="help-grid">
+      {posts.map((post) => (
+        <li key={post.id} className="help-card">
+          {post.grade !== undefined && <span className="help-chip">{post.grade}</span>}
+          <h3>
+            <Link to={`/${lang}/blog/${post.id}`}>{post.title}</Link>
+          </h3>
+          {post.summary.length > 0 && <p>{post.summary}</p>}
+          <span className="help-meta">{t("guides.readingTime", { minutes: readingMinutes(post.words) })}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function PostList({ posts }: { posts: BlogPost[] }) {
   const { lang } = useTranslation();
   return (
-    <ul className="docs-entry-list">
+    <ul className="help-news">
       {posts.map((post) => (
         <li key={post.id}>
+          <time dateTime={post.date} className="help-meta">{post.date}</time>
           <Link to={`/${lang}/blog/${post.id}`}>{post.title}</Link>
-          <div className="docs-entry-meta">
-            {post.date}
-            {post.grade !== undefined ? ` · ${post.grade}` : ""}
-          </div>
           {post.summary.length > 0 && <p className="docs-entry-summary">{post.summary}</p>}
         </li>
       ))}
@@ -43,22 +60,22 @@ export function BlogIndex() {
   const currentNews = news.slice(page * POSTS_PER_PAGE, (page + 1) * POSTS_PER_PAGE);
 
   return (
-    <div>
-      <div className="card">
+    <div className="help">
+      <header className="help-hero">
         <h1>{t("blogIndex.heading")}</h1>
         <p>{t("blogIndex.intro")}</p>
-      </div>
-      <div className="card">
-        {blogState.status === "unavailable" && <p role="alert">{t("blogIndex.unavailable")}</p>}
+      </header>
+      <div>
+        {blogState.status === "unavailable" && <p role="alert" className="help-alert">{t("blogIndex.unavailable")}</p>}
         {articles.length > 0 && (
-          <section aria-labelledby="blog-articles-heading">
-            <h2 id="blog-articles-heading">{t("blog.section.articles")}</h2>
-            <PostList posts={articles} />
+          <section aria-labelledby="blog-articles-heading" className="help-section">
+            <h2 id="blog-articles-heading">{t("blog.section.guides")}</h2>
+            <ArticleCards posts={articles} />
           </section>
         )}
         {news.length > 0 && (
-          <section aria-labelledby="blog-news-heading">
-            {articles.length > 0 && <h2 id="blog-news-heading">{t("blog.section.news")}</h2>}
+          <section aria-labelledby="blog-news-heading" className="help-section">
+            <h2 id="blog-news-heading">{t("blog.section.news")}</h2>
             <PostList posts={currentNews} />
           </section>
         )}

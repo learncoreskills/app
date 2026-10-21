@@ -53,6 +53,7 @@ export const ROUTE_KIND_AD_KIND: Record<RouteDescriptor["kind"], AdRouteKind | "
   activity: "activity",
   docsIndex: "docs",
   doc: "docs",
+  guide: "docs",
   blogIndex: "docs",
   blogPost: "blogPost",
   parent: "parent",

@@ -19,6 +19,7 @@ export interface RouteDescriptor {
     | "subjectGrade"
     | "docsIndex"
     | "doc"
+    | "guide"
     | "blogIndex"
     | "blogPost"
     | "parent"

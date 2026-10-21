@@ -2,6 +2,8 @@ import { Link, Navigate, useParams } from "react-router-dom";
 
 import { useBlogIndex } from "../../hooks/useBlogIndex.js";
 import { useBlogPostContent } from "../../hooks/useBlogPostContent.js";
+import "../../docs-help.css";
+import { readingMinutes } from "../../content/loadGuides.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import { AdSlot } from "../../ads/AdSlot.js";
 import { MarkdownContent } from "./MarkdownContent.js";
@@ -67,13 +69,28 @@ export function BlogPostPage() {
   }
 
   const content = contentState.status === "loaded" ? contentState.content : "";
+  const counterpart =
+    blogState.status === "loaded"
+      ? blogState.posts.find((p) => p.slug === post.slug && p.lang !== post.lang && p.kind === post.kind)
+      : undefined;
 
   return (
-    <div className="card">
-      <p className="docs-entry-meta">
-        {post.date}
-        {post.grade !== undefined ? ` · ${post.grade}` : ""}
-        {post.kind === "article" ? ` · ${t("blog.authorLine")}` : ""}
+    <div className="card help-article">
+      <p>
+        <Link to={`/${lang}/blog`} className="help-back">
+          {t("blogPostPage.backToBlog")}
+        </Link>
+      </p>
+      <p className="help-meta help-postmeta">
+        <time dateTime={post.date}>{post.date}</time>
+        {post.grade !== undefined && <span className="help-chip">{post.grade}</span>}
+        <span>{t("guides.readingTime", { minutes: readingMinutes(post.words) })}</span>
+        {post.kind === "article" ? <span>{t("blog.authorLine")}</span> : null}
+        {counterpart !== undefined && (
+          <Link to={`/${counterpart.lang}/blog/${counterpart.id}`} hrefLang={counterpart.lang}>
+            {t("blogPost.otherLanguage")}
+          </Link>
+        )}
       </p>
       <MarkdownContent content={content} />
       <AdSlot kind={post.kind === "news" ? "news" : "article"} visibleText={content} />

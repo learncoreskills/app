@@ -136,7 +136,7 @@ describe("BlogIndex sections (058)", () => {
     ]);
     renderAt("en");
 
-    expect(await screen.findByRole("heading", { name: "Articles" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Guides for parents and teachers" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Project news" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "English article" })).toHaveAttribute("href", "/en/blog/a.en");
     expect(screen.getByRole("link", { name: "Diary post" })).toBeInTheDocument();

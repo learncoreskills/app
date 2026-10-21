@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 
 import { MarkdownContent } from "../components/docs/MarkdownContent.js";
 import { LegalPage } from "../components/LegalPage.js";
+import type { Guide } from "../content/loadGuides.js";
 import { splitPosts } from "../content/loadBlog.js";
 import type { BlogPost } from "../content/types.js";
 import { SiteFooter } from "../components/SiteFooter.js";
@@ -117,6 +118,29 @@ export function blogIndexBodyHtml(posts: BlogPost[], lang: Language): string {
               createElement("h2", null, t["blog.section.news"]),
               list(news),
             ),
+        ),
+      ),
+    ),
+  );
+}
+
+/** A help guide's title, summary and Markdown body as static HTML (FR-021), the same content
+ *  `DocPage` renders in the SPA. */
+export function guideBodyHtml(guide: Guide): string {
+  return inRouter(
+    guide.lang,
+    createElement(
+      "div",
+      { className: "docs-theme" },
+      createElement(
+        "main",
+        { className: "docs-main" },
+        createElement(
+          "article",
+          { className: "card help-article" },
+          createElement("h1", null, guide.title),
+          createElement("p", { className: "help-lede" }, guide.summary),
+          createElement("div", { className: "help-body" }, createElement(MarkdownContent, { content: guide.body })),
         ),
       ),
     ),

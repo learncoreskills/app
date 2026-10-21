@@ -2,7 +2,7 @@ import type { Language } from "@learncoreskills/preferences";
 
 import { MIN_AD_CONTENT_WORDS } from "../ads/adPolicy.js";
 import { readableWordCount } from "../ads/readableWords.js";
-import { documentationEntries } from "../content/index.js";
+import { getGuide } from "../content/loadGuides.js";
 import { enrichmentMarkdown } from "../domain/curriculum/skillEnrichment.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
 import { skillsFrameworkSkillsByDomainFr } from "../domain/curriculum/skillsFrameworkSkills.fr.js";
@@ -74,12 +74,15 @@ function syllabusEntryWords(route: SyllabusItemRouteDescriptor & { skillId?: str
 /** Whether a route's page may be indexed and listed in the sitemap, and why not. Pure. */
 export function pageIndexability(route: RouteDescriptor): PageIndexability {
   switch (route.kind) {
-    case "doc": {
-      const entry = documentationEntries.find((e) => e.id === route.sourceId);
-      // Internal specification documents are never indexed (FR-020).
-      if (entry === undefined || entry.category === "spec") return { readableWords: null, status: "internal" };
-      const words = readableWordCount(entry.content);
-      return { readableWords: words, status: words >= THIN_PAGE_WORDS ? "ok" : "thin" };
+    // Internal specification, product and architecture documents are never indexed (FR-020).
+    case "doc":
+      return { readableWords: null, status: "internal" };
+    case "guide": {
+      const guide = getGuide(route.sourceId ?? "", route.lang);
+      if (guide === undefined) return { readableWords: 0, status: "thin" };
+      return measured(readableWordCount(`${guide.title}
+${guide.summary}
+${guide.body}`));
     }
     case "subject":
       return measured(subjectWords(route.sourceId ?? "", route.lang));
@@ -105,7 +108,7 @@ export function isIndexable(route: RouteDescriptor): boolean {
 /** One entry per measured route (generated pages and documents), for `dist/thin-pages.json`. */
 export function thinPageReport(routes: RouteDescriptor[]): ThinPageEntry[] {
   return routes
-    .filter((route) => GENERATED_KINDS.has(route.kind) || route.kind === "doc")
+    .filter((route) => GENERATED_KINDS.has(route.kind) || route.kind === "doc" || route.kind === "guide")
     .map((route) => {
       const { readableWords, status } = pageIndexability(route);
       const subject = route.kind === "subject" ? route.sourceId : GENERATED_KINDS.has(route.kind) ? (route as SyllabusItemRouteDescriptor).subjectId ?? null : null;

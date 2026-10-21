@@ -15,11 +15,13 @@ import {
 import { ensureMathExercisesLoadedForPrerender } from "../src/content/prerenderMathExercises.js";
 import {
   articleBodyHtml,
+  guideBodyHtml,
   blogIndexBodyHtml,
   footerHtml,
   legalBodyHtml,
 } from "../src/seo/prerenderBody.js";
 import { blogPosts } from "../src/content/index.js";
+import { getGuide } from "../src/content/loadGuides.js";
 import { fetchBlogBodiesForPrerender } from "../src/content/loadBlog.js";
 import type { LegalPageId } from "../src/content/loadLegal.js";
 import { buildMathematicsSyllabusGrade } from "../src/domain/curriculum/syllabus.js";
@@ -394,6 +396,10 @@ export async function runPrerender(distDir: string): Promise<void> {
     const markdown = post !== undefined ? blogBodies.get(post.id) : undefined;
     return post !== undefined && markdown !== undefined ? articleBodyHtml(post, markdown) : "";
   };
+  const guideBodyFor = (route: RouteDescriptor): string => {
+    const guide = getGuide(route.sourceId ?? "", route.lang);
+    return guide !== undefined ? guideBodyHtml(guide) : "";
+  };
   const shellPath = join(distDir, "index.html");
   if (!existsSync(shellPath)) {
     throw new Error(`prerender: ${shellPath} not found — run vite build first`);
@@ -438,7 +444,9 @@ export async function runPrerender(distDir: string): Promise<void> {
         ? homeStaticFor(route.lang, metadata.description, subjectLinksFor(canonicalRoutes, route.lang))
         : route.kind === "legal"
           ? legalBodyHtml(route.sourceId as LegalPageId, route.lang)
-          : route.kind === "blogPost"
+          : route.kind === "guide"
+            ? guideBodyFor(route)
+            : route.kind === "blogPost"
             ? blogBodyFor(route)
             : route.kind === "blogIndex"
               ? blogIndexBodyHtml(blogPosts, route.lang)

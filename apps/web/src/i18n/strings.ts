@@ -48,6 +48,7 @@ export interface ParamsByKey {
   "importConflictDialog.conflictMessage": { alias: string };
   "deleteChildButton.confirmMessage": { alias: string };
   "blogIndex.pageOf": { page: number; pageCount: number };
+  "guides.readingTime": { minutes: number };
   "scene.aria.slotNumber": { n: number };
   "scene.pick.groupAria": { n: number };
   "scene.slot-order.cardAria": { name: string };
@@ -3822,6 +3823,24 @@ export type PlainStringKey =
   | "blogPostPage.notFound"
   | "blogPostPage.backToBlog"
   | "blogPostPage.unavailable"
+  | "guides.search.label"
+  | "guides.search.placeholder"
+  | "guides.noResults"
+  | "guides.cat.start"
+  | "guides.cat.practise"
+  | "guides.cat.family"
+  | "guides.cat.privacy"
+  | "guides.cat.help"
+  | "guides.projectRecords"
+  | "guides.projectRecordsHint"
+  | "guide.breadcrumbLabel"
+  | "guide.breadcrumbHelp"
+  | "guide.navLabel"
+  | "guide.previous"
+  | "guide.next"
+  | "guide.backToAll"
+  | "blog.section.guides"
+  | "blogPost.otherLanguage"
   // docs/MarkdownContent
   | "markdownContent.displayError";
 
@@ -7352,9 +7371,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "mentalMath.print": "Print",
     "mentalMath.newSheet": "New sheet",
     "nav.parentArea": "Parent Area",
-    "docsIndex.heading": "Documentation",
+    "docsIndex.heading": "Help center",
     "docsIndex.intro":
-      "Every specification and reference document behind this product, shipped and planned.",
+      "Short, plain-language guides for parents and teachers on using learnCoreSkills.",
     "blogIndex.heading": "Blog",
     "blogIndex.intro": "The story of this project, one post per day, newest first.",
     "subjectPage.comingSoon": "Activities for this subject are coming soon.",
@@ -7677,7 +7696,26 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
 
     "blogPostPage.unavailable": "This post is temporarily unavailable. Please try again later.",
     "blogPostPage.notFound": "This post couldn't be found.",
-    "blogPostPage.backToBlog": "Back to blog",
+    "blogPostPage.backToBlog": "Back to the blog",
+    "guides.search.label": "Search the guides",
+    "guides.search.placeholder": "Search by topic, e.g. privacy",
+    "guides.noResults": "No guide matches your search.",
+    "guides.cat.start": "Getting started",
+    "guides.cat.practise": "Practice and activities",
+    "guides.cat.family": "Family and progress",
+    "guides.cat.privacy": "Privacy",
+    "guides.cat.help": "Help and classrooms",
+    "guides.projectRecords": "Project records (for developers)",
+    "guides.projectRecordsHint": "Internal specifications and reference documents. Not needed to use the app.",
+    "guide.breadcrumbLabel": "Breadcrumb",
+    "guide.breadcrumbHelp": "Help",
+    "guide.navLabel": "More guides",
+    "guide.previous": "Previous guide",
+    "guide.next": "Next guide",
+    "guide.backToAll": "Back to all guides",
+    "blog.section.guides": "Guides for parents and teachers",
+    "blogPost.otherLanguage": "Read this article in French",
+    "guides.readingTime": ({ minutes }) => `${minutes} min read`,
 
     "markdownContent.displayError": "This document couldn't be displayed.",
 
@@ -11203,9 +11241,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "mentalMath.print": "Imprimer",
     "mentalMath.newSheet": "Nouvelle feuille",
     "nav.parentArea": "Espace parent",
-    "docsIndex.heading": "Documentation technique",
+    "docsIndex.heading": "Centre d'aide",
     "docsIndex.intro":
-      "Chaque spécification et document de référence derrière ce produit, publié ou prévu.",
+      "Des guides courts et clairs pour les parents et les enseignants qui utilisent learnCoreSkills.",
     "blogIndex.heading": "Blogue",
     "blogIndex.intro": "L'histoire de ce projet, un article par jour, du plus récent au plus ancien.",
     "subjectPage.comingSoon": "Les activités pour cette matière arrivent bientôt.",
@@ -11537,6 +11575,25 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "blogPostPage.unavailable": "Cet article est temporairement indisponible. Veuillez réessayer plus tard.",
     "blogPostPage.notFound": "Cet article est introuvable.",
     "blogPostPage.backToBlog": "Retour au blog",
+    "guides.search.label": "Rechercher dans les guides",
+    "guides.search.placeholder": "Rechercher par sujet, p. ex. vie privée",
+    "guides.noResults": "Aucun guide ne correspond à votre recherche.",
+    "guides.cat.start": "Pour commencer",
+    "guides.cat.practise": "Pratiquer et activités",
+    "guides.cat.family": "Famille et progrès",
+    "guides.cat.privacy": "Vie privée",
+    "guides.cat.help": "Aide et classes",
+    "guides.projectRecords": "Documents du projet (pour les développeurs)",
+    "guides.projectRecordsHint": "Spécifications internes et documents de référence. Inutiles pour utiliser l'application.",
+    "guide.breadcrumbLabel": "Fil d'Ariane",
+    "guide.breadcrumbHelp": "Aide",
+    "guide.navLabel": "Autres guides",
+    "guide.previous": "Guide précédent",
+    "guide.next": "Guide suivant",
+    "guide.backToAll": "Retour à tous les guides",
+    "blog.section.guides": "Guides pour les parents et les enseignants",
+    "blogPost.otherLanguage": "Lire cet article en anglais",
+    "guides.readingTime": ({ minutes }) => `${minutes} min de lecture`,
 
     "markdownContent.displayError": "Ce document n'a pas pu être affiché.",
 

@@ -1,4 +1,9 @@
+import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
+
+import "../../docs-help.css";
+import { getGuideOrFallback, neighbours, readingMinutes } from "../../content/loadGuides.js";
+import { GUIDE_CATEGORY_KEYS } from "./guideLabels.js";
 
 import { documentationEntries } from "../../content/index.js";
 import { useNarrativeDocContent } from "../../hooks/useNarrativeDocContent.js";
@@ -23,7 +28,55 @@ export function DocPage() {
   // The hook is called unconditionally (rules of hooks) with an empty contentUrl until `entry`
   // resolves or when it's a "spec" entry with no contentUrl of its own.
   const contentState = useNarrativeDocContent(entry?.contentUrl ?? "");
+  const guide = id === undefined ? undefined : getGuideOrFallback(id, lang);
+  const guideTitle = guide?.title;
+  useEffect(() => {
+    if (guideTitle !== undefined) document.title = guideTitle;
+  }, [guideTitle]);
   const needsContentFetch = entry !== undefined && entry.contentUrl !== undefined;
+
+  if (guide !== undefined) {
+    const { prev, next } = neighbours(guide.slug, lang);
+    return (
+      <article className="help-article">
+        <nav aria-label={t("guide.breadcrumbLabel")} className="help-breadcrumb">
+          <ol>
+            <li>
+              <Link to={`/${lang}/docs`}>{t("guide.breadcrumbHelp")}</Link>
+            </li>
+            <li aria-current="page">{t(GUIDE_CATEGORY_KEYS[guide.category])}</li>
+          </ol>
+        </nav>
+        <h1>{guide.title}</h1>
+        <p className="help-lede">{guide.summary}</p>
+        <p className="help-meta">{t("guides.readingTime", { minutes: readingMinutes(guide.words) })}</p>
+        <div className="help-body">
+          <MarkdownContent content={guide.body} />
+        </div>
+        <nav aria-label={t("guide.navLabel")} className="help-pager">
+          {prev !== undefined ? (
+            <Link to={`/${lang}/docs/${prev.slug}`} rel="prev">
+              <span className="help-meta">{t("guide.previous")}</span>
+              {prev.title}
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next !== undefined && (
+            <Link to={`/${lang}/docs/${next.slug}`} rel="next" className="help-pager-next">
+              <span className="help-meta">{t("guide.next")}</span>
+              {next.title}
+            </Link>
+          )}
+        </nav>
+        <p>
+          <Link to={`/${lang}/docs`} className="help-back">
+            {t("guide.backToAll")}
+          </Link>
+        </p>
+      </article>
+    );
+  }
 
   if (entry === undefined && docsState.status === "unavailable") {
     return (

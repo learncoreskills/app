@@ -2,6 +2,7 @@ import type { Language } from "@learncoreskills/preferences";
 import type { Competency } from "@learncoreskills/competency-model";
 
 import { blogPosts, documentationEntries } from "../content/index.js";
+import { listGuides } from "../content/loadGuides.js";
 import { LEGAL_PAGE_IDS } from "../content/loadLegal.js";
 import { prerenderMathExercises } from "../content/prerenderMathExercises.js";
 import { allSubjects } from "../domain/curriculum/curriculum.js";
@@ -227,9 +228,15 @@ function legalRoutes(): RouteDescriptor[] {
 }
 
 function docsRoutes(): RouteDescriptor[] {
+  const guideSlugs = new Set(listGuides("en").map((g) => g.slug));
   return [
     ...pair("/docs", "docsIndex", null),
-    ...documentationEntries.flatMap((entry) => pair(`/docs/${entry.id}`, "doc", entry.id)),
+    // Help guides are public, indexable pages (058 FR-020/FR-021); the internal documents below stay
+    // reachable by URL but are noindex and out of the sitemap (thinPages.ts).
+    ...listGuides("en").flatMap((guide) => pair(`/docs/${guide.slug}`, "guide", guide.slug)),
+    ...documentationEntries
+      .filter((entry) => !guideSlugs.has(entry.id))
+      .flatMap((entry) => pair(`/docs/${entry.id}`, "doc", entry.id)),
   ];
 }
 
@@ -284,6 +291,7 @@ function legacyRedirectRoutes(canonical: RouteDescriptor[]): RouteDescriptor[] {
       route.kind !== "syllabusEntry" &&
       route.kind !== "activity" &&
       route.kind !== "blogPost" &&
+      route.kind !== "guide" &&
       !seen.has(route.path)
     ) {
       seen.set(route.path, route);

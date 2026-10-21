@@ -102,9 +102,9 @@ describe("DocsIndex", () => {
         </MemoryRouter>,
       );
 
-      expect(screen.getByText("Documentation technique")).toBeInTheDocument();
+      expect(screen.getByRole("heading", { level: 1, name: "Centre d'aide" })).toBeInTheDocument();
       expect(
-        screen.getByText("Chaque spécification et document de référence derrière ce produit, publié ou prévu."),
+        screen.getByText("Des guides courts et clairs pour les parents et les enseignants qui utilisent learnCoreSkills."),
       ).toBeInTheDocument();
       expect(screen.getByText("Spécifications")).toBeInTheDocument();
       expect(screen.getAllByText("Publié").length).toBeGreaterThan(0);

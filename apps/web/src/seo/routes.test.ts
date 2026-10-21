@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { blogPosts, documentationEntries, ensureBlogPostsLoaded } from "../content/index.js";
+import { listGuides } from "../content/loadGuides.js";
 import { prerenderMathExercises, resetMathExercisesForTests } from "../content/prerenderMathExercises.js";
 import { allSubjects } from "../domain/curriculum/curriculum.js";
 import { skillsFrameworkDomains } from "../domain/curriculum/skillsFramework.js";
@@ -121,6 +122,7 @@ describe("allRoutes", () => {
       // + 4: Privacy / About / Contact / Terms (058-adsense-compliance).
       (1 + subjectCount + 1 + docCount + 1 + 1 + 4) * 2 +
       blogPostCount + // 058: one route per post, under its own language
+      listGuides("en").length * 2 + // help guides, both languages
       
       (syllabusEntryCount + activityCount + expectedSubjectGradePageCount()) * 2;
     expect(routes).toHaveLength(expected);
@@ -142,6 +144,7 @@ describe("allRoutes", () => {
           (r) =>
             r.kind !== "legacyRedirect" &&
             r.kind !== "blogPost" &&
+            r.kind !== "guide" &&
             r.kind !== "subjectGrade" &&
             r.kind !== "syllabusEntry" &&
             r.kind !== "activity" &&

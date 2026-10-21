@@ -1,4 +1,9 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
+
+import "../../docs-help.css";
+import { GUIDE_CATEGORIES, filterGuides, listGuides, readingMinutes } from "../../content/loadGuides.js";
+import { GUIDE_CATEGORY_KEYS } from "./guideLabels.js";
 
 import { documentationEntries } from "../../content/index.js";
 import { useNarrativeDocsIndex } from "../../hooks/useNarrativeDocsIndex.js";
@@ -25,6 +30,9 @@ function StatusBadge({ status }: { status: DocStatus }) {
 
 export function DocsIndex() {
   const { t, lang } = useTranslation();
+  const [query, setQuery] = useState("");
+  const guides = filterGuides(listGuides(lang), query);
+  const hasGuides = listGuides(lang).length > 0;
   const categories: DocumentationEntry["category"][] = ["spec", "product", "architecture"];
 
   // 029-independent-deployment (US4): product/architecture docs are now fetched at runtime
@@ -38,13 +46,57 @@ export function DocsIndex() {
   const docsState = useNarrativeDocsIndex();
 
   return (
-    <div>
-      <div className="card">
+    <div className="help">
+      <header className="help-hero">
         <h1>{t("docsIndex.heading")}</h1>
         <p>{t("docsIndex.intro")}</p>
-      </div>
-      <div className="card">
-        {docsState.status === "unavailable" && <p role="alert">{t("docsIndex.unavailable")}</p>}
+        {hasGuides && (
+          <div className="help-search">
+            <label htmlFor="help-search-input">{t("guides.search.label")}</label>
+            <input
+              id="help-search-input"
+              type="search"
+              value={query}
+              placeholder={t("guides.search.placeholder")}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+        )}
+      </header>
+      {docsState.status === "unavailable" && (
+        <p role="alert" className="help-alert">
+          {t("docsIndex.unavailable")}
+        </p>
+      )}
+      {hasGuides && guides.length === 0 && (
+        <p role="status" className="help-empty">
+          {t("guides.noResults")}
+        </p>
+      )}
+      {GUIDE_CATEGORIES.map((category) => {
+        const items = guides.filter((g) => g.category === category);
+        if (items.length === 0) return null;
+        return (
+          <section key={category} aria-labelledby={`help-cat-${category}`} className="help-section">
+            <h2 id={`help-cat-${category}`}>{t(GUIDE_CATEGORY_KEYS[category])}</h2>
+            <ul className="help-grid">
+              {items.map((g) => (
+                <li key={g.slug} className="help-card">
+                  <span className="help-chip">{t(GUIDE_CATEGORY_KEYS[g.category])}</span>
+                  <h3>
+                    <Link to={`/${lang}/docs/${g.slug}`}>{g.title}</Link>
+                  </h3>
+                  <p>{g.summary}</p>
+                  <span className="help-meta">{t("guides.readingTime", { minutes: readingMinutes(g.words) })}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+      <details className="help-records">
+        <summary>{t("guides.projectRecords")}</summary>
+        <p className="help-meta">{t("guides.projectRecordsHint")}</p>
         {categories.map((category) => {
           const categoryEntries = documentationEntries.filter((e) => e.category === category);
           if (categoryEntries.length === 0) {
@@ -68,7 +120,7 @@ export function DocsIndex() {
             </div>
           );
         })}
-      </div>
+      </details>
     </div>
   );
 }
