@@ -9,7 +9,7 @@ describe("loadSpecs (via documentationEntries)", () => {
     expect(specs.length).toBeGreaterThanOrEqual(10);
     const ids = specs.map((s) => s.id);
     expect(ids).toContain("mastery-and-scoring");
-    expect(ids).toContain("058-adsense-compliance");
+    expect(ids).toContain("077-remaining-tasks");
   });
 
   // "planned" (no tasks.md) is covered by deriveSpecStatus.test.ts; domain specs are always shipped
@@ -27,8 +27,8 @@ describe("loadSpecs (via documentationEntries)", () => {
   });
 
   it("derives a feature spec's status from its tasks.md", () => {
-    const adsense = specs.find((s) => s.id === "058-adsense-compliance");
-    expect(adsense?.title).toBe("Feature Specification: AdSense Compliance");
-    expect(adsense?.status).not.toBe("shipped");
+    const remaining = specs.find((s) => s.id === "077-remaining-tasks");
+    expect(remaining?.title).toBe("Spec 077: Remaining open tasks (owner and Claude)");
+    expect(remaining?.status).toBe("in-progress");
   });
 });

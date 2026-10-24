@@ -105,6 +105,14 @@ export function buildSetFlaw(
   return diff < 0 ? "tooFew" : "tooMany";
 }
 
+/** Items split into rows of five (079 F1: 6+ are countable at a glance), or one flowing row. */
+export function rowsOf<T>(items: readonly T[], rowsOfFive: boolean): T[][] {
+  if (!rowsOfFive) return [[...items]];
+  const rows: T[][] = [];
+  for (let i = 0; i < items.length; i += 5) rows.push(items.slice(i, i + 5));
+  return rows;
+}
+
 function Glyph({ glyph }: { glyph: string }) {
   return parseArtKey(glyph) !== null ? <Art art={glyph} size={36} decorative /> : <span aria-hidden="true">{glyph}</span>;
 }
@@ -154,6 +162,8 @@ export function BuildSetScene({
   const initial = useMemo(() => Object.fromEntries(pieces.map((p) => [p.id, p.home])), [pieces]);
   const [placement, setPlacement] = useState<Record<string, string>>(initial);
   const [submitted, setSubmitted] = useState<string | null>(null);
+  // 079 F1: every earlier placement, so Undo can take the last move back.
+  const [history, setHistory] = useState<Record<string, string>[]>([]);
   const locked = submitted !== null || outcome !== "pending" || onAnswer === undefined;
   const moved = pieces.some((p) => placement[p.id] !== p.home);
   const homeCounts = useMemo(() => zoneCounts(scene, initial), [scene, initial]);
@@ -163,10 +173,19 @@ export function BuildSetScene({
   function moveTo(piece: Piece, zoneId: string) {
     if (locked || placement[piece.id] === zoneId) return;
     const next = { ...placement, [piece.id]: zoneId };
+    setHistory([...history, placement]);
     setPlacement(next);
     const zone = scene.zones.find((z) => z.id === zoneId);
     if (zone === undefined) return;
     announce(t("scene.build-set.zoneAria", { name: zoneName(zone), count: zoneCounts(scene, next)[scene.zones.indexOf(zone)]! }));
+  }
+
+  function undo() {
+    const previous = history[history.length - 1];
+    if (locked || previous === undefined) return;
+    setHistory(history.slice(0, -1));
+    setPlacement(previous);
+    announce(t("scene.build-set.undone"));
   }
 
   function submit() {
@@ -196,25 +215,38 @@ export function BuildSetScene({
                 <span className="bs-zone-count">{t("scene.build-set.count", { n: counts[zi]! })}</span>
               )}
             </div>
-            <div className="bs-zone-items">
-              {pieces
-                .filter((p) => placement[p.id] === zone.id)
-                .map((p) => (
-                  <PieceButton
-                    key={p.id}
-                    piece={p}
-                    zoneName={zoneName(zone)}
-                    disabled={locked}
-                    reducedMotion={reducedMotion}
-                    onActivate={() => moveTo(p, nextZoneId(scene, p, placement))}
-                    onDrop={(zoneId) => moveTo(p, zoneId)}
-                  />
+            {scene.cover === zone.id && outcome === "pending" ? (
+              <span className="tap-cloth bs-cloth" role="img" aria-label={t("scene.tap.cloth", { n: counts[zi]! })}>
+                <span className="tap-cloth-badge">{counts[zi]!}</span>
+              </span>
+            ) : (
+              <div className="bs-zone-items">
+                {rowsOf(pieces.filter((p) => placement[p.id] === zone.id), scene.rowsOfFive === true).map((row, r) => (
+                  <div key={r} className={scene.rowsOfFive === true ? "bs-row" : "bs-row bs-row--flow"} data-row={r}>
+                    {row.map((p) => (
+                      <PieceButton
+                        key={p.id}
+                        piece={p}
+                        zoneName={zoneName(zone)}
+                        disabled={locked}
+                        reducedMotion={reducedMotion}
+                        onActivate={() => moveTo(p, nextZoneId(scene, p, placement))}
+                        onDrop={(zoneId) => moveTo(p, zoneId)}
+                      />
+                    ))}
+                  </div>
                 ))}
-            </div>
+              </div>
+            )}
           </div>
         ))}
       </div>
       <div className="bs-actions">
+        {scene.undo === true && (
+          <button type="button" className="sk-target bs-undo" disabled={locked || history.length === 0} onClick={undo}>
+            {t("scene.build-set.undo")}
+          </button>
+        )}
         <DoneButton onClick={submit} disabled={locked || !moved}>
           {t("scene.button.done")}
         </DoneButton>

@@ -34,6 +34,8 @@ const BRAND_NAME_KEYS = new Set([
   "teen-train.zone.train",
   // 071 G1-NS: cognate (six is six in French).
   "word-number-snap.word.6",
+  // 079 F2: number word cognate (six is six in French).
+  "numberWord.6",
   // 071 shape/time activities: cognates (triangle, rectangle, cube, total, minutes).
   "tilted-shape-sort.triangle",
   "tilted-shape-sort.rect",

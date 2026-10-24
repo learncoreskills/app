@@ -1,4 +1,4 @@
-import type { Scene } from "@learncoreskills/plugin-engine";
+import type { GenericScene } from "@learncoreskills/plugin-engine";
 
 /** How long the frog takes per lily pad in a count-path scene. */
 export const COUNT_PATH_HOP_MS = 240;
@@ -13,7 +13,7 @@ const COUNT_PATH_TAIL_MS = 900;
  * then hops the right one. 0 for scenes whose feedback fits the default delay.
  */
 export function sceneFeedbackHoldMs(presentation: { scene?: { type: string } }): number {
-  const scene = presentation.scene as Scene | undefined;
+  const scene = presentation.scene as GenericScene | undefined;
   if (scene?.type !== "count-path") return 0;
   const longest = Math.max(0, ...scene.paths.map((p) => p.numbers.length));
   return 2 * longest * COUNT_PATH_HOP_MS + COUNT_PATH_STUMBLE_MS + COUNT_PATH_TAIL_MS;

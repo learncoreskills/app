@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react";
 import type { UserEvent } from "@testing-library/user-event";
 
-import { gridCellId, type Scene } from "@learncoreskills/plugin-engine";
+import { gridCellId, type SceneData } from "@learncoreskills/plugin-engine";
 
 /**
  * One fixture per 051 scene (the 5 new scene types and the 3 extended ones), shared by the cross-scene
@@ -10,7 +10,7 @@ import { gridCellId, type Scene } from "@learncoreskills/plugin-engine";
  */
 export interface SceneFixture {
   name: string;
-  scene: Scene;
+  scene: SceneData;
   label: string;
   /** True for scenes the child answers inside (they carry the one Done / Go button). */
   answering: boolean;

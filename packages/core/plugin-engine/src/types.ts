@@ -38,6 +38,12 @@ export interface TapMode {
   direction?: "up" | "down";
   /** counters: a tapped object leaves (fades with a strike) instead of getting a tag. */
   remove?: boolean;
+  /** 079 F2 count-path: saying a number also speaks its word (en/fr) through the shared speak path. */
+  speak?: boolean;
+  /** 079 F2 count-path: indexes (into the shown stones) whose numeral stays blank until the stone is tapped (gaps to fill). */
+  gaps?: number[];
+  /** 079 F2 count-path: entry by keypad - the child presses the next number (0..max) instead of tapping the stone. */
+  keypad?: { max: number };
 }
 
 /** Groups of identical objects, drawn one by one (049-activity-engine). */
@@ -59,6 +65,12 @@ export interface CountersScene extends SceneBase {
    *  `layoutSeed`), or two `clusters`. */
   layout?: "row" | "scatter" | "clusters";
   layoutSeed?: number;
+  /** 079 F4: with `flashMs`, a "show again" button lets the child see the flash once more (free replay). */
+  replay?: boolean;
+  /** 079 F4 (two groups): once the child has answered, line the groups up one-to-one with a line per pair; the unpaired extras glow. */
+  pairing?: boolean;
+  /** 079 F8: +1/-1 step mode - one button adds (`plus`) or takes away (`minus`) one object of the last group; then the answer unlocks. */
+  step?: "plus" | "minus";
 }
 
 /** One or two ten-frames with `filled` cells (0..20 total). */
@@ -78,16 +90,6 @@ export interface TenFrameScene extends SceneBase {
   tapFill?: { target: number; prefilled?: number };
 }
 
-/** A number line from `min` to `max` (tick every `step`); `marked` values get hop arcs between
- *  them, `unknown` is drawn as "?". */
-export interface NumberLineScene extends SceneBase {
-  type: "number-line";
-  min: number;
-  max: number;
-  step: number;
-  marked: number[];
-  unknown?: number;
-}
 
 /**
  * An *answering* scene for a "choice" question: every group's objects are scattered together in
@@ -131,6 +133,8 @@ export interface CountPathScene extends SceneBase {
    * controls. `tap.direction: "down"` draws the countdown launch pad. Not an answering scene.
    */
   tap?: TapMode;
+  /** 079 F2: `launch` draws the stones as a countdown launch pad (a rocket lifts off at the end); default `pond`. */
+  theme?: "pond" | "launch";
 }
 
 /** A shape, solid, vessel or character drawn by apps/web's shared art module (051). `art` is a
@@ -159,6 +163,12 @@ export interface BuildSetScene extends SceneBase {
   target?: string | { op: "sum" | "eq"; value: number };
   /** Running count visible (ladder knob). */
   showCount?: boolean;
+  /** 079 F1: an Undo button takes back the last move. */
+  undo?: boolean;
+  /** 079 F1: items in a zone sit in rows of five, so six or more are countable at a glance. */
+  rowsOfFive?: boolean;
+  /** 079 F1: id of a zone whose starting items sit under a cloth with a count badge (a hidden pile). */
+  cover?: string;
   layoutSeed: number;
 }
 
@@ -179,6 +189,10 @@ export interface SlotOrderScene extends SceneBase {
   hints?: { reversed?: string; swapped?: string; wrong?: string };
   /** Specific misconceptions: an encoded wrong answer -> the i18n key of its hint (beats `hints`). */
   misses?: Record<string, string>;
+  /** 079 F5: `instant` checks each card as it is placed; a wrong card bounces back to the tray with the hint. */
+  check?: "instant";
+  /** 079 F5: `house` draws each slot as a numbered house on a street. */
+  skin?: "house";
   layoutSeed: number;
 }
 
@@ -294,14 +308,17 @@ export interface NumberChartScene extends SceneBase {
 }
 
 /**
- * A declarative visual scene a presentation MAY carry (049-activity-engine). Plain data only —
- * apps/web owns one animated renderer per `type` and falls back to the presentation's text form
- * for a type it doesn't know.
+ * A declarative visual scene a presentation MAY carry (049-activity-engine). Plain data only. The
+ * union is open (079): the app knows only the generic scene types below (CountersScene ... NumberChartScene);
+ * a subject declares and registers its own (mathematics: number-line, numeral-trace, ordinal-queue,
+ * numeral-compare). apps/web falls back to the presentation text form for a type with no renderer.
  */
-export type Scene =
+export type Scene = SceneBase & { type: string };
+
+/** The generic scene shapes the app itself renders. */
+export type GenericScene =
   | CountersScene
   | TenFrameScene
-  | NumberLineScene
   | PickGroupScene
   | CountPathScene
   | BuildSetScene
@@ -312,12 +329,15 @@ export type Scene =
   | ClockFaceScene
   | NumberChartScene;
 
+/** A scene as carried by a presentation: a generic scene (checked against its own shape) or any subject's open scene. */
+export type SceneData = GenericScene | Scene;
+
 /** A plugin's on-screen rendering of a Question, plus the correct-answer value the engine needs
  *  for validation feedback display. Feeds apps/web's generic question-normalization step (026). */
 export interface QuestionPresentationResult {
   presentation:
-    | { kind: "equation"; equation: string; scene?: Scene }
-    | { kind: "choice"; prompt: string; options: { id: string; label: string; icon?: string }[]; scene?: Scene };
+    | { kind: "equation"; equation: string; scene?: SceneData }
+    | { kind: "choice"; prompt: string; options: { id: string; label: string; icon?: string }[]; scene?: SceneData };
   correctAnswer: number | string;
 }
 

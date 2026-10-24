@@ -48,7 +48,6 @@ describe("isSceneSupported", () => {
   it("knows the v1 scene types and rejects anything else", () => {
     expect(isSceneSupported({ type: "counters" })).toBe(true);
     expect(isSceneSupported({ type: "ten-frame" })).toBe(true);
-    expect(isSceneSupported({ type: "number-line" })).toBe(true);
     expect(isSceneSupported({ type: "clock" })).toBe(false);
     expect(isSceneSupported({ type: "toString" })).toBe(false);
     expect(isSceneSupported(undefined)).toBe(false);
@@ -222,49 +221,6 @@ describe("ActivityStage — ten-frame scene", () => {
       </ActivityStage>,
     );
     expect(frame()).not.toHaveClass("scene-ten-frame--hidden");
-  });
-});
-
-describe("ActivityStage — number-line scene", () => {
-  const presentation: QuestionPresentation = {
-    kind: "equation",
-    equation: "2, 4, 6",
-    scene: { type: "number-line", min: 0, max: 10, step: 2, marked: [2, 4, 6], unknown: 8 },
-  };
-
-  it("labels every tick, draws a hop between consecutive known values and a '?' on the unknown", () => {
-    renderStage(presentation);
-    const scene = screen.getByRole("img", { name: "2, 4, 6" });
-    expect(scene.querySelectorAll(".nl-tick")).toHaveLength(6);
-    expect(scene.querySelectorAll(".nl-hop:not(.nl-hop--next)")).toHaveLength(2);
-    expect(scene.querySelector(".nl-unknown")).toHaveTextContent("?");
-    expect(scene.querySelector(".nl-frog")).not.toHaveClass("nl-frog--hop");
-  });
-
-  it("reveals the value and makes the frog hop onto it on a correct answer", () => {
-    renderStage(presentation, "correct");
-    const scene = screen.getByRole("img");
-    expect(scene.querySelector(".nl-unknown")).toHaveTextContent("8");
-    expect(scene.querySelector(".nl-unknown")).toHaveClass("nl-unknown--correct");
-    expect(scene.querySelector(".nl-frog")).toHaveClass("nl-frog--hop");
-  });
-
-  it("reveals the value without a hop on a wrong answer", () => {
-    renderStage(presentation, "wrong");
-    const scene = screen.getByRole("img");
-    expect(scene.querySelector(".nl-unknown")).toHaveClass("nl-unknown--wrong");
-    expect(scene.querySelector(".nl-frog")).not.toHaveClass("nl-frog--hop");
-  });
-
-  it("survives a degenerate scene (zero step, no marks)", () => {
-    renderStage({
-      kind: "equation",
-      equation: "?",
-      scene: { type: "number-line", min: 5, max: 5, step: 0, marked: [] },
-    });
-    const scene = screen.getByRole("img");
-    expect(scene.querySelectorAll(".nl-tick")).toHaveLength(0);
-    expect(scene.querySelector(".nl-frog")).toBeNull();
   });
 });
 

@@ -4,6 +4,7 @@ import {
   shapeBoardMatches,
   shapeTraceMatches,
   slotOrderMatches,
+  type GenericScene,
 } from "@learncoreskills/plugin-engine";
 
 import type { ActivityQuestion, FormatBase } from "../types.js";
@@ -14,7 +15,7 @@ import { choiceResult, correctIdOf, shuffleOptions } from "./choice.js";
  * the scene states the right answer(s) itself; anything else compares the submitted option id.
  */
 export function sceneCheck(question: ActivityQuestion, answer: unknown): boolean {
-  const scene = question.scene;
+  const scene = question.scene as GenericScene | undefined;
   const text = typeof answer === "string" ? answer : String(answer);
   if (scene?.type === "build-set" && scene.target !== undefined) {
     const { target } = scene;

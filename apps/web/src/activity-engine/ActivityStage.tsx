@@ -6,7 +6,7 @@ import type { QuestionPresentation } from "../domain/session/exerciseRegistry.js
 import { Confetti } from "@learncoreskills/activity-ui";
 import { isAnsweringScene, isSceneSupported, isTapGated, SceneView } from "@learncoreskills/activity-ui";
 import type { SceneOutcome } from "@learncoreskills/activity-ui";
-import { useReducedMotion } from "@learncoreskills/activity-ui";
+import { canSpeak, speak, useReducedMotion } from "@learncoreskills/activity-ui";
 
 
 export interface ActivityStageProps {
@@ -23,20 +23,11 @@ export interface ActivityStageProps {
   children: ReactNode;
 }
 
-/** True when the browser can read text aloud (the replay button only shows then). */
-const canSpeak = (): boolean => typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
-
 /** Reads the question aloud again, in the page language (070 FR-7: pre-readers can replay the prompt). */
 function ReplayButton({ text, lang }: { text: string; lang: "en" | "fr" }) {
   const { t } = useTranslation();
-  const speak = () => {
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang === "fr" ? "fr-FR" : "en-US";
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
-  };
   return (
-    <button type="button" className="sk-target stage-replay" aria-label={t("scene.replay")} onClick={speak}>
+    <button type="button" className="sk-target stage-replay" aria-label={t("scene.replay")} onClick={() => speak(text, lang)}>
       <span aria-hidden="true">🔊</span>
     </button>
   );

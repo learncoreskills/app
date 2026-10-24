@@ -16,6 +16,12 @@ export type TranslationValue<Params = undefined> = Params extends undefined
 
 /** One entry per key that needs a dynamic value — extended by 028-french-localization (T009). */
 export interface ParamsByKey {
+  "scene.numeral-compare.cardAria": { text: string };
+  "scene.counters.pairedAria": { paired: number; left: number };
+  "scene.numeral-trace.startAria": { n: number };
+  "scene.numeral-trace.pointAria": { n: number };
+  "scene.numeral-trace.progress": { n: number; total: number };
+  "scene.count-path.keyAria": { n: number };
   "practiceSession.progressLabel": { current: number; total: number };
   "practiceSession.gradeIndicator": { grade: string };
   "practiceSession.secondsRemainingAriaLabel": { seconds: number };
@@ -103,6 +109,170 @@ export type ParamKey = keyof ParamsByKey;
 
 /** Every plain (non-parameterized) `StringKey` — the majority of chrome text. */
 export type PlainStringKey =
+  | "scene.counters.addOne"
+  | "scene.counters.takeOne"
+  | "scene.counters.addedOne"
+  | "scene.counters.tookOne"
+  | "scene.numberLine.hopOn"
+  | "scene.numberLine.hopBack"
+  | "scene.numberLine.hoppedOn"
+  | "scene.numberLine.hoppedBack"
+  | "scene.numeral-compare.label"
+  | "scene.numeral-compare.bigger"
+  | "scene.numeral-compare.smaller"
+  | "scene.numeral-compare.same"
+  | "scene.numeral-compare.sameNumber"
+  | "scene.numeral-compare.different"
+  | "scene.numeral-compare.answered"
+  | "scene.numeral-compare.close"
+  | "scene.numeral-compare.zero"
+  | "scene.numeral-compare.wrong"
+  | "scene.numeral-compare.twinCue"
+  | "scene.ordinal-queue.label"
+  | "scene.ordinal-queue.start"
+  | "scene.ordinal-queue.startAria"
+  | "scene.ordinal-queue.coloured"
+  | "scene.ordinal-queue.uncoloured"
+  | "scene.ordinal-queue.neighbour"
+  | "scene.ordinal-queue.wrongEnd"
+  | "scene.ordinal-queue.wrong"
+  | "scene.slot-order.bounce"
+  | "scene.counters.cloth"
+  | "scene.counters.showAgain"
+  | "scene.numeral-trace.label"
+  | "scene.numeral-trace.order"
+  | "scene.numeral-trace.newStroke"
+  | "scene.build-set.undo"
+  | "scene.build-set.undone"
+  | "scene.count-path.stoneBlank"
+  | "scene.count-path.keypadLabel"
+  | "scene.count-path.hint.repeat"
+  | "scene.count-path.hint.skip"
+  | "scene.count-path.hint.wrongWay"
+  | "scene.count-path.launched"
+  | "numberWord.0"
+  | "numberWord.1"
+  | "numberWord.2"
+  | "numberWord.3"
+  | "numberWord.4"
+  | "numberWord.5"
+  | "numberWord.6"
+  | "numberWord.7"
+  | "numberWord.8"
+  | "numberWord.9"
+  | "numberWord.10"
+  | "numberWord.11"
+  | "numberWord.12"
+  | "numberWord.13"
+  | "numberWord.14"
+  | "numberWord.15"
+  | "numberWord.16"
+  | "numberWord.17"
+  | "numberWord.18"
+  | "numberWord.19"
+  | "numberWord.20"
+  | "numberWord.21"
+  | "numberWord.22"
+  | "numberWord.23"
+  | "numberWord.24"
+  | "numberWord.25"
+  | "numberWord.26"
+  | "numberWord.27"
+  | "numberWord.28"
+  | "numberWord.29"
+  | "numberWord.30"
+  | "numberWord.31"
+  | "numberWord.32"
+  | "numberWord.33"
+  | "numberWord.34"
+  | "numberWord.35"
+  | "numberWord.36"
+  | "numberWord.37"
+  | "numberWord.38"
+  | "numberWord.39"
+  | "numberWord.40"
+  | "numberWord.41"
+  | "numberWord.42"
+  | "numberWord.43"
+  | "numberWord.44"
+  | "numberWord.45"
+  | "numberWord.46"
+  | "numberWord.47"
+  | "numberWord.48"
+  | "numberWord.49"
+  | "numberWord.50"
+  | "numberWord.51"
+  | "numberWord.52"
+  | "numberWord.53"
+  | "numberWord.54"
+  | "numberWord.55"
+  | "numberWord.56"
+  | "numberWord.57"
+  | "numberWord.58"
+  | "numberWord.59"
+  | "numberWord.60"
+  | "numberWord.61"
+  | "numberWord.62"
+  | "numberWord.63"
+  | "numberWord.64"
+  | "numberWord.65"
+  | "numberWord.66"
+  | "numberWord.67"
+  | "numberWord.68"
+  | "numberWord.69"
+  | "numberWord.70"
+  | "numberWord.71"
+  | "numberWord.72"
+  | "numberWord.73"
+  | "numberWord.74"
+  | "numberWord.75"
+  | "numberWord.76"
+  | "numberWord.77"
+  | "numberWord.78"
+  | "numberWord.79"
+  | "numberWord.80"
+  | "numberWord.81"
+  | "numberWord.82"
+  | "numberWord.83"
+  | "numberWord.84"
+  | "numberWord.85"
+  | "numberWord.86"
+  | "numberWord.87"
+  | "numberWord.88"
+  | "numberWord.89"
+  | "numberWord.90"
+  | "numberWord.91"
+  | "numberWord.92"
+  | "numberWord.93"
+  | "numberWord.94"
+  | "numberWord.95"
+  | "numberWord.96"
+  | "numberWord.97"
+  | "numberWord.98"
+  | "numberWord.99"
+  | "numberWord.100"
+  | "ordinal.1"
+  | "ordinal.short.1"
+  | "ordinal.2"
+  | "ordinal.short.2"
+  | "ordinal.3"
+  | "ordinal.short.3"
+  | "ordinal.4"
+  | "ordinal.short.4"
+  | "ordinal.5"
+  | "ordinal.short.5"
+  | "ordinal.6"
+  | "ordinal.short.6"
+  | "ordinal.7"
+  | "ordinal.short.7"
+  | "ordinal.8"
+  | "ordinal.short.8"
+  | "ordinal.9"
+  | "ordinal.short.9"
+  | "ordinal.10"
+  | "ordinal.short.10"
+  | "ordinal.last"
+  | "ordinal.short.last"
   | "nav.home"
   | "countPath.skippedObject"
   | "countPath.flaw.skip"
@@ -3853,6 +4023,176 @@ export type StringKey = PlainStringKey | ParamKey;
  *  pluralization (contracts/translation-table.contract.md rule 3). */
 export const strings: Record<Language, Record<PlainStringKey, string> & { [K in ParamKey]: (params: ParamsByKey[K]) => string }> = {
   en: {
+    "scene.counters.addOne": "Add one",
+    "scene.counters.takeOne": "Take one away",
+    "scene.counters.addedOne": "One added",
+    "scene.counters.tookOne": "One taken away",
+    "scene.numberLine.hopOn": "Hop on one",
+    "scene.numberLine.hopBack": "Hop back one",
+    "scene.numberLine.hoppedOn": "Hopped on one",
+    "scene.numberLine.hoppedBack": "Hopped back one",
+    "scene.numeral-compare.label": "Compare the numbers",
+    "scene.numeral-compare.bigger": "Bigger",
+    "scene.numeral-compare.smaller": "Smaller",
+    "scene.numeral-compare.same": "Same",
+    "scene.numeral-compare.sameNumber": "Same number",
+    "scene.numeral-compare.different": "Different",
+    "scene.numeral-compare.answered": "Answer given",
+    "scene.numeral-compare.close": "These two are close. Look at the dots side by side.",
+    "scene.numeral-compare.zero": "Zero means none. It is the smallest.",
+    "scene.numeral-compare.wrong": "Look at how many each one is.",
+    "scene.numeral-compare.twinCue": "Look closely at how each number is drawn.",
+    "scene.numeral-compare.cardAria": ({ text }) => `Number ${text}`,
+    "scene.ordinal-queue.label": "Which one is it?",
+    "scene.ordinal-queue.start": "START",
+    "scene.ordinal-queue.startAria": "Start flag: count from here",
+    "scene.ordinal-queue.coloured": "Coloured",
+    "scene.ordinal-queue.uncoloured": "Colour taken off",
+    "scene.ordinal-queue.neighbour": "That is next door. Count again from the flag.",
+    "scene.ordinal-queue.wrongEnd": "Start at the flag, not at the other end.",
+    "scene.ordinal-queue.wrong": "Count one by one, starting at the flag.",
+    "scene.slot-order.bounce": "Not that one here. Try another place.",
+    "scene.counters.cloth": "A cloth covers the group",
+    "scene.counters.showAgain": "Show again",
+    "scene.counters.pairedAria": ({ paired, left }) => `${paired} pairs, ${left} left over`,
+    "scene.numeral-trace.label": "Trace the number",
+    "scene.numeral-trace.order": "Follow the dots in order.",
+    "scene.numeral-trace.newStroke": "Lift your pencil. Start at the next number dot.",
+    "scene.numeral-trace.startAria": ({ n }) => `Start dot ${n}`,
+    "scene.numeral-trace.pointAria": ({ n }) => `Point ${n}`,
+    "scene.numeral-trace.progress": ({ n, total }) => `Point ${n} of ${total}`,
+    "scene.build-set.undo": "Undo",
+    "scene.build-set.undone": "Took the last one back",
+    "scene.count-path.stoneBlank": "Stone, number hidden",
+    "scene.count-path.keypadLabel": "Number keys",
+    "scene.count-path.hint.repeat": "You said that one already. What comes next?",
+    "scene.count-path.hint.skip": "You jumped over a number. Go one step at a time.",
+    "scene.count-path.hint.wrongWay": "Count the other way.",
+    "scene.count-path.launched": "Lift off!",
+    "scene.count-path.keyAria": ({ n }) => `Number ${n}`,
+    "numberWord.0": "zero",
+    "numberWord.1": "one",
+    "numberWord.2": "two",
+    "numberWord.3": "three",
+    "numberWord.4": "four",
+    "numberWord.5": "five",
+    "numberWord.6": "six",
+    "numberWord.7": "seven",
+    "numberWord.8": "eight",
+    "numberWord.9": "nine",
+    "numberWord.10": "ten",
+    "numberWord.11": "eleven",
+    "numberWord.12": "twelve",
+    "numberWord.13": "thirteen",
+    "numberWord.14": "fourteen",
+    "numberWord.15": "fifteen",
+    "numberWord.16": "sixteen",
+    "numberWord.17": "seventeen",
+    "numberWord.18": "eighteen",
+    "numberWord.19": "nineteen",
+    "numberWord.20": "twenty",
+    "numberWord.21": "twenty-one",
+    "numberWord.22": "twenty-two",
+    "numberWord.23": "twenty-three",
+    "numberWord.24": "twenty-four",
+    "numberWord.25": "twenty-five",
+    "numberWord.26": "twenty-six",
+    "numberWord.27": "twenty-seven",
+    "numberWord.28": "twenty-eight",
+    "numberWord.29": "twenty-nine",
+    "numberWord.30": "thirty",
+    "numberWord.31": "thirty-one",
+    "numberWord.32": "thirty-two",
+    "numberWord.33": "thirty-three",
+    "numberWord.34": "thirty-four",
+    "numberWord.35": "thirty-five",
+    "numberWord.36": "thirty-six",
+    "numberWord.37": "thirty-seven",
+    "numberWord.38": "thirty-eight",
+    "numberWord.39": "thirty-nine",
+    "numberWord.40": "forty",
+    "numberWord.41": "forty-one",
+    "numberWord.42": "forty-two",
+    "numberWord.43": "forty-three",
+    "numberWord.44": "forty-four",
+    "numberWord.45": "forty-five",
+    "numberWord.46": "forty-six",
+    "numberWord.47": "forty-seven",
+    "numberWord.48": "forty-eight",
+    "numberWord.49": "forty-nine",
+    "numberWord.50": "fifty",
+    "numberWord.51": "fifty-one",
+    "numberWord.52": "fifty-two",
+    "numberWord.53": "fifty-three",
+    "numberWord.54": "fifty-four",
+    "numberWord.55": "fifty-five",
+    "numberWord.56": "fifty-six",
+    "numberWord.57": "fifty-seven",
+    "numberWord.58": "fifty-eight",
+    "numberWord.59": "fifty-nine",
+    "numberWord.60": "sixty",
+    "numberWord.61": "sixty-one",
+    "numberWord.62": "sixty-two",
+    "numberWord.63": "sixty-three",
+    "numberWord.64": "sixty-four",
+    "numberWord.65": "sixty-five",
+    "numberWord.66": "sixty-six",
+    "numberWord.67": "sixty-seven",
+    "numberWord.68": "sixty-eight",
+    "numberWord.69": "sixty-nine",
+    "numberWord.70": "seventy",
+    "numberWord.71": "seventy-one",
+    "numberWord.72": "seventy-two",
+    "numberWord.73": "seventy-three",
+    "numberWord.74": "seventy-four",
+    "numberWord.75": "seventy-five",
+    "numberWord.76": "seventy-six",
+    "numberWord.77": "seventy-seven",
+    "numberWord.78": "seventy-eight",
+    "numberWord.79": "seventy-nine",
+    "numberWord.80": "eighty",
+    "numberWord.81": "eighty-one",
+    "numberWord.82": "eighty-two",
+    "numberWord.83": "eighty-three",
+    "numberWord.84": "eighty-four",
+    "numberWord.85": "eighty-five",
+    "numberWord.86": "eighty-six",
+    "numberWord.87": "eighty-seven",
+    "numberWord.88": "eighty-eight",
+    "numberWord.89": "eighty-nine",
+    "numberWord.90": "ninety",
+    "numberWord.91": "ninety-one",
+    "numberWord.92": "ninety-two",
+    "numberWord.93": "ninety-three",
+    "numberWord.94": "ninety-four",
+    "numberWord.95": "ninety-five",
+    "numberWord.96": "ninety-six",
+    "numberWord.97": "ninety-seven",
+    "numberWord.98": "ninety-eight",
+    "numberWord.99": "ninety-nine",
+    "numberWord.100": "one hundred",
+    "ordinal.1": "first",
+    "ordinal.short.1": "1st",
+    "ordinal.2": "second",
+    "ordinal.short.2": "2nd",
+    "ordinal.3": "third",
+    "ordinal.short.3": "3rd",
+    "ordinal.4": "fourth",
+    "ordinal.short.4": "4th",
+    "ordinal.5": "fifth",
+    "ordinal.short.5": "5th",
+    "ordinal.6": "sixth",
+    "ordinal.short.6": "6th",
+    "ordinal.7": "seventh",
+    "ordinal.short.7": "7th",
+    "ordinal.8": "eighth",
+    "ordinal.short.8": "8th",
+    "ordinal.9": "ninth",
+    "ordinal.short.9": "9th",
+    "ordinal.10": "tenth",
+    "ordinal.short.10": "10th",
+    "ordinal.last": "last",
+    "ordinal.short.last": "last",
     "nav.home": "Home",
     "countPath.skippedObject": "skipped object",
     "countPath.flaw.skip": "A number got jumped over.",
@@ -7723,6 +8063,176 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "notFoundPage.message": "The page you're looking for doesn't exist or may have moved.",
   },
   fr: {
+    "scene.counters.addOne": "Ajouter un",
+    "scene.counters.takeOne": "Enlever un",
+    "scene.counters.addedOne": "Un ajouté",
+    "scene.counters.tookOne": "Un enlevé",
+    "scene.numberLine.hopOn": "Avancer d’un",
+    "scene.numberLine.hopBack": "Reculer d’un",
+    "scene.numberLine.hoppedOn": "Avancé d’un",
+    "scene.numberLine.hoppedBack": "Reculé d’un",
+    "scene.numeral-compare.label": "Compare les nombres",
+    "scene.numeral-compare.bigger": "Plus grand",
+    "scene.numeral-compare.smaller": "Plus petit",
+    "scene.numeral-compare.same": "Pareil",
+    "scene.numeral-compare.sameNumber": "Même nombre",
+    "scene.numeral-compare.different": "Pas pareil",
+    "scene.numeral-compare.answered": "Réponse donnée",
+    "scene.numeral-compare.close": "Ces deux-là se ressemblent. Regarde les points côte à côte.",
+    "scene.numeral-compare.zero": "Zéro veut dire aucun. C’est le plus petit.",
+    "scene.numeral-compare.wrong": "Regarde combien chacun en a.",
+    "scene.numeral-compare.twinCue": "Regarde bien comment chaque nombre est dessiné.",
+    "scene.numeral-compare.cardAria": ({ text }) => `Nombre ${text}`,
+    "scene.ordinal-queue.label": "Lequel est-ce ?",
+    "scene.ordinal-queue.start": "DÉPART",
+    "scene.ordinal-queue.startAria": "Drapeau de départ : compte à partir d’ici",
+    "scene.ordinal-queue.coloured": "Colorié",
+    "scene.ordinal-queue.uncoloured": "Couleur enlevée",
+    "scene.ordinal-queue.neighbour": "C’est la place à côté. Recompte depuis le drapeau.",
+    "scene.ordinal-queue.wrongEnd": "Commence au drapeau, pas à l’autre bout.",
+    "scene.ordinal-queue.wrong": "Compte un par un, en partant du drapeau.",
+    "scene.slot-order.bounce": "Pas celle-ci ici. Essaie une autre place.",
+    "scene.counters.cloth": "Un tissu cache le groupe",
+    "scene.counters.showAgain": "Revoir",
+    "scene.counters.pairedAria": ({ paired, left }) => `${paired} paires, ${left} en trop`,
+    "scene.numeral-trace.label": "Trace le nombre",
+    "scene.numeral-trace.order": "Suis les points dans l’ordre.",
+    "scene.numeral-trace.newStroke": "Lève le crayon. Pars du point numéroté suivant.",
+    "scene.numeral-trace.startAria": ({ n }) => `Point de départ ${n}`,
+    "scene.numeral-trace.pointAria": ({ n }) => `Point ${n}`,
+    "scene.numeral-trace.progress": ({ n, total }) => `Point ${n} sur ${total}`,
+    "scene.build-set.undo": "Annuler",
+    "scene.build-set.undone": "Le dernier est repris",
+    "scene.count-path.stoneBlank": "Pierre, numéro caché",
+    "scene.count-path.keypadLabel": "Touches des nombres",
+    "scene.count-path.hint.repeat": "Tu l’as déjà dit. Et après ?",
+    "scene.count-path.hint.skip": "Tu as sauté un nombre. Avance un pas à la fois.",
+    "scene.count-path.hint.wrongWay": "Compte dans l’autre sens.",
+    "scene.count-path.launched": "Décollage !",
+    "scene.count-path.keyAria": ({ n }) => `Nombre ${n}`,
+    "numberWord.0": "zéro",
+    "numberWord.1": "un",
+    "numberWord.2": "deux",
+    "numberWord.3": "trois",
+    "numberWord.4": "quatre",
+    "numberWord.5": "cinq",
+    "numberWord.6": "six",
+    "numberWord.7": "sept",
+    "numberWord.8": "huit",
+    "numberWord.9": "neuf",
+    "numberWord.10": "dix",
+    "numberWord.11": "onze",
+    "numberWord.12": "douze",
+    "numberWord.13": "treize",
+    "numberWord.14": "quatorze",
+    "numberWord.15": "quinze",
+    "numberWord.16": "seize",
+    "numberWord.17": "dix-sept",
+    "numberWord.18": "dix-huit",
+    "numberWord.19": "dix-neuf",
+    "numberWord.20": "vingt",
+    "numberWord.21": "vingt et un",
+    "numberWord.22": "vingt-deux",
+    "numberWord.23": "vingt-trois",
+    "numberWord.24": "vingt-quatre",
+    "numberWord.25": "vingt-cinq",
+    "numberWord.26": "vingt-six",
+    "numberWord.27": "vingt-sept",
+    "numberWord.28": "vingt-huit",
+    "numberWord.29": "vingt-neuf",
+    "numberWord.30": "trente",
+    "numberWord.31": "trente et un",
+    "numberWord.32": "trente-deux",
+    "numberWord.33": "trente-trois",
+    "numberWord.34": "trente-quatre",
+    "numberWord.35": "trente-cinq",
+    "numberWord.36": "trente-six",
+    "numberWord.37": "trente-sept",
+    "numberWord.38": "trente-huit",
+    "numberWord.39": "trente-neuf",
+    "numberWord.40": "quarante",
+    "numberWord.41": "quarante et un",
+    "numberWord.42": "quarante-deux",
+    "numberWord.43": "quarante-trois",
+    "numberWord.44": "quarante-quatre",
+    "numberWord.45": "quarante-cinq",
+    "numberWord.46": "quarante-six",
+    "numberWord.47": "quarante-sept",
+    "numberWord.48": "quarante-huit",
+    "numberWord.49": "quarante-neuf",
+    "numberWord.50": "cinquante",
+    "numberWord.51": "cinquante et un",
+    "numberWord.52": "cinquante-deux",
+    "numberWord.53": "cinquante-trois",
+    "numberWord.54": "cinquante-quatre",
+    "numberWord.55": "cinquante-cinq",
+    "numberWord.56": "cinquante-six",
+    "numberWord.57": "cinquante-sept",
+    "numberWord.58": "cinquante-huit",
+    "numberWord.59": "cinquante-neuf",
+    "numberWord.60": "soixante",
+    "numberWord.61": "soixante et un",
+    "numberWord.62": "soixante-deux",
+    "numberWord.63": "soixante-trois",
+    "numberWord.64": "soixante-quatre",
+    "numberWord.65": "soixante-cinq",
+    "numberWord.66": "soixante-six",
+    "numberWord.67": "soixante-sept",
+    "numberWord.68": "soixante-huit",
+    "numberWord.69": "soixante-neuf",
+    "numberWord.70": "soixante-dix",
+    "numberWord.71": "soixante et onze",
+    "numberWord.72": "soixante-douze",
+    "numberWord.73": "soixante-treize",
+    "numberWord.74": "soixante-quatorze",
+    "numberWord.75": "soixante-quinze",
+    "numberWord.76": "soixante-seize",
+    "numberWord.77": "soixante-dix-sept",
+    "numberWord.78": "soixante-dix-huit",
+    "numberWord.79": "soixante-dix-neuf",
+    "numberWord.80": "quatre-vingts",
+    "numberWord.81": "quatre-vingt-un",
+    "numberWord.82": "quatre-vingt-deux",
+    "numberWord.83": "quatre-vingt-trois",
+    "numberWord.84": "quatre-vingt-quatre",
+    "numberWord.85": "quatre-vingt-cinq",
+    "numberWord.86": "quatre-vingt-six",
+    "numberWord.87": "quatre-vingt-sept",
+    "numberWord.88": "quatre-vingt-huit",
+    "numberWord.89": "quatre-vingt-neuf",
+    "numberWord.90": "quatre-vingt-dix",
+    "numberWord.91": "quatre-vingt-onze",
+    "numberWord.92": "quatre-vingt-douze",
+    "numberWord.93": "quatre-vingt-treize",
+    "numberWord.94": "quatre-vingt-quatorze",
+    "numberWord.95": "quatre-vingt-quinze",
+    "numberWord.96": "quatre-vingt-seize",
+    "numberWord.97": "quatre-vingt-dix-sept",
+    "numberWord.98": "quatre-vingt-dix-huit",
+    "numberWord.99": "quatre-vingt-dix-neuf",
+    "numberWord.100": "cent",
+    "ordinal.1": "premier",
+    "ordinal.short.1": "1er",
+    "ordinal.2": "deuxième",
+    "ordinal.short.2": "2e",
+    "ordinal.3": "troisième",
+    "ordinal.short.3": "3e",
+    "ordinal.4": "quatrième",
+    "ordinal.short.4": "4e",
+    "ordinal.5": "cinquième",
+    "ordinal.short.5": "5e",
+    "ordinal.6": "sixième",
+    "ordinal.short.6": "6e",
+    "ordinal.7": "septième",
+    "ordinal.short.7": "7e",
+    "ordinal.8": "huitième",
+    "ordinal.short.8": "8e",
+    "ordinal.9": "neuvième",
+    "ordinal.short.9": "9e",
+    "ordinal.10": "dixième",
+    "ordinal.short.10": "10e",
+    "ordinal.last": "dernier",
+    "ordinal.short.last": "dernier",
     "nav.home": "Accueil",
     "countPath.skippedObject": "objet oublié",
     "countPath.flaw.skip": "Un nombre a été sauté.",

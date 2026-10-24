@@ -1,5 +1,5 @@
 import type { Competency } from "@learncoreskills/competency-model";
-import type { MasterySignal, Scene } from "@learncoreskills/plugin-engine";
+import type { MasterySignal, SceneData } from "@learncoreskills/plugin-engine";
 
 import { getLoadedSubjectModule, subscribeToSubjectLoader } from "./subjectLoader.js";
 
@@ -27,8 +27,8 @@ export interface QuestionOption {
  * the activity engine draws in place of the text form (049-activity-engine).
  */
 export type QuestionPresentation =
-  | { kind: "equation"; equation: string; scene?: Scene }
-  | { kind: "choice"; prompt: string; options: QuestionOption[]; scene?: Scene };
+  | { kind: "equation"; equation: string; scene?: SceneData }
+  | { kind: "choice"; prompt: string; options: QuestionOption[]; scene?: SceneData };
 
 /**
  * A question normalized for generic display: any exercise package's own question shape (different

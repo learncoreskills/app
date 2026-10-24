@@ -2,8 +2,11 @@ import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react
 
 import type { CountPathScene as CountPathSceneData } from "@learncoreskills/plugin-engine";
 
+import type { PlainStringKey } from "../translation.js";
 import { useTranslation } from "../translation.js";
 import { useAnnounce } from "../scene-kit/index.js";
+import { useNumberWord } from "../numberWords.js";
+import { speak } from "../speech.js";
 import { COUNT_PATH_HOP_MS, COUNT_PATH_STUMBLE_MS } from "../sceneTiming.js";
 import type { SceneRendererProps } from "../sceneTypes.js";
 
@@ -203,22 +206,36 @@ function CountPathLanes({
   );
 }
 
+/** Which kind of wrong number a keypad press was, as an i18n key (079 F2). */
+export function keypadFlaw(pressed: number, expected: number, previous: number | undefined, down: boolean): string {
+  if (previous !== undefined && pressed === previous) return "scene.count-path.hint.repeat";
+  if (down ? pressed > expected : pressed < expected) return "scene.count-path.hint.wrongWay";
+  return "scene.count-path.hint.skip";
+}
+
 /**
  * Touch-once stepping stones (051 F6): one path of stones; the last `tap.target` shown stones are
  * tapped in order (each lights up and says its number, so the child counts along), then a "?" stone
  * waits for the answer controls. `direction: "down"` stacks the stones as a countdown launch pad.
+ * 079 F2: `tap.speak` also speaks the number word; `tap.gaps` blanks some numerals until tapped;
+ * `tap.keypad` replaces tapping the stone by pressing the next number on a keypad (a wrong number
+ * gets a kind hint: said already / wrong way / jumped over); `theme: "launch"` makes the pad a rocket.
  */
-function CountPathTap({ scene, outcome, onReady }: SceneRendererProps<CountPathSceneData>) {
+function CountPathTap({ scene, outcome, reducedMotion, onReady }: SceneRendererProps<CountPathSceneData>) {
   const tap = scene.tap!;
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
+  const word = useNumberWord();
   const { announce, region } = useAnnounce();
   const numbers = (scene.paths[0]?.numbers ?? []).filter((n): n is number => n !== null);
   const required = Math.max(0, Math.min(tap.target ?? numbers.length, numbers.length));
   const firstTappable = numbers.length - required;
   const [tapped, setTapped] = useState(0);
+  const [hint, setHint] = useState<string | null>(null);
   const done = tapped >= required;
   const answered = outcome !== "pending";
   const readyFired = useRef(false);
+  const keypad = tap.keypad;
+  const down = tap.direction === "down";
 
   useEffect(() => {
     if (done && !readyFired.current) {
@@ -227,16 +244,37 @@ function CountPathTap({ scene, outcome, onReady }: SceneRendererProps<CountPathS
     }
   }, [done, onReady]);
 
-  function press(index: number) {
-    if (answered || index !== firstTappable + tapped) return;
+  function advance(index: number) {
     setTapped(tapped + 1);
-    announce(t("scene.tap.said", { n: numbers[index]! }));
+    setHint(null);
+    const n = numbers[index]!;
+    announce(t("scene.tap.said", { n }));
+    if (tap.speak === true) speak(word(n), lang);
   }
 
-  const down = tap.direction === "down";
+  function press(index: number) {
+    if (answered || keypad !== undefined || index !== firstTappable + tapped) return;
+    advance(index);
+  }
+
+  function pressKey(value: number) {
+    if (answered || done) return;
+    const index = firstTappable + tapped;
+    const expected = numbers[index]!;
+    if (value === expected) {
+      advance(index);
+      return;
+    }
+    const flaw = keypadFlaw(value, expected, numbers[index - 1], down);
+    setHint(flaw);
+  }
+
+  const launched = scene.theme === "launch" && done;
+  const hiddenNumeral = (index: number, lit: boolean): boolean =>
+    !lit && index >= firstTappable && (keypad !== undefined || tap.tags !== "numbers" || tap.gaps?.includes(index) === true);
   return (
     <div
-      className={`scene-count-path cp-tap${down ? " cp-tap--down" : ""}`}
+      className={`scene-count-path cp-tap${down ? " cp-tap--down" : ""}${scene.theme === "launch" ? " cp-tap--launch" : ""}${launched ? " cp-tap--launched" : ""}${reducedMotion ? " cp-tap--still" : ""}`}
       data-tapped={tapped}
       data-required={required}
     >
@@ -245,6 +283,7 @@ function CountPathTap({ scene, outcome, onReady }: SceneRendererProps<CountPathS
           const lit = index < firstTappable + tapped;
           const isNext = index === firstTappable + tapped && !answered;
           const isLast = lit && index === firstTappable + tapped - 1;
+          const blank = hiddenNumeral(index, lit);
           return (
             <button
               key={index}
@@ -257,13 +296,13 @@ function CountPathTap({ scene, outcome, onReady }: SceneRendererProps<CountPathS
               ]
                 .filter(Boolean)
                 .join(" ")}
-              aria-label={t("scene.tap.stoneAria", { n })}
+              aria-label={blank ? t("scene.count-path.stoneBlank") : t("scene.tap.stoneAria", { n })}
               aria-pressed={lit}
-              disabled={answered || !isNext}
+              disabled={answered || !isNext || keypad !== undefined}
               onClick={() => press(index)}
             >
               <span className="cp-num" aria-hidden="true">
-                {lit || index < firstTappable || tap.tags === "numbers" ? n : ""}
+                {blank ? "" : n}
               </span>
             </button>
           );
@@ -274,10 +313,36 @@ function CountPathTap({ scene, outcome, onReady }: SceneRendererProps<CountPathS
           aria-label={t("scene.tap.askStone")}
         >
           <span className="cp-num" aria-hidden="true">
-            ?
+            {launched ? "🚀" : "?"}
           </span>
         </span>
       </div>
+      {keypad !== undefined && (
+        <div className="cp-keypad" role="group" aria-label={t("scene.count-path.keypadLabel")}>
+          {Array.from({ length: keypad.max + 1 }, (_, value) => (
+            <button
+              key={value}
+              type="button"
+              className="sk-target cp-key"
+              aria-label={t("scene.count-path.keyAria", { n: value })}
+              disabled={answered || done}
+              onClick={() => pressKey(value)}
+            >
+              {value}
+            </button>
+          ))}
+        </div>
+      )}
+      {hint !== null && (
+        <p className="cp-caption" role="status">
+          {t(hint as PlainStringKey)}
+        </p>
+      )}
+      {launched && (
+        <p className="cp-caption" role="status">
+          {t("scene.count-path.launched")}
+        </p>
+      )}
       {region}
     </div>
   );

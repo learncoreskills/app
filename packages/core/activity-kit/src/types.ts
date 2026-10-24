@@ -1,4 +1,4 @@
-import type { QuestionPresentationResult, Question, Scene } from "@learncoreskills/plugin-engine";
+import type { QuestionPresentationResult, Question, SceneData } from "@learncoreskills/plugin-engine";
 
 import type { Rng } from "./rng.js";
 
@@ -19,7 +19,7 @@ export interface ActivityQuestion extends Question {
   correctId?: string;
   optionIds?: string[];
   correctValue?: number;
-  scene?: Scene;
+  scene?: SceneData;
   [field: string]: unknown;
 }
 
@@ -32,7 +32,7 @@ export interface QuestionData {
   correctId?: string;
   optionIds?: string[];
   correctValue?: number;
-  scene?: Scene;
+  scene?: SceneData;
   [field: string]: unknown;
 }
 
@@ -42,7 +42,7 @@ export interface ActivityPresentation {
   kind?: "equation" | "choice";
   prompt: string;
   options?: { id: string; label: string; icon?: string }[];
-  scene?: Scene;
+  scene?: SceneData;
   correctAnswer?: number | string;
 }
 

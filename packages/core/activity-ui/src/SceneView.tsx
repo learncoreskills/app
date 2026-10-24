@@ -1,10 +1,16 @@
 import type { ComponentType } from "react";
 
-import type { Scene } from "@learncoreskills/plugin-engine";
+import type {
+  ClockFaceScene as ClockFaceData,
+  CountPathScene as CountPathData,
+  CountersScene as CountersData,
+  Scene,
+  SceneData,
+  TenFrameScene as TenFrameData,
+} from "@learncoreskills/plugin-engine";
 
 import type { SceneOutcome, SceneRendererProps } from "./sceneTypes.js";
 import { CountersScene } from "./scenes/CountersScene.js";
-import { NumberLineScene } from "./scenes/NumberLineScene.js";
 import { CountPathScene } from "./scenes/CountPathScene.js";
 import { BuildSetScene } from "./scenes/BuildSetScene.js";
 import { SlotOrderScene } from "./scenes/SlotOrderScene.js";
@@ -16,89 +22,83 @@ import { NumberChartScene } from "./scenes/NumberChartScene.js";
 import { PickGroupScene } from "./scenes/PickGroupScene.js";
 import { TenFrameScene } from "./scenes/TenFrameScene.js";
 
-/** One renderer per scene type. Optional on purpose (051): a scene type declared in plugin-engine
- *  but without a renderer in this build is "unknown" and falls back to the text form. */
-export type SceneRegistry = {
-  [T in Scene["type"]]?: ComponentType<SceneRendererProps<Extract<Scene, { type: T }>>>;
-};
+/** How a scene type behaves in the host, declared at registration (079): the app holds no per-type rules. */
+export interface SceneOptions<S extends Scene = Scene> {
+  /** The child answers *inside* the scene (it replaces the default answer controls). A predicate decides per scene. */
+  answering?: boolean | ((scene: S) => boolean);
+  /** The child must make taps inside the scene before the answer controls appear (051 F6). */
+  gated?: (scene: S) => boolean;
+}
+
+interface SceneEntry {
+  renderer: ComponentType<SceneRendererProps<never>>;
+  answering: boolean | ((scene: never) => boolean);
+  gated: ((scene: never) => boolean) | undefined;
+}
+
+/** One entry per scene type. A scene type with no entry in this build is "unknown" and falls back to the text form. */
+const sceneRegistry = new Map<string, SceneEntry>();
 
 /**
- * The activity engine's one scene registry (049-activity-engine FR-003): scene `type` → animated
- * renderer. A new activity reuses these by emitting data; a new scene type is added here once and
- * then serves every activity. 051 extension point: add the renderer here and (if the child answers
- * inside it) its type to `answeringSceneTypes`; `registerScene` does both for tests.
+ * Registers (or replaces) the renderer for a scene type with its answering / tap-gated predicates.
+ * The app registers its generic scenes below; a subject registers its own from its module (mathematics:
+ * shared/registerScenes.ts). A new activity reuses these by emitting data.
  */
-const sceneRenderers: SceneRegistry = {
-  counters: CountersScene,
-  "ten-frame": TenFrameScene,
-  "number-line": NumberLineScene,
-  "pick-group": PickGroupScene,
-  "count-path": CountPathScene,
-  "build-set": BuildSetScene,
-  "slot-order": SlotOrderScene,
-  "shape-board": ShapeBoardScene,
-  "grid-moves": GridMovesScene,
-  "measure-compare": MeasureCompareScene,
-  "clock-face": ClockFaceScene,
-  "number-chart": NumberChartScene,
-};
-
-/** Scene types the child answers *inside* (tapping objects) — they replace the default answer
- *  controls instead of sitting above them. */
-const answeringSceneTypes: Set<Scene["type"]> = new Set([
-  "pick-group",
-  "count-path",
-  // 051: answering scenes; each only takes effect once its renderer is in `sceneRenderers`.
-  "build-set",
-  "slot-order",
-  "shape-board",
-  "grid-moves",
-  "measure-compare",
-  // 072: clock-face is answering only in `set` mode (see isAnsweringScene).
-  "clock-face",
-  "number-chart",
-]);
-
-/** Registers (or replaces) the renderer for a scene type. Scene groups call this from their own module
- *  or a test does; `answering` adds/removes the type from `answeringSceneTypes`. */
-export function registerScene<T extends Scene["type"]>(
-  type: T,
-  renderer: ComponentType<SceneRendererProps<Extract<Scene, { type: T }>>>,
-  options: { answering?: boolean } = {},
+export function registerScene<S extends Scene>(
+  type: S["type"],
+  renderer: ComponentType<SceneRendererProps<S>>,
+  options: SceneOptions<S> = {},
 ): void {
-  (sceneRenderers as Record<string, unknown>)[type] = renderer;
-  if (options.answering === true) answeringSceneTypes.add(type);
-  else if (options.answering === false) answeringSceneTypes.delete(type);
+  sceneRegistry.set(type, {
+    renderer: renderer as unknown as SceneEntry["renderer"],
+    answering: (options.answering ?? false) as SceneEntry["answering"],
+    gated: options.gated as SceneEntry["gated"],
+  });
 }
 
 /** Removes a renderer registered with `registerScene` (test cleanup). */
-export function unregisterScene(type: Scene["type"]): void {
-  delete sceneRenderers[type];
+export function unregisterScene(type: string): void {
+  sceneRegistry.delete(type);
 }
 
 /** False for a scene type this app build doesn't know (a newer subject than the app) — the caller
  *  then shows the presentation's text form instead. */
 export function isSceneSupported(scene: { type: string } | undefined): scene is Scene {
-  return scene !== undefined && Object.hasOwn(sceneRenderers, scene.type) && sceneRenderers[scene.type as Scene["type"]] !== undefined;
+  return scene !== undefined && sceneRegistry.has(scene.type);
 }
 
 export function isAnsweringScene(scene: Scene): boolean {
-  // 051 F6: a count-path in tap mode is a display scene (the child taps stones, then answers below);
-  // a ten-frame in tapFill mode is an answering scene (build the number, press Done).
-  if (scene.type === "count-path" && scene.tap !== undefined) return false;
-  // 072: a clock-face in `show` mode is display only; `set` is answering.
-  if (scene.type === "clock-face") return scene.mode === "set" && answeringSceneTypes.has(scene.type);
-  if (scene.type === "ten-frame") return scene.tapFill !== undefined;
-  return answeringSceneTypes.has(scene.type);
+  const answering = sceneRegistry.get(scene.type)?.answering;
+  return typeof answering === "function" ? answering(scene as never) : answering === true;
 }
 
 /** True when the child must make taps inside the scene before the answer controls appear (051 F6). */
 export function isTapGated(scene: Scene): boolean {
-  return (scene.type === "counters" || scene.type === "count-path") && scene.tap !== undefined;
+  return sceneRegistry.get(scene.type)?.gated?.(scene as never) === true;
 }
 
+// Generic scenes (every subject may use them). Number-specific scenes live in subjects/mathematics.
+registerScene<CountersData>("counters", CountersScene, {
+  gated: (scene) => scene.step !== undefined || scene.tap !== undefined,
+});
+registerScene<TenFrameData>("ten-frame", TenFrameScene, { answering: (scene) => scene.tapFill !== undefined });
+registerScene("pick-group", PickGroupScene, { answering: true });
+// A count-path in tap mode is a display scene (the child taps stones, then answers below).
+registerScene<CountPathData>("count-path", CountPathScene, {
+  answering: (scene) => scene.tap === undefined,
+  gated: (scene) => scene.tap !== undefined,
+});
+registerScene("build-set", BuildSetScene, { answering: true });
+registerScene("slot-order", SlotOrderScene, { answering: true });
+registerScene("shape-board", ShapeBoardScene, { answering: true });
+registerScene("grid-moves", GridMovesScene, { answering: true });
+registerScene("measure-compare", MeasureCompareScene, { answering: true });
+// 072: a clock-face in `show` mode is display only; `set` is answering.
+registerScene<ClockFaceData>("clock-face", ClockFaceScene, { answering: (scene) => scene.mode === "set" });
+registerScene("number-chart", NumberChartScene, { answering: true });
+
 export interface SceneViewProps {
-  scene: Scene;
+  scene: SceneData;
   /** Accessible description of the whole scene (the presentation's text form). */
   label: string;
   outcome: SceneOutcome;
@@ -118,7 +118,7 @@ export function SceneView({
   onReady,
   correctAnswer,
 }: SceneViewProps) {
-  const Renderer = sceneRenderers[scene.type] as ComponentType<SceneRendererProps<Scene>> | undefined;
+  const Renderer = sceneRegistry.get(scene.type)?.renderer as ComponentType<SceneRendererProps<Scene>> | undefined;
   if (!Renderer) return null;
   const answering = isAnsweringScene(scene);
   const interactive = answering || isTapGated(scene);

@@ -4,7 +4,7 @@ import "./activityEngine.css";
 
 export { Confetti } from "./Confetti.js";
 export { isAnsweringScene, isSceneSupported, isTapGated, registerScene, unregisterScene, SceneView } from "./SceneView.js";
-export type { SceneRegistry, SceneViewProps } from "./SceneView.js";
+export type { SceneOptions, SceneViewProps } from "./SceneView.js";
 export type { SceneOutcome, SceneRendererProps } from "./sceneTypes.js";
 export { prefersReducedMotion, useReducedMotion } from "./useReducedMotion.js";
 export { COUNT_PATH_HOP_MS, COUNT_PATH_STUMBLE_MS, sceneFeedbackHoldMs } from "./sceneTiming.js";
@@ -17,3 +17,5 @@ export * from "./art/index.js";
 export * from "./scene-kit/index.js";
 export { setUiTranslation, useTranslation } from "./translation.js";
 export type { PlainStringKey, UiTranslation } from "./translation.js";
+export { canSpeak, speak } from "./speech.js";
+export { MAX_NUMBER_WORD, useNumberWord } from "./numberWords.js";

@@ -1,6 +1,8 @@
+param([string]$Target = "C:\Dev\learnCoreSkills\distrib-local")
 $AppRoot = Split-Path $PSScriptRoot
 $MathRoot = "C:\Dev\learnCoreSkills\subjects\mathematics"
-$DistribLocal = "C:\Dev\learnCoreSkills\distrib-local"
+# Where the whole site is written: distrib-local for local preview (default), or distrib for a deploy.
+$DistribLocal = $Target
 
 function Write-Status {
     param([string]$Msg, [ConsoleColor]$C = "Cyan")
@@ -77,7 +79,8 @@ if (-not (Test-Path $DistribLocal)) {
     New-Item -ItemType Directory -Path $DistribLocal -Force | Out-Null
 }
 
-Get-ChildItem -Path $DistribLocal -Force -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+# Keep the git metadata and the custom-domain CNAME when the target is the live distrib repo.
+Get-ChildItem -Path $DistribLocal -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -notin '.git', 'CNAME' } | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
 
 $out = Join-Path $AppRoot "apps\web\dist"
 if (Test-Path $out) {

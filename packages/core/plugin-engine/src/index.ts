@@ -5,10 +5,11 @@ export type {
   Plugin,
   QuestionPresentationResult,
   Scene,
+  SceneData,
   SceneBase,
+  GenericScene,
   CountersScene,
   TenFrameScene,
-  NumberLineScene,
   PickGroupScene,
   CountPathScene,
 } from "./types.js";
@@ -58,3 +59,5 @@ export {
   numberChartPaintMatches,
   type GridMove,
 } from "./sceneAnswers.js";
+
+export { scoreAnswer, type ScoreContext } from "./scoring.js";

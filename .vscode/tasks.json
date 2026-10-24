@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run locally",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Dev\\learnCoreSkills\\specs\\scripts\\local\\run-local.ps1",
+      "description": "Build into distrib-local, then host it on http://localhost:3000",
+      "presentation": { "reveal": "always", "panel": "dedicated", "focus": false },
+      "problemMatcher": []
+    },
+    {
+      "label": "Deploy",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Dev\\learnCoreSkills\\specs\\scripts\\local\\deploy-local.ps1",
+      "description": "Test + coverage, build, SEO/AdSense check, then prepare distrib for commit (no push)",
+      "presentation": { "reveal": "always", "panel": "dedicated", "focus": true },
+      "problemMatcher": []
+    }
+  ]
+}

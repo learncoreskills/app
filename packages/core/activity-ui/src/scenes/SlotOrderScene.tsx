@@ -64,18 +64,20 @@ function CardFace({ card, selected }: Pick<CardViewProps, "card" | "selected">) 
 
 interface TrayCardProps extends CardViewProps {
   disabled: boolean;
+  /** 079 F5: this card was just refused by an instant check and bounces back. */
+  bouncing?: boolean;
   reducedMotion: boolean;
   onActivate: () => void;
   onDrop: (slotId: string) => void;
 }
 
-function TrayCard({ card, name, selected, disabled, reducedMotion, onActivate, onDrop }: TrayCardProps) {
+function TrayCard({ card, name, selected, disabled, bouncing = false, reducedMotion, onActivate, onDrop }: TrayCardProps) {
   const { t } = useTranslation();
   const props = useDragTap({ onActivate, onDrop, disabled });
   return (
     <span
       {...props}
-      className={`sk-target so-card${selected ? " so-card--selected" : ""}${reducedMotion ? "" : " so-card--pop"}`}
+      className={`sk-target so-card${selected ? " so-card--selected" : ""}${reducedMotion ? "" : " so-card--pop"}${bouncing ? " so-card--bounce" : ""}`}
       data-card-id={card.id}
       aria-label={t("scene.slot-order.cardAria", { name })}
       aria-pressed={selected}
@@ -102,6 +104,9 @@ export function SlotOrderScene({ scene, outcome, reducedMotion, onAnswer }: Scen
   const [placed, setPlaced] = useState<Record<string, string | null>>(initial);
   const [selected, setSelected] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<string | null>(null);
+  /** 079 F5 instant check: the card that just bounced back, and the hint it earned. */
+  const [bounce, setBounce] = useState<{ cardId: string; hint: string } | null>(null);
+  const instant = scene.check === "instant";
   const locked = submitted !== null || outcome !== "pending" || onAnswer === undefined;
 
   const order = useMemo(() => shuffled(scene.cards, seededRandom(scene.layoutSeed)), [scene.cards, scene.layoutSeed]);
@@ -132,8 +137,23 @@ export function SlotOrderScene({ scene, outcome, reducedMotion, onAnswer }: Scen
     if (locked) return;
     const slot = scene.slots.find((s) => s.id === slotId);
     if (slot === undefined || slot.fixed !== undefined) return;
-    setPlaced({ ...placed, [slotId]: cardId });
+    const index = scene.slots.indexOf(slot);
+    if (instant && !alternatives(scene.solution).some((alt) => alt[index] === cardId)) {
+      setSelected(null);
+      setBounce({ cardId, hint: scene.hints?.wrong ?? "scene.slot-order.bounce" });
+      announce(t((scene.hints?.wrong ?? "scene.slot-order.bounce") as PlainStringKey));
+      return;
+    }
+    setBounce(null);
+    const nextPlaced = { ...placed, [slotId]: cardId };
+    setPlaced(nextPlaced);
     setSelected(null);
+    // Instant check: every card placed so far is right, so the last one finishes the track by itself.
+    if (instant && onAnswer !== undefined && freeSlots.every((s) => nextPlaced[s.id] !== null)) {
+      const answer = encodeSlotOrder(scene.slots.map((s) => nextPlaced[s.id]));
+      setSubmitted(answer);
+      onAnswer(answer);
+    }
     announce(
       t("scene.slot-order.placed", {
         card: nameOf(cardById.get(cardId)!),
@@ -178,7 +198,7 @@ export function SlotOrderScene({ scene, outcome, reducedMotion, onAnswer }: Scen
 
   return (
     <div
-      className={`scene-slot-order so-${scene.variant}${scene.background ? ` so-bg-${scene.background}` : ""}${outcome === "correct" ? " so-correct" : ""}`}
+      className={`scene-slot-order so-${scene.variant}${scene.skin === "house" ? " so-skin-house" : ""}${scene.background ? ` so-bg-${scene.background}` : ""}${outcome === "correct" ? " so-correct" : ""}`}
       data-variant={scene.variant}
     >
       <div
@@ -227,6 +247,7 @@ export function SlotOrderScene({ scene, outcome, reducedMotion, onAnswer }: Scen
             card={card}
             name={nameOf(card)}
             selected={selected === card.id && k === 0}
+            bouncing={bounce?.cardId === card.id && k === 0}
             disabled={locked}
             reducedMotion={reducedMotion}
             onActivate={() => activateCard(card)}
@@ -234,11 +255,18 @@ export function SlotOrderScene({ scene, outcome, reducedMotion, onAnswer }: Scen
           />
         ))}
       </div>
-      <div className="so-actions">
-        <DoneButton onClick={submit} disabled={locked || !ready}>
-          {t("scene.button.done")}
-        </DoneButton>
-      </div>
+      {!instant && (
+        <div className="so-actions">
+          <DoneButton onClick={submit} disabled={locked || !ready}>
+            {t("scene.button.done")}
+          </DoneButton>
+        </div>
+      )}
+      {bounce !== null && (
+        <p className="so-flaw" role="status">
+          {t(bounce.hint as PlainStringKey)}
+        </p>
+      )}
       {hint !== null && (
         <p className="so-flaw" role="status">
           {t(hint as PlainStringKey)}

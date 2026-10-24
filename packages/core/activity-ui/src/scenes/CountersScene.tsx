@@ -18,11 +18,62 @@ const POP_STAGGER_MS = 70;
  */
 export function CountersScene(props: SceneRendererProps<CountersSceneData>) {
   if (props.scene.tap !== undefined) return <CountersTap {...props} />;
+  if (props.scene.step !== undefined) return <CountersStep {...props} />;
   return <CountersPlain {...props} />;
 }
 
+/**
+ * +1 / -1 step mode (079 F8): the groups show, and one button adds (`plus`) or takes away (`minus`)
+ * one object of the last group. Pressing it once changes the picture (the new object is outlined, a
+ * removed one stays as a faded ghost) and unlocks the answer controls, so the child acts before answering.
+ */
+function CountersStep(props: SceneRendererProps<CountersSceneData>) {
+  const { scene, onReady } = props;
+  const { t } = useTranslation();
+  const { announce, region } = useAnnounce();
+  const [stepped, setStepped] = useState(false);
+  const plus = scene.step === "plus";
+  const last = scene.groups.length - 1;
+  const canStep = plus || (scene.groups[last]?.count ?? 0) > 0;
+  const shown: CountersSceneData = stepped
+    ? {
+        ...scene,
+        groups: scene.groups.map((g, i) => (i === last ? { ...g, count: g.count + (plus ? 1 : -1) } : g)),
+        transform: plus ? "add" : "remove",
+      }
+    : scene;
+
+  function press() {
+    if (stepped || !canStep || props.outcome !== "pending") return;
+    setStepped(true);
+    announce(t(plus ? "scene.counters.addedOne" : "scene.counters.tookOne"));
+    onReady?.();
+  }
+
+  return (
+    <div className="scene-counters-step">
+      <CountersPlain {...props} scene={shown} />
+      <button
+        type="button"
+        className="sk-target counters-step"
+        disabled={stepped || !canStep || props.outcome !== "pending"}
+        onClick={press}
+      >
+        <span aria-hidden="true">{plus ? "+1" : "−1"}</span>
+        <span className="counters-step-label">{t(plus ? "scene.counters.addOne" : "scene.counters.takeOne")}</span>
+      </button>
+      {region}
+    </div>
+  );
+}
+
 function CountersPlain({ scene, outcome, reducedMotion }: SceneRendererProps<CountersSceneData>) {
-  const hidden = useFlash(scene.flashMs, outcome !== "pending", reducedMotion);
+  const { t } = useTranslation();
+  const [replays, setReplays] = useState(0);
+  const hidden = useFlash(scene.flashMs, outcome !== "pending", reducedMotion, replays);
+  if (scene.pairing === true && scene.groups.length === 2 && outcome !== "pending") {
+    return <CountersPairing scene={scene} reducedMotion={reducedMotion} />;
+  }
   const isArithmetic = scene.operator === "+" || scene.operator === "-";
   let itemIndex = 0;
 
@@ -40,24 +91,42 @@ function CountersPlain({ scene, outcome, reducedMotion }: SceneRendererProps<Cou
             </span>
           )}
           <div
-            className={`scene-tray${hidden ? " scene-tray--hidden" : ""}`}
+            className={`scene-tray${group.count === 0 ? " scene-tray--empty" : ""}${hidden ? " scene-tray--hidden" : ""}${g === scene.groups.length - 1 && scene.transform ? ` scene-tray--${scene.transform}` : ""}`}
             data-count={group.count}
           >
+            {group.count === 0 && (
+              <span className="scene-empty" aria-hidden="true">
+                🧺
+              </span>
+            )}
+            {g === scene.groups.length - 1 && scene.covered === true && outcome === "pending" && (
+              <span className="tap-cloth counters-cloth" role="img" aria-label={t("scene.counters.cloth")} />
+            )}
             {Array.from({ length: group.count }, (_, i) => {
               const delay = (itemIndex++ * POP_STAGGER_MS).toString();
               return (
                 <span
                   key={i}
-                  className="scene-item"
+                  className={`scene-item${g === scene.groups.length - 1 && scene.transform === "add" && i === group.count - 1 ? " scene-item--added" : ""}`}
                   style={reducedMotion ? undefined : { animationDelay: `${delay}ms` }}
                 >
                   {group.emoji}
                 </span>
               );
             })}
+            {g === scene.groups.length - 1 && scene.transform === "remove" && (
+              <span className="scene-item scene-item--gone" aria-hidden="true">
+                {group.emoji}
+              </span>
+            )}
           </div>
         </div>
       ))}
+      {scene.replay === true && scene.flashMs !== undefined && hidden && (
+        <button type="button" className="sk-target counters-replay" onClick={() => setReplays(replays + 1)}>
+          {t("scene.counters.showAgain")}
+        </button>
+      )}
       {isArithmetic && <span className="scene-operator scene-operator--math">= ?</span>}
     </div>
   );
@@ -174,6 +243,47 @@ function CountersTap({ scene, outcome, reducedMotion, onReady }: SceneRendererPr
         )}
       </div>
       {region}
+    </div>
+  );
+}
+
+/**
+ * One-to-one pairing (079 F4): after an answer the two groups line up in columns, a line joins each
+ * pair, and the objects with no partner glow - "who has extras" is seen, not told.
+ */
+function CountersPairing({ scene, reducedMotion }: { scene: CountersSceneData; reducedMotion: boolean }) {
+  const { t } = useTranslation();
+  const [a, b] = scene.groups as [CountersSceneData["groups"][number], CountersSceneData["groups"][number]];
+  const paired = Math.min(a.count, b.count);
+  const columns = Math.max(a.count, b.count);
+  const left = Math.abs(a.count - b.count);
+  return (
+    <div
+      className="scene-counters scene-counters--paired"
+      role="group"
+      aria-label={t("scene.counters.pairedAria", { paired, left })}
+      style={{ "--pair-columns": columns } as CSSProperties}
+    >
+      {Array.from({ length: columns }, (_, i) => {
+        const hasA = i < a.count;
+        const hasB = i < b.count;
+        const pair = hasA && hasB;
+        return (
+          <div key={i} className="pair-col">
+            <span className={`scene-item${hasA ? "" : " scene-item--none"}${hasA && !hasB ? " scene-item--leftover" : ""}`} aria-hidden="true">
+              {hasA ? a.emoji : ""}
+            </span>
+            <span
+              className={`pair-line${pair ? " pair-line--on" : ""}`}
+              aria-hidden="true"
+              style={reducedMotion ? undefined : { animationDelay: `${(i * POP_STAGGER_MS).toString()}ms` }}
+            />
+            <span className={`scene-item${hasB ? "" : " scene-item--none"}${hasB && !hasA ? " scene-item--leftover" : ""}`} aria-hidden="true">
+              {hasB ? b.emoji : ""}
+            </span>
+          </div>
+        );
+      })}
     </div>
   );
 }
