@@ -3380,6 +3380,8 @@ export type PlainStringKey =
   | "shapeBoard.pos.thing"
   | "scene.replay"
   | "scene.sticker"
+  | "scene.sound.on"
+  | "scene.sound.off"
   | "scene.grid-moves.river"
   | "shapeBoard.odd.sameGroup"
   | "shapeBoard.odd.turned"
@@ -7302,6 +7304,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "shapeBoard.pos.thing": "That is not a toy. Find the toy.",
     "scene.replay": "Hear it again",
     "scene.sticker": "Sticker earned!",
+    "scene.sound.on": "Sound on",
+    "scene.sound.off": "Sound off",
     "scene.grid-moves.river": "The river is in the way. Find the bridge.",
     "shapeBoard.odd.sameGroup": "These look the same. Find the one that is different.",
     "shapeBoard.odd.turned": "Turning a shape does not change it. Look for a different shape.",
@@ -11342,6 +11346,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "shapeBoard.pos.thing": "Ce n’est pas un jouet. Cherche le jouet.",
     "scene.replay": "Réécouter",
     "scene.sticker": "Autocollant gagné !",
+    "scene.sound.on": "Son activé",
+    "scene.sound.off": "Son coupé",
     "scene.grid-moves.river": "La rivière bloque le chemin. Cherche le pont.",
     "shapeBoard.odd.sameGroup": "Ceux-là sont pareils. Cherche celui qui est différent.",
     "shapeBoard.odd.turned": "Tourner une forme ne la change pas. Cherche une autre forme.",

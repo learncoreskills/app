@@ -1768,6 +1768,19 @@
   background: transparent;
   cursor: pointer;
 }
+/* Mute toggle for the answer chime, top-right of the stage (ActivityStage.tsx SoundToggle). */
+.stage-sound {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.25rem;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  background: transparent;
+  cursor: pointer;
+}
 .stage-stickers {
   display: flex;
   align-items: center;

@@ -1,7 +1,8 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import { useTranslation } from "../i18n/useTranslation.js";
 import "./registerUi.js";
+import { isFeedbackSoundOn, playFeedbackSound, setFeedbackSoundOn } from "./feedbackSound.js";
 import type { QuestionPresentation } from "../domain/session/exerciseRegistry.js";
 import { Confetti } from "@learncoreskills/activity-ui";
 import { isAnsweringScene, isSceneSupported, isTapGated, SceneView } from "@learncoreskills/activity-ui";
@@ -29,6 +30,28 @@ function ReplayButton({ text, lang }: { text: string; lang: "en" | "fr" }) {
   return (
     <button type="button" className="sk-target stage-replay" aria-label={t("scene.replay")} onClick={() => speak(text, lang)}>
       <span aria-hidden="true">🔊</span>
+    </button>
+  );
+}
+
+/** Mutes or unmutes the answer chime; the choice is remembered on this device. */
+function SoundToggle() {
+  const { t } = useTranslation();
+  const [on, setOn] = useState(isFeedbackSoundOn);
+  const label = t(on ? "scene.sound.on" : "scene.sound.off");
+  return (
+    <button
+      type="button"
+      className="sk-target stage-sound"
+      aria-label={label}
+      aria-pressed={on}
+      title={label}
+      onClick={() => {
+        setFeedbackSoundOn(!on);
+        setOn(!on);
+      }}
+    >
+      <span aria-hidden="true">{on ? "🔔" : "🔕"}</span>
     </button>
   );
 }
@@ -65,6 +88,10 @@ function Stage({
   const reducedMotion = useReducedMotion();
   const { lang } = useTranslation();
   const [tapsDone, setTapsDone] = useState(false);
+  // Every activity gets the same answer chime, so no activity needs its own sound code.
+  useEffect(() => {
+    if (outcome === "correct" || outcome === "wrong") playFeedbackSound(outcome);
+  }, [outcome]);
   const scene = isSceneSupported(presentation.scene) ? presentation.scene : undefined;
   const textForm = presentation.kind === "equation" ? presentation.equation : presentation.prompt;
   const kindClass = presentation.kind === "equation" ? "equation-card" : "choice-card";
@@ -113,6 +140,7 @@ function Stage({
       )}
       {outcome === "correct" && scene && <StickerRow />}
       {!answering && !gated && children}
+      <SoundToggle />
     </div>
   );
 }
