@@ -123,6 +123,10 @@ export type PlainStringKey =
   | "scene.numeral-compare.same"
   | "scene.numeral-compare.sameNumber"
   | "scene.numeral-compare.different"
+  | "scene.fraction.done"
+  | "scene.fraction.fewer"
+  | "scene.fraction.more"
+  | "scene.fraction.slice"
   | "scene.numeral-compare.answered"
   | "scene.numeral-compare.close"
   | "scene.numeral-compare.zero"
@@ -3964,6 +3968,64 @@ export type PlainStringKey =
   // parent/AdvancementReport
   | "advancementReport.heading"
   | "advancementReport.noProgressYet"
+  // atlas (080)
+  | "atlas.navLabel"
+  | "atlas.title"
+  | "atlas.intro"
+  | "atlas.noChild"
+  | "atlas.chooseChild"
+  | "atlas.loading"
+  | "atlas.nextAdventure"
+  | "atlas.nextAdventureHint"
+  | "atlas.allDone"
+  | "atlas.forGrownUps"
+  | "atlas.backToAtlas"
+  | "atlas.starsLabel"
+  | "atlas.countriesLabel"
+  | "atlas.exploredLabel"
+  | "atlas.masteredLabel"
+  | "atlas.flagPlanted"
+  | "atlas.flagGoal"
+  | "atlas.unexplored"
+  | "atlas.visit"
+  | "atlas.visitAgain"
+  | "atlas.toNextRank"
+  | "atlas.topRank"
+  | "atlas.worldNotFound"
+  | "atlas.parent.heading"
+  | "atlas.parent.intro"
+  | "atlas.parent.noData"
+  | "atlas.parent.topic"
+  | "atlas.parent.world"
+  | "atlas.parent.grade"
+  | "atlas.parent.activity"
+  | "atlas.parent.explored"
+  | "atlas.parent.mastered"
+  | "atlas.parent.average"
+  | "atlas.parent.stars"
+  | "atlas.parent.openKidView"
+  | "atlas.parent.notPlayed"
+  // atlas lands (080)
+  | "atlas.pickLand"
+  | "atlas.youAreHere"
+  | "atlas.explore"
+  | "atlas.prevLand"
+  | "atlas.nextLand"
+  | "atlas.landNotFound"
+  | "atlas.backToLand"
+  | "atlas.whatYouLearn"
+  | "atlas.countriesHere"
+  | "atlas.tapToPlay"
+  // atlas galaxies (080)
+  | "atlas.play"
+  | "atlas.countryNotFound"
+  | "atlas.galaxies"
+  | "atlas.galaxyIntro"
+  | "atlas.enterGalaxy"
+  | "atlas.galaxySoon"
+  | "atlas.readyExplorer"
+  | "atlas.worldsCount"
+  | "atlas.galaxyOf"
   // parent/ProgressReport
   | "progressReport.heading"
   | "progressReport.gradeUnknown"
@@ -4039,6 +4101,10 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.numeral-compare.same": "Same",
     "scene.numeral-compare.sameNumber": "Same number",
     "scene.numeral-compare.different": "Different",
+    "scene.fraction.done": "Done",
+    "scene.fraction.fewer": "Fewer slices",
+    "scene.fraction.more": "More slices",
+    "scene.fraction.slice": "Slice",
     "scene.numeral-compare.answered": "Answer given",
     "scene.numeral-compare.close": "These two are close. Look at the dots side by side.",
     "scene.numeral-compare.zero": "Zero means none. It is the smallest.",
@@ -8008,6 +8074,61 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
       "Nothing practised yet — the webs below fill in as practice sessions are completed.",
     "advancementReport.masteryPercent": ({ percent }) => `Mental addition mastery: ${percent}%`,
 
+    "atlas.navLabel": "Explorer map",
+    "atlas.title": "My Explorer Atlas",
+    "atlas.intro": "Every topic is a world. Every grade is a continent. Every activity is a country to discover!",
+    "atlas.noChild": "Choose who is exploring to open the map.",
+    "atlas.chooseChild": "Choose an explorer",
+    "atlas.loading": "Drawing the map…",
+    "atlas.nextAdventure": "Next adventure",
+    "atlas.nextAdventureHint": "A new country is waiting for you",
+    "atlas.allDone": "You have mastered everything in reach. Wow!",
+    "atlas.forGrownUps": "For grown-ups",
+    "atlas.backToAtlas": "← All worlds",
+    "atlas.starsLabel": "stars",
+    "atlas.countriesLabel": "countries",
+    "atlas.exploredLabel": "explored",
+    "atlas.masteredLabel": "mastered",
+    "atlas.flagPlanted": "Flag planted!",
+    "atlas.flagGoal": "Get 2 stars in most countries to plant the flag",
+    "atlas.unexplored": "Not explored yet",
+    "atlas.visit": "Visit",
+    "atlas.visitAgain": "Visit again",
+    "atlas.toNextRank": "stars to the next rank",
+    "atlas.topRank": "Top rank reached",
+    "atlas.worldNotFound": "This world is not on the map.",
+    "atlas.parent.heading": "Explorer's logbook",
+    "atlas.parent.intro": "The same progress your child sees on the map, in school-report words. Stars: 1 = tried, 2 = going well (50%+), 3 = mastered (80%+).",
+    "atlas.parent.noData": "No practice yet. The logbook fills in as your child plays.",
+    "atlas.parent.topic": "Topic",
+    "atlas.parent.world": "World",
+    "atlas.parent.grade": "Grade",
+    "atlas.parent.activity": "Activity",
+    "atlas.parent.explored": "Explored",
+    "atlas.parent.mastered": "Mastered",
+    "atlas.parent.average": "Average",
+    "atlas.parent.stars": "Stars",
+    "atlas.parent.openKidView": "Open child's map",
+    "atlas.parent.notPlayed": "not played",
+    "atlas.pickLand": "Pick a land to explore",
+    "atlas.youAreHere": "You are here",
+    "atlas.explore": "Explore",
+    "atlas.prevLand": "Previous land",
+    "atlas.nextLand": "Next land",
+    "atlas.landNotFound": "This land is not on the map.",
+    "atlas.backToLand": "Back to the land",
+    "atlas.whatYouLearn": "You will practise",
+    "atlas.countriesHere": "Countries to visit",
+    "atlas.tapToPlay": "Tap a country to play",
+    "atlas.play": "Let's play!",
+    "atlas.countryNotFound": "This country is not on the map.",
+    "atlas.galaxies": "Galaxies",
+    "atlas.galaxyIntro": "Every subject is a galaxy. Every topic is a world to explore.",
+    "atlas.enterGalaxy": "Enter the galaxy",
+    "atlas.galaxySoon": "Coming soon",
+    "atlas.readyExplorer": "Ready to explore?",
+    "atlas.worldsCount": "worlds",
+    "atlas.galaxyOf": "Galaxy",
     "progressReport.heading": "Progress report",
     "progressReport.subtitle": ({ grade, date }) => `${grade} · ${date}`,
     "progressReport.gradeUnknown": "Grade not set",
@@ -8081,6 +8202,10 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "scene.numeral-compare.same": "Pareil",
     "scene.numeral-compare.sameNumber": "Même nombre",
     "scene.numeral-compare.different": "Pas pareil",
+    "scene.fraction.done": "Terminé",
+    "scene.fraction.fewer": "Moins de parts",
+    "scene.fraction.more": "Plus de parts",
+    "scene.fraction.slice": "Part",
     "scene.numeral-compare.answered": "Réponse donnée",
     "scene.numeral-compare.close": "Ces deux-là se ressemblent. Regarde les points côte à côte.",
     "scene.numeral-compare.zero": "Zéro veut dire aucun. C’est le plus petit.",
@@ -12057,6 +12182,61 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
       "Rien n'a encore été pratiqué — les toiles ci-dessous se remplissent au fil des séances de pratique.",
     "advancementReport.masteryPercent": ({ percent }) => `Maîtrise de l'addition mentale : ${percent} %`,
 
+    "atlas.navLabel": "Carte des explorateurs",
+    "atlas.title": "Mon Atlas d'explorateur",
+    "atlas.intro": "Chaque sujet est un monde. Chaque niveau est un continent. Chaque activité est un pays à découvrir !",
+    "atlas.noChild": "Choisis qui explore pour ouvrir la carte.",
+    "atlas.chooseChild": "Choisir un explorateur",
+    "atlas.loading": "Dessin de la carte…",
+    "atlas.nextAdventure": "Prochaine aventure",
+    "atlas.nextAdventureHint": "Un nouveau pays t’attend",
+    "atlas.allDone": "Tu as tout maîtrisé à ta portée. Bravo !",
+    "atlas.forGrownUps": "Pour les grands",
+    "atlas.backToAtlas": "← Tous les mondes",
+    "atlas.starsLabel": "étoiles",
+    "atlas.countriesLabel": "pays",
+    "atlas.exploredLabel": "explorés",
+    "atlas.masteredLabel": "maîtrisés",
+    "atlas.flagPlanted": "Drapeau planté !",
+    "atlas.flagGoal": "Obtiens 2 étoiles dans presque tous les pays pour planter le drapeau",
+    "atlas.unexplored": "Pas encore exploré",
+    "atlas.visit": "Visiter",
+    "atlas.visitAgain": "Revisiter",
+    "atlas.toNextRank": "étoiles avant le prochain rang",
+    "atlas.topRank": "Rang maximum atteint",
+    "atlas.worldNotFound": "Ce monde n'est pas sur la carte.",
+    "atlas.parent.heading": "Carnet de bord de l’explorateur",
+    "atlas.parent.intro": "Les mêmes progrès que ceux vus par votre enfant sur la carte, en mots de bulletin. Étoiles : 1 = essayé, 2 = ça se passe bien (50 %+), 3 = maîtrisé (80 %+).",
+    "atlas.parent.noData": "Pas encore de pratique. Le carnet se remplit à mesure que votre enfant joue.",
+    "atlas.parent.topic": "Sujet",
+    "atlas.parent.world": "Monde",
+    "atlas.parent.grade": "Niveau",
+    "atlas.parent.activity": "Activité",
+    "atlas.parent.explored": "Explorés",
+    "atlas.parent.mastered": "Maîtrisés",
+    "atlas.parent.average": "Moyenne",
+    "atlas.parent.stars": "Étoiles",
+    "atlas.parent.openKidView": "Ouvrir la carte de l’enfant",
+    "atlas.parent.notPlayed": "pas joué",
+    "atlas.pickLand": "Choisis une terre à explorer",
+    "atlas.youAreHere": "Tu es ici",
+    "atlas.explore": "Explorer",
+    "atlas.prevLand": "Terre précédente",
+    "atlas.nextLand": "Terre suivante",
+    "atlas.landNotFound": "Cette terre n’est pas sur la carte.",
+    "atlas.backToLand": "Retour à la terre",
+    "atlas.whatYouLearn": "Tu vas t’entraîner",
+    "atlas.countriesHere": "Pays à visiter",
+    "atlas.tapToPlay": "Touche un pays pour jouer",
+    "atlas.play": "On joue !",
+    "atlas.countryNotFound": "Ce pays n’est pas sur la carte.",
+    "atlas.galaxies": "Galaxies",
+    "atlas.galaxyIntro": "Chaque matière est une galaxie. Chaque sujet est un monde à explorer.",
+    "atlas.enterGalaxy": "Entrer dans la galaxie",
+    "atlas.galaxySoon": "Bientôt",
+    "atlas.readyExplorer": "Prêt à explorer ?",
+    "atlas.worldsCount": "mondes",
+    "atlas.galaxyOf": "Galaxie",
     "progressReport.heading": "Bulletin de progression",
     "progressReport.subtitle": ({ grade, date }) => `${grade} · ${date}`,
     "progressReport.gradeUnknown": "Année non définie",

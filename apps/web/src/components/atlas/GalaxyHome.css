@@ -1,0 +1,89 @@
+/* Home: the whole page is space. Subjects are galaxies, topics are the worlds orbiting inside them. */
+.home-space {
+  position: relative;
+  min-height: 100dvh;
+  isolation: isolate;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(124, 77, 255, .55) 0, transparent 55%),
+    radial-gradient(ellipse at 96% 22%, rgba(255, 111, 156, .26) 0, transparent 50%),
+    linear-gradient(180deg, #120f33 0%, #1d1752 55%, #2a1f63 100%);
+  overflow-x: clip;
+}
+.home-space::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(#fff 1.2px, transparent 2px), radial-gradient(rgba(255, 255, 255, .8) 1px, transparent 2px), radial-gradient(rgba(255, 216, 74, .9) 1.4px, transparent 2.4px);
+  background-size: 110px 110px, 67px 67px, 173px 173px;
+  background-position: 0 0, 33px 41px, 80px 12px;
+  animation: galaxy-twinkle 5s ease-in-out infinite alternate;
+}
+.home-space .app-shell { max-width: 1040px; padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
+.home-space .app-shell .build-info, .home-space .app-shell .build-info-module { color: #cfc8ff; }
+.home-space .app-shell > .card { color: var(--color-ink); }
+
+.galaxy-home { position: relative; margin-bottom: 1.5rem; }
+.galaxy-greeting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.2rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .25);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+}
+.galaxy-greeting > div { flex: 1 1 260px; }
+.galaxy-greeting h1, .galaxy-greeting h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; text-shadow: 0 3px 0 rgba(0, 0, 0, .25); }
+.galaxy-greeting p { margin: .3rem 0 0; font-size: 1.1rem; color: #e6e0ff; }
+.galaxy-avatar { font-size: 3rem; width: 4.5rem; height: 4.5rem; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(135deg, #ffe08a, #ffb067); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .12); animation: atlas-bob 3.2s ease-in-out infinite; }
+
+.galaxy-list { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; gap: 1.2rem 1rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.galaxy--open { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.2rem 2.4rem; padding: 1.2rem; border-radius: 36px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .22); animation: atlas-rise .7s cubic-bezier(.2, .9, .3, 1.15) backwards; }
+.galaxy-art { position: relative; width: min(64vw, 250px); aspect-ratio: 1; display: grid; place-items: center; }
+.galaxy-art--small { width: 96px; }
+.galaxy-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0, rgba(255, 255, 255, .6) 10%, transparent 30%, rgba(170, 130, 255, .8) 45%, transparent 62%, rgba(255, 150, 210, .7) 78%, transparent 100%);
+  -webkit-mask: radial-gradient(circle, #000 18%, transparent 68%);
+  mask: radial-gradient(circle, #000 18%, transparent 68%);
+  animation: galaxy-spin 26s linear infinite;
+}
+.galaxy-core { position: relative; z-index: 1; font-size: 3.6rem; filter: drop-shadow(0 0 16px rgba(255, 255, 255, .8)); animation: atlas-bob 3.4s ease-in-out infinite; }
+.galaxy-art--small .galaxy-core { font-size: 2.3rem; }
+.galaxy-orbit { position: absolute; inset: 0; animation: galaxy-spin 40s linear infinite; }
+.galaxy-world { position: absolute; top: 50%; left: 50%; width: 0; height: 0; transform: rotate(var(--a)) translateX(min(30vw, 116px)); }
+.galaxy-world > span { position: absolute; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; margin: -1.05rem 0 0 -1.05rem; font-size: 1.15rem; border-radius: 50%; background: var(--c); box-shadow: inset -3px -4px 6px rgba(0, 0, 0, .35), 0 0 12px var(--c); transform: rotate(calc(var(--a) * -1)); animation: galaxy-counter 40s linear infinite; }
+.galaxy-body { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; min-width: 220px; }
+.galaxy-kicker { margin: 0; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; font-size: 1rem; color: #c9bcff; }
+.galaxy-title { margin: 0; font-family: var(--font-display); font-size: clamp(2rem, 6vw, 3rem); line-height: 1; text-shadow: 0 3px 0 rgba(0, 0, 0, .3); }
+.galaxy-title a { color: #fff; text-decoration: none; }
+.galaxy-title a:focus-visible { outline: 4px solid #fff; outline-offset: 4px; border-radius: 12px; }
+.galaxy-stats { margin: 0 0 .5rem; font-weight: 800; font-size: 1.15rem; color: #ffd84a; }
+.galaxy-enter { align-self: flex-start; }
+.galaxy--soon { animation: atlas-rise .6s cubic-bezier(.2, .9, .3, 1.2) backwards; }
+.galaxy-soonlink { display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: .4rem; color: #fff; text-decoration: none; text-align: center; opacity: .78; filter: hue-rotate(calc(var(--hue) * 1deg)) saturate(.85); transition: opacity .2s ease, transform .2s ease; }
+.galaxy-soonlink:hover, .galaxy-soonlink:focus-visible { opacity: 1; transform: translateY(-4px); }
+.galaxy-soonlink:focus-visible { outline: 4px solid #fff; outline-offset: 2px; border-radius: 20px; }
+.galaxy-soonname { font-family: var(--font-display); font-size: 1.1rem; line-height: 1.1; filter: hue-rotate(calc(var(--hue) * -1deg)); }
+.galaxy-soonnote { font-size: 1rem; color: #c9bcff; filter: hue-rotate(calc(var(--hue) * -1deg)); }
+
+@keyframes galaxy-spin { to { transform: rotate(360deg); } }
+@keyframes galaxy-counter { to { transform: rotate(calc(var(--a) * -1 - 360deg)); } }
+@keyframes galaxy-twinkle { to { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) {
+  .home-space *, .home-space::before { animation: none !important; transition: none !important; }
+}
+@media (max-width: 700px) {
+  .galaxy-list { grid-template-columns: repeat(2, 1fr); }
+  .galaxy--open { padding: 1rem .8rem; border-radius: 28px; }
+  .galaxy-body { align-items: center; text-align: center; min-width: 0; }
+  .galaxy-enter { align-self: center; }
+}

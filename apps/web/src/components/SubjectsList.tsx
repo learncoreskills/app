@@ -9,7 +9,7 @@ import type { ProgressCounts } from "../domain/curriculum/progress.js";
 import { ProgressStats } from "./ProgressStats.js";
 
 /** Presentational emoji per framework domain (decorative, aria-hidden). */
-const DOMAIN_ICONS: Record<string, string> = {
+export const DOMAIN_ICONS: Record<string, string> = {
   "language-literacy": "📖",
   science: "🔬",
   geography: "🌍",

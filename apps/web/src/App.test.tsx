@@ -19,14 +19,6 @@ async function goToMathematics(user: ReturnType<typeof userEvent.setup>): Promis
   await user.click(screen.getByRole("link", { name: "Mathematics" }));
 }
 
-/** Opens a Mathematics topic from the grade overview by clicking its tile (the topics load with the
- *  mathematics module, so the tile appears asynchronously). */
-async function openTopic(user: ReturnType<typeof userEvent.setup>, name: string): Promise<void> {
-  await user.click(
-    await screen.findByRole("link", { name: new RegExp(name) }, { timeout: 100000 }),
-  );
-}
-
 /** True when `b` comes after `a` in document order. */
 function follows(a: Element | null, b: Element | null): boolean {
   return Boolean(a && b && a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
@@ -171,7 +163,7 @@ describe("App", () => {
     expect(screen.queryByText(/[1-9]d*s?%|not enough attempts/i)).not.toBeInTheDocument();
   });
 
-  it("shows the subjects list only once a child is active, and navigates to Mathematics's own page (022-home-subjects-navigation)", async () => {
+  it("shows the galaxies only once a child is active, and Mathematics opens the Explorer Atlas (022-home-subjects-navigation, 080)", async () => {
     const user = userEvent.setup();
     render(<App />);
 
@@ -187,21 +179,18 @@ describe("App", () => {
     );
     expect(screen.queryByRole("button", { name: "Activity" })).not.toBeInTheDocument();
 
+    // 080: Mathematics is a galaxy; its address is the Explorer Atlas, and the topics are worlds.
     await goToMathematics(user);
-    // Mathematics's page opens on the grade's topic overview — a topic's Syllabus tab, then its
-    // Activity tab (renamed from Practice), is reached from there.
-    expect(screen.queryByRole("button", { name: "Activity" })).not.toBeInTheDocument();
-    await user.click(
-      await screen.findByRole("button", { name: /Next grade/ }, { timeout: 100000 }),
-    );
-    await openTopic(user, "Operations");
-    await user.click(screen.getByRole("button", { name: "Activity" }));
-    expect(await screen.findByRole("button", { name: "Activity" })).toHaveClass("active");
+    expect(await screen.findByRole("heading", { level: 1, name: "My Explorer Atlas" }, { timeout: 100000 })).toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "Breadcrumb" })).not.toBeInTheDocument();
+
+    await user.click(await screen.findByRole("link", { name: /Operon Isles/ }, { timeout: 100000 }));
+    expect(await screen.findByRole("heading", { level: 1, name: /Operon Isles/ })).toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: /Plus Pier/ }));
+    expect(await screen.findByRole("heading", { level: 1, name: "Plus Pier" })).toBeInTheDocument();
     expect(screen.queryByLabelText("Child's name")).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Toggle menu" }));
-    // Two "Home" links exist here (breadcrumb + menu) — pick the menu's one explicitly (last in
-    // DOM order, inside .app-nav-menu-panel).
     await user.click(screen.getAllByRole("link", { name: "Home" }).at(-1)!);
     expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument();
   });

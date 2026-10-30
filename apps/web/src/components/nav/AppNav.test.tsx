@@ -52,19 +52,29 @@ function getBreadcrumb(container: ParentNode = document): HTMLElement {
 }
 
 describe("AppNav current-page indicator", () => {
-  it('shows "Home" at /', () => {
+  it("has no breadcrumb bar at / (the home galaxy carries its own navigation, 080)", () => {
     renderAt("/");
-    expect(screen.getByText("Home", { selector: ".app-nav-current-page" })).toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "Breadcrumb" })).not.toBeInTheDocument();
   });
 
   it("shows the subject label at /:id, prefixed with Home | (someimprovements.md #4), with both segments as links", () => {
-    renderAt("/mathematics");
-    expect(getBreadcrumb().textContent).toBe("Home | Mathematics");
+    renderAt("/science");
+    expect(getBreadcrumb().textContent).toBe("Home | Science");
     expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/en/");
-    expect(screen.getByRole("link", { name: "Mathematics" })).toHaveAttribute(
-      "href",
-      "/en/mathematics",
-    );
+    expect(screen.getByRole("link", { name: "Science" })).toHaveAttribute("href", "/en/science");
+  });
+
+  it("has no breadcrumb bar on the Mathematics atlas: its pages carry their own navigation (080)", () => {
+    for (const path of ["/mathematics", "/mathematics/fractions", "/mathematics/fractions/g1", "/mathematics/fractions/g1/some-activity"]) {
+      const { unmount } = renderAt(path);
+      expect(screen.queryByRole("navigation", { name: "Breadcrumb" })).not.toBeInTheDocument();
+      unmount();
+    }
+  });
+
+  it("still shows the breadcrumb on the grade-first syllabus pages that parents and search engines use", () => {
+    renderAt("/mathematics/g1");
+    expect(getBreadcrumb().textContent).toContain("Home | Mathematics");
   });
 
   it("shows the fallback skills-framework label for a non-Mathematics subject (025-subject-syllabus-pages)", () => {
@@ -162,12 +172,6 @@ describe("AppNav current-page indicator", () => {
     expect(current[0]).toHaveTextContent(geoSkill.title.en);
   });
 
-  it("marks Home itself as the current page at /", () => {
-    renderAt("/");
-    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toHaveTextContent("Home");
-    expect(document.querySelector(".app-nav-current-page")).toHaveAttribute("aria-current", "page");
-  });
-
   it("labels the up control and the landmark in French", () => {
     renderAtLang("fr", "/mathematics/k/geo");
     expect(screen.getByRole("navigation", { name: "Fil d'Ariane" })).toBeInTheDocument();
@@ -189,10 +193,9 @@ describe("AppNav current-page indicator", () => {
     expect(getBreadcrumb().textContent).toBe("Home | Parent Area");
   });
 
-  it("does not render Home as a link when already on Home (nothing to click back to)", () => {
+  it("does not render a Home breadcrumb link when already on Home (nothing to click back to)", () => {
     renderAt("/");
-    expect(getBreadcrumb().textContent).toBe("Home");
-    expect(screen.queryByRole("link", { name: "Home" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "Breadcrumb" })).not.toBeInTheDocument();
   });
 });
 
@@ -244,7 +247,6 @@ describe("AppNav narrow-screen reachability (FR-015, menu-restructure amendment)
     renderAt("/");
 
     // Child/grade and the selected flag are always visible on the bar
-    expect(screen.getByText("Home", { selector: ".app-nav-current-page" })).toBeInTheDocument();
     expect(screen.getByText("Alex")).toBeInTheDocument();
     expect(screen.getByText("English")).toBeInTheDocument();
 
@@ -292,9 +294,6 @@ describe("AppNav language flag (menu-restructure amendment, FR-011/FR-011a)", ()
 
 describe("French localization (028-french-localization)", () => {
   it("renders every current-page label in French", () => {
-    const { container: homeContainer } = renderAtLang("fr", "/");
-    expect(getBreadcrumb(homeContainer).textContent).toBe("Accueil");
-
     const { container: docsContainer } = renderAtLang("fr", "/docs");
     expect(getBreadcrumb(docsContainer).textContent).toBe("Accueil | Docs");
 

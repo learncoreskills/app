@@ -3,7 +3,6 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from "
 
 import "./App.css";
 import "./components/nav/AppNav.css";
-import { useMathematicsProgress } from "./hooks/useMathematicsProgress.js";
 import { useRouteMetadata } from "./hooks/useRouteMetadata.js";
 import { BuildInfo } from "./components/BuildInfo.js";
 import { useAnalytics } from "./ads/analytics.js";
@@ -18,8 +17,9 @@ import { NotFoundPage } from "./components/NotFoundPage.js";
 import { AppNav } from "./components/nav/AppNav.js";
 import { useLanguagePreference } from "./components/nav/useLanguagePreference.js";
 import { StorageUnavailableNotice } from "./components/StorageUnavailableNotice.js";
-import { SubjectsList } from "./components/SubjectsList.js";
 import { Suspense, lazy, useEffect } from "react";
+import { GalaxyHome } from "./components/atlas/GalaxyHome.js";
+import { atlasWorldBySlug } from "./domain/atlas/atlasContent.js";
 import { SwitchKidCard } from "./components/SwitchKidCard.js";
 import { SwitchLanguageCard } from "./components/SwitchLanguageCard.js";
 import { ProfilesProvider, useProfiles } from "./hooks/useProfiles.js";
@@ -44,6 +44,9 @@ const DocsLayout = lazy(() =>
 );
 const ParentArea = lazy(() =>
   import("./components/parent/ParentArea.js").then((m) => ({ default: m.ParentArea })),
+);
+const AtlasPage = lazy(() =>
+  import("./components/atlas/AtlasPage.js").then((m) => ({ default: m.AtlasPage })),
 );
 const MentalMathSheetPage = lazy(() =>
   import("./components/MentalMathSheetPage.js").then((m) => ({ default: m.MentalMathSheetPage })),
@@ -74,7 +77,6 @@ function HomePage() {
   const { children, activeChildId, createProfile, switchProfile, setAvatar } = useProfiles();
   const { setLanguage } = useLanguagePreference();
   const { hash } = useLocation();
-  const mathProgress = useMathematicsProgress(activeChildId);
 
   const showKidCard = activeChildId === null || hash === "#switch-kid";
   const showLanguageCard = hash === "#switch-language";
@@ -91,7 +93,10 @@ function HomePage() {
     }
   }, [hash]);
 
+  const activeChild = children.find((c) => c.id === activeChildId);
+
   return (
+    <div className="home-space">
     <main className="app-shell">
       {showLanguageCard && <SwitchLanguageCard setLanguage={setLanguage} />}
       {showKidCard && (
@@ -103,13 +108,33 @@ function HomePage() {
           onSetAvatar={setAvatar}
         />
       )}
+      {activeChildId !== null && <GalaxyHome child={activeChild} />}
       {activeChildId === null && <HomeIntro />}
       {activeChildId !== null && <HouseBanner />}
-      {activeChildId !== null && <SubjectsList mathProgress={mathProgress} />}
       <HomeMarketing />
       <BuildInfo subjectId="math" />
     </main>
+    </div>
   );
+}
+
+/** 080: Mathematics' address space is the Explorer Atlas (`/mathematics`, `/mathematics/fractions`,
+ *  `/mathematics/fractions/g1`, `/mathematics/fractions/g1/<activity>`). The old syllabus addresses (grade
+ *  first: `/mathematics/g1/fr/...`) and every other subject keep their own pages. */
+function SubjectOrAtlas() {
+  const { subjectId, grade, topic, skill } = useParams<{ subjectId: string; grade?: string; topic?: string; skill?: string }>();
+  if (subjectId === "mathematics") {
+    if (grade === undefined) return <AtlasPage />;
+    if (atlasWorldBySlug(grade) !== undefined) return <AtlasPage world={grade} grade={topic} activity={skill} />;
+  }
+  return <SubjectPracticePage />;
+}
+
+/** The first atlas used `/atlas/...`; those addresses now live under `/mathematics`. */
+function AtlasRedirect() {
+  const { lang, world, grade } = useParams<{ lang: string; world?: string; grade?: string }>();
+  const rest = [world, grade].filter((p): p is string => p !== undefined).join("/");
+  return <Navigate replace to={`/${lang}/mathematics${rest === "" ? "" : `/${rest}`}`} />;
 }
 
 /** 027-seo-optimization: everything under `/:lang` — react-router has no built-in "constrain this
@@ -128,19 +153,19 @@ function LanguageRoutes() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/mathematics/mental-math" element={<MentalMathSheetPage />} />
-        <Route path="/:subjectId" element={<SubjectPracticePage />} />
+        <Route path="/:subjectId" element={<SubjectOrAtlas />} />
         {/* Grade and tab are part of the URL: `/:subjectId/:grade` is the Syllabus tab and
          *  `/:subjectId/:grade/activity` the Activity tab, so a refresh or shared link keeps both.
          *  The bare `/:subjectId` redirects to the default grade (SubjectPracticePage). */}
-        <Route path="/:subjectId/:grade" element={<SubjectPracticePage />} />
+        <Route path="/:subjectId/:grade" element={<SubjectOrAtlas />} />
         <Route path="/:subjectId/:grade/activity" element={<SubjectPracticePage />} />
         {/* Mathematics nests topic, skill and activity under the grade (no "syllabus" word):
          *  `/:grade/:topic` (its skills), `/:grade/:topic/activities` (its activities),
          *  `/:grade/:topic/:skill` (one skill), `.../:skill/activities` and `.../activities/:activitySlug`.
          *  Every prefix is a page. The static `activities` segment outranks `:skill`. */}
-        <Route path="/:subjectId/:grade/:topic" element={<SubjectPracticePage />} />
+        <Route path="/:subjectId/:grade/:topic" element={<SubjectOrAtlas />} />
         <Route path="/:subjectId/:grade/:topic/activities" element={<SubjectPracticePage />} />
-        <Route path="/:subjectId/:grade/:topic/:skill" element={<SubjectPracticePage />} />
+        <Route path="/:subjectId/:grade/:topic/:skill" element={<SubjectOrAtlas />} />
         <Route
           path="/:subjectId/:grade/:topic/:skill/activities"
           element={<SubjectPracticePage />}
@@ -200,6 +225,9 @@ function LanguageRoutes() {
           }
         />
         <Route path="/parent" element={<ParentArea />} />
+        <Route path="/atlas" element={<AtlasRedirect />} />
+        <Route path="/atlas/:world" element={<AtlasRedirect />} />
+        <Route path="/atlas/:world/:grade" element={<AtlasRedirect />} />
         <Route path="/privacy" element={<LegalPage page="privacy" />} />
         <Route path="/about" element={<LegalPage page="about" />} />
         <Route path="/contact" element={<LegalPage page="contact" />} />

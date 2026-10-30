@@ -4,6 +4,7 @@ import "../../docs.css";
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import { BuildInfo } from "../BuildInfo.js";
+import { AtlasLogbook } from "./AtlasLogbook.js";
 import { AdvancementReport } from "./AdvancementReport.js";
 import { DeleteChildButton } from "./DeleteChildButton.js";
 import { ExportChildButton } from "./ExportChildButton.js";
@@ -43,6 +44,9 @@ export function ParentArea() {
         ) : (
           <section aria-label={t("parentArea.activeChildAriaLabel")}>
             <AdvancementReport childId={activeChildId} />
+            <div className="card">
+              <AtlasLogbook childId={activeChildId} />
+            </div>
             <ExportChildButton childId={activeChildId} />
             <DeleteChildButton childId={activeChildId} />
             <ImportChildButton onImported={refresh} />

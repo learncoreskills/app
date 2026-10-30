@@ -4,6 +4,8 @@ import type { JSX } from "react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
+import { atlasWorldBySlug } from "../../domain/atlas/atlasContent.js";
+
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { allCompetencies } from "../../domain/curriculum/curriculum.js";
 import { navContext, positionFromPath } from "../../domain/curriculum/navContext.js";
@@ -116,6 +118,9 @@ function useBreadcrumb(): {
   }
   if (path.startsWith("/blog")) {
     return { home, crumbs: [{ label: t("nav.blog"), path: "/blog" }], skin: "professional" };
+  }
+  if (path.startsWith("/atlas")) {
+    return { home, crumbs: [{ label: t("atlas.navLabel"), path: "/atlas" }], skin: "playful" };
   }
   if (path === "/parent") {
     return { home, crumbs: [{ label: t("nav.parentArea"), path: "/parent" }], skin: "professional" };
@@ -246,6 +251,12 @@ export function AppNav() {
   const { children, activeChildId } = useProfiles();
   const { lang, t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
+  // 080: the home galaxy and the Mathematics atlas carry their own in-page navigation (back links, lands),
+  // so only the white top bar stays and the rest of the page wears the world theme.
+  const { pathname } = useLocation();
+  const segments = pathWithoutLangPrefix(pathname).split("/").filter((p) => p !== "");
+  const hasOwnNavigation =
+    segments.length === 0 || (segments[0] === "mathematics" && (segments.length === 1 || atlasWorldBySlug(segments[1]) !== undefined));
 
   const activeChild = children.find((c) => c.id === activeChildId) ?? null;
   const selectedFlag = FLAGS[lang];
@@ -330,6 +341,9 @@ export function AppNav() {
               <Link to={`/${lang}/`} className="app-nav-link" onClick={() => setMenuOpen(false)}>
                 <span aria-hidden="true">🏠</span> {t("nav.home")}
               </Link>
+              <Link to={`/${lang}/mathematics`} className="app-nav-link" onClick={() => setMenuOpen(false)}>
+                <span aria-hidden="true">🗺️</span> {t("atlas.navLabel")}
+              </Link>
               <Link to={`/${lang}/mathematics/mental-math`} className="app-nav-link" onClick={() => setMenuOpen(false)}>
                 <span aria-hidden="true">🧮</span> {t("nav.mentalMath")}
               </Link>
@@ -348,6 +362,7 @@ export function AppNav() {
       </nav>
     </header>
 
+    {!hasOwnNavigation && (
     <nav className={`app-nav-breadcrumb-card app-nav-breadcrumb-card--${skin}`} aria-label={t("nav.breadcrumbAriaLabel")}>
       {up !== null && (
         <Link
@@ -388,6 +403,7 @@ export function AppNav() {
         )}
       </span>
     </nav>
+    )}
     </>
   );
 }

@@ -34,6 +34,7 @@ import { buildMathematicsSyllabusGrade } from "../domain/curriculum/syllabus.js"
 import { syllabusLevelIntro } from "../domain/curriculum/syllabusSkills.js";
 import { isMathTopicId, mathTopicIdsForTier, mathTopicDescription, mathTopicLabel } from "../domain/curriculum/topics.js";
 import { BuildInfo } from "./BuildInfo.js";
+import { WorldStage } from "./atlas/WorldStage.js";
 import { PracticeSession } from "./PracticeSession.js";
 import { SessionEndScreen } from "./SessionEndScreen.js";
 import type { SessionSummary } from "../hooks/usePracticeSession.js";
@@ -459,6 +460,37 @@ export function SubjectPracticePage() {
     }
   }
 
+  // 080: an activity of a Mathematics topic is played inside its world's stage (sky, scenery, reacting mascot).
+  function renderSession(session: SessionScreen, childId: string) {
+    const body = (
+      <>
+        {session.result === undefined && (
+          <PracticeSession
+            key={`${childId}-${session.run ?? 0}-${session.selections.map((s) => `${s.exerciseKey}-${s.grade}`).join(",")}`}
+            childId={childId}
+            selections={session.selections}
+            onComplete={(result) => setScreen({ ...session, result })}
+          />
+        )}
+        {session.result !== undefined && (
+          <SessionEndScreen
+            summary={session.result}
+            actions={endActionsFor(session)}
+            onAction={(action) => handleEndAction(session, action)}
+          />
+        )}
+      </>
+    );
+    const position = isMath ? positionFromPath(location.pathname.replace(/^\/[a-z]{2}(?=\/)/, "")) : undefined;
+    return position?.topic != null ? (
+      <WorldStage topic={position.topic} tier={position.grade}>
+        {body}
+      </WorldStage>
+    ) : (
+      body
+    );
+  }
+
   const gradeIndex = screen.name === "tabs" ? AVAILABLE_GRADES.indexOf(screen.grade) : -1;
 
   const hasAnyActivity = exercises.some((e) =>
@@ -768,21 +800,7 @@ export function SubjectPracticePage() {
           )}
 
         {screen.name === "session" && <HouseBanner />}
-        {screen.name === "session" && screen.result === undefined && (
-          <PracticeSession
-            key={`${activeChildId}-${screen.run ?? 0}-${screen.selections.map((s) => `${s.exerciseKey}-${s.grade}`).join(",")}`}
-            childId={activeChildId}
-            selections={screen.selections}
-            onComplete={(result) => setScreen({ ...screen, result })}
-          />
-        )}
-        {screen.name === "session" && screen.result !== undefined && (
-          <SessionEndScreen
-            summary={screen.result}
-            actions={endActionsFor(screen)}
-            onAction={(action) => handleEndAction(screen, action)}
-          />
-        )}
+        {screen.name === "session" && renderSession(screen, activeChildId)}
       </section>
       <BuildInfo subjectId="math" />
     </main>

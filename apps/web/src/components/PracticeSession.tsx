@@ -7,6 +7,7 @@ import { resolveContent } from "../i18n/contentStrings.js";
 import type { ParamKey, ParamsByKey } from "../i18n/strings.js";
 import { resolveExerciseForQuestion } from "../domain/session/practiceSession.js";
 import { useTranslation } from "../i18n/useTranslation.js";
+import { useReportOutcome } from "./atlas/WorldStage.js";
 import { statusText } from "./SyllabusView.js";
 import type { PracticeSessionSelection } from "../domain/session/mixedSession.js";
 
@@ -55,6 +56,8 @@ export function PracticeSession({
       feedbackDelayFor: (q: NormalizedQuestion) => sceneFeedbackHoldMs(q.presentation),
     }),
   });
+
+  useReportOutcome(feedback === null ? null : feedback.correct ? "correct" : "wrong");
 
   if (!question) return null;
 
