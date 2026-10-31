@@ -21,6 +21,8 @@
  *  proper noun (brand name) that is not translated, rather than a forgotten translation. */
 const BRAND_NAME_KEYS = new Set([
   "appNav.brandName",
+  // 088: fictive atlas names (world, land, country) are one or two words and the same in both languages.
+  "atlas.galaxies",
   // 073: the printable sheet's title is the brand name (LearnCoreSkills.com), same in both languages.
   "mentalMath.heading",
   "mentalMath.site",

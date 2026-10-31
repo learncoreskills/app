@@ -49,6 +49,15 @@ describe("AtlasPage (080)", () => {
     expect(document.querySelector('a[href="/en/mathematics/number-sense"]')).not.toBeNull();
   });
 
+  it("draws the galaxy as a map: one planet per world, each opening that world", async () => {
+    createChildProfile(window.localStorage, "Alex");
+    const { container } = renderAt("/en/mathematics");
+    await screen.findByText("Next adventure");
+    const planets = Array.from(container.querySelectorAll<SVGAElement>(".galaxy-planet"));
+    expect(planets.length).toBe(16);
+    expect(planets.map((p) => p.getAttribute("href"))).toContain("/en/mathematics/fractions");
+  });
+
   it("draws the world's own map above its levels: one island per land, one pin per activity, zoom", async () => {
     createChildProfile(window.localStorage, "Alex");
     const { container } = renderAt("/en/mathematics/fractions");
@@ -120,7 +129,7 @@ describe("AtlasPage (080)", () => {
     createChildProfile(window.localStorage, "Alex");
     const { container } = renderAt("/en/mathematics");
     expect(await screen.findByText("Next adventure")).toBeInTheDocument();
-    expect(container.querySelectorAll(".planet").length).toBeGreaterThanOrEqual(10);
+    expect(container.querySelectorAll(".world-card").length).toBeGreaterThanOrEqual(10);
     expect(screen.getByRole("link", { name: /Galaxies/ })).toHaveAttribute("href", "/en/");
   });
 
@@ -157,7 +166,7 @@ describe("AtlasPage (080)", () => {
   it("speaks French on /fr", async () => {
     createChildProfile(window.localStorage, "Alex");
     renderAt("/fr/mathematics/fractions");
-    expect(await screen.findByText("Prairie des Miettes")).toBeInTheDocument();
+    expect(await screen.findByText("Crumb Meadow")).toBeInTheDocument();
     expect(screen.getByText("Choisis une terre à explorer")).toBeInTheDocument();
   });
 

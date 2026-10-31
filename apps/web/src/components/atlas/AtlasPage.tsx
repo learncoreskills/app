@@ -21,6 +21,7 @@ import { avatarFor } from "../avatar.js";
 import { AtlasActivityPage } from "./AtlasActivityPage.js";
 import { Ring, Scenery, StarRow, themeVars } from "./WorldStage.js";
 import { WorldMap } from "./WorldMap.js";
+import { GalaxyMap } from "./GalaxyMap.js";
 import "./AtlasPage.css";
 
 export interface AtlasPageProps {
@@ -168,24 +169,26 @@ function MapView({ atlas, childName, avatar, tier }: { atlas: Atlas; childName: 
         )}
       </section>
       <p className="atlas-intro">{t("atlas.intro")}</p>
-      <ul className="atlas-worlds">
+      <GalaxyMap atlas={atlas} />
+      <h2 className="atlas-pick">{t("atlas.galaxy.pick")}</h2>
+      <ul className="atlas-worlds atlas-worlds--cards">
         {atlas.worlds.map((w, i) => {
           const style = atlasWorld(w.id)!;
-          const share = w.maxStars === 0 ? 0 : Math.round((w.stars / w.maxStars) * 100);
+          const share = w.maxStars === 0 ? 0 : w.stars / w.maxStars;
           return (
             <li key={w.id} style={{ "--i": i } as CSSProperties}>
-              <Link to={`/${lang}/mathematics/${style.slug}`} className="planet" data-pattern={style.pattern} style={{ ...themeVars(style), "--p": `${share}%` } as CSSProperties}>
-                <span className="planet-body">
-                  <span className="planet-orbit" aria-hidden="true" />
-                  <span className="planet-emblem" aria-hidden="true">{style.emblem}</span>
-                  <span className="planet-mascot" aria-hidden="true">{style.mascot}</span>
-                </span>
-                <span className="planet-name">{style.name[lang]}</span>
-                <span className="planet-topic">{w.topicLabel}</span>
-                <span className="planet-stats">
-                  ★ {w.stars}/{w.maxStars}
+              <Link to={`/${lang}/mathematics/${style.slug}`} className="world-card" data-pattern={style.pattern} style={themeVars(style)}>
+                <span className="world-card-emblem" aria-hidden="true">{style.emblem}</span>
+                <span className="world-card-name">{style.name[lang]}</span>
+                <span className="world-card-topic">{w.topicLabel}</span>
+                <span className="world-card-stats">
+                  <Ring value={share}>
+                    <span aria-hidden="true">★</span>
+                  </Ring>
+                  {w.stars}/{w.maxStars}
                   {w.flags > 0 && <span title={t("atlas.flagPlanted")}> 🚩{w.flags}</span>}
                 </span>
+                <span className="world-card-go">{t("atlas.galaxy.go")} →</span>
               </Link>
             </li>
           );

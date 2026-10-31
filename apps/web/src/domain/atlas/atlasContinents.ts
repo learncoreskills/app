@@ -19,68 +19,68 @@ const c = (en: string, fr: string, emblem: string): AtlasContinentInfo => ({ nam
  */
 export const WORLD_CONTINENTS: Record<string, AtlasContinentInfo[]> = {
   ns: [
-    c("Counting Creek", "Ruisseau du Compte", "🌱"), c("Tally Bridge", "Pont des Bâtons", "🌉"), c("Hundred Hills", "Collines des Cent", "⛰️"),
-    c("Thousand Falls", "Chutes des Mille", "💧"), c("Million Mesa", "Mesa du Million", "🏜️"), c("Negative Narrows", "Détroit des Négatifs", "🌊"), c("Infinity Isles", "Îles de l'Infini", "♾️"),
+    c("Tally Creek", "Tally Creek", "🌱"), c("Tally Bridge", "Tally Bridge", "🌉"), c("Hundred Hills", "Hundred Hills", "⛰️"),
+    c("Thousand Falls", "Thousand Falls", "💧"), c("Million Mesa", "Million Mesa", "🏜️"), c("Negative Narrows", "Negative Narrows", "🌊"), c("Infinity Isles", "Infinity Isles", "♾️"),
   ],
   pv: [
-    c("Ones Alley", "Ruelle des Unités", "🧱"), c("Tens Terrace", "Terrasse des Dizaines", "🏘️"), c("Hundreds Heights", "Hauteurs des Centaines", "🏢"),
-    c("Thousands Tower", "Tour des Milliers", "🗼"), c("Million Metropolis", "Métropole du Million", "🏙️"), c("Decimal District", "Quartier Décimal", "🚏"), c("Power Plaza", "Place des Puissances", "⚡"),
+    c("Ones Alley", "Ones Alley", "🧱"), c("Tens Terrace", "Tens Terrace", "🏘️"), c("Hundreds Heights", "Hundreds Heights", "🏢"),
+    c("Thousands Tower", "Thousands Tower", "🗼"), c("Million Metropolis", "Million Metropolis", "🏙️"), c("Decimal District", "Decimal District", "🚏"), c("Power Plaza", "Power Plaza", "⚡"),
   ],
   op: [
-    c("Plus Pier", "Quai du Plus", "⛵"), c("Minus Marina", "Marina du Moins", "🛶"), c("Carry Cove", "Crique de la Retenue", "🐚"),
-    c("Times Table Tide", "Marée des Tables", "🌊"), c("Division Dunes", "Dunes du Partage", "🏝️"), c("Long Lagoon", "Lagune des Longs Calculs", "🐙"), c("Order Archipelago", "Archipel des Priorités", "🧭"),
+    c("Plus Pier", "Plus Pier", "⛵"), c("Minus Marina", "Minus Marina", "🛶"), c("Carry Cove", "Carry Cove", "🐚"),
+    c("Times Tide", "Times Tide", "🌊"), c("Division Dunes", "Division Dunes", "🏝️"), c("Long Lagoon", "Long Lagoon", "🐙"), c("Order Isles", "Order Isles", "🧭"),
   ],
   fl: [
-    c("Starting Grid", "Ligne de Départ", "🏁"), c("Bond Boulevard", "Boulevard des Complices", "🤝"), c("Speedway Springs", "Source du Circuit", "💨"),
-    c("Times Tables Turbo", "Turbo des Tables", "🚀"), c("Mental Motorway", "Autoroute du Calcul Mental", "🧠"), c("Estimate Expressway", "Voie Rapide de l'Estimation", "🎯"), c("Finish Line Flats", "Plaines de l'Arrivée", "🏆"),
+    c("Starting Grid", "Starting Grid", "🏁"), c("Bond Boulevard", "Bond Boulevard", "🤝"), c("Speedway Springs", "Speedway Springs", "💨"),
+    c("Turbo Track", "Turbo Track", "🚀"), c("Mental Motorway", "Mental Motorway", "🧠"), c("Estimate Expressway", "Estimate Expressway", "🎯"), c("Finish Flats", "Finish Flats", "🏆"),
   ],
   nt: [
-    c("Pebble Pit", "Fosse aux Cailloux", "🪨"), c("Odd & Even Grotto", "Grotte Pair-Impair", "🕳️"), c("Skip Stalactites", "Stalactites des Sauts", "🦇"),
-    c("Multiple Mines", "Mines des Multiples", "⛏️"), c("Factor Falls", "Chutes des Facteurs", "💎"), c("Prime Peaks", "Pics Premiers", "🔮"), c("Power Depths", "Abysses des Puissances", "🌋"),
+    c("Pebble Pit", "Pebble Pit", "🪨"), c("Odd Grotto", "Odd Grotto", "🕳️"), c("Skip Caves", "Skip Caves", "🦇"),
+    c("Multiple Mines", "Multiple Mines", "⛏️"), c("Factor Falls", "Factor Falls", "💎"), c("Prime Peaks", "Prime Peaks", "🔮"), c("Power Depths", "Power Depths", "🌋"),
   ],
   fr: [
-    c("Crumb Meadow", "Prairie des Miettes", "🍪"), c("Slice Shore", "Rivage des Parts", "🍕"), c("Pie Pastures", "Pâturages de la Tarte", "🥧"),
-    c("Cupcake Canyon", "Canyon des Cupcakes", "🧁"), c("Wafer Wall Highlands", "Hautes Terres du Mur Gaufré", "🧇"), c("Frosting Peaks", "Pics du Glaçage", "🍰"), c("Sugar Summit", "Sommet du Sucre", "🍭"),
+    c("Crumb Meadow", "Crumb Meadow", "🍪"), c("Slice Shore", "Slice Shore", "🍕"), c("Pie Pastures", "Pie Pastures", "🥧"),
+    c("Cupcake Canyon", "Cupcake Canyon", "🧁"), c("Wafer Highlands", "Wafer Highlands", "🧇"), c("Frosting Peaks", "Frosting Peaks", "🍰"), c("Sugar Summit", "Sugar Summit", "🍭"),
   ],
   rp: [
-    c("Tasting Tent", "Tente de Dégustation", "🥄"), c("Mix Market", "Marché des Mélanges", "🥣"), c("Scale Stalls", "Étals de la Balance", "⚖️"),
-    c("Decimal Delta", "Delta des Décimaux", "🧪"), c("Percent Port", "Port des Pourcentages", "🏷️"), c("Ratio Rapids", "Rapides des Rapports", "🛶"), c("Rate Ridge", "Crête des Taux", "📈"),
+    c("Tasting Tent", "Tasting Tent", "🥄"), c("Mix Market", "Mix Market", "🥣"), c("Scale Stalls", "Scale Stalls", "⚖️"),
+    c("Decimal Delta", "Decimal Delta", "🧪"), c("Percent Port", "Percent Port", "🏷️"), c("Ratio Rapids", "Ratio Rapids", "🛶"), c("Rate Ridge", "Rate Ridge", "📈"),
   ],
   alg: [
-    c("Bead Beach", "Plage des Perles", "📿"), c("Rhythm Reef", "Récif du Rythme", "🥁"), c("Pattern Prairie", "Prairie des Motifs", "🌼"),
-    c("Gear Glen", "Vallon des Engrenages", "⚙️"), c("Function Forge", "Forge des Fonctions", "🔨"), c("Equation Estuary", "Estuaire des Équations", "⚖️"), c("Variable Vista", "Belvédère des Variables", "🔭"),
+    c("Bead Beach", "Bead Beach", "📿"), c("Rhythm Reef", "Rhythm Reef", "🥁"), c("Pattern Prairie", "Pattern Prairie", "🌼"),
+    c("Gear Glen", "Gear Glen", "⚙️"), c("Function Forge", "Function Forge", "🔨"), c("Equation Estuary", "Equation Estuary", "⚖️"), c("Variable Vista", "Variable Vista", "🔭"),
   ],
   mea: [
-    c("Big & Small Bay", "Baie du Grand et du Petit", "🐘"), c("Ruler Reef", "Récif de la Règle", "📏"), c("Centimetre Cove", "Crique du Centimètre", "📐"),
-    c("Litre Lagoon", "Lagune du Litre", "🧴"), c("Gram Gulf", "Golfe du Gramme", "⚖️"), c("Volume Verge", "Rive du Volume", "🧊"), c("Conversion Cliffs", "Falaises des Conversions", "🔁"),
+    c("Big Bay", "Big Bay", "🐘"), c("Ruler Reef", "Ruler Reef", "📏"), c("Centimetre Cove", "Centimetre Cove", "📐"),
+    c("Litre Lagoon", "Litre Lagoon", "🧴"), c("Gram Gulf", "Gram Gulf", "⚖️"), c("Volume Verge", "Volume Verge", "🧊"), c("Conversion Cliffs", "Conversion Cliffs", "🔁"),
   ],
   tim: [
-    c("Day & Night Dunes", "Dunes du Jour et de la Nuit", "🌙"), c("O'Clock Orchard", "Verger de l'Heure Pile", "🕐"), c("Quarter-Hour Quarry", "Carrière du Quart d'Heure", "🕒"),
-    c("Calendar Canyon", "Canyon du Calendrier", "📅"), c("Elapsed Estuary", "Estuaire du Temps Écoulé", "⌛"), c("Timetable Tundra", "Toundra des Horaires", "🚉"), c("Time Zone Terraces", "Terrasses des Fuseaux", "🌍"),
+    c("Day Dunes", "Day Dunes", "🌙"), c("O'Clock Orchard", "O'Clock Orchard", "🕐"), c("Quarter Quarry", "Quarter Quarry", "🕒"),
+    c("Calendar Canyon", "Calendar Canyon", "📅"), c("Elapsed Estuary", "Elapsed Estuary", "⌛"), c("Timetable Tundra", "Timetable Tundra", "🚉"), c("Zone Terraces", "Zone Terraces", "🌍"),
   ],
   mon: [
-    c("Penny Pond", "Mare des Sous", "🪙"), c("Coin Cove", "Crique des Pièces", "💰"), c("Note Nook", "Recoin des Billets", "💵"),
-    c("Change Chasm", "Gouffre de la Monnaie", "🛒"), c("Budget Bazaar", "Bazar du Budget", "🏪"), c("Discount District", "Quartier des Soldes", "🏷️"), c("Profit Peak", "Pic du Profit", "📊"),
+    c("Penny Pond", "Penny Pond", "🪙"), c("Coin Cove", "Coin Cove", "💰"), c("Note Nook", "Note Nook", "💵"),
+    c("Change Chasm", "Change Chasm", "🛒"), c("Budget Bazaar", "Budget Bazaar", "🏪"), c("Discount District", "Discount District", "🏷️"), c("Profit Peak", "Profit Peak", "📊"),
   ],
   geo: [
-    c("Shape Shore", "Rivage des Formes", "🔷"), c("Corner Cliffs", "Falaises des Coins", "📐"), c("Polygon Plains", "Plaines des Polygones", "⬡"),
-    c("Symmetry Springs", "Sources de la Symétrie", "🪞"), c("Angle Alps", "Alpes des Angles", "🗻"), c("Solid Summit", "Sommet des Solides", "🧊"), c("Proof Peaks", "Pics des Preuves", "🔺"),
+    c("Shape Shore", "Shape Shore", "🔷"), c("Corner Cliffs", "Corner Cliffs", "📐"), c("Polygon Plains", "Polygon Plains", "⬡"),
+    c("Symmetry Springs", "Symmetry Springs", "🪞"), c("Angle Alps", "Angle Alps", "🗻"), c("Solid Summit", "Solid Summit", "🧊"), c("Proof Peaks", "Proof Peaks", "🔺"),
   ],
   pos: [
-    c("Left & Right Lane", "Chemin Gauche-Droite", "↔️"), c("Landmark Lookout", "Belvédère des Repères", "🗼"), c("Grid Grove", "Bosquet du Quadrillage", "🌳"),
-    c("Compass Cove", "Crique de la Boussole", "🧭"), c("Turn Trail", "Piste des Virages", "🔄"), c("Coordinate Canyon", "Canyon des Coordonnées", "📍"), c("Transformation Terrace", "Terrasse des Transformations", "🪄"),
+    c("Left Lane", "Left Lane", "↔️"), c("Landmark Lookout", "Landmark Lookout", "🗼"), c("Grid Grove", "Grid Grove", "🌳"),
+    c("Compass Cove", "Compass Cove", "🧭"), c("Turn Trail", "Turn Trail", "🔄"), c("Coordinate Canyon", "Coordinate Canyon", "📍"), c("Transform Terrace", "Transform Terrace", "🪄"),
   ],
   dat: [
-    c("Sorting Square", "Place du Tri", "🧺"), c("Tally Town", "Ville du Pointage", "✏️"), c("Pictogram Port", "Port des Pictogrammes", "🖼️"),
-    c("Bar Chart Bluff", "Falaise des Diagrammes", "📊"), c("Line Graph Lane", "Allée des Courbes", "📈"), c("Average Alley", "Ruelle des Moyennes", "⚖️"), c("Spread Summit", "Sommet de la Dispersion", "🔍"),
+    c("Sorting Square", "Sorting Square", "🧺"), c("Tally Town", "Tally Town", "✏️"), c("Pictogram Port", "Pictogram Port", "🖼️"),
+    c("Bar Bluff", "Bar Bluff", "📊"), c("Graph Lane", "Graph Lane", "📈"), c("Average Alley", "Average Alley", "⚖️"), c("Spread Summit", "Spread Summit", "🔍"),
   ],
   prb: [
-    c("Lucky Lawn", "Pelouse Chanceuse", "🍀"), c("Spinner Square", "Place des Roulettes", "🎡"), c("Dice Docks", "Quais des Dés", "🎲"),
-    c("Marble Maze", "Labyrinthe des Billes", "🔮"), c("Fair Fairway", "Allée du Fair-Play", "🎪"), c("Odds Orchard", "Verger des Chances", "🃏"), c("Outcome Observatory", "Observatoire des Issues", "🔭"),
+    c("Lucky Lawn", "Lucky Lawn", "🍀"), c("Spinner Square", "Spinner Square", "🎡"), c("Dice Docks", "Dice Docks", "🎲"),
+    c("Marble Maze", "Marble Maze", "🔮"), c("Fair Fairway", "Fair Fairway", "🎪"), c("Odds Orchard", "Odds Orchard", "🃏"), c("Outcome Observatory", "Outcome Observatory", "🔭"),
   ],
   psr: [
-    c("Clue Corner", "Coin des Indices", "🔎"), c("Story Street", "Rue des Histoires", "📖"), c("Mystery Mews", "Ruelle du Mystère", "🕯️"),
-    c("Riddle Row", "Rangée des Énigmes", "🧩"), c("Detective Drive", "Avenue du Détective", "🕵️"), c("Logic Lane", "Allée de la Logique", "🧠"), c("Case Closed Court", "Cour de l'Affaire Classée", "🗝️"),
+    c("Clue Corner", "Clue Corner", "🔎"), c("Story Street", "Story Street", "📖"), c("Mystery Mews", "Mystery Mews", "🕯️"),
+    c("Riddle Row", "Riddle Row", "🧩"), c("Detective Drive", "Detective Drive", "🕵️"), c("Logic Lane", "Logic Lane", "🧠"), c("Case Court", "Case Court", "🗝️"),
   ],
 };
 

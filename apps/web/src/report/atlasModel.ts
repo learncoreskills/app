@@ -171,7 +171,7 @@ export function deriveAtlas(signals: MasterySignal[], competencies: Competency[]
       // Skill order (the syllabus order of the rows) is kept so the page can group countries by skill.
       const countries = [...byKey.values()].map((c, i): AtlasCountry => ({
         ...c,
-        name: uniqueCountryName(countryName(world.id, tier, i, lang), usedNames),
+        name: uniqueCountryName(countryName(world.id, tier, i), usedNames),
         twist: ATLAS_TWISTS[(i * 3 + tiers.indexOf(tier)) % ATLAS_TWISTS.length]!,
       }));
       const cont = continentOf(world.id, tier);

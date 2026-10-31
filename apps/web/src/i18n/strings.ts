@@ -3993,6 +3993,16 @@ export type PlainStringKey =
   | "atlas.map.canvas"
   | "atlas.map.hint"
   | "atlas.map.openLand"
+  | "atlas.map.legend"
+  | "atlas.map.s1"
+  | "atlas.map.s2"
+  | "atlas.map.s3"
+  | "atlas.galaxy.title"
+  | "atlas.galaxy.canvas"
+  | "atlas.galaxy.hint"
+  | "atlas.galaxy.pick"
+  | "atlas.galaxy.go"
+  | "atlas.galaxy.sun"
   | "atlas.nextAdventure"
   | "atlas.nextAdventureHint"
   | "atlas.allDone"
@@ -8113,9 +8123,19 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "atlas.map.zoomIn": "Zoom in",
     "atlas.map.zoomOut": "Zoom out",
     "atlas.map.reset": "Whole world",
-    "atlas.map.canvas": "Map of the world: drag to move, tap a land to zoom in",
-    "atlas.map.hint": "Drag to move · + and − to zoom · tap a land to zoom in",
+    "atlas.map.canvas": "Map of the world: drag to move, tap a land or a country to open it",
+    "atlas.map.hint": "Drag to move · + and − to zoom · tap a land or a country to open it",
     "atlas.map.openLand": "Open this land",
+    "atlas.map.legend": "Colours show progress",
+    "atlas.map.s1": "Started",
+    "atlas.map.s2": "Almost there",
+    "atlas.map.s3": "Mastered",
+    "atlas.galaxy.title": "Galaxy of Mathematics",
+    "atlas.galaxy.canvas": "Galaxy map: drag to move, tap a world to open it",
+    "atlas.galaxy.hint": "Drag to move · + and − to zoom · tap a world to explore it",
+    "atlas.galaxy.pick": "Choose a world to explore",
+    "atlas.galaxy.go": "Explore",
+    "atlas.galaxy.sun": "Mathematics",
     "atlas.nextAdventure": "Next adventure",
     "atlas.nextAdventureHint": "A new country is waiting for you",
     "atlas.allDone": "You have mastered everything in reach. Wow!",
@@ -12239,9 +12259,19 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "atlas.map.zoomIn": "Zoomer",
     "atlas.map.zoomOut": "Dézoomer",
     "atlas.map.reset": "Tout le monde",
-    "atlas.map.canvas": "Carte du monde : glisse pour te déplacer, touche une terre pour zoomer",
-    "atlas.map.hint": "Glisse pour te déplacer · + et − pour zoomer · touche une terre pour zoomer",
+    "atlas.map.canvas": "Carte du monde : glisse pour te déplacer, touche une terre ou un pays pour l'ouvrir",
+    "atlas.map.hint": "Glisse pour te déplacer · + et − pour zoomer · touche une terre ou un pays pour l'ouvrir",
     "atlas.map.openLand": "Ouvrir cette terre",
+    "atlas.map.legend": "Les couleurs montrent la progression",
+    "atlas.map.s1": "Commencé",
+    "atlas.map.s2": "Presque",
+    "atlas.map.s3": "Maîtrisé",
+    "atlas.galaxy.title": "Galaxie des mathématiques",
+    "atlas.galaxy.canvas": "Carte de la galaxie : glisse pour te déplacer, touche un monde pour l'ouvrir",
+    "atlas.galaxy.hint": "Glisse pour te déplacer · + et − pour zoomer · touche un monde pour l'explorer",
+    "atlas.galaxy.pick": "Choisis un monde à explorer",
+    "atlas.galaxy.go": "Explorer",
+    "atlas.galaxy.sun": "Mathématiques",
     "atlas.nextAdventure": "Prochaine aventure",
     "atlas.nextAdventureHint": "Un nouveau pays t’attend",
     "atlas.allDone": "Tu as tout maîtrisé à ta portée. Bravo !",

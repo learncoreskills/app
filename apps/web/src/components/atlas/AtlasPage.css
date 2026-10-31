@@ -576,7 +576,8 @@
 
 /* ---------- the world's own map, above its levels (WorldMap.tsx) ---------- */
 .world-map {
-  margin: 1.2rem 0 1.6rem;
+  max-width: 1100px;
+  margin: 1.2rem auto 1.6rem;
   padding: .7rem;
   border-radius: 28px;
   border: 3px solid rgba(255, 255, 255, .8);
@@ -633,16 +634,125 @@
 }
 .world-map-scenery { opacity: .55; }
 .world-map-pin { cursor: pointer; outline: none; }
-.world-map-pin circle { stroke: #fff; stroke-width: 2; transition: r .15s ease; }
-.world-map-pin--s0 circle { fill: #e9e5f5; stroke: #6b5f8f; stroke-dasharray: 3 2; }
-.world-map-pin--s1 circle { fill: #ffe9a6; stroke: #b98700; }
-.world-map-pin--s2 circle { fill: #ffd34d; stroke: #b98700; }
-.world-map-pin--s3 circle { fill: #ffb400; stroke: #8a5a00; }
-.world-map-pin:hover circle, .world-map-pin.is-hover circle { stroke: #111; stroke-width: 3; }
-.world-map-pin:focus-visible circle { stroke: #111; stroke-width: 4; }
+.world-map-pin path { stroke: #fff; stroke-width: 3; stroke-linejoin: round; transition: fill .15s ease; }
+.world-map-pin--s0 path { fill: #e9e5f5; stroke: #6b5f8f; stroke-dasharray: 3 2; }
+.world-map-pin--s1 path { fill: #ffe9a6; stroke: #b98700; }
+.world-map-pin--s2 path { fill: #ffd34d; stroke: #b98700; }
+.world-map-pin--s3 path { fill: #ffb400; stroke: #8a5a00; }
+.world-map-pin:hover path, .world-map-pin.is-hover path { stroke: #111; stroke-width: 3; }
+.world-map-pin:focus-visible path { stroke: #111; stroke-width: 4; }
 .world-map-caption { min-height: 2.6rem; margin: .6rem .2rem 0; font-size: .95rem; line-height: 1.4; }
 .world-map-caption-hint { color: color-mix(in srgb, var(--ink, #111) 65%, #fff); }
 .world-map-open { color: var(--w1); font-weight: 800; }
 @media (prefers-reduced-motion: reduce) {
-  .world-map-island, .world-map-pin circle { transition: none; }
+  .world-map-island, .world-map-pin path { transition: none; }
 }
+
+/* ---------- planisphere: continents on a flat sea, with a graticule ---------- */
+.world-map-canvas { background: color-mix(in srgb, var(--w2) 35%, #a9dcf2); }
+.world-map-grid line { stroke: rgba(255, 255, 255, .55); stroke-width: 2; stroke-dasharray: 10 10; }
+.world-map-island {
+  fill: color-mix(in srgb, var(--w1) 30%, #f4ecd2);
+  stroke: color-mix(in srgb, var(--w1) 60%, #1b3d2f);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.world-map-island:hover { fill: color-mix(in srgb, var(--w1) 45%, #f4ecd2); }
+.world-map-land.is-focus .world-map-island { fill: color-mix(in srgb, var(--w1) 55%, #f4ecd2); }
+
+/* ---------- score colours, breadcrumbs and legend (WorldMap.tsx) ---------- */
+.world-map-pin--s0 path { fill: #e9e5f5; stroke: #6b5f8f; stroke-dasharray: 3 2; }
+.world-map-pin--s1 path { fill: #f5b041; stroke: #8a5a00; stroke-dasharray: none; }
+.world-map-pin--s2 path { fill: #7fd18b; stroke: #1d6b34; stroke-dasharray: none; }
+.world-map-pin--s3 path { fill: #1e9e4a; stroke: #0d4d22; stroke-dasharray: none; }
+.world-map-pin.is-current path { stroke: #111; stroke-width: 4; }
+.world-map-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-bottom: .5rem; font-weight: 800; }
+.world-map-crumbs button {
+  min-height: 40px;
+  padding: 0 .75rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink, #111);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.world-map-crumbs button[aria-current="page"] { background: var(--w1); color: #fff; }
+.world-map-crumbs button:focus-visible { outline: 4px solid #111; outline-offset: 2px; }
+.world-map-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; list-style: none; margin: .4rem 0 0; padding: 0; font-size: .9rem; font-weight: 700; }
+.world-map-legend li { display: inline-flex; align-items: center; gap: .35rem; }
+.world-map-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+.world-map-swatch--s0 { background: #e9e5f5; border-color: #6b5f8f; }
+.world-map-swatch--s1 { background: #f5b041; }
+.world-map-swatch--s2 { background: #7fd18b; }
+.world-map-swatch--s3 { background: #1e9e4a; }
+
+/* ---------- the galaxy map of Mathematics (GalaxyMap.tsx) ---------- */
+.galaxy-map { max-width: 1100px; margin: 1.2rem auto 1.6rem; }
+.galaxy-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  border: 3px solid rgba(255, 255, 255, .25);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  background: radial-gradient(ellipse at 20% 10%, #3b2f8a 0, transparent 55%), radial-gradient(ellipse at 90% 85%, #0f5c6e 0, transparent 50%), #120f33;
+}
+.galaxy-canvas:active { cursor: grabbing; }
+.galaxy-space { fill: transparent; }
+.galaxy-map .world-map-tools { color: #fff; }
+.galaxy-planet { cursor: pointer; outline: none; }
+.galaxy-planet-body { stroke: #fff; stroke-width: 5; transition: transform .2s ease; transform-box: fill-box; transform-origin: center; }
+.galaxy-planet:hover .galaxy-planet-body, .galaxy-planet:focus-visible .galaxy-planet-body { transform: scale(1.08); stroke: #ffd84a; }
+.galaxy-planet:focus-visible .galaxy-planet-body { stroke-width: 7; }
+.galaxy-planet-ring-track { fill: none; stroke: rgba(255, 255, 255, .25); stroke-width: 7; }
+.galaxy-planet-ring { fill: none; stroke: #ffd84a; stroke-width: 7; stroke-linecap: round; }
+.galaxy-planet-name { fill: #fff; font-weight: 800; paint-order: stroke; stroke: rgba(0, 0, 0, .55); stroke-width: 5px; stroke-linejoin: round; }
+.galaxy-caption { min-height: 2.6rem; margin: .6rem .2rem 0; font-size: .95rem; line-height: 1.4; color: #e6e0ff; }
+.world-map-land-link { cursor: pointer; }
+.world-map-land-link:hover .world-map-land-name { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .galaxy-planet-body { transition: none; } }
+
+/* ---------- headings and cards centred like the other cards ---------- */
+.atlas-pick { margin: .5rem auto 1rem !important; max-width: 1100px; text-align: center; }
+.world-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .3rem;
+  min-height: 210px;
+  padding: 1rem .8rem;
+  border-radius: 26px;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  background-color: var(--w1);
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, .18), transparent 60%);
+  box-shadow: 0 8px 0 color-mix(in srgb, var(--w1) 55%, #000), 0 14px 24px rgba(0, 0, 0, .25);
+}
+.world-card:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
+.world-card-emblem { font-size: 2.6rem; line-height: 1; }
+.world-card-name { font-size: 1.15rem; line-height: 1.2; }
+.world-card-topic { font-size: .85rem; opacity: .9; }
+.world-card-stats { display: inline-flex; align-items: center; gap: .4rem; font-weight: 800; }
+.world-card-go { margin-top: auto; padding: .25rem .9rem; border-radius: 999px; background: rgba(255, 255, 255, .25); font-weight: 800; }
+.atlas-worlds.atlas-worlds--cards { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.2rem; max-width: 1100px; margin: 0 auto; }
+.atlas-worlds--cards > li { display: block; animation: atlas-rise .6s cubic-bezier(.2,.9,.3,1.2) backwards; animation-delay: calc(min(var(--i, 0), 15) * 60ms); }
+
+/* ---------- the galaxy: the sun and the worlds turning around it (GalaxyMap.tsx) ---------- */
+.galaxy-orbit { fill: none; stroke: rgba(255, 255, 255, .22); stroke-width: 2; stroke-dasharray: 6 9; }
+.galaxy-sun { stroke: #fff3c4; stroke-width: 4; filter: drop-shadow(0 0 18px rgba(255, 200, 60, .7)); }
+.galaxy-sun-halo { fill: rgba(255, 210, 90, .12); pointer-events: none; }
+.galaxy-sun-name { fill: #fff; font-weight: 800; paint-order: stroke; stroke: rgba(0, 0, 0, .55); stroke-width: 5px; stroke-linejoin: round; }
+.galaxy-planet { cursor: pointer; outline: none; }
+.galaxy-planet-body { stroke-width: 4; transition: r .2s ease; }
+.galaxy-planet--c0 .galaxy-planet-body { fill: #e9e5f5; stroke-dasharray: 4 3; }
+.galaxy-planet--c1 .galaxy-planet-body { fill: #f5b041; }
+.galaxy-planet--c2 .galaxy-planet-body { fill: #7fd18b; }
+.galaxy-planet--c3 .galaxy-planet-body { fill: #1e9e4a; }
+.galaxy-planet:hover .galaxy-planet-body, .galaxy-planet:focus-visible .galaxy-planet-body { stroke: #ffd84a; stroke-width: 6; stroke-dasharray: none; }
+.galaxy-planet:focus-visible { outline: none; }
+.galaxy-planet-emblem { pointer-events: none; }
