@@ -44,7 +44,7 @@ export function seededRandom(seed: string): () => number {
   };
 }
 
-const GOLDEN_ANGLE = 2.39996322972865332;
+const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 
 /** Sea-route positions for the lands: a zigzag left to right, its wiggles drawn from the world's seed. */
 function landCentres(random: () => number, count: number): { cx: number; cy: number }[] {
