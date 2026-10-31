@@ -88,22 +88,21 @@ export function PracticeSession({
 
   return (
     <div className="card">
-      <div className="session-progress">
-        <p>{t("practiceSession.progressLabel", { current: currentIndex + 1, total: sessionLength })}</p>
+      <div className="session-bar">
+        <p className="session-count">{t("practiceSession.progressLabel", { current: currentIndex + 1, total: sessionLength })}</p>
+        <p
+          className={`countdown-text session-timer${secondsRemaining <= 10 ? " session-timer--low" : ""}`}
+          aria-label={t("practiceSession.secondsRemainingAriaLabel", { seconds: secondsRemaining })}
+        >
+          <span aria-hidden="true">⏱️ </span>
+          {secondsRemaining}s
+        </p>
       </div>
       <div className="progress-track" aria-hidden="true">
         <span className="progress-fill" style={{ width: `${progressPercent}%` }} />
       </div>
-      <div className="countdown-container">
-        <div className="countdown-gauge" aria-hidden="true">
-          <span className="countdown-fill" style={{ width: `${timeoutPercent}%` }} />
-        </div>
-        <p
-          className="countdown-text"
-          aria-label={t("practiceSession.secondsRemainingAriaLabel", { seconds: secondsRemaining })}
-        >
-          {secondsRemaining}s
-        </p>
+      <div className="countdown-gauge session-gauge" aria-hidden="true">
+        <span className="countdown-fill" style={{ width: `${timeoutPercent}%` }} />
       </div>
       <p className="question-topic-indicator">
         {localizedLabel} · {t("practiceSession.gradeIndicator", { grade: String(question.grade) })}
@@ -166,12 +165,7 @@ export function PracticeSession({
             <span aria-hidden="true">🎉 </span>
             {t("practiceSession.correctFeedback")}
           </p>
-        ) : feedback.reason === "timeout" ? (
-          <p role="status" className="feedback-banner feedback-incorrect">
-            <span aria-hidden="true">⏱️ </span>
-            {t("practiceSession.timeoutFeedback", { correctAnswer: correctAnswerDisplay })}
-          </p>
-        ) : (
+        ) : feedback.reason === "timeout" ? null : (
           <p role="status" className="feedback-banner feedback-incorrect">
             <span aria-hidden="true">💛 </span>
             {t("practiceSession.incorrectFeedback", { correctAnswer: correctAnswerDisplay })}
@@ -185,12 +179,27 @@ export function PracticeSession({
           } as ParamsByKey[ParamKey])}
         </p>
       )}
-      {awaitingPresence && (
-        <div role="alertdialog" aria-label={t("practiceSession.stillHerePrompt")}>
-          <p>{t("practiceSession.stillHerePrompt")}</p>
-          <button type="button" className="btn" autoFocus onClick={continueAfterTimeout}>
-            {t("practiceSession.stillHereButton")}
-          </button>
+      {(awaitingPresence || feedback?.reason === "timeout") && (
+        <div className="session-popup-backdrop">
+          <div
+            className="session-popup"
+            {...(awaitingPresence
+              ? { role: "alertdialog", "aria-modal": true, "aria-label": t("practiceSession.stillHerePrompt") }
+              : { role: "status" })}
+          >
+            <span className="session-popup-icon" aria-hidden="true">
+              ⏱️
+            </span>
+            {feedback?.reason === "timeout" && <p className="session-popup-answer">{t("practiceSession.timeoutFeedback", { correctAnswer: correctAnswerDisplay })}</p>}
+            {awaitingPresence && (
+              <>
+                <p className="session-popup-text">{t("practiceSession.stillHerePrompt")}</p>
+                <button type="button" className="btn session-popup-button" autoFocus onClick={continueAfterTimeout}>
+                  {t("practiceSession.stillHereButton")}
+                </button>
+              </>
+            )}
+          </div>
         </div>
       )}
     </div>

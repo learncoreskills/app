@@ -87,3 +87,9 @@
   .galaxy-body { align-items: center; text-align: center; min-width: 0; }
   .galaxy-enter { align-self: center; }
 }
+
+/* The Mathematics galaxy wears the teal of its own page, so entering it changes the mood. */
+.galaxy--open { border-color: rgba(122, 240, 208, .4); background: rgba(32, 201, 168, .1); }
+.galaxy--open .galaxy-disc { background: conic-gradient(from 0deg, transparent 0, rgba(200, 255, 245, .7) 10%, transparent 30%, rgba(60, 220, 190, .85) 45%, transparent 62%, rgba(80, 180, 255, .75) 78%, transparent 100%); }
+.galaxy--open .galaxy-kicker { color: #9cf5de; }
+.galaxy--open .galaxy-stats { color: #7af0d0; }

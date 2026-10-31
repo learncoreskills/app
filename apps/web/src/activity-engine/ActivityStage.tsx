@@ -118,7 +118,6 @@ function Stage({
       {scene ? (
         <div className={`${kindClass} scene-card${answering ? " scene-card--answering" : ""}`}>
           {caption && <p className="scene-caption">{caption}</p>}
-          {textForm && canSpeak() && <ReplayButton text={textForm} lang={lang} />}
           <SceneView
             scene={scene}
             label={textForm}
@@ -140,7 +139,10 @@ function Stage({
       )}
       {outcome === "correct" && scene && <StickerRow />}
       {!answering && !gated && children}
-      <SoundToggle />
+      <div className="stage-tools">
+        {textForm && canSpeak() && <ReplayButton text={textForm} lang={lang} />}
+        <SoundToggle />
+      </div>
     </div>
   );
 }

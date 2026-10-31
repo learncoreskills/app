@@ -329,7 +329,7 @@ function CountryTile({ country, variant, emblem }: { country: AtlasCountry; vari
       <span className="atlas-twist" aria-hidden="true">{country.twist}</span>
       <span className="atlas-country-name">{country.name}</span>
       <span className="atlas-country-activity">{country.activityLabel}</span>
-      <StarRow stars={country.stars} />
+      <StarRow stars={country.stars} percentage={country.percentage} />
       <span className="atlas-visit">{unexplored ? t("atlas.visit") : t("atlas.visitAgain")}</span>
     </Link>
   );

@@ -10,7 +10,7 @@
   padding: 1rem 1rem 3rem;
   padding-left: max(1rem, env(safe-area-inset-left));
   padding-right: max(1rem, env(safe-area-inset-right));
-  color: var(--ink);
+  color: var(--ink, #111);
   font-family: var(--font-body);
 }
 .atlas h1,
@@ -200,7 +200,7 @@
   gap: .3rem;
   height: 100%;
   padding: 1.5rem 1rem 1.1rem;
-  color: var(--ink);
+  color: var(--ink, #111);
   text-decoration: none;
   background: linear-gradient(175deg, #fff 0%, color-mix(in srgb, var(--w2) 75%, #fff) 100%);
   border-radius: 46px 70px 52px 66px;
@@ -230,7 +230,7 @@
   translate: -50% 0;
   white-space: nowrap;
   background: #fff;
-  color: var(--ink);
+  color: var(--ink, #111);
   font-weight: 800;
   font-size: 1rem;
   padding: .15rem .8rem;
@@ -265,7 +265,7 @@
   padding: .75rem .85rem .65rem;
   overflow: hidden;
   text-decoration: none;
-  color: var(--ink);
+  color: var(--ink, #111);
   background: linear-gradient(160deg, color-mix(in srgb, var(--w2) 80%, #fff), #fff 80%);
   border: 3px solid var(--w1);
   box-shadow: 0 5px 0 color-mix(in srgb, var(--w1) 70%, black);
@@ -295,8 +295,8 @@
   min-height: 52px;
   padding: .4rem 1.2rem;
   border-radius: 999px;
-  background: #fff;
-  color: var(--ink);
+  color: #111;
+  color: var(--ink, #111);
   font-weight: 800;
   text-decoration: none;
   box-shadow: 0 5px 0 rgba(0,0,0,.2);
@@ -330,7 +330,7 @@
 .world-stage-title { flex: 1; min-width: 160px; }
 .world-stage-title strong { display: block; font-family: var(--font-display); font-size: 1.2rem; line-height: 1.1; text-shadow: 0 2px 0 rgba(0,0,0,.18); }
 .world-stage-title span { font-size: 1rem; opacity: .95; }
-.world-stage-back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px; background: rgba(255,255,255,.92); color: var(--ink); font-weight: 800; text-decoration: none; box-shadow: 0 4px 0 rgba(0,0,0,.2); }
+.world-stage-back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px; background: rgba(255,255,255,.92); color: var(--ink, #111); font-weight: 800; text-decoration: none; box-shadow: 0 4px 0 rgba(0,0,0,.2); }
 .world-stage > .card { position: relative; margin-bottom: 0; }
 
 /* ---------- motion ---------- */
@@ -518,7 +518,7 @@
 .atlas-playbtn:active { transform: translateY(4px); box-shadow: 0 2px 0 color-mix(in srgb, var(--w1) 55%, #000); }
 .atlas-playbtn:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
 .atlas-playbtn:disabled { opacity: .5; animation: none; }
-.atlas-welcome .atlas-hop { margin-top: .4rem; }
+.atlas-welcome .atlas-hop { margin-top: .4rem; color: #111; }
 .world-stage--bleed .session-end { margin-top: 1rem; }
 
 @keyframes atlas-orbit { to { transform: rotate(344deg); } }
@@ -531,3 +531,43 @@
   .atlas-welcome { border-radius: 26px; padding: 1.1rem .8rem; }
   .world-stage--bleed { padding: .6rem .6rem 2.5rem; }
 }
+
+/* ---------- the Mathematics galaxy has its own mood: a teal aurora, not the purple of the home page ---------- */
+.atlas--map {
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(32, 201, 168, .42) 0, transparent 55%),
+    radial-gradient(ellipse at 96% 16%, rgba(56, 160, 255, .30) 0, transparent 50%),
+    linear-gradient(180deg, #05283a 0%, #0a4152 52%, #0f5a5c 100%);
+}
+.atlas--map::before {
+  content: "";
+  position: absolute;
+  inset: -15% -10% auto -10%;
+  height: 65%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 28% 45%, rgba(80, 255, 205, .38), transparent 60%),
+    radial-gradient(ellipse at 74% 30%, rgba(90, 205, 255, .32), transparent 55%);
+  filter: blur(34px);
+  animation: atlas-aurora 14s ease-in-out infinite alternate;
+}
+.atlas--map .atlas-space {
+  background-image: radial-gradient(#e8fffb 1.2px, transparent 2px), radial-gradient(rgba(190, 255, 240, .8) 1px, transparent 2px), radial-gradient(rgba(120, 230, 255, .9) 1.4px, transparent 2.4px);
+}
+.atlas--map .atlas-hero { background: rgba(255, 255, 255, .1); border-color: rgba(160, 255, 235, .3); }
+.atlas--map .atlas-xp-note, .atlas--map .atlas-intro, .atlas--map .atlas-grownups a { color: #d3fff4; }
+.atlas--map .atlas-xp span { background: linear-gradient(90deg, #7af0d0, #ffe066); }
+.atlas--map .planet-body::after { background: conic-gradient(#7af0d0 var(--p), rgba(255, 255, 255, .16) 0); }
+@keyframes atlas-aurora { to { transform: translateX(6%) skewX(-8deg); opacity: .7; } }
+
+/* Progress bar with three stars on it (50% / 75% / 100% correct). */
+.atlas-starbar { display: flex; width: 100%; max-width: 15rem; padding: 0.15rem 0.9rem 0.15rem 0; }
+.atlas-starbar-track { position: relative; flex: 1; height: 0.7rem; border-radius: 999px; background: rgba(120, 100, 160, 0.22); }
+.atlas-starbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: linear-gradient(90deg, #ffd84a, #ffb400); transition: width 0.6s ease; }
+.atlas-starbar .atlas-star { position: absolute; top: 50%; transform: translate(-50%, -50%); font-size: 1.6rem; line-height: 1; color: #d5d0e3; text-shadow: 0 0 0 #fff, 0 2px 0 rgba(0, 0, 0, 0.15); -webkit-text-stroke: 2px #fff; paint-order: stroke fill; }
+.atlas-starbar .atlas-star--on { color: #ffb400; animation: atlas-pop 0.5s ease backwards; }
+.atlas-welcome .atlas-starbar { margin: 0.3rem 0 0.1rem; max-width: 18rem; }
+.atlas-welcome .atlas-starbar-track { background: rgba(255, 255, 255, 0.3); }
+.atlas-welcome .atlas-starbar .atlas-star { color: rgba(255, 255, 255, 0.55); }
+.atlas-welcome .atlas-starbar .atlas-star--on { color: #ffd84a; }

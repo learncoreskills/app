@@ -84,7 +84,7 @@ export function GalaxyHome({ child }: { child: ChildProfile | undefined }) {
                 </>
               )}
             </p>
-            <Link className="atlas-cta galaxy-enter" to={`/${lang}/mathematics`} style={{ "--w1": "#7c4dff" } as CSSProperties}>
+            <Link className="atlas-cta galaxy-enter" to={`/${lang}/mathematics`} style={{ "--w1": "#0e9aa7" } as CSSProperties}>
               <span aria-hidden="true">🚀</span>
               <strong>{t("atlas.enterGalaxy")}</strong>
             </Link>

@@ -9,17 +9,23 @@ import { buildMathematicsSyllabusGrade } from "../domain/curriculum/syllabus.js"
 import { mathTopicLabel, mathTopics } from "../domain/curriculum/topics.js";
 import type { SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
 
-/** 0 = not played, 1 = played, 2 = going well, 3 = mastered. The one place the thresholds live. */
+/**
+ * 0 = no star yet, 1 = half right, 2 = three quarters right, 3 = all right. A star needs at least
+ * MIN_ATTEMPTS answered questions behind it, so a lucky first few answers never earn one. The one place
+ * the thresholds live.
+ */
 export type Stars = 0 | 1 | 2 | 3;
-export const STAR_THRESHOLDS = { good: 50, mastered: 80 } as const;
+export const STAR_THRESHOLDS = { one: 50, two: 75, three: 100 } as const;
+export const MIN_ATTEMPTS = 20;
 /** A continent gets its flag when at least this share of its countries has two or more stars. */
 export const FLAG_SHARE = 0.8;
 
-export function starsForPercentage(percentage: number | null): Stars {
-  if (percentage === null) return 0;
-  if (percentage >= STAR_THRESHOLDS.mastered) return 3;
-  if (percentage >= STAR_THRESHOLDS.good) return 2;
-  return 1;
+export function starsForPercentage(percentage: number | null, attempts: number = MIN_ATTEMPTS): Stars {
+  if (percentage === null || attempts < MIN_ATTEMPTS) return 0;
+  if (percentage >= STAR_THRESHOLDS.three) return 3;
+  if (percentage >= STAR_THRESHOLDS.two) return 2;
+  if (percentage >= STAR_THRESHOLDS.one) return 1;
+  return 0;
 }
 
 export interface AtlasCountry {
@@ -146,7 +152,7 @@ export function deriveAtlas(signals: MasterySignal[], competencies: Competency[]
             activityLabel: a.label,
             skillTitle: row.title ?? row.label,
             percentage,
-            stars: starsForPercentage(percentage),
+            stars: starsForPercentage(percentage, a.score?.total ?? 0),
             path: `/mathematics/${world.slug}/${tier.toLowerCase()}/${activityUrlSlug(a.key)}`,
           });
         }

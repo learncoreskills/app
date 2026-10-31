@@ -80,7 +80,7 @@ export function AtlasActivityPage({ style, progress, continent, country, childId
               <h1 id="atlas-welcome-title">{country.name}</h1>
               <p className="atlas-welcome-activity">{country.activityLabel}</p>
               {description !== undefined && <p className="atlas-welcome-desc">{description}</p>}
-              <StarRow stars={country.stars} />
+              <StarRow stars={country.stars} percentage={country.percentage} />
               <button type="button" className="atlas-playbtn" onClick={() => setPhase("play")} disabled={!tierKnown || grade === undefined}>
                 <span aria-hidden="true">▶</span> {t("atlas.play")}
               </button>

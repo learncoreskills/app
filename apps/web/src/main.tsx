@@ -1,3 +1,4 @@
+import "./subjectHost.js";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource/baloo-2/latin-500.css";

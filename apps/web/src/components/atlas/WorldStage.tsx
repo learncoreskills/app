@@ -11,15 +11,22 @@ export function themeVars(w: AtlasWorld, tierIndex = 0): CSSProperties {
   return { "--w1": w.c1, "--w2": w.c2, "--g": tierIndex } as CSSProperties;
 }
 
-/** 0-3 stars of a country. */
-export function StarRow({ stars }: { stars: number }) {
+/**
+ * A country's progress: a bar filled to the share of questions answered correctly, with its three stars
+ * sitting on the bar at 50%, 75% and 100%. A star lights once the bar passes it (and 20 questions are in).
+ */
+export function StarRow({ stars, percentage }: { stars: number; percentage?: number | null }) {
+  const fill = Math.max(0, Math.min(100, percentage ?? 0));
   return (
-    <span className="atlas-stars" role="img" aria-label={`${stars}/3`}>
-      {[1, 2, 3].map((n) => (
-        <span key={n} className={n <= stars ? "atlas-star atlas-star--on" : "atlas-star"} aria-hidden="true">
-          ★
-        </span>
-      ))}
+    <span className="atlas-stars atlas-starbar" role="img" aria-label={`${stars}/3 · ${Math.round(fill)}%`}>
+      <span className="atlas-starbar-track">
+        <span className="atlas-starbar-fill" style={{ width: `${fill}%` }} />
+        {[50, 75, 100].map((at, i) => (
+          <span key={at} className={i + 1 <= stars ? "atlas-star atlas-star--on" : "atlas-star"} style={{ left: `${at}%` }} aria-hidden="true">
+            ★
+          </span>
+        ))}
+      </span>
     </span>
   );
 }

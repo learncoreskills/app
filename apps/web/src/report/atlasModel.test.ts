@@ -6,8 +6,14 @@ import { mathTopics } from "../domain/curriculum/topics.js";
 import { deriveAtlas, nextAdventure, rankForStars, starsForPercentage } from "./atlasModel.js";
 
 describe("starsForPercentage (080)", () => {
-  it("maps played scores to 1–3 stars and unplayed to 0", () => {
-    expect([null, 0, 49, 50, 79, 80, 100].map(starsForPercentage)).toEqual([0, 1, 1, 2, 2, 3, 3]);
+  it("gives one star at 50%, two at 75% and three at 100%, once 20 questions are answered", () => {
+    expect([null, 0, 49, 50, 74, 75, 99, 100].map((p) => starsForPercentage(p))).toEqual([0, 0, 0, 1, 1, 2, 2, 3]);
+  });
+
+  it("needs at least 20 answered questions for any star", () => {
+    expect(starsForPercentage(100, 19)).toBe(0);
+    expect(starsForPercentage(100, 20)).toBe(3);
+    expect(starsForPercentage(60, 0)).toBe(0);
   });
 });
 
