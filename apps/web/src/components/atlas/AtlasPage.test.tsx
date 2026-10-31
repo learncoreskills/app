@@ -49,6 +49,24 @@ describe("AtlasPage (080)", () => {
     expect(document.querySelector('a[href="/en/mathematics/number-sense"]')).not.toBeNull();
   });
 
+  it("draws the world's own map above its levels: one island per land, one pin per activity, zoom", async () => {
+    createChildProfile(window.localStorage, "Alex");
+    const { container } = renderAt("/en/mathematics/fractions");
+    await screen.findByRole("heading", { level: 1, name: /Fractopia/ });
+    const islands = container.querySelectorAll(".world-map-island");
+    expect(islands.length).toBe(7);
+    expect(islands.length).toBe(container.querySelectorAll(".isle").length);
+    const pins = Array.from(container.querySelectorAll<SVGAElement>(".world-map-pin"));
+    expect(pins.length).toBeGreaterThan(100);
+    for (const pin of pins) expect(pin.getAttribute("href") ?? "").toMatch(/^\/en\/mathematics\/fractions\/[a-z0-9]+\/[a-z0-9-]+$/);
+    const canvas = container.querySelector("svg.world-map-canvas")!;
+    const before = canvas.getAttribute("viewBox");
+    await userEvent.click(screen.getByRole("button", { name: "Zoom in" }));
+    expect(canvas.getAttribute("viewBox")).not.toBe(before);
+    await userEvent.click(screen.getByRole("button", { name: "Whole world" }));
+    expect(canvas.getAttribute("viewBox")).toBe(before);
+  });
+
   it("opens a world on its continents only, K first, each with its real subject", async () => {
     createChildProfile(window.localStorage, "Alex");
     renderAt("/en/mathematics/fractions");
@@ -84,6 +102,18 @@ describe("AtlasPage (080)", () => {
     expect(document.querySelector('a[href="/en/mathematics/fractions/k"]')).not.toBeNull();
     expect(document.querySelector('a[href="/en/mathematics/fractions/g2"]')).not.toBeNull();
     expect(screen.getByText(/You will practise/)).toBeInTheDocument();
+  });
+
+  it("groups a continent's countries under their skill so the syllabus can be read from the page", async () => {
+    createChildProfile(window.localStorage, "Alex");
+    renderAt("/en/mathematics/fractions/g1");
+    await screen.findByRole("heading", { level: 1, name: "Slice Shore" });
+    const skills = Array.from(document.querySelectorAll(".atlas-skill-title")).map((n) => n.textContent ?? "");
+    expect(skills.length).toBeGreaterThan(0);
+    expect(new Set(skills).size).toBe(skills.length);
+    for (const group of Array.from(document.querySelectorAll(".atlas-skill"))) expect(group.querySelectorAll(".atlas-country-name").length).toBeGreaterThan(0);
+    // The tile shows only the fictive country name; the real activity is named on its welcome screen.
+    expect(document.querySelector(".atlas-country-activity")).toBeNull();
   });
 
   it("keeps the top bar the only white thing: the map is a galaxy of planets", async () => {

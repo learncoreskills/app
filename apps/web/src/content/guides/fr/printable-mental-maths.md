@@ -16,7 +16,7 @@ La feuille ne demande aucun profil d'enfant, et rien de ce que vous y faites n'e
 
 ## Comment l'ouvrir
 
-Ouvrez le menu en haut du site et choisissez « Calcul mental ». La feuille s'affiche aussitôt, avec deux boutons au-dessus : « Imprimer » et « Nouvelle feuille ».
+Ouvrez le menu en haut du site et choisissez « Calcul mental ». La feuille s'affiche aussitôt, avec deux boutons au-dessus : « Imprimer » et « Nouvelle feuille ». Une liste déroulante « Niveau » permet de choisir le niveau (de K à 6).
 
 ## L'imprimer
 

@@ -1,11 +1,24 @@
+import fs from "node:fs";
+import path from "node:path";
+
 import { fireEvent, render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { generateMentalMathSheet } from "../domain/mentalMath/mentalMathSheet.js";
 import { MentalMathSheetPage } from "./MentalMathSheetPage.js";
 
-function renderPage(path = "/en/mathematics/mental-math") {
+function renderRouted(path: string) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <Routes>
+        <Route path="/:lang/mathematics/math-sheet/:level?" element={<MentalMathSheetPage />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+}
+
+function renderPage(path = "/en/mathematics/math-sheet") {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <MentalMathSheetPage />
@@ -61,7 +74,27 @@ describe("MentalMathSheetPage", () => {
   });
 
   it("renders French labels", () => {
-    renderPage("/fr/mathematics/mental-math");
+    renderPage("/fr/mathematics/math-sheet");
     expect(screen.getByRole("button", { name: "Imprimer" })).toBeInTheDocument();
+  });
+
+  it("picks the grade from a combo box instead of a row of buttons", () => {
+    renderRouted("/en/mathematics/math-sheet/6");
+    const select = screen.getByRole("combobox", { name: "Levels" }) as HTMLSelectElement;
+    expect(select.value).toBe("6");
+    expect(Array.from(select.options).map((o) => o.textContent)).toEqual(["K", "1", "2", "3", "4", "5", "6"]);
+    fireEvent.change(select, { target: { value: "2" } });
+    expect(screen.getByText("Worksheet (grade 2)")).toBeInTheDocument();
+  });
+
+  it("titles the sheet with just the grade, in French too", () => {
+    renderRouted("/fr/mathematics/math-sheet/6");
+    expect(screen.getByText("Feuille de calcul (niveau 6)")).toBeInTheDocument();
+    expect(screen.queryByText(/relatifs/)).not.toBeInTheDocument();
+  });
+
+  it("prints with a zero page margin so the browser adds no date or URL header and footer", () => {
+    const css = fs.readFileSync(path.join(__dirname, "MentalMathSheetPage.css"), "utf8");
+    expect(css).toMatch(/@page\s*\{[^}]*margin:\s*0\s*;/);
   });
 });

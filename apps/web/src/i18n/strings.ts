@@ -3781,6 +3781,17 @@ export type PlainStringKey =
   | "mentalMath.answers"
   | "mentalMath.print"
   | "mentalMath.newSheet"
+  | "mentalMath.levels"
+  | "mentalMath.sheet"
+  | "mentalMath.gradeLabel"
+  | "mentalMath.introLevel"
+  | "mentalMath.level.k"
+  | "mentalMath.level.1"
+  | "mentalMath.level.2"
+  | "mentalMath.level.3"
+  | "mentalMath.level.4"
+  | "mentalMath.level.5"
+  | "mentalMath.level.6"
   | "nav.parentArea"
   | "docsIndex.heading"
   | "docsIndex.intro"
@@ -3975,6 +3986,13 @@ export type PlainStringKey =
   | "atlas.noChild"
   | "atlas.chooseChild"
   | "atlas.loading"
+  | "atlas.map.tools"
+  | "atlas.map.zoomIn"
+  | "atlas.map.zoomOut"
+  | "atlas.map.reset"
+  | "atlas.map.canvas"
+  | "atlas.map.hint"
+  | "atlas.map.openLand"
   | "atlas.nextAdventure"
   | "atlas.nextAdventureHint"
   | "atlas.allDone"
@@ -7780,6 +7798,17 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "mentalMath.answers": "Answers",
     "mentalMath.print": "Print",
     "mentalMath.newSheet": "New sheet",
+    "mentalMath.levels": "Levels",
+    "mentalMath.sheet": "Worksheet",
+    "mentalMath.gradeLabel": "Grade",
+    "mentalMath.introLevel": "A printable sheet of 100 mental-math exercises for this level, with an answers page. The same sheet shows all day; press New sheet for another.",
+    "mentalMath.level.k": "K · Within 20",
+    "mentalMath.level.1": "1 · Within 100",
+    "mentalMath.level.2": "2 · Within 1000",
+    "mentalMath.level.3": "3 · Four operations",
+    "mentalMath.level.4": "4 · More multiplication",
+    "mentalMath.level.5": "5 · Signed numbers",
+    "mentalMath.level.6": "6 · Signed decimals",
     "nav.parentArea": "Parent Area",
     "docsIndex.heading": "Help center",
     "docsIndex.intro":
@@ -8080,6 +8109,13 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "atlas.noChild": "Choose who is exploring to open the map.",
     "atlas.chooseChild": "Choose an explorer",
     "atlas.loading": "Drawing the map…",
+    "atlas.map.tools": "Map controls",
+    "atlas.map.zoomIn": "Zoom in",
+    "atlas.map.zoomOut": "Zoom out",
+    "atlas.map.reset": "Whole world",
+    "atlas.map.canvas": "Map of the world: drag to move, tap a land to zoom in",
+    "atlas.map.hint": "Drag to move · + and − to zoom · tap a land to zoom in",
+    "atlas.map.openLand": "Open this land",
     "atlas.nextAdventure": "Next adventure",
     "atlas.nextAdventureHint": "A new country is waiting for you",
     "atlas.allDone": "You have mastered everything in reach. Wow!",
@@ -11881,6 +11917,17 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "mentalMath.answers": "Réponses",
     "mentalMath.print": "Imprimer",
     "mentalMath.newSheet": "Nouvelle feuille",
+    "mentalMath.levels": "Niveaux",
+    "mentalMath.sheet": "Feuille de calcul",
+    "mentalMath.gradeLabel": "Niveau",
+    "mentalMath.introLevel": "Une feuille imprimable de 100 exercices de calcul mental pour ce niveau, avec une page de réponses. La même feuille s'affiche toute la journée ; appuyez sur Nouvelle feuille pour en obtenir une autre.",
+    "mentalMath.level.k": "K · Jusqu'à 20",
+    "mentalMath.level.1": "1 · Jusqu'à 100",
+    "mentalMath.level.2": "2 · Jusqu'à 1000",
+    "mentalMath.level.3": "3 · Quatre opérations",
+    "mentalMath.level.4": "4 · Plus de multiplications",
+    "mentalMath.level.5": "5 · Nombres relatifs",
+    "mentalMath.level.6": "6 · Nombres relatifs décimaux",
     "nav.parentArea": "Espace parent",
     "docsIndex.heading": "Centre d'aide",
     "docsIndex.intro":
@@ -12188,6 +12235,13 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "atlas.noChild": "Choisis qui explore pour ouvrir la carte.",
     "atlas.chooseChild": "Choisir un explorateur",
     "atlas.loading": "Dessin de la carte…",
+    "atlas.map.tools": "Commandes de la carte",
+    "atlas.map.zoomIn": "Zoomer",
+    "atlas.map.zoomOut": "Dézoomer",
+    "atlas.map.reset": "Tout le monde",
+    "atlas.map.canvas": "Carte du monde : glisse pour te déplacer, touche une terre pour zoomer",
+    "atlas.map.hint": "Glisse pour te déplacer · + et − pour zoomer · touche une terre pour zoomer",
+    "atlas.map.openLand": "Ouvrir cette terre",
     "atlas.nextAdventure": "Prochaine aventure",
     "atlas.nextAdventureHint": "Un nouveau pays t’attend",
     "atlas.allDone": "Tu as tout maîtrisé à ta portée. Bravo !",

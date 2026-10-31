@@ -18,12 +18,15 @@
 }
 
 @media print {
-  @page { size: A4 portrait; margin: 15mm; }
+  /* Zero page margin: the browser then prints no date, title or URL header and footer. The 15mm gutter is padding. */
+  @page { size: A4 portrait; margin: 0; }
   nav, header, footer, aside, .app-nav, .site-footer, .build-info, .house-banner, .ad-card, .context-bar, .mental-math-actions, .mental-math-intro { display: none !important; }
   body { background: #fff; }
-  .mental-math { max-width: none; padding: 0; margin: 0; }
+  .mental-math { max-width: none; padding: 15mm; margin: 0; }
   .mental-math-page { border: 0; padding: 0; margin: 0; }
   .mental-math-grid { grid-template-columns: repeat(4, 1fr); font-size: 10.5pt; }
   .mental-math-grid > div { height: 8.5mm; min-height: 0; }
   .mental-math-answers { break-before: page; page-break-before: always; }
 }
+.mental-math-level { margin: 0 0 8px; font-weight: 700; }
+.mental-math-levels select { font: inherit; padding: 6px 10px; margin-left: 4px; }

@@ -2,7 +2,8 @@ import type { Language } from "@learncoreskills/preferences";
 import type { Competency } from "@learncoreskills/competency-model";
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
-import { ATLAS_RANKS, ATLAS_TWISTS, ATLAS_WORLDS, countryName } from "../domain/atlas/atlasContent.js";
+import { ATLAS_RANKS, ATLAS_TWISTS, ATLAS_WORLDS } from "../domain/atlas/atlasContent.js";
+import { countryName } from "../domain/atlas/atlasCountryNames.js";
 import { ATLAS_TIERS, continentOf } from "../domain/atlas/atlasContinents.js";
 import { activityUrlSlug, type SyllabusRow } from "../domain/curriculum/subjectSyllabus.js";
 import { buildMathematicsSyllabusGrade } from "../domain/curriculum/syllabus.js";
@@ -31,7 +32,7 @@ export function starsForPercentage(percentage: number | null, attempts: number =
 export interface AtlasCountry {
   /** Activity key (exercise key). */
   key: string;
-  /** Fictional country name, stable for a given world + continent. */
+  /** The fictive country's name: a world stem and a land ending, unique in the whole atlas. */
   name: string;
   /** The real activity name, shown to parents and as a small caption. */
   activityLabel: string;
@@ -101,6 +102,14 @@ function activityPercentage(score: { correct: number; total: number; percentage?
   return score.total === 0 ? null : (score.correct / score.total) * 100;
 }
 
+/** The fictive country name, made unique in the whole atlas with a number in the rare case it repeats. */
+function uniqueCountryName(name: string, used: Set<string>): string {
+  let unique = name;
+  for (let n = 2; used.has(unique); n++) unique = `${name} ${n}`;
+  used.add(unique);
+  return unique;
+}
+
 export function rankForStars(stars: number): AtlasRank {
   let index = 0;
   ATLAS_RANKS.forEach((r, i) => {
@@ -136,6 +145,7 @@ export function deriveAtlas(signals: MasterySignal[], competencies: Competency[]
   for (const world of ATLAS_WORLDS) {
     if (!topicIds.has(world.id)) continue;
     const continents: AtlasContinent[] = [];
+    const usedNames = new Set<string>();
     for (const tier of tiers) {
       const rows = (rowsByTier.get(tier) ?? []).filter((r) => r.topic === world.id && r.statusLabel !== "Reference");
       const byKey = new Map<string, Omit<AtlasCountry, "name" | "twist">>();
@@ -158,10 +168,12 @@ export function deriveAtlas(signals: MasterySignal[], competencies: Competency[]
         }
       }
       if (byKey.size === 0) continue;
-      // Sorting by key keeps a country's name stable when the catalogue is reordered.
-      const countries = [...byKey.values()]
-        .sort((a, b) => a.key.localeCompare(b.key))
-        .map((c, i): AtlasCountry => ({ ...c, name: countryName(world, i), twist: ATLAS_TWISTS[(i * 3 + tiers.indexOf(tier)) % ATLAS_TWISTS.length]! }));
+      // Skill order (the syllabus order of the rows) is kept so the page can group countries by skill.
+      const countries = [...byKey.values()].map((c, i): AtlasCountry => ({
+        ...c,
+        name: uniqueCountryName(countryName(world.id, tier, i, lang), usedNames),
+        twist: ATLAS_TWISTS[(i * 3 + tiers.indexOf(tier)) % ATLAS_TWISTS.length]!,
+      }));
       const cont = continentOf(world.id, tier);
       const played = countries.flatMap((c) => (c.percentage === null ? [] : [c.percentage]));
       continents.push({

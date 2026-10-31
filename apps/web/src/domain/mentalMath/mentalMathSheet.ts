@@ -10,7 +10,7 @@ const LEVELS = [10, 20, 50, 100] as const;
 const SIMPLE_SHARE = 0.1;
 const PER_CATEGORY = 25;
 
-function hashSeed(seed: string): number {
+export function hashSeed(seed: string): number {
   let h = 1779033703 ^ seed.length;
   for (let i = 0; i < seed.length; i++) {
     h = Math.imul(h ^ seed.charCodeAt(i), 3432918353);
@@ -22,7 +22,7 @@ function hashSeed(seed: string): number {
 }
 
 /** mulberry32: small deterministic PRNG returning floats in [0, 1). */
-function mulberry32(seed: number): () => number {
+export function mulberry32(seed: number): () => number {
   let a = seed;
   return () => {
     a = (a + 0x6d2b79f5) | 0;
@@ -32,7 +32,7 @@ function mulberry32(seed: number): () => number {
   };
 }
 
-function shuffle<T>(items: T[], rand: () => number): T[] {
+export function shuffle<T>(items: T[], rand: () => number): T[] {
   const out = items.slice();
   for (let i = out.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));

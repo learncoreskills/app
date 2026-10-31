@@ -16,7 +16,7 @@ The sheet does not need a child profile, and nothing you do on it is saved. It i
 
 ## How to open it
 
-Open the menu at the top of the site and choose "Mental math sheet". The page shows the sheet straight away, with two buttons above it: "Print" and "New sheet".
+Open the menu at the top of the site and choose "Mental math sheet". The page shows the sheet straight away, with two buttons above it: "Print" and "New sheet". A "Grade" drop-down picks the level (K to 6).
 
 ## Printing it
 

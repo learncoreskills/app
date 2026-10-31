@@ -385,7 +385,7 @@ describe("AppNav mental-math sheet link (073, FR-001)", () => {
     await user.click(screen.getByRole("button", { name: toggle }));
     expect(screen.getByRole("link", { name: new RegExp(label) })).toHaveAttribute(
       "href",
-      `/${lang}/mathematics/mental-math`,
+      `/${lang}/mathematics/math-sheet`,
     );
   });
 });

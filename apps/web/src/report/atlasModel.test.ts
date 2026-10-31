@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { allCompetencies } from "../domain/curriculum/curriculum.js";
-import { ATLAS_WORLDS, countryName } from "../domain/atlas/atlasContent.js";
+import { ATLAS_WORLDS } from "../domain/atlas/atlasContent.js";
 import { mathTopics } from "../domain/curriculum/topics.js";
 import { deriveAtlas, nextAdventure, rankForStars, starsForPercentage } from "./atlasModel.js";
 
@@ -49,10 +49,8 @@ describe("world content (080)", () => {
     }
   });
 
-  it("names 64 countries per world without a repeat, in both languages' worlds", () => {
+  it("describes every world in both languages", () => {
     for (const w of ATLAS_WORLDS) {
-      const names = Array.from({ length: 64 }, (_, i) => countryName(w, i));
-      expect(new Set(names).size).toBe(64);
       expect(w.name.fr.length).toBeGreaterThan(0);
       expect(w.tagline.fr.length).toBeGreaterThan(0);
     }
@@ -108,5 +106,15 @@ describe("nextAdventure (080)", () => {
 
   it("falls back to any unplayed country when the grade is unknown", () => {
     expect(nextAdventure(atlas, null)).not.toBeNull();
+  });
+
+  it("gives every activity its own fictive country name, unique across the whole atlas", () => {
+    const names = atlas.worlds.flatMap((w) => w.continents.flatMap((c) => c.countries.map((country) => country.name)));
+    expect(new Set(names).size).toBe(names.length);
+    for (const world of atlas.worlds) for (const continent of world.continents) for (const country of continent.countries) expect(country.name.split(" ").length, country.name).toBeGreaterThanOrEqual(2);
+  });
+
+  it("tells every country which skill it practises", () => {
+    for (const world of atlas.worlds) for (const continent of world.continents) for (const country of continent.countries) expect(country.skillTitle.length, country.name).toBeGreaterThan(0);
   });
 });

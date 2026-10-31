@@ -51,6 +51,11 @@ const AtlasPage = lazy(() =>
 const MentalMathSheetPage = lazy(() =>
   import("./components/MentalMathSheetPage.js").then((m) => ({ default: m.MentalMathSheetPage })),
 );
+const MentalMathLegacyRedirect = lazy(() =>
+  import("./components/MentalMathSheetPage.js").then((m) => ({
+    default: m.MentalMathLegacyRedirect,
+  })),
+);
 const SubjectPracticePage = lazy(() =>
   import("./components/SubjectPracticePage.js").then((m) => ({ default: m.SubjectPracticePage })),
 );
@@ -152,7 +157,11 @@ function LanguageRoutes() {
     <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/mathematics/mental-math" element={<MentalMathSheetPage />} />
+        <Route path="/mathematics/math-sheet" element={<MentalMathSheetPage />} />
+        <Route path="/mathematics/math-sheet/:level" element={<MentalMathSheetPage />} />
+        {/* The sheet used to live at /mathematics/mental-math; keep old links working. */}
+        <Route path="/mathematics/mental-math" element={<MentalMathLegacyRedirect />} />
+        <Route path="/mathematics/mental-math/:level" element={<MentalMathLegacyRedirect />} />
         <Route path="/:subjectId" element={<SubjectOrAtlas />} />
         {/* Grade and tab are part of the URL: `/:subjectId/:grade` is the Syllabus tab and
          *  `/:subjectId/:grade/activity` the Activity tab, so a refresh or shared link keeps both.

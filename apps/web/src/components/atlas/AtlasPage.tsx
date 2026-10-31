@@ -20,6 +20,7 @@ import {
 import { avatarFor } from "../avatar.js";
 import { AtlasActivityPage } from "./AtlasActivityPage.js";
 import { Ring, Scenery, StarRow, themeVars } from "./WorldStage.js";
+import { WorldMap } from "./WorldMap.js";
 import "./AtlasPage.css";
 
 export interface AtlasPageProps {
@@ -59,7 +60,8 @@ export function AtlasPage({ world: worldParam, grade: gradeParam, activity: acti
   if (atlas === null || !ready || atlas.worlds.length === 0) {
     return (
       <main className="atlas atlas--map" aria-busy="true">
-        <p>{t("atlas.loading")}</p>
+        <div className="atlas-space" aria-hidden="true" />
+        <p className="atlas-intro">{t("atlas.loading")}</p>
       </main>
     );
   }
@@ -217,6 +219,7 @@ function WorldView({ style, progress, here }: { style: AtlasWorld; progress: Atl
           </p>
         </div>
       </header>
+      <WorldMap style={style} progress={progress} here={here} />
       <h2 className="atlas-pick">{t("atlas.pickLand")}</h2>
       <ol className="journey">
         {progress.continents.map((c, i) => {
@@ -290,13 +293,18 @@ function ContinentView({ style, progress, continent, here }: { style: AtlasWorld
         </div>
       </header>
       <h2 className="atlas-pick">{t("atlas.tapToPlay")}</h2>
-      <ul className="atlas-countries">
-        {continent.countries.map((country, i) => (
-          <li key={country.key} style={{ "--i": i } as CSSProperties}>
-            <CountryTile country={country} variant={i % 4} emblem={continent.emblem} />
-          </li>
-        ))}
-      </ul>
+      {skillGroups(continent.countries).map((group) => (
+        <section key={group.title} className="atlas-skill" aria-label={group.title}>
+          <h3 className="atlas-skill-title">{group.title}</h3>
+          <ul className="atlas-countries">
+            {group.countries.map(({ country, index }) => (
+              <li key={country.key} style={{ "--i": index } as CSSProperties}>
+                <CountryTile country={country} variant={index % 4} emblem={continent.emblem} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
       <nav className="atlas-landnav" aria-label={style.name[lang]}>
         {prev !== undefined ? (
           <Link to={landLink(prev)} className="atlas-hop">
@@ -315,6 +323,20 @@ function ContinentView({ style, progress, continent, here }: { style: AtlasWorld
   );
 }
 
+/** Countries grouped under the skill they practise, in syllabus order, each keeping its position on the page. */
+function skillGroups(countries: AtlasCountry[]): { title: string; countries: { country: AtlasCountry; index: number }[] }[] {
+  const groups: { title: string; countries: { country: AtlasCountry; index: number }[] }[] = [];
+  countries.forEach((country, index) => {
+    let group = groups.find((g) => g.title === country.skillTitle);
+    if (group === undefined) {
+      group = { title: country.skillTitle, countries: [] };
+      groups.push(group);
+    }
+    group.countries.push({ country, index });
+  });
+  return groups;
+}
+
 function CountryTile({ country, variant, emblem }: { country: AtlasCountry; variant: number; emblem: string }) {
   const { t, lang } = useTranslation();
   const unexplored = country.stars === 0;
@@ -323,12 +345,11 @@ function CountryTile({ country, variant, emblem }: { country: AtlasCountry; vari
       to={`/${lang}${country.path}`}
       className={`atlas-country atlas-country--s${variant}${unexplored ? " atlas-country--fog" : ""}`}
       data-stars={country.stars}
-      aria-label={`${country.name}: ${country.activityLabel}${unexplored ? ` (${t("atlas.unexplored")})` : ""}`}
+      aria-label={`${country.name}${unexplored ? ` (${t("atlas.unexplored")})` : ""}`}
     >
       <span className="atlas-country-art" aria-hidden="true">{emblem}</span>
       <span className="atlas-twist" aria-hidden="true">{country.twist}</span>
       <span className="atlas-country-name">{country.name}</span>
-      <span className="atlas-country-activity">{country.activityLabel}</span>
       <StarRow stars={country.stars} percentage={country.percentage} />
       <span className="atlas-visit">{unexplored ? t("atlas.visit") : t("atlas.visitAgain")}</span>
     </Link>

@@ -344,7 +344,7 @@ export function AppNav() {
               <Link to={`/${lang}/mathematics`} className="app-nav-link" onClick={() => setMenuOpen(false)}>
                 <span aria-hidden="true">🗺️</span> {t("atlas.navLabel")}
               </Link>
-              <Link to={`/${lang}/mathematics/mental-math`} className="app-nav-link" onClick={() => setMenuOpen(false)}>
+              <Link to={`/${lang}/mathematics/math-sheet`} className="app-nav-link" onClick={() => setMenuOpen(false)}>
                 <span aria-hidden="true">🧮</span> {t("nav.mentalMath")}
               </Link>
               <Link to={`/${lang}/docs`} className="app-nav-link" onClick={() => setMenuOpen(false)}>
