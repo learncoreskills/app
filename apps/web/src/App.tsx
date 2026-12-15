@@ -62,6 +62,12 @@ const MentalMathLegacyRedirect = lazy(() =>
 const MathTipsListPage = lazy(() =>
   import("./components/MathTipsListPage.js").then((m) => ({ default: m.MathTipsListPage })),
 );
+const MathTipsDrillPage = lazy(() =>
+  import("./components/MathTipsDrillPage.js").then((m) => ({ default: m.MathTipsDrillPage })),
+);
+const MathTipsSheetPage = lazy(() =>
+  import("./components/MathTipsSheetPage.js").then((m) => ({ default: m.MathTipsSheetPage })),
+);
 const MathTipsLessonPage = lazy(() =>
   import("./components/MathTipsLessonPage.js").then((m) => ({ default: m.MathTipsLessonPage })),
 );
@@ -170,6 +176,8 @@ function LanguageRoutes() {
         <Route path="/mathematics/math-sheet/:level" element={<MentalMathSheetPage />} />
         <Route path="/mathematics/math-tips" element={<MathTipsListPage />} />
         <Route path="/mathematics/math-tips/:lesson" element={<MathTipsLessonPage />} />
+        <Route path="/mathematics/math-tips/:lesson/drill" element={<MathTipsDrillPage />} />
+        <Route path="/mathematics/math-tips/:lesson/sheet" element={<MathTipsSheetPage />} />
         {/* The sheet used to live at /mathematics/mental-math; keep old links working. */}
         <Route path="/mathematics/mental-math" element={<MentalMathLegacyRedirect />} />
         <Route path="/mathematics/mental-math/:level" element={<MentalMathLegacyRedirect />} />

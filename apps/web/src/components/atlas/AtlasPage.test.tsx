@@ -154,7 +154,7 @@ describe("AtlasPage (080)", () => {
     expect(container.querySelector("main.atlas-activity-page")).not.toBeNull();
     expect(screen.getByRole("link", { name: /Back to the land/ })).toHaveAttribute("href", "/en/mathematics/fractions/g1");
     await userEvent.click(play);
-    await waitFor(() => expect(container.querySelector(".session-progress")).not.toBeNull());
+    await waitFor(() => expect(container.querySelector(".session-bar .session-count")).not.toBeNull());
   });
 
   it("says so for a country that is not on that continent", async () => {

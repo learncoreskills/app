@@ -2,11 +2,15 @@ import { useMemo, useRef, useState, type FormEvent } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 
 import {
+  answerMatches,
   generateLesson,
-  getSlot,
+  getSlotById,
   getTechnique,
+  lessonIdOfSlot,
+  localizeExpression,
   SLOT_COUNT,
   techniquesBefore,
+  type ExpressionTemplateKey,
   type TechniqueQuestion,
 } from "../domain/mentalMath/techniques/index.js";
 import { useProfiles } from "../hooks/useProfiles.js";
@@ -17,6 +21,7 @@ import {
   loadMathTipsProgress,
   recordLessonResult,
   saveMathTipsProgress,
+  starsByTechnique,
   UNLOCK_ACCURACY,
   type Stars,
 } from "../storage/mathTipsProgress.js";
@@ -32,37 +37,24 @@ interface Result {
   unlockedNext: boolean;
 }
 
-function parseAnswer(text: string): number | null {
-  const cleaned = text.trim().replace(",", ".").replace(/[−–]/g, "-");
-  if (cleaned === "") return null;
-  const n = Number(cleaned);
-  return Number.isFinite(n) ? n : null;
-}
-
-function isCorrect(text: string, answer: number): boolean {
-  const n = parseAnswer(text);
-  return n !== null && Math.abs(n - answer) < 1e-9;
-}
-
 /** Sheet URL segment for a grade: 0 = K. */
 const gradeSegment = (grade: number): string => (grade === 0 ? "k" : String(grade));
 
-/** 089: `/mathematics/math-tips/:lesson` - Learn, Try, Speed (timed), then the result. A locked or unknown lesson goes back to the list. */
+/** 089/091: `/mathematics/math-tips/:lesson` (lesson id: technique id or `review-<n>`) - Learn, Try, Speed (timed), then the result. A locked or unknown lesson goes back to the list. */
 export function MathTipsLessonPage() {
   const { lang } = useTranslation();
   const { lesson } = useParams<{ lesson: string }>();
   const { activeChildId } = useProfiles();
   const childId = activeChildId ?? GUEST_ID;
-  const slot = /^\d+$/.test(lesson ?? "") ? Number(lesson) : 0;
-  const valid = slot >= 1 && slot <= SLOT_COUNT;
-  const unlocked = valid && isLessonUnlocked(loadMathTipsProgress(childId), slot);
-  if (!unlocked) return <Navigate to={`/${lang}/mathematics/math-tips`} replace />;
-  return <Lesson key={`${childId}-${slot}`} slot={slot} childId={childId} />;
+  const def = lesson ? getSlotById(lesson) : undefined;
+  const unlocked = def !== undefined && isLessonUnlocked(loadMathTipsProgress(childId), def.id);
+  if (!def || !unlocked) return <Navigate to={`/${lang}/mathematics/math-tips`} replace />;
+  return <Lesson key={`${childId}-${def.id}`} slot={def.slot} childId={childId} />;
 }
 
 function Lesson({ slot, childId }: { slot: number; childId: string }) {
   const { t, lang } = useTranslation();
-  const def = getSlot(slot)!;
+  const def = getSlotById(lessonIdOfSlot(slot)!)!;
   const isReview = def.kind === "review";
   const technique = def.techniqueId ? getTechnique(def.techniqueId) : undefined;
   const base = `/${lang}/mathematics/math-tips`;
@@ -74,14 +66,10 @@ function Lesson({ slot, childId }: { slot: number; childId: string }) {
   const generated = useMemo(() => {
     void attempt;
     const progress = loadMathTipsProgress(childId);
-    const stars: Record<string, number> = {};
-    for (const [s, record] of Object.entries(progress.lessons)) {
-      const id = getSlot(Number(s))?.techniqueId;
-      if (id) stars[id] = record.stars;
-    }
-    return generateLesson(slot, `${Date.now()}-${Math.random().toString(36).slice(2)}`, stars);
+    return generateLesson(slot, `${Date.now()}-${Math.random().toString(36).slice(2)}`, starsByTechnique(progress));
   }, [slot, childId, attempt]);
 
+  const nextId = slot < SLOT_COUNT ? lessonIdOfSlot(slot + 1) : undefined;
   const targetSeconds = technique?.targetSeconds ?? techniquesBefore(slot).at(-1)?.targetSeconds ?? 10;
   const title = isReview
     ? `${t("mathTips.review")} ${def.reviewNumber}`
@@ -91,12 +79,12 @@ function Lesson({ slot, childId }: { slot: number; childId: string }) {
     const count = generated.speed.length;
     const accuracy = correct / count;
     const avgSeconds = totalSeconds / count;
-    const after = recordLessonResult(loadMathTipsProgress(childId), slot, accuracy, avgSeconds, targetSeconds);
+    const after = recordLessonResult(loadMathTipsProgress(childId), def.id, accuracy, avgSeconds, targetSeconds);
     saveMathTipsProgress(childId, after);
     setResult({
       accuracy,
       avgSeconds,
-      stars: after.lessons[String(slot)]!.stars,
+      stars: after.lessons[def.id]!.stars,
       unlockedNext: accuracy >= UNLOCK_ACCURACY && slot < SLOT_COUNT,
     });
     setPhase("result");
@@ -122,6 +110,10 @@ function Lesson({ slot, childId }: { slot: number; childId: string }) {
       <h1>
         {t("mathTips.lesson")} {slot}: {title}
       </h1>
+      <p className="math-tips-actions">
+        <Link to={`${base}/${def.id}/drill`}>{t("mathTips.practise")}</Link>
+        <Link to={`${base}/${def.id}/sheet`}>{t("mathTips.print")}</Link>
+      </p>
       {!isReview && (
         <ol className="math-tips-steps">
           {stepLabels.map(([p, label]) => (
@@ -195,8 +187,8 @@ function Lesson({ slot, childId }: { slot: number; childId: string }) {
             <button type="button" className="btn" onClick={retry}>
               {t("mathTips.tryAgain")}
             </button>
-            {result.unlockedNext && (
-              <Link className="btn" to={`${base}/${slot + 1}`}>
+            {result.unlockedNext && nextId && (
+              <Link className="btn" to={`${base}/${nextId}`}>
                 {t("mathTips.nextLesson")}
               </Link>
             )}
@@ -210,7 +202,7 @@ function Lesson({ slot, childId }: { slot: number; childId: string }) {
   );
 }
 
-interface RunProps {
+export interface RunProps {
   questions: TechniqueQuestion[];
   /** Tip shown above each question (Try). */
   tip?: string;
@@ -221,7 +213,7 @@ interface RunProps {
 }
 
 /** One question at a time: answer, check, see the steps when wrong, next. */
-function QuestionRun({ questions, tip, timed, doneLabel, onDone }: RunProps) {
+export function QuestionRun({ questions, tip, timed, doneLabel, onDone }: RunProps) {
   const { t } = useTranslation();
   const [index, setIndex] = useState(0);
   const [value, setValue] = useState("");
@@ -231,12 +223,13 @@ function QuestionRun({ questions, tip, timed, doneLabel, onDone }: RunProps) {
   const shownAt = useRef(Date.now());
 
   const q = questions[index]!;
+  const shown = localizeExpression(q.expression, (key: ExpressionTemplateKey) => t(`mathTips.expr.${key}`));
   const last = index === questions.length - 1;
 
   function check(e: FormEvent) {
     e.preventDefault();
     if (checked !== null || value.trim() === "") return;
-    const ok = isCorrect(value, q.answer);
+    const ok = answerMatches(q, value);
     setChecked(ok);
     if (ok) setCorrectCount((c) => c + 1);
     if (timed) setSeconds((s) => s + (Date.now() - shownAt.current) / 1000);
@@ -265,17 +258,37 @@ function QuestionRun({ questions, tip, timed, doneLabel, onDone }: RunProps) {
       </p>
       <form onSubmit={check}>
         <label className="math-tips-question">
-          <span className="math-tips-expression">{q.expression} =</span>{" "}
-          <input
-            type="text"
-            inputMode="decimal"
-            autoComplete="off"
-            value={value}
-            readOnly={checked !== null}
-            aria-label={t("mathTips.answerLabel")}
-            onChange={(e) => setValue(e.target.value)}
-          />
+          <span className="math-tips-expression">{shown}{q.choices ? "" : " ="}</span>{" "}
+          {!q.choices && (
+            <input
+              type="text"
+              inputMode={q.fraction ? "text" : "decimal"}
+              autoComplete="off"
+              value={value}
+              readOnly={checked !== null}
+              aria-label={t("mathTips.answerLabel")}
+              onChange={(e) => setValue(e.target.value)}
+            />
+          )}
         </label>
+        {q.fraction && <p className="math-tips-progress">{t("mathTips.fractionHint")}</p>}
+        {q.choices && (
+          <div role="radiogroup" aria-label={t("mathTips.chooseLabel")} className="math-tips-choices">
+            {q.choices.map((c) => (
+              <label key={c} className="math-tips-choice">
+                <input
+                  type="radio"
+                  name="math-tips-choice"
+                  value={c}
+                  checked={value === c}
+                  disabled={checked !== null}
+                  onChange={() => setValue(c)}
+                />{" "}
+                {c}
+              </label>
+            ))}
+          </div>
+        )}
         {checked === null && (
           <button type="submit" className="btn" disabled={value.trim() === ""}>
             {t("mathTips.check")}

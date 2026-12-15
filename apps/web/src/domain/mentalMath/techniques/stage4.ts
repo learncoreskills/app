@@ -4,7 +4,7 @@ import { X, coin, int, pick, type TechniqueGenerator } from "./shared.js";
 export const stage4: Record<string, TechniqueGenerator> = {
   "div-10-100": (r) => {
     const q = int(r, 2, 99);
-    const d = pick(r, [10, 100]);
+    const d = pick(r, [10, 100, 1000]);
     return { expression: `${q * d} / ${d}`, answer: q, steps: `${q * d} → ${q}` };
   },
   "div-2-4": (r) => {

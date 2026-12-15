@@ -1,4 +1,8 @@
-/** Per-child progress of the mental-math technique trainer (spec 089), kept in localStorage. */
+/**
+ * Per-child progress of the mental-math technique trainer (specs 089 + 091), kept in localStorage.
+ * Records are keyed by stable lesson id (technique id or `review-<n>`), never by slot number.
+ */
+import { LESSON_SLOTS, getSlotById } from "../domain/mentalMath/techniques/catalogue.js";
 
 export const MATH_TIPS_KEY_PREFIX = "lcs.mathTips.";
 export const MATH_TIPS_VERSION = 1;
@@ -18,7 +22,7 @@ export interface LessonRecord {
 
 export interface MathTipsProgress {
   version: typeof MATH_TIPS_VERSION;
-  /** Lesson records keyed by slot number (as a string). */
+  /** Lesson records keyed by lesson id (technique id or `review-<n>`). */
   lessons: Record<string, LessonRecord>;
 }
 
@@ -51,12 +55,13 @@ function sanitize(raw: unknown): MathTipsProgress {
     return emptyProgress();
   }
   const lessons: Record<string, LessonRecord> = {};
-  for (const [slot, value] of Object.entries(parsed.lessons as Record<string, unknown>)) {
+  for (const [id, value] of Object.entries(parsed.lessons as Record<string, unknown>)) {
+    if (getSlotById(id) === undefined) continue; // unknown or moved review ids are dropped silently
     if (typeof value !== "object" || value === null) continue;
     const v = value as Partial<LessonRecord>;
     if (typeof v.bestAccuracy !== "number" || !Number.isFinite(v.bestAccuracy) || !isStars(v.stars)) continue;
     const avg = typeof v.bestAvgSeconds === "number" && Number.isFinite(v.bestAvgSeconds) ? v.bestAvgSeconds : null;
-    lessons[slot] = { bestAccuracy: v.bestAccuracy, bestAvgSeconds: avg, stars: v.stars };
+    lessons[id] = { bestAccuracy: v.bestAccuracy, bestAvgSeconds: avg, stars: v.stars };
   }
   return { version: MATH_TIPS_VERSION, lessons };
 }
@@ -94,28 +99,30 @@ export function computeStars(accuracy: number, avgSeconds: number, targetSeconds
   return 0;
 }
 
-/** Lesson 1 is always open; a lesson opens once the previous one reached >= 80 % in Speed. */
-export function isLessonUnlocked(progress: MathTipsProgress, slot: number): boolean {
-  if (slot <= 1) return true;
-  const previous = progress.lessons[String(slot - 1)];
+/** The first lesson is always open; a lesson opens once the one before it in the list reached >= 80 % in Speed. */
+export function isLessonUnlocked(progress: MathTipsProgress, lessonId: string): boolean {
+  const def = getSlotById(lessonId);
+  if (!def) return false;
+  if (def.slot <= 1) return true;
+  const previous = progress.lessons[LESSON_SLOTS[def.slot - 2]!.id];
   return previous !== undefined && previous.bestAccuracy >= UNLOCK_ACCURACY;
 }
 
-export function isLessonDone(progress: MathTipsProgress, slot: number): boolean {
-  const record = progress.lessons[String(slot)];
+export function isLessonDone(progress: MathTipsProgress, lessonId: string): boolean {
+  const record = progress.lessons[lessonId];
   return record !== undefined && record.bestAccuracy >= UNLOCK_ACCURACY;
 }
 
-/** Returns new progress with the result merged in (keeps the best accuracy, time and stars). */
+/** Returns new progress with the result merged in (keeps the best accuracy, time and stars). Unknown ids are ignored. */
 export function recordLessonResult(
   progress: MathTipsProgress,
-  slot: number,
+  lessonId: string,
   accuracy: number,
   avgSeconds: number,
   targetSeconds: number,
 ): MathTipsProgress {
-  const key = String(slot);
-  const previous = progress.lessons[key];
+  if (getSlotById(lessonId) === undefined) return progress;
+  const previous = progress.lessons[lessonId];
   const stars = computeStars(accuracy, avgSeconds, targetSeconds);
   // Only a passing run (>= 80 %) counts for the best time, so a fast sloppy run cannot set it.
   const passed = accuracy >= UNLOCK_ACCURACY;
@@ -126,18 +133,14 @@ export function recordLessonResult(
     bestAvgSeconds,
     stars: Math.max(previous?.stars ?? 0, stars) as Stars,
   };
-  return { version: MATH_TIPS_VERSION, lessons: { ...progress.lessons, [key]: record } };
+  return { version: MATH_TIPS_VERSION, lessons: { ...progress.lessons, [lessonId]: record } };
 }
 
-/** Stars per technique id, for weighting review lessons. `slotToTechnique` maps slot -> technique id. */
-export function starsByTechnique(
-  progress: MathTipsProgress,
-  slotToTechnique: (slot: number) => string | undefined,
-): Record<string, number> {
+/** Stars per technique id (review records are skipped), for weighting review lessons. */
+export function starsByTechnique(progress: MathTipsProgress): Record<string, number> {
   const out: Record<string, number> = {};
-  for (const [slot, record] of Object.entries(progress.lessons)) {
-    const id = slotToTechnique(Number(slot));
-    if (id !== undefined) out[id] = record.stars;
+  for (const [id, record] of Object.entries(progress.lessons)) {
+    if (getSlotById(id)?.kind === "technique") out[id] = record.stars;
   }
   return out;
 }

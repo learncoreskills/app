@@ -9,7 +9,7 @@ function times(r: Rand, m: number, a: number, answer: number, steps: string): Ge
 export const stage3: Record<string, TechniqueGenerator> = {
   "times-10-100": (r) => {
     const a = int(r, 2, 99);
-    const m = pick(r, [10, 100]);
+    const m = pick(r, [10, 100, 1000]);
     return { expression: `${a} x ${m}`, answer: a * m, steps: `${a} → ${a * m}` };
   },
   "times-2-4": (r) => {

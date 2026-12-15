@@ -10,7 +10,7 @@ describe("backup payload", () => {
   it("builds all children with math-tips progress and splits them back", async () => {
     const a = createChildProfile(window.localStorage, "Alex");
     createChildProfile(window.localStorage, "Sam");
-    const tips = { version: 1, lessons: { "1": { bestAccuracy: 0.9, bestAvgSeconds: 3, stars: 2 } } };
+    const tips = { version: 1, lessons: { "count-on": { bestAccuracy: 0.9, bestAvgSeconds: 3, stars: 2 }, "review-1": { bestAccuracy: 1, bestAvgSeconds: 5, stars: 3 } } };
     window.localStorage.setItem(mathTipsKey(a.id), JSON.stringify(tips));
 
     const text = await buildBackupPayload(window.localStorage);

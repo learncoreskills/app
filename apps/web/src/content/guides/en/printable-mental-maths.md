@@ -37,4 +37,6 @@ The sheet is a complement to the on-screen activities, not a replacement. It tra
 
 **Related:** [How activities work](/en/docs/how-activities-work) · [Using it in class](/en/docs/using-in-class)
 
-**Learn the tricks first:** the [Math tips](/mathematics/math-tips) lessons teach the shortcuts that make these sheets faster.
+**Learn the tricks first:** the [Math tips](/mathematics/math-tips) lessons (82 techniques and 21 reviews, 103 lessons in all) teach the shortcuts that make these sheets faster.
+
+**Practise or print each trick:** every Math tips lesson also has a Practise button (a free timed run of 10, 20 or 30 questions) and a Print button (a 100-question worksheet with an answers page, ready to save as PDF). Review lessons print a mix of the earlier tricks.

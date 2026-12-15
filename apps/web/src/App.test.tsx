@@ -184,9 +184,10 @@ describe("App", () => {
     expect(await screen.findByRole("heading", { level: 1, name: "My Explorer Atlas" }, { timeout: 100000 })).toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "Breadcrumb" })).not.toBeInTheDocument();
 
-    await user.click(await screen.findByRole("link", { name: /Operon Isles/ }, { timeout: 100000 }));
+    // The galaxy map (planet) and the world cards both link to the world; either opens it.
+    await user.click((await screen.findAllByRole("link", { name: /Operon Isles/ }, { timeout: 100000 }))[0]!);
     expect(await screen.findByRole("heading", { level: 1, name: /Operon Isles/ })).toBeInTheDocument();
-    await user.click(screen.getByRole("link", { name: /Plus Pier/ }));
+    await user.click(screen.getAllByRole("link", { name: /Plus Pier/ })[0]!);
     expect(await screen.findByRole("heading", { level: 1, name: "Plus Pier" })).toBeInTheDocument();
     expect(screen.queryByLabelText("Child's name")).not.toBeInTheDocument();
 
@@ -342,13 +343,16 @@ describe("existing URLs still resolve after the independent-deployment restructu
       renderAppAt(`/${lang}/mathematics`);
 
       // /:lang/mathematics redirects to the default grade's topic overview.
+      // 080: the Atlas lists each topic as a galaxy-map planet and as a world card, so several links match.
       expect(
-        await screen.findByRole(
-          "link",
-          { name: lang === "en" ? /Number sense/ : /Sens du nombre/ },
-          { timeout: 10000 },
-        ),
-      ).toBeInTheDocument();
+        (
+          await screen.findAllByRole(
+            "link",
+            { name: lang === "en" ? /Number sense/ : /Sens du nombre/ },
+            { timeout: 10000 },
+          )
+        ).length,
+      ).toBeGreaterThan(0);
     },
   );
 

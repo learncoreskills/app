@@ -1,4 +1,9 @@
 param([string]$Target = "C:\Dev\learnCoreSkills\distrib-local")
+# A bash caller can strip the backslashes of "C:\Dev\x" into "C:Devx", which would write the site under the cwd.
+if ($Target -notmatch '^[A-Za-z]:[\\/]') {
+    Write-Host "FAIL: -Target must be an absolute path with separators (got '$Target'). Quote it, or use forward slashes." -ForegroundColor Red
+    exit 1
+}
 $AppRoot = Split-Path $PSScriptRoot
 $MathRoot = "C:\Dev\learnCoreSkills\subjects\mathematics"
 # Where the whole site is written: distrib-local for local preview (default), or distrib for a deploy.
