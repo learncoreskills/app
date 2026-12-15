@@ -1,0 +1,419 @@
+{
+ "description": "g3-old-tier-key",
+ "children": [
+  {
+   "id": "c-g3",
+   "signals": [
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 1654,
+     "timestamp": 1760000000000,
+     "questionId": "fractions-g3-0",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 1799,
+     "timestamp": 1760000060000,
+     "questionId": "fractions-g3-1",
+     "correctAnswer": 6,
+     "submittedAnswer": 6,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 3424,
+     "timestamp": 1760000120000,
+     "questionId": "fractions-g3-2",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 2147,
+     "timestamp": 1760000180000,
+     "questionId": "fractions-g3-3",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 3710,
+     "timestamp": 1760000240000,
+     "questionId": "fractions-g3-4",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 1834,
+     "timestamp": 1760000300000,
+     "questionId": "fractions-g3-5",
+     "correctAnswer": 14,
+     "submittedAnswer": 14,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 3406,
+     "timestamp": 1760000360000,
+     "questionId": "fractions-g3-6",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 5019,
+     "timestamp": 1760000420000,
+     "questionId": "fractions-g3-7",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 4262,
+     "timestamp": 1760000480000,
+     "questionId": "fractions-g3-8",
+     "correctAnswer": 6,
+     "submittedAnswer": 6,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 4188,
+     "timestamp": 1760000540000,
+     "questionId": "fractions-g3-9",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 4826,
+     "timestamp": 1760000600000,
+     "questionId": "fractions-g3-10",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 1546,
+     "timestamp": 1760000660000,
+     "questionId": "fractions-g3-11",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": false,
+     "timeMs": 2741,
+     "timestamp": 1760000720000,
+     "questionId": "fractions-g3-12",
+     "correctAnswer": 14,
+     "submittedAnswer": 15,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": false,
+     "timeMs": 4577,
+     "timestamp": 1760000780000,
+     "questionId": "fractions-g3-13",
+     "correctAnswer": 16,
+     "submittedAnswer": 17,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 4358,
+     "timestamp": 1760000840000,
+     "questionId": "fractions-g3-14",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 2971,
+     "timestamp": 1760000900000,
+     "questionId": "fractions-g3-15",
+     "correctAnswer": 6,
+     "submittedAnswer": 6,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 1505,
+     "timestamp": 1760000960000,
+     "questionId": "fractions-g3-16",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 3413,
+     "timestamp": 1760001020000,
+     "questionId": "fractions-g3-17",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": false,
+     "timeMs": 3911,
+     "timestamp": 1760001080000,
+     "questionId": "fractions-g3-18",
+     "correctAnswer": 12,
+     "submittedAnswer": 13,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 4645,
+     "timestamp": 1760001140000,
+     "questionId": "fractions-g3-19",
+     "correctAnswer": 14,
+     "submittedAnswer": 14,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 3827,
+     "timestamp": 1760001200000,
+     "questionId": "fractions-g3-20",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 2989,
+     "timestamp": 1760001260000,
+     "questionId": "fractions-g3-21",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 4854,
+     "timestamp": 1760001320000,
+     "questionId": "fractions-g3-22",
+     "correctAnswer": 6,
+     "submittedAnswer": 6,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 3355,
+     "timestamp": 1760001380000,
+     "questionId": "fractions-g3-23",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 3783,
+     "timestamp": 1760001440000,
+     "questionId": "fractions-g3-24",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 4921,
+     "timestamp": 1760001500000,
+     "questionId": "fractions-g3-25",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 2989,
+     "timestamp": 1760001560000,
+     "questionId": "fractions-g3-26",
+     "correctAnswer": 14,
+     "submittedAnswer": 14,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 4299,
+     "timestamp": 1760001620000,
+     "questionId": "fractions-g3-27",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 5415,
+     "timestamp": 1760001680000,
+     "questionId": "fractions-g3-28",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": false,
+     "timeMs": 4350,
+     "timestamp": 1760001740000,
+     "questionId": "fractions-g3-29",
+     "correctAnswer": 6,
+     "submittedAnswer": 7,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 5310,
+     "timestamp": 1760001800000,
+     "questionId": "fractions-g3-30",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 1727,
+     "timestamp": 1760001860000,
+     "questionId": "fractions-g3-31",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 3650,
+     "timestamp": 1760001920000,
+     "questionId": "fractions-g3-32",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": false,
+     "timeMs": 2879,
+     "timestamp": 1760001980000,
+     "questionId": "fractions-g3-33",
+     "correctAnswer": 14,
+     "submittedAnswer": 15,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 2659,
+     "timestamp": 1760002040000,
+     "questionId": "fractions-g3-34",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 3707,
+     "timestamp": 1760002100000,
+     "questionId": "fractions-g3-35",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 3064,
+     "timestamp": 1760002160000,
+     "questionId": "fractions-g3-36",
+     "correctAnswer": 6,
+     "submittedAnswer": 6,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 2191,
+     "timestamp": 1760002220000,
+     "questionId": "fractions-g3-37",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": false,
+     "timeMs": 4072,
+     "timestamp": 1760002280000,
+     "questionId": "fractions-g3-38",
+     "correctAnswer": 10,
+     "submittedAnswer": 11,
+     "tier": 3
+    },
+    {
+     "competencyId": "fractions",
+     "correct": true,
+     "timeMs": 4579,
+     "timestamp": 1760002340000,
+     "questionId": "fractions-g3-39",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "tier": 3
+    }
+   ]
+  }
+ ],
+ "expectedMastery": {
+  "c-g3": {
+   "fractions|3": {
+    "percentage": 85,
+    "mastered": true,
+    "attemptsConsidered": 20
+   }
+  }
+ }
+}

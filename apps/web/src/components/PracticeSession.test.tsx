@@ -122,7 +122,7 @@ describe("PracticeSession", () => {
       childId,
       selections: [{ exerciseKey: "addition", grade: 1 }],
       onComplete: vi.fn(),
-      feedbackDelayMs: 50,
+      feedbackDelayMs: 300,
     });
 
     const answerInput = screen.getByLabelText("answer");
