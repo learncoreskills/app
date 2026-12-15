@@ -37,6 +37,13 @@ describe("ParentArea", () => {
     expect(screen.getByText(/No active child profile yet/)).toBeInTheDocument();
   });
 
+  it("links to the encrypted backup page even with zero profiles", () => {
+    renderAtLang("en");
+    expect(screen.getByRole("link", { name: "Encrypted backup to GitHub" }).getAttribute("href")).toBe("/en/parent/backup");
+    renderAtLang("fr");
+    expect(screen.getByRole("link", { name: "Sauvegarde chiffrée sur GitHub" })).toBeInTheDocument();
+  });
+
   it("still offers import with zero existing profiles (restoring onto a fresh device)", () => {
     render(
       <MemoryRouter>

@@ -1,5 +1,7 @@
 import type { Language } from "@learncoreskills/preferences";
 
+import { mathTipsEn, mathTipsFr, type MathTipsKey } from "./mathTipsStrings.js";
+
 /**
  * Chrome/UI text only (nav labels, headings, generic microcopy) — never a substitute for
  * `PageMetadata` content derivation (data-model.md `TranslationTable` scope boundary). Subject/doc/
@@ -3965,6 +3967,45 @@ export type PlainStringKey =
   | "importConflictDialog.importAsNew"
   | "importConflictDialog.replaceExisting"
   | "importConflictDialog.cancel"
+  // parent/BackupPage (090)
+  | "backup.heading"
+  | "backup.gate.ariaLabel"
+  | "backup.gate.intro"
+  | "backup.gate.answerLabel"
+  | "backup.gate.submit"
+  | "backup.gate.wrong"
+  | "backup.intro"
+  | "backup.consent"
+  | "backup.tokenHelp"
+  | "backup.tokenLabel"
+  | "backup.passphraseHint"
+  | "backup.passphraseLabel"
+  | "backup.passphraseConfirmLabel"
+  | "backup.passphraseTooShort"
+  | "backup.passphraseMismatch"
+  | "backup.lossWarning"
+  | "backup.backupNow"
+  | "backup.restore"
+  | "backup.delete"
+  | "backup.working"
+  | "backup.done"
+  | "backup.deleted"
+  | "backup.restored"
+  | "backup.summary.ariaLabel"
+  | "backup.summary.found"
+  | "backup.summary.confirm"
+  | "backup.summary.cancel"
+  | "backup.error.badToken"
+  | "backup.error.missingScope"
+  | "backup.error.rateLimited"
+  | "backup.error.offline"
+  | "backup.error.notFound"
+  | "backup.error.wrongPassphrase"
+  | "backup.error.badEnvelope"
+  | "backup.error.invalidShape"
+  | "backup.error.storageFailed"
+  | "backup.error.unknown"
+  | "parentArea.backupLink"
   // parent/SkillMasteryTable
   | "skillMasteryTable.ariaLabel"
   | "skillMasteryTable.subjectHeader"
@@ -4104,7 +4145,9 @@ export type PlainStringKey =
   | "blog.section.guides"
   | "blogPost.otherLanguage"
   // docs/MarkdownContent
-  | "markdownContent.displayError";
+  | "markdownContent.displayError"
+  // 089 mental-math techniques (texts live in mathTipsStrings.ts)
+  | MathTipsKey;
 
 export type StringKey = PlainStringKey | ParamKey;
 
@@ -4115,6 +4158,7 @@ export type StringKey = PlainStringKey | ParamKey;
  *  pluralization (contracts/translation-table.contract.md rule 3). */
 export const strings: Record<Language, Record<PlainStringKey, string> & { [K in ParamKey]: (params: ParamsByKey[K]) => string }> = {
   en: {
+    ...mathTipsEn,
     "scene.counters.addOne": "Add one",
     "scene.counters.takeOne": "Take one away",
     "scene.counters.addedOne": "One added",
@@ -8086,6 +8130,44 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "importConflictDialog.importAsNew": "Import as a new profile",
     "importConflictDialog.replaceExisting": "Replace this profile's data",
     "importConflictDialog.cancel": "Cancel",
+    "backup.heading": "Encrypted backup",
+    "backup.gate.ariaLabel": "Adult check",
+    "backup.gate.intro": "This page is for adults. Please solve this to continue.",
+    "backup.gate.answerLabel": "Your answer",
+    "backup.gate.submit": "Continue",
+    "backup.gate.wrong": "That's not right. Here is a new question.",
+    "backup.intro": "Save your children's progress, encrypted on this device, in a private (secret) gist on your own GitHub account. We never see your token or passphrase.",
+    "backup.consent": "I understand my children's data is encrypted here and stored in my own GitHub account.",
+    "backup.tokenHelp": "Use a classic GitHub token with only the gist scope and an expiry date.",
+    "backup.tokenLabel": "GitHub token",
+    "backup.passphraseHint": "Choose at least 12 characters, ideally 4 or more random words.",
+    "backup.passphraseLabel": "Passphrase",
+    "backup.passphraseConfirmLabel": "Confirm passphrase (for backup)",
+    "backup.passphraseTooShort": "The passphrase needs at least 12 characters.",
+    "backup.passphraseMismatch": "The two passphrases don't match.",
+    "backup.lossWarning": "If you lose the passphrase, the backup cannot be recovered.",
+    "backup.backupNow": "Back up now",
+    "backup.restore": "Restore",
+    "backup.delete": "Delete backup",
+    "backup.working": "Working...",
+    "backup.done": "Backup saved.",
+    "backup.deleted": "Backup deleted.",
+    "backup.restored": "Restore finished.",
+    "backup.summary.ariaLabel": "Backup contents",
+    "backup.summary.found": "This backup contains these children. Restore them to this device?",
+    "backup.summary.confirm": "Restore these children",
+    "backup.summary.cancel": "Cancel",
+    "backup.error.badToken": "GitHub did not accept that token. Check it and try again.",
+    "backup.error.missingScope": "The token needs the gist scope.",
+    "backup.error.rateLimited": "GitHub is limiting requests right now. Please try again later.",
+    "backup.error.offline": "Couldn't reach GitHub. Check your connection.",
+    "backup.error.notFound": "No backup was found on this account.",
+    "backup.error.wrongPassphrase": "Wrong passphrase, or the backup was altered.",
+    "backup.error.badEnvelope": "That backup isn't in a format this app can read.",
+    "backup.error.invalidShape": "The backup content isn't valid, so nothing was changed.",
+    "backup.error.storageFailed": "The restore couldn't be saved on this device. Please try again.",
+    "backup.error.unknown": "Something went wrong. Please try again.",
+    "parentArea.backupLink": "Encrypted backup to GitHub",
     "importConflictDialog.conflictMessage": ({ alias }) =>
       `A profile matching "${alias}" already exists on this device. How should this import be applied?`,
 
@@ -8244,6 +8326,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "notFoundPage.message": "The page you're looking for doesn't exist or may have moved.",
   },
   fr: {
+    ...mathTipsFr,
     "scene.counters.addOne": "Ajouter un",
     "scene.counters.takeOne": "Enlever un",
     "scene.counters.addedOne": "Un ajouté",
@@ -12221,6 +12304,44 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "importConflictDialog.importAsNew": "Importer comme nouveau profil",
     "importConflictDialog.replaceExisting": "Remplacer les données de ce profil",
     "importConflictDialog.cancel": "Annuler",
+    "backup.heading": "Sauvegarde chiffrée",
+    "backup.gate.ariaLabel": "Vérification adulte",
+    "backup.gate.intro": "Cette page est réservée aux adultes. Résolvez ce calcul pour continuer.",
+    "backup.gate.answerLabel": "Votre réponse",
+    "backup.gate.submit": "Continuer",
+    "backup.gate.wrong": "Ce n'est pas correct. Voici une nouvelle question.",
+    "backup.intro": "Enregistrez la progression de vos enfants, chiffrée sur cet appareil, dans un gist privé (secret) de votre propre compte GitHub. Nous ne voyons jamais votre jeton ni votre phrase secrète.",
+    "backup.consent": "Je comprends que les données de mes enfants sont chiffrées ici puis stockées dans mon propre compte GitHub.",
+    "backup.tokenHelp": "Utilisez un jeton GitHub classique avec uniquement la portée gist et une date d'expiration.",
+    "backup.tokenLabel": "Jeton GitHub",
+    "backup.passphraseHint": "Choisissez au moins 12 caractères, idéalement 4 mots aléatoires ou plus.",
+    "backup.passphraseLabel": "Phrase secrète",
+    "backup.passphraseConfirmLabel": "Confirmer la phrase secrète (pour la sauvegarde)",
+    "backup.passphraseTooShort": "La phrase secrète doit contenir au moins 12 caractères.",
+    "backup.passphraseMismatch": "Les deux phrases secrètes ne correspondent pas.",
+    "backup.lossWarning": "Si vous perdez la phrase secrète, la sauvegarde est irrécupérable.",
+    "backup.backupNow": "Sauvegarder maintenant",
+    "backup.restore": "Restaurer",
+    "backup.delete": "Supprimer la sauvegarde",
+    "backup.working": "En cours...",
+    "backup.done": "Sauvegarde enregistrée.",
+    "backup.deleted": "Sauvegarde supprimée.",
+    "backup.restored": "Restauration terminée.",
+    "backup.summary.ariaLabel": "Contenu de la sauvegarde",
+    "backup.summary.found": "Cette sauvegarde contient ces enfants. Les restaurer sur cet appareil ?",
+    "backup.summary.confirm": "Restaurer ces enfants",
+    "backup.summary.cancel": "Annuler",
+    "backup.error.badToken": "GitHub n'a pas accepté ce jeton. Vérifiez-le et réessayez.",
+    "backup.error.missingScope": "Le jeton doit avoir la portée gist.",
+    "backup.error.rateLimited": "GitHub limite les requêtes pour le moment. Réessayez plus tard.",
+    "backup.error.offline": "Impossible de joindre GitHub. Vérifiez votre connexion.",
+    "backup.error.notFound": "Aucune sauvegarde trouvée sur ce compte.",
+    "backup.error.wrongPassphrase": "Phrase secrète incorrecte, ou sauvegarde modifiée.",
+    "backup.error.badEnvelope": "Cette sauvegarde n'est pas dans un format lisible par l'application.",
+    "backup.error.invalidShape": "Le contenu de la sauvegarde n'est pas valide, rien n'a été modifié.",
+    "backup.error.storageFailed": "La restauration n'a pas pu être enregistrée sur cet appareil. Veuillez réessayer.",
+    "backup.error.unknown": "Une erreur est survenue. Veuillez réessayer.",
+    "parentArea.backupLink": "Sauvegarde chiffrée sur GitHub",
     "importConflictDialog.conflictMessage": ({ alias }) =>
       `Un profil correspondant à « ${alias} » existe déjà sur cet appareil. Comment souhaitez-vous appliquer cet import ?`,
 

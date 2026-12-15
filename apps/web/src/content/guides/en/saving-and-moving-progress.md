@@ -34,4 +34,4 @@ A private or incognito window behaves the same way, and the data is gone as soon
 
 Export once a month, or whenever your child has made visible progress. Keep the file somewhere you will find it. If you ever lose your data, import the latest file and you are back, only missing what happened since.
 
-**Related:** [When something does not work](/en/docs/troubleshooting) · [Privacy at home](/en/docs/privacy-at-home)
+**Related:** [Encrypted backup to GitHub](/en/docs/encrypted-backup) · [When something does not work](/en/docs/troubleshooting) · [Privacy at home](/en/docs/privacy-at-home)

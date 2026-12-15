@@ -45,6 +45,9 @@ const DocsLayout = lazy(() =>
 const ParentArea = lazy(() =>
   import("./components/parent/ParentArea.js").then((m) => ({ default: m.ParentArea })),
 );
+const BackupPage = lazy(() =>
+  import("./components/parent/BackupPage.js").then((m) => ({ default: m.BackupPage })),
+);
 const AtlasPage = lazy(() =>
   import("./components/atlas/AtlasPage.js").then((m) => ({ default: m.AtlasPage })),
 );
@@ -55,6 +58,12 @@ const MentalMathLegacyRedirect = lazy(() =>
   import("./components/MentalMathSheetPage.js").then((m) => ({
     default: m.MentalMathLegacyRedirect,
   })),
+);
+const MathTipsListPage = lazy(() =>
+  import("./components/MathTipsListPage.js").then((m) => ({ default: m.MathTipsListPage })),
+);
+const MathTipsLessonPage = lazy(() =>
+  import("./components/MathTipsLessonPage.js").then((m) => ({ default: m.MathTipsLessonPage })),
 );
 const SubjectPracticePage = lazy(() =>
   import("./components/SubjectPracticePage.js").then((m) => ({ default: m.SubjectPracticePage })),
@@ -159,6 +168,8 @@ function LanguageRoutes() {
         <Route path="/" element={<HomePage />} />
         <Route path="/mathematics/math-sheet" element={<MentalMathSheetPage />} />
         <Route path="/mathematics/math-sheet/:level" element={<MentalMathSheetPage />} />
+        <Route path="/mathematics/math-tips" element={<MathTipsListPage />} />
+        <Route path="/mathematics/math-tips/:lesson" element={<MathTipsLessonPage />} />
         {/* The sheet used to live at /mathematics/mental-math; keep old links working. */}
         <Route path="/mathematics/mental-math" element={<MentalMathLegacyRedirect />} />
         <Route path="/mathematics/mental-math/:level" element={<MentalMathLegacyRedirect />} />
@@ -234,6 +245,7 @@ function LanguageRoutes() {
           }
         />
         <Route path="/parent" element={<ParentArea />} />
+        <Route path="/parent/backup" element={<BackupPage />} />
         <Route path="/atlas" element={<AtlasRedirect />} />
         <Route path="/atlas/:world" element={<AtlasRedirect />} />
         <Route path="/atlas/:world/:grade" element={<AtlasRedirect />} />

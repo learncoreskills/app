@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Navigate, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 
 import { generateLevelSheet, isMentalMathLevelId, LEVEL_IDS, type MentalMathLevelId } from "../domain/mentalMath/levelSheet.js";
 import { useTranslation } from "../i18n/useTranslation.js";
@@ -74,6 +74,9 @@ function Sheet({ level }: { level: MentalMathLevelId }) {
           </select>
         </label>
       </div>
+      <p className="mental-math-intro">
+        <Link to={`/${lang}/mathematics/math-tips`}>{t("mathTips.tipsLink")}</Link>
+      </p>
       <div className="mental-math-actions">
         <button type="button" className="btn" onClick={() => window.print()}>
           {t("mentalMath.print")}

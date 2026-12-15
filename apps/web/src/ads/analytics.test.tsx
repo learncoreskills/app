@@ -28,6 +28,8 @@ afterEach(() => {
 describe("isAnalyticsRoute", () => {
   it.each([
     ["/en/parent", true],
+    ["/en/parent/backup", false],
+    ["/fr/parent/backup", false],
     ["/fr/docs/product-vision", true],
     ["/en/privacy", true],
     ["/en/blog", true],

@@ -31,6 +31,9 @@ export function ParentArea() {
         <div className="card">
           <h1>{t("parentArea.heading")}</h1>
           <p>{t("parentArea.intro")}</p>
+          <p>
+            <Link to={`/${lang}/parent/backup`}>{t("parentArea.backupLink")}</Link>
+          </p>
         </div>
         {activeChildId === null ? (
           <div className="card">

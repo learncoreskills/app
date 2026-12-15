@@ -36,3 +36,5 @@ The same sheet is shown all day, which is handy if everyone in the family or the
 The sheet is a complement to the on-screen activities, not a replacement. It trains quick recall, while the activities build understanding. A mix of both works well.
 
 **Related:** [How activities work](/en/docs/how-activities-work) · [Using it in class](/en/docs/using-in-class)
+
+**Learn the tricks first:** the [Math tips](/mathematics/math-tips) lessons teach the shortcuts that make these sheets faster.

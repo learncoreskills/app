@@ -17,6 +17,8 @@ export function isAnalyticsRoute(
   newsIds: ReadonlySet<string> = new Set(),
   childActive = false,
 ): boolean {
+  // The backup page handles a GitHub token and a passphrase: no third-party script there (090).
+  if (/^\/(?:en\/|fr\/)?parent\/backup\/?$/.test(pathname)) return false;
   const kind = adRouteKindForPath(pathname, newsIds);
   return kind === "home" ? !childActive : ANALYTICS_KINDS.has(kind);
 }

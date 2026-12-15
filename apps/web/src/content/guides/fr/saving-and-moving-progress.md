@@ -34,4 +34,4 @@ Une fenêtre privée ou de navigation incognito se comporte de la même façon�
 
 Exportez une fois par mois, ou chaque fois que votre enfant a fait des progrès visibles. Rangez le fichier à un endroit où vous le retrouverez. Si vous perdez un jour vos données, importez le dernier fichier et tout revient, à l'exception de ce qui s'est passé depuis.
 
-**Related:** [Quand quelque chose ne fonctionne pas](/fr/docs/troubleshooting) · [La vie privée à la maison](/fr/docs/privacy-at-home)
+**Related:** [Sauvegarde chiffrée sur GitHub](/fr/docs/encrypted-backup) · [Quand quelque chose ne fonctionne pas](/fr/docs/troubleshooting) · [La vie privée à la maison](/fr/docs/privacy-at-home)

@@ -36,3 +36,5 @@ La même feuille s'affiche toute la journée, ce qui est pratique si toute la fa
 La feuille complète les activités à l'écran sans les remplacer. Elle entraîne le rappel rapide des faits numériques, tandis que les activités construisent la compréhension. Un mélange des deux fonctionne bien.
 
 **Related:** [Comment fonctionnent les activités](/fr/docs/how-activities-work) · [Utiliser le site en classe](/fr/docs/using-in-class)
+
+**Apprendre les astuces d'abord :** les leçons [Astuces de maths](/mathematics/math-tips) enseignent les raccourcis qui rendent ces feuilles plus rapides.

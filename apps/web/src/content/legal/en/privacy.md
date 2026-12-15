@@ -31,6 +31,10 @@ This site is designed for children, so we ask Google to treat all ad requests as
 
 Visitors in the European Economic Area, the United Kingdom and Switzerland are shown a consent message, provided by Google, before ad or measurement cookies are used. The message is loaded the first time you open a page that can show an ad or is measured, including the home page before a child is selected, and is not loaded while a child is practising. You can reopen it at any time with the "Privacy choices" link in the footer of any page where it is available. You can also block or delete cookies in your browser settings; the practice activities work without them.
 
+## Optional encrypted backup
+
+The parent area offers an optional backup to your own GitHub account. It is off unless a parent turns it on. If you do, the children's data is encrypted in your browser with a passphrase that only you know, and only the encrypted text is sent to GitHub, as a private gist in your own account, using a token you create and paste in. We never receive the backup, the token or the passphrase, and we cannot read or recover them. GitHub handles the stored file under its own privacy policy. The token and passphrase are kept only in memory while the page is open, and no advertising or analytics script runs on that page.
+
 ## Children's privacy
 
 We do not knowingly collect personal information from children. Children's practice data stays on the family's device, as described above. We do not show personalised advertising to children, and we do not show any advertising on pages where children practise. If you are in Quebec, note that commercial advertising directed at children under 13 is prohibited by the Consumer Protection Act and that the Act on the protection of personal information in the private sector (Law 25) governs how personal information is handled; the site keeps ads strictly on pages written for adults and uses only contextual, non-personalised ads. If you are in the European Economic Area, the United Kingdom or Switzerland, the consent message described above applies to you as a parent or teacher using the site.
