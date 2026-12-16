@@ -307,7 +307,7 @@ describe("PracticeSession", () => {
     expect(answers[0]?.correct).toBe(true);
   });
 
-  it("supports answering by tapping an object in a pick-group scene end to end (which-has-more, 049)", async () => {
+  it("supports answering by tapping a number card in a world-game scene end to end (which-has-more)", async () => {
     const user = userEvent.setup();
     const childId = "practice-pick-group-child";
     const exerciseKey = "preschool-which-has-more";
@@ -318,17 +318,13 @@ describe("PracticeSession", () => {
       feedbackDelayMs: HOLD_MS,
     });
 
-    const field = screen.getByRole("group", { name: /^Which has (MORE|FEWER)\?$/ });
-    const wantsMore = (field.getAttribute("aria-label") ?? "").includes("MORE");
-    const items = Array.from(container.querySelectorAll<HTMLElement>(".pick-item"));
-    const counts = new Map<string, number>();
-    for (const item of items) counts.set(item.textContent!, (counts.get(item.textContent!) ?? 0) + 1);
-    const [[emojiA, countA], [emojiB, countB]] = [...counts.entries()] as [[string, number], [string, number]];
-    const target = (countA > countB) === wantsMore ? emojiA : emojiB;
+    expect(screen.getByRole("group", { name: "Which is more?" })).toBeInTheDocument();
+    const cards = Array.from(container.querySelectorAll<HTMLElement>(".du-card"));
+    const more = cards.reduce((a, b) => (Number(b.getAttribute("aria-label")) > Number(a.getAttribute("aria-label")) ? b : a));
 
     // No plain option buttons: the scene is the answer surface.
     expect(container.querySelector(".choice-options")).toBeNull();
-    await user.click(items.find((item) => item.textContent === target)!);
+    await user.click(more);
 
     expect(screen.getByText("Correct!")).toBeInTheDocument();
     await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
