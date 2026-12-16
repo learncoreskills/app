@@ -55,6 +55,7 @@ export interface ParamsByKey {
   };
   "importConflictDialog.conflictMessage": { alias: string };
   "deleteChildButton.confirmMessage": { alias: string };
+  "signals.counts": { confusing: number; abandoned: number };
   "blogIndex.pageOf": { page: number; pageCount: number };
   "guides.readingTime": { minutes: number };
   "scene.aria.slotNumber": { n: number };
@@ -3954,6 +3955,17 @@ export type PlainStringKey =
   | "deleteChildButton.cancel"
   // parent/ExportChildButton
   | "exportChildButton.label"
+  // opt-in practice signals (093 US9)
+  | "signals.heading"
+  | "signals.intro"
+  | "signals.turnOn"
+  | "signals.turnOff"
+  | "signals.gateIntro"
+  | "signals.export"
+  | "signals.exportHelp"
+  | "signals.failed"
+  | "confusing.button"
+  | "confusing.thanks"
   // parent/ImportChildButton
   | "importChildButton.label"
   | "importChildButton.ariaLabel"
@@ -8113,6 +8125,19 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "deleteChildButton.cancel": "Cancel",
 
     "exportChildButton.label": "Export this child's data",
+    "signals.heading": "Help improve the activities (optional)",
+    "signals.intro":
+      "Off unless you turn it on. When on, a \"This was confusing\" button appears under each question, and this device also notes the questions left unanswered. Everything stays on this device; nothing is sent. Turning it off deletes these notes.",
+    "signals.turnOn": "Turn on for this child",
+    "signals.turnOff": "Turn off and delete the notes",
+    "signals.gateIntro": "A parent or guardian must turn this on. Please answer to continue.",
+    "signals.export": "Export practice summary",
+    "signals.exportHelp":
+      "The file holds counts per skill, answer times and the ids of the noted questions, under a random code. It has no name and no birth year. You decide whether to send it to us.",
+    "signals.failed": "This device could not save the setting.",
+    "signals.counts": ({ confusing, abandoned }) => `On. Marked confusing: ${confusing}. Left unanswered: ${abandoned}.`,
+    "confusing.button": "This was confusing",
+    "confusing.thanks": "Thanks, noted!",
 
     "importChildButton.label": "Import a child's data",
     "importChildButton.ariaLabel": "Import a child export file",
@@ -12287,6 +12312,19 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "deleteChildButton.cancel": "Annuler",
 
     "exportChildButton.label": "Exporter les données de cet enfant",
+    "signals.heading": "Aider à améliorer les activités (facultatif)",
+    "signals.intro":
+      "Désactivé tant que vous ne l'activez pas. Une fois activé, un bouton « Ce n'était pas clair » apparaît sous chaque question, et cet appareil note aussi les questions laissées sans réponse. Tout reste sur cet appareil ; rien n'est envoyé. La désactivation efface ces notes.",
+    "signals.turnOn": "Activer pour cet enfant",
+    "signals.turnOff": "Désactiver et effacer les notes",
+    "signals.gateIntro": "Seul un parent ou un tuteur peut activer cette option. Répondez pour continuer.",
+    "signals.export": "Exporter le résumé des exercices",
+    "signals.exportHelp":
+      "Le fichier contient des totaux par compétence, des temps de réponse et les identifiants des questions notées, sous un code aléatoire. Il ne contient ni nom ni année de naissance. C'est vous qui décidez de nous l'envoyer.",
+    "signals.failed": "Cet appareil n'a pas pu enregistrer le réglage.",
+    "signals.counts": ({ confusing, abandoned }) => `Activé. Questions pas claires : ${confusing}. Sans réponse : ${abandoned}.`,
+    "confusing.button": "Ce n'était pas clair",
+    "confusing.thanks": "Merci, c'est noté !",
 
     "importChildButton.label": "Importer les données d'un enfant",
     "importChildButton.ariaLabel": "Importer un fichier d'export d'enfant",

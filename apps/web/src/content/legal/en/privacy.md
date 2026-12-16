@@ -12,6 +12,10 @@ Children do not create accounts. There is no sign-up, no password and no email a
 
 Because the data lives only in your browser, clearing your browser data removes it. The parent area lets you export a child's progress to a file and import it again, for example to move to another device. That file is created on your device and goes only where you choose to save it.
 
+## Optional practice notes
+
+A parent can turn on "Help improve the activities" in the parent area. It is off by default. While it is on, your browser also notes which questions a child marked as confusing or left without an answer. These notes stay on your device and are deleted when you turn the option off or delete the child. You may export a practice summary file: it contains counts per skill, answer times and the ids of the noted questions under a random code, with no name, birth year or avatar. Nothing is sent automatically. If you choose to send us that file, we use it only to fix and improve the activities, keep it outside the published site, publish only totals and question ids, and delete it on request.
+
 ## What we collect from visitors
 
 We do not run user accounts, and we do not ask visitors for their name, address or phone number. The only way personal information reaches us is if you write to us by email; in that case we use your message and address only to answer you, and we delete the conversation when it is no longer needed.

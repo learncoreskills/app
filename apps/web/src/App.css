@@ -2113,4 +2113,6 @@ body {
 .session-popup-answer { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: #a3232f; }
 .session-popup-text { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; color: var(--color-purple-dark); }
 .session-popup-button { min-width: 10rem; }
+.confusing-row { margin: 0.75rem 0 0; text-align: center; }
+.confusing-button { min-height: 44px; font-size: 0.95rem; }
 @keyframes fade-in { from { opacity: 0; } }

@@ -9,6 +9,7 @@ import { AdvancementReport } from "./AdvancementReport.js";
 import { DeleteChildButton } from "./DeleteChildButton.js";
 import { ExportChildButton } from "./ExportChildButton.js";
 import { ImportChildButton } from "./ImportChildButton.js";
+import { PracticeSignalsCard } from "./PracticeSignalsCard.js";
 
 /**
  * The parent-facing area (/parent) — advancement report and data export/import for the active
@@ -53,6 +54,7 @@ export function ParentArea() {
             <ExportChildButton childId={activeChildId} />
             <DeleteChildButton childId={activeChildId} />
             <ImportChildButton onImported={refresh} />
+            <PracticeSignalsCard key={activeChildId} childId={activeChildId} />
           </section>
         )}
       </main>

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 
+import type { PlainStringKey } from "../../i18n/strings.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 
 function randomInt(min: number, max: number): number {
@@ -14,7 +15,15 @@ function newPair(): readonly [number, number] {
 }
 
 /** Adult-level gate (3-digit x 2-digit product). A deterrent, not authentication; nothing is stored. */
-export function AdultCheck({ onPass }: { onPass: () => void }) {
+export function AdultCheck({
+  onPass,
+  headingKey = "backup.heading",
+  introKey = "backup.gate.intro",
+}: {
+  onPass: () => void;
+  headingKey?: PlainStringKey;
+  introKey?: PlainStringKey;
+}) {
   const { t } = useTranslation();
   const [[a, b], setPair] = useState(newPair);
   const [answer, setAnswer] = useState("");
@@ -33,8 +42,8 @@ export function AdultCheck({ onPass }: { onPass: () => void }) {
 
   return (
     <form className="card" onSubmit={submit} aria-label={t("backup.gate.ariaLabel")}>
-      <h1>{t("backup.heading")}</h1>
-      <p>{t("backup.gate.intro")}</p>
+      <h1>{t(headingKey)}</h1>
+      <p>{t(introKey)}</p>
       <label>
         {`${a} × ${b} = `}
         <input

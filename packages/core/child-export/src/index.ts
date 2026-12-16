@@ -12,3 +12,5 @@ export type { Migration, MigrationContext } from "./migrations.js";
 export { serializeChildExport } from "./serialize.js";
 export { parseChildExport } from "./parse.js";
 export type { ParseResult, ParsedChildExport } from "./parse.js";
+export { buildPracticeSummary, PRACTICE_SUMMARY_KIND, PRACTICE_SUMMARY_VERSION } from "./signals.js";
+export type { PracticeSummary, PracticeSummaryInput, PracticeSummarySkill, SignalItem } from "./signals.js";

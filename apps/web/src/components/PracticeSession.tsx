@@ -1,7 +1,10 @@
 import { useState } from "react";
 
+import type { SignalItem } from "@learncoreskills/child-export";
+
 import { ActivityStage, sceneFeedbackHoldMs } from "../activity-engine/index.js";
 import type { NormalizedQuestion } from "../domain/session/exerciseRegistry.js";
+import { useItemSignals } from "../hooks/useItemSignals.js";
 import { usePracticeSession, type SessionSummary } from "../hooks/usePracticeSession.js";
 import { resolveContent } from "../i18n/contentStrings.js";
 import type { ParamKey, ParamsByKey } from "../i18n/strings.js";
@@ -22,6 +25,19 @@ export interface PracticeSessionProps {
 }
 
 const DEFAULT_FEEDBACK_DELAY_MS = 1200;
+
+/** What the opt-in signals keep about a question: enough to regenerate it, nothing about the child. */
+function toSignalItem(question: NormalizedQuestion, selections: PracticeSessionSelection[]): SignalItem {
+  const exercise = resolveExerciseForQuestion(question.raw, selections);
+  const seed = /-(\d+)$/.exec(question.id)?.[1];
+  return {
+    itemId: question.id,
+    seed: seed === undefined ? null : Number(seed),
+    level: String(question.grade),
+    activityId: exercise.pluginId,
+    competencyId: (question.raw as { competencyId?: string }).competencyId ?? exercise.competency.id,
+  };
+}
 
 export function PracticeSession({
   childId,
@@ -58,6 +74,7 @@ export function PracticeSession({
   });
 
   useReportOutcome(feedback === null ? null : feedback.correct ? "correct" : "wrong");
+  const signals = useItemSignals(childId, question && toSignalItem(question, selections), feedback !== null);
 
   if (!question) return null;
 
@@ -177,6 +194,14 @@ export function PracticeSession({
             picked: Number(optionLabel(pickedId)),
             target: Number(optionLabel(question.correctAnswer)),
           } as ParamsByKey[ParamKey])}
+        </p>
+      )}
+      {signals.enabled && (
+        <p className="confusing-row">
+          <button type="button" className="btn btn-ghost confusing-button" disabled={signals.marked} onClick={signals.mark}>
+            <span aria-hidden="true">🤔 </span>
+            {t(signals.marked ? "confusing.thanks" : "confusing.button")}
+          </button>
         </p>
       )}
       {(awaitingPresence || feedback?.reason === "timeout") && (

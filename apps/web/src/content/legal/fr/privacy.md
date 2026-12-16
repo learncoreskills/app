@@ -12,6 +12,10 @@ Les enfants ne créent pas de compte. Il n'y a ni inscription, ni mot de passe, 
 
 Comme ces données ne vivent que dans votre navigateur, effacer les données du navigateur les supprime. L'espace parent permet d'exporter la progression d'un enfant dans un fichier, puis de l'importer à nouveau, par exemple pour changer d'appareil. Ce fichier est créé sur votre appareil et va uniquement où vous choisissez de l'enregistrer.
 
+## Notes d'exercices facultatives
+
+Un parent peut activer « Aider à améliorer les activités » dans l'espace parent. L'option est désactivée par défaut. Tant qu'elle est activée, votre navigateur note aussi les questions qu'un enfant a signalées comme peu claires ou laissées sans réponse. Ces notes restent sur votre appareil et sont effacées quand vous désactivez l'option ou supprimez l'enfant. Vous pouvez exporter un fichier de résumé : il contient des totaux par compétence, des temps de réponse et les identifiants des questions notées, sous un code aléatoire, sans nom, année de naissance ni avatar. Rien n'est envoyé automatiquement. Si vous choisissez de nous transmettre ce fichier, nous l'utilisons uniquement pour corriger et améliorer les activités, nous le conservons hors du site publié, nous ne publions que des totaux et des identifiants de questions, et nous le supprimons sur demande.
+
 ## Ce que nous recueillons auprès des visiteurs
 
 Nous n'offrons pas de comptes d'utilisateur et nous ne demandons ni nom, ni adresse postale, ni numéro de téléphone. Les seuls renseignements personnels qui nous parviennent sont ceux d'un courriel que vous nous écrivez; nous les utilisons uniquement pour vous répondre et nous supprimons l'échange lorsqu'il n'est plus nécessaire.
