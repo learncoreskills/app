@@ -1,6 +1,6 @@
 import { getRecentAnswers } from "@learncoreskills/progress-store";
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, configure, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes, useNavigate } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -8,6 +8,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getExerciseByKey } from "../domain/session/exerciseRegistry.js";
 import { addSignal } from "../storage/progressCache.js";
 import { PracticeSession, type PracticeSessionProps } from "./PracticeSession.js";
+
+// Feedback is asserted while it is on screen, then awaited away: on a slow machine a 50 ms hold ends before the
+// assertion runs. Hold it long enough, and give waitFor room beyond the hold.
+const HOLD_MS = 600;
+configure({ asyncUtilTimeout: 4000 });
 
 // submitAnswer persists via progress-store's recordAnswer fire-and-forget (FR-015) — tests await
 // one microtask turn (after any `waitFor`) so the write lands before asserting against it.
@@ -99,7 +104,7 @@ describe("PracticeSession", () => {
       childId,
       selections: [{ exerciseKey: "addition", grade: 1 }],
       onComplete: vi.fn(),
-      feedbackDelayMs: 50,
+      feedbackDelayMs: HOLD_MS,
     });
 
     expect(screen.getByText(/Passed/)).toBeInTheDocument();
@@ -122,7 +127,7 @@ describe("PracticeSession", () => {
       childId,
       selections: [{ exerciseKey: "addition", grade: 1 }],
       onComplete: vi.fn(),
-      feedbackDelayMs: 300,
+      feedbackDelayMs: HOLD_MS,
     });
 
     const answerInput = screen.getByLabelText("answer");
@@ -148,7 +153,7 @@ describe("PracticeSession", () => {
       childId,
       selections: [{ exerciseKey: "addition", grade: 1 }],
       onComplete: vi.fn(),
-      feedbackDelayMs: 50,
+      feedbackDelayMs: HOLD_MS,
     });
 
     const answerInput = screen.getByLabelText("answer");
@@ -209,7 +214,7 @@ describe("PracticeSession", () => {
       childId,
       selections: [{ exerciseKey, grade: 1 }],
       onComplete: vi.fn(),
-      feedbackDelayMs: 50,
+      feedbackDelayMs: HOLD_MS,
     });
 
       const equationText = screen.getByText(equationPattern).textContent ?? "";
@@ -280,7 +285,7 @@ describe("PracticeSession", () => {
       childId,
       selections: [{ exerciseKey, grade: 1 }],
       onComplete: vi.fn(),
-      feedbackDelayMs: 50,
+      feedbackDelayMs: HOLD_MS,
     });
 
     // Drawn as a counters scene (049-activity-engine); its accessible name is the equation text.
@@ -310,7 +315,7 @@ describe("PracticeSession", () => {
       childId,
       selections: [{ exerciseKey, grade: "P" }],
       onComplete: vi.fn(),
-      feedbackDelayMs: 50,
+      feedbackDelayMs: HOLD_MS,
     });
 
     const field = screen.getByRole("group", { name: /^Which has (MORE|FEWER)\?$/ });
@@ -340,7 +345,7 @@ describe("PracticeSession", () => {
       childId,
       selections: [{ exerciseKey, grade: "P" }],
       onComplete: vi.fn(),
-      feedbackDelayMs: 50,
+      feedbackDelayMs: HOLD_MS,
     });
 
     const n = Number(/Count to (\d+)\./.exec(screen.getByRole("group").getAttribute("aria-label")!)![1]);
@@ -362,7 +367,7 @@ describe("PracticeSession", () => {
       childId,
       selections: [{ exerciseKey, grade: 1 }],
       onComplete: vi.fn(),
-      feedbackDelayMs: 50,
+      feedbackDelayMs: HOLD_MS,
     });
 
     const optionButtons = screen
@@ -404,7 +409,7 @@ describe("PracticeSession", () => {
       childId,
       selections: [{ exerciseKey, grade: 1 }],
       onComplete: vi.fn(),
-      feedbackDelayMs: 50,
+      feedbackDelayMs: HOLD_MS,
     });
 
     const answerInput = screen.queryByLabelText("answer");
@@ -442,7 +447,7 @@ describe("PracticeSession", () => {
       childId,
       selections: [{ exerciseKey, grade: 1 }],
       onComplete: vi.fn(),
-      feedbackDelayMs: 50,
+      feedbackDelayMs: HOLD_MS,
     });
 
     const optionButtons = screen
@@ -477,7 +482,7 @@ describe("PracticeSession", () => {
       childId,
       selections: [{ exerciseKey, grade: 1 }],
       onComplete: vi.fn(),
-      feedbackDelayMs: 50,
+      feedbackDelayMs: HOLD_MS,
     });
 
     const optionButtons = screen
@@ -512,7 +517,7 @@ describe("PracticeSession", () => {
       childId,
       selections: [{ exerciseKey, grade: 1 }],
       onComplete: vi.fn(),
-      feedbackDelayMs: 50,
+      feedbackDelayMs: HOLD_MS,
     });
 
     const answerInput = screen.getByLabelText("answer");
@@ -640,7 +645,7 @@ describe("PracticeSession", () => {
           childId: "alex",
           selections: [{ exerciseKey: "addition", grade: 3 }],
           onComplete: vi.fn(),
-          feedbackDelayMs: 50,
+          feedbackDelayMs: HOLD_MS,
         },
         "fr",
       );
@@ -669,7 +674,7 @@ describe("PracticeSession", () => {
           childId: "alex",
           selections: [{ exerciseKey: "addition", grade: 1 }],
           onComplete: vi.fn(),
-          feedbackDelayMs: 50,
+          feedbackDelayMs: HOLD_MS,
         },
         "fr",
       );
