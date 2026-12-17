@@ -54,6 +54,17 @@ export interface NormalizedSession {
   questions: NormalizedQuestion[];
 }
 
+/** A standalone game (spec 094): a self-contained HTML page run in a sandboxed frame instead of a question session. */
+export interface GameInfo {
+  /** Root-relative URL of the static game page. */
+  src: string;
+  /** Difficulty step the game starts at. */
+  tier: number;
+  questionCount: number;
+  estimatedMinutes?: number;
+  labels: { en: string; fr: string };
+}
+
 export interface ExerciseDefinition {
   /** Stable key used in the UI (operation picker, session routing) — not a competency/plugin id. */
   key: string;
@@ -80,6 +91,8 @@ export interface ExerciseDefinition {
    * the weight-averaged score of its activities. Only positive finite values count; default 1.
    */
   weight?: number;
+  /** Present for a standalone game: the app runs it with GameSession and ignores createSession. */
+  game?: GameInfo;
   createSession: (grade: Grade, seed: number) => NormalizedSession;
   createMasterySignal: (
     raw: unknown,

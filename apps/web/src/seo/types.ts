@@ -46,6 +46,8 @@ export interface SyllabusItemRouteDescriptor extends RouteDescriptor {
   grade: SkillsFrameworkTier;
   /** Detailed-syllabus skill id (`"K-NS-4"`), when the page is one skill's; lets the thin-page rule find its enrichment. */
   skillId?: string;
+  /** Present when the activity is a standalone game (094): the static page describes it as one. */
+  game?: { questions: number; minutes?: number };
 }
 
 /** A subject's grade-level landing page (`/:subjectId/:grade`, Syllabus tab) or its Activity tab

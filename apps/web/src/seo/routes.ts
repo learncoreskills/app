@@ -36,8 +36,14 @@ function syllabusItemPair(
   itemLabel: string,
   grade: SkillsFrameworkTier,
   skillId?: string,
+  game?: { questions: number; minutes?: number; labels: Record<"en" | "fr", string> },
 ): SyllabusItemRouteDescriptor[] {
-  return LANGUAGES.map((lang) => ({ path, lang, kind, sourceId: path, subjectId, itemLabel, grade, ...(skillId !== undefined ? { skillId } : {}) }));
+  return LANGUAGES.map((lang) => ({
+    path, lang, kind, sourceId: path, subjectId, grade,
+    itemLabel: game?.labels[lang as "en" | "fr"] ?? itemLabel,
+    ...(skillId !== undefined ? { skillId } : {}),
+    ...(game !== undefined ? { game: { questions: game.questions, ...(game.minutes !== undefined && { minutes: game.minutes }) } } : {}),
+  }));
 }
 
 function homeAndParentRoutes(): RouteDescriptor[] {
@@ -217,6 +223,10 @@ function activityRoutes(): RouteDescriptor[] {
           "mathematics",
           exercise.label,
           tier,
+          undefined,
+          exercise.game !== undefined
+            ? { questions: exercise.game.questionCount, ...(exercise.game.estimatedMinutes !== undefined && { minutes: exercise.game.estimatedMinutes }), labels: exercise.game.labels }
+            : undefined,
         ),
       );
   });

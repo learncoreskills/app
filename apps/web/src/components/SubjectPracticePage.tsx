@@ -36,6 +36,7 @@ import { isMathTopicId, mathTopicIdsForTier, mathTopicDescription, mathTopicLabe
 import { BuildInfo } from "./BuildInfo.js";
 import { WorldStage } from "./atlas/WorldStage.js";
 import { PracticeSession } from "./PracticeSession.js";
+import { GameSession } from "./GameSession.js";
 import { SessionEndScreen } from "./SessionEndScreen.js";
 import type { SessionSummary } from "../hooks/usePracticeSession.js";
 import { endScreenActions, navContext, positionFromPath, type EndScreenAction } from "../domain/curriculum/navContext.js";
@@ -462,9 +463,21 @@ export function SubjectPracticePage() {
 
   // 080: an activity of a Mathematics topic is played inside its world's stage (sky, scenery, reacting mascot).
   function renderSession(session: SessionScreen, childId: string) {
+    // 094: a standalone game plays on its own screen; every other activity goes through the question session.
+    const only = session.selections.length === 1 ? exercises.find((e) => e.key === session.selections[0]!.exerciseKey) : undefined;
+    const gameExercise = only?.game !== undefined ? only : undefined;
     const body = (
       <>
-        {session.result === undefined && (
+        {session.result === undefined && gameExercise !== undefined && (
+          <GameSession
+            key={`${childId}-${session.run ?? 0}-${gameExercise.key}`}
+            childId={childId}
+            exercise={gameExercise}
+            grade={session.selections[0]!.grade}
+            onComplete={(result) => setScreen({ ...session, result })}
+          />
+        )}
+        {session.result === undefined && gameExercise === undefined && (
           <PracticeSession
             key={`${childId}-${session.run ?? 0}-${session.selections.map((s) => `${s.exerciseKey}-${s.grade}`).join(",")}`}
             childId={childId}

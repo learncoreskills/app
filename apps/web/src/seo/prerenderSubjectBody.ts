@@ -27,9 +27,11 @@ const EN = {
   noActivities: "No activities are built for this skill yet.",
   activityIntro: "A short practice activity from the learnCoreSkills syllabus. Open it in the app to start.",
   back: "Back to",
+  gameIntro: (questions: number, minutes: number | undefined) =>
+    `An interactive game: ${questions} different questions${minutes !== undefined ? `, about ${minutes} minutes` : ""}. It runs in your browser and needs JavaScript. Open it in the app to play.`,
 };
 
-const FR: Record<keyof typeof EN, string> = {
+const FR: typeof EN = {
   home: "Accueil",
   grades: "Niveaux",
   skills: "Compétences",
@@ -41,6 +43,8 @@ const FR: Record<keyof typeof EN, string> = {
   noActivities: "Aucune activité n'est encore prévue pour cette compétence.",
   activityIntro: "Une courte activité de pratique tirée du programme de learnCoreSkills. Ouvrez-la dans l'application pour commencer.",
   back: "Retour à",
+  gameIntro: (questions: number, minutes: number | undefined) =>
+    `Un jeu interactif : ${questions} questions différentes${minutes !== undefined ? `, environ ${minutes} minutes` : ""}. Il se joue dans votre navigateur et nécessite JavaScript. Ouvrez-le dans l'application pour jouer.`,
 };
 
 const TEXT = { en: EN, fr: FR };
@@ -256,7 +260,7 @@ function activityHtml(route: SyllabusItemRouteDescriptor, ctx: SubjectPageContex
   return wrap(
     `${crumbs(lang, `/${route.lang}`, trail)}` +
       `<h1>${escapeHtml(route.itemLabel)}</h1>` +
-      `<p>${escapeHtml(TEXT[lang].activityIntro)}</p>` +
+      `<p>${escapeHtml(route.game !== undefined ? TEXT[lang].gameIntro(route.game.questions, route.game.minutes) : TEXT[lang].activityIntro)}</p>` +
       back,
   );
 }

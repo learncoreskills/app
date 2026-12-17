@@ -25,6 +25,9 @@ export interface ParamsByKey {
   "scene.numeral-trace.progress": { n: number; total: number };
   "scene.count-path.keyAria": { n: number };
   "practiceSession.progressLabel": { current: number; total: number };
+  "gameSession.frameTitle": { label: string };
+  "gameSession.summary": { percent: number; time: string };
+  "gameSession.playTime": { minutes: number };
   "practiceSession.gradeIndicator": { grade: string };
   "practiceSession.secondsRemainingAriaLabel": { seconds: number };
   "practiceSession.timeoutFeedback": { correctAnswer: string };
@@ -3813,6 +3816,11 @@ export type PlainStringKey =
   | "practiceSession.correctFeedback"
   | "practiceSession.stillHerePrompt"
   | "practiceSession.stillHereButton"
+  | "gameSession.loading"
+  | "gameSession.failed"
+  | "gameSession.retry"
+  | "gameSession.continue"
+  | "gameSession.needsScripts"
   // BirthYearInput (044-birth-year-grade)
   | "birthYearInput.unsetPrompt"
   | "birthYearInput.currentGradeLabel"
@@ -7893,6 +7901,14 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "practiceSession.stillHerePrompt": "Are you still here?",
     "practiceSession.stillHereButton": "I'm here!",
     "practiceSession.progressLabel": ({ current, total }) => `Question ${current} of ${total}`,
+    "gameSession.loading": "Getting the game ready…",
+    "gameSession.failed": "The game could not start. Check your connection and try again.",
+    "gameSession.retry": "Try again",
+    "gameSession.continue": "Continue",
+    "gameSession.frameTitle": ({ label }) => `Game: ${label}`,
+    "gameSession.summary": ({ percent, time }) => `Score ${percent}% · Time ${time}`,
+    "gameSession.playTime": ({ minutes }) => `A game of about ${minutes} minutes`,
+    "gameSession.needsScripts": "This is an interactive game and needs JavaScript to play.",
     "practiceSession.gradeIndicator": ({ grade }) => (grade === "P" ? "P" : `Grade ${grade}`),
     "practiceSession.secondsRemainingAriaLabel": ({ seconds }) => `${seconds} seconds remaining`,
     "practiceSession.timeoutFeedback": ({ correctAnswer }) =>
@@ -12074,6 +12090,14 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "practiceSession.stillHerePrompt": "Es-tu toujours là ?",
     "practiceSession.stillHereButton": "Je suis là !",
     "practiceSession.progressLabel": ({ current, total }) => `Question ${current} sur ${total}`,
+    "gameSession.loading": "Le jeu se prépare…",
+    "gameSession.failed": "Le jeu n'a pas pu démarrer. Vérifie ta connexion et réessaie.",
+    "gameSession.retry": "Réessayer",
+    "gameSession.continue": "Continuer",
+    "gameSession.frameTitle": ({ label }) => `Jeu : ${label}`,
+    "gameSession.summary": ({ percent, time }) => `Score ${percent} % · Temps ${time}`,
+    "gameSession.playTime": ({ minutes }) => `Un jeu d'environ ${minutes} minutes`,
+    "gameSession.needsScripts": "Ce jeu est interactif et nécessite JavaScript pour jouer.",
     "practiceSession.gradeIndicator": ({ grade }) =>
       grade === "P" ? "Maternelle" : `Niveau ${grade}`,
     "practiceSession.secondsRemainingAriaLabel": ({ seconds }) => `${seconds} secondes restantes`,

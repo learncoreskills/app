@@ -10,3 +10,11 @@ export type {
   ActivityModule,
   SessionOptions,
 } from "./activity.js";
+export {
+  GAME_CSP,
+  GAME_PROTOCOL_VERSION,
+  itemToMasterySignal,
+  parseGameMessage,
+  withGameCsp,
+} from "./game.js";
+export type { AppToGame, GameItem, GameMasterySignal, GameToApp } from "./game.js";

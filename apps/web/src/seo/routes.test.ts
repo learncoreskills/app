@@ -323,6 +323,22 @@ describe("allRoutes", () => {
       expect(routes.map((r) => (r as { grade?: string }).grade).sort()).toEqual(owners.map((skill) => skill.level).sort());
     });
 
+    // 094: a standalone game is an ordinary activity page, titled per language, flagged as a game for the static body.
+    it("gives a standalone game its own static pages, titled in each language and flagged as a game", () => {
+      const [key] = [...builtKeys.entries()][0]!;
+      prerenderMathExercises.push({
+        key, label: "Station Master", competencies: [],
+        game: { src: "/g.html", tier: 3, questionCount: 20, estimatedMinutes: 8, labels: { en: "Station Master", fr: "Chef de gare" } },
+      } as unknown as (typeof prerenderMathExercises)[number]);
+
+      const routes = allRoutes().filter((r) => r.kind === "activity") as unknown as { lang: string; itemLabel: string; game?: unknown }[];
+
+      expect(routes.filter((r) => r.lang === "fr").every((r) => r.itemLabel === "Chef de gare")).toBe(true);
+      expect(routes.filter((r) => r.lang === "en").every((r) => r.itemLabel === "Station Master")).toBe(true);
+      expect(routes.every((r) => JSON.stringify(r.game) === JSON.stringify({ questions: 20, minutes: 8 }))).toBe(true);
+      expect(routes.length).toBeGreaterThan(0);
+    });
+
     it("gives an exercise no syllabus skill lists no activity page", () => {
       prerenderMathExercises.push(exercise("not-in-the-syllabus"));
       expect(allRoutes().filter((r) => r.kind === "activity")).toEqual([]);

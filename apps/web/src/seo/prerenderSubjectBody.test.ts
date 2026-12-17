@@ -42,6 +42,25 @@ function routeFor(path: string): RouteDescriptor {
   return route;
 }
 
+describe("subjectPageBodyHtml for a standalone game (094)", () => {
+  const gameRoute = (lang: "en" | "fr", game: { questions: number; minutes?: number }) =>
+    ({ path: ACTIVITY_PATH, lang, kind: "activity", sourceId: ACTIVITY_PATH, subjectId: SUBJECT, grade: GRADE, itemLabel: "Station Master", game }) as unknown as RouteDescriptor;
+
+  it("describes the activity as an interactive game, with its length, in English", () => {
+    const html = subjectPageBodyHtml(gameRoute("en", { questions: 20, minutes: 8 }), ctx) ?? "";
+    expect(html).toContain("<h1>Station Master</h1>");
+    expect(html).toContain("An interactive game: 20 different questions, about 8 minutes.");
+    expect(html).toContain("needs JavaScript");
+    expect(html).not.toContain("A short practice activity");
+  });
+
+  it("describes it in French, and leaves out the length when unknown", () => {
+    const html = subjectPageBodyHtml(gameRoute("fr", { questions: 20 }), ctx) ?? "";
+    expect(html).toContain("Un jeu interactif : 20 questions différentes.");
+    expect(html).not.toContain("environ");
+  });
+});
+
 describe("subjectPageBodyHtml", () => {
   it("returns undefined for a route that is not a subject page", () => {
     const home = { path: "/", lang: "en", kind: "home", sourceId: null } as unknown as RouteDescriptor;

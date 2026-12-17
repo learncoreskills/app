@@ -68,7 +68,7 @@ function advanceState(state: PracticeSessionState): PracticeSessionAdvance {
  * primary competency, since `MasterySignal` itself only carries `competencyId` (data-model.md
  * "Design note: subjectId is denormalized onto stored records").
  */
-function persistSignal(
+export function persistSignal(
   childId: string,
   subjectId: string,
   activityKey: string,
