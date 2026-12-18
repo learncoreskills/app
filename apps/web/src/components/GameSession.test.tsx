@@ -25,6 +25,11 @@ function fromGame(data: unknown) {
   act(() => { window.dispatchEvent(new MessageEvent("message", { data, source: frame.contentWindow })); });
 }
 
+/** Waits for the game frame, then lets React attach the frame's `message` listener (a passive effect that can lag the DOM). */
+async function frameListening() {
+  await waitFor(() => expect(document.querySelector("iframe")).not.toBeNull());
+  await act(async () => {});
+}
 beforeEach(() => vi.clearAllMocks());
 
 describe("GameSession", () => {
@@ -40,7 +45,7 @@ describe("GameSession", () => {
 
   it("stores each item as a mastery signal for the child under the game's key", async () => {
     render(<GameSession childId="c1" exercise={exercise} grade={2} onComplete={vi.fn()} loadHtml={() => Promise.resolve("<html></html>")} />);
-    await waitFor(() => expect(document.querySelector("iframe")).not.toBeNull());
+    await frameListening();
     fromGame(item());
     fromGame(item({ questionId: "q2", correct: false, attempts: 3, hintsUsed: 2 }));
     expect(persistSignal).toHaveBeenCalledTimes(2);
@@ -50,7 +55,7 @@ describe("GameSession", () => {
 
   it("ignores items for a competency the exercise does not declare", async () => {
     render(<GameSession childId="c1" exercise={exercise} grade={2} onComplete={vi.fn()} loadHtml={() => Promise.resolve("<html></html>")} />);
-    await waitFor(() => expect(document.querySelector("iframe")).not.toBeNull());
+    await frameListening();
     fromGame(item({ competencyId: "math.other" }));
     expect(persistSignal).not.toHaveBeenCalled();
   });
@@ -58,7 +63,7 @@ describe("GameSession", () => {
   it("shows score and time when the game finishes, and Continue hands the summary on", async () => {
     const onComplete = vi.fn();
     render(<GameSession childId="c1" exercise={exercise} grade={2} onComplete={onComplete} loadHtml={() => Promise.resolve("<html></html>")} />);
-    await waitFor(() => expect(document.querySelector("iframe")).not.toBeNull());
+    await frameListening();
     fromGame({ v: 1, type: "result", score: 0.5, items: 4, correct: 2, total: 20, durationMs: 30000, final: false });
     expect(screen.queryByText("Continue")).toBeNull();
     fromGame({ v: 1, type: "result", score: 0.85, items: 20, correct: 15, total: 20, durationMs: 552000, final: true });
@@ -72,13 +77,13 @@ describe("GameSession", () => {
     render(<GameSession childId="c1" exercise={exercise} grade={2} onComplete={vi.fn()} loadHtml={loadHtml} />);
     await screen.findByRole("alert");
     fireEvent.click(screen.getByText("Try again"));
-    await waitFor(() => expect(document.querySelector("iframe")).not.toBeNull());
+    await frameListening();
     expect(loadHtml).toHaveBeenCalledTimes(2);
   });
 
   it("falls back to the retry screen when the game reports a fatal error", async () => {
     render(<GameSession childId="c1" exercise={exercise} grade={2} onComplete={vi.fn()} loadHtml={() => Promise.resolve("<html></html>")} />);
-    await waitFor(() => expect(document.querySelector("iframe")).not.toBeNull());
+    await frameListening();
     fromGame({ v: 1, type: "error", message: "boom" });
     expect(screen.getByRole("alert")).toBeTruthy();
   });
