@@ -5,10 +5,13 @@ import { MemoryRouter, Route, Routes, useLocation, useNavigate, useParams } from
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { DEFAULT_CAPTAIN } from "../../domain/sea/captain.js";
+import { firstSea } from "../../domain/sea/seaWorlds.js";
 import type { ReviewRecord } from "../../storage/quest.js";
 import { ProfilesProvider } from "../../hooks/useProfiles.js";
 import { getQuest, updateQuest, type Quest } from "../../storage/quest.js";
 import { birthYearForGrade } from "../../testBirthYear.js";
+import { allCompetencies } from "../../domain/curriculum/curriculum.js";
+import { deriveAtlas } from "../../report/atlasModel.js";
 import { SeaPage } from "./SeaPage.js";
 
 // A round is played by a button here: the session itself has its own tests.
@@ -38,7 +41,7 @@ function Probe() {
 }
 function Sea() {
   const { a, b, c } = useParams();
-  return <SeaPage world={a} grade={b} activity={c} />;
+  return <SeaPage sea={firstSea()} world={a} grade={b} activity={c} />;
 }
 let child = "";
 function open(path: string, quest: Partial<Quest> | null = {}) {
@@ -186,6 +189,26 @@ describe("a round (095 BUG-1, FRAME-5)", () => {
     expect(path()).not.toBe(first);
     expect(path()).toContain("/number-sense/g2/");
     expect(screen.getByRole("button", { name: "play 10" })).toBeInTheDocument();
+  });
+
+  it("makes the whole crew grow when the round finishes a grade (095 QUEST-5)", async () => {
+    const user = userEvent.setup();
+    const stars: Quest["stars"] = {};
+    for (const world of deriveAtlas([], allCompetencies, "en").worlds) {
+      const stops = world.continents.find((c) => c.tier === "G2")?.countries ?? [];
+      for (const stop of stops.slice(0, world.id === "ns" ? 2 : 3)) stars[`G2/${stop.key}`] = 2;
+    }
+    open("/en/mathematics/number-sense", { stars, friends: ["tizon", "zwip"], crew: ["tizon", "zwip"] });
+    expect(getQuest(child).look).toBe(1);
+    await user.click(main());
+    await user.click(screen.getByRole("button", { name: "play 10" }));
+    expect(screen.getByText("You finished a grade: your crew has grown!")).toBeInTheDocument();
+    // The second starter, who joins for the same reason, is among them.
+    expect(document.querySelectorAll(".sea-grown svg")).toHaveLength(3);
+    expect(getQuest(child).look).toBe(2);
+    await user.click(screen.getByRole("button", { name: /Play again/ }));
+    await user.click(screen.getByRole("button", { name: "play 10" }));
+    expect(document.querySelector(".sea-grown")).toBeNull();
   });
 
   it("has the timer on the speed island only, until a parent asks for it", async () => {

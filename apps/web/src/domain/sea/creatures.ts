@@ -1,61 +1,50 @@
 /**
  * The child's crew (spec 096). It belongs to the child, not to a subject: each sea declares the creatures that live
- * in it, and this file gathers them all. A new subject brings its creatures with it; nothing changes here but the type.
+ * in it, and this file gathers them all.
  */
-import type { MathCreatureId } from "./seaWorlds.js";
-import { SEAS, type Sea } from "./seas.js";
+import { CREATURE_NAMES } from "../../i18n/seaNames.js";
+import { openSeas, seaOf, seaWorld, type CreatureId, type OpenSea, type PowerId } from "./seaWorlds.js";
 
-type StarterId = "tizon" | "plouf" | "mossu";
-export type CreatureId = StarterId | MathCreatureId;
-export type PowerId = "burn" | "rinse" | "sprout" | "boost";
+export type { CreatureId, PowerId } from "./seaWorlds.js";
 
-/** A creature as its sea declares it. */
-export interface NativeCreature<Id extends string = string> {
-  id: Id;
+export interface SeaCreature {
+  id: CreatureId;
   power: PowerId;
-  /** The island where it lives. */
-  home: string;
-}
-
-export interface SeaCreature<Id extends string = CreatureId> {
-  id: Id;
-  power: PowerId;
-  /** Where it lives, or null for a first friend, who comes from no sea. */
-  lives: { sea: string; island: string } | null;
+  /** The island where it lives, or null for a first friend, who comes from no sea. */
+  home: string | null;
 }
 
 /** The first friends: the child picks one before any sea is open. */
-const FIRST_FRIENDS: readonly SeaCreature<StarterId>[] = [
-  { id: "tizon", power: "burn", lives: null },
-  { id: "plouf", power: "rinse", lives: null },
-  { id: "mossu", power: "sprout", lives: null },
+const FIRST_FRIENDS: readonly SeaCreature[] = [
+  { id: "tizon", power: "burn", home: null },
+  { id: "plouf", power: "rinse", home: null },
+  { id: "mossu", power: "sprout", home: null },
 ];
 export const STARTERS: readonly CreatureId[] = FIRST_FRIENDS.map((c) => c.id);
 export const MAX_CREW = 5;
 
 /** One shelf of the collection: the first friends (`sea` null), then every sea that has creatures. */
-export interface CreatureShelf<Id extends string = CreatureId> {
-  sea: Sea<Id> | null;
-  creatures: readonly SeaCreature<Id>[];
+export interface CreatureShelf {
+  sea: OpenSea | null;
+  creatures: readonly SeaCreature[];
 }
 
-export function shelvesOf<Id extends string>(seas: readonly Sea<Id>[]): CreatureShelf<Id | StarterId>[] {
-  return [
-    { sea: null, creatures: FIRST_FRIENDS },
-    ...seas
-      .filter((sea) => sea.creatures.length > 0)
-      .map((sea) => ({ sea, creatures: sea.creatures.map(({ id, power, home }) => ({ id, power, lives: { sea: sea.id, island: home } })) })),
-  ];
-}
+export const shelves = (): CreatureShelf[] => [
+  { sea: null, creatures: FIRST_FRIENDS },
+  ...openSeas().flatMap((sea) => (sea.creatures.length === 0 ? [] : [{ sea, creatures: sea.creatures }])),
+];
 
-export const SHELVES: readonly CreatureShelf[] = shelvesOf(SEAS);
-export const CREATURES: readonly SeaCreature[] = SHELVES.flatMap((shelf) => shelf.creatures);
+export const creatures = (): SeaCreature[] => shelves().flatMap((shelf) => shelf.creatures);
+
+/** Whether the app can show it, even while the list of its sea is still on its way. */
+export const isCreatureId = (id: string): id is CreatureId => Object.hasOwn(CREATURE_NAMES, id);
 
 export function creature(id: CreatureId): SeaCreature {
-  return CREATURES.find((c) => c.id === id)!;
+  return creatures().find((c) => c.id === id) ?? { id, power: "sprout", home: null };
 }
 
-/** The name and address of the place where a creature lives, asked from its own sea. */
-export function homeOf({ lives }: SeaCreature): { name: Record<"en" | "fr", string>; path: string } | null {
-  return lives === null ? null : (SEAS.find((sea) => sea.id === lives.sea)?.island(lives.island) ?? null);
+/** The name and address of the island where a creature lives. */
+export function homeOf({ home }: SeaCreature): { name: Record<"en" | "fr", string>; path: string } | null {
+  const world = home === null ? undefined : seaWorld(home);
+  return world === undefined ? null : { name: world.name, path: `${seaOf(world.id)!.path}/${world.slug}` };
 }

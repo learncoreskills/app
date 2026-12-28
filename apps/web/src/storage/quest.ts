@@ -1,9 +1,11 @@
 /**
  * One child's quest (spec 095): captain, best stars per stop, crew and reviews. Kept in localStorage on this
- * device only. Stops are keyed `"<tier>/<activity key>"`, so activity ids and grades are never renamed here.
+ * device only. Stops are keyed `"<tier>/<activity key>"`, so activity ids and grades are never renamed here. The key
+ * of a subject that came after mathematics starts with that subject (`"G1/science:float-or-sink"`, 096).
  */
 import { sanitizeCaptain, type Captain } from "../domain/sea/captain.js";
-import { CREATURES, MAX_CREW, type CreatureId } from "../domain/sea/creatures.js";
+import { MAX_CREW, isCreatureId, type CreatureId } from "../domain/sea/creatures.js";
+import { isLook, type Look } from "../domain/sea/growth.js";
 import { starsForRound, stopKey, type Stars } from "../domain/sea/stars.js";
 import type { SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
 
@@ -32,8 +34,10 @@ export interface Quest {
   friends: CreatureId[];
   /** Friends on board, five at most; the others rest. */
   crew: CreatureId[];
-  /** Friends this version of the site does not know (a newer site, a subject taken out): kept, so they come back. */
+  /** Friends this version of the site does not know (a newer site): kept, so they come back. */
   away: string[];
+  /** How far the creatures have grown, 1 to 6; never goes down. */
+  look: Look;
   /** Newest first. */
   reviews: ReviewRecord[];
   /** Topic id of the island where the boat is. */
@@ -47,13 +51,11 @@ export function questKey(childId: string): string {
 }
 
 export function emptyQuest(): Quest {
-  return { version: QUEST_VERSION, captain: null, stars: {}, backfilled: false, friends: [], crew: [], away: [], reviews: [], boat: null, timer: false };
+  return { version: QUEST_VERSION, captain: null, stars: {}, backfilled: false, friends: [], crew: [], away: [], look: 1, reviews: [], boat: null, timer: false };
 }
 
-const CREATURE_IDS = new Set<string>(CREATURES.map((c) => c.id));
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const MAX_AWAY = 200;
-const isKnown = (id: string): id is CreatureId => CREATURE_IDS.has(id);
 /** Creature ids, known or not, once each. */
 const creatureIds = (raw: unknown): string[] =>
   Array.isArray(raw) ? [...new Set(raw.filter((c): c is string => typeof c === "string" && /^[a-z][a-z0-9-]{0,39}$/.test(c)))] : [];
@@ -76,15 +78,16 @@ export function sanitizeQuest(raw: unknown): Quest {
     for (const [key, value] of Object.entries(raw.stars)) if (value === 1 || value === 2 || value === 3) stars[key] = value;
   }
   const everyone = [...new Set([...creatureIds(raw.friends), ...creatureIds(raw.away)])];
-  const friends = everyone.filter(isKnown);
+  const friends = everyone.filter(isCreatureId);
   return {
     version: QUEST_VERSION,
     captain: sanitizeCaptain(raw.captain),
     stars,
     backfilled: raw.backfilled === true,
     friends,
-    crew: creatureIds(raw.crew).filter(isKnown).filter((c) => friends.includes(c)).slice(0, MAX_CREW),
-    away: everyone.filter((c) => !isKnown(c)).slice(0, MAX_AWAY),
+    crew: creatureIds(raw.crew).filter(isCreatureId).filter((c) => friends.includes(c)).slice(0, MAX_CREW),
+    away: everyone.filter((c) => !isCreatureId(c)).slice(0, MAX_AWAY),
+    look: isLook(raw.look) ? raw.look : 1,
     reviews: (Array.isArray(raw.reviews) ? raw.reviews : []).flatMap(sanitizeReview).slice(0, MAX_REVIEWS),
     boat: typeof raw.boat === "string" ? raw.boat : null,
     timer: raw.timer === true,
@@ -206,5 +209,6 @@ export function restoreQuest(childId: string, raw: unknown): void {
     friends: [...new Set([...incoming.friends, ...q.friends])],
     crew: incoming.crew.length > 0 ? incoming.crew : q.crew,
     away: [...new Set([...incoming.away, ...q.away])],
+    look: incoming.look > q.look ? incoming.look : q.look,
   }));
 }

@@ -1,9 +1,8 @@
-/** Words of the Math Sea (spec 095), spread into `strings.ts`. French never needs to know who the child is: no gendered forms. */
-import { MATH_SEA_NAME } from "../domain/sea/seaWorlds.js";
+/** Words of the child's game (spec 095), spread into `strings.ts`. French never needs to know who the child is: no gendered forms. */
+export { CREATURE_NAMES, ISLANDER_NAMES } from "./seaNames.js";
 
-/** Creature names, the same in both languages. */
-export const CREATURE_NAMES = { tizon: "Tizon", plouf: "Plouf", mossu: "Mossu", zwip: "Zwip" } as const;
-export const ISLANDER_NAMES = { ana: "Ana", bilal: "Bilal", mina: "Mina" } as const;
+/** The tip a creature gives on an island when the question has none: the island's own, or one that is good anywhere. */
+export const tipKey = (world: string): "sea.tip.any" => (Object.hasOwn(seaEn, `sea.tip.${world}`) ? `sea.tip.${world}` : "sea.tip.any") as "sea.tip.any";
 
 export interface SeaParams {
   "sea.map.isleLabel": { island: string; topic: string; stars: number; note: string };
@@ -31,12 +30,19 @@ export interface SeaParams {
   "sea.review.joined": { name: string };
   "sea.review.lost": { island: string };
   "sea.crew.count": { count: number };
+  "sea.home.say": { sea: string };
+  "sea.home.islands": { count: number };
   "sea.home.mistLabel": { subject: string };
   "sea.home.mistSays": { subject: string };
   "sea.collection.friends": { count: number };
   "sea.collection.howTo": { island: string };
   "sea.collection.islands": { done: number; needed: number };
   "sea.crew.says": { name: string; what: string };
+  "sea.grow.title": { name: string };
+  "sea.grow.look": { look: number; state: "before" | "now" | "later" };
+  "sea.grow.next": { done: number; needed: number };
+  "sea.grow.before": { name: string };
+  "sea.grow.later": { name: string; grades: number };
   "sea.captain.askStarter": { name: string };
   "sea.parent.reviewLine": { grade: string; date: string };
 }
@@ -44,7 +50,6 @@ export interface SeaParams {
 type SeaParamTable = { [K in keyof SeaParams]: (params: SeaParams[K]) => string };
 
 const uiEn = {
-  "sea.map.title": MATH_SEA_NAME.en,
   "sea.map.short": "Map",
   "sea.map.hint": "Tap an island to sail there",
   "sea.map.go": "Go!",
@@ -74,6 +79,9 @@ const uiEn = {
   "sea.stop.done": "done",
   "sea.stop.current": "you are here",
   "sea.stop.new": "new",
+  "sea.play.preparing": "The game is coming…",
+  "sea.play.noDownload": "The game did not arrive. Is the internet on?",
+  "sea.play.tryAgain": "Try again",
   "sea.play.ready": "Take your time!",
   "sea.play.speed": "Speed game! Beat the clock.",
   "sea.play.review": "Show what you know about the islands!",
@@ -94,8 +102,6 @@ const uiEn = {
   "sea.review.seeCrew": "My collection",
   "sea.home.short": "Home",
   "sea.home.title": "Where shall we sail?",
-  "sea.home.say": "The Math Sea is waiting for you!",
-  "sea.home.mathNote": "Numbers, shapes, time, money and more",
   "sea.home.mist": "Seas in the mist, coming later",
   "sea.collection.title": "My collection",
   "sea.collection.open": "Open my collection",
@@ -113,6 +119,9 @@ const uiEn = {
   "sea.collection.sail": "Sail there",
   "sea.collection.lost": "Nobody here has that name. Let's look at the collection.",
   "sea.crew.onBoard": "On board",
+  "sea.grow.now": "Now",
+  "sea.grow.more": "You finished a grade: your crew has grown!",
+  "sea.grow.newShape": "You finished a grade: your whole crew has a new shape!",
   "sea.crew.resting": "Resting",
   "sea.crew.full": "The boat is full! Let someone rest first.",
   "sea.crew.lastOne": "Somebody has to stay on board with you!",
@@ -146,6 +155,7 @@ const uiEn = {
   "sea.islander.ana.thanks": "Thank you! Everyone can cross my bridge again.",
   "sea.islander.bilal.thanks": "Thank you! My tower stands tall now.",
   "sea.islander.mina.thanks": "Thank you! Every barrel is on board.",
+  "sea.tip.any": "read it once more, slowly, and look at each part.",
   "sea.tip.ns": "count slowly, and point at each one.",
   "sea.tip.pv": "look at the biggest place first, then the next one.",
   "sea.tip.op": "draw it with dots or little groups, then count.",
@@ -177,7 +187,6 @@ const uiEn = {
 export type SeaKey = keyof typeof uiEn;
 
 const uiFr: Record<SeaKey, string> = {
-  "sea.map.title": MATH_SEA_NAME.fr,
   "sea.map.short": "Carte",
   "sea.map.hint": "Touche une île pour y aller",
   "sea.map.go": "On y va !",
@@ -207,6 +216,9 @@ const uiFr: Record<SeaKey, string> = {
   "sea.stop.done": "terminé",
   "sea.stop.current": "tu es ici",
   "sea.stop.new": "nouveau",
+  "sea.play.preparing": "Le jeu arrive…",
+  "sea.play.noDownload": "Le jeu n'est pas arrivé. Internet est allumé ?",
+  "sea.play.tryAgain": "Réessayer",
   "sea.play.ready": "Prends ton temps !",
   "sea.play.speed": "Jeu de vitesse ! Va plus vite que l'horloge.",
   "sea.play.review": "Montre ce que tu sais des îles !",
@@ -227,8 +239,6 @@ const uiFr: Record<SeaKey, string> = {
   "sea.review.seeCrew": "Ma collection",
   "sea.home.short": "Accueil",
   "sea.home.title": "Où allons-nous ?",
-  "sea.home.say": "La mer des maths t'attend !",
-  "sea.home.mathNote": "Nombres, formes, heure, monnaie et plus encore",
   "sea.home.mist": "Des mers dans la brume, pour plus tard",
   "sea.collection.title": "Ma collection",
   "sea.collection.open": "Ouvrir ma collection",
@@ -246,6 +256,9 @@ const uiFr: Record<SeaKey, string> = {
   "sea.collection.sail": "Y aller",
   "sea.collection.lost": "Personne ne porte ce nom ici. Regardons la collection.",
   "sea.crew.onBoard": "À bord",
+  "sea.grow.now": "Maintenant",
+  "sea.grow.more": "Tu as terminé un niveau : ton équipage a grandi !",
+  "sea.grow.newShape": "Tu as terminé un niveau : tout ton équipage change de forme !",
   "sea.crew.resting": "Au repos",
   "sea.crew.full": "Le bateau est plein ! Laisse d'abord quelqu'un se reposer.",
   "sea.crew.lastOne": "Quelqu'un doit rester à bord avec toi !",
@@ -279,6 +292,7 @@ const uiFr: Record<SeaKey, string> = {
   "sea.islander.ana.thanks": "Merci ! Tout le monde peut traverser mon pont.",
   "sea.islander.bilal.thanks": "Merci ! Ma tour tient bien debout.",
   "sea.islander.mina.thanks": "Merci ! Tous les tonneaux sont à bord.",
+  "sea.tip.any": "relis tout doucement, en regardant chaque partie.",
   "sea.tip.ns": "compte doucement, en montrant chaque chose du doigt.",
   "sea.tip.pv": "regarde d'abord le plus grand rang, puis le suivant.",
   "sea.tip.op": "dessine des points ou des petits groupes, puis compte.",
@@ -334,12 +348,19 @@ export const seaEn: Record<SeaKey, string> & SeaParamTable = {
   "sea.review.joined": ({ name }) => `${name} joins your crew!`,
   "sea.review.lost": ({ island }) => `So close! Practise on ${island}, then blow the horn again.`,
   "sea.crew.count": ({ count }) => `Your crew: ${count} of 5`,
+  "sea.home.say": ({ sea }) => `${sea} is waiting for you!`,
+  "sea.home.islands": ({ count }) => `${count} islands to explore`,
   "sea.home.mistLabel": ({ subject }) => `${subject}, coming later`,
   "sea.home.mistSays": ({ subject }) => `${subject}: this sea is still in the mist. Coming later!`,
   "sea.collection.friends": ({ count }) => `${count} ${count === 1 ? "friend" : "friends"}`,
   "sea.collection.islands": ({ done, needed }) => `Islands finished: ${done} of ${needed}`,
   "sea.collection.howTo": ({ island }) => `This one lives on ${island} and comes out for the shell horn.`,
   "sea.crew.says": ({ name, what }) => `${name} ${what}.`,
+  "sea.grow.title": ({ name }) => `How ${name} grows`,
+  "sea.grow.look": ({ look, state }) => `Look ${look} of 6, ${{ before: "already seen", now: "now", later: `after ${look - 1} finished ${look === 2 ? "grade" : "grades"}` }[state]}`,
+  "sea.grow.next": ({ done, needed }) => `Next look: ${done} of ${needed} islands finished`,
+  "sea.grow.before": ({ name }) => `${name} looked like this before.`,
+  "sea.grow.later": ({ name, grades }) => `Finish ${grades} ${grades === 1 ? "grade" : "grades"} in all, and ${name} will look like this!`,
   "sea.captain.askStarter": ({ name }) => `Will ${name} sail with you?`,
   "sea.parent.reviewLine": ({ grade, date }) => `${grade}, ${date}`,
 };
@@ -371,12 +392,19 @@ export const seaFr: Record<SeaKey, string> & SeaParamTable = {
   "sea.review.joined": ({ name }) => `${name} rejoint ton équipage !`,
   "sea.review.lost": ({ island }) => `Presque ! Entraîne-toi sur l'île ${island}, puis souffle encore dans le coquillage.`,
   "sea.crew.count": ({ count }) => `Ton équipage : ${count} sur 5`,
+  "sea.home.say": ({ sea }) => `${sea} t'attend !`,
+  "sea.home.islands": ({ count }) => `${count} îles à explorer`,
   "sea.home.mistLabel": ({ subject }) => `${subject}, pour plus tard`,
   "sea.home.mistSays": ({ subject }) => `${subject} : cette mer est encore dans la brume. Ce sera pour plus tard !`,
   "sea.collection.friends": ({ count }) => `${count} ${count < 2 ? "créature" : "créatures"}`,
   "sea.collection.islands": ({ done, needed }) => `Îles terminées : ${done} sur ${needed}`,
   "sea.collection.howTo": ({ island }) => `Cette créature vit sur l'île ${island} et sort au son du coquillage.`,
   "sea.crew.says": ({ name, what }) => `${name} ${what}.`,
+  "sea.grow.title": ({ name }) => `Comment ${name} grandit`,
+  "sea.grow.look": ({ look, state }) => `Forme ${look} sur 6, ${{ before: "déjà vue", now: "maintenant", later: `après ${look - 1} ${look === 2 ? "niveau terminé" : "niveaux terminés"}` }[state]}`,
+  "sea.grow.next": ({ done, needed }) => `Prochaine forme : ${done} ${done < 2 ? "île terminée" : "îles terminées"} sur ${needed}`,
+  "sea.grow.before": ({ name }) => `Avant, ${name} avait cette forme.`,
+  "sea.grow.later": ({ name, grades }) => `Termine ${grades} ${grades === 1 ? "niveau" : "niveaux"} en tout, et ${name} prendra cette forme !`,
   "sea.captain.askStarter": ({ name }) => `${name} part avec toi ?`,
   "sea.parent.reviewLine": ({ grade, date }) => `${grade}, ${date}`,
 };

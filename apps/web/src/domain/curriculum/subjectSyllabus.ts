@@ -4,8 +4,9 @@ import { computeActivityScore, type ActivityScore } from "@learncoreskills/maste
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
 import { allSubjects, subjectLabels } from "./curriculum.js";
-import { activityWeight, exercises, type ExerciseDefinition } from "../session/exerciseRegistry.js";
-import { activityDescription, resolveContent } from "../../i18n/contentStrings.js";
+import { activityWeight, exerciseName, exercises, type ExerciseDefinition } from "../session/exerciseRegistry.js";
+import { resolveContent } from "../../i18n/contentStrings.js";
+import { plainId } from "../session/adoptSubject.js";
 import { skillsFrameworkDomains, type SkillsFrameworkDomain } from "./skillsFramework.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "./skillsFrameworkSkills.js";
 import { skillsFrameworkSkillsByDomainFr } from "./skillsFrameworkSkills.fr.js";
@@ -194,9 +195,9 @@ function withoutPreschoolPrefix(slug: string): string {
 }
 
 /** URL slug for an activity page (`/:grade/activity/:slug.html`): its exercise key minus the
- *  redundant `preschool-` prefix. */
+ *  redundant `preschool-` prefix, and minus its subject, which the address names already. */
 export function activityUrlSlug(key: string): string {
-  return withoutPreschoolPrefix(key);
+  return withoutPreschoolPrefix(plainId(key));
 }
 
 /** The exercise key a URL slug refers to — accepts both the short slug and an older full-key URL.
@@ -264,18 +265,13 @@ export function activitiesForRow(
   const defaultKey = rowExercises[0]?.key;
   return rowExercises
     .map((exercise) => {
-      const englishLabel = exercise.competencyLabels?.[rowId] ?? exercise.label;
-      const key =
-        exercise.competencyLabels?.[rowId] !== undefined
-          ? `exercise.${exercise.key}.competency.${rowId}`
-          : `exercise.${exercise.key}.label`;
       return {
         key: exercise.key,
         icon: exercise.icon,
-        label: resolveContent(key, lang, englishLabel),
+        label: exerciseName(exercise, lang, rowId),
         onSelect: () => onSelect(exercise),
         weight: activityWeight(exercise),
-        ...optionalDescription(activityDescription(exercise.key, lang)),
+        ...optionalDescription(exercise.description?.[lang]),
         ...ownStatus(exercise.key, rowStatus, scoring, exercise.key === defaultKey),
       };
     });
@@ -331,10 +327,10 @@ export function activitiesForSkill(
     return [{
       key: exercise.key,
       icon: exercise.icon,
-      label: resolveContent(`exercise.${exercise.key}.label`, lang, exercise.label),
+      label: exerciseName(exercise, lang),
       onSelect: () => onSelect(exercise),
       weight: activityWeight(exercise),
-      ...optionalDescription(activityDescription(exercise.key, lang)),
+      ...optionalDescription(exercise.description?.[lang]),
       ...status,
     }];
   });

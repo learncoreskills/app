@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { seaWorld } from "../../../domain/sea/seaWorlds.js";
 import { Drawing, INK, PAPER } from "./shapes.js";
 
 /** One landmark per island, drawn with the island's colour (light side) and its darker shade (right side). */
@@ -142,7 +143,16 @@ const LANDMARKS: Record<string, ReactNode> = {
 export const LANDMARK_IDS = Object.keys(LANDMARKS);
 
 /** The landmark inside another SVG, its foot at 0,0. */
-export const LandmarkShape = ({ world }: { world: string }) => <>{LANDMARKS[world]}</>;
+export const LandmarkShape = ({ world }: { world: string }) => (
+  <>
+    {LANDMARKS[world] ?? (
+      // An island the app has no drawing for yet stands under its own small picture.
+      <text y={-8} textAnchor="middle" fontSize={46}>
+        {seaWorld(world)?.emblem}
+      </text>
+    )}
+  </>
+);
 
 /** The landmark on its own; the colour comes from `worldVars` on it or around it. */
 export const Landmark = ({ world, className }: { world: string; className?: string }) => (

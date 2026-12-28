@@ -1,23 +1,21 @@
 import type { CSSProperties } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-import { atlasWorld } from "../../domain/atlas/atlasContent.js";
 import type { SkillsFrameworkTier } from "../../domain/curriculum/skillsFrameworkSkills.js";
 import type { CreatureId } from "../../domain/sea/creatures.js";
-import { seaWorld } from "../../domain/sea/seaWorlds.js";
+import { seaOf, seaWorld, type OpenSea } from "../../domain/sea/seaWorlds.js";
 import type { NextStep } from "../../domain/sea/questLogic.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 
-/** Addresses of the game, without the language segment. The map is `/mathematics`, as it always was. */
+/** Addresses of the game, without the language segment. A sea's map is at the sea's own address (`/mathematics`). */
 export const HOME_PATH = "/";
-export const MAP_PATH = "/mathematics";
 export const COLLECTION_PATH = "/collection";
 export const CAPTAIN_PATH = `${COLLECTION_PATH}/captain`;
 export const creaturePath = (id: CreatureId): string => `${COLLECTION_PATH}/${id}`;
 /** Last segment of a key island's challenge; no activity uses this slug. */
 export const REVIEW_SEGMENT = "review";
 export const islandPath = (world: string, tier?: SkillsFrameworkTier): string =>
-  `${MAP_PATH}/${atlasWorld(world)!.slug}${tier === undefined ? "" : `/${tier.toLowerCase()}`}`;
+  `${seaOf(world)!.path}/${seaWorld(world)!.slug}${tier === undefined ? "" : `/${tier.toLowerCase()}`}`;
 export const reviewPath = (world: string, tier: SkillsFrameworkTier): string => `${islandPath(world, tier)}/${REVIEW_SEGMENT}`;
 
 /** The island's one colour; the class `sea-w` next to it derives the darker, ground and button shades. */
@@ -25,7 +23,8 @@ export const worldVars = (world: string | undefined): CSSProperties =>
   ({ "--w": (world === undefined ? undefined : seaWorld(world))?.colour }) as CSSProperties;
 
 /** A place on the trail that can be behind the current one in the browser's history. */
-export type Place = "home" | "map" | "collection" | `island:${string}`;
+export type Place = "home" | `map:${string}` | "collection" | `island:${string}`;
+export const mapPlace = (sea: OpenSea): Place => `map:${sea.id}`;
 
 /**
  * Moving around the sea so that the browser's Back button always matches the trail: every step deeper remembers the

@@ -2,7 +2,8 @@ import type { SkillsFrameworkTier } from "../curriculum/skillsFrameworkSkills.js
 import type { Atlas, AtlasCountry } from "../../report/atlasModel.js";
 import type { Quest } from "../../storage/quest.js";
 import { STARTERS, type CreatureId } from "./creatures.js";
-import { SEA_GROUPS, SEA_WORLDS, groupOfHelper, type SeaGroup } from "./seaWorlds.js";
+import { lookFor, type Look } from "./growth.js";
+import { groupOfHelper, groupOfKey, type SeaGroup } from "./seaWorlds.js";
 
 /** Pure quest rules (spec 095): what an island still needs, and what to offer next. */
 
@@ -33,7 +34,7 @@ export function pieceProgress(atlas: Atlas, world: string, tier: SkillsFramework
 
 /** A grade is finished when every island that has games at it gave its piece. */
 export function gradeProgress(atlas: Atlas, tier: SkillsFrameworkTier): { done: number; needed: number } {
-  const islands = SEA_WORLDS.map((w) => pieceProgress(atlas, w.id, tier)).filter((p) => p.needed > 0);
+  const islands = atlas.worlds.map((w) => pieceProgress(atlas, w.id, tier)).filter((p) => p.needed > 0);
   return { done: islands.filter((p) => p.won).length, needed: islands.length };
 }
 
@@ -41,20 +42,27 @@ function tiersOf(atlas: Atlas): SkillsFrameworkTier[] {
   return [...new Set(atlas.worlds.flatMap((w) => w.continents.map((c) => c.tier)))];
 }
 
-/** The unfinished grade the child is closest to finishing. */
-export function nearestGrade(atlas: Atlas): { done: number; needed: number } | undefined {
-  return tiersOf(atlas)
-    .map((tier) => gradeProgress(atlas, tier))
+/** The unfinished grade the child is closest to finishing, in any sea. */
+export function nearestGrade(atlases: readonly Atlas[]): { done: number; needed: number } | undefined {
+  return atlases
+    .flatMap((atlas) => tiersOf(atlas).map((tier) => gradeProgress(atlas, tier)))
     .filter((g) => g.done < g.needed)
     .sort((a, b) => b.done / b.needed - a.done / a.needed)[0];
 }
 
-/** The starter that joins now, if any: one for the first finished grade, the last one for the second (096 D7). */
-export function starterDue(atlas: Atlas, friends: readonly CreatureId[]): CreatureId | undefined {
-  const finished = tiersOf(atlas).filter((tier) => {
+function finishedGrades(atlas: Atlas): number {
+  return tiersOf(atlas).filter((tier) => {
     const { done, needed } = gradeProgress(atlas, tier);
     return needed > 0 && done === needed;
   }).length;
+}
+
+/** The look every creature of the child has earned (095 QUEST-5). The quest keeps the best one: nobody ever shrinks. */
+export const lookEarned = (atlas: Atlas): Look => lookFor(finishedGrades(atlas));
+
+/** The starter that joins now, if any: one for the first finished grade, the last one for the second (096 D7). */
+export function starterDue(atlas: Atlas, friends: readonly CreatureId[]): CreatureId | undefined {
+  const finished = finishedGrades(atlas);
   const missing = STARTERS.filter((id) => !friends.includes(id));
   return STARTERS.length - missing.length < 1 + finished ? missing[0] : undefined;
 }
@@ -86,7 +94,7 @@ export function nextStep(atlas: Atlas, quest: Pick<Quest, "friends">, tier: Skil
     const stop = recommendedStop(stopsAt(atlas, world, tier));
     return stop === undefined ? null : { kind: "stop", world, stop };
   };
-  for (const group of SEA_GROUPS) {
+  for (const group of atlas.worlds.flatMap((w) => groupOfKey(w.id) ?? [])) {
     if (quest.friends.includes(group.creature)) continue;
     const horn = hornProgress(atlas, group, tier);
     if (horn.ready && horn.needed > 0) return { kind: "review", group };
@@ -94,7 +102,7 @@ export function nextStep(atlas: Atlas, quest: Pick<Quest, "friends">, tier: Skil
     if (step !== null) return step;
   }
   for (const wanted of [1, 3]) {
-    for (const world of SEA_WORLDS) {
+    for (const world of atlas.worlds) {
       const stop = stopsAt(atlas, world.id, tier).find((s) => s.stars < wanted);
       if (stop !== undefined) return { kind: "stop", world: world.id, stop };
     }

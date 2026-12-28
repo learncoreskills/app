@@ -202,7 +202,7 @@ const CHILD = "child-1";
 const CAPTAIN = { size: 1, skin: 2, hair: 1, hairColour: 1, clothes: 0, glasses: 0 };
 const child = (quest) => ({
   "learncoreskills.profiles": JSON.stringify({ children: [{ id: CHILD, alias: "Lea", birthYear: new Date().getFullYear() - 7, createdAt: Date.now() }], activeChildId: CHILD }),
-  ...(quest !== undefined && { [`lcs.quest.${CHILD}`]: JSON.stringify({ version: 1, captain: CAPTAIN, stars: {}, backfilled: true, friends: ["tizon"], crew: ["tizon"], reviews: [], boat: null, timer: false, ...quest }) }),
+  ...(quest !== undefined && { [`lcs.quest.${CHILD}`]: JSON.stringify({ version: 1, captain: CAPTAIN, stars: {}, backfilled: true, friends: ["tizon"], crew: ["tizon"], reviews: [], boat: null, timer: false, look: 3, ...quest }) }),
 });
 
 const found = [];

@@ -4,6 +4,7 @@ import { computeSkillScore } from "@learncoreskills/mastery-engine";
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
 import type { ExerciseDefinition } from "../session/exerciseRegistry.js";
+import { FIRST_SUBJECT_ID } from "../session/subjectDirectory.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "./skillsFrameworkSkills.js";
 import { mathTitleForBullet } from "./skillsFrameworkTitles.js";
 import { mergeSkillGroupRows } from "./skillGroups.js";
@@ -34,12 +35,13 @@ function buildDetailedSyllabusGrade(
   tier: SkillsFrameworkTier,
   onSelectActivity: (exercise: ExerciseDefinition) => void,
   lang: Language,
+  subjectId?: string,
 ): { rows: SyllabusRow[]; passedTotal: { passed: number; total: number } } {
-  const rows: SyllabusRow[] = syllabusSkillsForTier(tier).map((skill) => {
+  const rows: SyllabusRow[] = syllabusSkillsForTier(tier, subjectId).map((skill) => {
     const scoring = { signals, competencies: allCompetencies };
     const activities = activitiesForSkill(skill.builtExerciseKeys, onSelectActivity, lang, scoring).map((activity) => {
       const link = skill.activities.find((l) => l.status === "built" && l.exerciseKey === activity.key);
-      const home = link?.role === "reuse" ? primarySkillForActivity(link.slug) : undefined;
+      const home = link?.role === "reuse" ? primarySkillForActivity(link.slug, subjectId) : undefined;
       return {
         ...activity,
         ...(home !== undefined && home.id !== skill.id ? { alsoIn: home.title[lang] } : {}),
@@ -79,6 +81,20 @@ function buildDetailedSyllabusGrade(
     };
   });
   return { rows, passedTotal: { passed: rows.filter((r) => r.statusLabel === "Passed").length, total: rows.length } };
+}
+
+/** A subject's rows at `tier`; empty until it has loaded, or when it has no detailed syllabus (096, W4). */
+export function buildSyllabusGrade(
+  signals: MasterySignal[],
+  allCompetencies: Competency[],
+  tier: SkillsFrameworkTier,
+  onSelectActivity: (exercise: ExerciseDefinition) => void,
+  lang: Language,
+  subjectId: string,
+): { rows: SyllabusRow[]; passedTotal: { passed: number; total: number } } {
+  return subjectId === FIRST_SUBJECT_ID
+    ? buildMathematicsSyllabusGrade(signals, allCompetencies, tier, onSelectActivity, lang)
+    : buildDetailedSyllabusGrade(signals, allCompetencies, tier, onSelectActivity, lang, subjectId);
 }
 
 export type PassStatus = "passed" | "not-yet";

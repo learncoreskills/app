@@ -1,15 +1,15 @@
 import { useEffect } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 
-import { atlasWorld, atlasWorldBySlug } from "../../domain/atlas/atlasContent.js";
 import { tierFromSegment } from "../../domain/atlas/atlasContinents.js";
 import type { SkillsFrameworkTier } from "../../domain/curriculum/skillsFrameworkSkills.js";
 import { GRADE_TIER, activityUrlSlug } from "../../domain/curriculum/subjectSyllabus.js";
 import { MOVED_SEA_SCREENS } from "../../domain/sea/seaRoutes.js";
 import { stopsAt } from "../../domain/sea/questLogic.js";
-import { SEA_WORLDS, groupOfKey, seaWorld } from "../../domain/sea/seaWorlds.js";
+import { groupOfKey, seaWorld, worldBySlug, type OpenSea } from "../../domain/sea/seaWorlds.js";
 import { useAtlas } from "../../hooks/useAtlas.js";
 import { useChildGrade } from "../../hooks/useChildGrade.js";
+import { useGrowth } from "../../hooks/useGrowth.js";
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { useQuest } from "../../hooks/useQuest.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
@@ -23,10 +23,11 @@ import { SeaIsland } from "./SeaIsland.js";
 import { SeaMap } from "./SeaMap.js";
 import { SeaReview } from "./SeaReview.js";
 import { SeaStage, type SeaScreen } from "./SeaStage.js";
-import { CAPTAIN_PATH, COLLECTION_PATH, HOME_PATH, MAP_PATH, REVIEW_SEGMENT, islandPath, useSail, type Place } from "./seaNav.js";
+import { CAPTAIN_PATH, COLLECTION_PATH, HOME_PATH, REVIEW_SEGMENT, islandPath, mapPlace, useSail, type Place } from "./seaNav.js";
 
 export interface SeaPageProps {
-  /** First path segment after `/mathematics`: an island's slug; absent on the map. */
+  sea: OpenSea;
+  /** First path segment after the sea's own: an island's slug; absent on the map. */
   world?: string | undefined;
   /** Second segment: a grade (`"g1"`, `"k"`). */
   grade?: string | undefined;
@@ -43,24 +44,25 @@ type View = SeaScreen &
   );
 
 /**
- * The child side of Mathematics: `/:lang/mathematics` (the map), `/mathematics/fractions[/g2]` (an island, at the
+ * The child side of a subject, mathematics for one: `/:lang/mathematics` (the map), `/mathematics/fractions[/g2]` (an island, at the
  * child's grade unless the address names one), `/mathematics/fractions/g2/<activity>` (a game), plus the challenge.
  * The crew and the captain moved to the collection (096). The frame is there at once; only the middle waits for data.
  */
-export function SeaPage({ world: worldParam, grade: gradeParam, activity: activityParam }: SeaPageProps) {
+export function SeaPage({ sea, world: worldParam, grade: gradeParam, activity: activityParam }: SeaPageProps) {
   const { t, lang } = useTranslation();
   const { state } = useLocation();
   const sail = useSail();
   const { children, activeChildId } = useProfiles();
   const child = children.find((c) => c.id === activeChildId);
   const childId = child?.id ?? null;
-  const { atlas, ready } = useAtlas(childId);
+  const { atlas, ready } = useAtlas(childId, sea);
   const { currentGrade } = useChildGrade(childId);
   const { quest, change } = useQuest(childId);
+  useGrowth(ready && atlas !== null ? [atlas] : [], change);
   // Without a birth year the quest starts at the easiest grade; every other grade is one tap away on an island.
   const questTier: SkillsFrameworkTier = currentGrade === null ? "K" : GRADE_TIER[currentGrade];
 
-  const style = atlasWorldBySlug(worldParam);
+  const style = worldBySlug(sea, worldParam);
   const worldId = style?.id;
   useEffect(() => {
     if (worldId !== undefined && childId !== null) change((q) => (q.boat === worldId ? q : { ...q, boat: worldId }));
@@ -70,9 +72,9 @@ export function SeaPage({ world: worldParam, grade: gradeParam, activity: activi
     return <Navigate replace to={sail.to(worldParam === "captain" ? CAPTAIN_PATH : COLLECTION_PATH)} state={state} />;
   }
   const homeCrumb: Crumb = { label: t("sea.home.short"), icon: <HomePicture />, onBack: () => sail.up("home", HOME_PATH) };
-  const mapCrumb: Crumb = { label: t("sea.map.short"), icon: <MapPicture />, onBack: () => sail.up("map", MAP_PATH) };
+  const mapCrumb: Crumb = { label: t("sea.map.short"), icon: <MapPicture />, onBack: () => sail.up(mapPlace(sea), sea.path) };
 
-  if (childId === null) return <NoPlayer crumbs={[homeCrumb, mapCrumb]} title={t("sea.map.title")} />;
+  if (childId === null) return <NoPlayer crumbs={[homeCrumb, mapCrumb]} title={sea.name[lang]} />;
   if (quest.captain === null || quest.friends.length === 0) return <FirstCaptain childId={childId} stars={atlas?.stars ?? 0} />;
   const captain = quest.captain;
 
@@ -94,9 +96,9 @@ export function SeaPage({ world: worldParam, grade: gradeParam, activity: activi
 
   const view = ((): View => {
     if (worldParam === undefined) return { is: "map", key: "map", kind: "map" };
-    if (style === undefined || seaWorld(style.id) === undefined) return { is: "lost", key: "lost", kind: "other" };
+    if (style === undefined) return { is: "lost", key: "lost", kind: "other" };
     const world = style.id;
-    const order = SEA_WORLDS.findIndex((w) => w.id === world);
+    const order = sea.worlds.findIndex((w) => w.id === world);
     const named = tierFromSegment(gradeParam);
     if (gradeParam !== undefined && named === undefined) return { is: "lost", key: "lost", kind: "other" };
     const tier = named ?? questTier;
@@ -113,7 +115,7 @@ export function SeaPage({ world: worldParam, grade: gradeParam, activity: activi
   if (view.is === "island" || view.is === "game" || view.is === "review") {
     const { world, tier } = view;
     const place: Place = `island:${world}`;
-    crumbs.push({ label: atlasWorld(world)!.name[lang], icon: <Landmark world={world} />, onBack: () => sail.up(place, islandPath(world, tier)) });
+    crumbs.push({ label: seaWorld(world)!.name[lang], icon: <Landmark world={world} />, onBack: () => sail.up(place, islandPath(world, tier)) });
     if (view.is === "game") crumbs.push({ label: view.at.activityLabel });
     if (view.is === "review") crumbs.push({ label: t("sea.review.title") });
   }
@@ -144,14 +146,14 @@ export function SeaPage({ world: worldParam, grade: gradeParam, activity: activi
       default:
         return (
           <div className="sea-sheet">
-            <OwlSays say={t("sea.lost")} action={{ label: t("sea.backToMap"), onClick: () => sail.up("map", MAP_PATH) }} />
+            <OwlSays say={t("sea.lost")} action={{ label: t("sea.backToMap"), onClick: () => sail.up(mapPlace(sea), sea.path) }} />
           </div>
         );
     }
   };
 
   const inPlay = view.is === "game" || view.is === "review";
-  const here: Place = view.is === "island" ? `island:${view.world}` : "map";
+  const here: Place = view.is === "island" ? `island:${view.world}` : mapPlace(sea);
   const collectionDoor = { captain, onOpen: () => sail.deeper(COLLECTION_PATH, here) };
   return (
     <SeaFrame crumbs={crumbs} world={worldId} stars={atlas?.stars ?? 0} crew={inPlay ? undefined : collectionDoor}>

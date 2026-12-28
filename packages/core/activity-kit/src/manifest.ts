@@ -1,9 +1,11 @@
-import { INTERFACE_VERSION, type ActivityManifest } from "@learncoreskills/subject-contract";
+import { GAME_PROTOCOL_VERSION, INTERFACE_VERSION, type ActivityManifest } from "@learncoreskills/subject-contract";
 
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const SEMVER = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$/;
-const FORMATS = ["choice", "numeric", "scene"];
-const KEYS = ["id", "version", "interfaceVersion", "format", "competencyIds", "tiers", "icon", "key", "weight", "competencyLabels", "defaults", "settings"];
+const FORMATS = ["choice", "numeric", "scene", "game"];
+const GRADE = /^(P|K|G[1-9])$/;
+const KEYS = ["id", "version", "interfaceVersion", "format", "grade", "competencyIds", "tiers", "icon", "key", "weight", "competencyLabels", "defaults", "estimatedMinutes", "game", "settings"];
+const GAME_KEYS = ["protocol", "world", "variant", "languages"];
 
 /** Base limits for per-session question counts. */
 export const MIN_QUESTION_COUNT = 1;
@@ -38,6 +40,17 @@ function validateDefaults(defaults: unknown): string[] {
   return problems;
 }
 
+function validateGame(game: unknown): string[] {
+  if (!isPlainObject(game)) return ["a game needs a \"game\" object"];
+  const problems = Object.keys(game).filter((key) => !GAME_KEYS.includes(key)).map((key) => `unknown game field: ${key}`);
+  if (game.protocol !== GAME_PROTOCOL_VERSION) problems.push(`game.protocol must be ${GAME_PROTOCOL_VERSION}`);
+  if (typeof game.world !== "string" || game.world === "") problems.push("game.world must be a non-empty string");
+  if (game.variant !== undefined && typeof game.variant !== "string") problems.push("game.variant must be text");
+  const { languages } = game;
+  if (!Array.isArray(languages) || !["en", "fr"].every((l) => languages.includes(l))) problems.push("game.languages must include en and fr");
+  return problems;
+}
+
 /**
  * Validates a parsed manifest against the rules in `manifest.schema.json` (kept in step by a test).
  * Returns human-readable problems; empty = valid. Also reports an `interfaceVersion` this build
@@ -55,7 +68,11 @@ export function validateManifest(manifest: unknown): string[] {
   } else if (m.interfaceVersion !== INTERFACE_VERSION) {
     problems.push(`interfaceVersion ${String(m.interfaceVersion)} is not supported (supported: ${INTERFACE_VERSION})`);
   }
-  if (typeof m.format !== "string" || !FORMATS.includes(m.format)) problems.push("format must be choice, numeric or scene");
+  if (typeof m.format !== "string" || !FORMATS.includes(m.format)) problems.push("format must be choice, numeric, scene or game");
+  if (m.format === "game") problems.push(...validateGame(m.game));
+  else if (m.game !== undefined) problems.push("game is only for the format \"game\"");
+  if (m.grade !== undefined && (typeof m.grade !== "string" || !GRADE.test(m.grade))) problems.push("grade must be a level such as K or G2");
+  if (m.estimatedMinutes !== undefined && (typeof m.estimatedMinutes !== "number" || !(m.estimatedMinutes > 0))) problems.push("estimatedMinutes must be a number > 0");
   if (!Array.isArray(m.competencyIds) || m.competencyIds.length < 1 || m.competencyIds.some((c) => typeof c !== "string" || c === "")) {
     problems.push("competencyIds must be a non-empty array of ids");
   }

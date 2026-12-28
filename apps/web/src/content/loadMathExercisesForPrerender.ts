@@ -11,13 +11,6 @@ import type { SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSk
 // identity.
 const MATH_SUBJECT_DISTRIB_PATH = "mathematics";
 
-interface MathSubjectModuleShape extends SubjectModule {
-  exercises: ExerciseDefinition[];
-  skillsReference?: { en: Partial<Record<SkillsFrameworkTier, string[]>> };
-  skillReferenceIds?: Partial<Record<SkillsFrameworkTier, string[]>>;
-  syllabus?: SyllabusData;
-}
-
 /** Fetches `url`'s response body as text and re-encodes it as a `data:text/javascript` URL,
  *  so it can be passed to `import()` under Node's default ESM loader (file:/data: schemes only —
  *  see the call site's comment). */
@@ -69,9 +62,9 @@ export async function loadMathPrerenderData(baseUrl: string): Promise<MathPreren
     // an absolute URL has a scheme (http(s):, or data: in this file's own tests, standing in for
     // a real deployed bundle URL without a network round-trip); anything else is root-relative and
     // needs baseUrl prefixed, the same way a browser would resolve it against its own origin.
-    const entryUrl = /^[a-z][a-z0-9+.-]*:/i.test(manifest.entryUrl)
-      ? manifest.entryUrl
-      : `${baseUrl}${manifest.entryUrl}`;
+    // The light bundle is enough: pages show names and descriptions, never a question (096, W5).
+    const published = manifest.coreUrl ?? manifest.entryUrl;
+    const entryUrl = /^[a-z][a-z0-9+.-]*:/i.test(published) ? published : `${baseUrl}${published}`;
     // Node's default ESM loader only accepts file:/data: import() specifiers — an http(s): entryUrl
     // (always true for a real deployed bundle; this script runs under plain `node`, not a bundler)
     // throws ERR_UNSUPPORTED_ESM_URL_SCHEME. Fetch the bundle as text and re-import it as a data:
@@ -81,7 +74,7 @@ export async function loadMathPrerenderData(baseUrl: string): Promise<MathPreren
     const imported = (await import(/* @vite-ignore */ moduleUrl)) as {
       default: () => SubjectModule | Promise<SubjectModule>;
     };
-    const mod = (await imported.default()) as MathSubjectModuleShape;
+    const mod = await imported.default();
     if (mod.subjectId !== manifest.subjectId) return empty;
 
     await mod.register();
@@ -89,7 +82,7 @@ export async function loadMathPrerenderData(baseUrl: string): Promise<MathPreren
       exercises: mod.exercises,
       skillsEn: mod.skillsReference?.en ?? {},
       skillReferenceIds: mod.skillReferenceIds ?? {},
-      syllabus: mod.syllabus,
+      syllabus: mod.syllabus as SyllabusData | undefined,
     };
   } catch {
     return empty;

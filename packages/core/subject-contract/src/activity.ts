@@ -4,7 +4,10 @@ import type { MasterySignal, Plugin, Question } from "@learncoreskills/plugin-en
 export const INTERFACE_VERSION = 1;
 
 /** Which answer-format base an activity extends. */
-export type ActivityFormat = "choice" | "numeric" | "scene";
+export type QuestionFormat = "choice" | "numeric" | "scene";
+
+/** "game" is a standalone page (`game.html`) instead of a question generator (`index.ts`). */
+export type ActivityFormat = QuestionFormat | "game";
 
 /** Defaults an activity declares (and a catalogue entry may override). */
 export interface ActivityDefaults {
@@ -14,7 +17,17 @@ export interface ActivityDefaults {
   timeLimitMs?: number;
 }
 
-/** The parsed `activities/<id>/activity.json`. */
+/** What a standalone game declares besides the fields every activity has. */
+export interface GameSettings {
+  /** Version of the messages it exchanges with the app. */
+  protocol: number;
+  /** Theme it is dressed in, with its variant. */
+  world: string;
+  variant?: string;
+  languages: string[];
+}
+
+/** The parsed `activity.json`, the same for both kinds of activity. Titles and description are in `strings.<lang>.json`. */
 export interface ActivityManifest {
   /** kebab-case, equals the folder name. */
   id: string;
@@ -22,6 +35,8 @@ export interface ActivityManifest {
   version: string;
   interfaceVersion: number;
   format: ActivityFormat;
+  /** Catalogue level of its main skill, e.g. "G2"; absent while the activity is in no level. Its island is its folder. */
+  grade?: string;
   /** Each must exist in the subject's competency pool (>= 1). */
   competencyIds: string[];
   /** Tiers within each competency's own 1..gradeCount scale (>= 1). */
@@ -35,6 +50,10 @@ export interface ActivityManifest {
   /** Emoji or art key. */
   icon: string;
   defaults?: ActivityDefaults;
+  /** Shown to parents. */
+  estimatedMinutes?: number;
+  /** Only for the format "game". */
+  game?: GameSettings;
   /** JSON Schema fragment describing the settings a catalogue entry may pass. */
   settings?: Record<string, unknown>;
 }

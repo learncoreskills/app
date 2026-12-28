@@ -57,7 +57,7 @@ describe("validateManifest", () => {
       ["competencyIds", "format", "icon", "id", "interfaceVersion", "tiers", "version"],
     );
     const props = schema.properties as Record<string, Record<string, unknown>>;
-    expect(props.format!.enum).toEqual(["choice", "numeric", "scene"]);
+    expect(props.format!.enum).toEqual(["choice", "numeric", "scene", "game"]);
     const defaults = props.defaults!.properties as Record<string, Record<string, unknown>>;
     expect(defaults.questionCount).toMatchObject({ minimum: 1, maximum: 30 });
     expect(defaults.timeLimitMs).toMatchObject({ minimum: 0 });
@@ -73,6 +73,29 @@ describe("preschool tier", () => {
     const base = { ...numericManifest, tiers: ["P", 1] as unknown as number[] };
     expect(validateManifest(base)).toEqual([]);
     expect(validateManifest({ ...base, tiers: ["Q"] as unknown as number[] }).length).toBeGreaterThan(0);
+  });
+});
+
+describe("one manifest for both kinds of activity", () => {
+  const game = { protocol: 1, world: "chronia", variant: "noon", languages: ["en", "fr"] };
+
+  it("accepts a game, a grade and an estimated time", () => {
+    expect(bad({ format: "game", grade: "G2", estimatedMinutes: 6, game })).toEqual([]);
+    expect(bad({ grade: "K" })).toEqual([]);
+  });
+
+  it.each([
+    ["a game without its settings", { format: "game" }, /needs a "game" object/],
+    ["game settings on questions", { game }, /only for the format "game"/],
+    ["another protocol", { format: "game", game: { ...game, protocol: 2 } }, /protocol must be 1/],
+    ["a game without a world", { format: "game", game: { ...game, world: "" } }, /world/],
+    ["a variant that is not text", { format: "game", game: { ...game, variant: 1 } }, /variant/],
+    ["a game in one language", { format: "game", game: { ...game, languages: ["en"] } }, /en and fr/],
+    ["an unknown game field", { format: "game", game: { ...game, level: "G2" } }, /unknown game field: level/],
+    ["a grade that is not a level", { grade: "2" }, /grade must be/],
+    ["no estimated time", { estimatedMinutes: 0 }, /estimatedMinutes/],
+  ])("rejects %s", (_name, over, message) => {
+    expect(bad(over).join("\n")).toMatch(message);
   });
 });
 

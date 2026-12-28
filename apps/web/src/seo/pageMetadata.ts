@@ -15,6 +15,7 @@ import {
 import { skillsFrameworkSkillsByDomainFr } from "../domain/curriculum/skillsFrameworkSkills.fr.js";
 import { prerenderMathExercises } from "../content/prerenderMathExercises.js";
 import { resolveContent } from "../i18n/contentStrings.js";
+import { exerciseName } from "../domain/session/exerciseRegistry.js";
 import { mathTopicLabel } from "../domain/curriculum/topics.js";
 import type {
   PageMetadata,
@@ -160,7 +161,7 @@ function translateItemLabel(itemLabel: string, subjectId: string, lang: Language
   }
 
   const exercise = prerenderMathExercises.find((e) => e.label === itemLabel);
-  if (exercise !== undefined) return resolveContent(`exercise.${exercise.key}.label`, lang, itemLabel);
+  if (exercise !== undefined) return exerciseName(exercise, lang);
 
   return itemLabel;
 }

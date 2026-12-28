@@ -1,10 +1,10 @@
+import type { SubjectManifest } from "@learncoreskills/subject-contract";
+
+import { learnSubjects } from "./subjectDirectory.js";
+
 /** Summary fields only — enough to list a subject before fetching its own full manifest/bundle
  *  (contracts/subject-contract.md §1, data-model.md SubjectsIndex). */
-export interface SubjectManifestSummary {
-  subjectId: string;
-  displayName: string;
-  competencyIds: string[];
-}
+export type SubjectManifestSummary = Pick<SubjectManifest, "subjectId" | "displayName" | "competencyIds" | "folder" | "sea">;
 
 /** Published at distrib/subjects/index.json, fetched once by the framework shell on startup
  *  (non-blocking — FR-002) to know what subjects to offer. Zero entries is valid and expected
@@ -29,15 +29,17 @@ export type SubjectsIndexState =
  * Fetches /subjects/index.json — called once by the framework shell at startup, non-blocking
  * (FR-002): the caller does not await this before rendering. Never throws; a fetch failure
  * resolves to the `unavailable` state instead (contracts/content-index-contract.md §3's
- * loading/unavailable pattern, shared by subjects/blog/docs).
+ * loading/unavailable pattern, shared by subjects/blog/docs). Whoever asks, the site learns which subjects it has
+ * (`subjectDirectory.ts`).
  */
 export async function fetchSubjectsIndex(): Promise<SubjectsIndexState> {
   try {
-    const response = await fetch("/subjects/index.json");
+    const response = await fetch("/subjects/index.json", { cache: "no-cache" });
     if (!response.ok) {
       return { status: "unavailable" };
     }
     const index = (await response.json()) as SubjectsIndex;
+    learnSubjects(index);
     return { status: "loaded", index };
   } catch {
     return { status: "unavailable" };

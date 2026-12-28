@@ -196,6 +196,7 @@ describe("subjectLoader", () => {
         subjectId: "seeded-subject",
         competencies: [],
         plugins: [],
+        exercises: [],
         register: () => {},
       });
 

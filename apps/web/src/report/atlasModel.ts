@@ -2,13 +2,13 @@ import type { Language } from "@learncoreskills/preferences";
 import type { Competency } from "@learncoreskills/competency-model";
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
-import { ATLAS_WORLDS } from "../domain/atlas/atlasContent.js";
 import { ATLAS_TIERS } from "../domain/atlas/atlasContinents.js";
 import { historyByStop, starsForHistory, starsForRound, stopKey, ROUND_LENGTH, type Stars } from "../domain/sea/stars.js";
 import { activityUrlSlug, type SyllabusRow } from "../domain/curriculum/subjectSyllabus.js";
-import { buildMathematicsSyllabusGrade } from "../domain/curriculum/syllabus.js";
+import { buildSyllabusGrade } from "../domain/curriculum/syllabus.js";
 import { mathTopicLabel, mathTopics } from "../domain/curriculum/topics.js";
 import type { SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
+import { firstSea, type OpenSea } from "../domain/sea/seaWorlds.js";
 
 export type { Stars } from "../domain/sea/stars.js";
 
@@ -53,6 +53,7 @@ export interface AtlasWorldProgress {
 }
 
 export interface Atlas {
+  sea: OpenSea;
   worlds: AtlasWorldProgress[];
   stars: number;
   maxStars: number;
@@ -87,23 +88,23 @@ function starsForScore(score: { correct: number; total: number } | undefined): S
  * round and the parent area always agree; percentages come from the recent answers. An activity that serves several
  * skills of one grade is one stop there, keeping its best percentage. Pure.
  */
-export function deriveAtlas(signals: MasterySignal[], competencies: Competency[], lang: Language, record?: StarRecord): Atlas {
+export function deriveAtlas(signals: MasterySignal[], competencies: Competency[], lang: Language, record?: StarRecord, sea: OpenSea = firstSea()): Atlas {
   // Explicit order: object keys "1".."6" would otherwise enumerate before "P" and push K to the end.
   const tiers: SkillsFrameworkTier[] = [...ATLAS_TIERS];
   const rowsByTier = new Map<SkillsFrameworkTier, SyllabusRow[]>();
   for (const tier of tiers) {
-    rowsByTier.set(tier, buildMathematicsSyllabusGrade(signals, competencies, tier, () => {}, lang).rows);
+    rowsByTier.set(tier, buildSyllabusGrade(signals, competencies, tier, () => {}, lang, sea.subjectId).rows);
   }
   const history = historyByStop(signals);
 
-  const topicIds = new Set(mathTopics().map((t) => t.id));
+  const topicIds = new Set(mathTopics(sea.subjectId).map((t) => t.id));
   const worlds: AtlasWorldProgress[] = [];
 
-  for (const world of ATLAS_WORLDS) {
-    if (!topicIds.has(world.id)) continue;
+  for (const world of sea.worlds) {
+    if (!topicIds.has(world.topic)) continue;
     const continents: AtlasContinent[] = [];
     for (const tier of tiers) {
-      const rows = (rowsByTier.get(tier) ?? []).filter((r) => r.topic === world.id && r.statusLabel !== "Reference");
+      const rows = (rowsByTier.get(tier) ?? []).filter((r) => r.topic === world.topic && r.statusLabel !== "Reference");
       const byKey = new Map<string, AtlasCountry>();
       for (const row of rows) {
         for (const a of row.activities) {
@@ -121,7 +122,7 @@ export function deriveAtlas(signals: MasterySignal[], competencies: Competency[]
             skillTitle: row.title ?? row.label,
             percentage,
             stars: Math.max(saved, earlier) as Stars,
-            path: `/mathematics/${world.slug}/${tier.toLowerCase()}/${activityUrlSlug(a.key)}`,
+            path: `${sea.path}/${world.slug}/${tier.toLowerCase()}/${activityUrlSlug(a.key)}`,
           });
         }
       }
@@ -144,7 +145,7 @@ export function deriveAtlas(signals: MasterySignal[], competencies: Competency[]
     const played = all.flatMap((c) => (c.percentage === null ? [] : [c.percentage]));
     worlds.push({
       id: world.id,
-      topicLabel: mathTopicLabel(world.id, lang),
+      topicLabel: mathTopicLabel(world.topic, lang, sea.subjectId),
       continents,
       stars: continents.reduce((n, c) => n + c.stars, 0),
       maxStars: continents.reduce((n, c) => n + c.maxStars, 0),
@@ -160,6 +161,7 @@ export function deriveAtlas(signals: MasterySignal[], competencies: Competency[]
   for (const w of worlds) for (const c of w.continents) for (const s of c.countries) once.set(stopKey(c.tier, s.key), s.stars);
   const all = [...once.values()];
   return {
+    sea,
     worlds,
     stars: all.reduce<number>((n, stars) => n + stars, 0),
     maxStars: all.length * 3,

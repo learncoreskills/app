@@ -1,31 +1,31 @@
 import { Link } from "react-router-dom";
 
-import { atlasWorld } from "../../domain/atlas/atlasContent.js";
 import { GRADE_NAME, tierFromSegment } from "../../domain/atlas/atlasContinents.js";
 import { skillsFrameworkDomains } from "../../domain/curriculum/skillsFramework.js";
 import { subjectLabelFor } from "../../domain/curriculum/subjectSyllabus.js";
-import { useAtlas } from "../../hooks/useAtlas.js";
+import { openSea, seaWorld, useOpenSeas } from "../../domain/sea/seaWorlds.js";
+import { useAtlases } from "../../hooks/useAtlas.js";
 import { useQuest } from "../../hooks/useQuest.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 
 const pct = (value: number | null): string => (value === null ? "–" : `${Math.round(value)}%`);
 
 /**
- * The Math Sea for grown-ups (080, 095): the islands the child sees as a table by topic, each grade opening down to
+ * The seas for grown-ups (080, 095): the islands the child sees as a table by topic, each grade opening down to
  * its activities, then the results of the mixed reviews by topic and the game settings. Built from the same model and
  * the same saved stars as the map, so both always agree.
  */
 export function SeaReport({ childId }: { childId: string }) {
   const { t, lang } = useTranslation();
-  const { atlas } = useAtlas(childId);
+  const atlases = useAtlases(childId, useOpenSeas()).flatMap(({ atlas }) => atlas ?? []);
   const { quest, change } = useQuest(childId);
-  const topicOf = (world: string) => atlas?.worlds.find((w) => w.id === world)?.topicLabel ?? atlasWorld(world)?.name[lang] ?? world;
+  const topicOf = (world: string) => atlases.flatMap((atlas) => atlas.worlds).find((w) => w.id === world)?.topicLabel ?? seaWorld(world)?.name[lang] ?? world;
 
   return (
     <>
-      {atlas !== null && atlas.worlds.length > 0 && (
-        <section className="card sea-report" aria-labelledby="sea-report-heading">
-          <h2 id="sea-report-heading">{t("atlas.parent.heading")}</h2>
+      {atlases.filter((atlas) => atlas.worlds.length > 0).map((atlas) => (
+        <section key={atlas.sea.id} className="card sea-report" aria-labelledby={`sea-report-${atlas.sea.id}`}>
+          <h2 id={`sea-report-${atlas.sea.id}`}>{atlases.length === 1 ? t("atlas.parent.heading") : atlas.sea.name[lang]}</h2>
           <p>{t("atlas.parent.intro")}</p>
           <p>{t("sea.parent.starRule")}</p>
           {atlas.explored === 0 ? (
@@ -49,7 +49,7 @@ export function SeaReport({ childId }: { childId: string }) {
                     <tbody key={w.id}>
                       <tr>
                         <th scope="row">{w.topicLabel}</th>
-                        <td>{atlasWorld(w.id)?.name[lang]}</td>
+                        <td>{seaWorld(w.id)?.name[lang]}</td>
                         <td>{w.explored}/{w.countries}</td>
                         <td>{w.mastered}/{w.countries}</td>
                         <td>{pct(w.averagePercentage)}</td>
@@ -85,10 +85,10 @@ export function SeaReport({ childId }: { childId: string }) {
             </div>
           )}
           <p>
-            <Link to={`/${lang}/mathematics`}>{t("atlas.parent.openKidView")} →</Link>
+            <Link to={`/${lang}${atlas.sea.path}`}>{t("atlas.parent.openKidView")} →</Link>
           </p>
         </section>
-      )}
+      ))}
       <section className="card sea-report" aria-labelledby="sea-reviews-heading">
         <h2 id="sea-reviews-heading">{t("sea.parent.reviews")}</h2>
         <p>{t("sea.parent.reviewsIntro")}</p>
@@ -127,7 +127,7 @@ export function SeaReport({ childId }: { childId: string }) {
           <ul>
             {skillsFrameworkDomains.map(({ domainKey }) => (
               <li key={domainKey}>
-                <Link to={`/${lang}/${domainKey}${domainKey === "mathematics" ? "/k" : ""}`}>{subjectLabelFor(domainKey, lang)}</Link>
+                <Link to={`/${lang}/${domainKey}${openSea(domainKey) === undefined ? "" : "/k"}`}>{subjectLabelFor(domainKey, lang)}</Link>
               </li>
             ))}
           </ul>

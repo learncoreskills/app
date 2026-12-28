@@ -5,7 +5,7 @@ import type { SkillEnrichment } from "./skillEnrichment.js";
 import { loadedSyllabus } from "./topics.js";
 
 /**
- * The detailed syllabus (057): levels -> topics -> skills, read from the loaded mathematics
+ * The detailed syllabus (057): levels -> topics -> skills, read from the loaded
  * subject module's `syllabus` (contracts/syllabus-dataset.md). Only what the app renders today:
  * title, description and the non-gating label. Activity links are Phase 4 (T026+).
  */
@@ -61,12 +61,20 @@ interface FullSyllabus {
   }[];
 }
 
-let cache: { source: unknown; byLevel: Map<string, SyllabusSkillView[]>; bySlugId: Map<string, SyllabusSkillView>; primaryBySlug: Map<string, SyllabusSkillView> } | undefined;
+interface SkillIndex {
+  byLevel: Map<string, SyllabusSkillView[]>;
+  bySlugId: Map<string, SyllabusSkillView>;
+  primaryBySlug: Map<string, SyllabusSkillView>;
+}
 
-function index(): NonNullable<typeof cache> | undefined {
-  const source = loadedSyllabus();
+const cache = new WeakMap<object, SkillIndex>();
+
+/** Every function here is about mathematics unless a subject is named. */
+function index(subjectId?: string): SkillIndex | undefined {
+  const source = loadedSyllabus(subjectId);
   if (source === undefined) return undefined;
-  if (cache?.source === source) return cache;
+  const seen = cache.get(source);
+  if (seen !== undefined) return seen;
   const byLevel = new Map<string, SyllabusSkillView[]>();
   const bySlugId = new Map<string, SyllabusSkillView>();
   const primaryBySlug = new Map<string, SyllabusSkillView>();
@@ -88,18 +96,19 @@ function index(): NonNullable<typeof cache> | undefined {
     bySlugId.set(skill.id.toLowerCase(), view);
     for (const link of view.activities) if (link.role === "primary") primaryBySlug.set(link.slug, view);
   }
-  cache = { source, byLevel, bySlugId, primaryBySlug };
-  return cache;
+  const built = { byLevel, bySlugId, primaryBySlug };
+  cache.set(source, built);
+  return built;
 }
 
 /** True once the loaded subject carries the detailed syllabus (older published subjects do not). */
-export function hasDetailedSyllabus(): boolean {
-  return index() !== undefined;
+export function hasDetailedSyllabus(subjectId?: string): boolean {
+  return index(subjectId) !== undefined;
 }
 
 /** The skills of one level in dataset order (topic, then order); empty when not loaded. */
-export function syllabusSkillsForTier(tier: SkillsFrameworkTier): SyllabusSkillView[] {
-  return index()?.byLevel.get(tier) ?? [];
+export function syllabusSkillsForTier(tier: SkillsFrameworkTier, subjectId?: string): SyllabusSkillView[] {
+  return index(subjectId)?.byLevel.get(tier) ?? [];
 }
 
 /** Every skill that lists `exerciseKey` as a built activity, in dataset order. */
@@ -120,6 +129,6 @@ export function syllabusLevelIntro(tier: SkillsFrameworkTier, lang: Language): s
 }
 
 /** The skill that is the primary home of an activity slug (057 FR-006); undefined when none. */
-export function primarySkillForActivity(slug: string): SyllabusSkillView | undefined {
-  return index()?.primaryBySlug.get(slug);
+export function primarySkillForActivity(slug: string, subjectId?: string): SyllabusSkillView | undefined {
+  return index(subjectId)?.primaryBySlug.get(slug);
 }

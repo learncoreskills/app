@@ -3,7 +3,7 @@ import type { Competency } from "@learncoreskills/competency-model";
 import type { CompetencyMastery } from "@learncoreskills/mastery-engine";
 
 import { syllabusSkillById } from "../domain/curriculum/syllabusSkills.js";
-import { exercises } from "../domain/session/exerciseRegistry.js";
+import { exerciseName, exercises } from "../domain/session/exerciseRegistry.js";
 import { resolveContent } from "../i18n/contentStrings.js";
 
 export interface SkillTableRow {
@@ -27,12 +27,7 @@ export function skillLabelFor(competencyId: string, lang: Language = "en"): stri
       : undefined;
     return skill?.title[lang] ?? competencyId;
   }
-  const englishLabel = exercise.competencyLabels?.[competencyId] ?? exercise.label;
-  const key =
-    exercise.competencyLabels?.[competencyId] !== undefined
-      ? `exercise.${exercise.key}.competency.${competencyId}`
-      : `exercise.${exercise.key}.label`;
-  return resolveContent(key, lang, englishLabel);
+  return exerciseName(exercise, lang, competencyId);
 }
 
 /**

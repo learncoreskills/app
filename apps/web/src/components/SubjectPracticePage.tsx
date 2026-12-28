@@ -4,12 +4,13 @@ import { SkillEnrichmentCard } from "./SkillEnrichmentCard.js";
 import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 
 import { allCompetencies } from "../domain/curriculum/curriculum.js";
-import { exercises } from "../domain/session/exerciseRegistry.js";
+import { exerciseName, exercises } from "../domain/session/exerciseRegistry.js";
 import { useChildGrade } from "../hooks/useChildGrade.js";
 import { useMasterySignals } from "../hooks/useMasterySignals.js";
 import { useProfiles } from "../hooks/useProfiles.js";
 import { NotFoundPage } from "./NotFoundPage.js";
 import { useSubjectLoadState } from "../hooks/useSubjectLoadState.js";
+import { tipKey } from "../i18n/seaStrings.js";
 import { useTranslation } from "../i18n/useTranslation.js";
 import type { PracticeSessionSelection } from "../domain/session/mixedSession.js";
 import type { ExerciseDefinition } from "../domain/session/exerciseRegistry.js";
@@ -33,15 +34,14 @@ import { buildMathematicsSyllabusGrade } from "../domain/curriculum/syllabus.js"
 import { syllabusLevelIntro } from "../domain/curriculum/syllabusSkills.js";
 import { isMathTopicId, mathTopicIdsForTier, mathTopicDescription, mathTopicLabel } from "../domain/curriculum/topics.js";
 import { BuildInfo } from "./BuildInfo.js";
-import { atlasWorld } from "../domain/atlas/atlasContent.js";
-import { SPEED_WORLDS } from "../domain/sea/seaWorlds.js";
+import { openSea, seaWorld } from "../domain/sea/seaWorlds.js";
 import { stopKey } from "../domain/sea/stars.js";
 import { recordRound, useQuest } from "../hooks/useQuest.js";
 import { Landmark } from "./sea/drawings/Landmark.js";
 import { HomePicture, MapPicture } from "./sea/drawings/shapes.js";
 import { Ground } from "./sea/Ground.js";
 import { SeaFrame, type Crumb } from "./sea/SeaFrame.js";
-import { HOME_PATH, MAP_PATH, islandPath } from "./sea/seaNav.js";
+import { HOME_PATH, islandPath } from "./sea/seaNav.js";
 import { PracticeSession } from "./PracticeSession.js";
 import { GameSession } from "./GameSession.js";
 import { SessionEndScreen, type RoundStars } from "./SessionEndScreen.js";
@@ -499,17 +499,17 @@ export function SubjectPracticePage() {
     const crumbs: Crumb[] = isMath
       ? [
           { label: t("sea.home.short"), icon: <HomePicture />, onBack: () => navigate(`/${lang}${HOME_PATH}`) },
-          { label: t("sea.map.short"), icon: <MapPicture />, onBack: () => navigate(`/${lang}${MAP_PATH}`) },
+          { label: t("sea.map.short"), icon: <MapPicture />, onBack: () => navigate(`/${lang}${openSea(subjectId)?.path ?? HOME_PATH}`) },
         ]
       : [{ label: subjectLabelFor(subjectId ?? "", lang), onBack: () => handleEndAction(session, { kind: "backToList", to: session.returnPath, icon: "", labelKey: "endScreen.backToList" }) }];
     if (world !== undefined && position !== undefined) {
       crumbs.push({
-        label: atlasWorld(world)?.name[lang] ?? "",
+        label: seaWorld(world)?.name[lang] ?? "",
         icon: <Landmark world={world} />,
         onBack: () => navigate(`/${lang}${islandPath(world, position.grade)}`),
       });
     }
-    crumbs.push({ label: exercise === undefined ? t("subjectPage.activityTab") : resolveContent(`exercise.${exercise.key}.label`, lang, exercise.label) });
+    crumbs.push({ label: exercise === undefined ? t("subjectPage.activityTab") : exerciseName(exercise, lang) });
     const starCount = Object.values(quest.stars).reduce<number>((sum, n) => sum + n, 0);
 
     return (
@@ -531,9 +531,10 @@ export function SubjectPracticePage() {
                 key={`${childId}-${session.run ?? 0}-${session.selections.map((s) => `${s.exerciseKey}-${s.grade}`).join(",")}`}
                 childId={childId}
                 selections={session.selections}
-                timed={quest.timer || (world !== undefined && SPEED_WORLDS.has(world))}
+                timed={quest.timer || (world !== undefined && seaWorld(world)?.speed === true)}
                 crew={quest.crew}
-                {...(world !== undefined && { tip: t(`sea.tip.${world}` as "sea.tip.ns") })}
+                look={quest.look}
+                {...(world !== undefined && { tip: t(tipKey(world)) })}
                 {...(quest.captain !== null && { captain: quest.captain })}
                 onComplete={(result, { helped }) => finish(result, helped)}
               />

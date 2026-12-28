@@ -20,6 +20,7 @@ import { StorageUnavailableNotice } from "./components/StorageUnavailableNotice.
 import { Suspense, lazy, useEffect } from "react";
 import { SeaLoading } from "./components/sea/SeaLoading.js";
 import { isSeaSegment } from "./domain/sea/seaRoutes.js";
+import { useOpenSeas } from "./domain/sea/seaWorlds.js";
 import { SwitchKidCard } from "./components/SwitchKidCard.js";
 import { SwitchLanguageCard } from "./components/SwitchLanguageCard.js";
 import { ProfilesProvider, useProfiles } from "./hooks/useProfiles.js";
@@ -163,20 +164,19 @@ function CollectionPage() {
   );
 }
 
-/** 095: Mathematics' address space is the Math Sea (`/mathematics`, `/mathematics/fractions`, `/mathematics/fractions/g1`,
+/** 095, 096: the address space of a subject a child can play is its sea (`/mathematics`, `/mathematics/fractions`, `/mathematics/fractions/g1`,
  *  `/mathematics/fractions/g1/<activity>`). The syllabus addresses (grade first:
- *  `/mathematics/g1/fr/...`) and every other subject keep their own pages. */
+ *  `/mathematics/g1/fr/...`) and every subject still in the mist keep their own pages. */
 function SubjectOrSea() {
   const { subjectId, grade, topic, skill } = useParams<{ subjectId: string; grade?: string; topic?: string; skill?: string }>();
-  if (subjectId === "mathematics") {
+  const sea = useOpenSeas().find((s) => s.id === subjectId);
+  if (sea !== undefined && isSeaSegment(sea, grade)) {
     // Its own fallback: the frame is there while the code of the sea is on its way.
-    if (isSeaSegment(grade)) {
-      return (
-        <Suspense fallback={<SeaLoading />}>
-          <SeaPage world={grade} grade={topic} activity={skill} />
-        </Suspense>
-      );
-    }
+    return (
+      <Suspense fallback={<SeaLoading />}>
+        <SeaPage key={sea.id} sea={sea} world={grade} grade={topic} activity={skill} />
+      </Suspense>
+    );
   }
   return <SubjectPracticePage />;
 }

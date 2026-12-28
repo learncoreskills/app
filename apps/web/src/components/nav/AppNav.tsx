@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 import { isChildScreen } from "../../domain/sea/seaRoutes.js";
+import { firstSea, useOpenSeas } from "../../domain/sea/seaWorlds.js";
 
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { allCompetencies } from "../../domain/curriculum/curriculum.js";
@@ -20,7 +21,7 @@ import {
   urlSlugForRow,
 } from "../../domain/curriculum/subjectSyllabus.js";
 import { buildMathematicsSyllabusGrade } from "../../domain/curriculum/syllabus.js";
-import { exercises } from "../../domain/session/exerciseRegistry.js";
+import { exerciseName, exercises } from "../../domain/session/exerciseRegistry.js";
 import { skillsFrameworkTierLabels, type SkillsFrameworkTier } from "../../domain/curriculum/skillsFrameworkSkills.js";
 import { resolveContent } from "../../i18n/contentStrings.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
@@ -58,7 +59,7 @@ function activityLabelFor(slug: string, lang: Language): string {
   const key = activityKeyFromUrlSlug(slug);
   const exercise = exercises.find((e) => e.key === key);
   if (!exercise) return key;
-  return resolveContent(`exercise.${key}.label`, lang, exercise.label);
+  return exerciseName(exercise, lang);
 }
 
 /** The grade tier's display label for a breadcrumb crumb (e.g. "g1" -> "Grade 1"), from the same
@@ -120,7 +121,7 @@ function useBreadcrumb(): {
     return { home, crumbs: [{ label: t("nav.blog"), path: "/blog" }], skin: "professional" };
   }
   if (path.startsWith("/atlas")) {
-    return { home, crumbs: [{ label: t("sea.map.title"), path: "/atlas" }], skin: "playful" };
+    return { home, crumbs: [{ label: firstSea().name[lang], path: "/atlas" }], skin: "playful" };
   }
   if (path === "/parent") {
     return { home, crumbs: [{ label: t("nav.parentArea"), path: "/parent" }], skin: "professional" };
@@ -251,6 +252,8 @@ export function AppNav() {
   const { children, activeChildId } = useProfiles();
   const { lang, t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
+  // Also shows this bar again, or takes it away, when a subject opens.
+  const openSeas = useOpenSeas();
   // The home page needs no breadcrumb, and the child's game (095, 096) has its own frame.
   const { pathname } = useLocation();
   const segments = pathWithoutLangPrefix(pathname).split("/").filter((p) => p !== "");
@@ -340,9 +343,11 @@ export function AppNav() {
               <Link to={`/${lang}/`} className="app-nav-link" onClick={() => setMenuOpen(false)}>
                 <span aria-hidden="true">🏠</span> {t("nav.home")}
               </Link>
-              <Link to={`/${lang}/mathematics`} className="app-nav-link" onClick={() => setMenuOpen(false)}>
-                <span aria-hidden="true">🗺️</span> {t("sea.map.title")}
-              </Link>
+              {openSeas.map((sea) => (
+                <Link key={sea.id} to={`/${lang}${sea.path}`} className="app-nav-link" onClick={() => setMenuOpen(false)}>
+                  <span aria-hidden="true">🗺️</span> {sea.name[lang]}
+                </Link>
+              ))}
               <Link to={`/${lang}/mathematics/math-sheet`} className="app-nav-link" onClick={() => setMenuOpen(false)}>
                 <span aria-hidden="true">🧮</span> {t("nav.mentalMath")}
               </Link>

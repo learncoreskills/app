@@ -1,18 +1,18 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { allCompetencies } from "../domain/curriculum/curriculum.js";
-import { ATLAS_WORLDS, atlasWorldBySlug } from "../domain/atlas/atlasContent.js";
 import { ATLAS_TIERS, tierFromSegment } from "../domain/atlas/atlasContinents.js";
+import { firstSea, worldBySlug } from "../domain/sea/seaWorlds.js";
 import { deriveAtlas } from "./atlasModel.js";
 
 describe("worlds and URLs (080)", () => {
   it("uses readable, unique world slugs and still resolves the old topic ids", () => {
-    const slugs = ATLAS_WORLDS.map((w) => w.slug);
+    const slugs = firstSea().worlds.map((w) => w.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const s of slugs) expect(s).toMatch(/^[a-z]+(-[a-z]+)*$/);
-    expect(atlasWorldBySlug("fractions")?.id).toBe("fr");
-    expect(atlasWorldBySlug("fr")?.id).toBe("fr");
-    expect(atlasWorldBySlug("nope")).toBeUndefined();
+    expect(worldBySlug(firstSea(), "fractions")?.id).toBe("fr");
+    expect(worldBySlug(firstSea(), "fr")?.id).toBe("fr");
+    expect(worldBySlug(firstSea(), "nope")).toBeUndefined();
   });
 
   it("reads grade segments in either case", () => {

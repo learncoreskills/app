@@ -1,7 +1,5 @@
 import type { Language } from "@learncoreskills/preferences";
 
-import { activityDescriptions } from "./activityDescriptions.js";
-import { preschoolLabelsFr } from "./preschoolLabels.fr.js";
 
 /**
  * someimprovements.md #13: curriculum *content* translations (competency/area/domain/exercise
@@ -96,30 +94,7 @@ const en: ContentTable = {
   "skillsFramework.domain.games-logic-strategy": "Games & Logic",
   "skillsFramework.domain.general-knowledge": "General Knowledge",
 
-  // --- Exercise labels (subjects/mathematics/src/exerciseDefinitions.ts) ---
-  "exercise.addition.label": "Addition",
-  "exercise.subtraction.label": "Subtraction",
-  "exercise.multiplication.label": "Multiplication",
-  "exercise.division.label": "Division",
-  "exercise.baseline-counting-quantities.label": "Counting & Quantities",
-  "exercise.baseline-concrete-addition-subtraction.label": "Concrete Addition & Subtraction",
-  "exercise.baseline-direct-comparison.label": "Direct Comparison",
-  "exercise.baseline-calendar-time-basics.label": "Calendar & Time Basics",
-  "exercise.baseline-shape-recognition.label": "Shape Recognition",
-  "exercise.baseline-positional-language.label": "Positional Language",
-  "exercise.number-sense-counting-range.label": "Counting & Number Range",
-  "exercise.number-sense-skip-counting.label": "Skip Counting",
-  "exercise.number-sense-odd-even.label": "Odd & Even",
-  "exercise.number-sense-ordinals.label": "Ordinal Numbers",
-  "exercise.number-sense-negative-numbers.label": "Negative Numbers",
-  "exercise.number-sense-primes-factors.label": "Primes & Factors",
-  "exercise.number-sense-squares.label": "Square Numbers",
-  "exercise.number-sense-roman-numerals.label": "Roman Numerals",
-  "exercise.place-value-understanding.label": "Place Value Understanding",
-  "exercise.place-value-powers-of-ten.label": "Add/Subtract Powers of Ten",
-  "exercise.place-value-rounding.label": "Rounding",
-  "exercise.place-value-multiply-divide-ten.label": "Multiply/Divide by Powers of Ten",
-  // competencyLabels sub-entries (multi-competency exercises; keyed by competency id, same as above)
+  // --- Names of one competency inside an activity; every other activity name comes with its subject (096) ---
   "exercise.baseline-counting-quantities.competency.math.number-sense.baseline-counting": "Counting to 20",
   "exercise.baseline-counting-quantities.competency.math.number-sense.baseline-subitizing": "Subitizing to 5",
   "exercise.baseline-counting-quantities.competency.math.number-sense.baseline-digits": "Recognising digits",
@@ -225,29 +200,7 @@ const fr: ContentTable = {
   "skillsFramework.domain.games-logic-strategy": "Jeux et logique",
   "skillsFramework.domain.general-knowledge": "Culture générale",
 
-  // --- Exercise labels ---
-  "exercise.addition.label": "Addition",
-  "exercise.subtraction.label": "Soustraction",
-  "exercise.multiplication.label": "Multiplication",
-  "exercise.division.label": "Division",
-  "exercise.baseline-counting-quantities.label": "Dénombrement et quantités",
-  "exercise.baseline-concrete-addition-subtraction.label": "Addition et soustraction concrètes",
-  "exercise.baseline-direct-comparison.label": "Comparaison directe",
-  "exercise.baseline-calendar-time-basics.label": "Calendrier et notions de temps",
-  "exercise.baseline-shape-recognition.label": "Reconnaissance des formes",
-  "exercise.baseline-positional-language.label": "Vocabulaire de position",
-  "exercise.number-sense-counting-range.label": "Compter et étendue numérique",
-  "exercise.number-sense-skip-counting.label": "Compter de N en N",
-  "exercise.number-sense-odd-even.label": "Pair et impair",
-  "exercise.number-sense-ordinals.label": "Nombres ordinaux",
-  "exercise.number-sense-negative-numbers.label": "Nombres négatifs",
-  "exercise.number-sense-primes-factors.label": "Nombres premiers et facteurs",
-  "exercise.number-sense-squares.label": "Carrés parfaits",
-  "exercise.number-sense-roman-numerals.label": "Chiffres romains",
-  "exercise.place-value-understanding.label": "Comprendre la valeur de position",
-  "exercise.place-value-powers-of-ten.label": "Additionner/soustraire des puissances de dix",
-  "exercise.place-value-rounding.label": "Arrondir",
-  "exercise.place-value-multiply-divide-ten.label": "Multiplier/diviser par des puissances de dix",
+  // --- Names of one competency inside an activity ---
   "exercise.baseline-counting-quantities.competency.math.number-sense.baseline-counting": "Compter jusqu'à 20",
   "exercise.baseline-counting-quantities.competency.math.number-sense.baseline-subitizing":
     "Reconnaître jusqu'à 5",
@@ -282,16 +235,10 @@ const fr: ContentTable = {
   "syllabus.decision.REDESIGN": "En cours de refonte",
   "syllabus.alsoIn": "Aussi dans",
 
-  // --- Pre-school activity names ---
-  ...preschoolLabelsFr,
 };
 
 const tables: Record<Language, ContentTable> = { en, fr };
 
-/** The activity's one-sentence description for `lang`, or undefined when none is written yet. */
-export function activityDescription(exerciseKey: string, lang: Language): string | undefined {
-  return activityDescriptions[exerciseKey]?.[lang];
-}
 
 /** Resolves one content key for `lang`, falling back to the English entry — and, failing that, to
  *  `fallback` (typically the English display text already carried on the data itself, e.g.

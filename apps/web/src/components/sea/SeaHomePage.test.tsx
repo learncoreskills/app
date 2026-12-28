@@ -5,8 +5,9 @@ import { MemoryRouter, Route, Routes, useLocation, useNavigate, useParams } from
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { DEFAULT_CAPTAIN } from "../../domain/sea/captain.js";
-import { CREATURES } from "../../domain/sea/creatures.js";
-import { SEAS } from "../../domain/sea/seas.js";
+import { firstSea } from "../../domain/sea/seaWorlds.js";
+import { creatures } from "../../domain/sea/creatures.js";
+import { skillsFrameworkDomains } from "../../domain/curriculum/skillsFramework.js";
 import { ProfilesProvider } from "../../hooks/useProfiles.js";
 import { getQuest, updateQuest, type Quest } from "../../storage/quest.js";
 import { birthYearForGrade } from "../../testBirthYear.js";
@@ -27,7 +28,7 @@ function Probe() {
 const Collection = () => <SeaHomePage screen="collection" card={useParams().card} />;
 function Sea() {
   const { a, b, c } = useParams();
-  return <SeaPage world={a} grade={b} activity={c} />;
+  return <SeaPage sea={firstSea()} world={a} grade={b} activity={c} />;
 }
 
 let child = "";
@@ -63,7 +64,7 @@ describe("the main page (096)", () => {
     open("/en/");
     expect(screen.getByRole("heading", { level: 1, name: "Where shall we sail?" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /The Math Sea/ })).toHaveAttribute("href", "/en/mathematics");
-    expect(document.querySelectorAll(".sea-mist")).toHaveLength(SEAS.length - 1);
+    expect(document.querySelectorAll(".sea-mist")).toHaveLength(skillsFrameworkDomains.length - 1);
     await user.click(screen.getByRole("button", { name: "Science, coming later" }));
     expect(owl()).toHaveTextContent("Science: this sea is still in the mist.");
     expect(path()).toBe("/en/");
@@ -102,13 +103,39 @@ describe("the collection (096)", () => {
     open("/en/", { friends: ["tizon", "zwip"], crew: ["tizon"] });
     await user.click(screen.getByRole("link", { name: /My collection.*2 friends/ }));
     expect(path()).toBe("/en/collection");
-    expect(document.querySelectorAll("[data-creature]")).toHaveLength(CREATURES.length);
+    expect(document.querySelectorAll("[data-creature]")).toHaveLength(creatures().length);
     expect(screen.getByRole("link", { name: /Tizon.*On board/ })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Zwip.*Resting/ })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "First friends" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "The Math Sea" })).toBeInTheDocument();
     expect(document.querySelectorAll("[data-creature] .sea-shadow")).toHaveLength(2);
     expect(screen.queryByText("Plouf")).toBeNull();
+  });
+
+  it("shows the six looks of a friend, the one it has now, and how to get the others", async () => {
+    const user = userEvent.setup();
+    open("/en/collection/tizon", { look: 3 });
+    const looks = within(screen.getByRole("heading", { name: "How Tizon grows" }).parentElement!).getAllByRole("button");
+    expect(looks.map((b) => b.getAttribute("aria-label"))).toEqual([
+      "Look 1 of 6, already seen",
+      "Look 2 of 6, already seen",
+      "Look 3 of 6, now",
+      "Look 4 of 6, after 3 finished grades",
+      "Look 5 of 6, after 4 finished grades",
+      "Look 6 of 6, after 5 finished grades",
+    ]);
+    expect(looks[2]).toHaveAttribute("aria-current", "step");
+    expect(looks[2]).toHaveAttribute("aria-pressed", "true");
+    const portrait = () => document.querySelector(".sea-portrait")!.innerHTML;
+    const now = portrait();
+    await user.click(looks[5]!);
+    expect(owl()).toHaveTextContent("Finish 5 grades in all, and Tizon will look like this!");
+    expect(portrait()).not.toBe(now);
+    await user.click(looks[0]!);
+    expect(owl()).toHaveTextContent("Tizon looked like this before.");
+    await user.click(looks[2]!);
+    expect(owl()).toHaveTextContent("Tizon takes away one wrong answer.");
+    expect(portrait()).toBe(now);
   });
 
   it("opens a friend's page, where it comes aboard or rests", async () => {

@@ -1,6 +1,6 @@
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
-import { getLoadedSubjectModule } from "../session/subjectLoader.js";
+import { loadedSubjects } from "../session/subjectLoader.js";
 
 /**
  * 057 progress alias map (contracts/progress-alias-map.md): old competency id -> skill competency ids.
@@ -11,9 +11,10 @@ export type AliasMap = Readonly<Record<string, readonly string[]>>;
 
 const EMPTY_MAP: AliasMap = {};
 
-/** The loaded subject's alias map ({} until it loads, or for a subject published without one). */
+/** The loaded subjects' alias maps as one: competency ids start with their subject, so they never meet. */
 export function loadedAliasMap(): AliasMap {
-  return (getLoadedSubjectModule("math") as { aliasMap?: AliasMap } | undefined)?.aliasMap ?? EMPTY_MAP;
+  const maps = loadedSubjects().flatMap((mod) => (mod.aliasMap === undefined ? [] : [mod.aliasMap]));
+  return maps.length > 1 ? (Object.assign({}, ...maps) as AliasMap) : (maps[0] ?? EMPTY_MAP);
 }
 
 /** True when an old competency id is credited through the alias map: its practice is shown under the

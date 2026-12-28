@@ -8,6 +8,7 @@ import type { NormalizedQuestion, NormalizedSession } from "../domain/session/ex
 import { questionTip, sayableAnswer } from "../domain/session/help.js";
 import type { Captain } from "../domain/sea/captain.js";
 import { creature, type CreatureId } from "../domain/sea/creatures.js";
+import type { Look } from "../domain/sea/growth.js";
 import { useItemSignals } from "../hooks/useItemSignals.js";
 import { usePracticeSession, type QuestionResult, type SessionSummary } from "../hooks/usePracticeSession.js";
 import type { ParamKey, ParamsByKey } from "../i18n/strings.js";
@@ -15,6 +16,7 @@ import { resolveExerciseForQuestion } from "../domain/session/practiceSession.js
 import { useTranslation } from "../i18n/useTranslation.js";
 import { CREATURE_NAMES } from "../i18n/seaStrings.js";
 import { Creature } from "./sea/drawings/Creature.js";
+import { Prepared } from "./sea/Prepared.js";
 import { OwlSays } from "./sea/SeaFrame.js";
 import { SessionTrack } from "./sea/SessionTrack.js";
 import type { PracticeSessionSelection } from "../domain/session/mixedSession.js";
@@ -35,6 +37,8 @@ export interface PracticeSessionProps {
   timed?: boolean;
   /** Creatures on board: one of them may help once per round. */
   crew?: readonly CreatureId[];
+  /** How far they have grown. */
+  look?: Look;
   /** A mixed review: no powers. */
   review?: boolean;
   /** Questions composed by the caller (a review). */
@@ -63,13 +67,19 @@ function toSignalItem(question: NormalizedQuestion, selections: PracticeSessionS
   };
 }
 
-export function PracticeSession({
+/** A round of questions, once the activities it asks from have been downloaded. */
+export function PracticeSession(props: PracticeSessionProps) {
+  return <Prepared keys={props.selections.map((s) => s.exerciseKey)}>{() => <Round {...props} />}</Prepared>;
+}
+
+function Round({
   childId,
   selections,
   onComplete,
   feedbackDelayMs,
   timed = false,
   crew = NO_CREW,
+  look = 1,
   review = false,
   session,
   tip,
@@ -272,7 +282,7 @@ export function PracticeSession({
                 disabled={!canHelp(id)}
                 onClick={() => askForHelp(id)}
               >
-                <Creature id={id} />
+                <Creature id={id} look={look} />
               </button>
             ))}
           </div>

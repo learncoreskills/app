@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { allCompetencies } from "../domain/curriculum/curriculum.js";
-import { ATLAS_WORLDS } from "../domain/atlas/atlasContent.js";
+import { firstSea } from "../domain/sea/seaWorlds.js";
 import { exercises } from "../domain/session/exerciseRegistry.js";
 import { mathTopics } from "../domain/curriculum/topics.js";
 import { deriveAtlas, starsInAtlas } from "./atlasModel.js";
@@ -10,11 +10,11 @@ describe("world content (080)", () => {
   it("gives every Mathematics topic a world, and every world a topic", () => {
     const topics = mathTopics().map((t) => t.id).sort();
     expect(topics.length).toBeGreaterThan(0);
-    expect(ATLAS_WORLDS.map((w) => w.id).sort()).toEqual(topics);
+    expect(firstSea().worlds.map((w) => w.id).sort()).toEqual(topics);
   });
 
   it("names every world in both languages", () => {
-    for (const w of ATLAS_WORLDS) {
+    for (const w of firstSea().worlds) {
       expect(w.name.fr.length).toBeGreaterThan(0);
     }
   });

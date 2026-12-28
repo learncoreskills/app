@@ -97,4 +97,13 @@ describe("export, restore and delete", () => {
     expect(window.localStorage.getItem(questKey(CHILD))).toBeNull();
     expect(getQuest(CHILD)).toEqual(emptyQuest());
   });
+
+  it("keeps how far the creatures have grown: never smaller, and look 1 for an older or unreadable file", () => {
+    updateQuest(CHILD, (q) => ({ ...q, friends: ["tizon"], look: 3 }));
+    restoreQuest(CHILD, { ...emptyQuest(), look: 2 });
+    expect(getQuest(CHILD).look).toBe(3);
+    restoreQuest(CHILD, { ...emptyQuest(), look: 5 });
+    expect(getQuest(CHILD).look).toBe(5);
+    for (const look of [undefined, 0, 7, "2"]) expect(sanitizeQuest({ ...emptyQuest(), look }).look).toBe(1);
+  });
 });

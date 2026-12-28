@@ -4,9 +4,8 @@ import { recordAnswer } from "@learncoreskills/progress-store";
 import type { ActivityHelp, ActivityResultItem } from "@learncoreskills/subject-contract";
 
 import { addSignal } from "../../storage/progressCache.js";
-import { getExerciseByKey, type ExerciseDefinition, type NormalizedSession } from "./exerciseRegistry.js";
+import { getExerciseByKey, pluginOf, type ExerciseDefinition, type NormalizedSession } from "./exerciseRegistry.js";
 import type { PracticeSessionSelection } from "./mixedSession.js";
-import { pluginRegistry } from "./pluginRegistry.js";
 
 const SESSION_LENGTH = 10;
 const QUESTION_TIMEOUT_MS = 30000;
@@ -143,9 +142,8 @@ export function submitAnswer(
 ): AnsweredQuestion {
   const question = state.session.questions[state.currentIndex]!;
   const exercise = resolveExerciseForQuestion(question.raw, selections);
-  const plugin = pluginRegistry.getPlugin(exercise.pluginId)!;
 
-  const { correct } = plugin.validateAnswer(question.raw as Question, rawAnswer);
+  const { correct } = pluginOf(exercise).validateAnswer(question.raw as Question, rawAnswer);
   const timeMs = Date.now() - state.questionStartedAt;
   return {
     feedback: { correct, reason: "submission" },

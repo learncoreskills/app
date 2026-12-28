@@ -21,6 +21,7 @@ function seedFakeMathModule(): void {
     subjectId: "math",
     competencies: [],
     plugins: [],
+    exercises: [],
     skillsReference: fakeSkillsReference,
     register: () => {},
   };

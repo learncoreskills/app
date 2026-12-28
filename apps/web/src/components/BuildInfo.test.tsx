@@ -91,6 +91,7 @@ describe("BuildInfo", () => {
       subjectId: "seeded-subject",
       competencies: [],
       plugins: [],
+      exercises: [],
       register: () => {},
     });
 

@@ -1,12 +1,7 @@
 import type { Competency, Subject } from "@learncoreskills/competency-model";
 
-import { getLoadedSubjectModule, subscribeToSubjectLoader } from "../session/subjectLoader.js";
-
-/** The only subject this feature introduces (FR-013) — mathematics is the sole subject with real
- *  tracked content today. Its own competency/area data lives in the subjects/mathematics repo
- *  (029-independent-deployment) and is read here as a live view over whatever the runtime loader
- *  has resolved, rather than statically imported. */
-const MATH_SUBJECT_ID = "math";
+import { FIRST_SUBJECT_ID } from "../session/subjectDirectory.js";
+import { getLoadedSubjectModule, loadedSubjects, subscribeToSubjectLoader } from "../session/subjectLoader.js";
 
 export const mathematicsSubject: Subject = {
   id: "mathematics",
@@ -24,13 +19,12 @@ export const subjectLabels: Record<string, string> = {
 };
 
 interface MathSubjectModuleShape {
-  competencies: Competency[];
   mathematicsAreas: MathematicsArea[];
   getMathematicsAreaForCompetency: (competency: Competency) => string | undefined;
 }
 
 function loadedMathModule(): MathSubjectModuleShape | undefined {
-  return getLoadedSubjectModule(MATH_SUBJECT_ID) as
+  return getLoadedSubjectModule(FIRST_SUBJECT_ID) as
     | (MathSubjectModuleShape & { subjectId: string })
     | undefined;
 }
@@ -45,7 +39,7 @@ export interface MathematicsArea {
 }
 
 /**
- * Every competency the currently-loaded subject(s) know about — empty until mathematics finishes
+ * Every competency the currently-loaded subject(s) know about — empty until one finishes
  * loading (subjectLoader.ts), per FR-002. A real (non-Proxy) array kept in sync with the loader by
  * mutation (see exerciseRegistry.ts for why a Proxy-based live view isn't used — it doesn't play
  * correctly with Array.prototype methods). Every existing consumer (`useMastery`, the radar
@@ -68,11 +62,10 @@ subscribeToSubjectLoader(() => {
 syncCurriculumFromLoader();
 
 function syncCurriculumFromLoader(): void {
-  const mod = loadedMathModule();
   allCompetencies.length = 0;
-  allCompetencies.push(...(mod?.competencies ?? []));
+  allCompetencies.push(...loadedSubjects().flatMap((mod) => mod.competencies));
   mathematicsAreas.length = 0;
-  mathematicsAreas.push(...(mod?.mathematicsAreas ?? []));
+  mathematicsAreas.push(...(loadedMathModule()?.mathematicsAreas ?? []));
 }
 
 /**

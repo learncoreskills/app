@@ -6,6 +6,8 @@ import {
 } from "@learncoreskills/subject-contract";
 
 import type { SubjectLoadState } from "./subjectLoadState.js";
+import { adoptSubject } from "./adoptSubject.js";
+import { folderOf } from "./subjectDirectory.js";
 import type { SubjectsIndex } from "./subjectsIndex.js";
 
 /** The framework's own accepted @learncoreskills/subject-contract version range. A subject is
@@ -50,6 +52,11 @@ export function getLoadedSubjectModule(subjectId: string): SubjectModule | undef
   return subjectRecords.get(subjectId)?.module;
 }
 
+/** Every subject that has loaded, in the order they were asked for. */
+export function loadedSubjects(): SubjectModule[] {
+  return [...subjectRecords.values()].flatMap((record) => record.module ?? []);
+}
+
 /** The manifest fetched to load a subject once `getSubjectLoadState(subjectId) === "ready"`;
  *  undefined otherwise (loading, unavailable, or unknown subjectId) — mirrors
  *  `getLoadedSubjectModule`'s contract (contracts/subject-load-state-contract.md, 042). */
@@ -73,12 +80,9 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   });
 }
 
-// Subject ids (e.g. "math", the competency-id prefix) can differ from the published folder name.
-const SUBJECT_PUBLISH_FOLDER: Record<string, string> = { math: "mathematics" };
-
 async function fetchManifest(subjectId: string): Promise<SubjectManifest> {
-  const folder = SUBJECT_PUBLISH_FOLDER[subjectId] ?? subjectId;
-  const response = await fetch(`/subjects/${folder}/manifest.json`);
+  // Always asked again: the bundles it names are replaced by every publication.
+  const response = await fetch(`/subjects/${folderOf(subjectId)}/manifest.json`, { cache: "no-cache" });
   if (!response.ok) {
     throw new Error(`manifest fetch failed for subject "${subjectId}": ${response.status}`);
   }
@@ -95,7 +99,7 @@ async function loadSubjectModule(subjectId: string, manifest: SubjectManifest): 
     );
   }
 
-  const imported = (await import(/* @vite-ignore */ manifest.entryUrl)) as {
+  const imported = (await import(/* @vite-ignore */ manifest.coreUrl ?? manifest.entryUrl)) as {
     default: () => SubjectModule | Promise<SubjectModule>;
   };
   const mod = await imported.default();
@@ -107,7 +111,7 @@ async function loadSubjectModule(subjectId: string, manifest: SubjectManifest): 
   }
 
   await mod.register();
-  return mod;
+  return adoptSubject(mod);
 }
 
 /**
@@ -194,7 +198,7 @@ export function resetSubjectLoaderForTests(): void {
 export function seedSubjectForTests(subjectId: string, mod: SubjectModule): void {
   subjectRecords.set(subjectId, {
     state: "ready",
-    module: mod,
+    module: adoptSubject(mod),
     manifest: undefined,
     promise: undefined,
   });

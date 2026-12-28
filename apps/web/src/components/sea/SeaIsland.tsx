@@ -1,12 +1,12 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 
-import { atlasWorld } from "../../domain/atlas/atlasContent.js";
 import { ATLAS_TIERS, GRADE_NAME, tierFromSegment } from "../../domain/atlas/atlasContinents.js";
 import type { SkillsFrameworkTier } from "../../domain/curriculum/skillsFrameworkSkills.js";
 import type { Captain } from "../../domain/sea/captain.js";
 import { hornProgress, nextStep, pieceProgress, recommendedStop, stopsAt } from "../../domain/sea/questLogic.js";
-import { groupOfHelper, groupOfKey, islanderOf, neighbour } from "../../domain/sea/seaWorlds.js";
+import { groupOfHelper, groupOfKey, islanderOf, neighbour, seaWorld } from "../../domain/sea/seaWorlds.js";
+import { prepareActivities } from "../../domain/session/exerciseRegistry.js";
 import type { Quest } from "../../hooks/useQuest.js";
 import { CREATURE_NAMES, ISLANDER_NAMES } from "../../i18n/seaStrings.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
@@ -89,7 +89,7 @@ export function SeaIsland({ atlas, quest, captain, world, tier, questTier }: Sea
   const sail = useSail();
   const scroller = useRef<HTMLDivElement>(null);
   const here: Place = `island:${world}`;
-  const name = (id: string) => atlasWorld(id)!.name[lang];
+  const name = (id: string) => seaWorld(id)!.name[lang];
 
   const stops = stopsAt(atlas, world, tier);
   const current = recommendedStop(stops);
@@ -111,6 +111,9 @@ export function SeaIsland({ atlas, quest, captain, world, tier, questTier }: Sea
     const inFirstView = top + STOP_HEIGHT * 0.8 <= el.clientHeight;
     el.scrollTop = inFirstView ? 0 : top - el.clientHeight / 2 + STOP_HEIGHT / 2;
   }, [world, tier]);
+
+  // The island's games are on their way while the child chooses one; the game itself deals with a failure.
+  useEffect(() => void prepareActivities(stopsAt(atlas, world, tier).map((s) => s.key)), [world, tier]);
 
   const play = (stop: AtlasCountry) => sail.deeper(stop.path, here);
   const sailOn = () => {
@@ -184,7 +187,7 @@ export function SeaIsland({ atlas, quest, captain, world, tier, questTier }: Sea
                 data-stop="review"
                 aria-label={friend ? `${CREATURE_NAMES[keyGroup.creature]}, ${t("sea.review.title")}` : t("sea.island.whoIsThere")}
               >
-                <Creature id={keyGroup.creature} shadow={!friend} />
+                <Creature id={keyGroup.creature} look={quest.look} shadow={!friend} />
               </Link>
               <div className="sea-bubble">
                 <p>
@@ -238,7 +241,7 @@ export function SeaIsland({ atlas, quest, captain, world, tier, questTier }: Sea
           </div>
         </div>
       </div>
-      <nav className="sea-neighbours" aria-label={t("sea.map.title")}>
+      <nav className="sea-neighbours" aria-label={atlas.sea.name[lang]}>
         <Link replace className="sea-w" style={worldVars(before)} to={sail.to(islandPath(before))} state={sail.state} aria-label={`${t("sea.island.previous")}: ${name(before)}`}>
           <span aria-hidden="true">←</span>
           <Landmark world={before} className="sea-neighbour-picture" />

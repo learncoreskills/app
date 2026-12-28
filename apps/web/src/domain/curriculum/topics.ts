@@ -1,13 +1,14 @@
 import type { Language } from "@learncoreskills/preferences";
 
+import { FIRST_SUBJECT_ID } from "../session/subjectDirectory.js";
 import { getLoadedSubjectModule } from "../session/subjectLoader.js";
 import type { SkillsFrameworkTier } from "./skillsFrameworkSkills.js";
 
 /**
- * Mathematics topics: the 16 grade-independent groupings of the detailed syllabus (057), read from
- * the loaded subject module's `syllabus.topics`. The topic id is the lower-cased topic code
+ * A subject's topics (mathematics unless a subject is named): the grade-independent groupings of the detailed
+ * syllabus (057), 16 in mathematics, read from the loaded subject module's `syllabus.topics`. The topic id is the lower-cased topic code
  * (`"op"`, `"fr"`...), used as the URL slug (`/:lang/mathematics/:grade/:topic[/activity]`) and as
- * the Syllabus/Activity tab filter. Empty until the mathematics module has loaded (or, at build
+ * the Syllabus/Activity tab filter. Empty until the subject's module has loaded (or, at build
  * time, until the prerender script hands the dataset over).
  */
 export interface MathTopic {
@@ -36,9 +37,9 @@ export function setPrerenderSyllabus(syllabus: SyllabusData | undefined): void {
   prerenderSyllabus = syllabus;
 }
 
-export function loadedSyllabus(): SyllabusData | undefined {
-  if (prerenderSyllabus !== undefined) return prerenderSyllabus;
-  return (getLoadedSubjectModule("math") as { syllabus?: SyllabusData } | undefined)?.syllabus;
+export function loadedSyllabus(subjectId = FIRST_SUBJECT_ID): SyllabusData | undefined {
+  if (prerenderSyllabus !== undefined && subjectId === FIRST_SUBJECT_ID) return prerenderSyllabus;
+  return getLoadedSubjectModule(subjectId)?.syllabus as SyllabusData | undefined;
 }
 
 interface TopicIndex {
@@ -50,12 +51,13 @@ interface TopicIndex {
 
 const EMPTY_INDEX: TopicIndex = { topics: [], topicBySkillId: new Map(), topicByReferenceRow: new Map(), topicIdsByLevel: new Map() };
 
-let cache: { source: SyllabusData; index: TopicIndex } | undefined;
+const cache = new WeakMap<SyllabusData, TopicIndex>();
 
-function topicIndex(): TopicIndex {
-  const source = loadedSyllabus();
+function topicIndex(subjectId?: string): TopicIndex {
+  const source = loadedSyllabus(subjectId);
   if (source === undefined) return EMPTY_INDEX;
-  if (cache?.source === source) return cache.index;
+  const seen = cache.get(source);
+  if (seen !== undefined) return seen;
   const topics: MathTopic[] = source.topics.map((topic) => ({
     id: topic.code.toLowerCase(),
     code: topic.code,
@@ -77,21 +79,21 @@ function topicIndex(): TopicIndex {
   const topicIdsByLevel = new Map<string, string[]>();
   for (const [level, set] of present) topicIdsByLevel.set(level, topics.filter((t) => set.has(t.id)).map((t) => t.id));
   const index = { topics, topicBySkillId, topicByReferenceRow, topicIdsByLevel };
-  cache = { source, index };
+  cache.set(source, index);
   return index;
 }
 
-/** The 16 topics of the loaded syllabus, in dataset order; empty before the module has loaded. */
-export function mathTopics(): MathTopic[] {
-  return topicIndex().topics;
+/** The topics of the loaded syllabus, in dataset order; empty before the module has loaded. */
+export function mathTopics(subjectId?: string): MathTopic[] {
+  return topicIndex(subjectId).topics;
 }
 
 export function isMathTopicId(id: string | undefined): id is string {
   return id !== undefined && topicIndex().topics.some((topic) => topic.id === id);
 }
 
-export function mathTopicLabel(id: string, lang: Language): string {
-  return topicIndex().topics.find((topic) => topic.id === id)?.label[lang] ?? id;
+export function mathTopicLabel(id: string, lang: Language, subjectId?: string): string {
+  return topicIndex(subjectId).topics.find((topic) => topic.id === id)?.label[lang] ?? id;
 }
 
 export function mathTopicDescription(id: string, lang: Language): string {
@@ -118,8 +120,7 @@ export function setPrerenderSkillReferenceIds(ids: ReferenceIdsByTier): void {
  *  `skillsFrameworkSkillsByDomain.mathematics[tier]`. Empty until the mathematics module has
  *  loaded (or when the loaded module predates `skillReferenceIds`). */
 export function mathReferenceIds(tier: SkillsFrameworkTier): string[] {
-  const loaded = getLoadedSubjectModule("math") as { skillReferenceIds?: ReferenceIdsByTier } | undefined;
-  return prerenderReferenceIds[tier] ?? loaded?.skillReferenceIds?.[tier] ?? [];
+  return prerenderReferenceIds[tier] ?? getLoadedSubjectModule(FIRST_SUBJECT_ID)?.skillReferenceIds?.[tier] ?? [];
 }
 
 /** The topic of the bullet at `index` in `tier`'s Mathematics list (legacy bullet adapter: the

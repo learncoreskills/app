@@ -1,10 +1,9 @@
 import { useState } from "react";
 
-import { atlasWorld } from "../../domain/atlas/atlasContent.js";
 import type { SkillsFrameworkTier } from "../../domain/curriculum/skillsFrameworkSkills.js";
 import type { Captain } from "../../domain/sea/captain.js";
 import { REVIEW_QUESTIONS_PER_ISLAND, hornProgress, reviewPassed, stopsAt, weakestIsland } from "../../domain/sea/questLogic.js";
-import type { SeaGroup } from "../../domain/sea/seaWorlds.js";
+import { seaWorld, type SeaGroup } from "../../domain/sea/seaWorlds.js";
 import { composeReview } from "../../domain/session/reviewSession.js";
 import { recordReview, type Quest, type ReviewRecord } from "../../hooks/useQuest.js";
 import { CREATURE_NAMES } from "../../i18n/seaStrings.js";
@@ -14,8 +13,9 @@ import { PracticeSession, type SessionDetails } from "../PracticeSession.js";
 import { Creature } from "./drawings/Creature.js";
 import { Shell } from "./drawings/shapes.js";
 import { Ground } from "./Ground.js";
+import { Prepared } from "./Prepared.js";
 import { OwlSays } from "./SeaFrame.js";
-import { COLLECTION_PATH, MAP_PATH, islandPath, useSail } from "./seaNav.js";
+import { COLLECTION_PATH, islandPath, useSail } from "./seaNav.js";
 
 export interface SeaReviewProps {
   atlas: Atlas;
@@ -27,13 +27,21 @@ export interface SeaReviewProps {
 }
 
 /** The challenge of a key island: two questions from each island of the group, no powers, and a creature to meet. */
-export function SeaReview({ atlas, quest, captain, childId, group, tier }: SeaReviewProps) {
+export function SeaReview(props: SeaReviewProps) {
+  const { atlas, quest, group, tier } = props;
+  const [open] = useState(() => hornProgress(atlas, group, tier).ready || quest.friends.includes(group.creature));
+  const keys = open ? islandsOf(group).flatMap((world) => stopsAt(atlas, world, tier).map((s) => s.key)) : [];
+  return <Prepared keys={keys}>{() => <Review {...props} open={open} />}</Prepared>;
+}
+
+const islandsOf = (group: SeaGroup): string[] => [...group.helpers.map((h) => h.world), group.keyWorld];
+
+function Review({ atlas, quest, captain, childId, group, tier, open }: SeaReviewProps & { open: boolean }) {
   const { t, lang } = useTranslation();
   const sail = useSail();
-  const islands = [...group.helpers.map((h) => h.world), group.keyWorld];
   const [run] = useState(() =>
-    composeReview(
-      islands.map((world) => {
+    !open ? null : composeReview(
+      islandsOf(group).map((world) => {
         const stops = stopsAt(atlas, world, tier);
         const known = stops.filter((s) => s.stars >= 2);
         // What the child practised, when there is enough of it; otherwise anything of the grade.
@@ -55,13 +63,13 @@ export function SeaReview({ atlas, quest, captain, childId, group, tier }: SeaRe
         <Ground world={group.keyWorld} />
         <div className="sea-game-body">
           <div className="sea-card">
-            <Creature id={group.creature} shadow className="sea-big-creature" />
+            <Creature id={group.creature} look={quest.look} shadow className="sea-big-creature" />
             <Shell won={horn.won} className="sea-big-shell" />
             <p>{t("sea.island.pieces", { won: horn.won, needed: horn.needed })}</p>
           </div>
           <OwlSays
             say={t("sea.island.hornNotReady")}
-            action={{ label: t("sea.island.search"), onClick: () => sail.swap(horn.missing === undefined ? MAP_PATH : islandPath(horn.missing)) }}
+            action={{ label: t("sea.island.search"), onClick: () => sail.swap(horn.missing === undefined ? atlas.sea.path : islandPath(horn.missing)) }}
           />
         </div>
       </div>
@@ -93,6 +101,7 @@ export function SeaReview({ atlas, quest, captain, childId, group, tier }: SeaRe
             session={run!.session}
             review
             crew={quest.crew}
+            look={quest.look}
             captain={captain}
             onComplete={(summary, details) => finish(summary.correct, summary.total, details)}
           />
@@ -108,7 +117,7 @@ export function SeaReview({ atlas, quest, captain, childId, group, tier }: SeaRe
       <Ground world={group.keyWorld} />
       <div className="sea-game-body">
         <div className="sea-card">
-          <Creature id={group.creature} shadow={!passed && !friend} className={`sea-big-creature${passed ? " sea-big-creature--here" : ""}`} />
+          <Creature id={group.creature} look={quest.look} shadow={!passed && !friend} className={`sea-big-creature${passed ? " sea-big-creature--here" : ""}`} />
           <h1>{end.isNew ? t("sea.review.joined", { name }) : t("sea.end.score", { correct: end.correct, total: end.total })}</h1>
           {end.isNew && <p>{t("sea.end.score", { correct: end.correct, total: end.total })}</p>}
           {!passed && <p>{t("sea.review.keepHorn")}</p>}
@@ -120,7 +129,7 @@ export function SeaReview({ atlas, quest, captain, childId, group, tier }: SeaRe
           />
         ) : (
           <OwlSays
-            say={t("sea.review.lost", { island: atlasWorld(practise)!.name[lang] })}
+            say={t("sea.review.lost", { island: seaWorld(practise)!.name[lang] })}
             action={{ label: t("sea.review.practise"), onClick: () => sail.swap(islandPath(practise, tier)) }}
           />
         )}

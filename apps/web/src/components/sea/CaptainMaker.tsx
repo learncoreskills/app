@@ -40,13 +40,13 @@ export function CaptainMaker({ look: saved, needsStarter, onDone }: CaptainMaker
         <div className="sea-cards">
           {STARTERS.map((id) => (
             <button key={id} type="button" className="sea-pick" aria-pressed={starter === id} onClick={() => setStarter(id)}>
-              <Creature id={id} />
+              <Creature id={id} look={1} />
               <strong>{CREATURE_NAMES[id]}</strong>
               <small>{t(`sea.element.${id}`)}</small>
             </button>
           ))}
         </div>
-        <Creature id={starter} className="sea-big-creature sea-big-creature--here" />
+        <Creature id={starter} look={1} className="sea-big-creature sea-big-creature--here" />
         <p className="sea-sheet-note">{t("sea.crew.says", { name: CREATURE_NAMES[starter], what: t(`sea.power.${creature(starter).power}`) })}</p>
         <OwlSays say={t("sea.captain.askStarter", { name: CREATURE_NAMES[starter] })} action={{ label: t("sea.captain.yes"), onClick: () => onDone(look, starter) }} />
       </div>

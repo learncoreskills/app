@@ -9,6 +9,7 @@ configure({ asyncUtilTimeout: 10000 });
 import mathSubjectEntry from "@learncoreskills/subject-math";
 
 import { resetBlogPostsForTests, resetNarrativeDocsForTests } from "./content/index.js";
+import { resetSubjectsForTests } from "./domain/session/subjectDirectory.js";
 import { seedSubjectForTests } from "./domain/session/subjectLoader.js";
 
 /**
@@ -26,6 +27,7 @@ import { seedSubjectForTests } from "./domain/session/subjectLoader.js";
  * own `beforeEach`, which runs after this one and so overrides it for that test.
  */
 beforeEach(async () => {
+  resetSubjectsForTests();
   const mod = await mathSubjectEntry();
   await mod.register();
   seedSubjectForTests("math", mod);

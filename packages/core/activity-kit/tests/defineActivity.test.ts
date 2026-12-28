@@ -35,6 +35,11 @@ describe("defineActivity (base activity)", () => {
     expect(bad.generateQuestion(1, 1).competencyId).toBe("c-add");
   });
 
+  it("refuses a standalone game, which has no question generator", () => {
+    const manifest = { ...numericManifest, format: "game" as const, game: { protocol: 1, world: "chronia", languages: ["en", "fr"] } };
+    expect(() => defineActivity(numericDefinition({ manifest }))).toThrow(/game\.html/);
+  });
+
   it("throws for a tier outside manifest.tiers", () => {
     const a = numericActivity();
     expect(() => a.generateQuestion(3, 1)).toThrow(/tier 3 is not offered/);

@@ -5,12 +5,13 @@ import { GRADE_FROM_TIER } from "../../domain/curriculum/subjectSyllabus.js";
 import type { EndScreenAction } from "../../domain/curriculum/navContext.js";
 import type { Captain } from "../../domain/sea/captain.js";
 import type { CreatureId } from "../../domain/sea/creatures.js";
+import { isNewShape } from "../../domain/sea/growth.js";
 import { hornProgress, pieceProgress, starterDue, stepAfterRound } from "../../domain/sea/questLogic.js";
-import { SPEED_WORLDS, groupOfHelper, islanderOf } from "../../domain/sea/seaWorlds.js";
+import { groupOfHelper, islanderOf, seaWorld } from "../../domain/sea/seaWorlds.js";
 import { exercises } from "../../domain/session/exerciseRegistry.js";
 import type { SessionSummary } from "../../hooks/usePracticeSession.js";
 import { befriend, recordRound, type Quest } from "../../hooks/useQuest.js";
-import { CREATURE_NAMES, ISLANDER_NAMES } from "../../i18n/seaStrings.js";
+import { CREATURE_NAMES, ISLANDER_NAMES, tipKey } from "../../i18n/seaStrings.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import type { Atlas, AtlasCountry } from "../../report/atlasModel.js";
 import { GameSession } from "../GameSession.js";
@@ -56,6 +57,10 @@ export function SeaGame({ atlas, quest, captain, childId, change, world, tier, q
     setJoined((all) => [...all, due]);
   }, [due]);
 
+  // A finished grade also makes the whole crew grow (`useGrowth`, on the page around this one).
+  const [lookBefore, setLookBefore] = useState(quest.look);
+  const grown = end !== null && quest.look > lookBefore;
+
   function finish(summary: SessionSummary, helped = false): void {
     const earned = recordRound(childId, tier, stop.key, { ...summary, helped });
     setEnd({ summary, stars: { earned, gained: Math.max(0, earned - stop.stars), helped }, hadPiece: piece.won });
@@ -68,6 +73,7 @@ export function SeaGame({ atlas, quest, captain, childId, change, world, tier, q
     if (action.kind === "playAgain" || next === null) {
       setEnd(null);
       setJoined([]);
+      setLookBefore(quest.look);
       setRun((n) => n + 1);
       return;
     }
@@ -90,9 +96,10 @@ export function SeaGame({ atlas, quest, captain, childId, change, world, tier, q
             key={run}
             childId={childId}
             selections={[{ exerciseKey: stop.key, grade }]}
-            timed={SPEED_WORLDS.has(world) || quest.timer}
+            timed={seaWorld(world)?.speed === true || quest.timer}
             crew={quest.crew}
-            tip={t(`sea.tip.${world}` as "sea.tip.ns")}
+            look={quest.look}
+            tip={t(tipKey(world))}
             captain={captain}
             onComplete={(summary, { helped }) => finish(summary, helped)}
           />
@@ -113,9 +120,17 @@ export function SeaGame({ atlas, quest, captain, childId, change, world, tier, q
                 <p>{t("sea.end.piece", { name: ISLANDER_NAMES[islander], won: horn.won, needed: horn.needed })}</p>
               </div>
             )}
+            {grown && (
+              <div className={`sea-grown${isNewShape(quest.look) ? " sea-grown--shape" : ""}`}>
+                {quest.crew.map((id) => (
+                  <Creature key={id} id={id} look={quest.look} />
+                ))}
+                <p>{t(isNewShape(quest.look) ? "sea.grow.newShape" : "sea.grow.more")}</p>
+              </div>
+            )}
             {joined.map((id) => (
               <div key={id} className="sea-won">
-                <Creature id={id} />
+                <Creature id={id} look={quest.look} />
                 <p>{t("sea.review.joined", { name: CREATURE_NAMES[id] })}</p>
               </div>
             ))}

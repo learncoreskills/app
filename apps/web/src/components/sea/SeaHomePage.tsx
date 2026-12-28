@@ -1,5 +1,7 @@
-import { CREATURES, type CreatureId } from "../../domain/sea/creatures.js";
-import { useAtlas } from "../../hooks/useAtlas.js";
+import { creatures, type CreatureId } from "../../domain/sea/creatures.js";
+import { useOpenSeas } from "../../domain/sea/seaWorlds.js";
+import { useAtlases } from "../../hooks/useAtlas.js";
+import { useGrowth } from "../../hooks/useGrowth.js";
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { useQuest } from "../../hooks/useQuest.js";
 import { CREATURE_NAMES } from "../../i18n/seaStrings.js";
@@ -30,10 +32,13 @@ export function SeaHomePage({ screen, card }: SeaHomePageProps) {
   const sail = useSail();
   const { children, activeChildId } = useProfiles();
   const childId = children.find((c) => c.id === activeChildId)?.id ?? null;
-  // Also starts loading mathematics, so its map is there sooner.
-  const { atlas, ready } = useAtlas(childId);
+  // Also starts loading the open subjects, so their maps are there sooner.
+  const seas = useAtlases(childId, useOpenSeas());
+  const ready = seas.every((s) => s.ready);
+  const loaded = seas.flatMap((s) => (s.ready && s.atlas !== null ? [s.atlas] : []));
   const { quest, change } = useQuest(childId);
-  const stars = ready && atlas !== null ? atlas.stars : Object.values(quest.stars).reduce<number>((sum, n) => sum + n, 0);
+  useGrowth(loaded, change);
+  const stars = ready ? loaded.reduce((sum, atlas) => sum + atlas.stars, 0) : Object.values(quest.stars).reduce<number>((sum, n) => sum + n, 0);
 
   const homeCrumb: Crumb = { label: t("sea.home.short"), icon: <HomePicture />, onBack: () => sail.up("home", HOME_PATH) };
   if (childId === null) return <NoPlayer crumbs={[homeCrumb]} title={t(screen === "home" ? "sea.home.title" : "sea.collection.title")} />;
@@ -44,7 +49,7 @@ export function SeaHomePage({ screen, card }: SeaHomePageProps) {
     if (screen === "home") return { is: "home", key: "home", kind: "other" };
     if (card === undefined) return { is: "collection", key: "collection", kind: "other" };
     if (card === "captain") return { is: "captain", key: "captain", kind: "other" };
-    const found = CREATURES.find((c) => c.id === card);
+    const found = creatures().find((c) => c.id === card);
     return found === undefined ? { is: "lost", key: "lost", kind: "other" } : { is: "creature", key: `creature:${found.id}`, kind: "other", id: found.id };
   })();
 
@@ -58,11 +63,11 @@ export function SeaHomePage({ screen, card }: SeaHomePageProps) {
   const render = (v: View) => {
     switch (v.is) {
       case "home":
-        return <SeasHome quest={quest} captain={captain} stars={stars} />;
+        return <SeasHome quest={quest} captain={captain} seas={seas} />;
       case "collection":
         return <SeaCollection quest={quest} captain={captain} />;
       case "creature":
-        return <SeaCreaturePage id={v.id} quest={quest} atlas={ready ? atlas : null} change={change} />;
+        return <SeaCreaturePage id={v.id} quest={quest} atlases={loaded} change={change} />;
       case "captain":
         return (
           <CaptainMaker

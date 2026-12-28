@@ -54,6 +54,7 @@ function translator(strings: Record<string, string>, lang: string, activityId: s
 export function defineActivity(definition: ActivityDefinition): Activity {
   const { manifest, strings } = definition;
   assertManifest(manifest);
+  if (manifest.format === "game") throw new Error(`activity ${manifest.id} is a game: it has a game.html and no question generator`);
   const format = FORMATS[manifest.format];
   const check = definition.check ?? format.check;
   const t = { en: translator(strings.en, "en", manifest.id), fr: translator(strings.fr, "fr", manifest.id) };
