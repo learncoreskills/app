@@ -1781,17 +1781,6 @@
   background: transparent;
   cursor: pointer;
 }
-.stage-stickers {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  margin: 0.5rem 0;
-  font-size: 1.75rem;
-}
-.stage-stickers-text {
-  font-size: 1rem;
-}
 
 /* 050: kind, no-blame caption under the lane the child picked. */
 .cp-caption {

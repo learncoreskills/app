@@ -62,8 +62,8 @@ describe("SubjectPracticePage with a standalone game (094)", () => {
     await user.click(await screen.findByRole("button", { name: /^game .+ grade 1$|^game .+ grade P$|^game .+ grade K$/ }));
 
     expect(screen.queryByText("question session")).toBeNull();
-    expect(screen.getByText("17 out of 20 stars")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Back to list/ })).toBeInTheDocument();
+    expect(screen.getByText("17 right out of 20")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Play again/ })).toBeInTheDocument();
   });
 
   it("keeps using the question session for an ordinary exercise", async () => {

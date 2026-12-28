@@ -3,6 +3,7 @@ import { listChildProfiles, upsertChildProfile } from "@learncoreskills/profiles
 import { deleteChildProgress, restoreProgress } from "@learncoreskills/progress-store";
 
 import { clear, hydrateProgress } from "../storage/progressCache.js";
+import { restoreQuest, updateQuest } from "../storage/quest.js";
 import { loadedAliasMap, resolveCompetencyIds } from "../domain/curriculum/aliasMap.js";
 import { fetchSubjectsIndex } from "../domain/session/subjectsIndex.js";
 
@@ -35,6 +36,12 @@ async function restoreParsedProgress(childId: string, parsed: ParsedChildExport)
   const monthlyScores = parsed.monthlyScores.map((score) => ({ ...score, childId }));
   await restoreProgress(childId, recentAnswers, monthlyScores);
   await hydrateProgress(childId);
+}
+
+/** Puts the file's quest back. A file from before quests has none: its history is then turned into stars again. */
+function restoreParsedQuest(childId: string, parsed: ParsedChildExport): void {
+  if (parsed.quest !== undefined) restoreQuest(childId, parsed.quest);
+  else updateQuest(childId, (q) => (q.backfilled ? { ...q, backfilled: false } : q));
 }
 
 export type ImportResult =
@@ -97,6 +104,7 @@ export async function importChild(file: File): Promise<ImportResult> {
     return { status: "error", reason: "storage-failed" };
   }
   upsertChildProfile(window.localStorage, result.data.profile);
+  restoreParsedQuest(childId, result.data);
   return { status: "imported", childId };
 }
 
@@ -111,6 +119,7 @@ export async function importAsNewProfile(parsed: ParsedChildExport): Promise<str
     throw error;
   }
   upsertChildProfile(window.localStorage, { ...parsed.profile, id: newId });
+  restoreParsedQuest(newId, parsed);
   return newId;
 }
 
@@ -119,5 +128,6 @@ export async function importReplacingExisting(parsed: ParsedChildExport): Promis
   // restoreProgress is one transaction, so a failure leaves the existing child's rows intact.
   await restoreParsedProgress(parsed.profile.id, parsed);
   upsertChildProfile(window.localStorage, parsed.profile);
+  restoreParsedQuest(parsed.profile.id, parsed);
   return parsed.profile.id;
 }

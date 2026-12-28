@@ -3,6 +3,8 @@
   --color-purple-dark: #5e35d8;
   --color-teal: #00c2a8;
   --color-teal-dark: #009d88;
+  /* Dark enough for white text on it, and for text on white. */
+  --color-teal-text: #00796a;
   --color-yellow: #ffc93c;
   --color-orange: #ff8a3d;
   --color-pink: #ff6f9c;
@@ -198,12 +200,12 @@ body {
 }
 
 .btn-teal {
-  background: var(--color-teal);
-  box-shadow: 0 6px 0 var(--color-teal-dark);
+  background: var(--color-teal-text);
+  box-shadow: 0 6px 0 #00584d;
 }
 
 .btn-teal:active:not(:disabled) {
-  box-shadow: 0 3px 0 var(--color-teal-dark);
+  box-shadow: 0 3px 0 #00584d;
 }
 
 .btn-ghost {
@@ -608,7 +610,7 @@ body {
   font-weight: 700;
   font-size: 0.85rem;
   color: #fff;
-  background: var(--color-teal-dark);
+  background: var(--color-teal-text);
   border-radius: 999px;
   padding: 0.1rem 0.5rem;
 }
@@ -1515,7 +1517,7 @@ body {
   padding: 0.4rem 0.9rem 0.4rem 0.6rem;
   border-radius: 999px;
   background: #fff;
-  color: var(--color-teal-dark);
+  color: var(--color-teal-text);
   font-weight: 800;
   font-size: 0.9rem;
 }
@@ -1684,12 +1686,12 @@ body {
 }
 
 .btn-danger {
-  background: var(--color-red);
-  box-shadow: 0 6px 0 #d63e4e;
+  background: #c62f3f;
+  box-shadow: 0 6px 0 #9c2230;
 }
 
 .btn-danger:active:not(:disabled) {
-  box-shadow: 0 3px 0 #d63e4e;
+  box-shadow: 0 3px 0 #9c2230;
 }
 
 .syllabus-entry-description {
@@ -2080,18 +2082,11 @@ body {
   opacity: 0.75;
 }
 
-/* Practice session header: count + timer on one line, one slim progress bar, one slim countdown. */
-.session-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.5rem; }
-.session-count { margin: 0; font-family: var(--font-display); font-weight: 700; color: var(--color-ink-soft); }
-.session-timer { min-width: 0; display: inline-flex; align-items: center; gap: 0.2rem; padding: 0.1rem 0.8rem; border-radius: 999px; background: #fff1e6; font-size: 1rem; }
-.session-timer--low { color: var(--color-red); background: #ffe9eb; animation: pop 0.6s ease infinite alternate; }
-.card .progress-track { height: 0.7rem; }
-.session-gauge { flex: none; width: 100%; height: 0.4rem; margin: 0.45rem 0 0.2rem; }
-.card .countdown-container { display: none; }
 
-/* Read-aloud and chime buttons: a small soft pair in the corner of the question, clear of the prompt. */
+/* Read-aloud and chime buttons: a small soft pair on a line of their own, never over the question. */
 .activity-stage { position: relative; }
-.activity-stage .stage-tools { position: absolute; top: 0.4rem; right: 0.4rem; z-index: 3; display: flex; gap: 0.4rem; }
+.activity-stage { display: flex; flex-direction: column; }
+.activity-stage .stage-tools { order: -1; align-self: flex-end; display: flex; gap: 0.4rem; margin-bottom: 0.4rem; }
 .activity-stage .stage-tools .stage-replay,
 .activity-stage .stage-tools .stage-sound {
   position: static; min-width: 44px; min-height: 44px; width: 44px; height: 44px; padding: 0; font-size: 1.15rem;
@@ -2102,17 +2097,19 @@ body {
 .activity-stage .stage-tools .stage-replay:hover,
 .activity-stage .stage-tools .stage-sound:hover { transform: translateY(-2px); }
 .activity-stage .stage-tools .stage-sound[aria-pressed="false"] { opacity: 0.6; }
-.activity-stage .scene-card .scene-caption,
-.activity-stage .choice-card > p,
-.activity-stage .equation-card > p { padding: 0 3.2rem; }
 
-/* Time's up / still-there: a popup over the page instead of a banner pushed into the flow. */
-.session-popup-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1rem; background: rgba(58, 46, 87, 0.45); animation: fade-in 0.2s ease; }
-.session-popup { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; width: min(92vw, 360px); padding: 1.4rem 1.2rem 1.5rem; border-radius: var(--radius-lg); background: #fff; text-align: center; box-shadow: 0 10px 0 rgba(0, 0, 0, 0.12), 0 20px 40px rgba(0, 0, 0, 0.25); animation: pop 0.35s ease; }
-.session-popup-icon { font-size: 2.6rem; line-height: 1; }
-.session-popup-answer { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: #a3232f; }
-.session-popup-text { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; color: var(--color-purple-dark); }
-.session-popup-button { min-width: 10rem; }
 .confusing-row { margin: 0.75rem 0 0; text-align: center; }
 .confusing-button { min-height: 44px; font-size: 0.95rem; }
 @keyframes fade-in { from { opacity: 0; } }
+
+/* Home (095): the public page wears the colours of the sea; text on it is always on a card. */
+.home-space { min-height: 100dvh; background: #1187a0; color: var(--color-ink); }
+.home-space .app-shell { max-width: 1040px; padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
+.home-space .app-shell .build-info { width: fit-content; margin-inline: auto; padding: 0.5rem 1.2rem; border-radius: 999px; background: #fff; opacity: 1; }
+
+/* Parent Area: the sea in numbers. */
+.sea-report table { width: 100%; border-collapse: collapse; }
+.sea-report th, .sea-report td { padding: 0.5rem; text-align: left; border-bottom: 1px solid rgba(18, 48, 74, 0.15); }
+.sea-report-scroll { overflow-x: auto; }
+.sea-report label { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; font-weight: 700; }
+.sea-report label input { width: 24px; height: 24px; }

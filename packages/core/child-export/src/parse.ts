@@ -9,6 +9,8 @@ export interface ParsedChildExport {
    *  into `progress-store` (e.g. via its insert functions), `parseChildExport` itself does no I/O. */
   recentAnswers: AnsweredQuestionEntry[];
   monthlyScores: MonthlyScore[];
+  /** The child's quest as it was exported (095), untrusted: the app validates it. Absent in older files. */
+  quest?: unknown;
 }
 
 export type ParseResult =
@@ -125,6 +127,7 @@ export function parseChildExport(
       },
       recentAnswers: migrated.recentAnswers as AnsweredQuestionEntry[],
       monthlyScores: migrated.monthlyScores as MonthlyScore[],
+      ...(migrated.quest !== undefined && { quest: migrated.quest }),
     },
   };
 }

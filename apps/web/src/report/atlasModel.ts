@@ -2,62 +2,42 @@ import type { Language } from "@learncoreskills/preferences";
 import type { Competency } from "@learncoreskills/competency-model";
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
-import { ATLAS_RANKS, ATLAS_TWISTS, ATLAS_WORLDS } from "../domain/atlas/atlasContent.js";
-import { countryName } from "../domain/atlas/atlasCountryNames.js";
-import { ATLAS_TIERS, continentOf } from "../domain/atlas/atlasContinents.js";
+import { ATLAS_WORLDS } from "../domain/atlas/atlasContent.js";
+import { ATLAS_TIERS } from "../domain/atlas/atlasContinents.js";
+import { historyByStop, starsForHistory, starsForRound, stopKey, ROUND_LENGTH, type Stars } from "../domain/sea/stars.js";
 import { activityUrlSlug, type SyllabusRow } from "../domain/curriculum/subjectSyllabus.js";
 import { buildMathematicsSyllabusGrade } from "../domain/curriculum/syllabus.js";
 import { mathTopicLabel, mathTopics } from "../domain/curriculum/topics.js";
 import type { SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
 
-/**
- * 0 = no star yet, 1 = half right, 2 = three quarters right, 3 = all right. A star needs at least
- * MIN_ATTEMPTS answered questions behind it, so a lucky first few answers never earn one. The one place
- * the thresholds live.
- */
-export type Stars = 0 | 1 | 2 | 3;
-export const STAR_THRESHOLDS = { one: 50, two: 75, three: 100 } as const;
-export const MIN_ATTEMPTS = 20;
-/** A continent gets its flag when at least this share of its countries has two or more stars. */
-export const FLAG_SHARE = 0.8;
+export type { Stars } from "../domain/sea/stars.js";
 
-export function starsForPercentage(percentage: number | null, attempts: number = MIN_ATTEMPTS): Stars {
-  if (percentage === null || attempts < MIN_ATTEMPTS) return 0;
-  if (percentage >= STAR_THRESHOLDS.three) return 3;
-  if (percentage >= STAR_THRESHOLDS.two) return 2;
-  if (percentage >= STAR_THRESHOLDS.one) return 1;
-  return 0;
-}
-
+/** One activity at one grade: a stop on an island's path. */
 export interface AtlasCountry {
   /** Activity key (exercise key). */
   key: string;
-  /** The fictive country's name: a world stem and a land ending, unique in the whole atlas. */
-  name: string;
-  /** The real activity name, shown to parents and as a small caption. */
+  /** The game's real name: the title everywhere. */
   activityLabel: string;
+  /** The game's small picture (an emoji). */
+  icon: string;
   skillTitle: string;
-  twist: string;
+  /** Share of recent answers that were right, or null when nothing was answered yet. */
   percentage: number | null;
   stars: Stars;
   /** Path under `/:lang` that opens the activity. */
   path: string;
 }
 
+/** One island at one grade. */
 export interface AtlasContinent {
   tier: SkillsFrameworkTier;
-  name: Record<Language, string>;
-  emblem: string;
-  /** What this grade really covers in the world's topic: its first skill titles, in the current language. */
-  subjects: string[];
   countries: AtlasCountry[];
   stars: number;
   maxStars: number;
   explored: number;
   mastered: number;
-  /** Average percentage over the countries already played, or null when none was. */
+  /** Average percentage over the activities already played, or null when none was. */
   averagePercentage: number | null;
-  flag: boolean;
 }
 
 export interface AtlasWorldProgress {
@@ -70,17 +50,6 @@ export interface AtlasWorldProgress {
   explored: number;
   mastered: number;
   averagePercentage: number | null;
-  flags: number;
-}
-
-export interface AtlasRank {
-  index: number;
-  emblem: string;
-  name: Record<Language, string>;
-  /** Stars still needed for the next rank, or null at the top rank. */
-  starsToNext: number | null;
-  /** 0–1 progress inside the current rank. */
-  share: number;
 }
 
 export interface Atlas {
@@ -90,7 +59,12 @@ export interface Atlas {
   explored: number;
   countries: number;
   mastered: number;
-  rank: AtlasRank;
+}
+
+/** The saved star record (`storage/quest.ts`). Until `backfilled`, history from before it counts too. */
+export interface StarRecord {
+  stars: Readonly<Record<string, Stars>>;
+  backfilled: boolean;
 }
 
 const average = (values: number[]): number | null =>
@@ -102,42 +76,25 @@ function activityPercentage(score: { correct: number; total: number; percentage?
   return score.total === 0 ? null : (score.correct / score.total) * 100;
 }
 
-/** The fictive country name, made unique in the whole atlas with a number in the rare case it repeats. */
-function uniqueCountryName(name: string, used: Set<string>): string {
-  let unique = name;
-  for (let n = 2; used.has(unique); n++) unique = `${name} ${n}`;
-  used.add(unique);
-  return unique;
-}
-
-export function rankForStars(stars: number): AtlasRank {
-  let index = 0;
-  ATLAS_RANKS.forEach((r, i) => {
-    if (stars >= r.from) index = i;
-  });
-  const current = ATLAS_RANKS[index]!;
-  const next = ATLAS_RANKS[index + 1];
-  return {
-    index,
-    emblem: current.emblem,
-    name: current.name,
-    starsToNext: next === undefined ? null : next.from - stars,
-    share: next === undefined ? 1 : (stars - current.from) / (next.from - current.from),
-  };
+/** Stars an activity's own score was worth before rounds were recorded (scores exist from 20 answers on). */
+function starsForScore(score: { correct: number; total: number } | undefined): Stars {
+  return score === undefined || score.total < ROUND_LENGTH ? 0 : starsForRound(score.correct, score.total);
 }
 
 /**
- * Worlds (topics) → continents (grades) → countries (activities) for the child's progress, built
- * from the very syllabus rows the progress report uses so both views always agree. An activity that
- * serves several skills of one grade is one country there, keeping its best percentage. Pure.
+ * Islands (topics) → grades → stops (activities) for the child's progress, built from the very syllabus rows the
+ * progress report uses. Stars come from the saved record of finished rounds, so the map, the island, the end of a
+ * round and the parent area always agree; percentages come from the recent answers. An activity that serves several
+ * skills of one grade is one stop there, keeping its best percentage. Pure.
  */
-export function deriveAtlas(signals: MasterySignal[], competencies: Competency[], lang: Language): Atlas {
+export function deriveAtlas(signals: MasterySignal[], competencies: Competency[], lang: Language, record?: StarRecord): Atlas {
   // Explicit order: object keys "1".."6" would otherwise enumerate before "P" and push K to the end.
   const tiers: SkillsFrameworkTier[] = [...ATLAS_TIERS];
   const rowsByTier = new Map<SkillsFrameworkTier, SyllabusRow[]>();
   for (const tier of tiers) {
     rowsByTier.set(tier, buildMathematicsSyllabusGrade(signals, competencies, tier, () => {}, lang).rows);
   }
+  const history = historyByStop(signals);
 
   const topicIds = new Set(mathTopics().map((t) => t.id));
   const worlds: AtlasWorldProgress[] = [];
@@ -145,49 +102,41 @@ export function deriveAtlas(signals: MasterySignal[], competencies: Competency[]
   for (const world of ATLAS_WORLDS) {
     if (!topicIds.has(world.id)) continue;
     const continents: AtlasContinent[] = [];
-    const usedNames = new Set<string>();
     for (const tier of tiers) {
       const rows = (rowsByTier.get(tier) ?? []).filter((r) => r.topic === world.id && r.statusLabel !== "Reference");
-      const byKey = new Map<string, Omit<AtlasCountry, "name" | "twist">>();
-      const subjects: string[] = [];
+      const byKey = new Map<string, AtlasCountry>();
       for (const row of rows) {
-        const title = row.title ?? row.label;
-        if (row.activities.length > 0 && !subjects.includes(title) && subjects.length < 3) subjects.push(title);
         for (const a of row.activities) {
-          const percentage = activityPercentage(a.score);
+          const id = stopKey(tier, a.key);
+          const past = history.get(id);
+          const percentage = activityPercentage(a.score) ?? (past === undefined ? null : (past.correct / past.total) * 100);
           const seen = byKey.get(a.key);
           if (seen !== undefined && (seen.percentage ?? -1) >= (percentage ?? -1)) continue;
+          const saved = record?.stars[id] ?? 0;
+          const earlier = record?.backfilled === true ? 0 : Math.max(starsForHistory(past), starsForScore(a.score));
           byKey.set(a.key, {
             key: a.key,
             activityLabel: a.label,
+            icon: a.icon,
             skillTitle: row.title ?? row.label,
             percentage,
-            stars: starsForPercentage(percentage, a.score?.total ?? 0),
+            stars: Math.max(saved, earlier) as Stars,
             path: `/mathematics/${world.slug}/${tier.toLowerCase()}/${activityUrlSlug(a.key)}`,
           });
         }
       }
       if (byKey.size === 0) continue;
-      // Skill order (the syllabus order of the rows) is kept so the page can group countries by skill.
-      const countries = [...byKey.values()].map((c, i): AtlasCountry => ({
-        ...c,
-        name: uniqueCountryName(countryName(world.id, tier, i), usedNames),
-        twist: ATLAS_TWISTS[(i * 3 + tiers.indexOf(tier)) % ATLAS_TWISTS.length]!,
-      }));
-      const cont = continentOf(world.id, tier);
+      // Skill order (the syllabus order of the rows) is kept so the path can group its stops by skill.
+      const countries = [...byKey.values()];
       const played = countries.flatMap((c) => (c.percentage === null ? [] : [c.percentage]));
       continents.push({
         tier,
-        name: cont.name,
-        emblem: cont.emblem,
-        subjects,
         countries,
         stars: countries.reduce((n, c) => n + c.stars, 0),
         maxStars: countries.length * 3,
         explored: countries.filter((c) => c.stars > 0).length,
         mastered: countries.filter((c) => c.stars === 3).length,
         averagePercentage: average(played),
-        flag: countries.filter((c) => c.stars >= 2).length / countries.length >= FLAG_SHARE,
       });
     }
     if (continents.length === 0) continue;
@@ -203,37 +152,26 @@ export function deriveAtlas(signals: MasterySignal[], competencies: Competency[]
       explored: all.filter((c) => c.stars > 0).length,
       mastered: all.filter((c) => c.stars === 3).length,
       averagePercentage: average(played),
-      flags: continents.filter((c) => c.flag).length,
     });
   }
 
-  const stars = worlds.reduce((n, w) => n + w.stars, 0);
+  // A game can be a stop on two islands. Its stars show on both, but were won once: the total counts them once.
+  const once = new Map<string, Stars>();
+  for (const w of worlds) for (const c of w.continents) for (const s of c.countries) once.set(stopKey(c.tier, s.key), s.stars);
+  const all = [...once.values()];
   return {
     worlds,
-    stars,
-    maxStars: worlds.reduce((n, w) => n + w.maxStars, 0),
-    explored: worlds.reduce((n, w) => n + w.explored, 0),
-    countries: worlds.reduce((n, w) => n + w.countries, 0),
-    mastered: worlds.reduce((n, w) => n + w.mastered, 0),
-    rank: rankForStars(stars),
+    stars: all.reduce<number>((n, stars) => n + stars, 0),
+    maxStars: all.length * 3,
+    explored: all.filter((stars) => stars > 0).length,
+    countries: all.length,
+    mastered: all.filter((stars) => stars === 3).length,
   };
 }
 
-/**
- * The "next adventure": inside the child's own grade continent, the first country they have not
- * played, otherwise the weakest one; falls back to the first unplayed country anywhere.
- */
-export function nextAdventure(atlas: Atlas, tier: SkillsFrameworkTier | null): { world: string; country: AtlasCountry } | null {
-  const pool = (filterTier: SkillsFrameworkTier | null) =>
-    atlas.worlds.flatMap((w) =>
-      w.continents.filter((c) => filterTier === null || c.tier === filterTier).flatMap((c) => c.countries.map((country) => ({ world: w.id, country }))),
-    );
-  for (const candidates of [tier === null ? [] : pool(tier), pool(null)]) {
-    if (candidates.length === 0) continue;
-    const unplayed = candidates.find((c) => c.country.stars === 0);
-    if (unplayed !== undefined) return unplayed;
-    const weakest = [...candidates].sort((a, b) => (a.country.percentage ?? 0) - (b.country.percentage ?? 0))[0]!;
-    if (weakest.country.stars < 3) return weakest;
-  }
-  return null;
+/** Every stop with a star, keyed as in the saved record: what a first visit after 095 writes down. */
+export function starsInAtlas(atlas: Atlas): Record<string, Stars> {
+  const out: Record<string, Stars> = {};
+  for (const w of atlas.worlds) for (const c of w.continents) for (const s of c.countries) if (s.stars > 0) out[stopKey(c.tier, s.key)] = s.stars;
+  return out;
 }

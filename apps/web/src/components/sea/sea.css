@@ -1,0 +1,271 @@
+/* Spec 095, One Sea: the shared tokens, the one frame, and every child screen inside it.
+   Yellow (--sun) is for stars, progress and the main button only; a world changes --w and nothing else. */
+:root {
+  --sea: #1187a0;
+  --deep: #0b5f78;
+  --sand: #ffefc9;
+  --paper: #fffaf0;
+  --ink: #12304a;
+  --sun: #ffc83a;
+  --sun-edge: #d99a0b;
+  --w: #1187a0;
+}
+.sea-w {
+  --w-dark: color-mix(in srgb, var(--w) 72%, var(--ink));
+  --w-land: color-mix(in srgb, var(--w) 45%, #fff6da);
+  --w-hill: color-mix(in srgb, var(--w) 58%, #fff6da);
+  --w-button: color-mix(in srgb, var(--w) 78%, black);
+  --w-edge: color-mix(in srgb, var(--w) 50%, black);
+}
+
+/* ---- The frame ---- */
+body.sea-open { overflow: hidden; background: var(--sea); }
+body.sea-open :is(.app-nav-bar, .app-nav, .app-nav-current-page, .site-footer, .storage-unavailable-notice, .build-info, .ad-card) { display: none; }
+.sea {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--sea);
+  color: var(--ink);
+  font: 700 17px/1.4 Nunito, system-ui, sans-serif;
+}
+/* `:where` keeps these below any class, so the activities inside keep their own buttons and text. */
+:where(.sea) :is(h1, h2, h3, button, select, text), :where(.sea-owl) button { font-family: "Baloo 2", Nunito, system-ui, sans-serif; }
+:where(.sea) :is(h1, h2, h3) { margin: 0; line-height: 1.15; font-weight: 800; }
+:where(.sea) p { margin: 0; }
+:where(.sea) :is(button, select, a) { color: inherit; }
+:where(.sea, .sea-owl) button { cursor: pointer; touch-action: manipulation; }
+:where(.sea, .sea-owl) svg { display: block; }
+:where(.sea) svg text { font-weight: 700; }
+.sea :focus-visible, .sea-owl :focus-visible { outline: 4px solid var(--ink); outline-offset: 2px; }
+.sea-layer:focus-visible, .sea-layer:focus { outline: none; }
+.sea-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.sea-top {
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 66px;
+  padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+  background: var(--paper);
+  border-bottom: 4px solid var(--w);
+}
+.sea-trail { flex: 1; min-width: 0; }
+.sea-trail ol { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.sea-trail li { display: flex; align-items: center; min-width: 44px; }
+.sea-trail li:last-child { flex: 0 1 auto; min-width: 0; }
+.sea-trail li + li::before { content: ""; flex: none; width: 9px; height: 9px; margin: 0 5px 0 0; border: solid var(--ink); border-width: 3px 3px 0 0; transform: rotate(45deg); }
+.sea-trail button { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; max-width: 100%; min-height: 46px; padding: 0 8px; border: 0; border-radius: 22px; background: none; font-size: 18px; font-weight: 700; line-height: 1.1; text-align: left; }
+.sea-trail button[aria-current] { cursor: default; padding: 0 12px; background: color-mix(in srgb, var(--w) 24%, white); }
+.sea-trail button > svg { flex: none; width: 32px; height: 32px; }
+.sea-trail button > span:last-child { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.sea-stars { display: flex; align-items: center; gap: 4px; flex: none; font: 800 22px "Baloo 2", sans-serif; }
+.sea-stars svg { width: 30px; }
+.sea-stars--landed svg { animation: sea-pop .5s; }
+.sea-crew-button { flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; overflow: hidden; background: #bfe6ee; }
+.sea-crew-button svg { width: 48px; height: 48px; }
+.sea-flying-star { position: fixed; left: 0; top: 0; z-index: 60; width: 56px; height: 56px; pointer-events: none; }
+.sea-flying-star svg { width: 56px; }
+
+.sea-view { position: relative; min-height: 0; overflow: hidden; }
+
+.sea-owl { z-index: 3; min-height: 88px; background: var(--paper); border-top: 4px solid var(--w); color: var(--ink); padding-bottom: env(safe-area-inset-bottom); }
+.sea-owl--alone { position: sticky; bottom: 0; }
+.sea-owl-bar { display: flex; align-items: center; gap: 10px; min-height: 84px; max-width: 900px; margin: auto; padding: 8px 12px; }
+.sea-owl-button { flex: none; width: 56px; height: 60px; padding: 0; border: 0; border-radius: 22px; background: none; }
+.sea-owl-picture { flex: none; width: 56px; height: 58px; }
+.sea-owl-says { flex: 1; min-width: 0; margin: 0; font: 700 17px/1.25 Nunito, sans-serif; overflow-wrap: anywhere; }
+.sea-owl-bar[data-tone="right"] .sea-owl-says::before { content: "✓ "; font-weight: 800; color: #1c7a44; }
+.sea-owl-bar[data-tone="right"] .sea-owl-picture { animation: sea-hop .5s; }
+.sea-go { flex: none; max-width: 46%; min-height: 56px; padding: 6px 22px; border: 0; border-radius: 24px; background: var(--sun); box-shadow: 0 5px 0 var(--sun-edge); font-size: 21px; font-weight: 800; line-height: 1.1; color: var(--ink); }
+.sea-go:active, .sea-button:active, .sea-pick:active { transform: translateY(3px); }
+
+/* ---- Screens and how they move ---- */
+.sea-stage, .sea-layer { position: absolute; inset: 0; overflow: hidden; }
+.sea-iris { position: absolute; z-index: 2; width: 40px; height: 40px; border-radius: 50%; background: var(--w-land); opacity: 0; pointer-events: none; }
+.sea-boat { animation: sea-bob 3s ease-in-out infinite; }
+.sea-shadow { filter: brightness(0) opacity(.4); }
+
+/* ---- Map ---- */
+.sea-map { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+.sea-map > svg { width: 100%; max-width: 560px; margin: 0 auto; }
+.sea-map--wide > svg { max-width: 1180px; }
+.sea-isle { cursor: pointer; }
+.sea-isle:hover .sea-isle-land { filter: brightness(1.07); }
+.sea .sea-isle:focus-visible { outline: none; }
+.sea-isle:focus-visible .sea-isle-rim { stroke: var(--ink); stroke-width: 6; }
+.sea-isle--calling .sea-isle-rim { stroke: var(--paper); stroke-width: 7; }
+.sea-grown-ups { padding: 0 16px 22px; text-align: center; }
+.sea-grown-ups a, .sea-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 22px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 800; }
+
+/* ---- Island ---- */
+.sea-island { display: flex; flex-direction: column; height: 100%; background: var(--sea); }
+.sea-island-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 12px 20px; }
+.sea-land { position: relative; max-width: 640px; margin: 0 auto; padding: 16px 10px 26px; background: var(--w-land); border: 12px solid var(--sand); border-radius: 58px 70px 64px 76px; box-shadow: 0 12px 0 var(--deep); }
+.sea-island-head { display: flex; align-items: center; gap: 8px; padding: 0 4px; }
+.sea-island-name { flex: 1; min-width: 0; }
+.sea-island-name h1 { font-size: clamp(23px, 6.6vw, 30px); }
+.sea-island-name p { font-size: 17px; line-height: 1.2; }
+.sea-island-landmark { order: -1; flex: none; width: 62px; height: 62px; }
+.sea-grade { flex: none; }
+.sea-grade select { min-height: 46px; max-width: 128px; padding: 0 8px; border: 0; border-radius: 22px; background: var(--paper); font-size: 18px; font-weight: 700; }
+.sea-islander { display: flex; align-items: center; gap: 8px; margin: 10px 4px 4px; }
+.sea-islander-picture { flex: none; width: 92px; height: 92px; }
+.sea-bubble { flex: 1; min-width: 0; display: grid; gap: 4px; padding: 12px 16px; border-radius: 22px; background: var(--paper); line-height: 1.3; }
+.sea-bubble strong { font: 800 20px "Baloo 2", sans-serif; }
+.sea-piece { display: flex; align-items: center; gap: 8px; }
+.sea-piece svg { flex: none; width: 36px; }
+.sea-creature-stop { flex: none; width: 108px; height: 108px; padding: 10px; border-radius: 50%; background: var(--paper); border: 5px dashed var(--w-dark); }
+.sea-creature-stop svg { width: 100%; height: 100%; }
+.sea-empty { padding: 24px 16px; text-align: center; font-size: 19px; }
+.sea-path { position: relative; margin-top: 8px; }
+.sea-path > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sea-path h2 { position: absolute; left: 0; right: 0; display: grid; place-items: center; height: 56px; font-size: 18px; text-align: center; }
+.sea-path h2 span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 100%; padding: 3px 16px; border-radius: 22px; background: var(--w-land); }
+.sea-stop { position: absolute; display: flex; flex-direction: column; align-items: center; width: 158px; margin-left: -79px; text-align: center; text-decoration: none; }
+.sea-stop-disc { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--paper); border: 4px dashed var(--w-dark); font-size: 38px; line-height: 1; }
+.sea-stop[data-state="done"] .sea-stop-disc { border: 6px solid var(--w-button); }
+.sea-stop[data-state="current"] .sea-stop-disc { border: 8px solid var(--paper); background: var(--w-button); box-shadow: 0 0 0 4px var(--ink); }
+.sea-stop:hover .sea-stop-disc { filter: brightness(1.05); }
+.sea-stop-boat { position: absolute; left: -2px; top: 20px; width: 60px; }
+.sea-stop-stars { display: inline-flex; justify-content: center; }
+.sea-stop-stars svg { width: 26px; height: 26px; }
+.sea-stop .sea-stop-stars { margin-top: -14px; padding: 0 6px; border-radius: 14px; background: var(--paper); z-index: 1; }
+.sea-stop-name { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin-top: 3px; font: 700 17px/1.1 "Baloo 2", sans-serif; }
+.sea-neighbours { z-index: 1; display: flex; justify-content: space-between; gap: 8px; padding: 8px 12px; background: var(--sea); }
+.sea-neighbours a { display: flex; align-items: center; gap: 6px; min-height: 48px; min-width: 0; padding: 2px 14px; border-radius: 24px; background: var(--paper); text-decoration: none; font: 700 17px/1.1 "Baloo 2", sans-serif; }
+.sea-neighbour-picture { flex: none; width: 34px; height: 34px; }
+
+/* ---- Game ---- */
+.sea-game { position: absolute; inset: 0; }
+.sea-ground { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sea-ground-phone { display: none; }
+@media (max-aspect-ratio: 9/10) { .sea-ground-phone { display: inline; } .sea-ground-wide { display: none; } }
+.sea-game-body { position: relative; height: 100%; overflow-y: auto; padding: 10px 12px 14px; }
+.sea-session, .sea-end { width: 100%; max-width: 640px; margin: 0 auto; }
+.sea-session {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  --color-purple: var(--w-button);
+  --color-purple-dark: var(--w-edge);
+  --color-ink: var(--ink);
+  --color-ink-soft: #3d566c;
+}
+.sea-track { display: flex; align-items: center; gap: 12px; min-height: 46px; padding-right: 100px; }
+.sea-track-count { flex: none; padding: 3px 12px; border-radius: 16px; background: var(--paper); font: 800 17px "Baloo 2", sans-serif; }
+.sea-track-line { position: relative; flex: 1; display: flex; align-items: center; justify-content: space-between; height: 34px; margin: 0 14px; }
+.sea-track-line i { width: 10px; height: 10px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+.sea-track-line i.is-done { background: var(--sun); }
+.sea-track-boat { position: absolute; left: 0; bottom: 6px; width: 100%; pointer-events: none; transition: transform .6s cubic-bezier(.6, 0, .25, 1); }
+.sea-track-boat svg { width: 42px; margin-left: -21px; }
+.sea-track-boat b { display: block; width: 18px; height: 18px; margin: 0 0 2px -9px; border-radius: 50%; background: var(--ink); }
+.sea-clock { order: -1; display: flex; align-items: center; gap: 10px; font: 800 18px "Baloo 2", sans-serif; }
+.sea-clock > span:last-child { min-width: 44px; padding: 0 8px; border-radius: 14px; background: var(--paper); text-align: center; }
+.sea-clock-line { flex: 1; height: 12px; overflow: hidden; border-radius: 6px; background: var(--paper); }
+.sea-clock-line span { display: block; height: 100%; border-radius: 6px; background: var(--w-button); transform-origin: left; transition: transform 1s linear; }
+.sea-clock--low > span:last-child { outline: 3px solid var(--ink); }
+
+.sea-session .activity-stage .stage-tools { margin: -56px 0 0; }
+.sea-session :is(.choice-card, .scene-card, .equation-card) { margin: 0 0 14px; padding: 14px 12px; border: 0; border-radius: 28px; background: var(--paper); box-shadow: 0 7px 0 var(--w-dark); }
+.sea-session .activity-stage :is(.scene-caption, .choice-card > p, .equation-card > p) { margin: 0 0 8px; color: var(--ink); font: 800 clamp(20px, 5.6vw, 27px)/1.2 "Baloo 2", sans-serif; }
+.sea-session .choice-card > p { margin: 8px 0; }
+.sea-session .fg-banner { display: none; }
+.sea-session .choice-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; }
+.sea-session .btn { border-radius: 22px; }
+.sea-session .choice-option { flex: 1 1 28%; width: auto; min-width: 100px; min-height: 72px; padding: 6px 10px; background: var(--w-button); color: #fff; font-size: 23px; font-weight: 800; line-height: 1.1; box-shadow: 0 6px 0 var(--w-edge); }
+.sea-session .choice-option:disabled { opacity: .45; }
+.sea-session .choice-option[data-answer] { opacity: 1; background: var(--paper); color: var(--ink); outline: 5px solid var(--ink); outline-offset: -5px; }
+.sea-session .choice-option[data-answer]::before { content: "✓ "; }
+.sea-session .answer-form .btn { width: auto; min-height: 72px; font-size: 22px; }
+.sea-session .answer-input { min-height: 72px; font-size: 28px; border-radius: 22px; }
+.sea-session .confusing-row { margin: 0; }
+.sea-session .confusing-button { width: auto; color: var(--ink); background: var(--paper); box-shadow: none; }
+.sea-powers { display: flex; justify-content: center; gap: 10px; }
+.sea-power { width: 60px; height: 60px; padding: 4px; border: 0; border-radius: 50%; background: var(--paper); box-shadow: 0 4px 0 var(--w-dark); }
+.sea-power svg { width: 100%; height: 100%; }
+.sea-power:disabled { opacity: .5; box-shadow: none; cursor: default; }
+.sea-powers-rest { align-self: center; padding: 6px 16px; border-radius: 16px; background: var(--paper); text-align: center; }
+.sea-game .game-session { max-width: 900px; margin: 0 auto; padding: 10px; border: 0; }
+
+.sea-card { display: grid; justify-items: center; gap: 12px; max-width: 460px; margin: 14px auto; padding: 22px 18px; border-radius: 28px; background: var(--paper); box-shadow: 0 7px 0 var(--w-dark); text-align: center; }
+.sea-card h1, .sea .sea-end-score { font-size: 30px; }
+.sea-end-stars { display: grid; justify-items: center; gap: 4px; }
+.sea-end-stars svg { width: 58px; height: 58px; }
+.sea-end-stars p { font: 700 20px "Baloo 2", sans-serif; }
+.sea-end-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.sea-button { min-height: 52px; padding: 6px 22px; border: 0; border-radius: 24px; background: color-mix(in srgb, var(--w) 24%, white); box-shadow: 0 5px 0 var(--w-dark); font-size: 19px; font-weight: 700; }
+.sea-way { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 330px; }
+.sea-way-stop { flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; border: 4px solid var(--w-button); background: #fff; font-size: 28px; }
+.sea-way-line { position: relative; flex: 1; height: 58px; margin: 0 22px; }
+.sea-way-line::before { content: ""; position: absolute; left: -20px; right: -20px; top: 40px; border-top: 5px dotted var(--w-dark); }
+.sea-way-boat { position: absolute; left: 0; top: 2px; width: 100%; animation: sea-sail .6s cubic-bezier(.6, 0, .25, 1) .3s both; }
+.sea-way--later .sea-way-boat { animation-delay: 1.3s; }
+.sea-way-boat svg { width: 48px; margin-left: -24px; }
+.sea-won { display: grid; grid-template-columns: 92px 74px; justify-content: center; align-items: center; gap: 6px 12px; padding: 12px; border-radius: 22px; background: color-mix(in srgb, var(--w) 20%, white); }
+.sea-won p { grid-column: 1 / -1; font-size: 18px; }
+
+/* ---- Crew, captain, notices ---- */
+.sea-sheet { display: flex; flex-direction: column; align-items: center; gap: 14px; height: 100%; overflow-y: auto; padding: 16px 12px 24px; text-align: center; }
+.sea-sheet > * { flex: none; }
+.sea-sheet h1 { font-size: 29px; color: var(--paper); }
+.sea-sheet > p:not(.sea-links) { padding: 8px 18px; border-radius: 22px; background: var(--paper); }
+.sea-sheet-note { max-width: 460px; }
+.sea-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 520px; }
+.sea-pick { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: 150px; padding: 8px 4px; border: 5px solid var(--paper); border-radius: 24px; background: var(--paper); }
+.sea-pick svg { width: 100%; height: 88px; }
+.sea-pick strong { font-size: 20px; line-height: 1.2; }
+.sea-pick small { font: 700 16px/1.15 Nunito, sans-serif; overflow-wrap: anywhere; }
+.sea-pick[aria-pressed="true"] { border-color: var(--ink); }
+.sea-pick[aria-pressed="true"] strong::before { content: "✓ "; }
+.sea-crew-boat { width: 100%; max-width: 440px; }
+.sea-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.sea-big-captain { width: min(20vh, 190px); height: min(20vh, 190px); }
+.sea-big-creature { width: 150px; height: 124px; }
+.sea-big-creature--here { animation: sea-hop .6s; }
+.sea-big-shell { width: 84px; }
+.sea-layers { display: grid; gap: 8px; width: 100%; }
+.sea-choices { display: flex; justify-content: center; gap: 8px; }
+.sea-choice { flex: 0 1 50px; min-width: 44px; aspect-ratio: 1; padding: 4px; border: 4px solid var(--paper); border-radius: 50%; background: var(--paper); overflow: hidden; }
+.sea-choice--picture { flex-basis: 62px; border-radius: 22px; }
+.sea-choice svg { width: 100%; height: 100%; }
+.sea-swatch { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.sea-choice[aria-checked="true"] { border-color: var(--ink); outline: 3px solid var(--paper); }
+
+@keyframes sea-bob { 50% { transform: translateY(4px); } }
+@keyframes sea-pop { 50% { transform: scale(1.7) rotate(40deg); } }
+@keyframes sea-hop { 40% { transform: translateY(-9px) scale(1.06); } }
+@keyframes sea-sail { from { transform: none; } to { transform: translateX(100%); } }
+
+/* A phone: question, picture and answers fit without scrolling, so the frames inside frames go. */
+@media (max-width: 600px), (max-height: 860px) {
+  .sea-game-body { padding: 6px 10px 10px; }
+  .sea-session { gap: 8px; }
+  .sea-session :is(.choice-card, .scene-card, .equation-card) { margin-bottom: 9px; padding: 9px 8px; border-radius: 24px; }
+  .sea-session .activity-stage .scene-caption { margin-bottom: 6px; font-size: clamp(19px, 5.2vw, 23px); }
+  .sea-session .fg-stage { min-height: 0; padding: 2px 0 6px; gap: 8px; border: 0; background: none; box-shadow: none; }
+  .sea-session .fg--w-keypad .kp-body { padding: 9px; gap: 8px; }
+  .sea-session .fg--w-keypad .kp-screen { min-height: 0; padding: 2px 10px; }
+  .sea-session .fg--w-keypad .kp-expr { font-size: 1.45rem; line-height: 1.2; }
+  .sea-session .fg--w-keypad .kp-val { font-size: 1.7rem; line-height: 1.2; min-height: 2rem; }
+  .sea-session .fg--w-keypad .kp-keys { gap: 7px; }
+  .sea-session .fg--w-keypad .kp-keys button { min-height: 46px; }
+  .sea-session .fg-go { min-height: 48px; }
+  .sea-power { width: 54px; height: 54px; }
+}
+@media (max-width: 420px) {
+  .sea-go { padding: 6px 16px; font-size: 19px; }
+  .sea-neighbours a { padding: 2px 10px; }
+}
+@media (max-height: 700px) {
+  .sea-top { height: 58px; }
+  .sea-owl, .sea-owl-bar { min-height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sea *, .sea-owl * { animation: none !important; transition: none !important; }
+  .sea-way-boat { transform: translateX(100%); }
+}

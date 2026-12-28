@@ -6,6 +6,7 @@ import {
 import { listChildProfiles } from "@learncoreskills/profiles";
 
 import { mathTipsKey } from "../storage/mathTipsProgress.js";
+import { questForExport } from "../storage/quest.js";
 
 export const PAYLOAD_VERSION = 1;
 
@@ -43,7 +44,7 @@ export async function buildBackupPayload(storage: StorageLike): Promise<string> 
   const children: BackupPayload["children"] = [];
   for (const profile of profiles) {
     children.push({
-      export: await serializeChildExport(profile),
+      export: await serializeChildExport(profile, questForExport(profile.id)),
       mathTips: readJson(storage, mathTipsKey(profile.id)),
     });
   }

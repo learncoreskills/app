@@ -18,7 +18,7 @@ import { CURRENT_SCHEMA_VERSION, type ChildExportFileV5, type ChildExportProfile
  * always carries the field even though the flexible `ChildExportProfile` carrier type leaves it
  * optional (types.ts).
  */
-export async function serializeChildExport(profile: ChildExportProfile): Promise<ChildExportFileV5> {
+export async function serializeChildExport(profile: ChildExportProfile, quest?: unknown): Promise<ChildExportFileV5> {
   const subjectIds = await getSubjectsWithHistory(profile.id);
 
   const recentAnswersBySubject = await Promise.all(
@@ -40,5 +40,6 @@ export async function serializeChildExport(profile: ChildExportProfile): Promise
     },
     recentAnswers: recentAnswersBySubject.flat(),
     monthlyScores: monthlyScoresBySubject.flat(),
+    ...(quest !== undefined && quest !== null && { quest }),
   };
 }

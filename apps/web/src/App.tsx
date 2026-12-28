@@ -1,14 +1,14 @@
 import { getLanguagePreference, type Language } from "@learncoreskills/preferences";
-import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
 
 import "./App.css";
 import "./components/nav/AppNav.css";
 import { useRouteMetadata } from "./hooks/useRouteMetadata.js";
 import { BuildInfo } from "./components/BuildInfo.js";
+import { useTranslation } from "./i18n/useTranslation.js";
 import { useAnalytics } from "./ads/analytics.js";
 import { loadConsentManager } from "./ads/consent.js";
 import { useAdNavigationGuard } from "./ads/adScript.js";
-import { HouseBanner } from "./ads/HouseBanner.js";
 import { LegalPage } from "./components/LegalPage.js";
 import { SiteFooter } from "./components/SiteFooter.js";
 import { HomeMarketing } from "./components/HomeMarketing.js";
@@ -18,8 +18,8 @@ import { AppNav } from "./components/nav/AppNav.js";
 import { useLanguagePreference } from "./components/nav/useLanguagePreference.js";
 import { StorageUnavailableNotice } from "./components/StorageUnavailableNotice.js";
 import { Suspense, lazy, useEffect } from "react";
-import { GalaxyHome } from "./components/atlas/GalaxyHome.js";
-import { atlasWorldBySlug } from "./domain/atlas/atlasContent.js";
+import { SeaLoading } from "./components/sea/SeaLoading.js";
+import { isSeaSegment } from "./domain/sea/seaRoutes.js";
 import { SwitchKidCard } from "./components/SwitchKidCard.js";
 import { SwitchLanguageCard } from "./components/SwitchLanguageCard.js";
 import { ProfilesProvider, useProfiles } from "./hooks/useProfiles.js";
@@ -48,9 +48,7 @@ const ParentArea = lazy(() =>
 const BackupPage = lazy(() =>
   import("./components/parent/BackupPage.js").then((m) => ({ default: m.BackupPage })),
 );
-const AtlasPage = lazy(() =>
-  import("./components/atlas/AtlasPage.js").then((m) => ({ default: m.AtlasPage })),
-);
+const SeaPage = lazy(() => import("./components/sea/SeaPage.js").then((m) => ({ default: m.SeaPage })));
 const MentalMathSheetPage = lazy(() =>
   import("./components/MentalMathSheetPage.js").then((m) => ({ default: m.MentalMathSheetPage })),
 );
@@ -97,6 +95,9 @@ function HomePage() {
   const { children, activeChildId, createProfile, switchProfile, setAvatar } = useProfiles();
   const { setLanguage } = useLanguagePreference();
   const { hash } = useLocation();
+  const { lang } = useTranslation();
+  const navigate = useNavigate();
+  const openMap = () => navigate(`/${lang}/mathematics`);
 
   const showKidCard = activeChildId === null || hash === "#switch-kid";
   const showLanguageCard = hash === "#switch-language";
@@ -113,7 +114,8 @@ function HomePage() {
     }
   }, [hash]);
 
-  const activeChild = children.find((c) => c.id === activeChildId);
+  // 095: a child who plays has one home, the map. The parent articles and the ad stay on the public page.
+  if (activeChildId !== null && !showKidCard && !showLanguageCard) return <Navigate replace to={`/${lang}/mathematics`} />;
 
   return (
     <div className="home-space">
@@ -123,29 +125,39 @@ function HomePage() {
         <SwitchKidCard
           profiles={children}
           activeChildId={activeChildId}
-          onCreate={createProfile}
-          onSwitch={switchProfile}
+          onCreate={(alias, birthYear) => {
+            createProfile(alias, birthYear);
+            openMap();
+          }}
+          onSwitch={(childId) => {
+            switchProfile(childId);
+            openMap();
+          }}
           onSetAvatar={setAvatar}
         />
       )}
-      {activeChildId !== null && <GalaxyHome child={activeChild} />}
       {activeChildId === null && <HomeIntro />}
-      {activeChildId !== null && <HouseBanner />}
-      <HomeMarketing />
+      {activeChildId === null && <HomeMarketing />}
       <BuildInfo subjectId="math" />
     </main>
     </div>
   );
 }
 
-/** 080: Mathematics' address space is the Explorer Atlas (`/mathematics`, `/mathematics/fractions`,
- *  `/mathematics/fractions/g1`, `/mathematics/fractions/g1/<activity>`). The old syllabus addresses (grade
- *  first: `/mathematics/g1/fr/...`) and every other subject keep their own pages. */
-function SubjectOrAtlas() {
+/** 095: Mathematics' address space is the Math Sea (`/mathematics`, `/mathematics/fractions`, `/mathematics/fractions/g1`,
+ *  `/mathematics/fractions/g1/<activity>`, `/mathematics/crew`). The syllabus addresses (grade first:
+ *  `/mathematics/g1/fr/...`) and every other subject keep their own pages. */
+function SubjectOrSea() {
   const { subjectId, grade, topic, skill } = useParams<{ subjectId: string; grade?: string; topic?: string; skill?: string }>();
   if (subjectId === "mathematics") {
-    if (grade === undefined) return <AtlasPage />;
-    if (atlasWorldBySlug(grade) !== undefined) return <AtlasPage world={grade} grade={topic} activity={skill} />;
+    // Its own fallback: the frame is there while the code of the sea is on its way.
+    if (isSeaSegment(grade)) {
+      return (
+        <Suspense fallback={<SeaLoading />}>
+          <SeaPage world={grade} grade={topic} activity={skill} />
+        </Suspense>
+      );
+    }
   }
   return <SubjectPracticePage />;
 }
@@ -181,19 +193,19 @@ function LanguageRoutes() {
         {/* The sheet used to live at /mathematics/mental-math; keep old links working. */}
         <Route path="/mathematics/mental-math" element={<MentalMathLegacyRedirect />} />
         <Route path="/mathematics/mental-math/:level" element={<MentalMathLegacyRedirect />} />
-        <Route path="/:subjectId" element={<SubjectOrAtlas />} />
+        <Route path="/:subjectId" element={<SubjectOrSea />} />
         {/* Grade and tab are part of the URL: `/:subjectId/:grade` is the Syllabus tab and
          *  `/:subjectId/:grade/activity` the Activity tab, so a refresh or shared link keeps both.
          *  The bare `/:subjectId` redirects to the default grade (SubjectPracticePage). */}
-        <Route path="/:subjectId/:grade" element={<SubjectOrAtlas />} />
+        <Route path="/:subjectId/:grade" element={<SubjectOrSea />} />
         <Route path="/:subjectId/:grade/activity" element={<SubjectPracticePage />} />
         {/* Mathematics nests topic, skill and activity under the grade (no "syllabus" word):
          *  `/:grade/:topic` (its skills), `/:grade/:topic/activities` (its activities),
          *  `/:grade/:topic/:skill` (one skill), `.../:skill/activities` and `.../activities/:activitySlug`.
          *  Every prefix is a page. The static `activities` segment outranks `:skill`. */}
-        <Route path="/:subjectId/:grade/:topic" element={<SubjectOrAtlas />} />
+        <Route path="/:subjectId/:grade/:topic" element={<SubjectOrSea />} />
         <Route path="/:subjectId/:grade/:topic/activities" element={<SubjectPracticePage />} />
-        <Route path="/:subjectId/:grade/:topic/:skill" element={<SubjectOrAtlas />} />
+        <Route path="/:subjectId/:grade/:topic/:skill" element={<SubjectOrSea />} />
         <Route
           path="/:subjectId/:grade/:topic/:skill/activities"
           element={<SubjectPracticePage />}

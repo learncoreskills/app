@@ -79,7 +79,9 @@ export interface EndScreenAction {
     | "endScreen.harderLevel"
     | "endScreen.anotherTopic"
     | "endScreen.playAgain"
-    | "endScreen.backToList";
+    | "endScreen.backToList"
+    | "sea.end.next"
+    | "sea.end.again";
 }
 
 /** Reads a language-less Mathematics path (`/mathematics/g1/ns/zero/activities/x`) into a position.

@@ -12,6 +12,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 
 import { disableSignals } from "../storage/practiceSignals.js";
 import { clear, hydrateProgress } from "../storage/progressCache.js";
+import { deleteQuest } from "../storage/quest.js";
 
 export interface UseProfilesResult {
   children: ChildProfile[];
@@ -62,11 +63,12 @@ function useProfilesState(): UseProfilesResult {
     refresh();
   }
 
-  /** Deletes the profile, its IndexedDB progress, its cached snapshot and its practice signals (043, 093). */
+  /** Deletes the profile, its IndexedDB progress, its cached snapshot, its practice signals and its quest (043, 093, 095). */
   async function deleteProfile(childId: string): Promise<void> {
     await deleteChildProgress(childId);
     clear(childId);
     disableSignals(childId);
+    deleteQuest(childId);
     deleteChildProfile(window.localStorage, childId);
     refresh();
   }

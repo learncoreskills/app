@@ -4,7 +4,7 @@ import type { JSX } from "react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
-import { atlasWorldBySlug } from "../../domain/atlas/atlasContent.js";
+import { isSeaSegment } from "../../domain/sea/seaRoutes.js";
 
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { allCompetencies } from "../../domain/curriculum/curriculum.js";
@@ -120,7 +120,7 @@ function useBreadcrumb(): {
     return { home, crumbs: [{ label: t("nav.blog"), path: "/blog" }], skin: "professional" };
   }
   if (path.startsWith("/atlas")) {
-    return { home, crumbs: [{ label: t("atlas.navLabel"), path: "/atlas" }], skin: "playful" };
+    return { home, crumbs: [{ label: t("sea.map.title"), path: "/atlas" }], skin: "playful" };
   }
   if (path === "/parent") {
     return { home, crumbs: [{ label: t("nav.parentArea"), path: "/parent" }], skin: "professional" };
@@ -251,12 +251,11 @@ export function AppNav() {
   const { children, activeChildId } = useProfiles();
   const { lang, t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
-  // 080: the home galaxy and the Mathematics atlas carry their own in-page navigation (back links, lands),
-  // so only the white top bar stays and the rest of the page wears the world theme.
+  // The home page needs no breadcrumb, and the Math Sea (095) has its own frame.
   const { pathname } = useLocation();
   const segments = pathWithoutLangPrefix(pathname).split("/").filter((p) => p !== "");
   const hasOwnNavigation =
-    segments.length === 0 || (segments[0] === "mathematics" && (segments.length === 1 || atlasWorldBySlug(segments[1]) !== undefined));
+    segments.length === 0 || (segments[0] === "mathematics" && isSeaSegment(segments[1]));
 
   const activeChild = children.find((c) => c.id === activeChildId) ?? null;
   const selectedFlag = FLAGS[lang];
@@ -342,7 +341,7 @@ export function AppNav() {
                 <span aria-hidden="true">🏠</span> {t("nav.home")}
               </Link>
               <Link to={`/${lang}/mathematics`} className="app-nav-link" onClick={() => setMenuOpen(false)}>
-                <span aria-hidden="true">🗺️</span> {t("atlas.navLabel")}
+                <span aria-hidden="true">🗺️</span> {t("sea.map.title")}
               </Link>
               <Link to={`/${lang}/mathematics/math-sheet`} className="app-nav-link" onClick={() => setMenuOpen(false)}>
                 <span aria-hidden="true">🧮</span> {t("nav.mentalMath")}

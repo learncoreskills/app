@@ -6,17 +6,28 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createChildProfile } from "@learncoreskills/profiles";
 
 import { App } from "./App.js";
+import { DEFAULT_CAPTAIN } from "./domain/sea/captain.js";
+import { getQuest, recordRound, updateQuest } from "./storage/quest.js";
 import { ProfilesProvider } from "./hooks/useProfiles.js";
 import { SubjectPracticePage } from "./components/SubjectPracticePage.js";
 import { resetSubjectLoaderForTests } from "./domain/session/subjectLoader.js";
 
 beforeEach(() => {
   window.localStorage.clear();
+  window.history.pushState({}, "", "/en/");
 });
 
-/** Navigates from the home page to the Mathematics subject page, where the activity tab lives (022-home-subjects-navigation). */
-async function goToMathematics(user: ReturnType<typeof userEvent.setup>): Promise<void> {
-  await user.click(screen.getByRole("link", { name: "Mathematics" }));
+/** Adds a child on the home page: the captain maker opens (095). */
+async function addAlex(user: ReturnType<typeof userEvent.setup>): Promise<void> {
+  await user.type(await screen.findByLabelText("Child's name"), "Alex");
+  await user.click(screen.getByRole("button", { name: "Add child" }));
+  await screen.findByRole("heading", { level: 1, name: "Who is the captain?" }, { timeout: 10000 });
+}
+
+/** Takes the default captain and the first starter. */
+async function makeCaptain(user: ReturnType<typeof userEvent.setup>): Promise<void> {
+  await user.click(screen.getByRole("button", { name: "Next" }));
+  await user.click(screen.getByRole("button", { name: "Yes!" }));
 }
 
 /** True when `b` comes after `a` in document order. */
@@ -53,21 +64,6 @@ describe("App", () => {
     ).toBeInTheDocument();
   });
 
-  it("hides HomeIntro and leaves SubjectsList unchanged once a child profile is active (040-homepage-firstvisit-content FR-007)", async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    await user.type(await screen.findByLabelText("Child's name"), "Alex");
-    await user.click(screen.getByRole("button", { name: "Add child" }));
-
-    await waitFor(() =>
-      expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument(),
-    );
-    expect(
-      screen.queryByText("Free practice for every core skill before middle school"),
-    ).not.toBeInTheDocument();
-  });
-
   it("puts the picker first, then intro and marketing, then BuildInfo, with no kid (061 US2)", () => {
     const { container } = render(<App />);
     const picker = container.querySelector("#switch-kid");
@@ -80,18 +76,41 @@ describe("App", () => {
     expect(follows(marketing, build)).toBe(true);
   });
 
-  it("keeps subjects before marketing, and marketing before BuildInfo, with an active kid (061 US2)", async () => {
+  it("opens the game on the map once a child is added, without the site's articles, footer or subject list (095)", async () => {
     const user = userEvent.setup();
-    const { container } = render(<App />);
-    await user.type(await screen.findByLabelText("Child's name"), "Alex");
-    await user.click(screen.getByRole("button", { name: "Add child" }));
-    const link = await screen.findByRole("link", { name: "Mathematics" });
-    const picker = container.querySelector("#switch-kid");
-    const marketing = container.querySelector(".list-intro");
-    const build = container.querySelector(".build-info");
-    expect(picker).toBeNull(); // the picker is only shown on request once a kid is active
-    expect(follows(link, marketing)).toBe(true);
-    expect(follows(marketing, build)).toBe(true);
+    render(<App />);
+    await addAlex(user);
+    await makeCaptain(user);
+    expect(await screen.findByRole("heading", { level: 1, name: "The Math Sea" }, { timeout: 20000 })).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/en/mathematics");
+    expect(document.body).toHaveClass("sea-open");
+    expect(document.querySelectorAll(".sea-isle")).toHaveLength(16);
+    expect(document.querySelector(".list-intro")).toBeNull();
+    expect(screen.queryByText("Free practice for every core skill before middle school")).toBeNull();
+  });
+
+  it("sends a returning child from the home page to the map, and still shows the players on request (095)", async () => {
+    createChildProfile(window.localStorage, "Alex");
+    const { unmount } = render(<App />);
+    await waitFor(() => expect(window.location.pathname).toBe("/en/mathematics"));
+    unmount();
+    window.history.pushState({}, "", "/en/#switch-kid");
+    render(<App />);
+    expect(await screen.findByLabelText("Child's name")).toBeInTheDocument();
+    expect(document.querySelector(".list-intro")).toBeNull();
+  });
+
+  it("keeps two children's stars and captains separate when switching (095)", async () => {
+    const user = userEvent.setup();
+    const alex = createChildProfile(window.localStorage, "Alex");
+    const sam = createChildProfile(window.localStorage, "Sam");
+    recordRound(alex.id, "K", "some-game", { correct: 10, total: 10, helped: false });
+    window.history.pushState({}, "", "/en/#switch-kid");
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: "Switch to Sam" }));
+    await waitFor(() => expect(window.location.pathname).toBe("/en/mathematics"));
+    expect(getQuest(sam.id).stars).toEqual({});
+    expect(getQuest(alex.id).stars).toEqual({ "K/some-game": 3 });
   });
 
   it("shows a Documentation link even before any child profile exists (FR-011)", async () => {
@@ -136,66 +155,6 @@ describe("App", () => {
     "lets a child with existing Grade 1 mastery immediately start a baseline module, and vice versa (017 FR-006/SC-005; 057 T026)",
   );
 
-  it("keeps two children's mastery fully separate when switching", async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    await user.type(await screen.findByLabelText("Child's name"), "Alex");
-    await user.click(screen.getByRole("button", { name: "Add child" }));
-
-    // Wait for Alex to appear as the active child before adding Sam.
-    await waitFor(() =>
-      expect(screen.getByText("Alex", { selector: ".app-nav-child-name" })).toBeInTheDocument(),
-    );
-
-    // someimprovements.md #14: once a kid is active, SwitchKidCard is hidden until the nav's
-    // "Switch kid" link is clicked (its #switch-kid hash) — reveal it again before adding Sam.
-    await user.click(screen.getByRole("link", { name: /Alex/ }));
-    await user.type(await screen.findByLabelText("Child's name"), "Sam");
-    await user.click(screen.getByRole("button", { name: "Add child" }));
-
-    // Alex is active (auto-activated first); switch to Sam and back — neither has practiced
-    // anything, so neither shows any mastery tag (spec.md FR-011; the progress readout always shows, at 0%), in either direction.
-    await user.click(screen.getByRole("button", { name: "Switch to Sam" }));
-    expect(screen.queryByText(/[1-9]d*s?%|not enough attempts/i)).not.toBeInTheDocument();
-
-    await user.click(screen.getByRole("button", { name: "Switch to Alex" }));
-    expect(screen.queryByText(/[1-9]d*s?%|not enough attempts/i)).not.toBeInTheDocument();
-  });
-
-  it("shows the galaxies only once a child is active, and Mathematics opens the Explorer Atlas (022-home-subjects-navigation, 080)", async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    expect(screen.queryByRole("link", { name: "Mathematics" })).not.toBeInTheDocument();
-
-    await user.type(await screen.findByLabelText("Child's name"), "Alex");
-    await user.click(screen.getByRole("button", { name: "Add child" }));
-
-    // Wait for the subjects list to appear
-    await waitFor(
-      () => expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument(),
-      { timeout: 100000 },
-    );
-    expect(screen.queryByRole("button", { name: "Activity" })).not.toBeInTheDocument();
-
-    // 080: Mathematics is a galaxy; its address is the Explorer Atlas, and the topics are worlds.
-    await goToMathematics(user);
-    expect(await screen.findByRole("heading", { level: 1, name: "My Explorer Atlas" }, { timeout: 100000 })).toBeInTheDocument();
-    expect(screen.queryByRole("navigation", { name: "Breadcrumb" })).not.toBeInTheDocument();
-
-    // The galaxy map (planet) and the world cards both link to the world; either opens it.
-    await user.click((await screen.findAllByRole("link", { name: /Operon Isles/ }, { timeout: 100000 }))[0]!);
-    expect(await screen.findByRole("heading", { level: 1, name: /Operon Isles/ })).toBeInTheDocument();
-    await user.click(screen.getAllByRole("link", { name: /Plus Pier/ })[0]!);
-    expect(await screen.findByRole("heading", { level: 1, name: "Plus Pier" })).toBeInTheDocument();
-    expect(screen.queryByLabelText("Child's name")).not.toBeInTheDocument();
-
-    await user.click(screen.getByRole("button", { name: "Toggle menu" }));
-    await user.click(screen.getAllByRole("link", { name: "Home" }).at(-1)!);
-    expect(screen.getByRole("link", { name: "Mathematics" })).toBeInTheDocument();
-  });
-
   describe("shell renders independently of any subject data (029-independent-deployment, T024)", () => {
     // No import-time dependency on packages/exercises/* remains after T015/T017 — this suite
     // proves it by resetting the runtime subject loader to "nothing loaded" and confirming the
@@ -209,19 +168,12 @@ describe("App", () => {
       resetSubjectLoaderForTests();
     });
 
-    it("renders navigation and profile switching with no subject loaded", async () => {
+    it("shows the frame at once, and lets a child make a captain, with no subject loaded", async () => {
       const user = userEvent.setup();
       render(<App />);
-
       expect(screen.getByRole("button", { name: "Toggle menu" })).toBeInTheDocument();
-
-      expect(await screen.findByLabelText("Child's name")).toBeInTheDocument();
-      await user.type(await screen.findByLabelText("Child's name"), "Alex");
-      await user.click(screen.getByRole("button", { name: "Add child" }));
-
-      await waitFor(() =>
-        expect(screen.getByText("Alex", { selector: ".app-nav-child-name" })).toBeInTheDocument(),
-      );
+      await addAlex(user);
+      expect(document.querySelector(".sea-top")).toBeInTheDocument();
     });
 
     it("renders the Parent Area route with no subject loaded", async () => {
@@ -339,11 +291,11 @@ describe("existing URLs still resolve after the independent-deployment restructu
   it.each(["en", "fr"] as const)(
     "resolves a subject practice route at /%s/mathematics",
     async (lang) => {
-      createChildProfile(window.localStorage, "Alex");
+      const { id } = createChildProfile(window.localStorage, "Alex");
+      updateQuest(id, (q) => ({ ...q, captain: DEFAULT_CAPTAIN, friends: ["tizon"], crew: ["tizon"] }));
       renderAppAt(`/${lang}/mathematics`);
 
-      // /:lang/mathematics redirects to the default grade's topic overview.
-      // 080: the Atlas lists each topic as a galaxy-map planet and as a world card, so several links match.
+      // Every island says which topic it is.
       expect(
         (
           await screen.findAllByRole(

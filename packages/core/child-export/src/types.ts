@@ -80,6 +80,8 @@ export interface ChildExportFileV4 {
  */
 export interface ChildExportFileV5 extends Omit<ChildExportFileV4, "schemaVersion"> {
   schemaVersion: 5;
+  /** Optional, no schema bump (095): the child's captain, stars and crew, opaque here and validated by the app. */
+  quest?: unknown;
 }
 
 /** The current schema version this app's exporter always writes. */

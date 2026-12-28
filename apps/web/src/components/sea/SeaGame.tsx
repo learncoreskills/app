@@ -1,0 +1,108 @@
+import { useState } from "react";
+
+import type { SkillsFrameworkTier } from "../../domain/curriculum/skillsFrameworkSkills.js";
+import { GRADE_FROM_TIER } from "../../domain/curriculum/subjectSyllabus.js";
+import type { EndScreenAction } from "../../domain/curriculum/navContext.js";
+import type { Captain } from "../../domain/sea/captain.js";
+import { hornProgress, pieceProgress, stepAfterRound } from "../../domain/sea/questLogic.js";
+import { SPEED_WORLDS, groupOfHelper, islanderOf } from "../../domain/sea/seaWorlds.js";
+import { exercises } from "../../domain/session/exerciseRegistry.js";
+import type { SessionSummary } from "../../hooks/usePracticeSession.js";
+import { recordRound, type Quest } from "../../hooks/useQuest.js";
+import { ISLANDER_NAMES } from "../../i18n/seaStrings.js";
+import { useTranslation } from "../../i18n/useTranslation.js";
+import type { Atlas, AtlasCountry } from "../../report/atlasModel.js";
+import { GameSession } from "../GameSession.js";
+import { PracticeSession } from "../PracticeSession.js";
+import { SessionEndScreen, type RoundStars } from "../SessionEndScreen.js";
+import { CaptainPicture, ISLANDER_LOOKS } from "./drawings/Captain.js";
+import { Shell } from "./drawings/shapes.js";
+import { Ground } from "./Ground.js";
+import { useSail } from "./seaNav.js";
+
+export interface SeaGameProps {
+  atlas: Atlas;
+  quest: Quest;
+  captain: Captain;
+  childId: string;
+  world: string;
+  tier: SkillsFrameworkTier;
+  questTier: SkillsFrameworkTier;
+  stop: AtlasCountry;
+}
+
+const NEXT: Omit<EndScreenAction, "to"> = { kind: "nextActivity", icon: "⛵", labelKey: "sea.end.next" };
+const AGAIN: Omit<EndScreenAction, "to"> = { kind: "playAgain", icon: "🔁", labelKey: "sea.end.again" };
+
+/** A stop, played: the existing activity inside the island's ground, then how the round went and what is next. */
+export function SeaGame({ atlas, quest, captain, childId, world, tier, questTier, stop }: SeaGameProps) {
+  const { t } = useTranslation();
+  const sail = useSail();
+  const [run, setRun] = useState(0);
+  const [end, setEnd] = useState<{ summary: SessionSummary; stars: RoundStars; hadPiece: boolean } | null>(null);
+  const grade = GRADE_FROM_TIER[tier];
+  const exercise = exercises.find((e) => e.key === stop.key);
+  const piece = pieceProgress(atlas, world, questTier);
+
+  function finish(summary: SessionSummary, helped = false): void {
+    const earned = recordRound(childId, tier, stop.key, { ...summary, helped });
+    setEnd({ summary, stars: { earned, gained: Math.max(0, earned - stop.stars), helped }, hadPiece: piece.won });
+  }
+
+  const pieceWon = end !== null && !end.hadPiece && piece.won && tier === questTier && groupOfHelper(world) !== undefined;
+  const next = end === null ? null : stepAfterRound(atlas, quest, { world, tier, key: stop.key }, pieceWon);
+
+  function onAction(action: EndScreenAction): void {
+    if (action.kind === "playAgain" || next === null) {
+      setEnd(null);
+      setRun((n) => n + 1);
+      return;
+    }
+    sail.toStep(next, tier, "game");
+  }
+
+  const islander = islanderOf(world);
+  const horn = groupOfHelper(world) === undefined ? undefined : hornProgress(atlas, groupOfHelper(world)!, questTier);
+
+  return (
+    <div className="sea-game">
+      <Ground world={world} />
+      <div className="sea-game-body">
+        <h1 className="sea-hidden">{stop.activityLabel}</h1>
+        {end === null && exercise?.game !== undefined && (
+          <GameSession key={run} childId={childId} exercise={exercise} grade={grade} onComplete={(summary) => finish(summary)} />
+        )}
+        {end === null && exercise !== undefined && exercise.game === undefined && (
+          <PracticeSession
+            key={run}
+            childId={childId}
+            selections={[{ exerciseKey: stop.key, grade }]}
+            timed={SPEED_WORLDS.has(world) || quest.timer}
+            crew={quest.crew}
+            tip={t(`sea.tip.${world}` as "sea.tip.ns")}
+            captain={captain}
+            onComplete={(summary, { helped }) => finish(summary, helped)}
+          />
+        )}
+        {end !== null && (
+          <SessionEndScreen
+            key={run}
+            summary={end.summary}
+            stars={end.stars}
+            actions={[...(next === null ? [] : [{ ...NEXT, to: "" }]), { ...AGAIN, to: stop.path }]}
+            onAction={onAction}
+            way={next === null ? undefined : { from: stop.icon, to: next.kind === "review" ? "🐚" : next.stop.icon, captain }}
+          >
+            {pieceWon && islander !== undefined && horn !== undefined && (
+              <div className="sea-won">
+                <CaptainPicture look={ISLANDER_LOOKS[islander]} />
+                <Shell won={horn.ready ? 3 : horn.won} />
+                <p>{t("sea.end.piece", { name: ISLANDER_NAMES[islander], won: horn.won, needed: horn.needed })}</p>
+              </div>
+            )}
+          </SessionEndScreen>
+        )}
+      </div>
+    </div>
+  );
+}

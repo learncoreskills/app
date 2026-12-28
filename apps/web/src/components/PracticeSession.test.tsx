@@ -1,12 +1,10 @@
 import { getRecentAnswers } from "@learncoreskills/progress-store";
-import type { MasterySignal } from "@learncoreskills/plugin-engine";
 import { act, configure, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes, useNavigate } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getExerciseByKey } from "../domain/session/exerciseRegistry.js";
-import { addSignal } from "../storage/progressCache.js";
 import { PracticeSession, type PracticeSessionProps } from "./PracticeSession.js";
 
 // Feedback is asserted while it is on screen, then awaited away: on a slow machine a 50 ms hold ends before the
@@ -24,18 +22,10 @@ function subjectIdFor(exerciseKey: string): string {
   return getExerciseByKey(exerciseKey).competency.subjectId;
 }
 
-function makeAdditionSignal(overrides: Partial<MasterySignal> = {}): MasterySignal {
-  return {
-    competencyId: getExerciseByKey("addition").competency.id,
-    grade: 1,
-    correct: true,
-    timeMs: 1000,
-    timestamp: Date.now(),
-    questionId: "seed-q1",
-    correctAnswer: 7,
-    submittedAnswer: 7,
-    ...overrides,
-  };
+/** After a mistake nothing moves until the child taps Next (095 BUG-4); after a right answer it goes on by itself. */
+async function goOn(user: ReturnType<typeof userEvent.setup>, name = "Next"): Promise<void> {
+  const next = screen.queryByRole("button", { name });
+  if (next !== null) await user.click(next);
 }
 
 /** `PracticeSession` calls `useTranslation()` (needs router `:lang` context) — renders under
@@ -78,48 +68,6 @@ describe("PracticeSession", () => {
     expect(screen.queryByText("Not yet")).not.toBeInTheDocument();
   });
 
-  it("shows the current competency's status+score once 20+ attempts are recorded (048-syllabus-progress-score US3)", () => {
-    const childId = "practice-score-fixture-child";
-    for (let i = 0; i < 20; i++) {
-      addSignal(childId, makeAdditionSignal({ questionId: `seed-q${i}`, correct: i < 15 }));
-    }
-    renderSession({
-      childId,
-      selections: [{ exerciseKey: "addition", grade: 1 }],
-      onComplete: vi.fn(),
-      feedbackDelayMs: 0,
-    });
-
-    expect(screen.getByText(/Not yet/)).toBeInTheDocument();
-    expect(screen.getByText(/15\/20/)).toBeInTheDocument();
-  });
-
-  it("updates the displayed score after one more answer is submitted (048-syllabus-progress-score US3)", async () => {
-    const user = userEvent.setup();
-    const childId = "practice-score-update-child";
-    for (let i = 0; i < 20; i++) {
-      addSignal(childId, makeAdditionSignal({ questionId: `seed-q${i}`, correct: true }));
-    }
-    renderSession({
-      childId,
-      selections: [{ exerciseKey: "addition", grade: 1 }],
-      onComplete: vi.fn(),
-      feedbackDelayMs: HOLD_MS,
-    });
-
-    expect(screen.getByText(/Passed/)).toBeInTheDocument();
-    expect(screen.getByText(/20\/20/)).toBeInTheDocument();
-
-    await user.type(screen.getByLabelText("answer"), "-99999");
-    await user.click(screen.getByRole("button", { name: "Submit" }));
-
-    // Same fast-pass-window shift as usePracticeSession.test.tsx's equivalent case: one wrong
-    // answer drops the oldest correct signal from the 20-wide window, so correct falls to 19/20
-    // while remaining "passed" (95% is still >= the 80% threshold).
-    await waitFor(() => expect(screen.getByText(/19\/20/)).toBeInTheDocument());
-    expect(screen.getByText(/Passed/)).toBeInTheDocument();
-  });
-
   it("shows correct feedback and advances after a correct answer", async () => {
     const user = userEvent.setup();
     const childId = "practice-correct-child";
@@ -137,8 +85,9 @@ describe("PracticeSession", () => {
     await user.type(answerInput, String(sum));
     await user.click(screen.getByRole("button", { name: "Submit" }));
 
-    expect(screen.getByText("Correct!")).toBeInTheDocument();
+    expect(screen.getByText(/^Yes!/)).toBeInTheDocument();
 
+    await goOn(user);
     await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
     await flushMicrotasks();
     const answers = await getRecentAnswers(childId, subjectIdFor("addition"));
@@ -162,6 +111,7 @@ describe("PracticeSession", () => {
 
     expect(screen.getByText(/Not quite/)).toBeInTheDocument();
 
+    await goOn(user);
     await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
     await flushMicrotasks();
     const answers = await getRecentAnswers(childId, subjectIdFor("addition"));
@@ -183,6 +133,7 @@ describe("PracticeSession", () => {
       const answerInput = screen.getByLabelText("answer");
       await user.type(answerInput, "0");
       await user.click(screen.getByRole("button", { name: "Submit" }));
+      await goOn(user);
       if (i < 9) {
         await waitFor(() => expect(screen.getByText(`Question ${i + 2} of 10`)).toBeInTheDocument());
       }
@@ -229,8 +180,9 @@ describe("PracticeSession", () => {
       await user.type(screen.getByLabelText("answer"), String(answer));
       await user.click(screen.getByRole("button", { name: "Submit" }));
 
-      expect(screen.getByText("Correct!")).toBeInTheDocument();
-      await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
+      expect(screen.getByText(/^Yes!/)).toBeInTheDocument();
+      await goOn(user);
+    await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
       await flushMicrotasks();
       const answers = await getRecentAnswers(childId, subjectIdFor(exerciseKey));
       expect(answers[0]?.competencyId).toBe(competencyId);
@@ -259,6 +211,7 @@ describe("PracticeSession", () => {
 
       await user.type(screen.getByLabelText("answer"), String(answer));
       await user.click(screen.getByRole("button", { name: "Submit" }));
+      await goOn(user);
       if (i < 9) {
         await waitFor(() => expect(screen.getByText(`Question ${i + 2} of 10`)).toBeInTheDocument());
       }
@@ -299,7 +252,8 @@ describe("PracticeSession", () => {
     await user.type(screen.getByLabelText("answer"), String(answer));
     await user.click(screen.getByRole("button", { name: "Submit" }));
 
-    expect(screen.getByText("Correct!")).toBeInTheDocument();
+    expect(screen.getByText(/^Yes!/)).toBeInTheDocument();
+    await goOn(user);
     await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
     await flushMicrotasks();
     const answers = await getRecentAnswers(childId, subjectIdFor(exerciseKey));
@@ -326,7 +280,8 @@ describe("PracticeSession", () => {
     expect(container.querySelector(".choice-options")).toBeNull();
     await user.click(more);
 
-    expect(screen.getByText("Correct!")).toBeInTheDocument();
+    expect(screen.getByText(/^Yes!/)).toBeInTheDocument();
+    await goOn(user);
     await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
     await flushMicrotasks();
     const answers = await getRecentAnswers(childId, subjectIdFor(exerciseKey));
@@ -348,7 +303,8 @@ describe("PracticeSession", () => {
     const right = Array.from({ length: n }, (_, i) => String(i + 1)).join(", ");
     await user.click(screen.getByRole("button", { name: right }));
 
-    expect(await screen.findByText("Correct!")).toBeInTheDocument();
+    expect(await screen.findByText(/^Yes!/)).toBeInTheDocument();
+    await goOn(user);
     await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
     await flushMicrotasks();
     const answers = await getRecentAnswers(childId, subjectIdFor(exerciseKey));
@@ -374,7 +330,7 @@ describe("PracticeSession", () => {
 
     await user.click(optionButtons[0]!);
 
-    const correctBanner = screen.queryByText("Correct!");
+    const correctBanner = screen.queryByText(/^Yes!/);
     if (correctBanner) {
       expect(correctBanner).toBeInTheDocument();
     } else {
@@ -386,6 +342,7 @@ describe("PracticeSession", () => {
       expect(revealedAnswer).not.toMatch(/shape-\w+/);
     }
 
+    await goOn(user);
     await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
     await flushMicrotasks();
     const answers = await getRecentAnswers(childId, subjectIdFor(exerciseKey));
@@ -427,8 +384,9 @@ describe("PracticeSession", () => {
     }
 
     expect(
-      screen.queryByText("Correct!") ?? screen.getByText(/Not quite/),
+      screen.queryByText(/^Yes!/) ?? screen.getByText(/Not quite/),
     ).toBeInTheDocument();
+    await goOn(user);
     await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
     await flushMicrotasks();
     const answers = await getRecentAnswers(childId, subjectIdFor(exerciseKey));
@@ -454,7 +412,7 @@ describe("PracticeSession", () => {
 
     await user.click(optionButtons[0]!);
 
-    const correctBanner = screen.queryByText("Correct!");
+    const correctBanner = screen.queryByText(/^Yes!/);
     if (correctBanner) {
       expect(correctBanner).toBeInTheDocument();
     } else {
@@ -464,6 +422,7 @@ describe("PracticeSession", () => {
       expect(revealedAnswer).not.toMatch(/^(odd|even)$/);
     }
 
+    await goOn(user);
     await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
     await flushMicrotasks();
     const answers = await getRecentAnswers(childId, subjectIdFor(exerciseKey));
@@ -489,7 +448,7 @@ describe("PracticeSession", () => {
 
     await user.click(optionButtons[0]!);
 
-    const correctBanner = screen.queryByText("Correct!");
+    const correctBanner = screen.queryByText(/^Yes!/);
     if (correctBanner) {
       expect(correctBanner).toBeInTheDocument();
     } else {
@@ -499,6 +458,7 @@ describe("PracticeSession", () => {
       expect(revealedAnswer).not.toMatch(/^opt-\d$/);
     }
 
+    await goOn(user);
     await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
     await flushMicrotasks();
     const answers = await getRecentAnswers(childId, subjectIdFor(exerciseKey));
@@ -527,77 +487,15 @@ describe("PracticeSession", () => {
     await user.type(answerInput, String(answer));
     await user.click(screen.getByRole("button", { name: "Submit" }));
 
-    expect(screen.getByText("Correct!")).toBeInTheDocument();
+    expect(screen.getByText(/^Yes!/)).toBeInTheDocument();
 
+    await goOn(user);
     await waitFor(() => expect(screen.getByText("Question 2 of 10")).toBeInTheDocument());
     await flushMicrotasks();
     const answers = await getRecentAnswers(childId, subjectIdFor(exerciseKey));
     expect(answers).toHaveLength(1);
     expect(answers[0]?.correct).toBe(true);
     expect(answers[0]?.competencyId).toBe("math.place-value.powers-of-ten");
-  });
-
-  it("shows the topic name and grade alongside every question in a single-topic session (019-per-topic-grade-progression User Story 5)", async () => {
-    const user = userEvent.setup();
-    renderSession({
-      childId: "alex",
-      selections: [{ exerciseKey: "addition", grade: 3 }],
-      onComplete: vi.fn(),
-      feedbackDelayMs: 0,
-    });
-
-    for (let i = 0; i < 10; i++) {
-      expect(screen.getByText("Addition · Grade 3")).toBeInTheDocument();
-      await user.type(screen.getByLabelText("answer"), "0");
-      await user.click(screen.getByRole("button", { name: "Submit" }));
-      if (i < 9) {
-        await waitFor(() => expect(screen.getByText(`Question ${i + 2} of 10`)).toBeInTheDocument());
-      }
-    }
-  });
-
-  it("shows each question's own topic and grade in a mixed session, changing as topics interleave (spec.md SC-006)", async () => {
-    const user = userEvent.setup();
-    renderSession({
-      childId: "alex",
-      selections: [
-        { exerciseKey: "addition", grade: 3 },
-        { exerciseKey: "subtraction", grade: 1 },
-      ],
-      onComplete: vi.fn(),
-      feedbackDelayMs: 0,
-    });
-
-    const seenIndicators = new Set<string>();
-    for (let i = 0; i < 10; i++) {
-      const equationText = screen.getByText(/=/).textContent ?? "";
-      const isAddition = equationText.includes("+");
-      const expectedIndicator = isAddition ? "Addition · Grade 3" : "Subtraction · Grade 1";
-      expect(screen.getByText(expectedIndicator)).toBeInTheDocument();
-      seenIndicators.add(expectedIndicator);
-
-      const digits = equationText.match(/\d+/g)!.map(Number);
-      const answer = isAddition ? digits[0]! + digits[1]! : digits[0]! - digits[1]!;
-      await user.type(screen.getByLabelText("answer"), String(answer));
-      await user.click(screen.getByRole("button", { name: "Submit" }));
-      if (i < 9) {
-        await waitFor(() => expect(screen.getByText(`Question ${i + 2} of 10`)).toBeInTheDocument());
-      }
-    }
-
-    // A 10-question session mixing two topics is overwhelmingly likely to include both at least
-    // once; asserting both were seen catches a bug where the indicator got stuck on one topic.
-    expect(seenIndicators).toEqual(new Set(["Addition · Grade 3", "Subtraction · Grade 1"]));
-  });
-
-  it("shows 'P' (not 'Grade P') for a single-level baseline topic's indicator", () => {
-    renderSession({
-      childId: "alex",
-      selections: [{ exerciseKey: "baseline-shape-recognition", grade: "P" }],
-      onComplete: vi.fn(),
-      feedbackDelayMs: 0,
-    });
-    expect(screen.getByText("Shape Recognition · P")).toBeInTheDocument();
   });
 
   it("disables submit button for equation questions when answer is empty", () => {
@@ -634,7 +532,7 @@ describe("PracticeSession", () => {
   });
 
   describe("French localization (028-french-localization)", () => {
-    it("renders every piece of chrome text in French: progress, seconds-remaining aria-label, grade indicator, submit, answer aria-label, and feedback", async () => {
+    it("renders every piece of chrome text in French: progress, submit, answer aria-label, and feedback", async () => {
       const user = userEvent.setup();
       renderSession(
         {
@@ -647,8 +545,6 @@ describe("PracticeSession", () => {
       );
 
       expect(screen.getByText("Question 1 sur 10")).toBeInTheDocument();
-      expect(screen.getByLabelText(/secondes restantes/)).toBeInTheDocument();
-      expect(screen.getByText(/· Niveau 3/)).toBeInTheDocument();
       expect(screen.getByLabelText("réponse")).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Valider" })).toBeInTheDocument();
 
@@ -659,7 +555,8 @@ describe("PracticeSession", () => {
       await user.type(answerInput, String(sum));
       await user.click(screen.getByRole("button", { name: "Valider" }));
 
-      expect(screen.getByText("Correct !")).toBeInTheDocument();
+      expect(screen.getByText(/^Oui !/)).toBeInTheDocument();
+      await goOn(user, "Suivant");
       await waitFor(() => expect(screen.getByText("Question 2 sur 10")).toBeInTheDocument());
     });
 
@@ -682,20 +579,8 @@ describe("PracticeSession", () => {
       // Let the pending feedbackDelayMs timer resolve before the test/component unmounts, same as
       // every other feedbackDelayMs-using test in this file — otherwise its setTimeout callback
       // can fire after teardown (usePracticeSession.ts's post-submit timer has no unmount cleanup).
+      await goOn(user, "Suivant");
       await waitFor(() => expect(screen.getByText("Question 2 sur 10")).toBeInTheDocument());
-    });
-
-    it('shows "Maternelle" (not "Grade P") for a single-level baseline topic\'s indicator in French', () => {
-      renderSession(
-        {
-          childId: "alex",
-          selections: [{ exerciseKey: "baseline-shape-recognition", grade: "P" }],
-          onComplete: vi.fn(),
-          feedbackDelayMs: 0,
-        },
-        "fr",
-      );
-      expect(screen.getByText(/· Maternelle/)).toBeInTheDocument();
     });
 
     it('renders the choice-kind "options de réponse" group aria-label in French', () => {
@@ -756,6 +641,95 @@ describe("PracticeSession", () => {
       expect(screen.queryByText("Question 1 sur 10")).not.toBeInTheDocument();
       expect(screen.queryByLabelText("réponse")).not.toBeInTheDocument();
       expect(screen.queryByRole("button", { name: "Valider" })).not.toBeInTheDocument();
+    });
+  });
+
+  describe("a calm game (095)", () => {
+    const addition = { selections: [{ exerciseKey: "addition", grade: 1 as const }], onComplete: vi.fn(), feedbackDelayMs: 0 };
+
+    it("waits for Next after a mistake, however long the child looks at the correction", async () => {
+      const user = userEvent.setup();
+      renderSession({ childId: "calm", ...addition });
+      await user.type(screen.getByLabelText("answer"), "-99999");
+      await user.click(screen.getByRole("button", { name: "Submit" }));
+      expect(screen.getByRole("status")).toHaveTextContent(/Not quite.*\d/);
+      await act(() => new Promise((done) => setTimeout(done, 300)));
+      expect(screen.getByText("Question 1 of 10")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Next" })).toHaveFocus();
+      await user.keyboard("{Enter}");
+      expect(screen.getByText("Question 2 of 10")).toBeInTheDocument();
+    });
+
+    it("has no timer unless the game or a parent asks for one", () => {
+      const { unmount } = renderSession({ childId: "calm", ...addition });
+      expect(screen.queryByLabelText(/seconds remaining/)).toBeNull();
+      unmount();
+      renderSession({ childId: "calm", ...addition, timed: true });
+      expect(screen.getByLabelText("30 seconds remaining")).toBeInTheDocument();
+    });
+  });
+
+  describe("creature powers (095 QUEST-4)", () => {
+    const addition = { selections: [{ exerciseKey: "addition", grade: 1 as const }], feedbackDelayMs: 0, tip: "Count on from the bigger number." };
+    const power = (name: RegExp) => screen.getByRole("button", { name });
+
+    it("Sprout gives a tip, once: every power then rests for the round, and the round counts as helped", async () => {
+      const user = userEvent.setup();
+      const onComplete = vi.fn();
+      renderSession({ childId: "crew", ...addition, onComplete, crew: ["mossu", "plouf"] });
+      await user.click(power(/^Mossu/));
+      expect(screen.getByRole("status")).toHaveTextContent("Mossu says: Count on from the bigger number.");
+      expect(power(/^Mossu/)).toBeDisabled();
+      expect(power(/^Plouf/)).toBeDisabled();
+      for (let i = 0; i < 10; i++) {
+        await user.type(screen.getByLabelText("answer"), "-1");
+        await user.click(screen.getByRole("button", { name: "Submit" }));
+        await user.click(screen.getByRole("button", { name: "Next" }));
+      }
+      expect(onComplete.mock.calls[0]?.[1]).toMatchObject({ helped: true });
+    });
+
+    it("Rinse brings another question without using one up", async () => {
+      const user = userEvent.setup();
+      renderSession({ childId: "crew", ...addition, onComplete: vi.fn(), crew: ["plouf"] });
+      const before = screen.getByText(/\+.*=/).textContent;
+      await user.click(power(/^Plouf/));
+      expect(screen.getByText(/\+.*=/).textContent).not.toBe(before);
+      expect(screen.getByText("Question 1 of 10")).toBeInTheDocument();
+    });
+
+    it("Burn removes one wrong answer and never the right one", async () => {
+      const user = userEvent.setup();
+      const { container } = renderSession({
+        childId: "crew",
+        selections: [{ exerciseKey: "place-value-rounding", grade: 1 }],
+        onComplete: vi.fn(),
+        feedbackDelayMs: 0,
+        crew: ["tizon"],
+      });
+      await user.click(power(/^Tizon/));
+      const burnt = [...container.querySelectorAll<HTMLButtonElement>(".choice-option:disabled")];
+      expect(burnt).toHaveLength(1);
+      expect(screen.getByRole("status")).toHaveTextContent(`it is not ${burnt[0]!.textContent}`);
+      const other = container.querySelector<HTMLButtonElement>(".choice-option:not(:disabled)")!;
+      await user.click(other);
+      expect(burnt[0]).not.toHaveAttribute("data-answer");
+    });
+
+    it("Boost only works where there is a timer, and adds ten seconds", async () => {
+      const user = userEvent.setup();
+      const { unmount } = renderSession({ childId: "crew", ...addition, onComplete: vi.fn(), crew: ["zwip"] });
+      expect(power(/^Zwip/)).toBeDisabled();
+      unmount();
+      renderSession({ childId: "crew", ...addition, onComplete: vi.fn(), crew: ["zwip"], timed: true });
+      await user.click(power(/^Zwip/));
+      expect(Number(/\d+/.exec(screen.getByLabelText(/seconds remaining/).getAttribute("aria-label")!)![0])).toBeGreaterThan(35);
+    });
+
+    it("gives no powers in a review", () => {
+      renderSession({ childId: "crew", ...addition, onComplete: vi.fn(), crew: ["mossu"], review: true });
+      expect(screen.queryByRole("button", { name: /^Mossu/ })).toBeNull();
+      expect(screen.getByText(/Powers rest/)).toBeInTheDocument();
     });
   });
 });

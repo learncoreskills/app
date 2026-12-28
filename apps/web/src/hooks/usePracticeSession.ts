@@ -8,7 +8,6 @@ import {
   recordTimeout,
   resolveExerciseForQuestion,
   submitAnswer,
-  SESSION_LENGTH,
   type PracticeSessionFeedback,
   type PracticeSessionState,
 } from "../domain/session/practiceSession.js";
@@ -16,16 +15,23 @@ import {
   composeMixedSession,
   type PracticeSessionSelection,
 } from "../domain/session/mixedSession.js";
-import { exercises, type NormalizedQuestion } from "../domain/session/exerciseRegistry.js";
+import { exercises, type NormalizedQuestion, type NormalizedSession } from "../domain/session/exerciseRegistry.js";
 import { useMasterySignals } from "./useMasterySignals.js";
 
 const DEFAULT_FEEDBACK_DELAY_MS = 1200;
+const QUESTION_SECONDS = QUESTION_TIMEOUT_MS / 1000;
 
 /** How a finished session went (060 US2): correct answers out of the session length. Timeouts count
  *  as not correct. Display only; scoring is unchanged. */
 export interface SessionSummary {
   correct: number;
   total: number;
+}
+
+/** One answered question of the session: which activity it came from and how it went. */
+export interface QuestionResult {
+  exerciseKey: string;
+  correct: boolean;
 }
 
 export interface UsePracticeSessionResult {
@@ -44,6 +50,12 @@ export interface UsePracticeSessionResult {
   awaitingPresence: boolean;
   /** Child confirmed presence after a timeout: moves on to the next question. */
   continueAfterTimeout: () => void;
+  /** After a wrong answer with `waitAfterWrong`: moves on to the next question. */
+  next: () => void;
+  /** Swaps the current, unanswered question for a new one of the same activity. False when there is none. */
+  swapQuestion: () => boolean;
+  /** Gives the current question more time (timed sessions). */
+  addSeconds: (seconds: number) => void;
 }
 
 /**
@@ -58,28 +70,43 @@ export function usePracticeSession({
   feedbackDelayMs = DEFAULT_FEEDBACK_DELAY_MS,
   feedbackDelayFor,
   lang = "en",
+  timed = true,
+  waitAfterWrong = false,
+  session,
 }: {
   childId: string;
   /** Language of the answer text shown in feedback; defaults to English. */
   lang?: "en" | "fr";
   selections: PracticeSessionSelection[];
-  onComplete: (summary: SessionSummary) => void;
+  /** The second argument says how each question went, in order (095, for reviews by topic). */
+  onComplete: (summary: SessionSummary, results: QuestionResult[]) => void;
   feedbackDelayMs?: number;
   /** Per-question minimum feedback time, e.g. so an answer animation can finish (049). */
   feedbackDelayFor?: (question: NormalizedQuestion) => number;
+  /** False: no countdown and no timeout. */
+  timed?: boolean;
+  /** True: a wrong answer stays on screen until `next()` is called, however long that takes. */
+  waitAfterWrong?: boolean;
+  /** Questions composed by the caller (a review); otherwise ten from `selections`. */
+  session?: NormalizedSession;
 }): UsePracticeSessionResult {
   const [state, setState] = useState<PracticeSessionState>(() => ({
-    session: composeMixedSession(selections, Date.now()),
+    session: session ?? composeMixedSession(selections, Date.now()),
     currentIndex: 0,
     questionStartedAt: Date.now(),
     feedback: null,
   }));
-  const [secondsRemaining, setSecondsRemaining] = useState(30);
+  const [secondsRemaining, setSecondsRemaining] = useState(QUESTION_SECONDS);
+  const bonusMs = useRef(0);
   const [timedOut, setTimedOut] = useState(false);
   const [signalVersion, setSignalVersion] = useState(0);
   const readMasterySignals = useMasterySignals();
-  const correctCount = useRef(0);
-  const summary = (): SessionSummary => ({ correct: correctCount.current, total: SESSION_LENGTH });
+  const results = useRef<QuestionResult[]>([]);
+  const total = state.session.questions.length;
+  const finish = () => onComplete({ correct: results.current.filter((r) => r.correct).length, total }, results.current);
+  // One answer, one step: leaving the page or a second tap must not advance a question that is already gone.
+  const pendingAdvance = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(pendingAdvance.current), []);
 
   const question = state.session.questions[state.currentIndex];
   const feedbackDelay =
@@ -89,22 +116,22 @@ export function usePracticeSession({
 
   // Per-question 100ms countdown tick, independent of React re-render timing (contract rule 2).
   useEffect(() => {
-    if (state.feedback !== null || timedOut || !question) return;
+    if (!timed || state.feedback !== null || timedOut || !question) return;
 
     const startTime = state.questionStartedAt;
     const interval = setInterval(() => {
       const elapsed = Date.now() - startTime;
-      const remaining = Math.max(0, 30 - Math.floor(elapsed / 1000));
+      const remaining = Math.max(0, QUESTION_SECONDS + bonusMs.current / 1000 - Math.floor(elapsed / 1000));
       setSecondsRemaining(remaining);
 
-      if (elapsed >= QUESTION_TIMEOUT_MS) {
+      if (elapsed >= QUESTION_TIMEOUT_MS + bonusMs.current) {
         clearInterval(interval);
         setTimedOut(true);
       }
     }, 100);
 
     return () => clearInterval(interval);
-  }, [state.feedback, state.questionStartedAt, timedOut, question]);
+  }, [timed, state.feedback, state.questionStartedAt, timedOut, question]);
 
   // Timeout handling (contract rule 3): record the wrong-answer signal and show feedback, then
   // wait for the child to confirm they are still here (continueAfterTimeout) before advancing —
@@ -113,42 +140,71 @@ export function usePracticeSession({
     if (!timedOut || state.feedback !== null || !question) return;
 
     const feedback = recordTimeout(childId, state, selections);
+    noteResult(question, false);
     setState((s) => ({ ...s, feedback }));
     setSignalVersion((v) => v + 1);
     // Deliberately scoped to [timedOut, state.feedback]: this effect only needs to fire on the
     // timeout transition, not on every state/selections/childId identity change.
   }, [timedOut, state.feedback]);
 
+  function noteResult(q: NormalizedQuestion, correct: boolean): void {
+    results.current = [...results.current, { exerciseKey: resolveExerciseForQuestion(q.raw, selections).key, correct }];
+  }
+
+  function advance(from: PracticeSessionState): void {
+    setSecondsRemaining(QUESTION_SECONDS);
+    bonusMs.current = 0;
+    const { state: nextState } = advanceState(from);
+    if (nextState === undefined) finish();
+    else setState(nextState);
+  }
+
   function continueAfterTimeout() {
     if (!timedOut) return;
     setTimedOut(false);
-    setSecondsRemaining(30);
-    const { state: nextState } = advanceState(state);
-    if (nextState === undefined) {
-      onComplete(summary());
-    } else {
-      setState(nextState);
-    }
+    advance(state);
   }
 
   function handleSubmitAnswer(rawAnswer: number | string) {
     if (state.feedback !== null || !question) return;
 
     const feedback = submitAnswer(childId, state, selections, rawAnswer);
-    if (feedback.correct) correctCount.current += 1;
+    noteResult(question, feedback.correct);
     setState((s) => ({ ...s, feedback }));
     setSignalVersion((v) => v + 1);
     setTimedOut(false);
+    if (waitAfterWrong && !feedback.correct) return;
 
-    setTimeout(() => {
-      setSecondsRemaining(30);
-      const { state: nextState } = advanceState({ ...state, feedback });
-      if (nextState === undefined) {
-        onComplete(summary());
-      } else {
-        setState(nextState);
-      }
-    }, feedbackDelay);
+    pendingAdvance.current = window.setTimeout(() => advance({ ...state, feedback }), feedbackDelay);
+  }
+
+  function next() {
+    if (!waitAfterWrong || timedOut || state.feedback === null || state.feedback.correct) return;
+    advance(state);
+  }
+
+  function swapQuestion(): boolean {
+    if (state.feedback !== null || !question) return false;
+    const exercise = resolveExerciseForQuestion(question.raw, selections);
+    const used = new Set(state.session.questions.map((q) => q.id));
+    const looks = (q: NormalizedQuestion) => JSON.stringify(q.presentation);
+    const fresh = exercise
+      .createSession(question.grade, Date.now() % 2147483647)
+      .questions.find((q) => !used.has(q.id) && looks(q) !== looks(question));
+    if (fresh === undefined) return false;
+    bonusMs.current = 0;
+    setSecondsRemaining(QUESTION_SECONDS);
+    setState((s) => ({
+      ...s,
+      session: { ...s.session, questions: s.session.questions.map((q, i) => (i === s.currentIndex ? fresh : q)) },
+      questionStartedAt: Date.now(),
+    }));
+    return true;
+  }
+
+  function addSeconds(seconds: number): void {
+    bonusMs.current += seconds * 1000;
+    setSecondsRemaining((s) => s + seconds);
   }
 
   const exerciseLabel = question ? resolveExerciseForQuestion(question.raw, selections).label : "";
@@ -182,7 +238,7 @@ export function usePracticeSession({
     question,
     exerciseLabel,
     currentIndex: state.currentIndex,
-    sessionLength: SESSION_LENGTH,
+    sessionLength: total,
     secondsRemaining,
     feedback: state.feedback,
     correctAnswerDisplay,
@@ -190,5 +246,8 @@ export function usePracticeSession({
     submitAnswer: handleSubmitAnswer,
     awaitingPresence: timedOut,
     continueAfterTimeout,
+    next,
+    swapQuestion,
+    addSeconds,
   };
 }

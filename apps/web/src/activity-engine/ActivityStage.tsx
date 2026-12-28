@@ -56,17 +56,6 @@ function SoundToggle() {
   );
 }
 
-/** Static, motion-free reward (070 FR-7): a row of stickers that also shows under reduced motion. */
-function StickerRow() {
-  const { t } = useTranslation();
-  return (
-    <p className="stage-stickers" role="status">
-      <span aria-hidden="true">⭐⭐⭐</span>
-      <span className="stage-stickers-text">{t("scene.sticker")}</span>
-    </p>
-  );
-}
-
 /**
  * The activity engine's stage (049-activity-engine): draws a question's scene through the scene
  * registry (or its text form when it has none / an unknown type), animates the question in,
@@ -137,7 +126,6 @@ function Stage({
           </p>
         </div>
       )}
-      {outcome === "correct" && scene && <StickerRow />}
       {!answering && !gated && children}
       <div className="stage-tools">
         {textForm && canSpeak() && <ReplayButton text={textForm} lang={lang} />}

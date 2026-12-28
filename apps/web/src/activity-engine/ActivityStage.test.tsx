@@ -296,7 +296,7 @@ describe("ActivityStage — feedback motion", () => {
   });
 });
 
-describe("ActivityStage — replay and sticker reward (070 FR-7)", () => {
+describe("ActivityStage — replay (070 FR-7)", () => {
   const choice: QuestionPresentation = {
     kind: "choice",
     prompt: "How many apples?",
@@ -329,11 +329,4 @@ describe("ActivityStage — replay and sticker reward (070 FR-7)", () => {
     expect(screen.queryByRole("button", { name: "Hear it again" })).not.toBeInTheDocument();
   });
 
-  it("shows a static sticker row on a correct answer, with or without motion, and not otherwise", () => {
-    const { unmount } = renderStage(choice, "correct");
-    expect(screen.getByRole("status")).toHaveTextContent("Sticker earned!");
-    unmount();
-    renderStage(choice, "wrong");
-    expect(screen.queryByText("Sticker earned!")).not.toBeInTheDocument();
-  });
 });

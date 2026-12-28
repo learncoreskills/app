@@ -48,7 +48,7 @@ export function resolveExerciseForQuestion(
 /** Advances to the next question (fresh 30s countdown, fresh `questionStartedAt`), or signals
  *  completion when the session's last question was just answered (contract rule 5). */
 function advanceState(state: PracticeSessionState): PracticeSessionAdvance {
-  if (state.currentIndex + 1 >= SESSION_LENGTH) {
+  if (state.currentIndex + 1 >= state.session.questions.length) {
     return { state: undefined };
   }
   return {

@@ -6,6 +6,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { allCompetencies } from "../domain/curriculum/curriculum.js";
 import { deriveReportTree } from "../report/reportTree.js";
 import { clear, getSignals, hydrateProgress, isHydrated } from "../storage/progressCache.js";
+import { DEFAULT_CAPTAIN } from "../domain/sea/captain.js";
+import { deleteQuest, emptyQuest, getQuest, recordRound, updateQuest } from "../storage/quest.js";
 import { exportChild } from "./exportChild.js";
 import { importChild } from "./importChild.js";
 
@@ -118,5 +120,20 @@ describe("export -> delete -> import round trip", () => {
     expect(deriveReportTree(getSignals(child.id), allCompetencies, 3, "en")).toEqual(
       deriveReportTree([], allCompetencies, 3, "en"),
     );
+  });
+
+  it("brings back the captain, the stars and the friends", async () => {
+    const child = createChildProfile(window.localStorage, "Robin");
+    updateQuest(child.id, (q) => ({ ...q, captain: { ...DEFAULT_CAPTAIN, hair: 3 }, friends: ["plouf", "zwip"], crew: ["zwip"], backfilled: true }));
+    recordRound(child.id, "G2", "darts", { correct: 1, total: 10 });
+    const before = getQuest(child.id);
+    await exportChild(child.id);
+    const file = new File([await readBlobText(exported!)], "export.json");
+    deleteQuest(child.id);
+    deleteChildProfile(window.localStorage, child.id);
+    expect(getQuest(child.id)).toEqual(emptyQuest());
+
+    expect(await importChild(file)).toEqual({ status: "imported", childId: child.id });
+    expect(getQuest(child.id)).toEqual(before);
   });
 });

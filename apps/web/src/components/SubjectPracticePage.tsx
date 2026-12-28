@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { HouseBanner } from "../ads/HouseBanner.js";
 import { ListIntro } from "./ListIntro.js";
 import { SkillEnrichmentCard } from "./SkillEnrichmentCard.js";
 import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
@@ -34,10 +33,18 @@ import { buildMathematicsSyllabusGrade } from "../domain/curriculum/syllabus.js"
 import { syllabusLevelIntro } from "../domain/curriculum/syllabusSkills.js";
 import { isMathTopicId, mathTopicIdsForTier, mathTopicDescription, mathTopicLabel } from "../domain/curriculum/topics.js";
 import { BuildInfo } from "./BuildInfo.js";
-import { WorldStage } from "./atlas/WorldStage.js";
+import { atlasWorld } from "../domain/atlas/atlasContent.js";
+import { SPEED_WORLDS } from "../domain/sea/seaWorlds.js";
+import { stopKey } from "../domain/sea/stars.js";
+import { recordRound, useQuest } from "../hooks/useQuest.js";
+import { Landmark } from "./sea/drawings/Landmark.js";
+import { MapPicture } from "./sea/drawings/shapes.js";
+import { Ground } from "./sea/Ground.js";
+import { SeaFrame, type Crumb } from "./sea/SeaFrame.js";
+import { MAP_PATH, islandPath } from "./sea/seaNav.js";
 import { PracticeSession } from "./PracticeSession.js";
 import { GameSession } from "./GameSession.js";
-import { SessionEndScreen } from "./SessionEndScreen.js";
+import { SessionEndScreen, type RoundStars } from "./SessionEndScreen.js";
 import type { SessionSummary } from "../hooks/usePracticeSession.js";
 import { endScreenActions, navContext, positionFromPath, type EndScreenAction } from "../domain/curriculum/navContext.js";
 import { ContextBar } from "./nav/ContextBar.js";
@@ -63,6 +70,7 @@ type Screen =
       returnParamsKey: string;
       /** 060 US2: set once the activity ends; the end screen shows instead of the session. */
       result?: SessionSummary | undefined;
+      stars?: RoundStars | undefined;
       /** Bumped by "Play again" so the session remounts fresh. */
       run?: number;
     };
@@ -194,6 +202,7 @@ export function SubjectPracticePage() {
   const { activeChildId } = useProfiles();
   const { currentGrade: schoolGrade } = useChildGrade(activeChildId);
   const readMasterySignals = useMasterySignals();
+  const { quest } = useQuest(activeChildId);
   const { t, lang } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
@@ -413,7 +422,14 @@ export function SubjectPracticePage() {
   type SessionScreen = Extract<Screen, { name: "session" }>;
   function endActionsFor(session: SessionScreen): EndScreenAction[] {
     const position = positionFromPath(location.pathname.replace(/^\/[a-z]{2}(?=\/)/, ""));
-    if (position?.view === "activity") return endScreenActions(position);
+    if (position?.view === "activity") {
+      // One way on (the first, which is the owl's button) and "play again": the trail does the rest.
+      const actions = endScreenActions(position).filter((action) => action.kind !== "harderLevel" && action.kind !== "backToList");
+      const onward = actions.find((action) => action.kind !== "playAgain");
+      return actions
+        .filter((action) => action === onward || action.kind === "playAgain")
+        .map((action) => ({ ...action, labelKey: action.kind === "playAgain" ? "sea.end.again" : "sea.end.next" }) as const);
+    }
     return [
       { kind: "playAgain", to: location.pathname, icon: "🔁", labelKey: "endScreen.playAgain" },
       { kind: "backToList", to: session.returnPath, icon: "📋", labelKey: "endScreen.backToList" },
@@ -461,46 +477,76 @@ export function SubjectPracticePage() {
     }
   }
 
-  // 080: an activity of a Mathematics topic is played inside its world's stage (sky, scenery, reacting mascot).
+  // 095: every activity is played inside the one frame of the game, whatever page it was started from.
   function renderSession(session: SessionScreen, childId: string) {
     // 094: a standalone game plays on its own screen; every other activity goes through the question session.
-    const only = session.selections.length === 1 ? exercises.find((e) => e.key === session.selections[0]!.exerciseKey) : undefined;
-    const gameExercise = only?.game !== undefined ? only : undefined;
-    const body = (
-      <>
-        {session.result === undefined && gameExercise !== undefined && (
-          <GameSession
-            key={`${childId}-${session.run ?? 0}-${gameExercise.key}`}
-            childId={childId}
-            exercise={gameExercise}
-            grade={session.selections[0]!.grade}
-            onComplete={(result) => setScreen({ ...session, result })}
-          />
-        )}
-        {session.result === undefined && gameExercise === undefined && (
-          <PracticeSession
-            key={`${childId}-${session.run ?? 0}-${session.selections.map((s) => `${s.exerciseKey}-${s.grade}`).join(",")}`}
-            childId={childId}
-            selections={session.selections}
-            onComplete={(result) => setScreen({ ...session, result })}
-          />
-        )}
-        {session.result !== undefined && (
-          <SessionEndScreen
-            summary={session.result}
-            actions={endActionsFor(session)}
-            onAction={(action) => handleEndAction(session, action)}
-          />
-        )}
-      </>
-    );
+    const only = session.selections.length === 1 ? session.selections[0]! : undefined;
+    const exercise = only === undefined ? undefined : exercises.find((e) => e.key === only.exerciseKey);
     const position = isMath ? positionFromPath(location.pathname.replace(/^\/[a-z]{2}(?=\/)/, "")) : undefined;
-    return position?.topic != null ? (
-      <WorldStage topic={position.topic} tier={position.grade}>
-        {body}
-      </WorldStage>
-    ) : (
-      body
+    const world = position?.topic ?? undefined;
+
+    function finish(result: SessionSummary, helped = false): void {
+      let stars: RoundStars | undefined;
+      if (isMath && only !== undefined) {
+        const tier = GRADE_TIER[only.grade];
+        const before = quest.stars[stopKey(tier, only.exerciseKey)] ?? 0;
+        const earned = recordRound(childId, tier, only.exerciseKey, { ...result, helped });
+        stars = { earned, gained: Math.max(0, earned - before), helped };
+      }
+      setScreen({ ...session, result, stars });
+    }
+
+    const crumbs: Crumb[] = isMath
+      ? [{ label: t("sea.map.short"), icon: <MapPicture />, onBack: () => navigate(`/${lang}${MAP_PATH}`) }]
+      : [{ label: subjectLabelFor(subjectId ?? "", lang), onBack: () => handleEndAction(session, { kind: "backToList", to: session.returnPath, icon: "", labelKey: "endScreen.backToList" }) }];
+    if (world !== undefined && position !== undefined) {
+      crumbs.push({
+        label: atlasWorld(world)?.name[lang] ?? "",
+        icon: <Landmark world={world} />,
+        onBack: () => navigate(`/${lang}${islandPath(world, position.grade)}`),
+      });
+    }
+    crumbs.push({ label: exercise === undefined ? t("subjectPage.activityTab") : resolveContent(`exercise.${exercise.key}.label`, lang, exercise.label) });
+    const starCount = Object.values(quest.stars).reduce<number>((sum, n) => sum + n, 0);
+
+    return (
+      <SeaFrame crumbs={crumbs} world={world} stars={starCount}>
+        <div className="sea-game">
+          <Ground world={world} />
+          <div className="sea-game-body">
+            {session.result === undefined && exercise?.game !== undefined && (
+              <GameSession
+                key={`${childId}-${session.run ?? 0}-${exercise.key}`}
+                childId={childId}
+                exercise={exercise}
+                grade={only!.grade}
+                onComplete={(result) => finish(result)}
+              />
+            )}
+            {session.result === undefined && exercise?.game === undefined && (
+              <PracticeSession
+                key={`${childId}-${session.run ?? 0}-${session.selections.map((s) => `${s.exerciseKey}-${s.grade}`).join(",")}`}
+                childId={childId}
+                selections={session.selections}
+                timed={quest.timer || (world !== undefined && SPEED_WORLDS.has(world))}
+                crew={quest.crew}
+                {...(world !== undefined && { tip: t(`sea.tip.${world}` as "sea.tip.ns") })}
+                {...(quest.captain !== null && { captain: quest.captain })}
+                onComplete={(result, { helped }) => finish(result, helped)}
+              />
+            )}
+            {session.result !== undefined && (
+              <SessionEndScreen
+                key={session.run ?? 0}
+                summary={session.result}
+                stars={session.stars}
+                actions={endActionsFor(session)}
+                onAction={(action) => handleEndAction(session, action)}
+              />
+            )}
+          </div>
+        </div>
+      </SeaFrame>
     );
   }
 
@@ -589,6 +635,8 @@ export function SubjectPracticePage() {
   );
   const filteredActivities = gradeActivities.filter((activity) => needle === "" || matches(activity.label));
   const showStatusFilter = passedTotal !== undefined;
+
+  if (screen.name === "session") return renderSession(screen, activeChildId);
 
   return (
     <main className="app-shell">
@@ -812,10 +860,8 @@ export function SubjectPracticePage() {
             <ListIntro kind={screen.tab === "syllabus" ? "syllabus" : "activities"} topic={topicId} />
           )}
 
-        {screen.name === "session" && <HouseBanner />}
-        {screen.name === "session" && renderSession(screen, activeChildId)}
       </section>
-      <BuildInfo subjectId="math" />
+      <BuildInfo {...(isMath && { subjectId: "math" })} />
     </main>
   );
 }

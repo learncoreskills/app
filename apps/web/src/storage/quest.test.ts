@@ -1,0 +1,89 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { DEFAULT_CAPTAIN } from "../domain/sea/captain.js";
+import { deleteQuest, emptyQuest, getQuest, questForExport, questKey, recordReview, recordRound, restoreQuest, sanitizeQuest, subscribeQuest, updateQuest } from "./quest.js";
+
+const CHILD = "quest-child";
+const round = (correct: number) => recordRound(CHILD, "G2", "darts", { correct, total: 10 });
+const review = (passed: boolean, at = 1) => ({ group: "math-1", tier: "G2", at, passed, byWorld: { ns: { correct: 2, total: 2 } } });
+
+beforeEach(() => {
+  window.localStorage.clear();
+  deleteQuest(CHILD);
+});
+afterEach(() => vi.restoreAllMocks());
+
+describe("star record (095 BUG-1)", () => {
+  it.each([0, 1, 5, 8, 10])("a finished round with %i right out of 10 leaves a star that survives a reload", (correct) => {
+    const earned = round(correct);
+    expect(earned).toBeGreaterThanOrEqual(1);
+    const saved = JSON.parse(window.localStorage.getItem(questKey(CHILD))!) as unknown;
+    expect(sanitizeQuest(saved).stars).toEqual({ "G2/darts": earned });
+  });
+
+  it("never takes a star back for a lower score", () => {
+    round(10);
+    round(0);
+    expect(getQuest(CHILD).stars["G2/darts"]).toBe(3);
+  });
+
+  it("tells every screen at once", () => {
+    const heard = vi.fn();
+    const stop = subscribeQuest(heard);
+    round(5);
+    expect(heard).toHaveBeenCalledTimes(1);
+    stop();
+  });
+
+  it("keeps the game playable when the device cannot save", () => {
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("full");
+    });
+    round(8);
+    expect(getQuest(CHILD).stars["G2/darts"]).toBe(3);
+  });
+});
+
+describe("friends", () => {
+  it("come aboard when a review is passed, and stay when a later one is not", () => {
+    updateQuest(CHILD, (q) => ({ ...q, friends: ["tizon"], crew: ["tizon"] }));
+    recordReview(CHILD, review(false), "zwip");
+    expect(getQuest(CHILD).friends).toEqual(["tizon"]);
+    recordReview(CHILD, review(true, 2), "zwip");
+    recordReview(CHILD, review(false, 3), "zwip");
+    expect(getQuest(CHILD)).toMatchObject({ friends: ["tizon", "zwip"], crew: ["tizon", "zwip"] });
+    expect(getQuest(CHILD).reviews.map((r) => r.at)).toEqual([3, 2, 1]);
+  });
+});
+
+describe("export, restore and delete", () => {
+  it("has nothing to export for a child who never played", () => expect(questForExport(CHILD)).toBeNull());
+
+  it("restores a quest and keeps the best of both", () => {
+    const file = { ...emptyQuest(), captain: DEFAULT_CAPTAIN, stars: { "G2/darts": 1, "G2/stones": 3 }, friends: ["plouf"], crew: ["plouf"] };
+    round(10);
+    updateQuest(CHILD, (q) => ({ ...q, friends: ["tizon"], crew: ["tizon"] }));
+    restoreQuest(CHILD, JSON.parse(JSON.stringify(file)));
+    expect(getQuest(CHILD)).toMatchObject({ captain: DEFAULT_CAPTAIN, stars: { "G2/darts": 3, "G2/stones": 3 }, friends: ["plouf", "tizon"], crew: ["plouf"] });
+  });
+
+  it("drops whatever it does not know, without failing", () => {
+    expect(sanitizeQuest({ version: 1, stars: { a: 9, b: 2 }, friends: ["dragon", "zwip"], crew: ["tizon"], reviews: [null, 3], captain: { skin: 99 } })).toMatchObject({
+      stars: { b: 2 },
+      friends: ["zwip"],
+      crew: [],
+      reviews: [],
+      captain: DEFAULT_CAPTAIN,
+    });
+    for (const bad of [null, "x", [], { version: 7 }]) expect(sanitizeQuest(bad)).toEqual(emptyQuest());
+    window.localStorage.setItem(questKey(CHILD), "{not json");
+    expect(getQuest(CHILD)).toEqual(emptyQuest());
+  });
+
+  it("goes away with the child", () => {
+    round(5);
+    deleteQuest(CHILD);
+    expect(window.localStorage.getItem(questKey(CHILD))).toBeNull();
+    expect(getQuest(CHILD)).toEqual(emptyQuest());
+  });
+});

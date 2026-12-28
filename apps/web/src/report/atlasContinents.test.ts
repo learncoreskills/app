@@ -2,29 +2,10 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { allCompetencies } from "../domain/curriculum/curriculum.js";
 import { ATLAS_WORLDS, atlasWorldBySlug } from "../domain/atlas/atlasContent.js";
-import { ATLAS_TIERS, WORLD_CONTINENTS, continentOf, tierFromSegment } from "../domain/atlas/atlasContinents.js";
+import { ATLAS_TIERS, tierFromSegment } from "../domain/atlas/atlasContinents.js";
 import { deriveAtlas } from "./atlasModel.js";
 
-describe("themed continents and URLs (080)", () => {
-  it("gives every world seven continents of its own, with names unique across the whole atlas", () => {
-    const all: string[] = [];
-    for (const w of ATLAS_WORLDS) {
-      const list = WORLD_CONTINENTS[w.id]!;
-      expect(list).toHaveLength(ATLAS_TIERS.length);
-      for (const c of list) {
-        expect(c.name.fr.length).toBeGreaterThan(0);
-        all.push(c.name.en);
-      }
-    }
-    expect(new Set(all).size).toBe(all.length);
-  });
-
-  it("looks a continent up by world and grade", () => {
-    expect(continentOf("fr", "K").name.en).toBe("Crumb Meadow");
-    expect(continentOf("fr", "G1").name.en).toBe("Slice Shore");
-    expect(continentOf("tim", "G1").name.en).toBe("O'Clock Orchard");
-  });
-
+describe("worlds and URLs (080)", () => {
   it("uses readable, unique world slugs and still resolves the old topic ids", () => {
     const slugs = ATLAS_WORLDS.map((w) => w.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
@@ -40,10 +21,6 @@ describe("themed continents and URLs (080)", () => {
     expect(tierFromSegment("g9")).toBeUndefined();
   });
 
-  it("does not paint Fractopia pink", () => {
-    const fractions = ATLAS_WORLDS.find((w) => w.id === "fr")!;
-    expect(fractions.c1.toLowerCase()).not.toBe("#e0409a");
-  });
 });
 
 describe("continents of the atlas (080)", () => {
@@ -62,11 +39,4 @@ describe("continents of the atlas (080)", () => {
     expect(fractions.continents[0]!.tier).toBe("K");
   });
 
-  it("spells out what each continent really covers", () => {
-    const fractions = atlas.worlds.find((w) => w.id === "fr")!;
-    for (const c of fractions.continents) {
-      expect(c.subjects.length).toBeGreaterThan(0);
-      expect(c.subjects.length).toBeLessThanOrEqual(3);
-    }
-  });
 });

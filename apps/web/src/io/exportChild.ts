@@ -1,6 +1,8 @@
 import { serializeChildExport } from "@learncoreskills/child-export";
 import { listChildProfiles } from "@learncoreskills/profiles";
 
+import { questForExport } from "../storage/quest.js";
+
 /**
  * Exports one child's profile + recent answer history + monthly scores to a downloaded JSON
  * file, via a Blob + object URL + programmatically-clicked <a download> (research.md Decision 4
@@ -13,7 +15,7 @@ export async function exportChild(childId: string): Promise<void> {
     throw new Error(`no such child profile: ${childId}`);
   }
 
-  const exportFile = await serializeChildExport(profile);
+  const exportFile = await serializeChildExport(profile, questForExport(childId));
   const blob = new Blob([JSON.stringify(exportFile, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
 
