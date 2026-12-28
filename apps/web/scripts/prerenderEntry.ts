@@ -24,6 +24,12 @@ import { blogPosts } from "../src/content/index.js";
 import { getGuide } from "../src/content/loadGuides.js";
 import { fetchBlogBodiesForPrerender } from "../src/content/loadBlog.js";
 import type { LegalPageId } from "../src/content/loadLegal.js";
+import {
+  MATH_TIPS_META,
+  MATH_TIPS_PATH,
+  mathTipsBodyHtml,
+  parentBodyHtml,
+} from "../src/seo/prerenderParentBody.js";
 import { buildMathematicsSyllabusGrade } from "../src/domain/curriculum/syllabus.js";
 import type { SkillsFrameworkTier } from "../src/domain/curriculum/skillsFrameworkSkills.js";
 import {
@@ -144,6 +150,11 @@ ${hreflangLinks}
     <meta name="twitter:image" content="${escapeHtml(metadata.twitter.image)}" />${jsonLd}`;
 }
 
+/** The shell is written in English; each page must declare its own language. */
+export function withHtmlLang(html: string, lang: Language): string {
+  return html.replace('<html lang="en">', `<html lang="${lang}">`);
+}
+
 /** Real `<html><head>` (title, meta description, canonical, OG/Twitter, hreflang, JSON-LD)
  *  followed by the built `dist/index.html`'s `<body>` shell (research.md Decision 1 — the SPA's
  *  JS still boots and re-renders client-side on top). */
@@ -171,8 +182,9 @@ function splitOnce(source: string, marker: string): [string, string] {
  *  syllabus/activity legacy case). */
 export function redirectHtmlFor(targetUrl: string): string {
   const canonicalUrl = `${SITE_ORIGIN}${targetUrl}`;
+  const lang = targetUrl.startsWith("/fr/") ? "fr" : "en";
   return `<!doctype html>
-<html lang="en">
+<html lang="${lang}">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="refresh" content="0;url=${targetUrl}" />
@@ -390,6 +402,24 @@ export function buildLlmsTxt(): string {
 `;
 }
 
+/** Head of the math tips list, derived from the same-language parent page's. */
+function mathTipsMetadata(base: PageMetadata, lang: Language): PageMetadata {
+  const { title, description } = MATH_TIPS_META[lang];
+  const url = `${SITE_ORIGIN}/${lang}${MATH_TIPS_PATH}`;
+  const other = lang === "en" ? "fr" : "en";
+  return {
+    ...base,
+    title,
+    description,
+    canonicalUrl: url,
+    noindex: true,
+    hreflangAlternates: [{ lang: other, url: `${SITE_ORIGIN}/${other}${MATH_TIPS_PATH}` }],
+    openGraph: { ...base.openGraph, title, description, url },
+    twitter: { ...base.twitter, title, description },
+    structuredData: null,
+  };
+}
+
 export async function runPrerender(distDir: string): Promise<void> {
   const blogBodyFor = (route: RouteDescriptor): string => {
     const post = blogPosts.find((p) => p.id === route.sourceId);
@@ -450,9 +480,22 @@ export async function runPrerender(distDir: string): Promise<void> {
             ? blogBodyFor(route)
             : route.kind === "blogIndex"
               ? blogIndexBodyHtml(blogPosts, route.lang)
-              : subjectPageBodyHtml(route, subjectCtx) ?? "";
-    html = withRootContent(html, `${bodyHtml}${footerHtml(route.lang)}`);
+              : route.kind === "parent"
+                ? parentBodyHtml(route.lang)
+                : subjectPageBodyHtml(route, subjectCtx) ?? "";
+    html = withRootContent(withHtmlLang(html, route.lang), `${bodyHtml}${footerHtml(route.lang)}`);
     writeFile(outputPathFor(distDir, route.lang, route.path), html);
+  }
+
+  // The math tips list is linked from the printable-sheets guides, so it needs a real file. It stays
+  // noindex (and out of the sitemap): the lessons themselves only exist in the running app.
+  for (const route of canonicalRoutes.filter((r) => r.kind === "parent")) {
+    const metadata = mathTipsMetadata(pageMetadataFor(route), route.lang);
+    const html = withRootContent(
+      withHtmlLang(pageHtmlFor(shellHtml, metadata), route.lang),
+      `${mathTipsBodyHtml(route.lang)}${footerHtml(route.lang)}`,
+    );
+    writeFile(outputPathFor(distDir, route.lang, MATH_TIPS_PATH), html);
   }
 
   // The bare site root `/` used to serve the raw shell (title only, no description/canonical), and

@@ -37,6 +37,6 @@ La feuille complète les activités à l'écran sans les remplacer. Elle entraî
 
 **Related:** [Comment fonctionnent les activités](/fr/docs/how-activities-work) · [Utiliser le site en classe](/fr/docs/using-in-class)
 
-**Apprendre les astuces d'abord :** les leçons [Astuces de maths](/mathematics/math-tips) (82 techniques et 21 révisions, soit 103 leçons) enseignent les raccourcis qui rendent ces feuilles plus rapides.
+**Apprendre les astuces d'abord :** les leçons [Astuces de maths](/fr/mathematics/math-tips) (82 techniques et 21 révisions, soit 103 leçons) enseignent les raccourcis qui rendent ces feuilles plus rapides.
 
 **S'entraîner ou imprimer chaque astuce :** chaque leçon des Astuces de maths a aussi un bouton S'entraîner (une série libre chronométrée de 10, 20 ou 30 questions) et un bouton Imprimer (une feuille de 100 questions avec page de réponses, prête à enregistrer en PDF). Les révisions impriment un mélange des astuces précédentes.

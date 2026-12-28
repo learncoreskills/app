@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { buildLlmsTxt, legacyOutputPathFor, redirectHtmlFor, withRootContent } from "./prerenderEntry.js";
+import { buildLlmsTxt, legacyOutputPathFor, redirectHtmlFor, withHtmlLang, withRootContent } from "./prerenderEntry.js";
 
 // 041-syllabus-grade-url-structure: a legacy descriptor's `path` ending in `.html` (unlike the
 // pre-existing bare-language-redirect case, which never has an extension) requires this to be
@@ -73,6 +73,12 @@ describe("redirectHtmlFor", () => {
     expect(html).toContain(
       'href="/en/mathematics/G1/syllabus/count-to-20.html"',
     );
+  });
+});
+
+describe("withHtmlLang", () => {
+  it("declares the page's own language on the English shell", () => {
+    expect(withHtmlLang('<html lang="en"><head>', "fr")).toBe('<html lang="fr"><head>');
   });
 });
 
