@@ -1,5 +1,5 @@
 import type { SiteConfig } from "../config/siteConfig.js";
-import { isSeaSegment } from "../domain/sea/seaRoutes.js";
+import { isChildScreen } from "../domain/sea/seaRoutes.js";
 import type { RouteDescriptor } from "../seo/types.js";
 
 /** Readable words a page must carry before an ad may appear beside it (AdSense: no ads on screens
@@ -81,8 +81,8 @@ export function adRouteKindForPath(pathname: string, newsIds: ReadonlySet<string
     if (second === undefined) return "docs";
     return newsIds.has(second) ? "news" : "article";
   }
-  // The Math Sea is a child's game from its first screen (095): never an ad.
-  if (first === "mathematics" && isSeaSegment(second)) return "syllabusDeep";
+  // A child's game from its first screen (095), and the collection (096): never an ad.
+  if (isChildScreen(first, second)) return "syllabusDeep";
   // Subject pages: one activity's own page (`.../activities/<slug>` or `.../activity/<slug>.html`)
   // is an activity. The main pages are a subject (`/<subject>`) and a grade (`/<subject>/<grade>`)
   // and the grade's syllabus tab (`/<subject>/<grade>/syllabus`); any deeper page is a topic screen.

@@ -109,7 +109,7 @@ describe("subjectLoader integration — real mathematics subject", () => {
     for (let i = 0; i < session.questions.length; i++) {
       const question = state.session.questions[state.currentIndex]!;
       const exercise = resolveExerciseForQuestion(question.raw, selections);
-      const feedback = submitAnswer(childId, state, selections, question.correctAnswer);
+      const { feedback } = submitAnswer(childId, state, selections, question.correctAnswer);
       expect(feedback.correct).toBe(true);
       signals.push(
         exercise.createMasterySignal(

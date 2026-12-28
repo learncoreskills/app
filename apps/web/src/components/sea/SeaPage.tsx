@@ -1,11 +1,11 @@
 import { useEffect } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 
 import { atlasWorld, atlasWorldBySlug } from "../../domain/atlas/atlasContent.js";
 import { tierFromSegment } from "../../domain/atlas/atlasContinents.js";
 import type { SkillsFrameworkTier } from "../../domain/curriculum/skillsFrameworkSkills.js";
 import { GRADE_TIER, activityUrlSlug } from "../../domain/curriculum/subjectSyllabus.js";
-import { SEA_SCREENS } from "../../domain/sea/seaRoutes.js";
+import { MOVED_SEA_SCREENS } from "../../domain/sea/seaRoutes.js";
 import { stopsAt } from "../../domain/sea/questLogic.js";
 import { SEA_WORLDS, groupOfKey, seaWorld } from "../../domain/sea/seaWorlds.js";
 import { useAtlas } from "../../hooks/useAtlas.js";
@@ -14,20 +14,19 @@ import { useProfiles } from "../../hooks/useProfiles.js";
 import { useQuest } from "../../hooks/useQuest.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import type { AtlasCountry } from "../../report/atlasModel.js";
-import { CaptainMaker } from "./CaptainMaker.js";
 import { Landmark } from "./drawings/Landmark.js";
-import { MapPicture } from "./drawings/shapes.js";
+import { HomePicture, MapPicture } from "./drawings/shapes.js";
 import { OwlSays, SeaFrame, type Crumb } from "./SeaFrame.js";
-import { SeaCrew } from "./SeaCrew.js";
 import { SeaGame } from "./SeaGame.js";
+import { FirstCaptain, NoPlayer } from "./SeaGate.js";
 import { SeaIsland } from "./SeaIsland.js";
 import { SeaMap } from "./SeaMap.js";
 import { SeaReview } from "./SeaReview.js";
 import { SeaStage, type SeaScreen } from "./SeaStage.js";
-import { CREW_PATH, MAP_PATH, REVIEW_SEGMENT, islandPath, useSail, type Place } from "./seaNav.js";
+import { CAPTAIN_PATH, COLLECTION_PATH, HOME_PATH, MAP_PATH, REVIEW_SEGMENT, islandPath, useSail, type Place } from "./seaNav.js";
 
 export interface SeaPageProps {
-  /** First path segment after `/mathematics`: an island's slug, `crew` or `captain`; absent on the map. */
+  /** First path segment after `/mathematics`: an island's slug; absent on the map. */
   world?: string | undefined;
   /** Second segment: a grade (`"g1"`, `"k"`). */
   grade?: string | undefined;
@@ -37,7 +36,7 @@ export interface SeaPageProps {
 
 type View = SeaScreen &
   (
-    | { is: "map" | "crew" | "captain" | "lost" }
+    | { is: "map" | "lost" }
     | { is: "island"; world: string; tier: SkillsFrameworkTier }
     | { is: "game"; world: string; tier: SkillsFrameworkTier; at: AtlasCountry }
     | { is: "review"; world: string; tier: SkillsFrameworkTier }
@@ -45,12 +44,12 @@ type View = SeaScreen &
 
 /**
  * The child side of Mathematics: `/:lang/mathematics` (the map), `/mathematics/fractions[/g2]` (an island, at the
- * child's grade unless the address names one), `/mathematics/fractions/g2/<activity>` (a game), plus the challenge,
- * the crew and the captain. The frame is there at once; only the middle waits for data.
+ * child's grade unless the address names one), `/mathematics/fractions/g2/<activity>` (a game), plus the challenge.
+ * The crew and the captain moved to the collection (096). The frame is there at once; only the middle waits for data.
  */
 export function SeaPage({ world: worldParam, grade: gradeParam, activity: activityParam }: SeaPageProps) {
   const { t, lang } = useTranslation();
-  const navigate = useNavigate();
+  const { state } = useLocation();
   const sail = useSail();
   const { children, activeChildId } = useProfiles();
   const child = children.find((c) => c.id === activeChildId);
@@ -61,42 +60,26 @@ export function SeaPage({ world: worldParam, grade: gradeParam, activity: activi
   // Without a birth year the quest starts at the easiest grade; every other grade is one tap away on an island.
   const questTier: SkillsFrameworkTier = currentGrade === null ? "K" : GRADE_TIER[currentGrade];
 
-  const style = SEA_SCREENS.has(worldParam ?? "") ? undefined : atlasWorldBySlug(worldParam);
+  const style = atlasWorldBySlug(worldParam);
   const worldId = style?.id;
   useEffect(() => {
     if (worldId !== undefined && childId !== null) change((q) => (q.boat === worldId ? q : { ...q, boat: worldId }));
   }, [worldId, childId]);
 
+  if (worldParam !== undefined && MOVED_SEA_SCREENS.has(worldParam)) {
+    return <Navigate replace to={sail.to(worldParam === "captain" ? CAPTAIN_PATH : COLLECTION_PATH)} state={state} />;
+  }
+  const homeCrumb: Crumb = { label: t("sea.home.short"), icon: <HomePicture />, onBack: () => sail.up("home", HOME_PATH) };
   const mapCrumb: Crumb = { label: t("sea.map.short"), icon: <MapPicture />, onBack: () => sail.up("map", MAP_PATH) };
 
-  if (childId === null) {
-    return (
-      <SeaFrame crumbs={[mapCrumb]} stars={0}>
-        <div className="sea-sheet">
-          <h1>{t("sea.map.title")}</h1>
-          <OwlSays say={t("sea.noChild")} action={{ label: t("sea.chooseChild"), onClick: () => navigate(`/${lang}/#switch-kid`) }} />
-        </div>
-      </SeaFrame>
-    );
-  }
-  if (quest.captain === null || quest.friends.length === 0) {
-    return (
-      <SeaFrame crumbs={[{ label: t("sea.captain.short") }]} stars={atlas?.stars ?? 0}>
-        <CaptainMaker
-          look={quest.captain}
-          needsStarter={quest.friends.length === 0}
-          onDone={(captain, starter) => change((q) => ({ ...q, captain, ...(starter === null ? {} : { friends: [starter], crew: [starter] }) }))}
-        />
-      </SeaFrame>
-    );
-  }
+  if (childId === null) return <NoPlayer crumbs={[homeCrumb, mapCrumb]} title={t("sea.map.title")} />;
+  if (quest.captain === null || quest.friends.length === 0) return <FirstCaptain childId={childId} stars={atlas?.stars ?? 0} />;
   const captain = quest.captain;
-  const crewDoor = { captain, onOpen: () => sail.deeper(CREW_PATH, "map") };
 
   const places = (worldParam ?? "") === "" || style !== undefined;
   if (places && (atlas === null || !ready || atlas.worlds.length === 0)) {
     return (
-      <SeaFrame crumbs={[mapCrumb]} world={worldId} stars={atlas?.stars ?? 0}>
+      <SeaFrame crumbs={[homeCrumb, mapCrumb]} world={worldId} stars={atlas?.stars ?? 0}>
         <div className="sea-sheet" aria-busy="true">
           <p>{t("sea.loading")}</p>
         </div>
@@ -111,7 +94,6 @@ export function SeaPage({ world: worldParam, grade: gradeParam, activity: activi
 
   const view = ((): View => {
     if (worldParam === undefined) return { is: "map", key: "map", kind: "map" };
-    if (worldParam === "crew" || worldParam === "captain") return { is: worldParam, key: worldParam, kind: "other" };
     if (style === undefined || seaWorld(style.id) === undefined) return { is: "lost", key: "lost", kind: "other" };
     const world = style.id;
     const order = SEA_WORLDS.findIndex((w) => w.id === world);
@@ -127,12 +109,7 @@ export function SeaPage({ world: worldParam, grade: gradeParam, activity: activi
     return { ...inGame, is: "game", key: `game:${world}:${tier}:${stop.key}`, stop: stop.key, at: stop, order: order + at / 1000 };
   })();
 
-  const crumbs: Crumb[] = [mapCrumb];
-  if (view.is === "crew") crumbs.push({ label: t("sea.crew.title") });
-  if (view.is === "captain") {
-    crumbs.push({ label: t("sea.crew.title"), icon: <span aria-hidden="true">⛵</span>, onBack: () => sail.up("crew", CREW_PATH) });
-    crumbs.push({ label: t("sea.captain.short") });
-  }
+  const crumbs: Crumb[] = [homeCrumb, mapCrumb];
   if (view.is === "island" || view.is === "game" || view.is === "review") {
     const { world, tier } = view;
     const place: Place = `island:${world}`;
@@ -154,6 +131,7 @@ export function SeaPage({ world: worldParam, grade: gradeParam, activity: activi
             quest={quest}
             captain={captain}
             childId={childId}
+            change={change}
             world={v.world}
             tier={v.tier}
             questTier={questTier}
@@ -163,19 +141,6 @@ export function SeaPage({ world: worldParam, grade: gradeParam, activity: activi
         );
       case "review":
         return <SeaReview atlas={atlas!} quest={quest} captain={captain} childId={childId} group={groupOfKey(v.world)!} tier={v.tier} />;
-      case "crew":
-        return <SeaCrew childId={childId} captain={captain} />;
-      case "captain":
-        return (
-          <CaptainMaker
-            look={captain}
-            needsStarter={false}
-            onDone={(look) => {
-              change((q) => ({ ...q, captain: look }));
-              sail.up("crew", CREW_PATH);
-            }}
-          />
-        );
       default:
         return (
           <div className="sea-sheet">
@@ -186,8 +151,10 @@ export function SeaPage({ world: worldParam, grade: gradeParam, activity: activi
   };
 
   const inPlay = view.is === "game" || view.is === "review";
+  const here: Place = view.is === "island" ? `island:${view.world}` : "map";
+  const collectionDoor = { captain, onOpen: () => sail.deeper(COLLECTION_PATH, here) };
   return (
-    <SeaFrame crumbs={crumbs} world={worldId} stars={atlas?.stars ?? 0} crew={inPlay || view.is === "crew" || view.is === "captain" ? undefined : crewDoor}>
+    <SeaFrame crumbs={crumbs} world={worldId} stars={atlas?.stars ?? 0} crew={inPlay ? undefined : collectionDoor}>
       <SeaStage screen={view}>{render}</SeaStage>
     </SeaFrame>
   );

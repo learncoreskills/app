@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type { CreatureId } from "../../../domain/sea/seaWorlds.js";
+import type { CreatureId } from "../../../domain/sea/creatures.js";
 import { Drawing, Eye, INK, Line, Oval, Shape, Smile } from "./shapes.js";
 
 /** First forms of the creatures. Growing (one look per finished grade) adds forms and details here later. */
@@ -83,6 +83,9 @@ export const CreatureShape = ({ id, shadow = false }: { id: CreatureId; shadow?:
     <g transform="scale(.78)">{FORMS[id]}</g>
   </g>
 );
+
+/** Every creature that has a drawing. */
+export const CREATURE_DRAWINGS = Object.keys(FORMS);
 
 export const Creature = ({ id, shadow, className }: { id: CreatureId; shadow?: boolean; className?: string }) => (
   <Drawing box="-40 -60 80 64" className={className}>

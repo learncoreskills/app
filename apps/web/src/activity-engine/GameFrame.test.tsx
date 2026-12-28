@@ -14,8 +14,8 @@ const item = {
 
 function setup(over: Partial<GameFrameProps> = {}) {
   const props: GameFrameProps = {
-    gameId: "chronia-station-clock-g2", html: "<html><head></head><body>x</body></html>", grade: 3, lang: "fr", seed: 9, tier: 2,
-    reducedMotion: true, title: "Jeu", onSignal: vi.fn(), onResult: vi.fn(), onError: vi.fn(), now: () => 123456, ...over,
+    html: "<html><head></head><body>x</body></html>", lang: "fr", seed: 9, tier: 2,
+    reducedMotion: true, title: "Jeu", onItem: vi.fn(), onResult: vi.fn(), onError: vi.fn(), ...over,
   };
   const view = render(<GameFrame {...props} />);
   const frame = view.container.querySelector("iframe")!;
@@ -43,12 +43,10 @@ describe("GameFrame", () => {
     expect(posted[0]).toEqual({ v: 1, type: "init", lang: "fr", seed: 9, tier: 2, reducedMotion: true, sound: false });
   });
 
-  it("turns item evidence into a mastery signal and passes the result on", () => {
+  it("turns item evidence into the shared record and passes the result on", () => {
     const { fromGame, props } = setup();
     fromGame(item);
-    expect(props.onSignal).toHaveBeenCalledWith(expect.objectContaining({
-      competencyId: "math.time.five-minutes-quarter-hour", grade: 3, correct: true, timestamp: 123456, activityKey: "chronia-station-clock-g2",
-    }));
+    expect(props.onItem).toHaveBeenCalledWith(expect.objectContaining({ competencyId: "math.time.five-minutes-quarter-hour", correct: true, attempts: 1, help: "none" }));
     fromGame({ v: 1, type: "result", score: 0.9, items: 20, correct: 17, total: 20, durationMs: 5000, final: true });
     expect(props.onResult).toHaveBeenCalledWith(expect.objectContaining({ score: 0.9 }));
   });
@@ -59,7 +57,7 @@ describe("GameFrame", () => {
     fromGame(item, null);
     fromGame({ ...item, attempts: 0 });
     fromGame("hello");
-    expect(props.onSignal).not.toHaveBeenCalled();
+    expect(props.onItem).not.toHaveBeenCalled();
     expect(props.onError).not.toHaveBeenCalled();
   });
 
@@ -101,6 +99,6 @@ describe("GameFrame", () => {
     const { view, fromGame, props } = setup();
     view.unmount();
     fromGame(item);
-    expect(props.onSignal).not.toHaveBeenCalled();
+    expect(props.onItem).not.toHaveBeenCalled();
   });
 });

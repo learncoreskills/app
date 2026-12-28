@@ -38,10 +38,10 @@ import { SPEED_WORLDS } from "../domain/sea/seaWorlds.js";
 import { stopKey } from "../domain/sea/stars.js";
 import { recordRound, useQuest } from "../hooks/useQuest.js";
 import { Landmark } from "./sea/drawings/Landmark.js";
-import { MapPicture } from "./sea/drawings/shapes.js";
+import { HomePicture, MapPicture } from "./sea/drawings/shapes.js";
 import { Ground } from "./sea/Ground.js";
 import { SeaFrame, type Crumb } from "./sea/SeaFrame.js";
-import { MAP_PATH, islandPath } from "./sea/seaNav.js";
+import { HOME_PATH, MAP_PATH, islandPath } from "./sea/seaNav.js";
 import { PracticeSession } from "./PracticeSession.js";
 import { GameSession } from "./GameSession.js";
 import { SessionEndScreen, type RoundStars } from "./SessionEndScreen.js";
@@ -497,7 +497,10 @@ export function SubjectPracticePage() {
     }
 
     const crumbs: Crumb[] = isMath
-      ? [{ label: t("sea.map.short"), icon: <MapPicture />, onBack: () => navigate(`/${lang}${MAP_PATH}`) }]
+      ? [
+          { label: t("sea.home.short"), icon: <HomePicture />, onBack: () => navigate(`/${lang}${HOME_PATH}`) },
+          { label: t("sea.map.short"), icon: <MapPicture />, onBack: () => navigate(`/${lang}${MAP_PATH}`) },
+        ]
       : [{ label: subjectLabelFor(subjectId ?? "", lang), onBack: () => handleEndAction(session, { kind: "backToList", to: session.returnPath, icon: "", labelKey: "endScreen.backToList" }) }];
     if (world !== undefined && position !== undefined) {
       crumbs.push({
@@ -520,7 +523,7 @@ export function SubjectPracticePage() {
                 childId={childId}
                 exercise={exercise}
                 grade={only!.grade}
-                onComplete={(result) => finish(result)}
+                onComplete={({ helped, ...result }) => finish(result, helped)}
               />
             )}
             {session.result === undefined && exercise?.game === undefined && (

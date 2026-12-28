@@ -13,8 +13,9 @@ export type {
 export {
   GAME_CSP,
   GAME_PROTOCOL_VERSION,
-  itemToMasterySignal,
   parseGameMessage,
   withGameCsp,
 } from "./game.js";
-export type { AppToGame, GameItem, GameMasterySignal, GameToApp } from "./game.js";
+export type { AppToGame, GameItem, GameToApp } from "./game.js";
+export { gameItemToResultItem } from "./result.js";
+export type { ActivityHelp, ActivityResult, ActivityResultItem } from "./result.js";

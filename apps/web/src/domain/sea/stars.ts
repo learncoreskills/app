@@ -1,21 +1,15 @@
+import { starsForRound } from "@learncoreskills/mastery-engine";
 import type { MasterySignal } from "@learncoreskills/plugin-engine";
 
 import type { SkillsFrameworkTier } from "../curriculum/skillsFrameworkSkills.js";
 import { GRADE_TIER } from "../curriculum/subjectSyllabus.js";
 
-/** The one star rule: 1 = tried, 2 = half right or more, 3 = 80 % right or more. */
+export { starsForRound, THREE_STARS_FROM, TWO_STARS_FROM } from "@learncoreskills/mastery-engine";
+
+/** Stars of a stop; 0 = never finished. The rule itself is the mastery engine's (096 W3). */
 export type Stars = 0 | 1 | 2 | 3;
-export const TWO_STARS_FROM = 50;
-export const THREE_STARS_FROM = 80;
 /** Answers in one round, so also how many answers count as "a finished round" in history saved before 095. */
 export const ROUND_LENGTH = 10;
-
-/** Stars of a finished round. A round played with a creature's help earns two at most. */
-export function starsForRound(correct: number, total: number, helped = false): 1 | 2 | 3 {
-  const percent = total <= 0 ? 0 : (correct / total) * 100;
-  const stars = percent >= THREE_STARS_FROM ? 3 : percent >= TWO_STARS_FROM ? 2 : 1;
-  return helped && stars === 3 ? 2 : stars;
-}
 
 /** Key of one stop (an activity at a grade) in the saved stars. */
 export function stopKey(tier: SkillsFrameworkTier, activityKey: string): string {

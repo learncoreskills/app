@@ -64,12 +64,23 @@ describe("GameSession", () => {
     const onComplete = vi.fn();
     render(<GameSession childId="c1" exercise={exercise} grade={2} onComplete={onComplete} loadHtml={() => Promise.resolve("<html></html>")} />);
     await frameListening();
+    for (let i = 0; i < 20; i++) fromGame(item({ questionId: `q${i}`, correct: i < 16, attempts: i === 0 ? 2 : 1, hintsUsed: i === 1 ? 1 : 0 }));
     fromGame({ v: 1, type: "result", score: 0.5, items: 4, correct: 2, total: 20, durationMs: 30000, final: false });
     expect(screen.queryByText("Continue")).toBeNull();
     fromGame({ v: 1, type: "result", score: 0.85, items: 20, correct: 15, total: 20, durationMs: 552000, final: true });
     expect(screen.getByText("Score 85% · Time 9:12")).toBeTruthy();
     fireEvent.click(screen.getByText("Continue"));
-    expect(onComplete).toHaveBeenCalledWith({ correct: 15, total: 20 });
+    expect(onComplete).toHaveBeenCalledWith({ correct: 15, total: 20, helped: true });
+  });
+
+  it("scores the round from what was reported, not from the total the game declares", async () => {
+    const onComplete = vi.fn();
+    render(<GameSession childId="c1" exercise={exercise} grade={2} onComplete={onComplete} loadHtml={() => Promise.resolve("<html></html>")} />);
+    await frameListening();
+    fromGame(item());
+    fromGame({ v: 1, type: "result", score: 1, items: 20, correct: 20, total: 20, durationMs: 1000, final: true });
+    fireEvent.click(screen.getByText("Continue"));
+    expect(onComplete).toHaveBeenCalledWith({ correct: 1, total: 20, helped: false });
   });
 
   it("shows a retry when the page cannot be fetched, and loads it again on retry", async () => {

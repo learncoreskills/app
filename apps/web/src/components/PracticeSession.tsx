@@ -1,12 +1,13 @@
 import { useState } from "react";
 
 import type { SignalItem } from "@learncoreskills/child-export";
+import { scoreRound } from "@learncoreskills/mastery-engine";
 
 import { ActivityStage, sceneFeedbackHoldMs } from "../activity-engine/index.js";
 import type { NormalizedQuestion, NormalizedSession } from "../domain/session/exerciseRegistry.js";
 import { questionTip, sayableAnswer } from "../domain/session/help.js";
 import type { Captain } from "../domain/sea/captain.js";
-import { creature, type CreatureId } from "../domain/sea/seaWorlds.js";
+import { creature, type CreatureId } from "../domain/sea/creatures.js";
 import { useItemSignals } from "../hooks/useItemSignals.js";
 import { usePracticeSession, type QuestionResult, type SessionSummary } from "../hooks/usePracticeSession.js";
 import type { ParamKey, ParamsByKey } from "../i18n/strings.js";
@@ -94,10 +95,11 @@ export function PracticeSession({
     next,
     swapQuestion,
     addSeconds,
+    markHelped,
   } = usePracticeSession({
     childId,
     selections,
-    onComplete: (summary, results) => onComplete(summary, { results, helped }),
+    onComplete: (summary, results) => onComplete(summary, { results, helped: scoreRound(results.map((r) => r.item)).helped }),
     lang,
     timed,
     waitAfterWrong: true,
@@ -177,6 +179,7 @@ export function PracticeSession({
       addSeconds(BOOST_SECONDS);
       setHelp({ index: currentIndex, says: t("sea.power.boostSays", { name }) });
     }
+    markHelped();
     setHelped(true);
   }
 

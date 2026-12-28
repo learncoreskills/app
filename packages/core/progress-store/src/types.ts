@@ -16,6 +16,12 @@ export interface AnsweredQuestionEntry {
   timeTakenMs?: number;
   /** The activity (`ExerciseDefinition.key`) answered in (054-per-activity-scores); absent on older entries. */
   activityKey?: string;
+  /** Tries the child needed, when more than one (096). */
+  attempts?: number;
+  /** What helped, when something did (096). A right answer with help is saved with `correct: false`: it does not count as mastered. */
+  help?: "hint" | "power";
+  /** The kind of mistake, when the activity can tell (096). */
+  misconception?: string;
 }
 
 /** One calendar month's score for a child+subject (data-model.md "monthlyScores", FR-004-FR-006). */

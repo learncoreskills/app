@@ -3,7 +3,7 @@
  * device only. Stops are keyed `"<tier>/<activity key>"`, so activity ids and grades are never renamed here.
  */
 import { sanitizeCaptain, type Captain } from "../domain/sea/captain.js";
-import { CREATURES, MAX_CREW, type CreatureId } from "../domain/sea/seaWorlds.js";
+import { CREATURES, MAX_CREW, type CreatureId } from "../domain/sea/creatures.js";
 import { starsForRound, stopKey, type Stars } from "../domain/sea/stars.js";
 import type { SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
 
@@ -32,6 +32,8 @@ export interface Quest {
   friends: CreatureId[];
   /** Friends on board, five at most; the others rest. */
   crew: CreatureId[];
+  /** Friends this version of the site does not know (a newer site, a subject taken out): kept, so they come back. */
+  away: string[];
   /** Newest first. */
   reviews: ReviewRecord[];
   /** Topic id of the island where the boat is. */
@@ -45,13 +47,16 @@ export function questKey(childId: string): string {
 }
 
 export function emptyQuest(): Quest {
-  return { version: QUEST_VERSION, captain: null, stars: {}, backfilled: false, friends: [], crew: [], reviews: [], boat: null, timer: false };
+  return { version: QUEST_VERSION, captain: null, stars: {}, backfilled: false, friends: [], crew: [], away: [], reviews: [], boat: null, timer: false };
 }
 
 const CREATURE_IDS = new Set<string>(CREATURES.map((c) => c.id));
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
-const creatures = (raw: unknown): CreatureId[] =>
-  Array.isArray(raw) ? [...new Set(raw.filter((c): c is CreatureId => typeof c === "string" && CREATURE_IDS.has(c)))] : [];
+const MAX_AWAY = 200;
+const isKnown = (id: string): id is CreatureId => CREATURE_IDS.has(id);
+/** Creature ids, known or not, once each. */
+const creatureIds = (raw: unknown): string[] =>
+  Array.isArray(raw) ? [...new Set(raw.filter((c): c is string => typeof c === "string" && /^[a-z][a-z0-9-]{0,39}$/.test(c)))] : [];
 const count = (v: unknown): v is number => typeof v === "number" && Number.isInteger(v) && v >= 0;
 
 function sanitizeReview(raw: unknown): ReviewRecord[] {
@@ -70,14 +75,16 @@ export function sanitizeQuest(raw: unknown): Quest {
   if (isRecord(raw.stars)) {
     for (const [key, value] of Object.entries(raw.stars)) if (value === 1 || value === 2 || value === 3) stars[key] = value;
   }
-  const friends = creatures(raw.friends);
+  const everyone = [...new Set([...creatureIds(raw.friends), ...creatureIds(raw.away)])];
+  const friends = everyone.filter(isKnown);
   return {
     version: QUEST_VERSION,
     captain: sanitizeCaptain(raw.captain),
     stars,
     backfilled: raw.backfilled === true,
     friends,
-    crew: creatures(raw.crew).filter((c) => friends.includes(c)).slice(0, MAX_CREW),
+    crew: creatureIds(raw.crew).filter(isKnown).filter((c) => friends.includes(c)).slice(0, MAX_CREW),
+    away: everyone.filter((c) => !isKnown(c)).slice(0, MAX_AWAY),
     reviews: (Array.isArray(raw.reviews) ? raw.reviews : []).flatMap(sanitizeReview).slice(0, MAX_REVIEWS),
     boat: typeof raw.boat === "string" ? raw.boat : null,
     timer: raw.timer === true,
@@ -172,14 +179,14 @@ export function recordRound(
   return earned;
 }
 
+/** A new friend, on board when there is a free seat. */
+export function befriend(quest: Quest, creature: CreatureId): Quest {
+  if (quest.friends.includes(creature)) return quest;
+  return { ...quest, friends: [...quest.friends, creature], crew: quest.crew.length < MAX_CREW ? [...quest.crew, creature] : quest.crew };
+}
+
 export function recordReview(childId: string, review: ReviewRecord, creature: CreatureId): void {
-  updateQuest(childId, (q) => ({
-    ...q,
-    reviews: [review, ...q.reviews].slice(0, MAX_REVIEWS),
-    ...(review.passed && !q.friends.includes(creature)
-      ? { friends: [...q.friends, creature], crew: q.crew.length < MAX_CREW ? [...q.crew, creature] : q.crew }
-      : {}),
-  }));
+  updateQuest(childId, (q) => ({ ...(review.passed ? befriend(q, creature) : q), reviews: [review, ...q.reviews].slice(0, MAX_REVIEWS) }));
 }
 
 /** The quest as plain data for an export or a backup, or null when the child never started one. */
@@ -198,5 +205,6 @@ export function restoreQuest(childId: string, raw: unknown): void {
     stars: mergeStars(q.stars, incoming.stars),
     friends: [...new Set([...incoming.friends, ...q.friends])],
     crew: incoming.crew.length > 0 ? incoming.crew : q.crew,
+    away: [...new Set([...incoming.away, ...q.away])],
   }));
 }

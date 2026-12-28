@@ -18,7 +18,7 @@ import { OwlSays } from "./SeaFrame.js";
 import { islandPath, useSail, worldVars } from "./seaNav.js";
 
 /** Every island has this one shape and size. */
-const LAND = "M-78 4C-84-26-40-40-6-34 34-48 84-26 78 6 72 34 28 36-4 34-44 40-74 30-78 4Z";
+export const LAND = "M-78 4C-84-26-40-40-6-34 34-48 84-26 78 6 72 34 28 36-4 34-44 40-74 30-78 4Z";
 const PER_ROW = 4;
 
 const wideQuery = "(min-width: 900px)";

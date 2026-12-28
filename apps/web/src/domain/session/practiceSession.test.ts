@@ -39,7 +39,7 @@ describe("submitAnswer", () => {
     const correctAnswer = question.correctAnswer as number;
     const exercise = resolveExerciseForQuestion(question.raw, selections);
 
-    const feedback = submitAnswer("submit-correct-child", state, selections, correctAnswer);
+    const { feedback } = submitAnswer("submit-correct-child", state, selections, correctAnswer);
     await flushMicrotasks();
 
     expect(feedback).toEqual({ correct: true, reason: "submission" });
@@ -54,7 +54,7 @@ describe("submitAnswer", () => {
     const question = state.session.questions[0]!;
     const exercise = resolveExerciseForQuestion(question.raw, selections);
 
-    const feedback = submitAnswer("submit-wrong-child", state, selections, -999999);
+    const { feedback } = submitAnswer("submit-wrong-child", state, selections, -999999);
     await flushMicrotasks();
 
     expect(feedback).toEqual({ correct: false, reason: "submission" });
@@ -82,6 +82,23 @@ describe("submitAnswer", () => {
   });
 });
 
+describe("help from a creature (096 W3)", () => {
+  it("is told as right, but does not count towards progress", async () => {
+    const selections: PracticeSessionSelection[] = [{ exerciseKey: "addition", grade: 1 }];
+    const state = stateFor(selections);
+    const question = state.session.questions[0]!;
+    const exercise = resolveExerciseForQuestion(question.raw, selections);
+
+    const { feedback, item } = submitAnswer("helped-child", state, selections, question.correctAnswer, "power");
+    await flushMicrotasks();
+
+    expect(feedback).toEqual({ correct: true, reason: "submission" });
+    expect(item).toMatchObject({ correct: true, help: "power", attempts: 1 });
+    const answers = await getRecentAnswers("helped-child", exercise.competency.subjectId);
+    expect(answers[0]).toMatchObject({ correct: false, help: "power", submittedAnswer: question.correctAnswer });
+  });
+});
+
 describe("recordTimeout", () => {
   it("records a 'timeout' mastery signal and returns incorrect timeout feedback", async () => {
     const selections: PracticeSessionSelection[] = [{ exerciseKey: "addition", grade: 1 }];
@@ -89,7 +106,7 @@ describe("recordTimeout", () => {
     const question = state.session.questions[0]!;
     const exercise = resolveExerciseForQuestion(question.raw, selections);
 
-    const feedback = recordTimeout("timeout-child", state, selections);
+    const { feedback } = recordTimeout("timeout-child", state, selections);
     await flushMicrotasks();
 
     expect(feedback).toEqual({ correct: false, reason: "timeout" });

@@ -1,6 +1,7 @@
 import type { SkillsFrameworkTier } from "../curriculum/skillsFrameworkSkills.js";
 import type { Atlas, AtlasCountry } from "../../report/atlasModel.js";
 import type { Quest } from "../../storage/quest.js";
+import { STARTERS, type CreatureId } from "./creatures.js";
 import { SEA_GROUPS, SEA_WORLDS, groupOfHelper, type SeaGroup } from "./seaWorlds.js";
 
 /** Pure quest rules (spec 095): what an island still needs, and what to offer next. */
@@ -28,6 +29,34 @@ export function pieceProgress(atlas: Atlas, world: string, tier: SkillsFramework
   const needed = Math.min(STOPS_FOR_PIECE, stops.length);
   const done = Math.min(needed, stops.filter((s) => s.stars >= 2).length);
   return { done, needed, won: needed > 0 && done === needed };
+}
+
+/** A grade is finished when every island that has games at it gave its piece. */
+export function gradeProgress(atlas: Atlas, tier: SkillsFrameworkTier): { done: number; needed: number } {
+  const islands = SEA_WORLDS.map((w) => pieceProgress(atlas, w.id, tier)).filter((p) => p.needed > 0);
+  return { done: islands.filter((p) => p.won).length, needed: islands.length };
+}
+
+function tiersOf(atlas: Atlas): SkillsFrameworkTier[] {
+  return [...new Set(atlas.worlds.flatMap((w) => w.continents.map((c) => c.tier)))];
+}
+
+/** The unfinished grade the child is closest to finishing. */
+export function nearestGrade(atlas: Atlas): { done: number; needed: number } | undefined {
+  return tiersOf(atlas)
+    .map((tier) => gradeProgress(atlas, tier))
+    .filter((g) => g.done < g.needed)
+    .sort((a, b) => b.done / b.needed - a.done / a.needed)[0];
+}
+
+/** The starter that joins now, if any: one for the first finished grade, the last one for the second (096 D7). */
+export function starterDue(atlas: Atlas, friends: readonly CreatureId[]): CreatureId | undefined {
+  const finished = tiersOf(atlas).filter((tier) => {
+    const { done, needed } = gradeProgress(atlas, tier);
+    return needed > 0 && done === needed;
+  }).length;
+  const missing = STARTERS.filter((id) => !friends.includes(id));
+  return STARTERS.length - missing.length < 1 + finished ? missing[0] : undefined;
 }
 
 export interface HornProgress {

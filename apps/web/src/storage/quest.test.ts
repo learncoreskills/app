@@ -72,12 +72,23 @@ describe("export, restore and delete", () => {
       stars: { b: 2 },
       friends: ["zwip"],
       crew: [],
+      away: ["dragon"],
       reviews: [],
       captain: DEFAULT_CAPTAIN,
     });
     for (const bad of [null, "x", [], { version: 7 }]) expect(sanitizeQuest(bad)).toEqual(emptyQuest());
     window.localStorage.setItem(questKey(CHILD), "{not json");
     expect(getQuest(CHILD)).toEqual(emptyQuest());
+  });
+
+  it("keeps friends from a subject it does not know through a save and a restore, and greets them once it does", () => {
+    window.localStorage.setItem(questKey(CHILD), JSON.stringify({ ...emptyQuest(), friends: ["tizon", "dragon"], crew: ["dragon", "tizon"] }));
+    expect(getQuest(CHILD)).toMatchObject({ friends: ["tizon"], crew: ["tizon"], away: ["dragon"] });
+    round(5);
+    expect(JSON.parse(window.localStorage.getItem(questKey(CHILD))!)).toMatchObject({ away: ["dragon"] });
+    restoreQuest(CHILD, { ...emptyQuest(), friends: ["griffin"] });
+    expect(getQuest(CHILD)).toMatchObject({ friends: ["tizon"], away: ["griffin", "dragon"] });
+    expect(sanitizeQuest({ version: 1, friends: ["tizon"], away: ["zwip", "<b>", 4] })).toMatchObject({ friends: ["tizon", "zwip"], away: [] });
   });
 
   it("goes away with the child", () => {

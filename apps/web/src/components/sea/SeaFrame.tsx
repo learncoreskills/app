@@ -35,7 +35,7 @@ export interface SeaFrameProps {
   /** Topic id of the island the child is on; colours the edges of both bars. */
   world?: string | undefined;
   stars: number;
-  /** Shows the captain's face as the door to the crew. */
+  /** Shows the captain's face as the door to the collection. */
   crew?: { captain: Captain; onOpen: () => void } | undefined;
   children: ReactNode;
 }
@@ -114,7 +114,7 @@ export function SeaFrame({ crumbs, world, stars, crew, children }: SeaFrameProps
             <span>{shown}</span>
           </div>
           {crew !== undefined && (
-            <button type="button" className="sea-crew-button" aria-label={t("sea.crew.open")} onClick={crew.onOpen}>
+            <button type="button" className="sea-crew-button" aria-label={t("sea.collection.open")} onClick={crew.onOpen}>
               <CaptainFace look={crew.captain} />
             </button>
           )}

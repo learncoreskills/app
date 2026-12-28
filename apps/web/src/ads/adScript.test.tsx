@@ -64,10 +64,10 @@ describe("shouldHardLoad", () => {
 describe("useAdNavigationGuard", () => {
   let go: (to: string) => void = () => undefined;
 
-  function Harness({ hardLoad }: { hardLoad: (url: string) => void }) {
+  function Harness({ hardLoad, childPlaying }: { hardLoad: (url: string) => void; childPlaying?: boolean }) {
     const navigate = useNavigate();
     go = navigate;
-    useAdNavigationGuard(hardLoad);
+    useAdNavigationGuard(hardLoad, childPlaying);
     return null;
   }
 
@@ -87,6 +87,20 @@ describe("useAdNavigationGuard", () => {
     go("/en/parent");
     // The guard runs in an effect after the navigation commits.
     return vi.waitFor(() => expect(hardLoad).toHaveBeenCalledTimes(1));
+  });
+
+  it("forces a full document load when the home page becomes a child's page after the loader ran", async () => {
+    const hardLoad = vi.fn();
+    loadAdScript(undefined, ON);
+    const page = (childPlaying: boolean) => (
+      <MemoryRouter initialEntries={["/en/"]}>
+        <Harness hardLoad={hardLoad} childPlaying={childPlaying} />
+      </MemoryRouter>
+    );
+    const { rerender } = render(page(false));
+    expect(hardLoad).not.toHaveBeenCalled();
+    rerender(page(true));
+    await vi.waitFor(() => expect(hardLoad).toHaveBeenCalledTimes(1));
   });
 
   it("starts an activity from a list as a normal in-app transition (no document load)", async () => {

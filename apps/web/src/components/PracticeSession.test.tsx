@@ -261,20 +261,21 @@ describe("PracticeSession", () => {
     expect(answers[0]?.correct).toBe(true);
   });
 
-  it("supports answering by tapping a number card in a world-game scene end to end (which-has-more)", async () => {
+  it("supports answering by tapping a number card in a world-game scene end to end (bigger-number-duel)", async () => {
     const user = userEvent.setup();
     const childId = "practice-pick-group-child";
-    const exerciseKey = "preschool-which-has-more";
+    const exerciseKey = "bigger-number-duel";
     const { container } = renderSession({
       childId,
-      selections: [{ exerciseKey, grade: "P" }],
+      selections: [{ exerciseKey, grade: 1 }],
       onComplete: vi.fn(),
       feedbackDelayMs: HOLD_MS,
     });
 
     expect(screen.getByRole("group", { name: "Which is more?" })).toBeInTheDocument();
     const cards = Array.from(container.querySelectorAll<HTMLElement>(".du-card"));
-    const more = cards.reduce((a, b) => (Number(b.getAttribute("aria-label")) > Number(a.getAttribute("aria-label")) ? b : a));
+    const value = (card: HTMLElement) => Number(card.getAttribute("aria-label")!.replace(/\D/g, ""));
+    const more = cards.reduce((a, b) => (value(b) > value(a) ? b : a));
 
     // No plain option buttons: the scene is the answer surface.
     expect(container.querySelector(".choice-options")).toBeNull();

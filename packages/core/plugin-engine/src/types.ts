@@ -364,6 +364,12 @@ export interface MasterySignal {
   /** The activity (`ExerciseDefinition.key`) the question was answered in (054-per-activity-scores).
    *  Absent on answers recorded before that feature — those count for the competency's default activity. */
   activityKey?: string;
+  /** Tries the child needed, when more than one (096). */
+  attempts?: number;
+  /** What helped, when something did (096). A right answer with help is saved with `correct: false`: it does not count as mastered. */
+  help?: "hint" | "power";
+  /** The kind of mistake, when the activity can tell (096). */
+  misconception?: string;
 }
 
 /**

@@ -1,21 +1,23 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import type { SkillsFrameworkTier } from "../../domain/curriculum/skillsFrameworkSkills.js";
 import { GRADE_FROM_TIER } from "../../domain/curriculum/subjectSyllabus.js";
 import type { EndScreenAction } from "../../domain/curriculum/navContext.js";
 import type { Captain } from "../../domain/sea/captain.js";
-import { hornProgress, pieceProgress, stepAfterRound } from "../../domain/sea/questLogic.js";
+import type { CreatureId } from "../../domain/sea/creatures.js";
+import { hornProgress, pieceProgress, starterDue, stepAfterRound } from "../../domain/sea/questLogic.js";
 import { SPEED_WORLDS, groupOfHelper, islanderOf } from "../../domain/sea/seaWorlds.js";
 import { exercises } from "../../domain/session/exerciseRegistry.js";
 import type { SessionSummary } from "../../hooks/usePracticeSession.js";
-import { recordRound, type Quest } from "../../hooks/useQuest.js";
-import { ISLANDER_NAMES } from "../../i18n/seaStrings.js";
+import { befriend, recordRound, type Quest } from "../../hooks/useQuest.js";
+import { CREATURE_NAMES, ISLANDER_NAMES } from "../../i18n/seaStrings.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import type { Atlas, AtlasCountry } from "../../report/atlasModel.js";
 import { GameSession } from "../GameSession.js";
 import { PracticeSession } from "../PracticeSession.js";
 import { SessionEndScreen, type RoundStars } from "../SessionEndScreen.js";
 import { CaptainPicture, ISLANDER_LOOKS } from "./drawings/Captain.js";
+import { Creature } from "./drawings/Creature.js";
 import { Shell } from "./drawings/shapes.js";
 import { Ground } from "./Ground.js";
 import { useSail } from "./seaNav.js";
@@ -25,6 +27,7 @@ export interface SeaGameProps {
   quest: Quest;
   captain: Captain;
   childId: string;
+  change: (change: (quest: Quest) => Quest) => void;
   world: string;
   tier: SkillsFrameworkTier;
   questTier: SkillsFrameworkTier;
@@ -35,7 +38,7 @@ const NEXT: Omit<EndScreenAction, "to"> = { kind: "nextActivity", icon: "⛵", l
 const AGAIN: Omit<EndScreenAction, "to"> = { kind: "playAgain", icon: "🔁", labelKey: "sea.end.again" };
 
 /** A stop, played: the existing activity inside the island's ground, then how the round went and what is next. */
-export function SeaGame({ atlas, quest, captain, childId, world, tier, questTier, stop }: SeaGameProps) {
+export function SeaGame({ atlas, quest, captain, childId, change, world, tier, questTier, stop }: SeaGameProps) {
   const { t } = useTranslation();
   const sail = useSail();
   const [run, setRun] = useState(0);
@@ -43,6 +46,15 @@ export function SeaGame({ atlas, quest, captain, childId, world, tier, questTier
   const grade = GRADE_FROM_TIER[tier];
   const exercise = exercises.find((e) => e.key === stop.key);
   const piece = pieceProgress(atlas, world, questTier);
+
+  // A finished grade brings another starter; the map only knows about it once the round is saved.
+  const [joined, setJoined] = useState<CreatureId[]>([]);
+  const due = end === null ? undefined : starterDue(atlas, quest.friends);
+  useEffect(() => {
+    if (due === undefined) return;
+    change((q) => befriend(q, due));
+    setJoined((all) => [...all, due]);
+  }, [due]);
 
   function finish(summary: SessionSummary, helped = false): void {
     const earned = recordRound(childId, tier, stop.key, { ...summary, helped });
@@ -55,6 +67,7 @@ export function SeaGame({ atlas, quest, captain, childId, world, tier, questTier
   function onAction(action: EndScreenAction): void {
     if (action.kind === "playAgain" || next === null) {
       setEnd(null);
+      setJoined([]);
       setRun((n) => n + 1);
       return;
     }
@@ -70,7 +83,7 @@ export function SeaGame({ atlas, quest, captain, childId, world, tier, questTier
       <div className="sea-game-body">
         <h1 className="sea-hidden">{stop.activityLabel}</h1>
         {end === null && exercise?.game !== undefined && (
-          <GameSession key={run} childId={childId} exercise={exercise} grade={grade} onComplete={(summary) => finish(summary)} />
+          <GameSession key={run} childId={childId} exercise={exercise} grade={grade} onComplete={({ helped, ...summary }) => finish(summary, helped)} />
         )}
         {end === null && exercise !== undefined && exercise.game === undefined && (
           <PracticeSession
@@ -100,6 +113,12 @@ export function SeaGame({ atlas, quest, captain, childId, world, tier, questTier
                 <p>{t("sea.end.piece", { name: ISLANDER_NAMES[islander], won: horn.won, needed: horn.needed })}</p>
               </div>
             )}
+            {joined.map((id) => (
+              <div key={id} className="sea-won">
+                <Creature id={id} />
+                <p>{t("sea.review.joined", { name: CREATURE_NAMES[id] })}</p>
+              </div>
+            ))}
           </SessionEndScreen>
         )}
       </div>

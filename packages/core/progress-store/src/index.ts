@@ -22,6 +22,9 @@ export interface RecordAnswerInput {
   timestamp: number;
   timeTakenMs?: number;
   activityKey?: string;
+  attempts?: number;
+  help?: "hint" | "power";
+  misconception?: string;
 }
 
 /**
@@ -45,6 +48,9 @@ export async function recordAnswer(input: RecordAnswerInput): Promise<void> {
     timestamp: input.timestamp,
     ...(input.timeTakenMs !== undefined ? { timeTakenMs: input.timeTakenMs } : {}),
     ...(input.activityKey !== undefined ? { activityKey: input.activityKey } : {}),
+    ...(input.attempts !== undefined ? { attempts: input.attempts } : {}),
+    ...(input.help !== undefined ? { help: input.help } : {}),
+    ...(input.misconception !== undefined ? { misconception: input.misconception } : {}),
   };
 
   const db = await openDatabase();

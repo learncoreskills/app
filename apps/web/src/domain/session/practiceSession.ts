@@ -1,5 +1,7 @@
-import { recordAnswer } from "@learncoreskills/progress-store";
+import { itemToMasterySignal } from "@learncoreskills/mastery-engine";
 import type { MasterySignal, Question } from "@learncoreskills/plugin-engine";
+import { recordAnswer } from "@learncoreskills/progress-store";
+import type { ActivityHelp, ActivityResultItem } from "@learncoreskills/subject-contract";
 
 import { addSignal } from "../../storage/progressCache.js";
 import { getExerciseByKey, type ExerciseDefinition, type NormalizedSession } from "./exerciseRegistry.js";
@@ -12,6 +14,12 @@ const QUESTION_TIMEOUT_MS = 30000;
 export interface PracticeSessionFeedback {
   correct: boolean;
   reason: "submission" | "timeout";
+}
+
+/** The feedback to show, and what happened on the question. */
+export interface AnsweredQuestion {
+  feedback: PracticeSessionFeedback;
+  item: ActivityResultItem;
 }
 
 /** The current question's state plus everything needed to render/advance it — the framework-free
@@ -88,69 +96,77 @@ export function persistSignal(
     timestamp: signal.timestamp,
     timeTakenMs: signal.timeMs,
     activityKey,
+    ...(signal.attempts !== undefined && { attempts: signal.attempts }),
+    ...(signal.help !== undefined && { help: signal.help }),
+    ...(signal.misconception !== undefined && { misconception: signal.misconception }),
   }).catch(() => {
     // Storage unavailable/quota exceeded (FR-015) — the practice loop must never block or crash
     // on a progress-store write failure; isStorageAvailable() is the app's own signal to the user.
   });
 }
 
-/**
- * Validates `rawAnswer` via the question's originating plugin, records a "correct"/"wrong-answer"
- * mastery signal via the domain layer (the one caller storage boundary permits, FR-003), and
- * returns the feedback state to show (contract rule 4).
- */
+/** Saves what happened on a question, through the same rule as games (096 W3). The exercise only says what the question was. */
+function record(
+  childId: string,
+  exercise: ExerciseDefinition,
+  questionRaw: unknown,
+  answered: { correct: boolean; timeMs: number; submitted: number | string; help: ActivityHelp; timedOut: boolean },
+): ActivityResultItem {
+  const now = Date.now();
+  const about = exercise.createMasterySignal(questionRaw, answered.correct, answered.timeMs, now, answered.submitted);
+  const item: ActivityResultItem = {
+    competencyId: about.competencyId,
+    questionId: about.questionId,
+    correct: answered.correct,
+    attempts: 1,
+    help: answered.help,
+    timeMs: answered.timeMs,
+    correctAnswer: about.correctAnswer,
+    submittedAnswer: about.submittedAnswer,
+  };
+  persistSignal(
+    childId,
+    exercise.competency.subjectId,
+    exercise.key,
+    itemToMasterySignal(item, { activityKey: exercise.key, grade: about.grade, timestamp: now, timedOut: answered.timedOut }),
+  );
+  return item;
+}
+
+/** Validates `rawAnswer` via the question's originating plugin, saves it, and says what to show (contract rule 4). */
 export function submitAnswer(
   childId: string,
   state: PracticeSessionState,
   selections: PracticeSessionSelection[],
   rawAnswer: number | string,
-): PracticeSessionFeedback {
+  help: ActivityHelp = "none",
+): AnsweredQuestion {
   const question = state.session.questions[state.currentIndex]!;
   const exercise = resolveExerciseForQuestion(question.raw, selections);
   const plugin = pluginRegistry.getPlugin(exercise.pluginId)!;
 
   const { correct } = plugin.validateAnswer(question.raw as Question, rawAnswer);
   const timeMs = Date.now() - state.questionStartedAt;
-
-  persistSignal(
-    childId,
-    exercise.competency.subjectId,
-    exercise.key,
-    exercise.createMasterySignal(
-      question.raw,
-      correct,
-      timeMs,
-      Date.now(),
-      rawAnswer,
-      correct ? "correct" : "wrong-answer",
-    ),
-  );
-
-  return { correct, reason: "submission" };
+  return {
+    feedback: { correct, reason: "submission" },
+    item: record(childId, exercise, question.raw, { correct, timeMs, submitted: rawAnswer, help, timedOut: false }),
+  };
 }
 
-/**
- * Builds the "timeout" mastery signal the same way `submitAnswer` builds "correct"/"wrong-answer"
- * (contract rule 3) and returns the feedback state to show.
- */
+/** The time ran out: saved as not right, the same way as an answer (contract rule 3). */
 export function recordTimeout(
   childId: string,
   state: PracticeSessionState,
   selections: PracticeSessionSelection[],
-): PracticeSessionFeedback {
+  help: ActivityHelp = "none",
+): AnsweredQuestion {
   const question = state.session.questions[state.currentIndex]!;
   const exercise = resolveExerciseForQuestion(question.raw, selections);
-
-  persistSignal(
-    childId,
-    exercise.competency.subjectId,
-    exercise.key,
-    // No answer was submitted before the timeout — "" distinguishes this from any real answer
-    // value (numeric or option-id) in submittedAnswer.
-    exercise.createMasterySignal(question.raw, false, QUESTION_TIMEOUT_MS, Date.now(), "", "timeout"),
-  );
-
-  return { correct: false, reason: "timeout" };
+  return {
+    feedback: { correct: false, reason: "timeout" },
+    // "" tells a timeout from any real answer.
+    item: record(childId, exercise, question.raw, { correct: false, timeMs: QUESTION_TIMEOUT_MS, submitted: "", help, timedOut: true }),
+  };
 }
 
 export { advanceState, SESSION_LENGTH, QUESTION_TIMEOUT_MS };

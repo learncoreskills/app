@@ -76,37 +76,6 @@ export function parseGameMessage(data: unknown): GameToApp | undefined {
   }
 }
 
-/** The mastery-engine input for one item (mirrors `MasterySignal` in plugin-engine, kept structural to avoid a dependency). */
-export interface GameMasterySignal {
-  competencyId: string;
-  grade: number;
-  correct: boolean;
-  timeMs: number;
-  timestamp: number;
-  questionId: string;
-  endReason: "correct" | "wrong-answer";
-  correctAnswer: string;
-  submittedAnswer: string;
-  activityKey: string;
-}
-
-/** Turns a game's item evidence into a mastery signal. A hint or a second try never counts as a clean correct. */
-export function itemToMasterySignal(item: GameItem, ctx: { gameId: string; grade: number; now: number }): GameMasterySignal {
-  const clean = item.correct && item.attempts === 1 && item.hintsUsed === 0;
-  return {
-    competencyId: item.competencyId,
-    grade: ctx.grade,
-    correct: clean,
-    timeMs: item.timeMs,
-    timestamp: ctx.now,
-    questionId: item.questionId,
-    endReason: clean ? "correct" : "wrong-answer",
-    correctAnswer: item.correctAnswer,
-    submittedAnswer: item.submittedAnswer,
-    activityKey: ctx.gameId,
-  };
-}
-
 /** The CSP the app injects into every game document, whatever the game says itself. */
 export const GAME_CSP =
   "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; media-src data:; connect-src 'none'; form-action 'none'";

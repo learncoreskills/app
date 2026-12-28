@@ -13,6 +13,9 @@ export function entryToSignal(entry: AnsweredQuestionEntry): MasterySignal {
     correctAnswer: entry.correctAnswer,
     submittedAnswer: entry.submittedAnswer,
     ...(entry.activityKey !== undefined ? { activityKey: entry.activityKey } : {}),
+    ...(entry.attempts !== undefined ? { attempts: entry.attempts } : {}),
+    ...(entry.help !== undefined ? { help: entry.help } : {}),
+    ...(entry.misconception !== undefined ? { misconception: entry.misconception } : {}),
   };
 }
 

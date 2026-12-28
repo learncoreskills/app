@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 
 import { CAPTAIN_LAYERS, CLOTHES, DEFAULT_CAPTAIN, HAIR_COLOURS, SKINS, type Captain } from "../../domain/sea/captain.js";
-import { STARTERS, creature, type CreatureId } from "../../domain/sea/seaWorlds.js";
+import { STARTERS, creature, type CreatureId } from "../../domain/sea/creatures.js";
 import { CREATURE_NAMES } from "../../i18n/seaStrings.js";
 import type { PlainStringKey } from "../../i18n/strings.js";
 import { useTranslation } from "../../i18n/useTranslation.js";

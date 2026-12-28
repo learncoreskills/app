@@ -116,22 +116,6 @@ describe("the captain and the first friend (095 QUEST-1, QUEST-4)", () => {
     expect(getQuest(child)).toMatchObject({ captain: { clothes: 2, glasses: 1 }, friends: ["mossu"], crew: ["mossu"] });
     expect(document.querySelectorAll(".sea-isle")).toHaveLength(16);
   });
-
-  it("can be changed later, and a friend can rest but never the last one", async () => {
-    const user = userEvent.setup();
-    open("/en/mathematics/crew", { friends: ["tizon", "zwip"], crew: ["tizon", "zwip"] });
-    await user.click(screen.getByRole("button", { name: /Zwip/ }));
-    expect(getQuest(child).crew).toEqual(["tizon"]);
-    await user.click(screen.getByRole("button", { name: /Tizon/ }));
-    expect(getQuest(child).crew).toEqual(["tizon"]);
-    expect(getQuest(child).friends).toEqual(["tizon", "zwip"]);
-    await user.click(screen.getByRole("button", { name: /Captain/ }));
-    expect(path()).toBe("/en/mathematics/captain");
-    await user.click(screen.getByRole("radio", { name: "Skin 5" }));
-    await user.click(main());
-    expect(path()).toBe("/en/mathematics/crew");
-    expect(getQuest(child).captain?.skin).toBe(4);
-  });
 });
 
 describe("the island (095 FRAME-3)", () => {
@@ -262,7 +246,7 @@ describe("the shell horn and the challenge (095 QUEST-2, QUEST-3)", () => {
     expect(screen.getByRole("heading", { name: "Zwip joins your crew!" })).toBeInTheDocument();
     expect(getQuest(child).crew).toEqual(["tizon", "zwip"]);
     await user.click(main());
-    expect(path()).toBe("/en/mathematics/crew");
+    expect(path()).toBe("/en/collection");
   });
 
   it("keeps the horn after a lost challenge and names an island to practise", async () => {

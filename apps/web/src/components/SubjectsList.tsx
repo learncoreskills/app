@@ -1,35 +1,13 @@
 import { Link } from "react-router-dom";
 
 import { skillsFrameworkDomains } from "../domain/curriculum/skillsFramework.js";
+import { SEA_ICONS } from "../domain/sea/seas.js";
 import { subjectLabelFor } from "../domain/curriculum/subjectSyllabus.js";
 import { useSubjectsIndex } from "../hooks/useSubjectsIndex.js";
 import type { PlainStringKey } from "../i18n/strings.js";
 import { useTranslation } from "../i18n/useTranslation.js";
 import type { ProgressCounts } from "../domain/curriculum/progress.js";
 import { ProgressStats } from "./ProgressStats.js";
-
-/** Presentational emoji per framework domain (decorative, aria-hidden). */
-export const DOMAIN_ICONS: Record<string, string> = {
-  "language-literacy": "📖",
-  science: "🔬",
-  geography: "🌍",
-  history: "🏛️",
-  "civics-ethics": "🤝",
-  "money-financial-literacy": "💰",
-  "digital-literacy": "💻",
-  "physical-skills-sport": "⚽",
-  "health-safety-first-aid": "🩹",
-  music: "🎵",
-  "visual-arts": "🎨",
-  "dance-drama-performance": "🎭",
-  "practical-life": "🧺",
-  "outdoors-nature": "🌲",
-  "social-emotional": "💛",
-  "learning-how-to-learn": "🧠",
-  "second-language": "🗣️",
-  "games-logic-strategy": "♟️",
-  "general-knowledge": "💡",
-};
 
 /** Decorative banner art for the Mathematics card, same flat style as HomeIntro's hero:
  *  a worksheet with a small equation, number blocks and shapes. */
@@ -173,7 +151,7 @@ export function SubjectsList({ mathProgress }: { mathProgress?: ProgressCounts }
           {otherDomains.map((domain) => (
             <li key={domain.domainKey} className="subject-tile">
               <span className="subject-tile-icon" aria-hidden="true">
-                {DOMAIN_ICONS[domain.domainKey] ?? "📖"}
+                {SEA_ICONS[domain.domainKey] ?? "📖"}
               </span>
               <Link
                 to={`/${lang}/${domain.domainKey}`}

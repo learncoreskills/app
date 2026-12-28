@@ -56,18 +56,24 @@ export function shouldHardLoad(from: AdRouteKind, to: AdRouteKind, injected: boo
   return injected && AD_POLICY[from] !== "none" && AD_POLICY[to] === "none" && to !== "activity";
 }
 
-/** Mounted once in the app shell. `hardLoad` is the full-document load (injectable for tests). */
-export function useAdNavigationGuard(hardLoad: (url: string) => void = (url) => window.location.assign(url)): void {
+/** Mounted once in the app shell. `hardLoad` is the full-document load (injectable for tests).
+ *  `childPlaying`: the home page is then the child's main page (096), so it counts as a screen without ads even
+ *  though its address stays the same. */
+export function useAdNavigationGuard(
+  hardLoad: (url: string) => void = (url) => window.location.assign(url),
+  childPlaying = false,
+): void {
   const { pathname } = useLocation();
   const previous = useRef<AdRouteKind | undefined>(undefined);
 
   useEffect(() => {
     const newsIds = new Set(blogPosts.filter((p) => p.kind === "news").map((p) => p.id));
-    const kind = adRouteKindForPath(pathname, newsIds);
+    const page = adRouteKindForPath(pathname, newsIds);
+    const kind = page === "home" && childPlaying ? "syllabusDeep" : page;
     const from = previous.current;
     previous.current = kind;
     if (from !== undefined && shouldHardLoad(from, kind, loaderInjected)) {
       hardLoad(window.location.href);
     }
-  }, [pathname]);
+  }, [pathname, childPlaying]);
 }

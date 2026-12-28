@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { computeActivityScore, type ActivityScore } from "@learncoreskills/mastery-engine";
+import { computeActivityScore, scoreRound, type ActivityScore } from "@learncoreskills/mastery-engine";
+import type { ActivityResultItem } from "@learncoreskills/subject-contract";
 
 import {
   advanceState,
@@ -32,6 +33,7 @@ export interface SessionSummary {
 export interface QuestionResult {
   exerciseKey: string;
   correct: boolean;
+  item: ActivityResultItem;
 }
 
 export interface UsePracticeSessionResult {
@@ -56,6 +58,8 @@ export interface UsePracticeSessionResult {
   swapQuestion: () => boolean;
   /** Gives the current question more time (timed sessions). */
   addSeconds: (seconds: number) => void;
+  /** A creature helped with the current question: a right answer to it no longer counts as mastered. */
+  markHelped: () => void;
 }
 
 /**
@@ -102,8 +106,13 @@ export function usePracticeSession({
   const [signalVersion, setSignalVersion] = useState(0);
   const readMasterySignals = useMasterySignals();
   const results = useRef<QuestionResult[]>([]);
+  const helpedIndex = useRef(-1);
+  const help = () => (helpedIndex.current === state.currentIndex ? "power" : "none");
   const total = state.session.questions.length;
-  const finish = () => onComplete({ correct: results.current.filter((r) => r.correct).length, total }, results.current);
+  const finish = () => {
+    const { correct } = scoreRound(results.current.map((r) => r.item));
+    onComplete({ correct, total }, results.current);
+  };
   // One answer, one step: leaving the page or a second tap must not advance a question that is already gone.
   const pendingAdvance = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(pendingAdvance.current), []);
@@ -139,16 +148,16 @@ export function usePracticeSession({
   useEffect(() => {
     if (!timedOut || state.feedback !== null || !question) return;
 
-    const feedback = recordTimeout(childId, state, selections);
-    noteResult(question, false);
+    const { feedback, item } = recordTimeout(childId, state, selections, help());
+    noteResult(question, item);
     setState((s) => ({ ...s, feedback }));
     setSignalVersion((v) => v + 1);
     // Deliberately scoped to [timedOut, state.feedback]: this effect only needs to fire on the
     // timeout transition, not on every state/selections/childId identity change.
   }, [timedOut, state.feedback]);
 
-  function noteResult(q: NormalizedQuestion, correct: boolean): void {
-    results.current = [...results.current, { exerciseKey: resolveExerciseForQuestion(q.raw, selections).key, correct }];
+  function noteResult(q: NormalizedQuestion, item: ActivityResultItem): void {
+    results.current = [...results.current, { exerciseKey: resolveExerciseForQuestion(q.raw, selections).key, correct: item.correct, item }];
   }
 
   function advance(from: PracticeSessionState): void {
@@ -168,8 +177,8 @@ export function usePracticeSession({
   function handleSubmitAnswer(rawAnswer: number | string) {
     if (state.feedback !== null || !question) return;
 
-    const feedback = submitAnswer(childId, state, selections, rawAnswer);
-    noteResult(question, feedback.correct);
+    const { feedback, item } = submitAnswer(childId, state, selections, rawAnswer, help());
+    noteResult(question, item);
     setState((s) => ({ ...s, feedback }));
     setSignalVersion((v) => v + 1);
     setTimedOut(false);
@@ -249,5 +258,8 @@ export function usePracticeSession({
     next,
     swapQuestion,
     addSeconds,
+    markHelped: () => {
+      helpedIndex.current = state.currentIndex;
+    },
   };
 }

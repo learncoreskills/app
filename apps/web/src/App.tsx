@@ -48,6 +48,7 @@ const ParentArea = lazy(() =>
 const BackupPage = lazy(() =>
   import("./components/parent/BackupPage.js").then((m) => ({ default: m.BackupPage })),
 );
+const SeaHomePage = lazy(() => import("./components/sea/SeaHomePage.js").then((m) => ({ default: m.SeaHomePage })));
 const SeaPage = lazy(() => import("./components/sea/SeaPage.js").then((m) => ({ default: m.SeaPage })));
 const MentalMathSheetPage = lazy(() =>
   import("./components/MentalMathSheetPage.js").then((m) => ({ default: m.MentalMathSheetPage })),
@@ -97,7 +98,8 @@ function HomePage() {
   const { hash } = useLocation();
   const { lang } = useTranslation();
   const navigate = useNavigate();
-  const openMap = () => navigate(`/${lang}/mathematics`);
+  // 096: whoever starts to play arrives on the main page, with every subject; it drops the `#switch-kid` part.
+  const openHome = () => navigate(`/${lang}/`);
 
   const showKidCard = activeChildId === null || hash === "#switch-kid";
   const showLanguageCard = hash === "#switch-language";
@@ -114,8 +116,15 @@ function HomePage() {
     }
   }, [hash]);
 
-  // 095: a child who plays has one home, the map. The parent articles and the ad stay on the public page.
-  if (activeChildId !== null && !showKidCard && !showLanguageCard) return <Navigate replace to={`/${lang}/mathematics`} />;
+  // 096: for a child who plays, home is the main page of the game: all the seas. The parent articles and the ad stay
+  // on the public page.
+  if (activeChildId !== null && !showKidCard && !showLanguageCard) {
+    return (
+      <Suspense fallback={<SeaLoading at="home" />}>
+        <SeaHomePage screen="home" />
+      </Suspense>
+    );
+  }
 
   return (
     <div className="home-space">
@@ -127,11 +136,11 @@ function HomePage() {
           activeChildId={activeChildId}
           onCreate={(alias, birthYear) => {
             createProfile(alias, birthYear);
-            openMap();
+            openHome();
           }}
           onSwitch={(childId) => {
             switchProfile(childId);
-            openMap();
+            openHome();
           }}
           onSetAvatar={setAvatar}
         />
@@ -144,8 +153,18 @@ function HomePage() {
   );
 }
 
+/** 096: the child's collection, shared by every subject: `/collection`, `/collection/<creature>`, `/collection/captain`. */
+function CollectionPage() {
+  const { card } = useParams<{ card?: string }>();
+  return (
+    <Suspense fallback={<SeaLoading at="home" />}>
+      <SeaHomePage screen="collection" card={card} />
+    </Suspense>
+  );
+}
+
 /** 095: Mathematics' address space is the Math Sea (`/mathematics`, `/mathematics/fractions`, `/mathematics/fractions/g1`,
- *  `/mathematics/fractions/g1/<activity>`, `/mathematics/crew`). The syllabus addresses (grade first:
+ *  `/mathematics/fractions/g1/<activity>`). The syllabus addresses (grade first:
  *  `/mathematics/g1/fr/...`) and every other subject keep their own pages. */
 function SubjectOrSea() {
   const { subjectId, grade, topic, skill } = useParams<{ subjectId: string; grade?: string; topic?: string; skill?: string }>();
@@ -184,6 +203,8 @@ function LanguageRoutes() {
     <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/collection" element={<CollectionPage />} />
+        <Route path="/collection/:card" element={<CollectionPage />} />
         <Route path="/mathematics/math-sheet" element={<MentalMathSheetPage />} />
         <Route path="/mathematics/math-sheet/:level" element={<MentalMathSheetPage />} />
         <Route path="/mathematics/math-tips" element={<MathTipsListPage />} />
@@ -326,8 +347,8 @@ function AppShell() {
 /** Renders nothing; lives inside the router so `useRouteMetadata` can read the location. */
 function RouteMetadata() {
   useRouteMetadata();
-  useAdNavigationGuard();
   const { activeChildId } = useProfiles();
+  useAdNavigationGuard(undefined, activeChildId !== null);
   useAnalytics(undefined, undefined, activeChildId !== null);
   // Primary consent path (research.md section 11, owner choice 2026-10-20): the Google Privacy &
   // messaging loader runs on every route; it is a no-op when ads are disabled.

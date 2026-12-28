@@ -64,6 +64,8 @@ describe("route classification", () => {
     ["/en/blog/2026-10-20-place-value.en", "article"],
     // The Math Sea is a child's game from its first screen (095); the syllabus pages (grade first) are not.
     ["/en/mathematics", "syllabusDeep"],
+    ["/en/collection", "syllabusDeep"],
+    ["/fr/collection/zwip", "syllabusDeep"],
     ["/fr/mathematics/number-sense", "syllabusDeep"],
     ["/en/mathematics/crew", "syllabusDeep"],
     ["/en/history", "syllabusList"],

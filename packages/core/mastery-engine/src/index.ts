@@ -16,3 +16,5 @@ export { rankWeakestCompetencies } from "./rank.js";
 export { deriveTopicGrade, WEAK_THRESHOLD } from "./topic-grade.js";
 export type { SkillScore } from "./skill-score.js";
 export { computeSkillScore } from "./skill-score.js";
+export type { RoundScore, RoundStars } from "./round.js";
+export { itemToMasterySignal, scoreRound, showsMastery, starsForRound, THREE_STARS_FROM, TWO_STARS_FROM } from "./round.js";

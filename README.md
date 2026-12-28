@@ -18,7 +18,7 @@ apps/
 
 ## Activities (spec 072)
 
-Activities are not in this repo: each lives in `subjects/<subject>/activities/<id>/` (manifest,
+Activities are not in this repo: each lives in `subjects/<subject>/islands/<island>/activities/<id>/` (manifest,
 generator, en/fr strings, tests) and is placed by the subject's `catalogue/*.json`. This repo
 supplies the contract: `activity-kit` (authoring + conformance) and `activity-ui` (rendering).
 Preview an activity in the subject's playground (`npm run preview`) and validate one with

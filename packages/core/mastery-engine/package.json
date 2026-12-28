@@ -13,7 +13,8 @@
   },
   "dependencies": {
     "@learncoreskills/competency-model": "*",
-    "@learncoreskills/plugin-engine": "*"
+    "@learncoreskills/plugin-engine": "*",
+    "@learncoreskills/subject-contract": "*"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^5.0.0",

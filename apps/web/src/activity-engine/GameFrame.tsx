@@ -1,10 +1,10 @@
 import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
 
 import {
-  itemToMasterySignal,
+  gameItemToResultItem,
   parseGameMessage,
   withGameCsp,
-  type GameMasterySignal,
+  type ActivityResultItem,
   type GameToApp,
 } from "@learncoreskills/subject-contract";
 
@@ -17,12 +17,8 @@ export interface GameFrameHandle {
 export interface GameFrameProps {
   /** Gives the site a handle to ask for the score and time at any moment. */
   handleRef?: Ref<GameFrameHandle>;
-  /** The game's id (also the mastery `activityKey`). */
-  gameId: string;
   /** The complete game.html text. */
   html: string;
-  /** The competency tier's grade, recorded on every mastery signal. */
-  grade: number;
   lang: "en" | "fr";
   seed: number;
   tier: number;
@@ -31,15 +27,13 @@ export interface GameFrameProps {
   /** Accessible name of the frame, in the page language. */
   title: string;
   /** One call per question the child finishes. */
-  onSignal: (signal: GameMasterySignal) => void;
+  onItem: (item: ActivityResultItem) => void;
   /** The child finished the session. */
   onResult?: (result: Extract<GameToApp, { type: "result" }>) => void;
   /** Fatal fault, or the game never said ready; the caller shows its fallback. */
   onError: (message: string) => void;
   /** Milliseconds to wait for `ready` after `hello` (default 5000). */
   readyTimeoutMs?: number;
-  /** Clock for signal timestamps (tests). */
-  now?: () => number;
   /** Pauses the game (e.g. the tab is hidden or a dialog is open). */
   paused?: boolean;
 }
@@ -47,13 +41,13 @@ export interface GameFrameProps {
 /**
  * Runs one standalone game (spec 094) in a sandboxed iframe: scripts only, no same-origin, a CSP the app injects
  * (no network, no external loads). The handshake is hello -> init -> ready; every later message is validated before use.
- * The game keeps its own scoring; the app only turns its per-item evidence into mastery signals.
+ * The game only says what happened on each question; stars and progress are worked out from that by the app.
  */
 export function GameFrame(props: GameFrameProps) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const live = useRef(props);
   live.current = props;
-  const { html, gameId, lang, seed, tier, reducedMotion, sound = false, readyTimeoutMs = 5000 } = props;
+  const { html, lang, seed, tier, reducedMotion, sound = false, readyTimeoutMs = 5000 } = props;
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -74,7 +68,7 @@ export function GameFrame(props: GameFrameProps) {
           clearTimeout(timer);
           break;
         case "item":
-          p.onSignal(itemToMasterySignal(msg, { gameId: p.gameId, grade: p.grade, now: (p.now ?? Date.now)() }));
+          p.onItem(gameItemToResultItem(msg));
           break;
         case "result":
           p.onResult?.(msg);
@@ -89,7 +83,7 @@ export function GameFrame(props: GameFrameProps) {
       window.removeEventListener("message", onMessage);
       clearTimeout(timer);
     };
-  }, [html, gameId, lang, seed, tier, reducedMotion, sound, readyTimeoutMs]);
+  }, [html, lang, seed, tier, reducedMotion, sound, readyTimeoutMs]);
 
   useImperativeHandle(props.handleRef, () => ({
     requestResult: () => frameRef.current?.contentWindow?.postMessage({ v: 1, type: "getResult" }, "*"),

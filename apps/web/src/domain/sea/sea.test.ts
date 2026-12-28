@@ -5,7 +5,7 @@ import { seaEn, seaFr } from "../../i18n/seaStrings.js";
 import { deriveAtlas, type Atlas, type AtlasCountry } from "../../report/atlasModel.js";
 import { ATLAS_WORLDS } from "../atlas/atlasContent.js";
 import { allCompetencies } from "../curriculum/curriculum.js";
-import { hornProgress, nextStep, pieceProgress, recommendedStop, reviewPassed, stepAfterRound, weakestIsland } from "./questLogic.js";
+import { hornProgress, nearestGrade, nextStep, pieceProgress, recommendedStop, reviewPassed, starterDue, stepAfterRound, weakestIsland } from "./questLogic.js";
 import { SEA_GROUPS, SEA_WORLDS, neighbour } from "./seaWorlds.js";
 import { starsForRound } from "./stars.js";
 
@@ -95,6 +95,19 @@ describe("quest rules (095 QUEST-2, QUEST-3)", () => {
     const atlas = atlasOf({ ns: [2, 2, 2, 0], pv: [0], op: [0], fl: [0] });
     expect(stepAfterRound(atlas, nobody, { world: "ns", tier: "G2", key: "ns2" }, false)).toMatchObject({ world: "ns", stop: { key: "ns3" } });
     expect(stepAfterRound(atlas, nobody, { world: "ns", tier: "G2", key: "ns2" }, true)).toMatchObject({ world: "pv" });
+  });
+
+  it("brings the second starter for a first finished grade and the last one for another", () => {
+    const grades = (g1: AtlasCountry["stars"], g2: AtlasCountry["stars"]): Atlas =>
+      ({ worlds: ["ns", "fr"].map((id) => ({ id, continents: [{ tier: "G1", countries: [stop(`${id}1`, g1)] }, { tier: "G2", countries: [stop(`${id}2`, g2)] }] })) }) as unknown as Atlas;
+    expect(starterDue(grades(1, 0), ["plouf"])).toBeUndefined();
+    expect(starterDue(grades(2, 0), ["plouf", "zwip"])).toBe("tizon");
+    expect(starterDue(grades(2, 0), ["plouf", "tizon"])).toBeUndefined();
+    expect(starterDue(grades(2, 3), ["plouf", "tizon"])).toBe("mossu");
+    expect(starterDue(grades(3, 3), ["plouf", "tizon", "mossu"])).toBeUndefined();
+    expect(nearestGrade(grades(2, 0))).toEqual({ done: 0, needed: 2 });
+    expect(nearestGrade(grades(2, 2))).toBeUndefined();
+    expect(starterDue(atlasOf({}), ["plouf"])).toBeUndefined();
   });
 
   it("wins a review with 6 of 8, and names the weakest island otherwise", () => {

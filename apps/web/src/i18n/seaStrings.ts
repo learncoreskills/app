@@ -1,4 +1,5 @@
 /** Words of the Math Sea (spec 095), spread into `strings.ts`. French never needs to know who the child is: no gendered forms. */
+import { MATH_SEA_NAME } from "../domain/sea/seaWorlds.js";
 
 /** Creature names, the same in both languages. */
 export const CREATURE_NAMES = { tizon: "Tizon", plouf: "Plouf", mossu: "Mossu", zwip: "Zwip" } as const;
@@ -30,7 +31,11 @@ export interface SeaParams {
   "sea.review.joined": { name: string };
   "sea.review.lost": { island: string };
   "sea.crew.count": { count: number };
-  "sea.crew.lives": { island: string };
+  "sea.home.mistLabel": { subject: string };
+  "sea.home.mistSays": { subject: string };
+  "sea.collection.friends": { count: number };
+  "sea.collection.howTo": { island: string };
+  "sea.collection.islands": { done: number; needed: number };
   "sea.crew.says": { name: string; what: string };
   "sea.captain.askStarter": { name: string };
   "sea.parent.reviewLine": { grade: string; date: string };
@@ -39,7 +44,7 @@ export interface SeaParams {
 type SeaParamTable = { [K in keyof SeaParams]: (params: SeaParams[K]) => string };
 
 const uiEn = {
-  "sea.map.title": "The Math Sea",
+  "sea.map.title": MATH_SEA_NAME.en,
   "sea.map.short": "Map",
   "sea.map.hint": "Tap an island to sail there",
   "sea.map.go": "Go!",
@@ -86,14 +91,29 @@ const uiEn = {
   "sea.review.won": "Well done!",
   "sea.review.keepHorn": "You keep your shell horn.",
   "sea.review.practise": "Practise",
-  "sea.review.seeCrew": "My crew",
-  "sea.crew.title": "My crew",
-  "sea.crew.open": "Open my crew",
+  "sea.review.seeCrew": "My collection",
+  "sea.home.short": "Home",
+  "sea.home.title": "Where shall we sail?",
+  "sea.home.say": "The Math Sea is waiting for you!",
+  "sea.home.mathNote": "Numbers, shapes, time, money and more",
+  "sea.home.mist": "Seas in the mist, coming later",
+  "sea.collection.title": "My collection",
+  "sea.collection.open": "Open my collection",
+  "sea.collection.hello": "Tap a creature to get to know it.",
+  "sea.collection.unknown": "Who is it?",
+  "sea.collection.first": "First friends",
+  "sea.collection.gift": "Finish a grade",
+  "sea.collection.giftHow": "Win two stars in three games on every island of a grade, and we will meet!",
+  "sea.collection.element": "Element",
+  "sea.collection.met": "We met",
+  "sea.collection.fromStart": "At the start",
+  "sea.collection.now": "Today",
+  "sea.collection.bring": "Come aboard!",
+  "sea.collection.rest": "Have a rest",
+  "sea.collection.sail": "Sail there",
+  "sea.collection.lost": "Nobody here has that name. Let's look at the collection.",
   "sea.crew.onBoard": "On board",
   "sea.crew.resting": "Resting",
-  "sea.crew.otherStarter": "Another starter",
-  "sea.crew.later": "This one sails with other captains for now.",
-  "sea.crew.hello": "Tap a friend to bring them on board, or to let them rest.",
   "sea.crew.full": "The boat is full! Let someone rest first.",
   "sea.crew.lastOne": "Somebody has to stay on board with you!",
   "sea.crew.changeLook": "Change my look",
@@ -157,7 +177,7 @@ const uiEn = {
 export type SeaKey = keyof typeof uiEn;
 
 const uiFr: Record<SeaKey, string> = {
-  "sea.map.title": "La mer des maths",
+  "sea.map.title": MATH_SEA_NAME.fr,
   "sea.map.short": "Carte",
   "sea.map.hint": "Touche une île pour y aller",
   "sea.map.go": "On y va !",
@@ -204,14 +224,29 @@ const uiFr: Record<SeaKey, string> = {
   "sea.review.won": "Bravo !",
   "sea.review.keepHorn": "Tu gardes ton coquillage.",
   "sea.review.practise": "S'entraîner",
-  "sea.review.seeCrew": "Mon équipage",
-  "sea.crew.title": "Mon équipage",
-  "sea.crew.open": "Ouvrir mon équipage",
+  "sea.review.seeCrew": "Ma collection",
+  "sea.home.short": "Accueil",
+  "sea.home.title": "Où allons-nous ?",
+  "sea.home.say": "La mer des maths t'attend !",
+  "sea.home.mathNote": "Nombres, formes, heure, monnaie et plus encore",
+  "sea.home.mist": "Des mers dans la brume, pour plus tard",
+  "sea.collection.title": "Ma collection",
+  "sea.collection.open": "Ouvrir ma collection",
+  "sea.collection.hello": "Touche une créature pour faire sa connaissance.",
+  "sea.collection.unknown": "Qui est-ce ?",
+  "sea.collection.first": "Au tout début",
+  "sea.collection.gift": "Termine un niveau",
+  "sea.collection.giftHow": "Gagne deux étoiles dans trois jeux sur chaque île d'un niveau, et cette créature viendra !",
+  "sea.collection.element": "Élément",
+  "sea.collection.met": "Rencontre",
+  "sea.collection.fromStart": "Au départ",
+  "sea.collection.now": "Aujourd'hui",
+  "sea.collection.bring": "Monte à bord !",
+  "sea.collection.rest": "Repose-toi",
+  "sea.collection.sail": "Y aller",
+  "sea.collection.lost": "Personne ne porte ce nom ici. Regardons la collection.",
   "sea.crew.onBoard": "À bord",
   "sea.crew.resting": "Au repos",
-  "sea.crew.otherStarter": "Autre créature de départ",
-  "sea.crew.later": "Cette créature navigue avec d'autres capitaines pour l'instant.",
-  "sea.crew.hello": "Touche une créature pour l'inviter à bord, ou pour la laisser se reposer.",
   "sea.crew.full": "Le bateau est plein ! Laisse d'abord quelqu'un se reposer.",
   "sea.crew.lastOne": "Quelqu'un doit rester à bord avec toi !",
   "sea.crew.changeLook": "Changer mon style",
@@ -299,7 +334,11 @@ export const seaEn: Record<SeaKey, string> & SeaParamTable = {
   "sea.review.joined": ({ name }) => `${name} joins your crew!`,
   "sea.review.lost": ({ island }) => `So close! Practise on ${island}, then blow the horn again.`,
   "sea.crew.count": ({ count }) => `Your crew: ${count} of 5`,
-  "sea.crew.lives": ({ island }) => `This one lives on ${island}.`,
+  "sea.home.mistLabel": ({ subject }) => `${subject}, coming later`,
+  "sea.home.mistSays": ({ subject }) => `${subject}: this sea is still in the mist. Coming later!`,
+  "sea.collection.friends": ({ count }) => `${count} ${count === 1 ? "friend" : "friends"}`,
+  "sea.collection.islands": ({ done, needed }) => `Islands finished: ${done} of ${needed}`,
+  "sea.collection.howTo": ({ island }) => `This one lives on ${island} and comes out for the shell horn.`,
   "sea.crew.says": ({ name, what }) => `${name} ${what}.`,
   "sea.captain.askStarter": ({ name }) => `Will ${name} sail with you?`,
   "sea.parent.reviewLine": ({ grade, date }) => `${grade}, ${date}`,
@@ -332,7 +371,11 @@ export const seaFr: Record<SeaKey, string> & SeaParamTable = {
   "sea.review.joined": ({ name }) => `${name} rejoint ton équipage !`,
   "sea.review.lost": ({ island }) => `Presque ! Entraîne-toi sur l'île ${island}, puis souffle encore dans le coquillage.`,
   "sea.crew.count": ({ count }) => `Ton équipage : ${count} sur 5`,
-  "sea.crew.lives": ({ island }) => `Cette créature vit sur l'île ${island}.`,
+  "sea.home.mistLabel": ({ subject }) => `${subject}, pour plus tard`,
+  "sea.home.mistSays": ({ subject }) => `${subject} : cette mer est encore dans la brume. Ce sera pour plus tard !`,
+  "sea.collection.friends": ({ count }) => `${count} ${count < 2 ? "créature" : "créatures"}`,
+  "sea.collection.islands": ({ done, needed }) => `Îles terminées : ${done} sur ${needed}`,
+  "sea.collection.howTo": ({ island }) => `Cette créature vit sur l'île ${island} et sort au son du coquillage.`,
   "sea.crew.says": ({ name, what }) => `${name} ${what}.`,
   "sea.captain.askStarter": ({ name }) => `${name} part avec toi ?`,
   "sea.parent.reviewLine": ({ grade, date }) => `${grade}, ${date}`,

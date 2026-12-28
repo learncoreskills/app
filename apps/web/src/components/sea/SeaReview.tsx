@@ -15,7 +15,7 @@ import { Creature } from "./drawings/Creature.js";
 import { Shell } from "./drawings/shapes.js";
 import { Ground } from "./Ground.js";
 import { OwlSays } from "./SeaFrame.js";
-import { CREW_PATH, MAP_PATH, islandPath, useSail } from "./seaNav.js";
+import { COLLECTION_PATH, MAP_PATH, islandPath, useSail } from "./seaNav.js";
 
 export interface SeaReviewProps {
   atlas: Atlas;
@@ -116,7 +116,7 @@ export function SeaReview({ atlas, quest, captain, childId, group, tier }: SeaRe
         {passed ? (
           <OwlSays
             say={end.isNew ? t("sea.crew.says", { name, what: t("sea.power.boost") }) : t("sea.review.won")}
-            action={{ label: t("sea.review.seeCrew"), onClick: () => sail.deeper(CREW_PATH, `island:${group.keyWorld}`) }}
+            action={{ label: t("sea.review.seeCrew"), onClick: () => sail.deeper(COLLECTION_PATH, `island:${group.keyWorld}`) }}
           />
         ) : (
           <OwlSays

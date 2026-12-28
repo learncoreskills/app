@@ -236,7 +236,13 @@ async function tour(lang, width, height) {
   await newChild.until('document.querySelectorAll(".sea-pick").length === 3', "starters");
   await check(newChild, at("starter"));
   await newChild.run(click(".sea-go"));
-  await newChild.until(MAP_READY, "map after the captain");
+  await newChild.until('document.querySelector(".sea-door")', "main page after the captain");
+  await check(newChild, at("seas"));
+  await newChild.run('document.querySelector(".sea-mists").scrollIntoView({ block: "center" })');
+  await newChild.run(click(".sea-mist"));
+  await check(newChild, at("seas-mist"));
+  await newChild.run(click(".sea-door[data-sea=mathematics]"));
+  await newChild.until(MAP_READY, "map from the main page");
   report(at("captain"), newChild.errors);
   await newChild.close();
 
@@ -264,8 +270,14 @@ async function tour(lang, width, height) {
   await w.until('document.querySelector(".sea-creature-stop")', "key island");
   await check(w, at("zoomia"));
   await w.go(`/${lang}/mathematics/crew`);
-  await w.until('document.querySelector(".sea-crew-boat")', "crew");
-  await check(w, at("crew"));
+  await w.until('location.pathname.endsWith("/collection") && document.querySelector(".sea-crew-boat")', "collection from the old crew address");
+  await check(w, at("collection"));
+  await w.run(click("[data-creature=tizon]"));
+  await w.until(`document.querySelector(".sea-facts") && ${STILL}`, "a friend's page");
+  await check(w, at("friend"));
+  await w.go(`/${lang}/collection/zwip`);
+  await w.until('document.querySelector(".sea-portrait")', "a creature still to meet");
+  await check(w, at("unknown"));
   await w.go(`/${lang}/parent`);
   await w.until('document.querySelector("#sea-settings-heading")', "parent area");
   await check(w, at("parent"), { childScreen: false });

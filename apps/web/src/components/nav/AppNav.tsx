@@ -4,7 +4,7 @@ import type { JSX } from "react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
-import { isSeaSegment } from "../../domain/sea/seaRoutes.js";
+import { isChildScreen } from "../../domain/sea/seaRoutes.js";
 
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { allCompetencies } from "../../domain/curriculum/curriculum.js";
@@ -251,11 +251,11 @@ export function AppNav() {
   const { children, activeChildId } = useProfiles();
   const { lang, t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
-  // The home page needs no breadcrumb, and the Math Sea (095) has its own frame.
+  // The home page needs no breadcrumb, and the child's game (095, 096) has its own frame.
   const { pathname } = useLocation();
   const segments = pathWithoutLangPrefix(pathname).split("/").filter((p) => p !== "");
   const hasOwnNavigation =
-    segments.length === 0 || (segments[0] === "mathematics" && isSeaSegment(segments[1]));
+    segments.length === 0 || isChildScreen(segments[0], segments[1]);
 
   const activeChild = children.find((c) => c.id === activeChildId) ?? null;
   const selectedFlag = FLAGS[lang];

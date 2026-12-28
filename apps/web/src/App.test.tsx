@@ -76,11 +76,15 @@ describe("App", () => {
     expect(follows(marketing, build)).toBe(true);
   });
 
-  it("opens the game on the map once a child is added, without the site's articles, footer or subject list (095)", async () => {
+  it("opens the main page of the game once a child is added, without the site's articles, and the map from there (095, 096)", async () => {
     const user = userEvent.setup();
     render(<App />);
     await addAlex(user);
     await makeCaptain(user);
+    expect(await screen.findByRole("heading", { level: 1, name: "Where shall we sail?" })).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/en/");
+    expect(document.querySelector(".list-intro")).toBeNull();
+    await user.click(screen.getByRole("link", { name: /The Math Sea/ }));
     expect(await screen.findByRole("heading", { level: 1, name: "The Math Sea" }, { timeout: 20000 })).toBeInTheDocument();
     expect(window.location.pathname).toBe("/en/mathematics");
     expect(document.body).toHaveClass("sea-open");
@@ -89,10 +93,12 @@ describe("App", () => {
     expect(screen.queryByText("Free practice for every core skill before middle school")).toBeNull();
   });
 
-  it("sends a returning child from the home page to the map, and still shows the players on request (095)", async () => {
-    createChildProfile(window.localStorage, "Alex");
+  it("keeps a returning child on the main page, and still shows the players on request (096)", async () => {
+    const { id } = createChildProfile(window.localStorage, "Alex");
+    updateQuest(id, (q) => ({ ...q, captain: DEFAULT_CAPTAIN, friends: ["tizon"], crew: ["tizon"] }));
     const { unmount } = render(<App />);
-    await waitFor(() => expect(window.location.pathname).toBe("/en/mathematics"));
+    expect(await screen.findByRole("heading", { level: 1, name: "Where shall we sail?" }, { timeout: 10000 })).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/en/");
     unmount();
     window.history.pushState({}, "", "/en/#switch-kid");
     render(<App />);
@@ -108,7 +114,8 @@ describe("App", () => {
     window.history.pushState({}, "", "/en/#switch-kid");
     render(<App />);
     await user.click(await screen.findByRole("button", { name: "Switch to Sam" }));
-    await waitFor(() => expect(window.location.pathname).toBe("/en/mathematics"));
+    await screen.findByRole("heading", { level: 1, name: "Who is the captain?" }, { timeout: 10000 });
+    expect(window.location.pathname + window.location.hash).toBe("/en/");
     expect(getQuest(sam.id).stars).toEqual({});
     expect(getQuest(alex.id).stars).toEqual({ "K/some-game": 3 });
   });

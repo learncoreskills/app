@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { GameItem } from "../src/game.js";
-import { GAME_CSP, itemToMasterySignal, parseGameMessage, withGameCsp } from "../src/game.js";
+import { GAME_CSP, parseGameMessage, withGameCsp } from "../src/game.js";
 
 const item = {
   v: 1, type: "item", competencyId: "math.time.five-minutes-quarter-hour", correct: true, attempts: 1,
@@ -29,21 +28,6 @@ describe("parseGameMessage", () => {
   it("truncates an oversized error message", () => {
     const m = parseGameMessage({ v: 1, type: "error", message: "x".repeat(900) });
     expect(m && m.type === "error" && m.message.length).toBe(500);
-  });
-});
-
-describe("itemToMasterySignal", () => {
-  const base = item as unknown as GameItem;
-  const ctx = { gameId: "chronia-station-clock-g2", grade: 3, now: 1000 };
-  it("counts a first-try, hint-free correct as correct", () => {
-    expect(itemToMasterySignal(base, ctx)).toMatchObject({ correct: true, endReason: "correct", activityKey: ctx.gameId, grade: 3 });
-  });
-  it("does not count a retry or a hint as a clean correct", () => {
-    expect(itemToMasterySignal({ ...base, attempts: 2 }, ctx).correct).toBe(false);
-    expect(itemToMasterySignal({ ...base, hintsUsed: 1 }, ctx).correct).toBe(false);
-  });
-  it("does not count a wrong item as correct", () => {
-    expect(itemToMasterySignal({ ...base, correct: false }, ctx).endReason).toBe("wrong-answer");
   });
 });
 

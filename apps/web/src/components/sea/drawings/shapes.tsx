@@ -73,6 +73,14 @@ export const Owl = ({ className }: { className?: string }) => (
   </Drawing>
 );
 
+export const HomePicture = () => (
+  <Drawing box="0 0 30 30">
+    <rect x="6" y="13" width="18" height="14" rx="3" fill="#ffefc9" stroke={INK} strokeWidth={1.5} />
+    <path d="M2 15L15 3 28 15Z" fill="#e0503f" stroke={INK} strokeWidth={1.5} strokeLinejoin="round" />
+    <rect x="12" y="18" width="6" height="9" rx="2" fill="#1187a0" />
+  </Drawing>
+);
+
 export const MapPicture = () => (
   <Drawing box="0 0 30 30">
     <rect x="1" y="3" width="28" height="24" rx="7" fill="#1187a0" />
