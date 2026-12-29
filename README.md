@@ -68,3 +68,13 @@ The sibling `specs` repo is still checked out in this repo's CI (see the `qualit
 own inline comments) — but only for `loadSpecs.ts`'s spec-status feature tracker (`specs/specs/{domain,feature}/*/
 spec.md`, `tasks.md`), a separate, still-build-time-inlined pipeline out of this feature's scope.
 Product/architecture docs (`specs/docs/**`) are on the same runtime-fetch path as blog/subjects.
+
+## License
+
+- **Software** (source code and scripts): [GNU AGPL-3.0](LICENSE).
+- **Educational content and documentation** (lessons, activities, texts, articles, specs):
+  [CC BY-SA 4.0](LICENSE-CONTENT).
+- **Artwork and branding** (characters, illustrations, images, icons, the LearnCoreSkills name and logo):
+  all rights reserved. Not covered by the licenses above.
+
+Contact: mail@learncoreskills.com
