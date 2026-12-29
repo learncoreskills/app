@@ -135,6 +135,8 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: app
+          # the action's default is an old 3.x, which does not read wrangler.jsonc
+          wranglerVersion: "4"
           command: deploy
 
       # SITE_URL (repository variable) points the check at the workers.dev address until the domain is moved.
