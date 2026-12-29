@@ -7,26 +7,17 @@
 import type { SeaIsland, SubjectSea } from "@learncoreskills/subject-contract";
 import { useSyncExternalStore } from "react";
 
-import { CREATURE_NAMES, ISLANDER_NAMES } from "../../i18n/seaNames.js";
+import { CREATURE_NAMES } from "../../i18n/seaNames.js";
 import { ownId } from "../session/adoptSubject.js";
 import { knownSubjects, subscribeToSubjects } from "../session/subjectDirectory.js";
+import { MATHS_FRIENDS } from "./friends.js";
 
 export type CreatureId = keyof typeof CREATURE_NAMES;
-export type IslanderId = keyof typeof ISLANDER_NAMES;
 export type PowerId = "burn" | "rinse" | "sprout" | "boost";
 
 export interface SeaWorld extends SeaIsland {
   /** The topic's id inside its own subject; `id` is unique on the site. The same for mathematics. */
   topic: string;
-}
-
-/** Three islands with someone to help, then the key island where a shy creature lives. */
-export interface SeaGroup {
-  id: string;
-  /** Islands that each give one piece of the shell horn, in the suggested order. */
-  helpers: readonly { world: string; islander: IslanderId }[];
-  keyWorld: string;
-  creature: CreatureId;
 }
 
 /** A creature as its sea declares it. */
@@ -46,32 +37,26 @@ export interface OpenSea {
   name: SubjectSea["name"];
   /** In the suggested order. */
   worlds: readonly SeaWorld[];
-  /** Islands without a group can be sailed to and played; their stories come later. */
-  groups: readonly SeaGroup[];
   creatures: readonly NativeCreature[];
 }
 
 const POWERS: ReadonlySet<string> = new Set<PowerId>(["burn", "rinse", "sprout", "boost"]);
 
-/** A creature or a story this version cannot draw or tell yet is left out; its islands stay open. */
-function chartSea(subjectId: string, folder: string, { name, islands, creatures, groups }: SubjectSea): OpenSea {
+/** A creature this version cannot draw yet is left out; its island stays open. */
+function chartSea(subjectId: string, folder: string, { name, islands, creatures }: SubjectSea): OpenSea {
   const own = (id: string) => ownId(subjectId, id);
   const worlds = islands.map((island): SeaWorld => ({ ...island, id: own(island.id), topic: island.id }));
   const here = new Set(worlds.map((w) => w.id));
-  const drawn = creatures
+  const declared = creatures
     .filter((c) => Object.hasOwn(CREATURE_NAMES, c.id) && POWERS.has(c.power) && here.has(own(c.home)))
     .map((c) => ({ id: c.id, power: c.power, home: own(c.home) }) as NativeCreature);
-  return {
-    id: folder,
-    subjectId,
-    path: `/${folder}`,
-    name,
-    worlds,
-    creatures: drawn,
-    groups: groups
-      .map((g) => ({ ...g, id: own(g.id), keyWorld: own(g.keyWorld), helpers: g.helpers.map((h) => ({ ...h, world: own(h.world) })) }))
-      .filter((g) => here.has(g.keyWorld) && drawn.some((c) => c.id === g.creature) && g.helpers.every((h) => here.has(h.world) && Object.hasOwn(ISLANDER_NAMES, h.islander))) as SeaGroup[],
-  };
+  // Mathematics islands the sea gives no friend yet (097).
+  const missing = (subjectId === "math" ? MATHS_FRIENDS : []).filter(
+    (f) => here.has(f.home) && !declared.some((c) => c.home === f.home || c.id === f.id),
+  );
+  const all = [...declared, ...missing];
+  const order = (c: NativeCreature) => worlds.findIndex((w) => w.id === c.home);
+  return { id: folder, subjectId, path: `/${folder}`, name, worlds, creatures: all.sort((a, b) => order(a) - order(b)) };
 }
 
 const readSeas = (): readonly OpenSea[] => knownSubjects().flatMap(({ subjectId, folder, sea }) => (sea === undefined ? [] : [chartSea(subjectId, folder, sea)]));
@@ -100,18 +85,6 @@ export function seaWorld(id: string): SeaWorld | undefined {
 /** An island from its part of the address; the old topic-id addresses (`/mathematics/fr`) resolve too. */
 export function worldBySlug(sea: OpenSea, segment: string | undefined): SeaWorld | undefined {
   return segment === undefined ? undefined : (sea.worlds.find((w) => w.slug === segment) ?? sea.worlds.find((w) => w.topic === segment));
-}
-
-export function groupOfHelper(worldId: string): SeaGroup | undefined {
-  return seas.flatMap((sea) => sea.groups).find((g) => g.helpers.some((h) => h.world === worldId));
-}
-
-export function groupOfKey(worldId: string): SeaGroup | undefined {
-  return seas.flatMap((sea) => sea.groups).find((g) => g.keyWorld === worldId);
-}
-
-export function islanderOf(worldId: string): IslanderId | undefined {
-  return groupOfHelper(worldId)?.helpers.find((h) => h.world === worldId)?.islander;
 }
 
 /** The island `step` places further in the suggested order (it wraps around, so there is always a neighbour). */

@@ -3,16 +3,16 @@ import { Link } from "react-router-dom";
 
 import type { SkillsFrameworkTier } from "../../domain/curriculum/skillsFrameworkSkills.js";
 import type { Captain } from "../../domain/sea/captain.js";
-import { hornProgress, nextStep, pieceProgress } from "../../domain/sea/questLogic.js";
-import { groupOfHelper, groupOfKey, islanderOf, seaWorld } from "../../domain/sea/seaWorlds.js";
+import { friendOfWorld, lookOf } from "../../domain/sea/creatures.js";
+import { nextStep, stopsAt } from "../../domain/sea/questLogic.js";
+import { seaWorld } from "../../domain/sea/seaWorlds.js";
 import type { Quest } from "../../hooks/useQuest.js";
-import { ISLANDER_NAMES } from "../../i18n/seaStrings.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import type { Atlas } from "../../report/atlasModel.js";
 import { BoatShape } from "./drawings/Captain.js";
 import { CreatureShape } from "./drawings/Creature.js";
 import { LandmarkShape } from "./drawings/Landmark.js";
-import { INK, PAPER, STAR_PATH, ShellPieces } from "./drawings/shapes.js";
+import { INK, PAPER, STAR_PATH } from "./drawings/shapes.js";
 import { OwlSays } from "./SeaFrame.js";
 import { islandPath, mapPlace, useSail, worldVars } from "./seaNav.js";
 
@@ -103,19 +103,15 @@ export function SeaMap({ atlas, quest, captain, tier }: SeaMapProps) {
 
   const name = (world: string) => seaWorld(world)!.name[lang];
   const note = (world: string): string => {
-    const key = groupOfKey(world);
-    if (key !== undefined) return t(quest.friends.includes(key.creature) ? "sea.map.creatureFriend" : "sea.map.creatureHides");
-    return groupOfHelper(world) !== undefined && pieceProgress(atlas, world, tier).won ? t("sea.map.pieceGiven") : "";
+    const friend = friendOfWorld(world);
+    if (friend === undefined) return "";
+    return t(quest.friends.includes(friend.id) ? "sea.map.creatureFriend" : "sea.map.creatureHides");
   };
 
   let say = t("sea.map.allDone");
-  if (next?.kind === "review") say = t("sea.map.horn", { island: name(next.group.keyWorld) });
-  else if (next !== null) {
-    const islander = islanderOf(next.world);
-    say =
-      islander !== undefined && !pieceProgress(atlas, next.world, tier).won
-        ? t("sea.map.quest", { name: ISLANDER_NAMES[islander], island: name(next.world) })
-        : t("sea.map.next", { game: next.stop.activityLabel, island: name(next.world) });
+  if (next !== null) {
+    const hunting = stopsAt(atlas, next.world, tier).every((s) => s.stars > 0);
+    say = hunting ? t("sea.map.hunt", { island: name(next.world) }) : t("sea.map.next", { game: next.stop.activityLabel, island: name(next.world) });
   }
 
   return (
@@ -134,14 +130,13 @@ export function SeaMap({ atlas, quest, captain, tier }: SeaMapProps) {
           const [x, y] = map.at(i);
           const progress = atlas.worlds.find((p) => p.id === w.id);
           const stars = progress?.stars ?? 0;
-          const key = groupOfKey(w.id);
-          const horn = key === undefined ? undefined : hornProgress(atlas, key, tier);
+          const friend = friendOfWorld(w.id);
           return (
             <Link
               key={w.id}
               to={sail.to(islandPath(w.id))}
               state={sail.from(here)}
-              className={`sea-isle sea-w${horn?.ready === true && !quest.friends.includes(key!.creature) ? " sea-isle--calling" : ""}`}
+              className="sea-isle sea-w"
               style={worldVars(w.id)}
               data-isle={w.id}
               aria-label={t("sea.map.isleLabel", { island: name(w.id), topic: progress?.topicLabel ?? "", stars, note: note(w.id) })}
@@ -163,17 +158,9 @@ export function SeaMap({ atlas, quest, captain, tier }: SeaMapProps) {
                     {stars}
                   </text>
                 </g>
-                {key !== undefined && (
+                {friend !== undefined && (
                   <g transform="translate(46 -4)">
-                    <CreatureShape id={key.creature} look={quest.look} shadow={!quest.friends.includes(key.creature)} />
-                  </g>
-                )}
-                {groupOfHelper(w.id) !== undefined && pieceProgress(atlas, w.id, tier).won && (
-                  <g transform="translate(56 -32)">
-                    <circle r={19} fill={PAPER} />
-                    <g transform="scale(.7) translate(0 2)">
-                      <ShellPieces won={3} />
-                    </g>
+                    <CreatureShape id={friend.id} look={lookOf(quest, friend.id)} shadow={!quest.friends.includes(friend.id)} />
                   </g>
                 )}
               </g>

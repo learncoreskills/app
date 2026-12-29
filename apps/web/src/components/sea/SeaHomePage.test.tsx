@@ -1,5 +1,5 @@
 import { createChildProfile } from "@learncoreskills/profiles";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -7,6 +7,8 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { DEFAULT_CAPTAIN } from "../../domain/sea/captain.js";
 import { firstSea } from "../../domain/sea/seaWorlds.js";
 import { creatures } from "../../domain/sea/creatures.js";
+import { allCompetencies } from "../../domain/curriculum/curriculum.js";
+import { deriveAtlas } from "../../report/atlasModel.js";
 import { skillsFrameworkDomains } from "../../domain/curriculum/skillsFramework.js";
 import { ProfilesProvider } from "../../hooks/useProfiles.js";
 import { getQuest, updateQuest, type Quest } from "../../storage/quest.js";
@@ -90,10 +92,9 @@ describe("the main page (096)", () => {
   it("starts with the captain for a child who has none, then shows the seas", async () => {
     const user = userEvent.setup();
     open("/en/", null);
-    await user.click(screen.getByRole("button", { name: "Next" }));
-    await user.click(screen.getByRole("button", { name: "Yes!" }));
+    await user.click(screen.getByRole("button", { name: "Done" }));
     expect(screen.getByRole("heading", { level: 1, name: "Where shall we sail?" })).toBeInTheDocument();
-    expect(getQuest(child).crew).toHaveLength(1);
+    expect(getQuest(child).captain).not.toBeNull();
   });
 });
 
@@ -106,36 +107,42 @@ describe("the collection (096)", () => {
     expect(document.querySelectorAll("[data-creature]")).toHaveLength(creatures().length);
     expect(screen.getByRole("link", { name: /Tizon.*On board/ })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Zwip.*Resting/ })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "First friends" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "The Math Sea" })).toBeInTheDocument();
-    expect(document.querySelectorAll("[data-creature] .sea-shadow")).toHaveLength(2);
+    expect(document.querySelectorAll('[data-state="empty"]')).toHaveLength(creatures().length - 2);
     expect(screen.queryByText("Plouf")).toBeNull();
   });
 
-  it("shows the six looks of a friend, the one it has now, and how to get the others", async () => {
+  it("shows the steps of a friend by grade, the one it has now, and how to get the others", async () => {
     const user = userEvent.setup();
-    open("/en/collection/tizon", { look: 3 });
-    const looks = within(screen.getByRole("heading", { name: "How Tizon grows" }).parentElement!).getAllByRole("button");
-    expect(looks.map((b) => b.getAttribute("aria-label"))).toEqual([
-      "Look 1 of 6, already seen",
-      "Look 2 of 6, already seen",
-      "Look 3 of 6, now",
-      "Look 4 of 6, after 3 finished grades",
-      "Look 5 of 6, after 4 finished grades",
-      "Look 6 of 6, after 5 finished grades",
-    ]);
+    open("/en/collection/tizon", { friendLooks: { tizon: 3 } });
+    const looks = within((await screen.findByRole("heading", { name: "How Tizon grows" })).parentElement!).getAllByRole("button");
+    expect(looks).toHaveLength(7);
     expect(looks[2]).toHaveAttribute("aria-current", "step");
-    expect(looks[2]).toHaveAttribute("aria-pressed", "true");
+    expect(looks[6]!.getAttribute("aria-label")).toMatch(/still to come/);
     const portrait = () => document.querySelector(".sea-portrait")!.innerHTML;
     const now = portrait();
-    await user.click(looks[5]!);
-    expect(owl()).toHaveTextContent("Finish 5 grades in all, and Tizon will look like this!");
+    await user.click(looks[6]!);
+    expect(owl()).toHaveTextContent("Win every star of that grade, and Tizon will look like this!");
     expect(portrait()).not.toBe(now);
     await user.click(looks[0]!);
     expect(owl()).toHaveTextContent("Tizon looked like this before.");
     await user.click(looks[2]!);
     expect(owl()).toHaveTextContent("Tizon takes away one wrong answer.");
     expect(portrait()).toBe(now);
+  });
+
+  it.each([
+    [1, "seen"],
+    [2, "close"],
+  ] as const)("shows a friend not yet won with %i star everywhere as %s, and does not open it", async (stars, state) => {
+    const games = deriveAtlas([], allCompetencies, "en").worlds.find((w) => w.id === "ns")!.continents.find((c) => c.tier === "G2")!.countries;
+    open("/en/collection", { stars: Object.fromEntries(games.map((g) => [`G2/${g.key}`, stars])) });
+    await waitFor(() => expect(document.querySelector('[data-creature="tizon"]')).toHaveAttribute("data-state", "full"));
+    open("/en/collection", { friends: [], crew: [], stars: Object.fromEntries(games.map((g) => [`G2/${g.key}`, stars])) });
+    const card = document.querySelectorAll('[data-creature="tizon"]')[1]!;
+    await waitFor(() => expect(card).toHaveAttribute("data-state", state));
+    expect(card.tagName).toBe("DIV");
+    expect(card).toHaveTextContent(`${games.length * (3 - stars)} stars to go`);
   });
 
   it("opens a friend's page, where it comes aboard or rests", async () => {
@@ -166,18 +173,9 @@ describe("the collection (096)", () => {
     open("/en/collection/zwip");
     expect(screen.getByRole("heading", { level: 1, name: "Who is it?" })).toBeInTheDocument();
     expect(screen.queryByText("Zwip")).toBeNull();
-    expect(owl()).toHaveTextContent("This one lives on Zoomia and comes out for the shell horn.");
+    expect(owl()).toHaveTextContent("This one lives on Zoomia. Win every star there to meet!");
     await user.click(screen.getByRole("button", { name: "Sail there" }));
     expect(path()).toBe("/en/mathematics/mental-fluency");
-  });
-
-  it("says how the other starters join, and leads to the map", async () => {
-    const user = userEvent.setup();
-    open("/en/collection/plouf");
-    expect(owl()).toHaveTextContent("Win two stars in three games on every island of a grade");
-    expect(await screen.findByText(/Islands finished: 0 of \d+/)).toBeInTheDocument();
-    await user.click(main());
-    expect(path()).toBe("/en/mathematics");
   });
 
   it("changes the captain's look and comes back", async () => {

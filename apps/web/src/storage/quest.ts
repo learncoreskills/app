@@ -36,8 +36,12 @@ export interface Quest {
   crew: CreatureId[];
   /** Friends this version of the site does not know (a newer site): kept, so they come back. */
   away: string[];
-  /** How far the creatures have grown, 1 to 6; never goes down. */
+  /** The one look every creature shared before 097: a creature won then never shows less. */
   look: Look;
+  /** Each friend's own step (097); never goes down. */
+  friendLooks: Partial<Record<CreatureId, Look>>;
+  /** Rounds in a row without a new star, per stop. */
+  tries: Record<string, number>;
   /** Newest first. */
   reviews: ReviewRecord[];
   /** Topic id of the island where the boat is. */
@@ -51,7 +55,7 @@ export function questKey(childId: string): string {
 }
 
 export function emptyQuest(): Quest {
-  return { version: QUEST_VERSION, captain: null, stars: {}, backfilled: false, friends: [], crew: [], away: [], look: 1, reviews: [], boat: null, timer: false };
+  return { version: QUEST_VERSION, captain: null, stars: {}, backfilled: false, friends: [], crew: [], away: [], look: 1, friendLooks: {}, tries: {}, reviews: [], boat: null, timer: false };
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -79,9 +83,19 @@ export function sanitizeQuest(raw: unknown): Quest {
   }
   const everyone = [...new Set([...creatureIds(raw.friends), ...creatureIds(raw.away)])];
   const friends = everyone.filter(isCreatureId);
+  const friendLooks: Quest["friendLooks"] = {};
+  if (isRecord(raw.friendLooks)) {
+    for (const [id, look] of Object.entries(raw.friendLooks)) if (isCreatureId(id) && isLook(look)) friendLooks[id] = look;
+  }
+  const tries: Quest["tries"] = {};
+  if (isRecord(raw.tries)) {
+    for (const [key, n] of Object.entries(raw.tries)) if (count(n) && n > 0) tries[key] = n;
+  }
   return {
     version: QUEST_VERSION,
     captain: sanitizeCaptain(raw.captain),
+    friendLooks,
+    tries,
     stars,
     backfilled: raw.backfilled === true,
     friends,
@@ -178,18 +192,25 @@ export function recordRound(
   round: { correct: number; total: number; helped?: boolean },
 ): 1 | 2 | 3 {
   const earned = starsForRound(round.correct, round.total, round.helped);
-  updateQuest(childId, (q) => ({ ...q, stars: mergeStars(q.stars, { [stopKey(tier, activityKey)]: earned }) }));
+  const key = stopKey(tier, activityKey);
+  updateQuest(childId, (q) => {
+    const best = q.stars[key] ?? 0;
+    const { [key]: before = 0, ...tries } = q.tries;
+    return { ...q, stars: mergeStars(q.stars, { [key]: earned }), tries: earned <= best && best < 3 ? { ...tries, [key]: before + 1 } : tries };
+  });
   return earned;
 }
 
-/** A new friend, on board when there is a free seat. */
-export function befriend(quest: Quest, creature: CreatureId): Quest {
-  if (quest.friends.includes(creature)) return quest;
-  return { ...quest, friends: [...quest.friends, creature], crew: quest.crew.length < MAX_CREW ? [...quest.crew, creature] : quest.crew };
-}
-
-export function recordReview(childId: string, review: ReviewRecord, creature: CreatureId): void {
-  updateQuest(childId, (q) => ({ ...(review.passed ? befriend(q, creature) : q), reviews: [review, ...q.reviews].slice(0, MAX_REVIEWS) }));
+/** A new friend, on board when there is a free seat; or a friend that grew. */
+export function befriend(quest: Quest, creature: CreatureId, look: Look = 1): Quest {
+  const known = quest.friends.includes(creature);
+  const grown = (quest.friendLooks[creature] ?? 1) < look;
+  if (known && !grown) return quest;
+  return {
+    ...quest,
+    ...(known ? {} : { friends: [...quest.friends, creature], crew: quest.crew.length < MAX_CREW ? [...quest.crew, creature] : quest.crew }),
+    ...(grown ? { friendLooks: { ...quest.friendLooks, [creature]: look } } : {}),
+  };
 }
 
 /** The quest as plain data for an export or a backup, or null when the child never started one. */
@@ -210,5 +231,9 @@ export function restoreQuest(childId: string, raw: unknown): void {
     crew: incoming.crew.length > 0 ? incoming.crew : q.crew,
     away: [...new Set([...incoming.away, ...q.away])],
     look: incoming.look > q.look ? incoming.look : q.look,
+    friendLooks: Object.fromEntries(
+      [...Object.entries(q.friendLooks), ...Object.entries(incoming.friendLooks)]
+        .sort(([, a], [, b]) => a - b),
+    ),
   }));
 }

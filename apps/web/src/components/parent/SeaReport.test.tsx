@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { deriveAtlas } from "../../report/atlasModel.js";
 import { allCompetencies } from "../../domain/curriculum/curriculum.js";
-import { getQuest, recordReview, recordRound } from "../../storage/quest.js";
+import { getQuest, recordRound } from "../../storage/quest.js";
 import { SeaReport } from "./SeaReport.js";
 
 let child = "";
@@ -31,13 +31,6 @@ describe("SeaReport (095: the Parent Area agrees with the map)", () => {
     show();
     expect(screen.getAllByText("★ 1").length).toBeGreaterThan(0);
     expect(screen.getByText(new RegExp(`${stop.activityLabel.replace(/[()?+.*]/g, "\\$&")}.*★`))).toBeInTheDocument();
-  });
-
-  it("lists review results by topic", () => {
-    recordReview(child, { group: "math-1", tier: "G2", at: 1_800_000_000_000, passed: true, byWorld: { ns: { correct: 2, total: 2 }, op: { correct: 1, total: 2 } } }, "zwip");
-    show();
-    expect(screen.getByRole("heading", { name: /Grade 2.*passed/ })).toBeInTheDocument();
-    expect(screen.getByText(/: 1\/2$/)).toBeInTheDocument();
   });
 
   it("lets a parent turn the timer on", async () => {

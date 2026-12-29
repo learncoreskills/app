@@ -1,12 +1,9 @@
 import { useState, type ReactNode } from "react";
 
 import { CAPTAIN_LAYERS, CLOTHES, DEFAULT_CAPTAIN, HAIR_COLOURS, SKINS, type Captain } from "../../domain/sea/captain.js";
-import { STARTERS, creature, type CreatureId } from "../../domain/sea/creatures.js";
-import { CREATURE_NAMES } from "../../i18n/seaStrings.js";
 import type { PlainStringKey } from "../../i18n/strings.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import { CaptainPicture } from "./drawings/Captain.js";
-import { Creature } from "./drawings/Creature.js";
 import { OwlSays } from "./SeaFrame.js";
 
 const LAYER_LABEL: Record<keyof Captain, PlainStringKey> = {
@@ -21,38 +18,13 @@ const SWATCHES: Partial<Record<keyof Captain, readonly string[]>> = { skin: SKIN
 
 export interface CaptainMakerProps {
   look: Captain | null;
-  /** Also choose a first friend: a child has a crew before the first game. */
-  needsStarter: boolean;
-  onDone: (look: Captain, starter: CreatureId | null) => void;
+  onDone: (look: Captain) => void;
 }
 
 /** Make a captain with pictures only: every choice shows the captain wearing it, or the colour itself. */
-export function CaptainMaker({ look: saved, needsStarter, onDone }: CaptainMakerProps) {
+export function CaptainMaker({ look: saved, onDone }: CaptainMakerProps) {
   const { t } = useTranslation();
   const [look, setLook] = useState<Captain>(saved ?? DEFAULT_CAPTAIN);
-  const [step, setStep] = useState<"look" | "starter">("look");
-  const [starter, setStarter] = useState<CreatureId>(STARTERS[0]!);
-
-  if (step === "starter") {
-    return (
-      <div className="sea-sheet">
-        <h1>{t("sea.captain.starterTitle")}</h1>
-        <div className="sea-cards">
-          {STARTERS.map((id) => (
-            <button key={id} type="button" className="sea-pick" aria-pressed={starter === id} onClick={() => setStarter(id)}>
-              <Creature id={id} look={1} />
-              <strong>{CREATURE_NAMES[id]}</strong>
-              <small>{t(`sea.element.${id}`)}</small>
-            </button>
-          ))}
-        </div>
-        <Creature id={starter} look={1} className="sea-big-creature sea-big-creature--here" />
-        <p className="sea-sheet-note">{t("sea.crew.says", { name: CREATURE_NAMES[starter], what: t(`sea.power.${creature(starter).power}`) })}</p>
-        <OwlSays say={t("sea.captain.askStarter", { name: CREATURE_NAMES[starter] })} action={{ label: t("sea.captain.yes"), onClick: () => onDone(look, starter) }} />
-      </div>
-    );
-  }
-
   return (
     <div className="sea-sheet">
       <h1>{t("sea.captain.title")}</h1>
@@ -83,7 +55,7 @@ export function CaptainMaker({ look: saved, needsStarter, onDone }: CaptainMaker
       </div>
       <OwlSays
         say={t("sea.captain.say")}
-        action={{ label: t(needsStarter ? "sea.captain.next" : "sea.captain.done"), onClick: () => (needsStarter ? setStep("starter") : onDone(look, null)) }}
+        action={{ label: t("sea.captain.done"), onClick: () => onDone(look) }}
       />
     </div>
   );

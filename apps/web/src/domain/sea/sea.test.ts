@@ -4,8 +4,9 @@ import { LANDMARK_IDS } from "../../components/sea/drawings/Landmark.js";
 import { seaEn, seaFr } from "../../i18n/seaStrings.js";
 import { deriveAtlas, type Atlas, type AtlasCountry } from "../../report/atlasModel.js";
 import { allCompetencies } from "../curriculum/curriculum.js";
-import { LOOKS, isNewShape } from "./growth.js";
-import { hornProgress, lookEarned, nearestGrade, nextStep, pieceProgress, recommendedStop, reviewPassed, starterDue, stepAfterRound, weakestIsland } from "./questLogic.js";
+import { friendCard, friendLook, huntStop, keepsakes, stepsOf } from "./friendQuest.js";
+import { DRAWN, LOOKS, lookAt } from "./growth.js";
+import { nextStep, recommendedStop, stepAfterRound, stopsAt } from "./questLogic.js";
 import { firstSea, neighbour } from "./seaWorlds.js";
 import { starsForRound } from "./stars.js";
 
@@ -58,30 +59,61 @@ describe("the sixteen worlds as data", () => {
   });
 });
 
-describe("quest rules (095 QUEST-2, QUEST-3)", () => {
-  const stop = (key: string, stars: AtlasCountry["stars"] = 0): AtlasCountry => ({ key, activityLabel: key, icon: "x", skillTitle: "s", percentage: null, stars, path: `/${key}` });
+describe("the friend of an island (097)", () => {
+  const stop = (key: string, stars: AtlasCountry["stars"] = 0, skillTitle = "s"): AtlasCountry => ({ key, activityLabel: key, icon: "x", skillTitle, percentage: null, stars, path: `/${key}` });
   const atlasOf = (islands: Record<string, AtlasCountry["stars"][]>): Atlas =>
     ({ worlds: Object.entries(islands).map(([id, stars]) => ({ id, continents: [{ tier: "G2", countries: stars.map((n, i) => stop(`${id}${i}`, n)) }] })) }) as unknown as Atlas;
-  const group = firstSea().groups[0]!;
-  const nobody = { friends: [] };
+  const graded = (grades: Record<string, AtlasCountry["stars"]>): Atlas =>
+    ({ worlds: [{ id: "ns", continents: Object.entries(grades).map(([tier, n]) => ({ tier, countries: [stop(tier, n)] })) }] }) as unknown as Atlas;
+  const nobody = { boat: null, tries: {} };
 
-  it("gives a piece for two stars on three stops, or on all of them when there are fewer", () => {
-    expect(pieceProgress(atlasOf({ ns: [2, 3, 1, 0] }), "ns", "G2")).toEqual({ done: 2, needed: 3, won: false });
-    expect(pieceProgress(atlasOf({ ns: [2, 3, 1, 2] }), "ns", "G2").won).toBe(true);
-    expect(pieceProgress(atlasOf({ ns: [2, 2] }), "ns", "G2")).toEqual({ done: 2, needed: 2, won: true });
+  it("takes the step of the highest finished grade, lower grades counting as done", () => {
+    expect(friendLook(graded({ K: 0, G2: 3, G6: 0 }), "ns")).toBe(3);
+    expect(friendLook(graded({ K: 3, G2: 0 }), "ns")).toBe(1);
+    expect(friendLook(graded({ K: 2 }), "ns")).toBe(0);
+    // The last grade an island has gives the grown friend.
+    expect(friendLook(graded({ G3: 0, G5: 3 }), "ns")).toBe(7);
+    expect(stepsOf(graded({ G3: 0, G4: 0, G5: 0 }), "ns").map((s) => s.look)).toEqual([4, 5, 7]);
+    expect(LOOKS.map((look) => lookAt(look - 1, false))).toEqual(LOOKS);
+    expect(Object.keys(DRAWN)).toHaveLength(LOOKS.length);
   });
 
-  it("leaves an island without games at the grade out of the group", () => {
-    const horn = hornProgress(atlasOf({ ns: [2, 2, 2], op: [2, 2, 2], fl: [0] }), group, "G2");
-    expect(horn).toEqual({ won: 2, needed: 2, ready: true, missing: undefined });
+  it("appears grey at one star everywhere, pale at two, in colour at three", () => {
+    const state = (stars: AtlasCountry["stars"][]) => friendCard(atlasOf({ ns: stars }), "ns", "G2");
+    expect(state([3, 0])).toEqual({ state: "empty", left: 3 });
+    expect(state([1, 3])).toEqual({ state: "seen", left: 2 });
+    expect(state([2, 3])).toEqual({ state: "close", left: 1 });
+    expect(state([3, 3])).toEqual({ state: "full", left: 0 });
+    // The best grade counts.
+    expect(friendCard(graded({ K: 2, G2: 0 }), "ns", "G2").state).toBe("close");
   });
 
-  it("offers the first island that needs help, then the challenge, then the other islands", () => {
-    expect(nextStep(atlasOf({ ns: [2, 2, 2], pv: [1, 0, 0], op: [0], fl: [0] }), nobody, "G2")).toMatchObject({ kind: "stop", world: "pv", stop: { key: "pv1" } });
-    const ready = atlasOf({ ns: [2, 2, 2], pv: [2, 2, 2], op: [2], fl: [0], fr: [0] });
-    expect(nextStep(ready, nobody, "G2")).toMatchObject({ kind: "review" });
-    expect(nextStep(ready, { friends: ["zwip"] }, "G2")).toMatchObject({ kind: "stop", world: "fl" });
-    expect(nextStep(atlasOf({ ns: [3], pv: [3], op: [3], fl: [3] }), { friends: ["zwip"] }, "G2")).toBeNull();
+  it("gives a keepsake for three stars on every game of a topic", () => {
+    expect(keepsakes([stop("a", 3, "one"), stop("b", 3, "one"), stop("c", 2, "two")]).map((k) => [k.won, k.missing])).toEqual([
+      [true, 0],
+      [false, 1],
+    ]);
+  });
+
+  it("hunts stars in the topic closest to complete, the best game first, and moves on from a stuck one", () => {
+    const stops = [stop("a", 1, "one"), stop("b", 1, "one"), stop("c", 1, "two"), stop("d", 2, "two"), stop("e", 3, "two")];
+    expect(huntStop(stops)?.key).toBe("d");
+    expect(huntStop(stops, new Set(["d"]))?.key).toBe("c");
+    expect(huntStop(stops, new Set(), "d")?.key).toBe("c");
+    expect(huntStop([stop("a", 3)])).toBeUndefined();
+  });
+
+  it("offers the island of the boat first: new games, then its missing stars", () => {
+    expect(nextStep(atlasOf({ ns: [0], pv: [1, 0] }), { boat: "pv", tries: {} }, "G2")).toMatchObject({ world: "pv", stop: { key: "pv1" } });
+    expect(nextStep(atlasOf({ ns: [3, 1], pv: [0] }), nobody, "G2")).toMatchObject({ world: "ns", stop: { key: "ns1" } });
+    expect(nextStep(atlasOf({ ns: [3], pv: [3] }), nobody, "G2")).toBeNull();
+  });
+
+  it("goes on along the path after a round, then back for stars, then to another island", () => {
+    const after = (atlas: Atlas, key: string) => stepAfterRound(atlas, nobody, { world: "ns", tier: "G2", key });
+    expect(after(atlasOf({ ns: [2, 2, 2, 0] }), "ns2")).toMatchObject({ stop: { key: "ns3" } });
+    expect(after(atlasOf({ ns: [2, 3] }), "ns1")).toMatchObject({ stop: { key: "ns0" } });
+    expect(after(atlasOf({ ns: [3, 3], pv: [0] }), "ns1")).toMatchObject({ world: "pv" });
   });
 
   it("puts the boat on the first stop never played, else the first not mastered", () => {
@@ -89,49 +121,17 @@ describe("quest rules (095 QUEST-2, QUEST-3)", () => {
     expect(recommendedStop([stop("a", 3), stop("b", 1)])?.key).toBe("b");
     expect(recommendedStop([])).toBeUndefined();
   });
-
-  it("goes on along the path after a round, and follows the quest when a piece was just won", () => {
-    const atlas = atlasOf({ ns: [2, 2, 2, 0], pv: [0], op: [0], fl: [0] });
-    expect(stepAfterRound(atlas, nobody, { world: "ns", tier: "G2", key: "ns2" }, false)).toMatchObject({ world: "ns", stop: { key: "ns3" } });
-    expect(stepAfterRound(atlas, nobody, { world: "ns", tier: "G2", key: "ns2" }, true)).toMatchObject({ world: "pv" });
-  });
-
-  it("brings the second starter for a first finished grade and the last one for another", () => {
-    const grades = (g1: AtlasCountry["stars"], g2: AtlasCountry["stars"]): Atlas =>
-      ({ worlds: ["ns", "fr"].map((id) => ({ id, continents: [{ tier: "G1", countries: [stop(`${id}1`, g1)] }, { tier: "G2", countries: [stop(`${id}2`, g2)] }] })) }) as unknown as Atlas;
-    expect(starterDue(grades(1, 0), ["plouf"])).toBeUndefined();
-    expect(starterDue(grades(2, 0), ["plouf", "zwip"])).toBe("tizon");
-    expect(starterDue(grades(2, 0), ["plouf", "tizon"])).toBeUndefined();
-    expect(starterDue(grades(2, 3), ["plouf", "tizon"])).toBe("mossu");
-    expect(starterDue(grades(3, 3), ["plouf", "tizon", "mossu"])).toBeUndefined();
-    expect(nearestGrade([grades(2, 0)])).toEqual({ done: 0, needed: 2 });
-    expect(nearestGrade([grades(2, 2)])).toBeUndefined();
-    expect(starterDue(atlasOf({}), ["plouf"])).toBeUndefined();
-  });
-
-  it("gives one look more per finished grade, six at most (095 QUEST-5)", () => {
-    const finished = (n: number): Atlas =>
-      ({ worlds: [{ id: "ns", continents: ["K", "G1", "G2", "G3", "G4", "G5", "G6"].map((tier, i) => ({ tier, countries: [stop(tier, i < n ? 2 : 1)] })) }] }) as unknown as Atlas;
-    expect([0, 1, 2, 3, 4, 5, 6, 7].map((n) => lookEarned(finished(n)))).toEqual([1, 2, 3, 4, 5, 6, 6, 6]);
-    expect(LOOKS.filter(isNewShape)).toEqual([3, 5]);
-  });
-
-  it("wins a review with 6 of 8, and names the weakest island otherwise", () => {
-    expect(reviewPassed(6, 8)).toBe(true);
-    expect(reviewPassed(5, 8)).toBe(false);
-    expect(weakestIsland({ ns: { correct: 2, total: 2 }, op: { correct: 0, total: 2 }, fl: { correct: 1, total: 2 } })).toBe("op");
-  });
 });
 
-describe("the first group with the real activities", () => {
+describe("the islands with the real activities", () => {
   let atlas: Atlas;
   beforeEach(() => {
     atlas = deriveAtlas([], allCompetencies, "en");
   });
 
-  it("has games on every island of the group from K to G5", () => {
+  it("has games on the first islands from K to G5", () => {
     for (const tier of ["K", "G1", "G2", "G3", "G4", "G5"] as const) {
-      for (const world of ["ns", "pv", "op"]) expect(pieceProgress(atlas, world, tier).needed, `${world} ${tier}`).toBeGreaterThan(0);
+      for (const world of ["ns", "pv", "op"]) expect(stopsAt(atlas, world, tier).length, `${world} ${tier}`).toBeGreaterThan(0);
     }
   });
 });

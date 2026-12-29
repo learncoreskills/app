@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 
 import { emptyQuest, getQuest, subscribeQuest, updateQuest, type Quest } from "../storage/quest.js";
 
-export { befriend, recordReview, recordRound } from "../storage/quest.js";
+export { befriend, recordRound } from "../storage/quest.js";
 export type { Quest, ReviewRecord } from "../storage/quest.js";
 
 const NOBODY = emptyQuest();

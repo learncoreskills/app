@@ -12,11 +12,8 @@ export const HOME_PATH = "/";
 export const COLLECTION_PATH = "/collection";
 export const CAPTAIN_PATH = `${COLLECTION_PATH}/captain`;
 export const creaturePath = (id: CreatureId): string => `${COLLECTION_PATH}/${id}`;
-/** Last segment of a key island's challenge; no activity uses this slug. */
-export const REVIEW_SEGMENT = "review";
 export const islandPath = (world: string, tier?: SkillsFrameworkTier): string =>
   `${seaOf(world)!.path}/${seaWorld(world)!.slug}${tier === undefined ? "" : `/${tier.toLowerCase()}`}`;
-export const reviewPath = (world: string, tier: SkillsFrameworkTier): string => `${islandPath(world, tier)}/${REVIEW_SEGMENT}`;
 
 /** The island's one colour; the class `sea-w` next to it derives the darker, ground and button shades. */
 export const worldVars = (world: string | undefined): CSSProperties =>
@@ -53,10 +50,10 @@ export function useSail() {
     },
     /** Swap the current screen for a sibling (another grade, the neighbour island): Back does not visit it twice. */
     swap: (path: string) => navigate(to(path), { replace: true, state: location.state }),
-    /** To a game or a challenge from anywhere, with its island behind it. */
+    /** To a game from anywhere, with its island behind it. */
     toStep: (step: NextStep, tier: SkillsFrameworkTier, here: Place | "game") => {
-      const world = step.kind === "stop" ? step.world : step.group.keyWorld;
-      const path = step.kind === "stop" ? step.stop.path : reviewPath(world, tier);
+      const { world } = step;
+      const { path } = step.stop;
       const island: Place = `island:${world}`;
       if (here === island) {
         navigate(to(path), { state: { trail: [...trail, island] } });

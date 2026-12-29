@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 
 import type { Captain } from "../../domain/sea/captain.js";
+import { lookOf } from "../../domain/sea/creatures.js";
 import { subjectLabelFor } from "../../domain/curriculum/subjectSyllabus.js";
 import { seasInTheMist } from "../../domain/sea/seas.js";
 import type { OpenSea } from "../../domain/sea/seaWorlds.js";
@@ -50,21 +51,31 @@ const SeaPicture = ({ sea, captain }: { sea: OpenSea; captain: Captain }) => (
   </svg>
 );
 
-/** An island nobody can see clearly yet. */
+/** A subject nobody can sail to yet: its picture on a puff of cloud. */
 const MistPicture = ({ icon }: { icon: string }) => (
   <Drawing box="0 0 120 76" className="sea-mist-picture">
-    <path d={LAND} transform="translate(60 46) scale(.62)" fill="#9fc3cb" />
-    <text x={60} y={46} textAnchor="middle" fontSize={30} opacity={0.6}>
+    <g fill="#e6f3fb">
+      <Oval at={[60, 52]} r={[44, 16]} fill="#e6f3fb" />
+      <Oval at={[38, 44]} r={[18, 14]} fill="#e6f3fb" />
+      <Oval at={[80, 42]} r={[21, 17]} fill="#e6f3fb" />
+    </g>
+    <text x={60} y={52} textAnchor="middle" fontSize={40}>
       {icon}
     </text>
-    <g fill="#fff" opacity={0.86}>
-      <Oval at={[34, 60]} r={[26, 9]} fill="#fff" />
-      <Oval at={[82, 56]} r={[30, 9]} fill="#fff" />
-      <Oval at={[60, 66]} r={[40, 8]} fill="#fff" />
-      <Oval at={[24, 30]} r={[16, 6]} fill="#fff" />
-      <Oval at={[98, 24]} r={[17, 6]} fill="#fff" />
-    </g>
   </Drawing>
+);
+
+/** A beach under a blue sky, where the collection waits. */
+const Beach = () => (
+  <>
+    <rect x={-120} y={-90} width={240} height={120} fill="#8fdcf8" />
+    <Oval at={[-34, -52]} r={[20, 8]} fill="#fff" />
+    <Oval at={[-18, -56]} r={[16, 10]} fill="#fff" />
+    <rect x={-120} y={-14} width={240} height={14} fill="#2bb0e0" />
+    <path d="M-120 -2Q0 -14 120 -2V40H-120Z" fill="#ffe3a6" />
+    <path d="M44 0Q52 -26 42 -48" fill="none" stroke="#a96f3a" strokeWidth={5} strokeLinecap="round" />
+    <path d="M42 -48q-20 -8 -30 8q16 -6 30 -8q-8 -20 -26 -16q18 2 26 16q10 -18 28 -10q-18 0 -28 10q22 -2 26 16q-12 -14 -26 -16Z" fill="#3fae5a" />
+  </>
 );
 
 const FRIENDS_SHOWN = 3;
@@ -98,14 +109,14 @@ export function SeasHome({ quest, captain, seas }: { quest: Quest; captain: Capt
           </Link>
         ))}
         <Link className="sea-door sea-door--collection" to={sail.to(COLLECTION_PATH)} state={sail.from("home")}>
-          <svg viewBox="-60 -70 120 84" className="sea-door-picture" aria-hidden="true" focusable="false">
-            <Oval at={[0, 6]} r={[58, 9]} fill="#ffefc9" />
+          <svg viewBox="-60 -70 120 84" preserveAspectRatio="xMidYMid slice" className="sea-door-picture" aria-hidden="true" focusable="false">
+            <Beach />
             <g transform="translate(-26 4) scale(.78)">
               <CaptainShape look={captain} />
             </g>
             {friends.map((id, i) => (
               <g key={id} transform={`translate(${24 - (i % 2) * 14} ${i === 0 ? 6 : 6 - i * 18}) scale(${i === 0 ? 0.8 : 0.55})`}>
-                <CreatureShape id={id} look={quest.look} />
+                <CreatureShape id={id} look={lookOf(quest, id)} />
               </g>
             ))}
           </svg>

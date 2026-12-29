@@ -1,11 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { DEFAULT_CAPTAIN } from "../domain/sea/captain.js";
-import { deleteQuest, emptyQuest, getQuest, questForExport, questKey, recordReview, recordRound, restoreQuest, sanitizeQuest, subscribeQuest, updateQuest } from "./quest.js";
+import { befriend, deleteQuest, emptyQuest, getQuest, questForExport, questKey, recordRound, restoreQuest, sanitizeQuest, subscribeQuest, updateQuest } from "./quest.js";
 
 const CHILD = "quest-child";
 const round = (correct: number) => recordRound(CHILD, "G2", "darts", { correct, total: 10 });
-const review = (passed: boolean, at = 1) => ({ group: "math-1", tier: "G2", at, passed, byWorld: { ns: { correct: 2, total: 2 } } });
 
 beforeEach(() => {
   window.localStorage.clear();
@@ -45,14 +44,20 @@ describe("star record (095 BUG-1)", () => {
 });
 
 describe("friends", () => {
-  it("come aboard when a review is passed, and stay when a later one is not", () => {
-    updateQuest(CHILD, (q) => ({ ...q, friends: ["tizon"], crew: ["tizon"] }));
-    recordReview(CHILD, review(false), "zwip");
-    expect(getQuest(CHILD).friends).toEqual(["tizon"]);
-    recordReview(CHILD, review(true, 2), "zwip");
-    recordReview(CHILD, review(false, 3), "zwip");
-    expect(getQuest(CHILD)).toMatchObject({ friends: ["tizon", "zwip"], crew: ["tizon", "zwip"] });
-    expect(getQuest(CHILD).reviews.map((r) => r.at)).toEqual([3, 2, 1]);
+  it("join once, grow, and never shrink", () => {
+    updateQuest(CHILD, (q) => befriend(q, "zwip", 3));
+    updateQuest(CHILD, (q) => befriend(q, "zwip", 2));
+    expect(getQuest(CHILD)).toMatchObject({ friends: ["zwip"], crew: ["zwip"], friendLooks: { zwip: 3 } });
+    restoreQuest(CHILD, { ...emptyQuest(), friends: ["zwip"], friendLooks: { zwip: 1, tizon: 4, dragon: 2, plouf: 9 } });
+    expect(getQuest(CHILD).friendLooks).toEqual({ zwip: 3, tizon: 4 });
+  });
+
+  it("counts the rounds that brought no new star, until one does", () => {
+    for (let i = 0; i < 3; i += 1) recordRound(CHILD, "G2", "darts", { correct: 1, total: 10 });
+    // The first round won a star; the two after it did not.
+    expect(getQuest(CHILD).tries).toEqual({ "G2/darts": 2 });
+    recordRound(CHILD, "G2", "darts", { correct: 10, total: 10 });
+    expect(getQuest(CHILD).tries).toEqual({});
   });
 });
 
@@ -104,6 +109,6 @@ describe("export, restore and delete", () => {
     expect(getQuest(CHILD).look).toBe(3);
     restoreQuest(CHILD, { ...emptyQuest(), look: 5 });
     expect(getQuest(CHILD).look).toBe(5);
-    for (const look of [undefined, 0, 7, "2"]) expect(sanitizeQuest({ ...emptyQuest(), look }).look).toBe(1);
+    for (const look of [undefined, 0, 8, "2"]) expect(sanitizeQuest({ ...emptyQuest(), look }).look).toBe(1);
   });
 });

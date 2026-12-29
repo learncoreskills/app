@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-import { LOOKS, isNewShape, type Look } from "../../domain/sea/growth.js";
-import { nearestGrade } from "../../domain/sea/questLogic.js";
+import { GRADE_NAME } from "../../domain/atlas/atlasContinents.js";
+import type { SkillsFrameworkTier } from "../../domain/curriculum/skillsFrameworkSkills.js";
 import type { Captain } from "../../domain/sea/captain.js";
-import { MAX_CREW, shelves, creature, homeOf, type CreatureId, type SeaCreature } from "../../domain/sea/creatures.js";
+import { MAX_CREW, creature, homeOf, lookOf, shelves, type CreatureId, type SeaCreature } from "../../domain/sea/creatures.js";
+import { friendCard, stepsOf, type CardState } from "../../domain/sea/friendQuest.js";
+import type { Look } from "../../domain/sea/growth.js";
 import { firstSea } from "../../domain/sea/seaWorlds.js";
 import type { Quest } from "../../hooks/useQuest.js";
-import type { Atlas } from "../../report/atlasModel.js";
 import { CREATURE_NAMES } from "../../i18n/seaStrings.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
+import type { Atlas } from "../../report/atlasModel.js";
 import { CaptainShape } from "./drawings/Captain.js";
 import { Creature, CreatureShape } from "./drawings/Creature.js";
 import { PAPER, Shape } from "./drawings/shapes.js";
@@ -19,17 +21,17 @@ import { CAPTAIN_PATH, creaturePath, useSail } from "./seaNav.js";
 const SEATS = [-112, -68, 48, 86, 120];
 
 /** Who sails today: the boat, the captain and up to five friends. */
-const CrewBoat = ({ crew, look, captain }: { crew: readonly CreatureId[]; look: Look; captain: Captain }) => (
+const CrewBoat = ({ quest, captain }: { quest: Quest; captain: Captain }) => (
   <svg viewBox="-150 -80 300 124" className="sea-crew-boat" aria-hidden="true">
     <Shape d="M-140 0H140L112 40H-112Z" fill={PAPER} />
     <Shape d="M20 0H140L112 40H20Z" fill="#e3d3ae" />
     {SEATS.map((x, i) => {
-      const id = crew[i];
+      const id = quest.crew[i];
       return id === undefined ? (
         <circle key={x} cx={x} cy={-14} r={13} fill="none" stroke="#9fd6e0" strokeWidth={3} strokeDasharray="5 5" />
       ) : (
         <g key={x} transform={`translate(${x} 4) scale(.8)`}>
-          <CreatureShape id={id} look={look} />
+          <CreatureShape id={id} look={lookOf(quest, id)} />
         </g>
       );
     })}
@@ -40,35 +42,60 @@ const CrewBoat = ({ crew, look, captain }: { crew: readonly CreatureId[]; look: 
   </svg>
 );
 
-/** Every creature of every sea (spec 096): friends in colour, the ones still to meet as shadows. A tap opens its page. */
-export function SeaCollection({ quest, captain }: { quest: Quest; captain: Captain }) {
+export interface SeaCollectionProps {
+  quest: Quest;
+  captain: Captain;
+  atlases: readonly Atlas[];
+  /** The child's own grade. */
+  tier: SkillsFrameworkTier;
+}
+
+const atlasWith = (atlases: readonly Atlas[], world: string): Atlas | undefined => atlases.find((a) => a.worlds.some((w) => w.id === world));
+
+/** One place for every island's friend (097 COL): empty, grey, pale, then in full colour. Only a friend opens. */
+export function SeaCollection({ quest, captain, atlases, tier }: SeaCollectionProps) {
   const { t, lang } = useTranslation();
   const sail = useSail();
-  const { friends, crew } = quest;
   const card = (one: SeaCreature) => {
-    const { id } = one;
-    const known = friends.includes(id);
+    const { id, home } = one;
+    const atlas = atlasWith(atlases, home);
+    const island = homeOf(one)?.name[lang] ?? "";
+    if (quest.friends.includes(id)) {
+      const look = lookOf(quest, id);
+      const step = atlas === undefined ? undefined : stepsOf(atlas, home).filter((s) => s.look <= look).at(-1);
+      return (
+        <Link key={id} className="sea-pick" to={sail.to(creaturePath(id))} state={sail.from("collection")} data-creature={id} data-state="full">
+          <Creature id={id} look={look} />
+          <strong>{CREATURE_NAMES[id]}</strong>
+          <small>{step === undefined ? island : GRADE_NAME[step.tier][lang]}</small>
+          <small>{t(quest.crew.includes(id) ? "sea.crew.onBoard" : "sea.crew.resting")}</small>
+        </Link>
+      );
+    }
+    const found = atlas === undefined ? { state: "empty" as CardState, left: 0 } : friendCard(atlas, home, tier);
+    // Full colour waits until the friend has joined.
+    const state = found.state === "full" ? "close" : found.state;
     return (
-      <Link key={id} className="sea-pick" to={sail.to(creaturePath(id))} state={sail.from("collection")} data-creature={id}>
-        <Creature id={id} look={quest.look} shadow={!known} />
-        <strong>{known ? CREATURE_NAMES[id] : "?"}</strong>
-        <small>{known ? t(crew.includes(id) ? "sea.crew.onBoard" : "sea.crew.resting") : (homeOf(one)?.name[lang] ?? t("sea.collection.gift"))}</small>
-      </Link>
+      <div key={id} className="sea-pick sea-pick--waiting" data-creature={id} data-state={state}>
+        {state === "empty" ? <span className="sea-pick-empty" aria-hidden="true">?</span> : <Creature id={id} look={1} />}
+        <strong>{island}</strong>
+        {state !== "empty" && <small>{t("sea.collection.left", { count: found.left })}</small>}
+      </div>
     );
   };
   return (
     <div className="sea-sheet">
       <h1>{t("sea.collection.title")}</h1>
-      <CrewBoat crew={crew} look={quest.look} captain={captain} />
-      <p>{t("sea.crew.count", { count: crew.length })}</p>
+      <CrewBoat quest={quest} captain={captain} />
+      <p>{t("sea.crew.count", { count: quest.crew.length })}</p>
       <p className="sea-links">
         <Link to={sail.to(CAPTAIN_PATH)} state={sail.from("collection")}>
           {`${t("sea.crew.captain")} · ${t("sea.crew.changeLook")}`}
         </Link>
       </p>
       {shelves().map(({ sea, creatures }) => (
-        <section key={sea?.id ?? "first"} className="sea-shelf">
-          <h2>{sea === null ? t("sea.collection.first") : sea.name[lang]}</h2>
+        <section key={sea.id} className="sea-shelf">
+          <h2>{sea.name[lang]}</h2>
           <div className="sea-cards">{creatures.map(card)}</div>
         </section>
       ))}
@@ -81,48 +108,47 @@ export function SeaCollection({ quest, captain }: { quest: Quest; captain: Capta
   );
 }
 
-/** The six looks of a creature in order, with the one it has now. A tap shows a look in the big picture. */
-function Growing({ id, name, now, shown, onShow }: { id: CreatureId; name: string; now: Look; shown: Look; onShow: (look: Look) => void }) {
-  const { t } = useTranslation();
-  return (
-    <section className="sea-growing">
-      <h2>{t("sea.grow.title", { name })}</h2>
-      <ol>
-        {LOOKS.map((look) => (
-          <li key={look} className={isNewShape(look) ? "sea-look--shape" : undefined}>
-            <button
-              type="button"
-              className={`sea-look${look > now ? " sea-look--later" : ""}`}
-              aria-pressed={look === shown}
-              aria-current={look === now ? "step" : undefined}
-              aria-label={t("sea.grow.look", { look, state: look === now ? "now" : look < now ? "before" : "later" })}
-              onClick={() => onShow(look)}
-            >
-              <Creature id={id} look={look} />
-              <span>{look === now ? t("sea.grow.now") : look}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
+export interface SeaCreaturePageProps {
+  id: CreatureId;
+  quest: Quest;
+  atlases: readonly Atlas[];
+  tier: SkillsFrameworkTier;
+  change: (change: (quest: Quest) => Quest) => void;
 }
 
-/** One creature: what it does and whether it sails today, or how to meet it. */
-export function SeaCreaturePage({ id, quest, atlases, change }: { id: CreatureId; quest: Quest; atlases: readonly Atlas[]; change: (change: (quest: Quest) => Quest) => void }) {
+/** One friend: its steps by grade, what it does and whether it sails today; or where to find it. */
+export function SeaCreaturePage({ id, quest, atlases, tier, change }: SeaCreaturePageProps) {
   const { t, lang } = useTranslation();
   const sail = useSail();
-  const { power } = creature(id);
-  const home = homeOf(creature(id));
+  const one = creature(id);
+  const home = homeOf(one);
+  const atlas = atlasWith(atlases, one.home);
   const { friends, crew } = quest;
   const known = friends.includes(id);
   const aboard = crew.includes(id);
   const name = CREATURE_NAMES[id];
-  const island = home?.name[lang] ?? null;
+  const island = home?.name[lang] ?? "";
+  const now = lookOf(quest, id);
   const [refused, setRefused] = useState<"lastOne" | "full" | null>(null);
   const [picked, setPicked] = useState<Look | null>(null);
-  const shown = picked ?? quest.look;
-  const grade = nearestGrade(atlases);
+  const shown = picked ?? now;
+
+  if (!known) {
+    const card = atlas === undefined ? undefined : friendCard(atlas, one.home, tier);
+    return (
+      <div className="sea-sheet">
+        <h1>{t("sea.collection.unknown")}</h1>
+        <div className="sea-portrait">
+          <Creature id={id} look={1} shadow />
+        </div>
+        {card !== undefined && <p>{t("sea.collection.left", { count: card.left })}</p>}
+        <OwlSays
+          say={t("sea.collection.howTo", { island })}
+          action={{ label: t("sea.collection.sail"), onClick: () => sail.deeper(home?.path ?? firstSea().path, "collection") }}
+        />
+      </div>
+    );
+  }
 
   function toggle(): void {
     if (aboard ? crew.length === 1 : crew.length >= MAX_CREW) {
@@ -134,46 +160,44 @@ export function SeaCreaturePage({ id, quest, atlases, change }: { id: CreatureId
     change((q) => ({ ...q, crew: aboard ? q.crew.filter((c) => c !== id) : [...q.crew, id] }));
   }
 
-  if (!known) {
-    return (
-      <div className="sea-sheet">
-        <h1>{t("sea.collection.unknown")}</h1>
-        <div className="sea-portrait">
-          <Creature id={id} look={quest.look} shadow />
-        </div>
-        {home === null && grade !== undefined && <p>{t("sea.collection.islands", grade)}</p>}
-        <OwlSays
-          say={island === null ? t("sea.collection.giftHow") : t("sea.collection.howTo", { island })}
-          action={{ label: t("sea.collection.sail"), onClick: () => sail.deeper(home?.path ?? firstSea().path, "collection") }}
-        />
-      </div>
-    );
-  }
+  const steps = atlas === undefined ? [] : stepsOf(atlas, one.home);
   const say =
     refused !== null
       ? t(`sea.crew.${refused}`)
-      : shown === quest.look
-        ? t("sea.crew.says", { name, what: t(`sea.power.${power}`) })
-        : shown < quest.look
+      : shown === now
+        ? t("sea.crew.says", { name, what: t(`sea.power.${one.power}`) })
+        : shown < now
           ? t("sea.grow.before", { name })
-          : t("sea.grow.later", { name, grades: shown - 1 });
+          : t("sea.grow.later", { name });
   return (
     <div className="sea-sheet">
       <h1>{name}</h1>
       <div className="sea-portrait">
         <Creature id={id} look={shown} />
       </div>
-      <Growing
-        id={id}
-        name={name}
-        now={quest.look}
-        shown={shown}
-        onShow={(look) => {
-          setRefused(null);
-          setPicked(look);
-        }}
-      />
-      {quest.look < 6 && grade !== undefined && <p>{t("sea.grow.next", grade)}</p>}
+      <section className="sea-growing">
+        <h2>{t("sea.grow.title", { name })}</h2>
+        <ol>
+          {steps.map(({ tier: grade, look }) => (
+            <li key={grade}>
+              <button
+                type="button"
+                className={`sea-look${look > now ? " sea-look--later" : ""}`}
+                aria-pressed={look === shown}
+                aria-current={look === now ? "step" : undefined}
+                aria-label={t("sea.grow.look", { grade: GRADE_NAME[grade][lang], state: look === now ? "now" : look < now ? "before" : "later" })}
+                onClick={() => {
+                  setRefused(null);
+                  setPicked(look);
+                }}
+              >
+                <Creature id={id} look={look} />
+                <span>{GRADE_NAME[grade][lang]}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </section>
       <dl className="sea-facts">
         <div>
           <dt>{t("sea.collection.element")}</dt>
@@ -181,17 +205,14 @@ export function SeaCreaturePage({ id, quest, atlases, change }: { id: CreatureId
         </div>
         <div>
           <dt>{t("sea.collection.met")}</dt>
-          <dd>{island ?? t("sea.collection.fromStart")}</dd>
+          <dd>{island}</dd>
         </div>
         <div>
           <dt>{t("sea.collection.now")}</dt>
           <dd>{t(aboard ? "sea.crew.onBoard" : "sea.crew.resting")}</dd>
         </div>
       </dl>
-      <OwlSays
-        say={say}
-        action={{ label: t(aboard ? "sea.collection.rest" : "sea.collection.bring"), onClick: toggle }}
-      />
+      <OwlSays say={say} action={{ label: t(aboard ? "sea.collection.rest" : "sea.collection.bring"), onClick: toggle }} />
     </div>
   );
 }

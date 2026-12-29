@@ -6,7 +6,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { DEFAULT_CAPTAIN } from "../../domain/sea/captain.js";
 import { firstSea } from "../../domain/sea/seaWorlds.js";
-import type { ReviewRecord } from "../../storage/quest.js";
 import { ProfilesProvider } from "../../hooks/useProfiles.js";
 import { getQuest, updateQuest, type Quest } from "../../storage/quest.js";
 import { birthYearForGrade } from "../../testBirthYear.js";
@@ -58,6 +57,9 @@ function open(path: string, quest: Partial<Quest> | null = {}) {
     </MemoryRouter>,
   );
 }
+/** Every game of an island at a grade, in the mist or not. */
+const gamesAt = (world: string, tier = "G2") =>
+  deriveAtlas([], allCompetencies, "en").worlds.find((w) => w.id === world)!.continents.find((c) => c.tier === tier)!.countries;
 const path = () => screen.getByTestId("path").textContent;
 const trail = () => within(screen.getByRole("navigation", { name: "Where you are" }));
 const main = () => document.querySelector<HTMLButtonElement>(".sea-go")!;
@@ -75,7 +77,7 @@ describe("the map (095 FRAME-2)", () => {
     open("/en/mathematics");
     expect(document.querySelectorAll(".sea-isle")).toHaveLength(16);
     expect(screen.getByRole("link", { name: /^Numeria, .*, 0 stars/ })).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("Ana needs you on Numeria!");
+    expect(screen.getByRole("status")).toHaveTextContent(/Shall we play .+, on Numeria\?/);
   });
 
   it("reaches a game in one tap with the owl's button, and Back follows the trail", async () => {
@@ -107,16 +109,14 @@ describe("the map (095 FRAME-2)", () => {
   });
 });
 
-describe("the captain and the first friend (095 QUEST-1, QUEST-4)", () => {
-  it("are made with pictures before the first game", async () => {
+describe("the captain (095 QUEST-1)", () => {
+  it("is made with pictures before the first game", async () => {
     const user = userEvent.setup();
     open("/en/mathematics", null);
     await user.click(screen.getByRole("radio", { name: "Clothes 3" }));
     await user.click(screen.getByRole("radio", { name: "Glasses 2" }));
     await user.click(main());
-    await user.click(screen.getByRole("button", { name: /^Mossu/ }));
-    await user.click(main());
-    expect(getQuest(child)).toMatchObject({ captain: { clothes: 2, glasses: 1 }, friends: ["mossu"], crew: ["mossu"] });
+    expect(getQuest(child)).toMatchObject({ captain: { clothes: 2, glasses: 1 }, friends: [], crew: [] });
     expect(document.querySelectorAll(".sea-isle")).toHaveLength(16);
   });
 });
@@ -151,6 +151,35 @@ describe("the island (095 FRAME-3)", () => {
     open("/en/mathematics/number-sense/g2/no-such-game");
     await user.click(main());
     expect(path()).toBe("/en/mathematics");
+  });
+});
+
+describe("the mist (097 ISL)", () => {
+  const firstTopic = () => gamesAt("ns").filter((s) => s.skillTitle === gamesAt("ns")[0]!.skillTitle).map((s) => s.key);
+
+  it("shows only the first topic on a new save, with nothing to read about the others", () => {
+    open("/en/mathematics/number-sense");
+    expect(stopsOf()).toEqual(firstTopic());
+    expect(document.querySelectorAll(".sea-stop--mist")).toHaveLength(gamesAt("ns").length - firstTopic().length);
+    expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(1);
+    expect(screen.queryByText(gamesAt("ns").at(-1)!.activityLabel)).toBeNull();
+  });
+
+  it("opens the next topic with one star on each game", () => {
+    const stars = Object.fromEntries(firstTopic().map((key) => [`G2/${key}`, 1 as const]));
+    open("/en/mathematics/number-sense", { stars });
+    expect(stopsOf().length).toBeGreaterThan(firstTopic().length);
+    expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(2);
+    expect(document.querySelector(".sea-stop--fresh")).toBeInTheDocument();
+  });
+
+  it("keeps a game with a star, and plays a hidden one from its address", () => {
+    const last = gamesAt("ns").at(-1)!;
+    const { unmount } = open("/en/mathematics/number-sense", { stars: { [`G2/${last.key}`]: 3 } });
+    expect(stopsOf()).toContain(last.key);
+    unmount();
+    open(`/en${gamesAt("ns").at(-2)!.path}`);
+    expect(screen.getByRole("button", { name: "play 10" })).toBeInTheDocument();
   });
 });
 
@@ -191,24 +220,17 @@ describe("a round (095 BUG-1, FRAME-5)", () => {
     expect(screen.getByRole("button", { name: "play 10" })).toBeInTheDocument();
   });
 
-  it("makes the whole crew grow when the round finishes a grade (095 QUEST-5)", async () => {
+  it("finds the island's friend with the last star, at the step of the grade", async () => {
+    const games = gamesAt("ns");
+    const stars: Quest["stars"] = Object.fromEntries(games.map((s, i) => [`G2/${s.key}`, i === 0 ? 2 : 3]));
     const user = userEvent.setup();
-    const stars: Quest["stars"] = {};
-    for (const world of deriveAtlas([], allCompetencies, "en").worlds) {
-      const stops = world.continents.find((c) => c.tier === "G2")?.countries ?? [];
-      for (const stop of stops.slice(0, world.id === "ns" ? 2 : 3)) stars[`G2/${stop.key}`] = 2;
-    }
-    open("/en/mathematics/number-sense", { stars, friends: ["tizon", "zwip"], crew: ["tizon", "zwip"] });
-    expect(getQuest(child).look).toBe(1);
+    open("/en/mathematics/number-sense", { stars, friends: [], crew: [] });
+    expect(screen.getByText(`${games.length * 3 - 1} of ${games.length * 3} stars`)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("1 star and this keepsake is yours!");
     await user.click(main());
     await user.click(screen.getByRole("button", { name: "play 10" }));
-    expect(screen.getByText("You finished a grade: your crew has grown!")).toBeInTheDocument();
-    // The second starter, who joins for the same reason, is among them.
-    expect(document.querySelectorAll(".sea-grown svg")).toHaveLength(3);
-    expect(getQuest(child).look).toBe(2);
-    await user.click(screen.getByRole("button", { name: /Play again/ }));
-    await user.click(screen.getByRole("button", { name: "play 10" }));
-    expect(document.querySelector(".sea-grown")).toBeNull();
+    expect(await screen.findByText("You found Tizon!")).toBeInTheDocument();
+    expect(getQuest(child)).toMatchObject({ friends: ["tizon"], crew: ["tizon"], friendLooks: { tizon: 3 } });
   });
 
   it("has the timer on the speed island only, until a parent asks for it", async () => {
@@ -225,64 +247,15 @@ describe("a round (095 BUG-1, FRAME-5)", () => {
   });
 });
 
-describe("the shell horn and the challenge (095 QUEST-2, QUEST-3)", () => {
-  /** Two stars on three stops of each helper island, read from the islands themselves. */
-  function helpEveryone(): Quest["stars"] {
-    const stars: Quest["stars"] = {};
-    for (const island of ["number-sense", "place-value", "operations"]) {
-      const { unmount } = open(`/en/mathematics/${island}`);
-      for (const key of stopsOf().slice(0, 3)) stars[`G2/${key}`] = 2;
-      unmount();
-    }
-    return stars;
-  }
-
-  it("gives the piece when the third stop reaches two stars", async () => {
-    const user = userEvent.setup();
-    const { unmount } = open("/en/mathematics/number-sense");
-    const [a, b] = stopsOf();
+describe("the friend on the island (097 PROG)", () => {
+  it("is a shadow that fills with every star, with one place per keepsake", () => {
+    const { unmount } = open("/en/mathematics/number-sense", { friends: [], crew: [] });
+    const fill = () => document.querySelector<HTMLElement>(".sea-fill")!.style.getPropertyValue("--clip");
+    expect(fill()).toBe("100%");
+    const topics = new Set(gamesAt("ns").map((s) => s.skillTitle)).size;
+    expect(document.querySelectorAll(".sea-friend .sea-keepsake")).toHaveLength(topics);
+    act(() => void updateQuest(child, (q) => ({ ...q, stars: { [`G2/${gamesAt("ns")[0]!.key}`]: 1 } })));
+    expect(fill()).not.toBe("100%");
     unmount();
-    open("/en/mathematics/number-sense", { stars: { [`G2/${a}`]: 2, [`G2/${b}`]: 2 } });
-    await user.click(main());
-    await user.click(screen.getByRole("button", { name: "play 10" }));
-    expect(screen.getByText("Ana gives you a shell piece! 1 of 3")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Next adventure" }));
-    expect(path()).toContain("/place-value/");
-  });
-
-  it("keeps the creature a shadow and the challenge shut until the horn is whole", () => {
-    open("/en/mathematics/mental-fluency/g2/review");
-    expect(document.querySelector(".sea-shadow")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /^play/ })).toBeNull();
-    expect(main()).toBeInTheDocument();
-  });
-
-  it("wins Zwip with six right out of eight", async () => {
-    const stars = helpEveryone();
-    rightAnswers = 6;
-    const user = userEvent.setup();
-    open("/en/mathematics", { stars });
-    expect(screen.getAllByRole("link", { name: /shell piece won/ })).toHaveLength(3);
-    await user.click(main());
-    expect(path()).toBe("/en/mathematics/mental-fluency/g2/review");
-    await user.click(screen.getByRole("button", { name: "play 8 review" }));
-    expect(screen.getByRole("heading", { name: "Zwip joins your crew!" })).toBeInTheDocument();
-    expect(getQuest(child).crew).toEqual(["tizon", "zwip"]);
-    await user.click(main());
-    expect(path()).toBe("/en/collection");
-  });
-
-  it("keeps the horn after a lost challenge and names an island to practise", async () => {
-    const stars = helpEveryone();
-    rightAnswers = 5;
-    const user = userEvent.setup();
-    open("/en/mathematics/mental-fluency/g2/review", { stars });
-    await user.click(screen.getByRole("button", { name: "play 8 review" }));
-    expect(screen.getByText("You keep your shell horn.")).toBeInTheDocument();
-    expect(getQuest(child).friends).toEqual(["tizon"]);
-    const record: ReviewRecord = getQuest(child).reviews[0]!;
-    expect(Object.keys(record.byWorld).sort()).toEqual(["fl", "ns", "op", "pv"]);
-    await user.click(main());
-    expect(path()).toMatch(/\/mathematics\/[a-z-]+\/g2$/);
   });
 });

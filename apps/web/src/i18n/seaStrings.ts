@@ -1,21 +1,22 @@
 /** Words of the child's game (spec 095), spread into `strings.ts`. French never needs to know who the child is: no gendered forms. */
-export { CREATURE_NAMES, ISLANDER_NAMES } from "./seaNames.js";
+export { CREATURE_NAMES } from "./seaNames.js";
 
 /** The tip a creature gives on an island when the question has none: the island's own, or one that is good anywhere. */
 export const tipKey = (world: string): "sea.tip.any" => (Object.hasOwn(seaEn, `sea.tip.${world}`) ? `sea.tip.${world}` : "sea.tip.any") as "sea.tip.any";
 
 export interface SeaParams {
   "sea.map.isleLabel": { island: string; topic: string; stars: number; note: string };
-  "sea.map.quest": { name: string; island: string };
-  "sea.map.horn": { island: string };
   "sea.map.next": { game: string; island: string };
   "sea.stars.label": { count: number };
-  "sea.island.thanks": { name: string };
-  "sea.island.pieces": { won: number; needed: number };
-  "sea.island.helped": { done: number; needed: number };
+  "sea.friend.stars": { won: number; needed: number };
+  "sea.friend.keepsake": { title: string; won: boolean };
+  "sea.friend.yours": { name: string };
+  "sea.hunt.say": { left: number };
+  "sea.map.hunt": { island: string };
+  "sea.end.found": { name: string };
+  "sea.end.grew": { name: string };
+  "sea.collection.left": { count: number };
   "sea.island.next": { game: string };
-  "sea.island.keyFriend": { name: string };
-  "sea.island.keyMissing": { missing: number };
   "sea.stop.label": { game: string; state: string };
   "sea.stop.starsLabel": { stars: number };
   "sea.play.toGo": { left: number };
@@ -26,9 +27,6 @@ export interface SeaParams {
   "sea.power.label": { name: string; what: string };
   "sea.end.score": { correct: number; total: number };
   "sea.end.earned": { stars: number };
-  "sea.end.piece": { name: string; won: number; needed: number };
-  "sea.review.joined": { name: string };
-  "sea.review.lost": { island: string };
   "sea.crew.count": { count: number };
   "sea.home.say": { sea: string };
   "sea.home.islands": { count: number };
@@ -36,24 +34,24 @@ export interface SeaParams {
   "sea.home.mistSays": { subject: string };
   "sea.collection.friends": { count: number };
   "sea.collection.howTo": { island: string };
-  "sea.collection.islands": { done: number; needed: number };
   "sea.crew.says": { name: string; what: string };
   "sea.grow.title": { name: string };
-  "sea.grow.look": { look: number; state: "before" | "now" | "later" };
-  "sea.grow.next": { done: number; needed: number };
+  "sea.grow.look": { grade: string; state: "before" | "now" | "later" };
   "sea.grow.before": { name: string };
-  "sea.grow.later": { name: string; grades: number };
-  "sea.captain.askStarter": { name: string };
-  "sea.parent.reviewLine": { grade: string; date: string };
+  "sea.grow.later": { name: string };
 }
 
 type SeaParamTable = { [K in keyof SeaParams]: (params: SeaParams[K]) => string };
 
 const uiEn = {
   "sea.map.short": "Map",
+  "sea.friend.hidden": "Someone is hiding here",
+  "sea.friend.keepsakes": "Keepsakes",
+  "sea.hunt.next": "Next star",
+  "sea.end.keepsake": "A keepsake for you!",
+  "sea.end.appearing": "Someone is appearing in your collection!",
   "sea.map.hint": "Tap an island to sail there",
   "sea.map.go": "Go!",
-  "sea.map.pieceGiven": "shell piece won",
   "sea.map.creatureHides": "someone is hiding here",
   "sea.map.creatureFriend": "your friend lives here",
   "sea.map.allDone": "You have all the stars! Sail where you like.",
@@ -69,13 +67,8 @@ const uiEn = {
   "sea.island.empty": "No games here at this grade yet. Try another grade or sail on.",
   "sea.island.previous": "Previous island",
   "sea.island.nextIsland": "Next island",
+  "sea.island.mist": "More games are hidden in the mist. Get a star on each game to see them.",
   "sea.island.play": "Play",
-  "sea.island.help": "Help",
-  "sea.island.blow": "Blow!",
-  "sea.island.search": "Search",
-  "sea.island.whoIsThere": "Who is there?",
-  "sea.island.hornReady": "Blow the shell horn and see who comes!",
-  "sea.island.hornNotReady": "Shh… They only come out when they hear the shell horn.",
   "sea.stop.done": "done",
   "sea.stop.current": "you are here",
   "sea.stop.new": "new",
@@ -95,11 +88,6 @@ const uiEn = {
   "sea.end.good": "Well done! Shall we go on?",
   "sea.end.kind": "Good try! Play again, or sail on.",
   "sea.end.helped": "Well done! Play without help for the third star.",
-  "sea.review.title": "Challenge",
-  "sea.review.won": "Well done!",
-  "sea.review.keepHorn": "You keep your shell horn.",
-  "sea.review.practise": "Practise",
-  "sea.review.seeCrew": "My collection",
   "sea.home.short": "Home",
   "sea.home.title": "Where shall we sail?",
   "sea.home.mist": "Seas in the mist, coming later",
@@ -107,21 +95,14 @@ const uiEn = {
   "sea.collection.open": "Open my collection",
   "sea.collection.hello": "Tap a creature to get to know it.",
   "sea.collection.unknown": "Who is it?",
-  "sea.collection.first": "First friends",
-  "sea.collection.gift": "Finish a grade",
-  "sea.collection.giftHow": "Win two stars in three games on every island of a grade, and we will meet!",
   "sea.collection.element": "Element",
   "sea.collection.met": "We met",
-  "sea.collection.fromStart": "At the start",
   "sea.collection.now": "Today",
   "sea.collection.bring": "Come aboard!",
   "sea.collection.rest": "Have a rest",
   "sea.collection.sail": "Sail there",
   "sea.collection.lost": "Nobody here has that name. Let's look at the collection.",
   "sea.crew.onBoard": "On board",
-  "sea.grow.now": "Now",
-  "sea.grow.more": "You finished a grade: your crew has grown!",
-  "sea.grow.newShape": "You finished a grade: your whole crew has a new shape!",
   "sea.crew.resting": "Resting",
   "sea.crew.full": "The boat is full! Let someone rest first.",
   "sea.crew.lastOne": "Somebody has to stay on board with you!",
@@ -137,24 +118,27 @@ const uiEn = {
   "sea.captain.hairColour": "Hair colour",
   "sea.captain.clothes": "Clothes",
   "sea.captain.glasses": "Glasses",
-  "sea.captain.next": "Next",
   "sea.captain.done": "Done",
-  "sea.captain.starterTitle": "Choose your first friend",
-  "sea.captain.yes": "Yes!",
   "sea.element.tizon": "Fire",
   "sea.element.plouf": "Water",
   "sea.element.mossu": "Leaf",
   "sea.element.zwip": "Lightning",
+  "sea.element.krista": "Crystal",
+  "sea.element.miettou": "Bread",
+  "sea.element.loupiot": "Soup",
+  "sea.element.trilli": "Song",
+  "sea.element.metro": "Ruler",
+  "sea.element.tictac": "Time",
+  "sea.element.piecette": "Gold",
+  "sea.element.kubo": "Paper",
+  "sea.element.bousso": "Compass",
+  "sea.element.barbu": "Ink",
+  "sea.element.dede": "Luck",
+  "sea.element.nouk": "Puzzle",
   "sea.power.burn": "takes away one wrong answer",
   "sea.power.rinse": "brings a new question",
   "sea.power.sprout": "grows a tip",
   "sea.power.boost": "adds 10 seconds in speed games",
-  "sea.islander.ana.ask": "The planks of my bridge are mixed up. Can you help me?",
-  "sea.islander.bilal.ask": "My tower keeps falling down. Can you help me?",
-  "sea.islander.mina.ask": "I have so many barrels to count. Can you help me?",
-  "sea.islander.ana.thanks": "Thank you! Everyone can cross my bridge again.",
-  "sea.islander.bilal.thanks": "Thank you! My tower stands tall now.",
-  "sea.islander.mina.thanks": "Thank you! Every barrel is on board.",
   "sea.tip.any": "read it once more, slowly, and look at each part.",
   "sea.tip.ns": "count slowly, and point at each one.",
   "sea.tip.pv": "look at the biggest place first, then the next one.",
@@ -172,11 +156,6 @@ const uiEn = {
   "sea.tip.dat": "read the labels before the numbers.",
   "sea.tip.prb": "count all the things that could happen.",
   "sea.tip.psr": "say the story again in your own words.",
-  "sea.parent.reviews": "Reviews by topic",
-  "sea.parent.reviewsIntro": "A review mixes questions from several topics, without help. It opens when three islands are done.",
-  "sea.parent.noReviews": "No review yet.",
-  "sea.parent.reviewPassed": "passed",
-  "sea.parent.reviewAgain": "to try again",
   "sea.parent.timer": "30-second timer in every game",
   "sea.parent.timerHint": "Off by default. Games where speed is the point always have one.",
   "sea.parent.settings": "Game settings",
@@ -188,9 +167,13 @@ export type SeaKey = keyof typeof uiEn;
 
 const uiFr: Record<SeaKey, string> = {
   "sea.map.short": "Carte",
+  "sea.friend.hidden": "Quelqu'un se cache ici",
+  "sea.friend.keepsakes": "Souvenirs",
+  "sea.hunt.next": "Prochaine étoile",
+  "sea.end.keepsake": "Un souvenir pour toi !",
+  "sea.end.appearing": "Quelqu'un apparaît dans ta collection !",
   "sea.map.hint": "Touche une île pour y aller",
   "sea.map.go": "On y va !",
-  "sea.map.pieceGiven": "morceau de coquillage gagné",
   "sea.map.creatureHides": "quelqu'un se cache ici",
   "sea.map.creatureFriend": "une créature amie vit ici",
   "sea.map.allDone": "Tu as toutes les étoiles ! Va où tu veux.",
@@ -206,13 +189,8 @@ const uiFr: Record<SeaKey, string> = {
   "sea.island.empty": "Pas encore de jeu ici à ce niveau. Essaie un autre niveau ou une autre île.",
   "sea.island.previous": "Île précédente",
   "sea.island.nextIsland": "Île suivante",
+  "sea.island.mist": "D'autres jeux sont cachés dans la brume. Gagne une étoile à chaque jeu pour les voir.",
   "sea.island.play": "Jouer",
-  "sea.island.help": "Aider",
-  "sea.island.blow": "Souffler !",
-  "sea.island.search": "Chercher",
-  "sea.island.whoIsThere": "Qui est là ?",
-  "sea.island.hornReady": "Souffle dans le coquillage et regarde qui arrive !",
-  "sea.island.hornNotReady": "Chut… Il faut le son du coquillage pour faire sortir cette créature.",
   "sea.stop.done": "terminé",
   "sea.stop.current": "tu es ici",
   "sea.stop.new": "nouveau",
@@ -232,11 +210,6 @@ const uiFr: Record<SeaKey, string> = {
   "sea.end.good": "Bravo ! On continue ?",
   "sea.end.kind": "Bel essai ! Rejoue, ou continue.",
   "sea.end.helped": "Bravo ! Rejoue sans aide pour la troisième étoile.",
-  "sea.review.title": "Défi",
-  "sea.review.won": "Bravo !",
-  "sea.review.keepHorn": "Tu gardes ton coquillage.",
-  "sea.review.practise": "S'entraîner",
-  "sea.review.seeCrew": "Ma collection",
   "sea.home.short": "Accueil",
   "sea.home.title": "Où allons-nous ?",
   "sea.home.mist": "Des mers dans la brume, pour plus tard",
@@ -244,21 +217,14 @@ const uiFr: Record<SeaKey, string> = {
   "sea.collection.open": "Ouvrir ma collection",
   "sea.collection.hello": "Touche une créature pour faire sa connaissance.",
   "sea.collection.unknown": "Qui est-ce ?",
-  "sea.collection.first": "Au tout début",
-  "sea.collection.gift": "Termine un niveau",
-  "sea.collection.giftHow": "Gagne deux étoiles dans trois jeux sur chaque île d'un niveau, et cette créature viendra !",
   "sea.collection.element": "Élément",
   "sea.collection.met": "Rencontre",
-  "sea.collection.fromStart": "Au départ",
   "sea.collection.now": "Aujourd'hui",
   "sea.collection.bring": "Monte à bord !",
   "sea.collection.rest": "Repose-toi",
   "sea.collection.sail": "Y aller",
   "sea.collection.lost": "Personne ne porte ce nom ici. Regardons la collection.",
   "sea.crew.onBoard": "À bord",
-  "sea.grow.now": "Maintenant",
-  "sea.grow.more": "Tu as terminé un niveau : ton équipage a grandi !",
-  "sea.grow.newShape": "Tu as terminé un niveau : tout ton équipage change de forme !",
   "sea.crew.resting": "Au repos",
   "sea.crew.full": "Le bateau est plein ! Laisse d'abord quelqu'un se reposer.",
   "sea.crew.lastOne": "Quelqu'un doit rester à bord avec toi !",
@@ -274,24 +240,27 @@ const uiFr: Record<SeaKey, string> = {
   "sea.captain.hairColour": "Couleur des cheveux",
   "sea.captain.clothes": "Vêtements",
   "sea.captain.glasses": "Lunettes",
-  "sea.captain.next": "Suite",
   "sea.captain.done": "C'est fait",
-  "sea.captain.starterTitle": "Choisis ta première créature",
-  "sea.captain.yes": "Oui !",
   "sea.element.tizon": "Feu",
   "sea.element.plouf": "Eau",
   "sea.element.mossu": "Feuille",
   "sea.element.zwip": "Éclair",
+  "sea.element.krista": "Cristal",
+  "sea.element.miettou": "Pain",
+  "sea.element.loupiot": "Soupe",
+  "sea.element.trilli": "Chant",
+  "sea.element.metro": "Règle",
+  "sea.element.tictac": "Temps",
+  "sea.element.piecette": "Or",
+  "sea.element.kubo": "Papier",
+  "sea.element.bousso": "Boussole",
+  "sea.element.barbu": "Encre",
+  "sea.element.dede": "Chance",
+  "sea.element.nouk": "Puzzle",
   "sea.power.burn": "enlève une mauvaise réponse",
   "sea.power.rinse": "apporte une nouvelle question",
   "sea.power.sprout": "fait pousser une astuce",
   "sea.power.boost": "ajoute 10 secondes dans les jeux de vitesse",
-  "sea.islander.ana.ask": "Les planches de mon pont sont mélangées. Tu peux m'aider ?",
-  "sea.islander.bilal.ask": "Ma tour tombe tout le temps. Tu peux m'aider ?",
-  "sea.islander.mina.ask": "J'ai beaucoup de tonneaux à compter. Tu peux m'aider ?",
-  "sea.islander.ana.thanks": "Merci ! Tout le monde peut traverser mon pont.",
-  "sea.islander.bilal.thanks": "Merci ! Ma tour tient bien debout.",
-  "sea.islander.mina.thanks": "Merci ! Tous les tonneaux sont à bord.",
   "sea.tip.any": "relis tout doucement, en regardant chaque partie.",
   "sea.tip.ns": "compte doucement, en montrant chaque chose du doigt.",
   "sea.tip.pv": "regarde d'abord le plus grand rang, puis le suivant.",
@@ -309,11 +278,6 @@ const uiFr: Record<SeaKey, string> = {
   "sea.tip.dat": "lis les mots avant les nombres.",
   "sea.tip.prb": "compte tout ce qui peut arriver.",
   "sea.tip.psr": "raconte l'histoire avec tes mots.",
-  "sea.parent.reviews": "Révisions par thème",
-  "sea.parent.reviewsIntro": "Une révision mélange des questions de plusieurs thèmes, sans aide. Elle s'ouvre quand trois îles sont terminées.",
-  "sea.parent.noReviews": "Pas encore de révision.",
-  "sea.parent.reviewPassed": "réussie",
-  "sea.parent.reviewAgain": "à refaire",
   "sea.parent.timer": "Minuteur de 30 secondes dans tous les jeux",
   "sea.parent.timerHint": "Désactivé par défaut. Les jeux de vitesse en ont toujours un.",
   "sea.parent.settings": "Réglages du jeu",
@@ -323,17 +287,18 @@ const uiFr: Record<SeaKey, string> = {
 
 export const seaEn: Record<SeaKey, string> & SeaParamTable = {
   ...uiEn,
+  "sea.friend.stars": ({ won, needed }) => `${won} of ${needed} stars`,
+  "sea.friend.keepsake": ({ title, won }) => (won ? `Keepsake won: ${title}` : "Keepsake to win"),
+  "sea.friend.yours": ({ name }) => `${name} is your friend! Where shall we sail now?`,
+  "sea.hunt.say": ({ left }) => `${left} ${left === 1 ? "star" : "stars"} and this keepsake is yours!`,
+  "sea.map.hunt": ({ island }) => `Stars are waiting on ${island}. Your friend is close!`,
+  "sea.end.found": ({ name }) => `You found ${name}!`,
+  "sea.end.grew": ({ name }) => `${name} has grown!`,
+  "sea.collection.left": ({ count }) => `${count} ${count === 1 ? "star" : "stars"} to go`,
   "sea.map.isleLabel": ({ island, topic, stars, note }) => `${island}, ${topic}, ${stars} ${stars === 1 ? "star" : "stars"}${note === "" ? "" : `, ${note}`}`,
-  "sea.map.quest": ({ name, island }) => `${name} needs you on ${island}!`,
-  "sea.map.horn": ({ island }) => `The horn is ready! Something is moving on ${island}…`,
   "sea.map.next": ({ game, island }) => `Shall we play ${game}, on ${island}?`,
   "sea.stars.label": ({ count }) => `${count} ${count === 1 ? "star" : "stars"}`,
-  "sea.island.thanks": ({ name }) => `${name} says thank you! Where shall we sail now?`,
-  "sea.island.pieces": ({ won, needed }) => `Shell horn: ${won} of ${needed} pieces`,
-  "sea.island.helped": ({ done, needed }) => `Games with 2 stars: ${done} of ${needed}`,
   "sea.island.next": ({ game }) => `Next game: ${game}.`,
-  "sea.island.keyFriend": ({ name }) => `${name} is your friend. Play for more stars!`,
-  "sea.island.keyMissing": ({ missing }) => `Someone is hiding. ${missing} shell ${missing === 1 ? "piece" : "pieces"} to find!`,
   "sea.stop.label": ({ game, state }) => `${game}, ${state}`,
   "sea.stop.starsLabel": ({ stars }) => `${stars} of 3 stars`,
   "sea.play.toGo": ({ left }) => `Yes! ${left} to go.`,
@@ -344,40 +309,34 @@ export const seaEn: Record<SeaKey, string> & SeaParamTable = {
   "sea.power.label": ({ name, what }) => `${name} ${what}`,
   "sea.end.score": ({ correct, total }) => `${correct} right out of ${total}`,
   "sea.end.earned": ({ stars }) => (stars === 1 ? "You won a star!" : `You won ${stars} stars!`),
-  "sea.end.piece": ({ name, won, needed }) => `${name} gives you a shell piece! ${won} of ${needed}`,
-  "sea.review.joined": ({ name }) => `${name} joins your crew!`,
-  "sea.review.lost": ({ island }) => `So close! Practise on ${island}, then blow the horn again.`,
   "sea.crew.count": ({ count }) => `Your crew: ${count} of 5`,
   "sea.home.say": ({ sea }) => `${sea} is waiting for you!`,
   "sea.home.islands": ({ count }) => `${count} islands to explore`,
   "sea.home.mistLabel": ({ subject }) => `${subject}, coming later`,
   "sea.home.mistSays": ({ subject }) => `${subject}: this sea is still in the mist. Coming later!`,
   "sea.collection.friends": ({ count }) => `${count} ${count === 1 ? "friend" : "friends"}`,
-  "sea.collection.islands": ({ done, needed }) => `Islands finished: ${done} of ${needed}`,
-  "sea.collection.howTo": ({ island }) => `This one lives on ${island} and comes out for the shell horn.`,
+  "sea.collection.howTo": ({ island }) => `This one lives on ${island}. Win every star there to meet!`,
   "sea.crew.says": ({ name, what }) => `${name} ${what}.`,
   "sea.grow.title": ({ name }) => `How ${name} grows`,
-  "sea.grow.look": ({ look, state }) => `Look ${look} of 6, ${{ before: "already seen", now: "now", later: `after ${look - 1} finished ${look === 2 ? "grade" : "grades"}` }[state]}`,
-  "sea.grow.next": ({ done, needed }) => `Next look: ${done} of ${needed} islands finished`,
+  "sea.grow.look": ({ grade, state }) => `${grade}, ${{ before: "already seen", now: "now", later: "still to come" }[state]}`,
   "sea.grow.before": ({ name }) => `${name} looked like this before.`,
-  "sea.grow.later": ({ name, grades }) => `Finish ${grades} ${grades === 1 ? "grade" : "grades"} in all, and ${name} will look like this!`,
-  "sea.captain.askStarter": ({ name }) => `Will ${name} sail with you?`,
-  "sea.parent.reviewLine": ({ grade, date }) => `${grade}, ${date}`,
+  "sea.grow.later": ({ name }) => `Win every star of that grade, and ${name} will look like this!`,
 };
 
 export const seaFr: Record<SeaKey, string> & SeaParamTable = {
   ...uiFr,
+  "sea.friend.stars": ({ won, needed }) => `${won} étoiles sur ${needed}`,
+  "sea.friend.keepsake": ({ title, won }) => (won ? `Souvenir gagné : ${title}` : "Souvenir à gagner"),
+  "sea.friend.yours": ({ name }) => `${name} navigue avec toi ! Où allons-nous ?`,
+  "sea.hunt.say": ({ left }) => `Encore ${left} ${left < 2 ? "étoile" : "étoiles"} et ce souvenir est à toi !`,
+  "sea.map.hunt": ({ island }) => `Des étoiles t'attendent sur ${island}. Ton amitié est toute proche !`,
+  "sea.end.found": ({ name }) => `Tu as trouvé ${name} !`,
+  "sea.end.grew": ({ name }) => `${name} a grandi !`,
+  "sea.collection.left": ({ count }) => `Encore ${count} ${count < 2 ? "étoile" : "étoiles"}`,
   "sea.map.isleLabel": ({ island, topic, stars, note }) => `${island}, ${topic}, ${stars} ${stars < 2 ? "étoile" : "étoiles"}${note === "" ? "" : `, ${note}`}`,
-  "sea.map.quest": ({ name, island }) => `${name} a besoin de toi sur l'île ${island} !`,
-  "sea.map.horn": ({ island }) => `Le coquillage est prêt ! Quelque chose bouge sur l'île ${island}…`,
   "sea.map.next": ({ game, island }) => `On joue à « ${game} », sur l'île ${island} ?`,
   "sea.stars.label": ({ count }) => `${count} ${count < 2 ? "étoile" : "étoiles"}`,
-  "sea.island.thanks": ({ name }) => `${name} te dit merci ! Où allons-nous ?`,
-  "sea.island.pieces": ({ won, needed }) => `Coquillage : ${won} morceaux sur ${needed}`,
-  "sea.island.helped": ({ done, needed }) => `Jeux avec 2 étoiles : ${done} sur ${needed}`,
   "sea.island.next": ({ game }) => `Jeu suivant : ${game}.`,
-  "sea.island.keyFriend": ({ name }) => `${name} navigue avec toi. Joue pour gagner d'autres étoiles !`,
-  "sea.island.keyMissing": ({ missing }) => `Quelqu'un se cache. Encore ${missing} ${missing === 1 ? "morceau" : "morceaux"} à trouver !`,
   "sea.stop.label": ({ game, state }) => `${game}, ${state}`,
   "sea.stop.starsLabel": ({ stars }) => `${stars} ${stars < 2 ? "étoile" : "étoiles"} sur 3`,
   "sea.play.toGo": ({ left }) => `Oui ! Encore ${left}.`,
@@ -388,23 +347,16 @@ export const seaFr: Record<SeaKey, string> & SeaParamTable = {
   "sea.power.label": ({ name, what }) => `${name} ${what}`,
   "sea.end.score": ({ correct, total }) => `${correct} ${correct < 2 ? "bonne réponse" : "bonnes réponses"} sur ${total}`,
   "sea.end.earned": ({ stars }) => (stars === 1 ? "Une étoile gagnée !" : `${stars} étoiles gagnées !`),
-  "sea.end.piece": ({ name, won, needed }) => `${name} te donne un morceau de coquillage ! ${won} sur ${needed}`,
-  "sea.review.joined": ({ name }) => `${name} rejoint ton équipage !`,
-  "sea.review.lost": ({ island }) => `Presque ! Entraîne-toi sur l'île ${island}, puis souffle encore dans le coquillage.`,
   "sea.crew.count": ({ count }) => `Ton équipage : ${count} sur 5`,
   "sea.home.say": ({ sea }) => `${sea} t'attend !`,
   "sea.home.islands": ({ count }) => `${count} îles à explorer`,
   "sea.home.mistLabel": ({ subject }) => `${subject}, pour plus tard`,
   "sea.home.mistSays": ({ subject }) => `${subject} : cette mer est encore dans la brume. Ce sera pour plus tard !`,
   "sea.collection.friends": ({ count }) => `${count} ${count < 2 ? "créature" : "créatures"}`,
-  "sea.collection.islands": ({ done, needed }) => `Îles terminées : ${done} sur ${needed}`,
-  "sea.collection.howTo": ({ island }) => `Cette créature vit sur l'île ${island} et sort au son du coquillage.`,
+  "sea.collection.howTo": ({ island }) => `Cette créature vit sur ${island}. Gagne toutes les étoiles de l'île pour la rencontrer !`,
   "sea.crew.says": ({ name, what }) => `${name} ${what}.`,
   "sea.grow.title": ({ name }) => `Comment ${name} grandit`,
-  "sea.grow.look": ({ look, state }) => `Forme ${look} sur 6, ${{ before: "déjà vue", now: "maintenant", later: `après ${look - 1} ${look === 2 ? "niveau terminé" : "niveaux terminés"}` }[state]}`,
-  "sea.grow.next": ({ done, needed }) => `Prochaine forme : ${done} ${done < 2 ? "île terminée" : "îles terminées"} sur ${needed}`,
+  "sea.grow.look": ({ grade, state }) => `${grade}, ${{ before: "déjà vue", now: "maintenant", later: "à venir" }[state]}`,
   "sea.grow.before": ({ name }) => `Avant, ${name} avait cette forme.`,
-  "sea.grow.later": ({ name, grades }) => `Termine ${grades} ${grades === 1 ? "niveau" : "niveaux"} en tout, et ${name} prendra cette forme !`,
-  "sea.captain.askStarter": ({ name }) => `${name} part avec toi ?`,
-  "sea.parent.reviewLine": ({ grade, date }) => `${grade}, ${date}`,
+  "sea.grow.later": ({ name }) => `Gagne toutes les étoiles de ce niveau, et ${name} ressemblera à ça !`,
 };

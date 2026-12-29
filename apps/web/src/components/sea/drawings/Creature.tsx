@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 
 import type { CreatureId } from "../../../domain/sea/creatures.js";
-import type { Look } from "../../../domain/sea/growth.js";
+import { DRAWN, type Look } from "../../../domain/sea/growth.js";
+import { NEW_FRIENDS } from "./friends.js";
 import { Drawing, Eye, INK, Line, Oval, Shape, Smile } from "./shapes.js";
 
 const Flame = ({ x, y, k }: { x: number; y: number; k: number }) => (
@@ -27,7 +28,18 @@ const Spark = ({ x, y, k }: { x: number; y: number; k: number }) => <path d="M0-
  * same form, a new form is a real evolution, with another outline.
  */
 type Three = readonly [ReactNode, ReactNode, ReactNode];
-const DRAWINGS: Record<CreatureId, { forms: Three; details: Three }> = {
+
+/** The details of a friend drawn from the recipe: more sparks at each shape. */
+const sparks = (colour: string): Three =>
+  [2, 3, 5].map((n, shape) => (
+    <>
+      {([[-30, -34], [30, -40], [-36, -14], [36, -18], [0, -56]] as const).slice(0, n).map(([x, y]) => (
+        <path key={`${x}${y}`} d="M0-6L1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6Z" transform={`translate(${x * (0.8 + shape * 0.1)} ${y})`} fill={colour} />
+      ))}
+    </>
+  )) as unknown as Three;
+
+const HAND_DRAWN: Record<"tizon" | "plouf" | "mossu" | "zwip", { forms: Three; details: Three }> = {
   tizon: {
     forms: [
       (
@@ -367,17 +379,22 @@ const DRAWINGS: Record<CreatureId, { forms: Three; details: Three }> = {
     ],
   },
 };
-/** A little bigger at every look; the last one fills the frame. */
-const SIZES: Record<Look, number> = { 1: 0.66, 2: 0.7, 3: 0.71, 4: 0.75, 5: 0.76, 6: 0.79 };
+const DRAWINGS = {
+  ...HAND_DRAWN,
+  ...Object.fromEntries(Object.entries(NEW_FRIENDS).map(([id, { forms, spark }]) => [id, { forms, details: sparks(spark) }])),
+} as Record<CreatureId, { forms: Three; details: Three }>;
+
+/** A little bigger at every step; the last one fills the frame. */
+const SIZES: Record<Look, number> = { 1: 0.66, 2: 0.69, 3: 0.71, 4: 0.73, 5: 0.75, 6: 0.77, 7: 0.79 };
 
 /** The creature inside another SVG, feet at 0,0. As a shadow it is only an outline: nobody met it yet. */
 export const CreatureShape = ({ id, look, shadow = false }: { id: CreatureId; look: Look; shadow?: boolean }) => {
-  const form = Math.floor((look - 1) / 2) as 0 | 1 | 2;
+  const { form, details } = DRAWN[look];
   return (
     <g className={shadow ? "sea-shadow" : undefined}>
       <g transform={`scale(${SIZES[look]})`}>
         {DRAWINGS[id].forms[form]}
-        {look % 2 === 0 && DRAWINGS[id].details[form]}
+        {details && DRAWINGS[id].details[form]}
       </g>
     </g>
   );

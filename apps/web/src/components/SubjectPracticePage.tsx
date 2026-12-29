@@ -34,6 +34,7 @@ import { buildMathematicsSyllabusGrade } from "../domain/curriculum/syllabus.js"
 import { syllabusLevelIntro } from "../domain/curriculum/syllabusSkills.js";
 import { isMathTopicId, mathTopicIdsForTier, mathTopicDescription, mathTopicLabel } from "../domain/curriculum/topics.js";
 import { BuildInfo } from "./BuildInfo.js";
+import { looksOf } from "../domain/sea/creatures.js";
 import { openSea, seaWorld } from "../domain/sea/seaWorlds.js";
 import { stopKey } from "../domain/sea/stars.js";
 import { recordRound, useQuest } from "../hooks/useQuest.js";
@@ -533,7 +534,7 @@ export function SubjectPracticePage() {
                 selections={session.selections}
                 timed={quest.timer || (world !== undefined && seaWorld(world)?.speed === true)}
                 crew={quest.crew}
-                look={quest.look}
+                looks={looksOf(quest)}
                 {...(world !== undefined && { tip: t(tipKey(world)) })}
                 {...(quest.captain !== null && { captain: quest.captain })}
                 onComplete={(result, { helped }) => finish(result, helped)}

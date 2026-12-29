@@ -38,7 +38,8 @@ export interface PracticeSessionProps {
   /** Creatures on board: one of them may help once per round. */
   crew?: readonly CreatureId[];
   /** How far they have grown. */
-  look?: Look;
+  /** How far each friend has grown. */
+  looks?: Partial<Record<CreatureId, Look>>;
   /** A mixed review: no powers. */
   review?: boolean;
   /** Questions composed by the caller (a review). */
@@ -53,6 +54,7 @@ export interface PracticeSessionProps {
 const DEFAULT_FEEDBACK_DELAY_MS = 1200;
 const BOOST_SECONDS = 10;
 const NO_CREW: readonly CreatureId[] = [];
+const NO_LOOKS: Partial<Record<CreatureId, Look>> = {};
 
 /** What the opt-in signals keep about a question: enough to regenerate it, nothing about the child. */
 function toSignalItem(question: NormalizedQuestion, selections: PracticeSessionSelection[]): SignalItem {
@@ -79,7 +81,7 @@ function Round({
   feedbackDelayMs,
   timed = false,
   crew = NO_CREW,
-  look = 1,
+  looks = NO_LOOKS,
   review = false,
   session,
   tip,
@@ -282,7 +284,7 @@ function Round({
                 disabled={!canHelp(id)}
                 onClick={() => askForHelp(id)}
               >
-                <Creature id={id} look={look} />
+                <Creature id={id} look={looks[id] ?? 1} />
               </button>
             ))}
           </div>

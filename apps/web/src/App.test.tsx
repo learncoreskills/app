@@ -24,10 +24,9 @@ async function addAlex(user: ReturnType<typeof userEvent.setup>): Promise<void> 
   await screen.findByRole("heading", { level: 1, name: "Who is the captain?" }, { timeout: 10000 });
 }
 
-/** Takes the default captain and the first starter. */
+/** Takes the default captain. */
 async function makeCaptain(user: ReturnType<typeof userEvent.setup>): Promise<void> {
-  await user.click(screen.getByRole("button", { name: "Next" }));
-  await user.click(screen.getByRole("button", { name: "Yes!" }));
+  await user.click(screen.getByRole("button", { name: "Done" }));
 }
 
 /** True when `b` comes after `a` in document order. */

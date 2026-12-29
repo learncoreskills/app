@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-import { GRADE_NAME, tierFromSegment } from "../../domain/atlas/atlasContinents.js";
+import { GRADE_NAME } from "../../domain/atlas/atlasContinents.js";
 import { skillsFrameworkDomains } from "../../domain/curriculum/skillsFramework.js";
 import { subjectLabelFor } from "../../domain/curriculum/subjectSyllabus.js";
 import { openSea, seaWorld, useOpenSeas } from "../../domain/sea/seaWorlds.js";
@@ -12,14 +12,13 @@ const pct = (value: number | null): string => (value === null ? "–" : `${Math.
 
 /**
  * The seas for grown-ups (080, 095): the islands the child sees as a table by topic, each grade opening down to
- * its activities, then the results of the mixed reviews by topic and the game settings. Built from the same model and
+ * its activities and the game settings. Built from the same model and
  * the same saved stars as the map, so both always agree.
  */
 export function SeaReport({ childId }: { childId: string }) {
   const { t, lang } = useTranslation();
   const atlases = useAtlases(childId, useOpenSeas()).flatMap(({ atlas }) => atlas ?? []);
   const { quest, change } = useQuest(childId);
-  const topicOf = (world: string) => atlases.flatMap((atlas) => atlas.worlds).find((w) => w.id === world)?.topicLabel ?? seaWorld(world)?.name[lang] ?? world;
 
   return (
     <>
@@ -89,30 +88,6 @@ export function SeaReport({ childId }: { childId: string }) {
           </p>
         </section>
       ))}
-      <section className="card sea-report" aria-labelledby="sea-reviews-heading">
-        <h2 id="sea-reviews-heading">{t("sea.parent.reviews")}</h2>
-        <p>{t("sea.parent.reviewsIntro")}</p>
-        {quest.reviews.length === 0 ? (
-          <p>{t("sea.parent.noReviews")}</p>
-        ) : (
-          quest.reviews.map((review) => (
-            <div key={review.at}>
-              <h3>
-                {t("sea.parent.reviewLine", { grade: GRADE_NAME[tierFromSegment(review.tier) ?? "K"][lang], date: new Date(review.at).toLocaleDateString(lang) })}
-                {": "}
-                {t(review.passed ? "sea.parent.reviewPassed" : "sea.parent.reviewAgain")}
-              </h3>
-              <ul>
-                {Object.entries(review.byWorld).map(([world, { correct, total }]) => (
-                  <li key={world}>
-                    {topicOf(world)}: {correct}/{total}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
-        )}
-      </section>
       <section className="card sea-report" aria-labelledby="sea-settings-heading">
         <h2 id="sea-settings-heading">{t("sea.parent.settings")}</h2>
         <label>

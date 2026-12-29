@@ -323,6 +323,11 @@ body.sea-open :is(.app-nav-bar, .app-nav, .app-nav-current-page, .site-footer, .
   .sea-top { height: 58px; }
   .sea-owl, .sea-owl-bar { min-height: 72px; }
 }
+/* Topics still to come (097): shapes only. */
+.sea-mist-title { position: absolute; left: 50%; top: 0; width: 180px; height: 26px; margin: 15px 0 0 -90px; border-radius: 13px; background: #c9d3d8; opacity: 0.75; }
+.sea-stop--mist .sea-stop-disc { background: #c9d3d8; border: 4px dashed #9aa8b0; opacity: 0.75; }
+.sea-stop--fresh { animation: sea-clear 0.9s both; }
+@keyframes sea-clear { from { opacity: 0.2; filter: grayscale(1) blur(3px); } }
 @media (prefers-reduced-motion: reduce) {
   .sea *, .sea-owl * { animation: none !important; transition: none !important; }
   .sea-way-boat { transform: translateX(100%); }
@@ -331,3 +336,91 @@ body.sea-open :is(.app-nav-bar, .app-nav, .app-nav-current-page, .site-footer, .
 /* While a game is on its way (096): it only shows on a slow connection, so it comes in late instead of flashing. */
 .sea-preparing { margin: 20vh auto 0; padding: 14px 22px; width: fit-content; border-radius: 999px; background: #fffaf0; color: var(--ink); font-size: 1.25rem; animation: sea-late 0.2s 0.3s both; }
 @keyframes sea-late { from { opacity: 0; } }
+
+/* ---- The island's friend (097) ---- */
+.sea-friend { display: flex; align-items: center; gap: 12px; margin: 12px 4px 4px; padding: 12px 14px; border-radius: 28px; background: linear-gradient(#fff, #fdf4e0); box-shadow: 0 6px 0 rgb(11 95 120 / 22%); }
+.sea-fill { position: relative; display: block; flex: none; width: 108px; height: 92px; }
+.sea-fill svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sea-fill-colour { clip-path: inset(var(--clip) 0 0 0); transition: clip-path .9s ease; }
+.sea-fill[data-level="1"] { animation: sea-blink 4s infinite; }
+.sea-fill[data-level="2"] { animation: sea-wiggle 3.5s infinite; }
+.sea-fill[data-level="3"] { animation: sea-peek 2.6s infinite; }
+.sea-friend-text { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.sea-friend-text strong { font: 800 20px/1.15 "Baloo 2", sans-serif; }
+.sea-friend-count { display: flex; align-items: center; gap: 6px; }
+.sea-friend-count svg { flex: none; width: 26px; height: 26px; }
+.sea-meter { display: block; height: 10px; overflow: hidden; border-radius: 999px; background: #e4ddcb; }
+.sea-meter span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ffd75a, #ffab2e); transition: width .9s ease; }
+.sea-keepsakes { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.sea-keepsake { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px dashed #b9ae93; font-size: 16px; }
+.sea-keepsake--won { border: 2px solid var(--sun-edge); background: radial-gradient(circle at 35% 30%, #fff6c9, var(--sun)); }
+.sea-won .sea-keepsake { grid-column: 1 / -1; justify-self: center; width: 64px; height: 64px; font-size: 34px; }
+.sea-won--appearing[data-state="seen"] svg { filter: grayscale(1) opacity(.55); }
+.sea-won--appearing[data-state="close"] svg { filter: saturate(.45) opacity(.8); }
+.sea-won--appearing svg { grid-column: 1 / -1; justify-self: center; width: 92px; height: 76px; }
+.sea-stop[data-stars="3"] .sea-stop-disc { box-shadow: 0 0 0 5px var(--sun), 0 0 0 7px var(--sun-edge); }
+@keyframes sea-blink { 92% { opacity: 1; } 95% { opacity: .35; } }
+@keyframes sea-wiggle { 86% { transform: rotate(0); } 90% { transform: rotate(-6deg); } 94% { transform: rotate(6deg); } }
+@keyframes sea-peek { 80% { transform: translateY(0); } 90% { transform: translateY(-9px); } }
+
+/* Collection states (097 COL-1). */
+.sea-pick--waiting { background: #e3f1f4; border-style: dashed; border-color: #fff; }
+.sea-pick--waiting[data-state="seen"] svg { filter: grayscale(1) opacity(.55); }
+.sea-pick--waiting[data-state="close"] svg { filter: saturate(.45) opacity(.8) drop-shadow(0 0 0 var(--deep)); }
+.sea-pick--waiting[data-state="close"] { border-style: dotted; border-color: var(--deep); background: #f4fafb; }
+.sea-pick-empty { display: grid; place-items: center; width: 74px; height: 74px; margin: 7px 0; border-radius: 50%; background: #c4dde3; color: #fff; font: 800 38px "Baloo 2", sans-serif; }
+
+/* ---- Look and feel: an underwater world with glossy cream cards (design target of 097) ---- */
+.sea {
+  --card: linear-gradient(#ffffff, #fdf3de);
+  --lift: 0 3px 0 rgb(214 190 140 / 55%), 0 14px 26px rgb(4 62 102 / 28%);
+  background:
+    radial-gradient(circle at 8% 38%, rgb(255 255 255 / 55%) 0 7px, transparent 8px),
+    radial-gradient(circle at 93% 57%, rgb(255 255 255 / 45%) 0 11px, transparent 12px),
+    radial-gradient(circle at 15% 72%, rgb(255 255 255 / 40%) 0 5px, transparent 6px),
+    radial-gradient(ellipse 130% 40% at 50% 0, rgb(255 255 255 / 45%), transparent 70%),
+    linear-gradient(#63d3f7 0, #25b4ea 22%, #1690d6 60%, #0e6fb8 100%);
+}
+.sea-top { position: relative; background: transparent; border-bottom: 0; }
+.sea-trail button, .sea-stars { border-radius: 999px; background: var(--card); box-shadow: var(--lift); }
+.sea-stars { padding: 4px 14px 4px 8px; }
+.sea-crew-button { box-shadow: var(--lift); border: 3px solid #fff; }
+.sea-trail li + li::before { border-color: #fff; }
+.sea-owl { border-top: 0; border-radius: 28px 28px 0 0; background: linear-gradient(#fff6de, #ffe7b3); box-shadow: 0 -6px 18px rgb(4 62 102 / 22%); }
+.sea-go { border-radius: 999px; padding-inline: 34px; background: linear-gradient(#ffe25c, #ffbb1f); box-shadow: 0 5px 0 #d98e00, 0 10px 18px rgb(160 100 0 / 28%); }
+.sea-island, .sea-map { background: transparent; }
+.sea-land { box-shadow: 0 12px 0 var(--deep), 0 24px 40px rgb(4 50 90 / 35%); }
+.sea-sheet h1 { text-shadow: 0 3px 0 rgb(4 62 102 / 45%); }
+.sea-pick:not(.sea-pick--waiting) { background: var(--card); box-shadow: var(--lift); }
+.sea-facts, .sea-card { background: var(--card); box-shadow: var(--lift); }
+
+/* Main page. */
+.sea-home { padding: 6px 16px 28px; }
+.sea-home > * { max-width: 1180px; }
+.sea-home h1 { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 16px; font-size: clamp(30px, 5vw, 46px); text-shadow: 0 4px 0 rgb(4 62 102 / 45%); }
+.sea-home h1::before, .sea-home h1::after { content: ""; width: 26px; height: 32px; background: linear-gradient(var(--sun), var(--sun)) 50% 0 / 6px 13px, linear-gradient(var(--sun), var(--sun)) 0 50% / 13px 6px, linear-gradient(var(--sun), var(--sun)) 0 100% / 13px 6px; background-repeat: no-repeat; }
+.sea-home h1::after { transform: scaleX(-1); }
+.sea-home h2 { display: flex; align-items: center; justify-content: center; gap: 14px; margin-block: 24px 14px; font-size: 23px; text-shadow: 0 2px 0 rgb(4 62 102 / 45%); }
+.sea-home h2::before, .sea-home h2::after { content: ""; flex: 0 0 34px; height: 4px; border-radius: 2px; background: rgb(255 255 255 / 70%); }
+.sea-door { border: 6px solid #fff6e3; border-radius: 30px; background: var(--card); box-shadow: var(--lift); transition: transform .18s ease, box-shadow .18s ease; }
+.sea-door:hover { transform: translateY(-4px); filter: none; box-shadow: 0 3px 0 rgb(214 190 140 / 55%), 0 22px 34px rgb(4 62 102 / 34%); }
+.sea-door-picture { border-radius: 22px 22px 18px 18px; background: linear-gradient(#5fd0f4, #1b97d4); }
+.sea-door-text { color: #0f3f73; }
+.sea-door-text strong { font-size: 28px; }
+.sea-mists { gap: 14px; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+.sea-mist { justify-content: flex-end; gap: 4px; padding: 10px 6px 12px; border-radius: 22px; background: var(--card); box-shadow: var(--lift); color: #0f3f73; transition: transform .18s ease; }
+.sea-mist:hover { transform: translateY(-3px); }
+.sea-mist-picture { max-width: 108px; }
+.sea-mist span { font: 800 16px/1.15 "Baloo 2", sans-serif; }
+.sea-home .sea-links a { background: rgb(255 255 255 / 88%); }
+@media (min-width: 1100px) { .sea-mists { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+/* Three short strokes on each side of the title. */
+.sea-home h1::before, .sea-home h1::after { width: 8px; height: 6px; border-radius: 4px; background: var(--sun); box-shadow: 0 0 0 0 var(--sun); margin: 0 14px; }
+.sea-home h1::before { box-shadow: -8px -14px 0 var(--sun), -8px 14px 0 var(--sun); transform: none; width: 18px; }
+.sea-home h1::after { box-shadow: 8px -14px 0 var(--sun), 8px 14px 0 var(--sun); transform: none; width: 18px; }
+/* The doors leave room for the seas in the mist on a low screen. */
+@media (min-width: 760px) {
+  .sea-doors .sea-door-picture { flex: none; height: clamp(150px, 34vh, 340px); }
+}
+.sea-mist-picture { max-height: 64px; }
+.sea-neighbours { background: transparent; }

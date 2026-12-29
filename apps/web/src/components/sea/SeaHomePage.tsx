@@ -1,7 +1,9 @@
 import { creatures, type CreatureId } from "../../domain/sea/creatures.js";
 import { useOpenSeas } from "../../domain/sea/seaWorlds.js";
+import { GRADE_TIER } from "../../domain/curriculum/subjectSyllabus.js";
 import { useAtlases } from "../../hooks/useAtlas.js";
-import { useGrowth } from "../../hooks/useGrowth.js";
+import { useChildGrade } from "../../hooks/useChildGrade.js";
+import { useFriends } from "../../hooks/useFriends.js";
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { useQuest } from "../../hooks/useQuest.js";
 import { CREATURE_NAMES } from "../../i18n/seaStrings.js";
@@ -37,12 +39,14 @@ export function SeaHomePage({ screen, card }: SeaHomePageProps) {
   const ready = seas.every((s) => s.ready);
   const loaded = seas.flatMap((s) => (s.ready && s.atlas !== null ? [s.atlas] : []));
   const { quest, change } = useQuest(childId);
-  useGrowth(loaded, change);
+  useFriends(loaded, change);
+  const { currentGrade } = useChildGrade(childId);
+  const tier = currentGrade === null ? "K" : GRADE_TIER[currentGrade];
   const stars = ready ? loaded.reduce((sum, atlas) => sum + atlas.stars, 0) : Object.values(quest.stars).reduce<number>((sum, n) => sum + n, 0);
 
   const homeCrumb: Crumb = { label: t("sea.home.short"), icon: <HomePicture />, onBack: () => sail.up("home", HOME_PATH) };
   if (childId === null) return <NoPlayer crumbs={[homeCrumb]} title={t(screen === "home" ? "sea.home.title" : "sea.collection.title")} />;
-  if (quest.captain === null || quest.friends.length === 0) return <FirstCaptain childId={childId} stars={stars} />;
+  if (quest.captain === null) return <FirstCaptain childId={childId} stars={stars} />;
   const captain = quest.captain;
 
   const view = ((): View => {
@@ -65,14 +69,13 @@ export function SeaHomePage({ screen, card }: SeaHomePageProps) {
       case "home":
         return <SeasHome quest={quest} captain={captain} seas={seas} />;
       case "collection":
-        return <SeaCollection quest={quest} captain={captain} />;
+        return <SeaCollection quest={quest} captain={captain} atlases={loaded} tier={tier} />;
       case "creature":
-        return <SeaCreaturePage id={v.id} quest={quest} atlases={loaded} change={change} />;
+        return <SeaCreaturePage id={v.id} quest={quest} atlases={loaded} tier={tier} change={change} />;
       case "captain":
         return (
           <CaptainMaker
             look={captain}
-            needsStarter={false}
             onDone={(look) => {
               change((q) => ({ ...q, captain: look }));
               sail.up("collection", COLLECTION_PATH);

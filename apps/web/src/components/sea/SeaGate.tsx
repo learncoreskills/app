@@ -19,7 +19,7 @@ export function NoPlayer({ crumbs, title }: { crumbs: Crumb[]; title: string }) 
   );
 }
 
-/** Before any screen of the game: the child makes a captain and picks a first friend. The page itself follows. */
+/** Before any screen of the game: the child makes a captain. The page itself follows. */
 export function FirstCaptain({ childId, stars }: { childId: string; stars: number }) {
   const { t } = useTranslation();
   const { quest, change } = useQuest(childId);
@@ -27,8 +27,7 @@ export function FirstCaptain({ childId, stars }: { childId: string; stars: numbe
     <SeaFrame crumbs={[{ label: t("sea.captain.short") }]} stars={stars}>
       <CaptainMaker
         look={quest.captain}
-        needsStarter={quest.friends.length === 0}
-        onDone={(captain, starter) => change((q) => ({ ...q, captain, ...(starter === null ? {} : { friends: [starter], crew: [starter] }) }))}
+        onDone={(captain) => change((q) => ({ ...q, captain }))}
       />
     </SeaFrame>
   );
