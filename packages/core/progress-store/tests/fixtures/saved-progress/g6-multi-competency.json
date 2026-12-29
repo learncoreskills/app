@@ -1,0 +1,1099 @@
+{
+ "description": "g6-multi-competency",
+ "children": [
+  {
+   "id": "c-g6",
+   "signals": [
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 4590,
+     "timestamp": 1760000000000,
+     "questionId": "ratios-g6-0",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 3992,
+     "timestamp": 1760000060000,
+     "questionId": "ratios-g6-1",
+     "correctAnswer": 6,
+     "submittedAnswer": 6,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 3868,
+     "timestamp": 1760000120000,
+     "questionId": "ratios-g6-2",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 3332,
+     "timestamp": 1760000180000,
+     "questionId": "ratios-g6-3",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": false,
+     "timeMs": 2417,
+     "timestamp": 1760000240000,
+     "questionId": "ratios-g6-4",
+     "correctAnswer": 12,
+     "submittedAnswer": 13,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 4462,
+     "timestamp": 1760000300000,
+     "questionId": "ratios-g6-5",
+     "correctAnswer": 14,
+     "submittedAnswer": 14,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 1555,
+     "timestamp": 1760000360000,
+     "questionId": "ratios-g6-6",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 2701,
+     "timestamp": 1760000420000,
+     "questionId": "ratios-g6-7",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": false,
+     "timeMs": 2652,
+     "timestamp": 1760000480000,
+     "questionId": "ratios-g6-8",
+     "correctAnswer": 6,
+     "submittedAnswer": 7,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 4393,
+     "timestamp": 1760000540000,
+     "questionId": "ratios-g6-9",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 1576,
+     "timestamp": 1760000600000,
+     "questionId": "ratios-g6-10",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 2333,
+     "timestamp": 1760000660000,
+     "questionId": "ratios-g6-11",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 1993,
+     "timestamp": 1760000720000,
+     "questionId": "ratios-g6-12",
+     "correctAnswer": 14,
+     "submittedAnswer": 14,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 5466,
+     "timestamp": 1760000780000,
+     "questionId": "ratios-g6-13",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 1823,
+     "timestamp": 1760000840000,
+     "questionId": "ratios-g6-14",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 2768,
+     "timestamp": 1760000900000,
+     "questionId": "ratios-g6-15",
+     "correctAnswer": 6,
+     "submittedAnswer": 6,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 5442,
+     "timestamp": 1760000960000,
+     "questionId": "ratios-g6-16",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 3044,
+     "timestamp": 1760001020000,
+     "questionId": "ratios-g6-17",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 4976,
+     "timestamp": 1760001080000,
+     "questionId": "ratios-g6-18",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 5015,
+     "timestamp": 1760001140000,
+     "questionId": "ratios-g6-19",
+     "correctAnswer": 14,
+     "submittedAnswer": 14,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 4720,
+     "timestamp": 1760001200000,
+     "questionId": "ratios-g6-20",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 2058,
+     "timestamp": 1760001260000,
+     "questionId": "ratios-g6-21",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 3810,
+     "timestamp": 1760001320000,
+     "questionId": "ratios-g6-22",
+     "correctAnswer": 6,
+     "submittedAnswer": 6,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 4615,
+     "timestamp": 1760001380000,
+     "questionId": "ratios-g6-23",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 1532,
+     "timestamp": 1760001440000,
+     "questionId": "ratios-g6-24",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": false,
+     "timeMs": 2866,
+     "timestamp": 1760001500000,
+     "questionId": "ratios-g6-25",
+     "correctAnswer": 12,
+     "submittedAnswer": 13,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 4998,
+     "timestamp": 1760001560000,
+     "questionId": "ratios-g6-26",
+     "correctAnswer": 14,
+     "submittedAnswer": 14,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 2200,
+     "timestamp": 1760001620000,
+     "questionId": "ratios-g6-27",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 2615,
+     "timestamp": 1760001680000,
+     "questionId": "ratios-g6-28",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": false,
+     "timeMs": 1554,
+     "timestamp": 1760001740000,
+     "questionId": "ratios-g6-29",
+     "correctAnswer": 6,
+     "submittedAnswer": 7,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 4534,
+     "timestamp": 1760001800000,
+     "questionId": "ratios-g6-30",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 4143,
+     "timestamp": 1760001860000,
+     "questionId": "ratios-g6-31",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 1819,
+     "timestamp": 1760001920000,
+     "questionId": "ratios-g6-32",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 3598,
+     "timestamp": 1760001980000,
+     "questionId": "ratios-g6-33",
+     "correctAnswer": 14,
+     "submittedAnswer": 14,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 5220,
+     "timestamp": 1760002040000,
+     "questionId": "ratios-g6-34",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 4438,
+     "timestamp": 1760002100000,
+     "questionId": "ratios-g6-35",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": false,
+     "timeMs": 2640,
+     "timestamp": 1760002160000,
+     "questionId": "ratios-g6-36",
+     "correctAnswer": 6,
+     "submittedAnswer": 7,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 4926,
+     "timestamp": 1760002220000,
+     "questionId": "ratios-g6-37",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 3815,
+     "timestamp": 1760002280000,
+     "questionId": "ratios-g6-38",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": false,
+     "timeMs": 4309,
+     "timestamp": 1760002340000,
+     "questionId": "ratios-g6-39",
+     "correctAnswer": 12,
+     "submittedAnswer": 13,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 1939,
+     "timestamp": 1760002400000,
+     "questionId": "ratios-g6-40",
+     "correctAnswer": 14,
+     "submittedAnswer": 14,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 3617,
+     "timestamp": 1760002460000,
+     "questionId": "ratios-g6-41",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 2508,
+     "timestamp": 1760002520000,
+     "questionId": "ratios-g6-42",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 2054,
+     "timestamp": 1760002580000,
+     "questionId": "ratios-g6-43",
+     "correctAnswer": 6,
+     "submittedAnswer": 6,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 2806,
+     "timestamp": 1760002640000,
+     "questionId": "ratios-g6-44",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 4072,
+     "timestamp": 1760002700000,
+     "questionId": "ratios-g6-45",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 1890,
+     "timestamp": 1760002760000,
+     "questionId": "ratios-g6-46",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 5327,
+     "timestamp": 1760002820000,
+     "questionId": "ratios-g6-47",
+     "correctAnswer": 14,
+     "submittedAnswer": 14,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 4311,
+     "timestamp": 1760002880000,
+     "questionId": "ratios-g6-48",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 1908,
+     "timestamp": 1760002940000,
+     "questionId": "ratios-g6-49",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 5226,
+     "timestamp": 1760003000000,
+     "questionId": "ratios-g6-50",
+     "correctAnswer": 6,
+     "submittedAnswer": 6,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 1945,
+     "timestamp": 1760003060000,
+     "questionId": "ratios-g6-51",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 3111,
+     "timestamp": 1760003120000,
+     "questionId": "ratios-g6-52",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 3185,
+     "timestamp": 1760003180000,
+     "questionId": "ratios-g6-53",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": false,
+     "timeMs": 2745,
+     "timestamp": 1760003240000,
+     "questionId": "ratios-g6-54",
+     "correctAnswer": 14,
+     "submittedAnswer": 15,
+     "grade": 6
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 1509,
+     "timestamp": 1760010000000,
+     "questionId": "ratios-g5-0",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": false,
+     "timeMs": 2308,
+     "timestamp": 1760010060000,
+     "questionId": "ratios-g5-1",
+     "correctAnswer": 6,
+     "submittedAnswer": 7,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 1783,
+     "timestamp": 1760010120000,
+     "questionId": "ratios-g5-2",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 5183,
+     "timestamp": 1760010180000,
+     "questionId": "ratios-g5-3",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": false,
+     "timeMs": 2340,
+     "timestamp": 1760010240000,
+     "questionId": "ratios-g5-4",
+     "correctAnswer": 12,
+     "submittedAnswer": 13,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": false,
+     "timeMs": 3030,
+     "timestamp": 1760010300000,
+     "questionId": "ratios-g5-5",
+     "correctAnswer": 14,
+     "submittedAnswer": 15,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 1706,
+     "timestamp": 1760010360000,
+     "questionId": "ratios-g5-6",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 4636,
+     "timestamp": 1760010420000,
+     "questionId": "ratios-g5-7",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": false,
+     "timeMs": 3424,
+     "timestamp": 1760010480000,
+     "questionId": "ratios-g5-8",
+     "correctAnswer": 6,
+     "submittedAnswer": 7,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 2296,
+     "timestamp": 1760010540000,
+     "questionId": "ratios-g5-9",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": false,
+     "timeMs": 5280,
+     "timestamp": 1760010600000,
+     "questionId": "ratios-g5-10",
+     "correctAnswer": 10,
+     "submittedAnswer": 11,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 5279,
+     "timestamp": 1760010660000,
+     "questionId": "ratios-g5-11",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": false,
+     "timeMs": 5435,
+     "timestamp": 1760010720000,
+     "questionId": "ratios-g5-12",
+     "correctAnswer": 14,
+     "submittedAnswer": 15,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": false,
+     "timeMs": 5277,
+     "timestamp": 1760010780000,
+     "questionId": "ratios-g5-13",
+     "correctAnswer": 16,
+     "submittedAnswer": 17,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": false,
+     "timeMs": 5277,
+     "timestamp": 1760010840000,
+     "questionId": "ratios-g5-14",
+     "correctAnswer": 4,
+     "submittedAnswer": 5,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 3710,
+     "timestamp": 1760010900000,
+     "questionId": "ratios-g5-15",
+     "correctAnswer": 6,
+     "submittedAnswer": 6,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 2667,
+     "timestamp": 1760010960000,
+     "questionId": "ratios-g5-16",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 4825,
+     "timestamp": 1760011020000,
+     "questionId": "ratios-g5-17",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 3826,
+     "timestamp": 1760011080000,
+     "questionId": "ratios-g5-18",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 5041,
+     "timestamp": 1760011140000,
+     "questionId": "ratios-g5-19",
+     "correctAnswer": 14,
+     "submittedAnswer": 14,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 5001,
+     "timestamp": 1760011200000,
+     "questionId": "ratios-g5-20",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": false,
+     "timeMs": 3792,
+     "timestamp": 1760011260000,
+     "questionId": "ratios-g5-21",
+     "correctAnswer": 4,
+     "submittedAnswer": 5,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 4908,
+     "timestamp": 1760011320000,
+     "questionId": "ratios-g5-22",
+     "correctAnswer": 6,
+     "submittedAnswer": 6,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": false,
+     "timeMs": 2317,
+     "timestamp": 1760011380000,
+     "questionId": "ratios-g5-23",
+     "correctAnswer": 8,
+     "submittedAnswer": 9,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 2948,
+     "timestamp": 1760011440000,
+     "questionId": "ratios-g5-24",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": false,
+     "timeMs": 1586,
+     "timestamp": 1760011500000,
+     "questionId": "ratios-g5-25",
+     "correctAnswer": 12,
+     "submittedAnswer": 13,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 2668,
+     "timestamp": 1760011560000,
+     "questionId": "ratios-g5-26",
+     "correctAnswer": 14,
+     "submittedAnswer": 14,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 2710,
+     "timestamp": 1760011620000,
+     "questionId": "ratios-g5-27",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 2991,
+     "timestamp": 1760011680000,
+     "questionId": "ratios-g5-28",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "tier": 5
+    },
+    {
+     "competencyId": "ratios",
+     "correct": true,
+     "timeMs": 2942,
+     "timestamp": 1760011740000,
+     "questionId": "ratios-g5-29",
+     "correctAnswer": 6,
+     "submittedAnswer": 6,
+     "tier": 5
+    },
+    {
+     "competencyId": "algebra",
+     "correct": true,
+     "timeMs": 1747,
+     "timestamp": 1760020000000,
+     "questionId": "algebra-g6-0",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "grade": 6
+    },
+    {
+     "competencyId": "algebra",
+     "correct": false,
+     "timeMs": 4296,
+     "timestamp": 1760020060000,
+     "questionId": "algebra-g6-1",
+     "correctAnswer": 6,
+     "submittedAnswer": 7,
+     "grade": 6
+    },
+    {
+     "competencyId": "algebra",
+     "correct": true,
+     "timeMs": 3122,
+     "timestamp": 1760020120000,
+     "questionId": "algebra-g6-2",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "grade": 6
+    },
+    {
+     "competencyId": "algebra",
+     "correct": true,
+     "timeMs": 2459,
+     "timestamp": 1760020180000,
+     "questionId": "algebra-g6-3",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "grade": 6
+    },
+    {
+     "competencyId": "algebra",
+     "correct": true,
+     "timeMs": 4419,
+     "timestamp": 1760020240000,
+     "questionId": "algebra-g6-4",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "grade": 6
+    },
+    {
+     "competencyId": "algebra",
+     "correct": true,
+     "timeMs": 2123,
+     "timestamp": 1760020300000,
+     "questionId": "algebra-g6-5",
+     "correctAnswer": 14,
+     "submittedAnswer": 14,
+     "grade": 6
+    },
+    {
+     "competencyId": "algebra",
+     "correct": true,
+     "timeMs": 3573,
+     "timestamp": 1760020360000,
+     "questionId": "algebra-g6-6",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "grade": 6
+    },
+    {
+     "competencyId": "algebra",
+     "correct": true,
+     "timeMs": 2971,
+     "timestamp": 1760020420000,
+     "questionId": "algebra-g6-7",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "grade": 6
+    },
+    {
+     "competencyId": "algebra",
+     "correct": true,
+     "timeMs": 3638,
+     "timestamp": 1760020480000,
+     "questionId": "algebra-g6-8",
+     "correctAnswer": 6,
+     "submittedAnswer": 6,
+     "grade": 6
+    },
+    {
+     "competencyId": "algebra",
+     "correct": true,
+     "timeMs": 5411,
+     "timestamp": 1760020540000,
+     "questionId": "algebra-g6-9",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "grade": 6
+    },
+    {
+     "competencyId": "algebra",
+     "correct": true,
+     "timeMs": 5011,
+     "timestamp": 1760020600000,
+     "questionId": "algebra-g6-10",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "grade": 6
+    },
+    {
+     "competencyId": "algebra",
+     "correct": true,
+     "timeMs": 2074,
+     "timestamp": 1760020660000,
+     "questionId": "algebra-g6-11",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "grade": 6
+    },
+    {
+     "competencyId": "algebra",
+     "correct": true,
+     "timeMs": 2663,
+     "timestamp": 1760020720000,
+     "questionId": "algebra-g6-12",
+     "correctAnswer": 14,
+     "submittedAnswer": 14,
+     "grade": 6
+    },
+    {
+     "competencyId": "algebra",
+     "correct": true,
+     "timeMs": 4547,
+     "timestamp": 1760020780000,
+     "questionId": "algebra-g6-13",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "grade": 6
+    },
+    {
+     "competencyId": "algebra",
+     "correct": true,
+     "timeMs": 5151,
+     "timestamp": 1760020840000,
+     "questionId": "algebra-g6-14",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "grade": 6
+    },
+    {
+     "competencyId": "algebra",
+     "correct": true,
+     "timeMs": 3986,
+     "timestamp": 1760020900000,
+     "questionId": "algebra-g6-15",
+     "correctAnswer": 6,
+     "submittedAnswer": 6,
+     "grade": 6
+    },
+    {
+     "competencyId": "algebra",
+     "correct": true,
+     "timeMs": 5363,
+     "timestamp": 1760020960000,
+     "questionId": "algebra-g6-16",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "grade": 6
+    },
+    {
+     "competencyId": "algebra",
+     "correct": true,
+     "timeMs": 5184,
+     "timestamp": 1760021020000,
+     "questionId": "algebra-g6-17",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "grade": 6
+    },
+    {
+     "competencyId": "algebra",
+     "correct": true,
+     "timeMs": 1659,
+     "timestamp": 1760021080000,
+     "questionId": "algebra-g6-18",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "grade": 6
+    },
+    {
+     "competencyId": "algebra",
+     "correct": true,
+     "timeMs": 2927,
+     "timestamp": 1760021140000,
+     "questionId": "algebra-g6-19",
+     "correctAnswer": 14,
+     "submittedAnswer": 14,
+     "grade": 6
+    },
+    {
+     "competencyId": "algebra",
+     "correct": true,
+     "timeMs": 1580,
+     "timestamp": 1760021200000,
+     "questionId": "algebra-g6-20",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "grade": 6
+    },
+    {
+     "competencyId": "algebra",
+     "correct": true,
+     "timeMs": 4572,
+     "timestamp": 1760021260000,
+     "questionId": "algebra-g6-21",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "grade": 6
+    }
+   ]
+  }
+ ],
+ "expectedMastery": {
+  "c-g6": {
+   "algebra|6": {
+    "percentage": 100,
+    "mastered": true,
+    "attemptsConsidered": 20
+   },
+   "ratios|5": {
+    "percentage": 63.33333333333333,
+    "mastered": false,
+    "attemptsConsidered": 30
+   },
+   "ratios|6": {
+    "percentage": 85,
+    "mastered": true,
+    "attemptsConsidered": 20
+   }
+  }
+ }
+}

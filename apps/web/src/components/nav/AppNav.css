@@ -1,0 +1,478 @@
+/* 023-persistent-nav-menu: shared structural layout for AppNav, fixed/sticky on every page.
+   Skin-specific colors come from App.css (--playful) / docs.css (--professional) tokens via the
+   app-nav--playful / app-nav--professional modifier classes below, not new colors here. */
+
+.app-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+}
+
+.app-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+}
+
+/* Logo, left of the current-page breadcrumb, linking back to Home on every page/skin. */
+.app-nav-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  border-radius: 0.4rem;
+  transition: background-color 0.2s;
+}
+
+.app-nav-logo,
+.app-nav-logo:hover,
+.app-nav-logo:focus,
+.app-nav-logo:active,
+.app-nav-logo:visited {
+  text-decoration: none;
+  color: inherit;
+}
+
+.app-nav-logo:hover,
+.app-nav-logo:focus-visible {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+/* Breadcrumb ("Home | Mathematics") sits in a slim card under the menu bar. */
+.app-nav-breadcrumb-card {
+  width: fit-content;
+  max-width: calc(100% - 2.5rem);
+  margin: 0.75rem 1.25rem 0.5rem;
+  padding: 0.15rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--color-card, #fff);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.app-nav-logo img {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.4rem;
+}
+
+.app-nav-brand {
+  margin-left: 0.5rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.app-nav-current-page {
+  font-weight: 700;
+}
+
+/* someimprovements.md (follow-up to #4): both breadcrumb segments ("Home" and the current page)
+   are now real links; inherit the surrounding color/weight instead of the browser's default link
+   blue, and only hint clickability on hover/focus. */
+.app-nav-breadcrumb-home,
+.app-nav-breadcrumb-current {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+
+.app-nav-breadcrumb-home:hover,
+.app-nav-breadcrumb-home:focus-visible,
+.app-nav-breadcrumb-current:hover,
+.app-nav-breadcrumb-current:focus-visible {
+  text-decoration: underline;
+}
+
+.app-nav-menu-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  flex-shrink: 0;
+}
+
+.app-nav-menu-button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.app-nav-menu-button.is-open {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.app-nav-menu-panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 200px;
+  background: var(--color-card, white);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  animation: slideDown 0.2s ease-out;
+  border-radius: 4px;
+  margin-top: 0.5rem;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-nav-menu-panel .app-nav-links {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0.5rem;
+}
+
+.app-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.app-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+/* someimprovements.md #5: .app-nav-child and .app-nav-language are links (to the
+   SwitchKidCard/SwitchLanguageCard on Home) rather than plain display text, so they need the
+   anchor defaults reset and a hover cue that says "clickable". */
+.app-nav-child,
+.app-nav-language {
+  text-decoration: none;
+  color: inherit;
+  border-radius: 0.4rem;
+  padding: 0.15rem 0.35rem;
+  margin: -0.15rem -0.35rem;
+  transition: background-color 0.2s;
+}
+
+.app-nav-child:hover,
+.app-nav-child:focus-visible,
+.app-nav-language:hover,
+.app-nav-language:focus-visible {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.app-nav-child {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.app-nav-child .app-nav-child-avatar {
+  width: 1.8rem;
+  height: 1.8rem;
+  font-size: 1rem;
+}
+
+.app-nav-child-invite {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+}
+
+/* menu-restructure amendment: the child/grade block and the single selected-language flag now
+   live directly in .app-nav-bar (always visible, never behind .app-nav-details), grouped together
+   in .app-nav-status so they sit as one unit between the current-page label and the Menu
+   disclosure. */
+.app-nav-status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.app-nav-language {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  /* 028-french-localization (FR-009): was `white-space: nowrap` — "Anglais"/"Français" run
+     slightly longer than "English"/"French" and this sits in a wrapping flex row
+     (.app-nav-status), so it isn't intentionally space-constrained. */
+  font-size: 0.9rem;
+}
+
+.language-flag-control {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.language-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 2px solid transparent;
+  background: transparent;
+  border-radius: 999px;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+/* someimprovements.md #3: SVG flag icon replacing the emoji, which rendered as plain "FR"/"GB"
+   text on Windows (no bundled flag glyphs in its default emoji font). */
+.language-flag-icon {
+  display: inline-flex;
+  border-radius: 2px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.language-flag.is-selected {
+  border-color: currentColor;
+  font-weight: 700;
+}
+
+/* Playful skin (home / subject pages) — reuses App.css's tokens */
+
+.app-nav--playful {
+  background: var(--color-card);
+  box-shadow: var(--shadow-soft);
+}
+
+.app-nav-breadcrumb-card--playful .app-nav-current-page {
+  font-family: var(--font-display);
+  color: var(--color-sea-dark);
+}
+
+.app-nav--playful .app-nav-link {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-ink-soft);
+  text-decoration: none;
+}
+
+.app-nav--playful .app-nav-link:hover,
+.app-nav--playful .app-nav-link:focus-visible {
+  color: var(--color-sea-dark);
+  text-decoration: underline;
+}
+
+.app-nav--playful .app-nav-details-summary,
+.app-nav--playful .app-nav-child-name,
+.app-nav--playful .app-nav-child-invite,
+.app-nav--playful .app-nav-language {
+  color: var(--color-ink);
+}
+
+/* Professional skin (docs / blog / parent area) — now identical to the playful skin so every
+   page shares the main page's look. Kept as a separate class so AppNav's skin logic is unchanged. */
+
+.app-nav--professional {
+  background: var(--color-card);
+  box-shadow: var(--shadow-soft);
+}
+
+.app-nav-breadcrumb-card--professional .app-nav-current-page {
+  font-family: var(--font-display);
+  color: var(--color-sea-dark);
+}
+
+.app-nav--professional .app-nav-link {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-ink-soft);
+  text-decoration: none;
+}
+
+.app-nav--professional .app-nav-link:hover,
+.app-nav--professional .app-nav-link:focus-visible {
+  color: var(--color-sea-dark);
+  text-decoration: underline;
+}
+
+.app-nav--professional .app-nav-details-summary,
+.app-nav--professional .app-nav-child-name,
+.app-nav--professional .app-nav-child-invite,
+.app-nav--professional .app-nav-language {
+  color: var(--color-ink);
+}
+
+@media (max-width: 768px) {
+  .app-nav-bar {
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .app-nav-status {
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .app-nav-language {
+    font-size: 0.8rem;
+  }
+
+  .app-nav-current-page {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-nav-bar {
+    flex-wrap: wrap;
+  }
+
+  .app-nav-status {
+    order: 2;
+    width: 100%;
+  }
+
+  .app-nav-logo {
+    order: 0;
+  }
+
+  .app-nav-current-page {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .app-nav-menu-button {
+    order: 3;
+  }
+
+  .app-nav-child-name {
+    display: none;
+  }
+
+  .app-nav-language {
+    flex-basis: 100%;
+  }
+}
+
+/* 060: the single ↑ "up" control. Phone only; wide screens use the breadcrumb's parent crumb. */
+.app-nav-up {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin-right: 0.5rem;
+  border-radius: 0.5rem;
+  color: inherit;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.app-nav-up:hover,
+.app-nav-up:focus-visible {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 480px) {
+  .app-nav-breadcrumb-card {
+    display: flex;
+    align-items: center;
+  }
+
+  .app-nav-up {
+    display: inline-flex;
+  }
+
+  /* The trail's earlier crumbs duplicate the ↑ button on a phone; only the current page stays. */
+  .app-nav-trail {
+    display: none;
+  }
+}
+
+/* Mobile usability (AdSense): tap targets at least 48px and nav text at least 16px on phones. */
+@media (max-width: 640px) {
+  .app-nav-logo,
+  .app-nav-menu-button,
+  .app-nav-child,
+  .app-nav-language {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  .app-nav-child-name,
+  .app-nav-child-invite,
+  .app-nav-language,
+  .app-nav-current-page {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-nav-up,
+  .app-nav-breadcrumb-current {
+    display: inline-flex;
+    align-items: center;
+    min-width: 48px;
+    min-height: 48px;
+  }
+}
+
+/* The top bar of the game: water, with everything on it as a cream pill. */
+.app-nav.app-nav--playful,
+.app-nav.app-nav--professional { position: relative; background: #25b4ea; box-shadow: none; }
+/* Child pages: the water behind shows through. Grown-up pages: a calm beach, the sea ending in a wave under the bar. */
+body:has(.app-shell, .home-space, .math-tips, .mental-math) .app-nav { background: transparent; }
+body:not(:has(.app-shell, .home-space, .math-tips, .mental-math)) .app-nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='16'%3E%3Cpath d='M0 0H64V4Q48 20 32 4T0 4Z' fill='%2325b4ea'/%3E%3C/svg%3E") repeat-x;
+  pointer-events: none;
+}
+.app-nav-breadcrumb-card { margin-top: 1.5rem; }
+.app-nav .app-nav-logo,
+.app-nav .app-nav-child,
+.app-nav .app-nav-language,
+.app-nav .app-nav-menu-button {
+  min-height: 46px;
+  min-width: 46px;
+  margin: 0;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--lift);
+  color: var(--navy);
+}
+.app-nav .app-nav-child-invite { border: 0; padding: 0; color: var(--navy); }
+.app-nav .app-nav-child { flex-wrap: nowrap; }
+@media (max-width: 480px) { .app-nav .app-nav-language { flex-basis: auto; } }
+.app-nav-logo-owl { width: 2rem; height: 2.1rem; }
+.app-nav-brand { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; color: var(--navy); }
+.app-nav-breadcrumb-card { border-radius: 999px; background: var(--card); box-shadow: var(--lift); color: var(--navy); font-family: var(--font-display); font-weight: 700; padding: 0.3rem 1rem; }
+.app-nav .app-nav-breadcrumb-card .app-nav-current-page { color: var(--navy); }
+.app-nav-menu-panel { border: 3px solid var(--card-edge); border-radius: 22px; }

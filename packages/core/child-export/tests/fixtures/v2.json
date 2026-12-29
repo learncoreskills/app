@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "exportedAt": 1757923200000,
+  "profile": {
+    "id": "fixture-child-2",
+    "alias": "Sample Child Two",
+    "createdAt": 1757836800000,
+    "currentGrade": 2
+  },
+  "masterySignals": [
+    {
+      "competencyId": "math.addition.mental",
+      "tier": 1,
+      "correct": true,
+      "timeMs": 2900,
+      "timestamp": 1757836860000,
+      "questionId": "q1"
+    },
+    {
+      "competencyId": "math.addition.mental",
+      "tier": 2,
+      "correct": true,
+      "timeMs": 2600,
+      "timestamp": 1757923140000,
+      "questionId": "q2"
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+/*
+  Professional/calm theme for the parent-/teacher-facing documentation & blog area (FR-007).
+  Restrained rather than playful in execution, but shares brand identity (core color) with
+  App.css's child-facing look rather than an unrelated palette — same brand, two audiences
+  (SC-003; vision.md "Look & feel": "Same brand identity as the child-facing UI (shared
+  logo/name/core color) so both surfaces are recognizably one product, but restrained rather
+  than playful in execution"). someimprovements.md #12: the previous blue-gray accent
+  (#2f5d8a) read as an unrelated product; --docs-color-accent now derives from App.css's
+  --color-sea-dark so the two surfaces are recognizably one product.
+
+  App.css sets `background`, `font-family`, and `color` on the global `body` element — those are
+  inherited/cascading properties that would otherwise bleed into this area, so .docs-theme
+  explicitly resets all three on itself rather than merely adding new rules alongside body's
+  (see 010-docs-and-blog/research.md Decision — /speckit-analyze finding C1).
+*/
+
+.docs-theme {
+  /* Aliased to App.css's tokens so the docs/blog/parent area looks like the main page. */
+  --docs-color-bg: transparent;
+  --docs-color-surface: var(--color-card);
+  --docs-color-border: rgba(11, 95, 120, 0.15);
+  --docs-color-text: var(--color-ink);
+  --docs-color-text-muted: var(--color-ink-soft);
+  --docs-color-accent: var(--color-sea-dark);
+  --docs-color-accent-soft: rgba(11, 95, 120, 0.1);
+  --docs-font: var(--font-body);
+  --docs-font-ui: var(--font-body);
+
+  min-height: 100vh;
+  /* body's playful gradient shows through — no background override here. */
+  background: none;
+  font-family: var(--docs-font);
+  color: var(--docs-color-text);
+  line-height: 1.6;
+}
+
+.docs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--docs-color-border);
+  background: var(--docs-color-surface);
+  font-family: var(--docs-font-ui);
+}
+
+.docs-nav a {
+  color: var(--docs-color-accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.docs-nav a:hover,
+.docs-nav a:focus-visible {
+  text-decoration: underline;
+}
+
+.docs-nav .docs-nav-back {
+  margin-left: auto;
+  color: var(--docs-color-text-muted);
+  font-weight: 400;
+}
+
+/* Bare layout column, same footprint as App.css's .app-shell — the card look now comes from
+   individual .card sections stacked inside (docs/blog index pages) or a single .card the page
+   component renders itself (DocPage/BlogPostPage's reading pane), not from this wrapper. */
+.docs-main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+.docs-badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-family: var(--docs-font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.docs-theme .build-info {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 1.5rem 2rem;
+  text-align: center;
+  font-family: var(--docs-font-ui);
+  font-size: 0.75rem;
+  color: var(--docs-color-text-muted);
+}
+
+.docs-badge-shipped {
+  background: #e3f2e7;
+  color: #2a6e3f;
+}
+
+.docs-badge-in-progress {
+  background: #fdf1dc;
+  color: #8a5a12;
+}
+
+.docs-badge-planned {
+  background: var(--docs-color-accent-soft);
+  color: var(--docs-color-accent);
+}
+
+.docs-entry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.docs-entry-list li {
+  border: 1px solid var(--docs-color-border);
+  border-radius: 8px;
+  background: var(--docs-color-surface);
+  padding: 0.9rem 1.1rem;
+}
+
+.docs-entry-list a {
+  color: var(--docs-color-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.docs-entry-list a:hover,
+.docs-entry-list a:focus-visible {
+  color: var(--docs-color-accent);
+}
+
+.docs-entry-meta {
+  font-family: var(--docs-font-ui);
+  font-size: 0.85rem;
+  color: var(--docs-color-text-muted);
+  margin-top: 0.25rem;
+}
+
+.docs-entry-summary {
+  margin: 0.5rem 0 0;
+  color: var(--docs-color-text);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.docs-pagination {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.docs-pagination button {
+  font-family: var(--docs-font-ui);
+  font-size: 0.85rem;
+  border: 1px solid var(--docs-color-border);
+  border-radius: 6px;
+  background: var(--docs-color-surface);
+  color: var(--docs-color-text);
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+}
+
+.docs-pagination button:hover:not(:disabled),
+.docs-pagination button:focus-visible:not(:disabled) {
+  color: var(--docs-color-accent);
+  border-color: var(--docs-color-accent);
+}
+
+.docs-pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.docs-category-heading {
+  font-family: var(--docs-font-ui);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--docs-color-text-muted);
+  margin: 2rem 0 0.75rem;
+}
+
+.docs-markdown h1,
+.docs-markdown h2,
+.docs-markdown h3,
+.docs-main h1,
+.docs-main h2 {
+  font-family: var(--font-display);
+  color: var(--color-sea-dark);
+}
+
+.docs-markdown table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+.docs-markdown th,
+.docs-markdown td {
+  border: 1px solid var(--docs-color-border);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+}
+
+.docs-markdown code {
+  background: var(--docs-color-accent-soft);
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+/* 012-progression-radar-chart: GradeSelector and RadarChart, kept within the calm/professional
+   parent-area palette (FR-009) via the existing --docs-color-* tokens above, not new colors. */
+
+.grade-selector-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--docs-font-ui);
+}
+
+.grade-selector-option {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--docs-color-border);
+  border-radius: 999px;
+  background: var(--docs-color-surface);
+  color: var(--docs-color-text);
+  font-family: var(--docs-font-ui);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.grade-selector-option:hover,
+.grade-selector-option:focus-visible {
+  border-color: var(--docs-color-accent);
+}
+
+.grade-selector-option[aria-checked="true"] {
+  background: var(--docs-color-accent);
+  border-color: var(--docs-color-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.radar-chart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+.radar-chart-svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 046 US2: stacked per-subject webs stay within the viewport (viewBox already includes a
+   horizontal label margin, so scaling to 100% width at 360px does not clip labels). */
+.subject-web {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.radar-chart-spoke {
+  stroke: var(--docs-color-text-muted);
+}
+
+.radar-chart-spoke-muted {
+  stroke: var(--docs-color-border);
+  stroke-dasharray: 3, 3;
+}
+
+.radar-chart-ring {
+  stroke: var(--docs-color-border);
+}
+
+.radar-chart-ring-label {
+  fill: var(--docs-color-text-muted);
+}
+
+.radar-chart-label {
+  fill: var(--docs-color-text);
+}
+
+.radar-chart-label-muted {
+  fill: var(--docs-color-text-muted);
+}
+
+.radar-chart-target-shape {
+  stroke: var(--docs-color-accent);
+  stroke-dasharray: 4, 3;
+}
+
+.radar-chart-current-shape {
+  fill: var(--docs-color-accent);
+  fill-opacity: 0.25;
+  stroke: var(--docs-color-accent);
+}
+
+.radar-chart-current-point {
+  fill: var(--docs-color-accent);
+}
+
+.radar-chart-fallback-list {
+  font-family: var(--docs-font-ui);
+  color: var(--docs-color-text);
+}
+
+/* Visually hidden but present in the DOM (contracts/radar-chart-component.md's accessibility
+   contract) — the chart's data must also be readable as text, not only as SVG shapes. */
+.radar-chart-accessible-list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* 016-advancement-report-table: SkillMasteryTable, kept within the same calm/professional
+   parent-area palette as RadarChart/CompetencySubjectSection above (--docs-color-* tokens). */
+
+.skill-mastery-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+  font-family: var(--docs-font-ui);
+  font-size: 0.9rem;
+}
+
+.skill-mastery-table th,
+.skill-mastery-table td {
+  border: 1px solid var(--docs-color-border);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+}
+
+.skill-mastery-table th {
+  background: var(--docs-color-surface);
+  color: var(--docs-color-text-muted);
+  font-weight: 600;
+}
+
+/* Parent-area action buttons (export / import / delete) use App.css's .btn styles; just space them. */
+.docs-main .btn {
+  margin: 0.5rem 0.5rem 0.5rem 0;
+}
+
+.docs-main .btn-lg {
+  margin-right: 0;
+}
+
+/* Mobile usability (AdSense): entry text at least 16px on phones. */
+@media (max-width: 640px) {
+  .docs-entry-meta,
+  .docs-entry-summary {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 640px) {
+  .docs-pagination button {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 640px) {
+  .docs-theme .build-info,
+  .docs-theme .build-info-module {
+    font-size: 1rem;
+  }
+}

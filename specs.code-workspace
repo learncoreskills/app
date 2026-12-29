@@ -1,0 +1,23 @@
+{
+	"folders": [
+		{
+			"path": "../specs"
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": "../blog"
+		},
+		{
+			"path": "../distrib"
+		},
+		{
+			"path": "../subjects"
+		},
+		{
+			"path": "../distrib-local"
+		}
+	],
+	"settings": {}
+}

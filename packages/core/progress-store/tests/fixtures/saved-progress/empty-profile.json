@@ -1,0 +1,12 @@
+{
+ "description": "empty-profile",
+ "children": [
+  {
+   "id": "c-empty",
+   "signals": []
+  }
+ ],
+ "expectedMastery": {
+  "c-empty": {}
+ }
+}

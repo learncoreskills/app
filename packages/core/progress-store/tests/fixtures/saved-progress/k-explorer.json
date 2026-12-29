@@ -1,0 +1,139 @@
+{
+ "description": "k-explorer",
+ "children": [
+  {
+   "id": "c-k",
+   "signals": [
+    {
+     "competencyId": "counting",
+     "correct": true,
+     "timeMs": 1510,
+     "timestamp": 1760000000000,
+     "questionId": "counting-g1-0",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "grade": 1
+    },
+    {
+     "competencyId": "counting",
+     "correct": true,
+     "timeMs": 5424,
+     "timestamp": 1760000060000,
+     "questionId": "counting-g1-1",
+     "correctAnswer": 6,
+     "submittedAnswer": 6,
+     "grade": 1
+    },
+    {
+     "competencyId": "counting",
+     "correct": false,
+     "timeMs": 2624,
+     "timestamp": 1760000120000,
+     "questionId": "counting-g1-2",
+     "correctAnswer": 8,
+     "submittedAnswer": 9,
+     "grade": 1
+    },
+    {
+     "competencyId": "counting",
+     "correct": true,
+     "timeMs": 4382,
+     "timestamp": 1760000180000,
+     "questionId": "counting-g1-3",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "grade": 1
+    },
+    {
+     "competencyId": "counting",
+     "correct": true,
+     "timeMs": 5479,
+     "timestamp": 1760000240000,
+     "questionId": "counting-g1-4",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "grade": 1
+    },
+    {
+     "competencyId": "counting",
+     "correct": true,
+     "timeMs": 3455,
+     "timestamp": 1760000300000,
+     "questionId": "counting-g1-5",
+     "correctAnswer": 14,
+     "submittedAnswer": 14,
+     "grade": 1
+    },
+    {
+     "competencyId": "counting",
+     "correct": true,
+     "timeMs": 3114,
+     "timestamp": 1760000360000,
+     "questionId": "counting-g1-6",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "grade": 1
+    },
+    {
+     "competencyId": "counting",
+     "correct": true,
+     "timeMs": 2117,
+     "timestamp": 1760000420000,
+     "questionId": "counting-g1-7",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "grade": 1
+    },
+    {
+     "competencyId": "counting",
+     "correct": true,
+     "timeMs": 1769,
+     "timestamp": 1760000480000,
+     "questionId": "counting-g1-8",
+     "correctAnswer": 6,
+     "submittedAnswer": 6,
+     "grade": 1
+    },
+    {
+     "competencyId": "counting",
+     "correct": true,
+     "timeMs": 4568,
+     "timestamp": 1760000540000,
+     "questionId": "counting-g1-9",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "grade": 1
+    },
+    {
+     "competencyId": "counting",
+     "correct": true,
+     "timeMs": 2263,
+     "timestamp": 1760000600000,
+     "questionId": "counting-g1-10",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "grade": 1
+    },
+    {
+     "competencyId": "counting",
+     "correct": true,
+     "timeMs": 3209,
+     "timestamp": 1760000660000,
+     "questionId": "counting-g1-11",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "grade": 1
+    }
+   ]
+  }
+ ],
+ "expectedMastery": {
+  "c-k": {
+   "counting|1": {
+    "percentage": "not-started",
+    "mastered": false,
+    "attemptsConsidered": 12
+   }
+  }
+ }
+}

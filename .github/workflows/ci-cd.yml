@@ -1,0 +1,225 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # 058-adsense-compliance (Decision 5): lets blog/docs/subjects publishes trigger an app rebuild so
+  # the prerendered sitemap and article pages pick up newly published content.
+  workflow_dispatch:
+  schedule:
+    # Coverage gate (95%+ packages/core/*, 70% apps/web, ADR-0004) is expensive to run on every
+    # push/PR, so it runs once daily here instead; lint/typecheck/test still run on every push/PR
+    # in the `quality` job below.
+    - cron: "0 6 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint, typecheck, test
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      # 029-independent-deployment (Decision 6): subjects (subject-math), blog, and (US4) docs
+      # (product/architecture) now all publish independently from their own repos/workflows and
+      # are fetched by the framework at runtime (SubjectsIndex/ContentIndex). Only
+      # apps/web/src/content/loadSpecs.ts still build-time-globs the sibling specs repo's own
+      # specs/*/spec.md and tasks.md — the spec-status feature tracker (DocsIndex's "spec"
+      # category), which is a separate, out-of-scope pipeline per this feature's spec.md
+      # Assumptions/plan.md — so the sibling specs repo is still checked out here for that alone.
+      - uses: actions/checkout@v4
+        with:
+          path: app
+          lfs: true
+
+      # learncoreskills/specs is a separate private repo, so the default GITHUB_TOKEN (scoped to
+      # only this repo) can't see it — actions/checkout 404s resolving its default branch without
+      # cross-repo access. READ_TOKEN is a PAT scoped for read access to learncoreskills/specs.
+      - uses: actions/checkout@v4
+        with:
+          repository: learncoreskills/specs
+          path: specs
+          token: ${{ secrets.READ_TOKEN }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: "app/.nvmrc"
+          cache: "npm"
+          cache-dependency-path: "app/package-lock.json"
+
+      - run: npm install
+
+      - run: npm run lint
+
+      - run: npm run typecheck
+
+      - run: npm run test
+
+      - name: Build (typecheck + production bundle for apps/web)
+        run: npm run build --workspace apps/web
+
+  coverage:
+    name: Coverage (95%+ gate on packages/core/*, ADR-0004; 70% gate on apps/web)
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: app
+          lfs: true
+
+      # apps/web/src/content/loadSpecs.ts build-time-globs the sibling specs repo (see the
+      # `quality` job above) — the spec-status feature tracker's tests need this checked out too,
+      # or its slice of documentationEntries is empty.
+      - uses: actions/checkout@v4
+        with:
+          repository: learncoreskills/specs
+          path: specs
+          token: ${{ secrets.READ_TOKEN }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: "app/.nvmrc"
+          cache: "npm"
+          cache-dependency-path: "app/package-lock.json"
+
+      - run: npm install
+
+      - run: npm run coverage
+
+  deploy:
+    # 029-independent-deployment (Decision 5/Decision 6): this job builds and deploys ONLY
+    # framework code (apps/web) — no subject, blog, or docs content is checked out or inlined
+    # here. subject-math, blog, and specs (docs) each run their own independent CI workflow that
+    # publishes straight to its own path under learncoreskills/distrib (subjects/math/, blog/,
+    # docs/); none of those publishes triggers this workflow, and this workflow never triggers
+    # theirs. The framework's own published root paths (/, /en/, /fr/) are unchanged (FR-012 URL
+    # stability) — only where subject/blog/docs content now comes from (runtime fetch instead of
+    # build-time inlining) has changed. The sibling specs repo is still checked out here, but only
+    # for loadSpecs.ts's still-build-time spec-status feature tracker (see the `quality` job
+    # above) — not for docs/product or docs/architecture content anymore.
+    name: Publish apps/web build to learncoreskills/distrib (GitHub Pages)
+    needs: quality
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: app
+          lfs: true
+
+      # See the same checkout in the `quality` job above for why READ_TOKEN is needed here for
+      # cross-repo read access to the private learncoreskills/specs repo.
+      - uses: actions/checkout@v4
+        with:
+          repository: learncoreskills/specs
+          path: specs
+          token: ${{ secrets.READ_TOKEN }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: "app/.nvmrc"
+          cache: "npm"
+          cache-dependency-path: "app/package-lock.json"
+
+      - run: npm install
+
+      - run: npm run build --workspace apps/web
+
+      # GitHub Pages has no server-side router: a hard refresh (or direct link) on a client-side
+      # route like /subjects/math requests that literal path, finds no matching file, and would
+      # otherwise serve GitHub's own 404 page. GitHub Pages' documented fallback is to serve
+      # 404.html for any unmatched path, so copying the built index.html there makes it load the
+      # SPA shell instead — react-router then reads the URL and renders the right page client-side.
+      - name: Add SPA fallback (404.html) for client-side routing on GitHub Pages
+        run: test -f apps/web/dist/404.html || cp apps/web/dist/index.html apps/web/dist/404.html
+
+      # This repo (learncoreskills/app) stays private. GitHub Pages requires a public repo on
+      # the Free plan, so only the built static output — no source — is pushed to the public
+      # learncoreskills/distrib repo, which serves it via classic "deploy from a branch" Pages,
+      # fronted by the custom domain learncoreskills.com. `cname` below writes the CNAME file
+      # into the published branch on every deploy — without it, each deploy force-pushes the
+      # branch and silently drops the custom-domain config, since publish_dir
+      # (app/apps/web/dist) never contains one itself.
+      #
+      # keep_files: true — without it, peaceiris/actions-gh-pages clears the whole publish branch
+      # before writing this job's files, which wipes out distrib/blog/ and distrib/subjects/math/
+      # (published independently by blog's and subject-math's own CI, not by this job) on every
+      # app deploy. This job only ever writes framework paths, so keeping other paths is safe.
+      #
+      # blog/subjects/specs CI also push to distrib. If one lands between this action's fetch and
+      # push, the push is rejected (non-fast-forward). Concurrency groups can't span repos, so
+      # retry: each attempt re-clones distrib and picks up the newer commits.
+      - name: Push build output to learncoreskills/distrib
+        id: push1
+        continue-on-error: true
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          personal_token: ${{ secrets.DISTRIB_DEPLOY_TOKEN }}
+          external_repository: learncoreskills/distrib
+          publish_branch: main
+          publish_dir: app/apps/web/dist
+          cname: learncoreskills.com
+          keep_files: true
+          user_name: "github-actions[bot]"
+          user_email: "github-actions[bot]@users.noreply.github.com"
+          commit_message: "Deploy ${{ github.repository }}@${{ github.sha }}"
+
+      - name: Wait before retry
+        if: steps.push1.outcome == 'failure'
+        run: sleep 20
+
+      - name: Push build output to learncoreskills/distrib (retry 1)
+        id: push2
+        if: steps.push1.outcome == 'failure'
+        continue-on-error: true
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          personal_token: ${{ secrets.DISTRIB_DEPLOY_TOKEN }}
+          external_repository: learncoreskills/distrib
+          publish_branch: main
+          publish_dir: app/apps/web/dist
+          cname: learncoreskills.com
+          keep_files: true
+          user_name: "github-actions[bot]"
+          user_email: "github-actions[bot]@users.noreply.github.com"
+          commit_message: "Deploy ${{ github.repository }}@${{ github.sha }}"
+
+      - name: Wait before final retry
+        if: steps.push1.outcome == 'failure' && steps.push2.outcome == 'failure'
+        run: sleep 45
+
+      - name: Push build output to learncoreskills/distrib (retry 2)
+        if: steps.push1.outcome == 'failure' && steps.push2.outcome == 'failure'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          personal_token: ${{ secrets.DISTRIB_DEPLOY_TOKEN }}
+          external_repository: learncoreskills/distrib
+          publish_branch: main
+          publish_dir: app/apps/web/dist
+          cname: learncoreskills.com
+          keep_files: true
+          user_name: "github-actions[bot]"
+          user_email: "github-actions[bot]@users.noreply.github.com"
+          commit_message: "Deploy ${{ github.repository }}@${{ github.sha }}"
+
+      # 058-adsense-compliance (US0, FR-001/FR-002): check the live site once Pages has propagated
+      # (smokeLive.mjs retries for up to ~5 minutes). A non-zero exit fails the job (T014).
+      - name: Post-deploy live-site smoke check
+        run: node apps/web/scripts/smokeLive.mjs

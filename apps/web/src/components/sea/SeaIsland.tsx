@@ -1,0 +1,231 @@
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { Link } from "react-router-dom";
+
+import { ATLAS_TIERS, GRADE_NAME, tierFromSegment } from "../../domain/atlas/atlasContinents.js";
+import type { SkillsFrameworkTier } from "../../domain/curriculum/skillsFrameworkSkills.js";
+import type { Captain } from "../../domain/sea/captain.js";
+import { friendOfWorld } from "../../domain/sea/creatures.js";
+import { huntStop, keepsakes, starCount } from "../../domain/sea/friendQuest.js";
+import { nextStep, stopsAt, stuckGames } from "../../domain/sea/questLogic.js";
+import { neighbour, seaWorld } from "../../domain/sea/seaWorlds.js";
+import { currentTopic, openStops, topicsOf } from "../../domain/sea/topicPath.js";
+import { prepareActivities } from "../../domain/session/exerciseRegistry.js";
+import type { Quest } from "../../hooks/useQuest.js";
+import { CREATURE_NAMES } from "../../i18n/seaStrings.js";
+import { useTranslation } from "../../i18n/useTranslation.js";
+import type { Atlas, AtlasCountry } from "../../report/atlasModel.js";
+import { Boat } from "./drawings/Captain.js";
+import { Landmark } from "./drawings/Landmark.js";
+import { Star } from "./drawings/shapes.js";
+import { FriendPanel } from "./FriendPanel.js";
+import { OwlSays } from "./SeaFrame.js";
+import { islandPath, useSail, worldVars, type Place } from "./seaNav.js";
+
+const STOP_HEIGHT = 158;
+const TITLE_HEIGHT = 62;
+/** Where the path swings to, in percent of its width. */
+const SWING = [50, 27, 50, 73];
+
+type Row =
+  | { kind: "title"; title: string; top: number; open: boolean }
+  | { kind: "stop"; stop: AtlasCountry; x: number; top: number; open: boolean; fresh: boolean };
+
+/** Lays the stops out in teaching order, each skill under its own heading. What is not open yet is in the mist. */
+function layOut(stops: readonly AtlasCountry[]): { rows: Row[]; height: number } {
+  const topics = topicsOf(stops);
+  const current = currentTopic(topics);
+  const open = new Set(openStops(stops).map((s) => s.key));
+  const rows: Row[] = [];
+  let top = 0;
+  let i = 0;
+  for (const [index, topic] of topics.entries()) {
+    rows.push({ kind: "title", title: topic.title, top, open: topic.stops.some((s) => open.has(s.key)) });
+    top += TITLE_HEIGHT;
+    // A topic that just opened comes out of the mist.
+    const fresh = index === current && index > 0 && topic.stops.every((s) => s.stars === 0);
+    for (const stop of topic.stops) {
+      rows.push({ kind: "stop", stop, x: SWING[i % SWING.length]!, top, open: open.has(stop.key), fresh });
+      top += STOP_HEIGHT;
+      i += 1;
+    }
+  }
+  return { rows, height: top };
+}
+
+/** The sandy path through the middle of every stop. x is a percentage, y is in pixels. */
+function pathThrough(rows: readonly Row[]): string {
+  let d = "";
+  let last: { x: number; y: number } | undefined;
+  for (const row of rows) {
+    if (row.kind !== "stop") continue;
+    const y = row.top + 42;
+    d += last === undefined ? `M${row.x} ${y}` : `C${last.x} ${(last.y + y) / 2} ${row.x} ${(last.y + y) / 2} ${row.x} ${y}`;
+    last = { x: row.x, y };
+  }
+  return d;
+}
+
+export function StopStars({ stars }: { stars: number }) {
+  const { t } = useTranslation();
+  return (
+    <span className="sea-stop-stars" role="img" aria-label={t("sea.stop.starsLabel", { stars })}>
+      {[1, 2, 3].map((n) => (
+        <Star key={n} on={n <= stars} />
+      ))}
+    </span>
+  );
+}
+
+export interface SeaIslandProps {
+  atlas: Atlas;
+  quest: Quest;
+  captain: Captain;
+  world: string;
+  /** The grade shown. */
+  tier: SkillsFrameworkTier;
+  /** The child's own grade: the quest counts there. */
+  questTier: SkillsFrameworkTier;
+}
+
+/** One island: its friend and how close it is, then one path of games in teaching order. */
+export function SeaIsland({ atlas, quest, captain, world, tier, questTier }: SeaIslandProps) {
+  const { t, lang } = useTranslation();
+  const sail = useSail();
+  const scroller = useRef<HTMLDivElement>(null);
+  const here: Place = `island:${world}`;
+  const name = (id: string) => seaWorld(id)!.name[lang];
+
+  const stops = stopsAt(atlas, world, tier);
+  const open = openStops(stops);
+  const hunting = stops.length > 0 && stops.every((s) => s.stars > 0);
+  const current = open.find((s) => s.stars === 0) ?? huntStop(stops, stuckGames(quest.tries, tier)) ?? stops[0];
+  const { rows, height } = layOut(stops);
+  const progress = atlas.worlds.find((w) => w.id === world);
+  const friend = friendOfWorld(world);
+
+  useLayoutEffect(() => {
+    const el = scroller.current;
+    const stop = el?.querySelector<HTMLElement>("[data-state=current]");
+    if (!el || !stop) return;
+    const top = stop.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop;
+    // The first stops are visible together with the islander: only scroll when the boat is further down.
+    const inFirstView = top + STOP_HEIGHT * 0.8 <= el.clientHeight;
+    el.scrollTop = inFirstView ? 0 : top - el.clientHeight / 2 + STOP_HEIGHT / 2;
+  }, [world, tier]);
+
+  // The open games are on their way while the child chooses one; the game itself deals with a failure.
+  useEffect(() => void prepareActivities(openStops(stopsAt(atlas, world, tier)).map((s) => s.key)), [world, tier]);
+
+  const play = (stop: AtlasCountry) => sail.deeper(stop.path, here);
+  const sailOn = () => {
+    const next = nextStep(atlas, quest, questTier);
+    const to = next?.world ?? neighbour(world, 1);
+    sail.swap(islandPath(to === world ? neighbour(world, 1) : to));
+  };
+
+  function owl(): { say: string; label: string; go: () => void } {
+    if (current === undefined) return { say: t("sea.island.empty"), label: t("sea.map.go"), go: sailOn };
+    const usual = { say: t("sea.island.next", { game: current.activityLabel }), label: t("sea.island.play"), go: () => play(current) };
+    if (tier !== questTier || !hunting) return usual;
+    const { won, needed } = starCount(stops);
+    if (won === needed) {
+      const say = friend === undefined ? t("sea.map.allDone") : t("sea.friend.yours", { name: CREATURE_NAMES[friend.id] });
+      return { say, label: t("sea.map.go"), go: sailOn };
+    }
+    const left = keepsakes(stops).find((k) => k.title === current.skillTitle)!.missing;
+    return { say: t("sea.hunt.say", { left }), label: t("sea.hunt.next"), go: () => play(current) };
+  }
+  const says = owl();
+  const before = neighbour(world, -1);
+  const after = neighbour(world, 1);
+
+  return (
+    <div className="sea-island sea-w" style={worldVars(world)}>
+      <div ref={scroller} className="sea-island-scroll">
+        <div className="sea-land">
+          <header className="sea-island-head">
+            <div className="sea-island-name">
+              <h1>{name(world)}</h1>
+              {progress !== undefined && <p>{progress.topicLabel}</p>}
+            </div>
+            <Landmark world={world} className="sea-island-landmark" />
+            <label className="sea-grade">
+              <span className="sea-hidden">{t("sea.island.grade")}</span>
+              <select value={tier} onChange={(e) => sail.swap(islandPath(world, tierFromSegment(e.target.value)))}>
+                {ATLAS_TIERS.map((g) => (
+                  <option key={g} value={g}>
+                    {GRADE_NAME[g][lang]}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </header>
+          <FriendPanel atlas={atlas} quest={quest} world={world} tier={tier} here={here} />
+          {stops.length === 0 && <p className="sea-empty">{t("sea.island.empty")}</p>}
+          {open.length < stops.length && <p className="sea-hidden">{t("sea.island.mist")}</p>}
+          <div className="sea-path" style={{ height }}>
+            <svg viewBox={`0 0 100 ${Math.max(1, height)}`} preserveAspectRatio="none" aria-hidden="true">
+              <path d={pathThrough(rows)} fill="none" stroke="#fffaf0" strokeWidth={16} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            </svg>
+            {rows.map((row) => {
+              if (row.kind === "title") {
+                return row.open ? (
+                  <h2 key={`t-${row.title}`} style={{ top: row.top }}>
+                    <span>{row.title}</span>
+                  </h2>
+                ) : (
+                  <div key={`t-${row.title}`} className="sea-mist-title" style={{ top: row.top }} aria-hidden="true" />
+                );
+              }
+              const { stop } = row;
+              if (!row.open) {
+                return (
+                  <div key={stop.key} className="sea-stop sea-stop--mist" style={{ top: row.top, left: `${row.x}%` }} aria-hidden="true">
+                    <span className="sea-stop-disc" />
+                  </div>
+                );
+              }
+              const state = stop.key === current?.key ? "current" : stop.stars > 0 ? "done" : "new";
+              return (
+                <Link
+                  key={stop.key}
+                  to={sail.to(stop.path)}
+                  state={sail.from(here)}
+                  className={row.fresh ? "sea-stop sea-stop--fresh" : "sea-stop"}
+                  data-stop={stop.key}
+                  data-state={state}
+                  data-stars={stop.stars}
+                  style={{ top: row.top, left: `${row.x}%` }}
+                  aria-label={t("sea.stop.label", {
+                    game: stop.activityLabel,
+                    state: `${t(`sea.stop.${state}`)}${stop.stars > 0 ? `, ${t("sea.stop.starsLabel", { stars: stop.stars })}` : ""}`,
+                  })}
+                >
+                  <span className="sea-stop-disc" aria-hidden="true">
+                    {stop.icon}
+                  </span>
+                  {state === "current" && <Boat look={captain} className="sea-stop-boat" />}
+                  {stop.stars > 0 && <StopStars stars={stop.stars} />}
+                  <span className="sea-stop-name">{stop.activityLabel}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+      <nav className="sea-neighbours" aria-label={atlas.sea.name[lang]}>
+        <Link replace className="sea-w" style={worldVars(before)} to={sail.to(islandPath(before))} state={sail.state} aria-label={`${t("sea.island.previous")}: ${name(before)}`}>
+          <span aria-hidden="true">←</span>
+          <Landmark world={before} className="sea-neighbour-picture" />
+          <span className="sea-neighbour-name">{name(before)}</span>
+        </Link>
+        <Link replace className="sea-w" style={worldVars(after)} to={sail.to(islandPath(after))} state={sail.state} aria-label={`${t("sea.island.nextIsland")}: ${name(after)}`}>
+          <span className="sea-neighbour-name">{name(after)}</span>
+          <Landmark world={after} className="sea-neighbour-picture" />
+          <span aria-hidden="true">→</span>
+        </Link>
+      </nav>
+      <OwlSays say={says.say} action={{ label: says.label, onClick: says.go }} />
+    </div>
+  );
+}

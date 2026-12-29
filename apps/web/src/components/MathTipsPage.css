@@ -1,0 +1,34 @@
+.math-tips { padding: 0 16px; max-width: 720px; margin: 0 auto; }
+.math-tips-stage { margin: 20px 0; }
+.math-tips-rows { list-style: decimal; padding-left: 2.2em; margin: 0; }
+.math-tips-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 4px; min-height: 44px; border-bottom: 1px solid #ddd; }
+.math-tips-name { flex: 1 1 12em; font-weight: 600; }
+.math-tips-review .math-tips-name { font-style: italic; }
+.math-tips-locked { opacity: 0.55; }
+.math-tips-status { font-size: 0.85rem; }
+.math-tips-stars { color: #b8860b; letter-spacing: 2px; font-size: 1.2rem; }
+.math-tips-best { font-size: 0.85rem; }
+.math-tips-steps { display: flex; gap: 8px; list-style: none; padding: 0; margin: 8px 0 16px; }
+.math-tips-steps li { padding: 6px 12px; border-radius: 16px; border: 1px solid #aaa; font-size: 0.9rem; }
+.math-tips-steps .math-tips-step-now { background: #1f5fbf; color: #fff; border-color: #1f5fbf; }
+.math-tips-tip, .math-tips-example { font-size: 1.15rem; }
+.math-tips-expression { font-size: 1.6rem; font-weight: 700; }
+.math-tips-question input { font: inherit; font-size: 1.4rem; width: 6em; padding: 8px; }
+.math-tips-run .btn, .math-tips-actions .btn { min-height: 44px; margin-top: 12px; }
+.math-tips-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.math-tips-ok { color: #11693a; }
+.math-tips-bad { color: #a12020; }
+.math-tips-progress { font-size: 0.85rem; margin: 8px 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .math-tips-row, .math-tips-steps li { transition: background-color 0.2s; }
+}
+.math-tips-choices { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0; }
+.math-tips-choice { font-size: 1.3rem; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+.math-tips-sheet-tip { border: 1px solid #000; padding: 6px 10px; margin: 8px 0; font-size: 0.85rem; }
+.math-tips-sheet-tip p { margin: 2px 0; }
+.mental-math-grid.math-tips-sheet-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media print {
+  .mental-math-grid.math-tips-sheet-wide { grid-template-columns: repeat(2, 1fr); }
+  .math-tips-sheet-tip { font-size: 10pt; }
+}
+.math-tips-row-actions { display: inline-flex; gap: 12px; font-size: 0.85rem; }

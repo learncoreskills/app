@@ -1,0 +1,719 @@
+{
+ "description": "g4-struggling",
+ "children": [
+  {
+   "id": "c-g4",
+   "signals": [
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 2832,
+     "timestamp": 1760000000000,
+     "questionId": "division-g4-0",
+     "correctAnswer": 4,
+     "submittedAnswer": 5,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 1827,
+     "timestamp": 1760000060000,
+     "questionId": "division-g4-1",
+     "correctAnswer": 6,
+     "submittedAnswer": 6,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 3533,
+     "timestamp": 1760000120000,
+     "questionId": "division-g4-2",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 5395,
+     "timestamp": 1760000180000,
+     "questionId": "division-g4-3",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 4263,
+     "timestamp": 1760000240000,
+     "questionId": "division-g4-4",
+     "correctAnswer": 12,
+     "submittedAnswer": 13,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 2976,
+     "timestamp": 1760000300000,
+     "questionId": "division-g4-5",
+     "correctAnswer": 14,
+     "submittedAnswer": 15,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 5003,
+     "timestamp": 1760000360000,
+     "questionId": "division-g4-6",
+     "correctAnswer": 16,
+     "submittedAnswer": 17,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 4473,
+     "timestamp": 1760000420000,
+     "questionId": "division-g4-7",
+     "correctAnswer": 4,
+     "submittedAnswer": 5,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 3461,
+     "timestamp": 1760000480000,
+     "questionId": "division-g4-8",
+     "correctAnswer": 6,
+     "submittedAnswer": 6,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 5222,
+     "timestamp": 1760000540000,
+     "questionId": "division-g4-9",
+     "correctAnswer": 8,
+     "submittedAnswer": 9,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 3385,
+     "timestamp": 1760000600000,
+     "questionId": "division-g4-10",
+     "correctAnswer": 10,
+     "submittedAnswer": 11,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 4652,
+     "timestamp": 1760000660000,
+     "questionId": "division-g4-11",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 4508,
+     "timestamp": 1760000720000,
+     "questionId": "division-g4-12",
+     "correctAnswer": 14,
+     "submittedAnswer": 14,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 2871,
+     "timestamp": 1760000780000,
+     "questionId": "division-g4-13",
+     "correctAnswer": 16,
+     "submittedAnswer": 17,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 1543,
+     "timestamp": 1760000840000,
+     "questionId": "division-g4-14",
+     "correctAnswer": 4,
+     "submittedAnswer": 5,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 3660,
+     "timestamp": 1760000900000,
+     "questionId": "division-g4-15",
+     "correctAnswer": 6,
+     "submittedAnswer": 7,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 1881,
+     "timestamp": 1760000960000,
+     "questionId": "division-g4-16",
+     "correctAnswer": 8,
+     "submittedAnswer": 9,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 3116,
+     "timestamp": 1760001020000,
+     "questionId": "division-g4-17",
+     "correctAnswer": 10,
+     "submittedAnswer": 11,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 3688,
+     "timestamp": 1760001080000,
+     "questionId": "division-g4-18",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 3995,
+     "timestamp": 1760001140000,
+     "questionId": "division-g4-19",
+     "correctAnswer": 14,
+     "submittedAnswer": 14,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 3727,
+     "timestamp": 1760001200000,
+     "questionId": "division-g4-20",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 5314,
+     "timestamp": 1760001260000,
+     "questionId": "division-g4-21",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 5185,
+     "timestamp": 1760001320000,
+     "questionId": "division-g4-22",
+     "correctAnswer": 6,
+     "submittedAnswer": 7,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 2244,
+     "timestamp": 1760001380000,
+     "questionId": "division-g4-23",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 3494,
+     "timestamp": 1760001440000,
+     "questionId": "division-g4-24",
+     "correctAnswer": 10,
+     "submittedAnswer": 11,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 4568,
+     "timestamp": 1760001500000,
+     "questionId": "division-g4-25",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 1516,
+     "timestamp": 1760001560000,
+     "questionId": "division-g4-26",
+     "correctAnswer": 14,
+     "submittedAnswer": 15,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 5120,
+     "timestamp": 1760001620000,
+     "questionId": "division-g4-27",
+     "correctAnswer": 16,
+     "submittedAnswer": 17,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 3720,
+     "timestamp": 1760001680000,
+     "questionId": "division-g4-28",
+     "correctAnswer": 4,
+     "submittedAnswer": 5,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 2656,
+     "timestamp": 1760001740000,
+     "questionId": "division-g4-29",
+     "correctAnswer": 6,
+     "submittedAnswer": 7,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 2947,
+     "timestamp": 1760001800000,
+     "questionId": "division-g4-30",
+     "correctAnswer": 8,
+     "submittedAnswer": 9,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 4305,
+     "timestamp": 1760001860000,
+     "questionId": "division-g4-31",
+     "correctAnswer": 10,
+     "submittedAnswer": 11,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 2458,
+     "timestamp": 1760001920000,
+     "questionId": "division-g4-32",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 4650,
+     "timestamp": 1760001980000,
+     "questionId": "division-g4-33",
+     "correctAnswer": 14,
+     "submittedAnswer": 15,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 1788,
+     "timestamp": 1760002040000,
+     "questionId": "division-g4-34",
+     "correctAnswer": 16,
+     "submittedAnswer": 17,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 4051,
+     "timestamp": 1760002100000,
+     "questionId": "division-g4-35",
+     "correctAnswer": 4,
+     "submittedAnswer": 5,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 3954,
+     "timestamp": 1760002160000,
+     "questionId": "division-g4-36",
+     "correctAnswer": 6,
+     "submittedAnswer": 7,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 4334,
+     "timestamp": 1760002220000,
+     "questionId": "division-g4-37",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 2731,
+     "timestamp": 1760002280000,
+     "questionId": "division-g4-38",
+     "correctAnswer": 10,
+     "submittedAnswer": 11,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 4592,
+     "timestamp": 1760002340000,
+     "questionId": "division-g4-39",
+     "correctAnswer": 12,
+     "submittedAnswer": 13,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 5439,
+     "timestamp": 1760002400000,
+     "questionId": "division-g4-40",
+     "correctAnswer": 14,
+     "submittedAnswer": 14,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 5417,
+     "timestamp": 1760002460000,
+     "questionId": "division-g4-41",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 3331,
+     "timestamp": 1760002520000,
+     "questionId": "division-g4-42",
+     "correctAnswer": 4,
+     "submittedAnswer": 5,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 1825,
+     "timestamp": 1760002580000,
+     "questionId": "division-g4-43",
+     "correctAnswer": 6,
+     "submittedAnswer": 6,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 1955,
+     "timestamp": 1760002640000,
+     "questionId": "division-g4-44",
+     "correctAnswer": 8,
+     "submittedAnswer": 8,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 1968,
+     "timestamp": 1760002700000,
+     "questionId": "division-g4-45",
+     "correctAnswer": 10,
+     "submittedAnswer": 11,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 5246,
+     "timestamp": 1760002760000,
+     "questionId": "division-g4-46",
+     "correctAnswer": 12,
+     "submittedAnswer": 13,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 2902,
+     "timestamp": 1760002820000,
+     "questionId": "division-g4-47",
+     "correctAnswer": 14,
+     "submittedAnswer": 15,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 4180,
+     "timestamp": 1760002880000,
+     "questionId": "division-g4-48",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 2491,
+     "timestamp": 1760002940000,
+     "questionId": "division-g4-49",
+     "correctAnswer": 4,
+     "submittedAnswer": 5,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 4419,
+     "timestamp": 1760003000000,
+     "questionId": "division-g4-50",
+     "correctAnswer": 6,
+     "submittedAnswer": 7,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 4954,
+     "timestamp": 1760003060000,
+     "questionId": "division-g4-51",
+     "correctAnswer": 8,
+     "submittedAnswer": 9,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 4346,
+     "timestamp": 1760003120000,
+     "questionId": "division-g4-52",
+     "correctAnswer": 10,
+     "submittedAnswer": 11,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 4150,
+     "timestamp": 1760003180000,
+     "questionId": "division-g4-53",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 2102,
+     "timestamp": 1760003240000,
+     "questionId": "division-g4-54",
+     "correctAnswer": 14,
+     "submittedAnswer": 15,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 4447,
+     "timestamp": 1760003300000,
+     "questionId": "division-g4-55",
+     "correctAnswer": 16,
+     "submittedAnswer": 16,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 5497,
+     "timestamp": 1760003360000,
+     "questionId": "division-g4-56",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 1621,
+     "timestamp": 1760003420000,
+     "questionId": "division-g4-57",
+     "correctAnswer": 6,
+     "submittedAnswer": 7,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 3121,
+     "timestamp": 1760003480000,
+     "questionId": "division-g4-58",
+     "correctAnswer": 8,
+     "submittedAnswer": 9,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 3537,
+     "timestamp": 1760003540000,
+     "questionId": "division-g4-59",
+     "correctAnswer": 10,
+     "submittedAnswer": 11,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 4261,
+     "timestamp": 1760003600000,
+     "questionId": "division-g4-60",
+     "correctAnswer": 12,
+     "submittedAnswer": 12,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 5096,
+     "timestamp": 1760003660000,
+     "questionId": "division-g4-61",
+     "correctAnswer": 14,
+     "submittedAnswer": 14,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 3755,
+     "timestamp": 1760003720000,
+     "questionId": "division-g4-62",
+     "correctAnswer": 16,
+     "submittedAnswer": 17,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 4622,
+     "timestamp": 1760003780000,
+     "questionId": "division-g4-63",
+     "correctAnswer": 4,
+     "submittedAnswer": 4,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 2631,
+     "timestamp": 1760003840000,
+     "questionId": "division-g4-64",
+     "correctAnswer": 6,
+     "submittedAnswer": 6,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 5490,
+     "timestamp": 1760003900000,
+     "questionId": "division-g4-65",
+     "correctAnswer": 8,
+     "submittedAnswer": 9,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": true,
+     "timeMs": 1831,
+     "timestamp": 1760003960000,
+     "questionId": "division-g4-66",
+     "correctAnswer": 10,
+     "submittedAnswer": 10,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 1799,
+     "timestamp": 1760004020000,
+     "questionId": "division-g4-67",
+     "correctAnswer": 12,
+     "submittedAnswer": 13,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 2760,
+     "timestamp": 1760004080000,
+     "questionId": "division-g4-68",
+     "correctAnswer": 14,
+     "submittedAnswer": 15,
+     "grade": 4
+    },
+    {
+     "competencyId": "division",
+     "correct": false,
+     "timeMs": 3980,
+     "timestamp": 1760004140000,
+     "questionId": "division-g4-69",
+     "correctAnswer": 16,
+     "submittedAnswer": 17,
+     "grade": 4
+    }
+   ]
+  }
+ ],
+ "expectedMastery": {
+  "c-g4": {
+   "division|4": {
+    "percentage": 38,
+    "mastered": false,
+    "attemptsConsidered": 50
+   }
+  }
+ }
+}
