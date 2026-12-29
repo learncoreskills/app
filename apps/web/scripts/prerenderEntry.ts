@@ -46,6 +46,8 @@ import { thinPageReport, thinTotalsBySubject } from "../src/seo/thinPages.js";
 import type { PageMetadata, RouteDescriptor } from "../src/seo/types.js";
 
 const SITE_ORIGIN = "https://learncoreskills.com";
+/** Where published content is read from at build time; page URLs always use SITE_ORIGIN. */
+const CONTENT_ORIGIN = process.env.CONTENT_ORIGIN ?? SITE_ORIGIN;
 
 /** 047-flatten-subject-urls (FR-009, research.md Decision 2): these top-level segments always
  *  out-rank `/:lang/:subjectId` in react-router's route scoring, so a subject registered under one
@@ -442,20 +444,20 @@ export async function runPrerender(distDir: string): Promise<void> {
   // here (e.g. blog's own deploy hasn't landed yet, or is mid-rollout) resolves to zero blog
   // routes rather than failing this build — consistent with contracts/content-index-contract.md
   // §3's "unavailable, don't crash" — app's own deploy stays independent of blog's (Decision 5).
-  await ensureBlogPostsLoaded(SITE_ORIGIN);
+  await ensureBlogPostsLoaded(CONTENT_ORIGIN);
   // 058-adsense-compliance (FR-021): post text is written into each post's static HTML.
-  const blogBodies = await fetchBlogBodiesForPrerender(blogPosts, SITE_ORIGIN);
+  const blogBodies = await fetchBlogBodiesForPrerender(blogPosts, CONTENT_ORIGIN);
   // 029-independent-deployment (US4, Decision 6): product/architecture docs are likewise no
   // longer inlined at build time — fetch the deployed distrib/docs/index.json so sitemap.xml/
   // robots.txt and every doc's prerendered <head> reflect real content. A fetch failure here
   // resolves to just the (still build-time) spec entries rather than failing this build, same
   // "unavailable, don't crash" contract as blog above.
-  await ensureNarrativeDocsLoadedForPrerender(SITE_ORIGIN);
+  await ensureNarrativeDocsLoadedForPrerender(CONTENT_ORIGIN);
   // someimprovements.md (#8): mathematics's real exercise list, needed by seo/routes.ts's
   // activityRoutes() — same "fetch the deployed content before generating routes" shape as blog
   // above; a fetch failure resolves to zero activity routes rather than failing this build
   // (content/loadMathExercisesForPrerender.ts).
-  await ensureMathExercisesLoadedForPrerender(SITE_ORIGIN);
+  await ensureMathExercisesLoadedForPrerender(CONTENT_ORIGIN);
 
   const routes = allRoutes();
   assertNoReservedSubjectIds(routes);

@@ -1,0 +1,12 @@
+// Cloudflare Workers static assets: the folder built by scripts/assembleSite.mjs.
+{
+  "name": "learncoreskills",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page",
+  },
+  // Cutover: once the workers.dev address is checked, delete the GitHub Pages DNS records for the
+  // domain in Cloudflare, then uncomment this so the next deploy takes over learncoreskills.com.
+  // "routes": [{ "pattern": "learncoreskills.com", "custom_domain": true }],
+}

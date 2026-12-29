@@ -57,7 +57,8 @@ async function main(): Promise<void> {
   // own schedule, independent of the app's deploy.
   if (process.env.PRERENDER_ALLOW_NO_ARTICLES !== "1") {
     try {
-      await guardArticles("https://learncoreskills.com");
+      // CONTENT_ORIGIN: where scripts/assembleSite.mjs serves the freshly built blog/docs/subjects.
+      await guardArticles(process.env.CONTENT_ORIGIN ?? "https://learncoreskills.com");
     } catch (error) {
       console.warn(`::warning::${error instanceof Error ? error.message : String(error)}`);
     }
