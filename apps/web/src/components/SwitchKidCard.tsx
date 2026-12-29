@@ -2,6 +2,7 @@ import { isValidBirthYear, resolveSchoolGrade, type ChildProfile } from "@learnc
 import { useState } from "react";
 
 import { useTranslation } from "../i18n/useTranslation.js";
+import { Owl } from "./sea/drawings/shapes.js";
 import { AVATARS, AVATAR_COLORS, avatarFor, pickFor } from "./avatar.js";
 
 export interface SwitchKidCardProps {
@@ -60,7 +61,7 @@ export function SwitchKidCard({
   return (
     <div id="switch-kid" className="card">
       <h2 className="card-title">
-        <span aria-hidden="true">{profiles.length === 0 ? "👋" : "🧒"}</span>
+        <Owl className="card-title-owl" />
         {profiles.length === 0
           ? t("switchKidCard.addFirstChildHeading")
           : t("switchKidCard.switchKidHeading")}

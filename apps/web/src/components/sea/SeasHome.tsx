@@ -51,17 +51,20 @@ const SeaPicture = ({ sea, captain }: { sea: OpenSea; captain: Captain }) => (
   </svg>
 );
 
-/** A subject nobody can sail to yet: its picture on a puff of cloud. */
+/**
+ * A subject nobody can sail to yet: its picture drawn first, then a low band of mist over its lower part, so the
+ * top of the icon still shows through the haze.
+ */
 const MistPicture = ({ icon }: { icon: string }) => (
   <Drawing box="0 0 120 76" className="sea-mist-picture">
-    <g fill="#e6f3fb">
-      <Oval at={[60, 52]} r={[44, 16]} fill="#e6f3fb" />
-      <Oval at={[38, 44]} r={[18, 14]} fill="#e6f3fb" />
-      <Oval at={[80, 42]} r={[21, 17]} fill="#e6f3fb" />
-    </g>
-    <text x={60} y={52} textAnchor="middle" fontSize={40}>
+    <text x={60} y={44} textAnchor="middle" fontSize={40}>
       {icon}
     </text>
+    <g fill="#e6f3fb" opacity={0.82}>
+      <Oval at={[60, 56]} r={[46, 14]} fill="#e6f3fb" />
+      <Oval at={[34, 50]} r={[18, 12]} fill="#e6f3fb" />
+      <Oval at={[84, 48]} r={[20, 15]} fill="#e6f3fb" />
+    </g>
   </Drawing>
 );
 

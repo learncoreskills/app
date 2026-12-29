@@ -1,53 +1,18 @@
 /* Help center + blog redesign. Brand purple from App.css; surfaces set their own background and
-   text colour so contrast holds in light and dark. Dark mode follows prefers-color-scheme. */
+   text colour so contrast holds. Light only, like the rest of the site. */
 .help,
 .help-article {
-  --help-surface: #ffffff;
-  --help-ink: #3a2e57; /* 11.6:1 on white */
-  --help-muted: #5a4f7a; /* 7.6:1 on white */
-  --help-accent: #5e35d8; /* 6.6:1 on white */
-  --help-chip-bg: #efe9ff;
-  --help-chip-ink: #4a27b8;
-  --help-border: rgba(124, 77, 255, 0.3);
-  --help-focus: #5e35d8;
+  --help-surface: #fffaf0;
+  --help-ink: #12304a; /* 13:1 on white */
+  --help-muted: #46607a; /* 6:1 on white */
+  --help-accent: #0b5f78; /* 7:1 on white */
+  --help-chip-bg: #fcefc7;
+  --help-chip-ink: #0b5f78;
+  --help-border: rgba(11, 95, 120, 0.3);
+  --help-focus: #0b5f78;
   color: var(--help-ink);
 }
 
-@media (prefers-color-scheme: dark) {
-  .help,
-  .help-article {
-    --help-surface: #261f3d;
-    --help-ink: #f1edff;
-    --help-muted: #c3b9e6;
-    --help-accent: #b9a2ff;
-    --help-chip-bg: #3a2f66;
-    --help-chip-ink: #e2d9ff;
-    --help-border: rgba(185, 162, 255, 0.4);
-    --help-focus: #d8caff;
-  }
-  .help {
-    background: #1b1530;
-    border-radius: 18px;
-    padding: 1rem;
-  }
-  .help-article .docs-markdown h1,
-  .help-article .docs-markdown h2,
-  .help-article .docs-markdown h3,
-  .help-article h1 {
-    color: var(--help-ink);
-  }
-  .help-article .docs-markdown a {
-    color: var(--help-accent);
-  }
-  .help-article .docs-markdown code {
-    background: var(--help-chip-bg);
-    color: var(--help-ink);
-  }
-  .help-article .docs-markdown th,
-  .help-article .docs-markdown td {
-    border-color: var(--help-border);
-  }
-}
 
 .help a:focus-visible,
 .help input:focus-visible,

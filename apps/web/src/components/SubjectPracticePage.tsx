@@ -650,7 +650,7 @@ export function SubjectPracticePage() {
           <div className="card grade-nav">
             <button
               type="button"
-              className="btn-ghost syllabus-nav-btn"
+              className="btn btn-ghost syllabus-nav-btn"
               onClick={() => navigateGrade(-1)}
               disabled={gradeIndex <= 0}
             >
@@ -665,7 +665,7 @@ export function SubjectPracticePage() {
             </h2>
             <button
               type="button"
-              className="btn-ghost syllabus-nav-btn"
+              className="btn btn-ghost syllabus-nav-btn"
               onClick={() => navigateGrade(1)}
               disabled={gradeIndex === -1 || gradeIndex >= AVAILABLE_GRADES.length - 1}
             >

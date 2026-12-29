@@ -12,9 +12,9 @@
 
 /* One soft tint per level, so the card reads as belonging to its grade. Colors come from the App.css palette. */
 .context-bar {
-  --context-bar-from: #fdfcff;
-  --context-bar-to: #f1ecff;
-  --context-bar-border: #e4dcff;
+  --context-bar-from: #fffaf0;
+  --context-bar-to: #fcefc7;
+  --context-bar-border: #f1dda6;
 }
 
 .context-bar-k {
@@ -91,7 +91,7 @@
   font-weight: 800;
   font-size: clamp(1.5rem, 5vw, 2.2rem);
   line-height: 1.1;
-  color: var(--color-purple-dark);
+  color: var(--color-sea-dark);
 }
 
 .context-bar-description {
@@ -124,7 +124,7 @@
   font-size: 1.2rem;
   background: var(--color-surface, #fff);
   border: 2px solid currentColor;
-  color: var(--color-purple-dark, #4b2fa0);
+  color: var(--color-sea-dark, #4b2fa0);
 }
 
 .context-bar-arrow:disabled {

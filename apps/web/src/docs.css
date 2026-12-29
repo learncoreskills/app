@@ -6,7 +6,7 @@
   logo/name/core color) so both surfaces are recognizably one product, but restrained rather
   than playful in execution"). someimprovements.md #12: the previous blue-gray accent
   (#2f5d8a) read as an unrelated product; --docs-color-accent now derives from App.css's
-  --color-purple-dark so the two surfaces are recognizably one product.
+  --color-sea-dark so the two surfaces are recognizably one product.
 
   App.css sets `background`, `font-family`, and `color` on the global `body` element — those are
   inherited/cascading properties that would otherwise bleed into this area, so .docs-theme
@@ -18,11 +18,11 @@
   /* Aliased to App.css's tokens so the docs/blog/parent area looks like the main page. */
   --docs-color-bg: transparent;
   --docs-color-surface: var(--color-card);
-  --docs-color-border: rgba(124, 77, 255, 0.15);
+  --docs-color-border: rgba(11, 95, 120, 0.15);
   --docs-color-text: var(--color-ink);
   --docs-color-text-muted: var(--color-ink-soft);
-  --docs-color-accent: var(--color-purple-dark);
-  --docs-color-accent-soft: rgba(124, 77, 255, 0.1);
+  --docs-color-accent: var(--color-sea-dark);
+  --docs-color-accent-soft: rgba(11, 95, 120, 0.1);
   --docs-font: var(--font-body);
   --docs-font-ui: var(--font-body);
 
@@ -192,7 +192,7 @@
 .docs-main h1,
 .docs-main h2 {
   font-family: var(--font-display);
-  color: var(--color-purple-dark);
+  color: var(--color-sea-dark);
 }
 
 .docs-markdown table {

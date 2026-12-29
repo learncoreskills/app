@@ -80,37 +80,30 @@ function ChartIcon() {
   );
 }
 
-/** Decorative hero art: a worksheet with numbered blocks and shapes. */
+/** Decorative hero art: the game itself, seen from far away. */
 function HeroIllustration() {
+  const islands = [
+    { x: 70, y: 66, land: "#b0c8ea", mark: <path d="M-24 0V-16Q0-44 24-16V0H10Q0-18-10 0Z" fill="#4a8ae8" /> },
+    { x: 238, y: 74, land: "#f7c295", mark: <path d="M-24 0L-6-40 12 0ZM10 0a14 14 0 0 1 24-12V0Z" fill="#e8763a" /> },
+    { x: 92, y: 200, land: "#e8b898", mark: <path d="M-22-30Q0-42 22-30L0 4Z" fill="#fffaf0" stroke="#c96a3e" strokeWidth={5} /> },
+    { x: 244, y: 204, land: "#c5c3ea", mark: <path d="M-13 2V-30L0-46 13-30V2Z" fill="#6a74d8" /> },
+  ];
   return (
     <svg className="home-intro-illustration" viewBox="0 0 320 260" aria-hidden="true" focusable="false">
-      <rect x="40" y="24" width="240" height="212" rx="22" fill="#fff" />
-      <rect x="40" y="24" width="240" height="44" rx="22" fill="#ffc93c" />
-      <rect x="40" y="46" width="240" height="22" fill="#ffc93c" />
-      <circle cx="64" cy="46" r="6" fill="#fff" opacity="0.8" />
-      <circle cx="84" cy="46" r="6" fill="#fff" opacity="0.8" />
-      <rect x="64" y="90" width="44" height="44" rx="10" fill="#3fa9f5" />
-      <rect x="116" y="90" width="44" height="44" rx="10" fill="#3ecf6e" />
-      <rect x="168" y="90" width="44" height="44" rx="10" fill="#ff6f9c" />
-      <g
-        fill="#fff"
-        fontFamily="Baloo 2, Nunito, system-ui, sans-serif"
-        fontWeight="800"
-        fontSize="28"
-        textAnchor="middle"
-      >
-        <text x="86" y="122">1</text>
-        <text x="138" y="122">2</text>
-        <text x="190" y="122">3</text>
+      <rect width="320" height="260" rx="28" fill="#1187a0" />
+      <path d="M70 66Q160 20 238 74T92 200Q170 250 244 204" fill="none" stroke="#fffaf0" strokeWidth={5} strokeDasharray="1 14" strokeLinecap="round" />
+      {islands.map(({ x, y, land, mark }) => (
+        <g key={x + "-" + y} transform={`translate(${x} ${y})`}>
+          <ellipse cy="14" rx="54" ry="28" fill="#0b5f78" />
+          <ellipse cy="4" rx="54" ry="28" fill="#ffefc9" />
+          <ellipse rx="45" ry="21" fill={land} />
+          <g transform="translate(0 4)">{mark}</g>
+        </g>
+      ))}
+      <g transform="translate(166 140)">
+        <path d="M-30 4H30L20 20H-20Z" fill="#fffaf0" stroke="#12304a" strokeWidth={3} strokeLinejoin="round" />
+        <path d="M0 2V-44L28-8Z" fill="#ffc83a" stroke="#12304a" strokeWidth={3} strokeLinejoin="round" />
       </g>
-      <circle cx="90" cy="184" r="24" fill="#ff8a3d" />
-      <path d="M150 208l28-50 28 50z" fill="#7c4dff" />
-      <rect x="226" y="160" width="34" height="34" rx="6" fill="#00c2a8" />
-      <path
-        d="M270 22l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z"
-        fill="#ff5d6c"
-        transform="translate(-10 -8)"
-      />
     </svg>
   );
 }

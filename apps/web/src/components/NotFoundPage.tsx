@@ -10,7 +10,7 @@ export function NotFoundPage() {
   const { t, lang } = useTranslation();
 
   return (
-    <main className="app-shell">
+    <main className="app-shell card">
       <h1>{t("notFoundPage.heading")}</h1>
       <p>{t("notFoundPage.message")}</p>
       <Link to={`/${lang}/`}>{t("nav.home")}</Link>

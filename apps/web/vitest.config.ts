@@ -39,6 +39,8 @@ export default defineConfig({
   test: {
     // Test workers load the whole subject and content index; the CI runner's default heap is too small.
     execArgv: ["--max-old-space-size=4096"],
+    // Keep transformed modules on disk between runs: transform was ~34% of tracked time on every run.
+    experimental: { fsModuleCache: true },
     environment: "jsdom",
     setupFiles: ["./src/test-setup.ts"],
     testTimeout: 60000,
