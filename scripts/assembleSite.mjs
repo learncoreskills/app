@@ -3,7 +3,8 @@
 // Layout expected (same locally and in CI): <root>/app, <root>/specs, <root>/blog, <root>/subjects/mathematics.
 //   node scripts/assembleSite.mjs [--out <folder>]     default: <root>/app/site
 import { spawn } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, join, normalize, resolve } from "node:path";
@@ -38,6 +39,22 @@ function serve(folder) {
   return new Promise((done) => server.listen(0, "127.0.0.1", () => done(server)));
 }
 
+/** 099 US2: each subject lists its files, with a version that changes with their content, for offline use. */
+function writeSeaFiles(subjects) {
+  for (const entry of readdirSync(subjects, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const folder = join(subjects, entry.name);
+    const files = readdirSync(folder, { recursive: true })
+      .map((name) => name.replaceAll("\\", "/"))
+      .filter((name) => name !== "sea-files.json" && statSync(join(folder, name)).isFile())
+      .sort();
+    const hash = createHash("sha256");
+    for (const name of files) hash.update(name).update(readFileSync(join(folder, name)));
+    const urls = files.map((name) => `/subjects/${entry.name}/${name.split("/").map(encodeURIComponent).join("/")}`);
+    writeFileSync(join(folder, "sea-files.json"), JSON.stringify({ version: hash.digest("hex").slice(0, 12), files: urls }));
+  }
+}
+
 for (const repo of [math, blog, specs]) if (!existsSync(join(repo, "package.json"))) throw new Error(`missing repo: ${repo}`);
 
 const work = mkdtempSync(join(tmpdir(), "lcs-site-"));
@@ -60,6 +77,7 @@ try {
   cpSync(join(math, "dist-subjects-index/index.json"), join(content, "subjects/index.json"));
   cpSync(join(blog, "dist"), join(content, "blog"), { recursive: true });
   cpSync(join(specs, "dist"), join(content, "docs"), { recursive: true });
+  writeSeaFiles(join(content, "subjects"));
 
   const server = await serve(content);
   try {

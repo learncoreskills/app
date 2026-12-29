@@ -4017,6 +4017,9 @@ export type PlainStringKey =
   | "backup.error.storageFailed"
   | "backup.error.unknown"
   | "parentArea.backupLink"
+  | "backup.dataLoss"
+  | "backup.exportLink"
+  | "sea.needsInternet"
   | "parentArea.support"
   // parent/SkillMasteryTable
   | "skillMasteryTable.ariaLabel"
@@ -8135,6 +8138,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "backup.error.storageFailed": "The restore couldn't be saved on this device. Please try again.",
     "backup.error.unknown": "Something went wrong. Please try again.",
     "parentArea.backupLink": "Encrypted backup to GitHub",
+    "backup.dataLoss": "Progress is kept only in this browser. It is lost if you clear the browser's data or change device, unless you save a copy.",
+    "backup.exportLink": "Export your child's progress to a file",
+    "sea.needsInternet": "You need the internet once to open this sea.",
     "parentArea.support": "Support the project",
     "importConflictDialog.conflictMessage": ({ alias }) =>
       `A profile matching "${alias}" already exists on this device. How should this import be applied?`,
@@ -12262,6 +12268,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "backup.error.storageFailed": "La restauration n'a pas pu être enregistrée sur cet appareil. Veuillez réessayer.",
     "backup.error.unknown": "Une erreur est survenue. Veuillez réessayer.",
     "parentArea.backupLink": "Sauvegarde chiffrée sur GitHub",
+    "backup.dataLoss": "La progression est gardée uniquement dans ce navigateur. Elle est perdue si vous effacez les données du navigateur ou changez d'appareil, sauf si vous en gardez une copie.",
+    "backup.exportLink": "Exporter la progression de votre enfant dans un fichier",
+    "sea.needsInternet": "Il faut Internet une fois pour ouvrir cette mer.",
     "parentArea.support": "Soutenir le projet",
     "importConflictDialog.conflictMessage": ({ alias }) =>
       `Un profil correspondant à « ${alias} » existe déjà sur cet appareil. Comment souhaitez-vous appliquer cet import ?`,

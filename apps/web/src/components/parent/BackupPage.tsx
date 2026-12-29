@@ -1,5 +1,6 @@
 import { listChildProfiles } from "@learncoreskills/profiles";
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 
 import { BackupCryptoError, MIN_PASSPHRASE_LENGTH, decryptBackup, encryptBackup } from "../../backup/crypto.js";
 import { GistError, createGistClient } from "../../backup/gistClient.js";
@@ -27,7 +28,7 @@ function errorKey(error: unknown): PlainStringKey {
 
 /** Opt-in encrypted backup to the parent's own secret GitHub gist (spec 090). Secrets live in state only. */
 export function BackupPage() {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const { refresh } = useProfiles();
   const [adult, setAdult] = useState(false);
   const [consent, setConsent] = useState(false);
@@ -163,6 +164,9 @@ export function BackupPage() {
         <div className="card">
           <h1>{t("backup.heading")}</h1>
           <p>{t("backup.intro")}</p>
+          <p>
+            {t("backup.dataLoss")} <Link to={`/${lang}/parent`}>{t("backup.exportLink")}</Link>
+          </p>
           <label>
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />{" "}
             {t("backup.consent")}

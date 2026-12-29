@@ -18,6 +18,7 @@ import "@fontsource/nunito/latin-ext-700.css";
 import "@fontsource/nunito/latin-800.css";
 import "@fontsource/nunito/latin-ext-800.css";
 import { App } from "./App.js";
+import { registerOffline } from "./offline/register.js";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("#root element not found");
@@ -27,3 +28,4 @@ createRoot(root).render(
     <App />
   </StrictMode>,
 );
+registerOffline();

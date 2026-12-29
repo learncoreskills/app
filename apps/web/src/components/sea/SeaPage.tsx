@@ -13,6 +13,7 @@ import { useFriends } from "../../hooks/useFriends.js";
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { useQuest } from "../../hooks/useQuest.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
+import { requestSeaCache } from "../../offline/register.js";
 import type { AtlasCountry } from "../../report/atlasModel.js";
 import { Landmark } from "./drawings/Landmark.js";
 import { HomePicture, MapPicture } from "./drawings/shapes.js";
@@ -20,6 +21,7 @@ import { OwlSays, SeaFrame, type Crumb } from "./SeaFrame.js";
 import { SeaGame } from "./SeaGame.js";
 import { FirstCaptain, NoPlayer } from "./SeaGate.js";
 import { SeaIsland } from "./SeaIsland.js";
+import { SeaWaiting } from "./SeaLoading.js";
 import { SeaMap } from "./SeaMap.js";
 import { SeaStage, type SeaScreen } from "./SeaStage.js";
 import { CAPTAIN_PATH, COLLECTION_PATH, HOME_PATH, islandPath, mapPlace, useSail, type Place } from "./seaNav.js";
@@ -60,6 +62,9 @@ export function SeaPage({ sea, world: worldParam, grade: gradeParam, activity: a
   // Without a birth year the quest starts at the easiest grade; every other grade is one tap away on an island.
   const questTier: SkillsFrameworkTier = currentGrade === null ? "K" : GRADE_TIER[currentGrade];
 
+  // 099 US2: a sea is kept for offline use once it is opened.
+  useEffect(() => requestSeaCache(sea.id), [sea.id]);
+
   const style = worldBySlug(sea, worldParam);
   const worldId = style?.id;
   useEffect(() => {
@@ -80,9 +85,7 @@ export function SeaPage({ sea, world: worldParam, grade: gradeParam, activity: a
   if (places && (atlas === null || !ready || atlas.worlds.length === 0)) {
     return (
       <SeaFrame crumbs={[homeCrumb, mapCrumb]} world={worldId} stars={atlas?.stars ?? 0}>
-        <div className="sea-sheet" aria-busy="true">
-          <p>{t("sea.loading")}</p>
-        </div>
+        <SeaWaiting />
       </SeaFrame>
     );
   }
