@@ -42,14 +42,10 @@ jobs:
           path: app
           lfs: true
 
-      # learncoreskills/specs is a separate private repo, so the default GITHUB_TOKEN (scoped to
-      # only this repo) can't see it — actions/checkout 404s resolving its default branch without
-      # cross-repo access. READ_TOKEN is a PAT scoped for read access to learncoreskills/specs.
       - uses: actions/checkout@v4
         with:
           repository: learncoreskills/specs
           path: specs
-          token: ${{ secrets.READ_TOKEN }}
 
       - uses: actions/setup-node@v4
         with:
@@ -88,7 +84,6 @@ jobs:
         with:
           repository: learncoreskills/specs
           path: specs
-          token: ${{ secrets.READ_TOKEN }}
 
       - uses: actions/setup-node@v4
         with:
@@ -117,18 +112,15 @@ jobs:
         with:
           repository: learncoreskills/specs
           path: specs
-          token: ${{ secrets.READ_TOKEN }}
       - uses: actions/checkout@v4
         with:
           repository: learncoreskills/blog
           path: blog
-          token: ${{ secrets.READ_TOKEN }}
       - uses: actions/checkout@v4
         with:
           repository: learncoreskills/mathematics
           path: subjects/mathematics
           lfs: true
-          token: ${{ secrets.READ_TOKEN }}
 
       - uses: actions/setup-node@v4
         with:
