@@ -12,7 +12,8 @@ import { ownId } from "../session/adoptSubject.js";
 import { knownSubjects, subscribeToSubjects } from "../session/subjectDirectory.js";
 import { MATHS_FRIENDS } from "./friends.js";
 
-export type CreatureId = keyof typeof CREATURE_NAMES;
+/** A friend the app draws itself, or one its subject draws (`"french:coco"`). */
+export type CreatureId = keyof typeof CREATURE_NAMES | (string & {});
 export type PowerId = "burn" | "rinse" | "sprout" | "boost";
 
 export interface SeaWorld extends SeaIsland {
@@ -26,6 +27,8 @@ export interface NativeCreature {
   power: PowerId;
   /** The island where it lives. */
   home: string;
+  /** Set when the subject draws its own friend. */
+  own?: { name: string; drawing: readonly [string, string, string] };
 }
 
 export interface OpenSea {
@@ -42,14 +45,26 @@ export interface OpenSea {
 
 const POWERS: ReadonlySet<string> = new Set<PowerId>(["burn", "rinse", "sprout", "boost"]);
 
+/** A picture and nothing else: an image never runs code or asks another site for anything. */
+const isPicture = (source: unknown): boolean => typeof source === "string" && source.startsWith("data:image/svg+xml");
+
+/** The subject's own name and three shapes, when it gives all of them. */
+function ownFriend({ name, drawing }: SubjectSea["creatures"][number]): NativeCreature["own"] {
+  if (!name || drawing?.length !== 3 || !drawing.every(isPicture)) return undefined;
+  return { name, drawing: drawing as [string, string, string] };
+}
+
 /** A creature this version cannot draw yet is left out; its island stays open. */
 function chartSea(subjectId: string, folder: string, { name, islands, creatures }: SubjectSea): OpenSea {
   const own = (id: string) => ownId(subjectId, id);
   const worlds = islands.map((island): SeaWorld => ({ ...island, id: own(island.id), topic: island.id }));
   const here = new Set(worlds.map((w) => w.id));
-  const declared = creatures
-    .filter((c) => Object.hasOwn(CREATURE_NAMES, c.id) && POWERS.has(c.power) && here.has(own(c.home)))
-    .map((c) => ({ id: c.id, power: c.power, home: own(c.home) }) as NativeCreature);
+  const declared = creatures.flatMap((c): NativeCreature[] => {
+    const drawn = ownFriend(c);
+    if ((drawn === undefined && !Object.hasOwn(CREATURE_NAMES, c.id)) || !POWERS.has(c.power) || !here.has(own(c.home))) return [];
+    const at = { power: c.power as PowerId, home: own(c.home) };
+    return [drawn === undefined ? { id: c.id, ...at } : { id: own(c.id), ...at, own: drawn }];
+  });
   // Mathematics islands the sea gives no friend yet (097).
   const missing = (subjectId === "math" ? MATHS_FRIENDS : []).filter(
     (f) => here.has(f.home) && !declared.some((c) => c.home === f.home || c.id === f.id),

@@ -82,6 +82,18 @@ jobs:
           repository: learncoreskills/mathematics
           path: subjects/mathematics
           lfs: true
+      # not there until the repository exists; assembleSite takes every subject folder it finds
+      - uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          repository: learncoreskills/french
+          path: subjects/french
+      # not there until the repository exists; assembleSite takes every subject folder it finds
+      - uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          repository: learncoreskills/english
+          path: subjects/english
 
       - uses: actions/setup-node@v4
         with:

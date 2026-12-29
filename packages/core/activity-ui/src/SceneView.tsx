@@ -20,6 +20,7 @@ import { MeasureCompareScene } from "./scenes/MeasureCompareScene.js";
 import { ClockFaceScene } from "./scenes/ClockFaceScene.js";
 import { NumberChartScene } from "./scenes/NumberChartScene.js";
 import { PickGroupScene } from "./scenes/PickGroupScene.js";
+import { ListenScene } from "./scenes/ListenScene.js";
 import { TenFrameScene } from "./scenes/TenFrameScene.js";
 
 /** How a scene type behaves in the host, declared at registration (079): the app holds no per-type rules. */
@@ -83,6 +84,7 @@ registerScene<CountersData>("counters", CountersScene, {
 });
 registerScene<TenFrameData>("ten-frame", TenFrameScene, { answering: (scene) => scene.tapFill !== undefined });
 registerScene("pick-group", PickGroupScene, { answering: true });
+registerScene("listen", ListenScene, { answering: true });
 // A count-path in tap mode is a display scene (the child taps stones, then answers below).
 registerScene<CountPathData>("count-path", CountPathScene, {
   answering: (scene) => scene.tap === undefined,

@@ -4,12 +4,12 @@ import { Link } from "react-router-dom";
 import { GRADE_NAME } from "../../domain/atlas/atlasContinents.js";
 import type { SkillsFrameworkTier } from "../../domain/curriculum/skillsFrameworkSkills.js";
 import type { Captain } from "../../domain/sea/captain.js";
-import { MAX_CREW, creature, homeOf, lookOf, shelves, type CreatureId, type SeaCreature } from "../../domain/sea/creatures.js";
+import { MAX_CREW, creature, creatureName, homeOf, lookOf, shelves, type CreatureId, type SeaCreature } from "../../domain/sea/creatures.js";
+import type { CREATURE_NAMES } from "../../i18n/seaNames.js";
 import { friendCard, stepsOf, type CardState } from "../../domain/sea/friendQuest.js";
 import type { Look } from "../../domain/sea/growth.js";
 import { firstSea } from "../../domain/sea/seaWorlds.js";
 import type { Quest } from "../../hooks/useQuest.js";
-import { CREATURE_NAMES } from "../../i18n/seaStrings.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import type { Atlas } from "../../report/atlasModel.js";
 import { CaptainShape } from "./drawings/Captain.js";
@@ -66,7 +66,7 @@ export function SeaCollection({ quest, captain, atlases, tier }: SeaCollectionPr
       return (
         <Link key={id} className="sea-pick" to={sail.to(creaturePath(id))} state={sail.from("collection")} data-creature={id} data-state="full">
           <Creature id={id} look={look} />
-          <strong>{CREATURE_NAMES[id]}</strong>
+          <strong>{creatureName(id)}</strong>
           <small>{step === undefined ? island : GRADE_NAME[step.tier][lang]}</small>
           <small>{t(quest.crew.includes(id) ? "sea.crew.onBoard" : "sea.crew.resting")}</small>
         </Link>
@@ -126,7 +126,7 @@ export function SeaCreaturePage({ id, quest, atlases, tier, change }: SeaCreatur
   const { friends, crew } = quest;
   const known = friends.includes(id);
   const aboard = crew.includes(id);
-  const name = CREATURE_NAMES[id];
+  const name = creatureName(id);
   const island = home?.name[lang] ?? "";
   const now = lookOf(quest, id);
   const [refused, setRefused] = useState<"lastOne" | "full" | null>(null);
@@ -199,10 +199,12 @@ export function SeaCreaturePage({ id, quest, atlases, tier, change }: SeaCreatur
         </ol>
       </section>
       <dl className="sea-facts">
-        <div>
-          <dt>{t("sea.collection.element")}</dt>
-          <dd>{t(`sea.element.${id}`)}</dd>
-        </div>
+        {one.own === undefined && (
+          <div>
+            <dt>{t("sea.collection.element")}</dt>
+            <dd>{t(`sea.element.${id as keyof typeof CREATURE_NAMES}`)}</dd>
+          </div>
+        )}
         <div>
           <dt>{t("sea.collection.met")}</dt>
           <dd>{island}</dd>

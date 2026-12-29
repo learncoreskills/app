@@ -62,7 +62,7 @@ const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "obj
 const MAX_AWAY = 200;
 /** Creature ids, known or not, once each. */
 const creatureIds = (raw: unknown): string[] =>
-  Array.isArray(raw) ? [...new Set(raw.filter((c): c is string => typeof c === "string" && /^[a-z][a-z0-9-]{0,39}$/.test(c)))] : [];
+  Array.isArray(raw) ? [...new Set(raw.filter((c): c is string => typeof c === "string" && /^([a-z][a-z0-9-]{0,39}:)?[a-z][a-z0-9-]{0,39}$/.test(c)))] : [];
 const count = (v: unknown): v is number => typeof v === "number" && Number.isInteger(v) && v >= 0;
 
 function sanitizeReview(raw: unknown): ReviewRecord[] {
@@ -233,7 +233,7 @@ export function restoreQuest(childId: string, raw: unknown): void {
     look: incoming.look > q.look ? incoming.look : q.look,
     friendLooks: Object.fromEntries(
       [...Object.entries(q.friendLooks), ...Object.entries(incoming.friendLooks)]
-        .sort(([, a], [, b]) => a - b),
+        .sort(([, a], [, b]) => a! - b!),
     ),
   }));
 }

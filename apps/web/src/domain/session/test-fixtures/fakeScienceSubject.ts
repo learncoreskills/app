@@ -1,7 +1,7 @@
 import type { SubjectManifest, SubjectModule } from "@learncoreskills/subject-contract";
 
 /**
- * A second subject as its own repo would publish it (096, W4): two islands, one activity each, no creature. Its ids are
+ * A second subject as its own repo would publish it (096, W4): two islands, one activity each, one friend it draws itself. Its ids are
  * the ones mathematics uses on purpose (an `addition` activity, an `ns` island), to prove the two never mix. The app
  * learns it from the published list only. `missing` holds back an activity's code until `prepare` is called.
  */
@@ -62,6 +62,8 @@ export function fakeScience({ missing = false, fail = false } = {}): { mod: Subj
     },
     register: () => undefined,
   };
-  const sea = { id: "science", name: { en: "The Science Sea", fr: "La mer des sciences" }, islands, creatures: [], groups: [] };
+  const drawing = [1, 2, 3].map((n) => `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' data-shape='${n}'/>`);
+  const creatures = [{ id: "pip", power: "sprout", home: "ns", name: "Pip", drawing }];
+  const sea = { id: "science", name: { en: "The Science Sea", fr: "La mer des sciences" }, islands, creatures, groups: [] };
   return { mod, prepared, summary: { subjectId: "science", displayName: "Science", competencyIds: competencies.map((c) => c.id), folder: "science", sea } };
 }

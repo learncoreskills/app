@@ -1,10 +1,10 @@
 /**
  * The child's crew (spec 096). It belongs to the child, not to a subject: each sea declares the creatures that live
- * in it, and this file gathers them all.
+ * in it, and this file gathers them all. A subject may bring its own friends' names and drawings (099 US5).
  */
 import { CREATURE_NAMES } from "../../i18n/seaNames.js";
 import type { Look } from "./growth.js";
-import { openSeas, seaOf, seaWorld, type CreatureId, type OpenSea, type PowerId } from "./seaWorlds.js";
+import { openSeas, seaOf, seaWorld, type CreatureId, type NativeCreature, type OpenSea, type PowerId } from "./seaWorlds.js";
 
 export type { CreatureId, PowerId } from "./seaWorlds.js";
 
@@ -13,6 +13,7 @@ export interface SeaCreature {
   power: PowerId;
   /** The island where it lives. */
   home: string;
+  own?: NativeCreature["own"];
 }
 
 export const MAX_CREW = 5;
@@ -28,12 +29,16 @@ export const shelves = (): CreatureShelf[] =>
 
 export const creatures = (): SeaCreature[] => shelves().flatMap((shelf) => shelf.creatures);
 
-/** Whether the app can show it, even while the list of its sea is still on its way. */
-export const isCreatureId = (id: string): id is CreatureId => Object.hasOwn(CREATURE_NAMES, id);
+/** Whether to keep it as a friend, even while the list of its sea is still on its way: a subject's own are
+ *  always written with their subject in front. */
+export const isCreatureId = (id: string): id is CreatureId => Object.hasOwn(CREATURE_NAMES, id) || id.includes(":");
 
 export function creature(id: CreatureId): SeaCreature {
   return creatures().find((c) => c.id === id) ?? { id, power: "sprout", home: "" };
 }
+
+export const creatureName = (id: CreatureId): string =>
+  (CREATURE_NAMES as Record<string, string>)[id] ?? creature(id).own?.name ?? "";
 
 export const worldOf = (one: SeaCreature): string => one.home;
 export const friendOfWorld = (world: string): SeaCreature | undefined => creatures().find((c) => c.home === world);

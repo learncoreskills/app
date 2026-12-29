@@ -315,6 +315,18 @@ export interface NumberChartScene extends SceneBase {
  */
 export type Scene = SceneBase & { type: string };
 
+/**
+ * 099 US5 *answering* scene: the device reads `say` in the sea's language and the child taps one option. With no voice
+ * for that language the words are shown instead, so the game stays playable. Submits the option's id.
+ */
+export interface ListenScene extends SceneBase {
+  type: "listen";
+  say: string;
+  /** The language of the sea, whatever the interface language is. */
+  lang: "en" | "fr";
+  options: { id: string; label: string; emoji?: string }[];
+}
+
 /** The generic scene shapes the app itself renders. */
 export type GenericScene =
   | CountersScene
@@ -327,7 +339,8 @@ export type GenericScene =
   | GridMovesScene
   | MeasureCompareScene
   | ClockFaceScene
-  | NumberChartScene;
+  | NumberChartScene
+  | ListenScene;
 
 /** A scene as carried by a presentation: a generic scene (checked against its own shape) or any subject's open scene. */
 export type SceneData = GenericScene | Scene;

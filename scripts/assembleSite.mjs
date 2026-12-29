@@ -1,6 +1,7 @@
 /* global process, console, URL */
 // Builds the whole site from the four source repos into one folder, ready to deploy.
-// Layout expected (same locally and in CI): <root>/app, <root>/specs, <root>/blog, <root>/subjects/mathematics.
+// Layout expected (same locally and in CI): <root>/app, <root>/specs, <root>/blog, <root>/subjects/<subject>.
+// Every folder of <root>/subjects with a package.json and a sea.json is a subject (not those starting with _ or .).
 //   node scripts/assembleSite.mjs [--out <folder>]     default: <root>/app/site
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -12,7 +13,8 @@ import { fileURLToPath } from "node:url";
 
 const app = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const root = resolve(app, "..");
-const math = join(root, "subjects/mathematics");
+const subjectsRoot = join(root, "subjects");
+const math = join(subjectsRoot, "mathematics");
 const blog = join(root, "blog");
 const specs = join(root, "specs");
 const outFlag = process.argv.indexOf("--out");
@@ -56,25 +58,34 @@ function writeSeaFiles(subjects) {
 }
 
 for (const repo of [math, blog, specs]) if (!existsSync(join(repo, "package.json"))) throw new Error(`missing repo: ${repo}`);
+// mathematics first: the app build reads its sea.json
+const others = readdirSync(subjectsRoot)
+  .filter((name) => !/^[_.]/.test(name) && name !== "mathematics")
+  .map((name) => join(subjectsRoot, name))
+  .filter((repo) => existsSync(join(repo, "package.json")) && existsSync(join(repo, "sea.json")));
 
 const work = mkdtempSync(join(tmpdir(), "lcs-site-"));
 const content = join(work, "content");
 try {
-  // mathematics depends on the app's shared packages, so those are installed first
+  // subjects depend on the app's shared packages, so those are installed first
   await run(app, "npm install --no-audit --no-fund --prefer-offline");
-  // in CI the vendored copies are rebuilt so they cannot be stale; locally they are tracked files, left alone
-  if (process.env.CI) await run(math, "node scripts/refresh-vendor.mjs ../../app");
-  await run(math, "npm install --no-audit --no-fund --prefer-offline");
-  await run(math, "npm run build");
-  await run(math, "node --experimental-strip-types scripts/build-subjects-index.ts");
+  const index = join(content, "subjects/index.json");
+  for (const repo of [math, ...others]) {
+    // in CI the vendored copies are rebuilt so they cannot be stale; locally they are tracked files, left alone
+    if (process.env.CI) await run(repo, "node scripts/refresh-vendor.mjs ../../app");
+    await run(repo, "npm install --no-audit --no-fund --prefer-offline");
+    await run(repo, "npm run build");
+    // each subject adds its own entry to the list built so far
+    await run(repo, "node --experimental-strip-types scripts/build-subjects-index.ts", { EXISTING_INDEX_PATH: index });
+    cpSync(join(repo, "dist"), join(content, "subjects", JSON.parse(readFileSync(join(repo, "sea.json"), "utf8")).id), { recursive: true });
+    cpSync(join(repo, "dist-subjects-index/index.json"), index);
+  }
   // the only thing the app build reads from the vendored subject package is the list of islands
   cpSync(join(math, "sea.json"), join(app, "node_modules/@learncoreskills/subject-math/sea.json"));
 
   await run(blog, "node --experimental-strip-types scripts/buildIndex.ts");
   await run(specs, "node --experimental-strip-types scripts/buildDocsIndex.ts");
 
-  cpSync(join(math, "dist"), join(content, "subjects/mathematics"), { recursive: true });
-  cpSync(join(math, "dist-subjects-index/index.json"), join(content, "subjects/index.json"));
   cpSync(join(blog, "dist"), join(content, "blog"), { recursive: true });
   cpSync(join(specs, "dist"), join(content, "docs"), { recursive: true });
   writeSeaFiles(join(content, "subjects"));

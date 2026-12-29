@@ -17,5 +17,5 @@ export * from "./art/index.js";
 export * from "./scene-kit/index.js";
 export { setUiTranslation, useTranslation } from "./translation.js";
 export type { PlainStringKey, UiTranslation } from "./translation.js";
-export { canSpeak, speak } from "./speech.js";
+export { canSpeak, hasVoice, speak } from "./speech.js";
 export { MAX_NUMBER_WORD, useNumberWord } from "./numberWords.js";

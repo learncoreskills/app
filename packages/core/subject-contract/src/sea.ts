@@ -25,6 +25,14 @@ export interface SubjectSea {
   name: LocalizedText;
   /** In the suggested order. */
   islands: SeaIsland[];
-  creatures: { id: string; power: string; home: string }[];
+  creatures: {
+    id: string;
+    power: string;
+    home: string;
+    /** The friend's name, the same in both languages. With `drawing`, the app needs to know nothing else about it. */
+    name?: string;
+    /** Young, middle and grown shapes, each a `data:image/svg+xml` picture in the box `-41 -61 82 66`, feet at 0,0. */
+    drawing?: string[];
+  }[];
   groups: { id: string; helpers: { world: string; islander: string }[]; keyWorld: string; creature: string }[];
 }

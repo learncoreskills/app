@@ -2,10 +2,9 @@ import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 
 import type { SkillsFrameworkTier } from "../../domain/curriculum/skillsFrameworkSkills.js";
-import { friendOfWorld, lookOf } from "../../domain/sea/creatures.js";
+import { creatureName, friendOfWorld, lookOf } from "../../domain/sea/creatures.js";
 import { keepsakes, starCount, stopsAt } from "../../domain/sea/friendQuest.js";
 import type { Quest } from "../../hooks/useQuest.js";
-import { CREATURE_NAMES } from "../../i18n/seaStrings.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import type { Atlas } from "../../report/atlasModel.js";
 import { Creature } from "./drawings/Creature.js";
@@ -28,7 +27,7 @@ export function FriendPanel({ atlas, quest, world, tier, here }: { atlas: Atlas;
   // The drawing has a little room under the feet, so the first star already shows.
   const clip = ratio === 0 ? 100 : ratio === 1 ? 0 : Math.round(92 - ratio * 82);
   const look = found ? lookOf(quest, friend.id) : 1;
-  const name = CREATURE_NAMES[friend.id];
+  const name = creatureName(friend.id);
   const picture = (
     <span className="sea-fill" data-level={found ? 4 : Math.floor(ratio * 4)} style={{ "--clip": `${clip}%` } as CSSProperties}>
       <Creature id={friend.id} look={look} shadow />

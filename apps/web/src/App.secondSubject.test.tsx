@@ -50,6 +50,14 @@ describe("a second subject, with no change to the app", () => {
     ]);
   });
 
+  it("brings its own friend, with its name and drawing, kept apart from the app's friends", async () => {
+    updateQuest(child, (q) => ({ ...q, friends: ["tizon", "science:pip"] }));
+    await visit("/en/collection/science:pip", fakeScience());
+    expect(await screen.findByRole("heading", { name: "Pip" })).toBeInTheDocument();
+    expect(document.querySelector("image")?.getAttribute("href")).toMatch(/^data:image\/svg\+xml/);
+    expect(getQuest(child).friends).toEqual(["tizon", "science:pip"]);
+  });
+
   it("downloads a game, plays a round and saves its stars apart from the maths activity of the same name", async () => {
     const science = fakeScience({ missing: true });
     await visit("/en/science/plants/g2/addition", science);

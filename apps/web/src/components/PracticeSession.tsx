@@ -7,14 +7,13 @@ import { ActivityStage, sceneFeedbackHoldMs } from "../activity-engine/index.js"
 import type { NormalizedQuestion, NormalizedSession } from "../domain/session/exerciseRegistry.js";
 import { questionTip, sayableAnswer } from "../domain/session/help.js";
 import type { Captain } from "../domain/sea/captain.js";
-import { creature, type CreatureId } from "../domain/sea/creatures.js";
+import { creature, creatureName, type CreatureId } from "../domain/sea/creatures.js";
 import type { Look } from "../domain/sea/growth.js";
 import { useItemSignals } from "../hooks/useItemSignals.js";
 import { usePracticeSession, type QuestionResult, type SessionSummary } from "../hooks/usePracticeSession.js";
 import type { ParamKey, ParamsByKey } from "../i18n/strings.js";
 import { resolveExerciseForQuestion } from "../domain/session/practiceSession.js";
 import { useTranslation } from "../i18n/useTranslation.js";
-import { CREATURE_NAMES } from "../i18n/seaStrings.js";
 import { Creature } from "./sea/drawings/Creature.js";
 import { Prepared } from "./sea/Prepared.js";
 import { OwlSays } from "./sea/SeaFrame.js";
@@ -174,7 +173,7 @@ function Round({
 
   function askForHelp(id: CreatureId): void {
     if (!question || !canHelp(id)) return;
-    const name = CREATURE_NAMES[id];
+    const name = creatureName(id);
     const { power } = creature(id);
     if (power === "rinse") {
       if (!swapQuestion()) return;
@@ -280,7 +279,7 @@ function Round({
                 key={id}
                 type="button"
                 className="sea-power"
-                aria-label={t("sea.power.label", { name: CREATURE_NAMES[id], what: t(`sea.power.${creature(id).power}`) })}
+                aria-label={t("sea.power.label", { name: creatureName(id), what: t(`sea.power.${creature(id).power}`) })}
                 disabled={!canHelp(id)}
                 onClick={() => askForHelp(id)}
               >

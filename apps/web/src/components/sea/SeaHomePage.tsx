@@ -1,4 +1,4 @@
-import { creatures, type CreatureId } from "../../domain/sea/creatures.js";
+import { creatureName, creatures, type CreatureId } from "../../domain/sea/creatures.js";
 import { useOpenSeas } from "../../domain/sea/seaWorlds.js";
 import { GRADE_TIER } from "../../domain/curriculum/subjectSyllabus.js";
 import { useAtlases } from "../../hooks/useAtlas.js";
@@ -6,7 +6,6 @@ import { useChildGrade } from "../../hooks/useChildGrade.js";
 import { useFriends } from "../../hooks/useFriends.js";
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { useQuest } from "../../hooks/useQuest.js";
-import { CREATURE_NAMES } from "../../i18n/seaStrings.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import { CaptainMaker } from "./CaptainMaker.js";
 import { HomePicture } from "./drawings/shapes.js";
@@ -62,7 +61,7 @@ export function SeaHomePage({ screen, card }: SeaHomePageProps) {
     crumbs.push({ label: t("sea.collection.title"), icon: <span aria-hidden="true">⛵</span>, onBack: () => sail.up("collection", COLLECTION_PATH) });
   }
   if (view.is === "captain") crumbs.push({ label: t("sea.captain.short") });
-  if (view.is === "creature") crumbs.push({ label: quest.friends.includes(view.id) ? CREATURE_NAMES[view.id] : "?" });
+  if (view.is === "creature") crumbs.push({ label: quest.friends.includes(view.id) ? creatureName(view.id) : "?" });
 
   const render = (v: View) => {
     switch (v.is) {

@@ -4,14 +4,13 @@ import { Link } from "react-router-dom";
 import { ATLAS_TIERS, GRADE_NAME, tierFromSegment } from "../../domain/atlas/atlasContinents.js";
 import type { SkillsFrameworkTier } from "../../domain/curriculum/skillsFrameworkSkills.js";
 import type { Captain } from "../../domain/sea/captain.js";
-import { friendOfWorld } from "../../domain/sea/creatures.js";
+import { creatureName, friendOfWorld } from "../../domain/sea/creatures.js";
 import { huntStop, keepsakes, starCount } from "../../domain/sea/friendQuest.js";
 import { nextStep, stopsAt, stuckGames } from "../../domain/sea/questLogic.js";
 import { neighbour, seaWorld } from "../../domain/sea/seaWorlds.js";
 import { currentTopic, openStops, topicsOf } from "../../domain/sea/topicPath.js";
 import { prepareActivities } from "../../domain/session/exerciseRegistry.js";
 import type { Quest } from "../../hooks/useQuest.js";
-import { CREATURE_NAMES } from "../../i18n/seaStrings.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import type { Atlas, AtlasCountry } from "../../report/atlasModel.js";
 import { Boat } from "./drawings/Captain.js";
@@ -129,7 +128,7 @@ export function SeaIsland({ atlas, quest, captain, world, tier, questTier }: Sea
     if (tier !== questTier || !hunting) return usual;
     const { won, needed } = starCount(stops);
     if (won === needed) {
-      const say = friend === undefined ? t("sea.map.allDone") : t("sea.friend.yours", { name: CREATURE_NAMES[friend.id] });
+      const say = friend === undefined ? t("sea.map.allDone") : t("sea.friend.yours", { name: creatureName(friend.id) });
       return { say, label: t("sea.map.go"), go: sailOn };
     }
     const left = keepsakes(stops).find((k) => k.title === current.skillTitle)!.missing;
@@ -152,7 +151,7 @@ export function SeaIsland({ atlas, quest, captain, world, tier, questTier }: Sea
             <label className="sea-grade">
               <span className="sea-hidden">{t("sea.island.grade")}</span>
               <select value={tier} onChange={(e) => sail.swap(islandPath(world, tierFromSegment(e.target.value)))}>
-                {ATLAS_TIERS.map((g) => (
+                {ATLAS_TIERS.filter((g) => g === tier || stopsAt(atlas, world, g).length > 0).map((g) => (
                   <option key={g} value={g}>
                     {GRADE_NAME[g][lang]}
                   </option>

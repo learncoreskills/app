@@ -4,14 +4,14 @@ import type { SkillsFrameworkTier } from "../../domain/curriculum/skillsFramewor
 import { GRADE_FROM_TIER } from "../../domain/curriculum/subjectSyllabus.js";
 import type { EndScreenAction } from "../../domain/curriculum/navContext.js";
 import type { Captain } from "../../domain/sea/captain.js";
-import { friendOfWorld, lookOf, looksOf } from "../../domain/sea/creatures.js";
+import { creatureName, friendOfWorld, lookOf, looksOf } from "../../domain/sea/creatures.js";
 import { friendCard, keepsakes, type CardState } from "../../domain/sea/friendQuest.js";
 import { stepAfterRound, stopsAt } from "../../domain/sea/questLogic.js";
 import { seaWorld } from "../../domain/sea/seaWorlds.js";
 import { exercises } from "../../domain/session/exerciseRegistry.js";
 import type { SessionSummary } from "../../hooks/usePracticeSession.js";
 import { recordRound, type Quest } from "../../hooks/useQuest.js";
-import { CREATURE_NAMES, tipKey } from "../../i18n/seaStrings.js";
+import { tipKey } from "../../i18n/seaStrings.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import type { Atlas, AtlasCountry } from "../../report/atlasModel.js";
 import { GameSession } from "../GameSession.js";
@@ -119,7 +119,7 @@ export function SeaGame({ atlas, quest, captain, childId, world, tier, questTier
             {grown && friend !== undefined && (
               <div className="sea-grown">
                 <Creature id={friend.id} look={lookOf(quest, friend.id)} />
-                <p>{t(end.before.look === 0 ? "sea.end.found" : "sea.end.grew", { name: CREATURE_NAMES[friend.id] })}</p>
+                <p>{t(end.before.look === 0 ? "sea.end.found" : "sea.end.grew", { name: creatureName(friend.id) })}</p>
               </div>
             )}
             {appearing && friend !== undefined && (

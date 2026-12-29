@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type { CreatureId } from "../../../domain/sea/creatures.js";
+import { creature, type CreatureId } from "../../../domain/sea/creatures.js";
 import { DRAWN, type Look } from "../../../domain/sea/growth.js";
 import { NEW_FRIENDS } from "./friends.js";
 import { Drawing, Eye, INK, Line, Oval, Shape, Smile } from "./shapes.js";
@@ -382,7 +382,18 @@ const HAND_DRAWN: Record<"tizon" | "plouf" | "mossu" | "zwip", { forms: Three; d
 const DRAWINGS = {
   ...HAND_DRAWN,
   ...Object.fromEntries(Object.entries(NEW_FRIENDS).map(([id, { forms, spark }]) => [id, { forms, details: sparks(spark) }])),
-} as Record<CreatureId, { forms: Three; details: Three }>;
+} as Partial<Record<CreatureId, { forms: Three; details: Three }>>;
+
+const picture = (source: string): ReactNode => <image href={source} x={-41} y={-61} width={82} height={66} />;
+const OWN_SPARKS = sparks("#f5b301");
+
+/** The app's drawing, or else the one the subject sent. */
+function drawingOf(id: CreatureId): { forms: Three; details: Three } | undefined {
+  const known = DRAWINGS[id];
+  if (known !== undefined) return known;
+  const own = creature(id).own;
+  return own && { forms: own.drawing.map(picture) as unknown as Three, details: OWN_SPARKS };
+}
 
 /** A little bigger at every step; the last one fills the frame. */
 const SIZES: Record<Look, number> = { 1: 0.66, 2: 0.69, 3: 0.71, 4: 0.73, 5: 0.75, 6: 0.77, 7: 0.79 };
@@ -390,11 +401,12 @@ const SIZES: Record<Look, number> = { 1: 0.66, 2: 0.69, 3: 0.71, 4: 0.73, 5: 0.7
 /** The creature inside another SVG, feet at 0,0. As a shadow it is only an outline: nobody met it yet. */
 export const CreatureShape = ({ id, look, shadow = false }: { id: CreatureId; look: Look; shadow?: boolean }) => {
   const { form, details } = DRAWN[look];
+  const drawing = drawingOf(id);
   return (
     <g className={shadow ? "sea-shadow" : undefined}>
       <g transform={`scale(${SIZES[look]})`}>
-        {DRAWINGS[id].forms[form]}
-        {details && DRAWINGS[id].details[form]}
+        {drawing?.forms[form]}
+        {details && drawing?.details[form]}
       </g>
     </g>
   );

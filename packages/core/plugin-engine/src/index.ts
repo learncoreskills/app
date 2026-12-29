@@ -10,6 +10,7 @@ export type {
   GenericScene,
   CountersScene,
   TenFrameScene,
+  ListenScene,
   PickGroupScene,
   CountPathScene,
 } from "./types.js";
