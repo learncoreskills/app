@@ -303,3 +303,26 @@ describe("transaction error paths", () => {
     spy.mockRestore();
   });
 });
+
+describe("recordAnswer optional details", () => {
+  it("stores the optional fields when they are given", async () => {
+    const childId = "optional-details";
+    const details = { timeTakenMs: 1200, activityKey: "coin-race", attempts: 2, help: "hint" as const, misconception: "counts-coins" };
+
+    await recordAnswer({
+      childId,
+      subjectId: "number-sense",
+      competencyId: "addition",
+      grade: 2,
+      questionId: "q1",
+      correctAnswer: 4,
+      submittedAnswer: 4,
+      correct: true,
+      timestamp: 1_700_000_000_000,
+      ...details,
+    });
+
+    const [entry] = await getRecentAnswers(childId, "number-sense");
+    expect(entry).toMatchObject(details);
+  });
+});

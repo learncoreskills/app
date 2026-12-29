@@ -56,7 +56,7 @@ const decl = (body: string, prop: string): string | null => new RegExp(`(?:^|[;\
 
 describe("AA contrast: scene text colours", () => {
   it("parses the app colour tokens", () => {
-    expect(vars["--color-ink"]).toBe("#3a2e57");
+    expect(vars["--color-ink"]).toBe("#12304a");
     expect(rules.length).toBeGreaterThan(200);
   });
 

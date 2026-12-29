@@ -359,3 +359,28 @@ describe("error paths", () => {
     ]);
   });
 });
+
+describe("legacy mastery signals with unusual values", () => {
+  it("keeps the activity key and blanks an answer that is neither text nor a number", async () => {
+    const childId = "signals-unusual-values";
+    const store = createInMemoryStore();
+    seedProfiles(store, [childId]);
+    seedSignals(store, childId, [
+      {
+        competencyId: "addition",
+        grade: 2,
+        questionId: "q1",
+        correctAnswer: { total: 4 },
+        submittedAnswer: null,
+        correct: false,
+        timestamp: 1_700_000_000_000,
+        activityKey: "coin-race",
+      },
+    ]);
+
+    await migrateFromLocalStorageIfNeeded(() => "number-sense", store);
+
+    const [entry] = await getRecentAnswers(childId, "number-sense");
+    expect(entry).toMatchObject({ activityKey: "coin-race", correctAnswer: "", submittedAnswer: "" });
+  });
+});
