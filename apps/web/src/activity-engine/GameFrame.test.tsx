@@ -27,7 +27,10 @@ function setup(over: Partial<GameFrameProps> = {}) {
   return { props, frame, posted, fromGame, view };
 }
 
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
 
 describe("GameFrame", () => {
   it("runs the game sandboxed, with the CSP injected and a title", () => {
@@ -100,5 +103,38 @@ describe("GameFrame", () => {
     view.unmount();
     fromGame(item);
     expect(props.onItem).not.toHaveBeenCalled();
+  });
+
+  const counted = { subject: "math", activity: "clock" };
+  const stubCount = () => {
+    const send = vi.fn<(url: string, init: RequestInit) => Promise<never>>(() => Promise.reject(new Error("offline")));
+    vi.stubGlobal("fetch", send);
+    return () => send.mock.calls.map(([url, init]) => [url, JSON.parse(init.body as string)]);
+  };
+  const final = { v: 1, type: "result", score: 1, items: 1, correct: 1, total: 1, durationMs: 1, final: true };
+
+  it("counts each round's start and end, with only the subject and the activity", () => {
+    const sent = stubCount();
+    const { fromGame } = setup({ counted });
+    fromGame({ v: 1, type: "ready" });
+    fromGame(item);
+    fromGame({ ...final, final: false });
+    fromGame(final);
+    fromGame(item);
+    expect(sent()).toEqual(["game_start", "game_end", "game_start"].map((event) => ["/api/count", { event, ...counted }]));
+  });
+
+  it("counts errors without their message", () => {
+    const sent = stubCount();
+    const { fromGame } = setup({ counted });
+    fromGame({ v: 1, type: "error", message: "boom" });
+    expect(sent()).toEqual([["/api/count", { event: "error", ...counted }]]);
+  });
+
+  it("counts nothing unless asked", () => {
+    const sent = stubCount();
+    const { fromGame } = setup();
+    fromGame({ v: 1, type: "ready" });
+    expect(sent()).toEqual([]);
   });
 });

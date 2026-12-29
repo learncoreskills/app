@@ -20,7 +20,7 @@ We work hard to keep activities and articles correct and suited to the grade the
 
 ## Your data
 
-Children's practice data is stored on your own device. The Privacy page explains what is and is not collected, including how analytics is handled on pages meant for adults.
+Children's practice data is stored on your own device. The Privacy page explains what is and is not collected, including how visits and game starts are counted.
 
 ## Free, without advertising; links
 

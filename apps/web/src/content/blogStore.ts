@@ -2,7 +2,7 @@ import { fetchBlogIndex } from "./loadBlog.js";
 import type { BlogPost } from "./types.js";
 
 /** Whether the shared fetch behind `blogPosts` succeeded. Lives in its own module so the app shell
- *  (ads/analytics need only the news ids) doesn't pull in index.ts, which build-time-inlines every
+ *  (analytics need only the news ids) doesn't pull in index.ts, which build-time-inlines every
  *  spec.md/tasks.md (~1.7 MB). */
 export type BlogPostsLoadStatus = "loaded" | "unavailable";
 

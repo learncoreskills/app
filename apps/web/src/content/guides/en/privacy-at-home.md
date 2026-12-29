@@ -14,15 +14,16 @@ The flip side is that clearing your browser data removes it. The Parent Area let
 
 ## What other companies receive
 
-Some parts of the site are provided by other companies, and they may use cookies or similar identifiers, or receive technical details such as your IP address and browser type.
+Some parts of the site are provided by other companies, which receive technical details such as your IP address and browser type.
 
-- **Hosting.** The site is served by GitHub Pages, which receives ordinary web-server information, such as your IP address, when your browser asks for a page.
+- **Hosting.** The site is served by Cloudflare, which receives ordinary web-server information, such as your IP address, when your browser asks for a page.
 - **Fonts.** The typefaces are hosted on our own servers. No request is made to Google Fonts.
-- **Analytics.** Google Tag Manager measures how adult-facing pages are used: the home page before a child is selected, the Parent Area, the help pages, the articles and the information pages. It is never loaded once a child is selected, on the skill and activity lists, or inside an activity. In the European Economic Area, the United Kingdom, Switzerland and Canada, it stores nothing.
+- **Visit statistics.** Cloudflare Web Analytics, with no cookie, counts visits to adult-facing pages: the home page before a child is selected, the parent area, the help pages, the articles and the information pages. It is never loaded once a child is selected, on the skill and activity lists, or inside an activity.
+- **Game counts.** The site counts games started, finished or broken, with only the subject and activity name. Nothing about your child is sent.
 
 ## No advertising
 
-The site shows no advertising. You can block or delete cookies in your browser settings, and the practice activities work without them.
+The site shows no advertising and sets no tracking cookie, so there is no consent message.
 
 ## What to do as a parent
 

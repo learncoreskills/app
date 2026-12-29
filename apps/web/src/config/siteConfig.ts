@@ -11,8 +11,8 @@ export interface SiteConfig {
   contactEmail: string;
   /** TODO(owner, Q4): donation destination. Empty ⇒ the support link is hidden. */
   donationUrl: string;
-  /** Google Tag Manager container; empty ⇒ analytics never loads. */
-  gtmId: string;
+  /** Cloudflare Web Analytics site token (public); empty ⇒ analytics never loads. */
+  analyticsToken: string;
 }
 
 export const REGION_PLACEHOLDER = "__REGION__";
@@ -23,5 +23,6 @@ export const siteConfig: SiteConfig = {
   region: "Europe / France",
   contactEmail: "mail@learncoreskills.com",
   donationUrl: "",
-  gtmId: "GTM-KFT8QMSL",
+  // TODO(owner): paste the token of the Cloudflare Web Analytics site (manual snippet, not automatic injection).
+  analyticsToken: "",
 };

@@ -17,6 +17,7 @@ import "@fontsource/nunito/latin-700.css";
 import "@fontsource/nunito/latin-ext-700.css";
 import "@fontsource/nunito/latin-800.css";
 import "@fontsource/nunito/latin-ext-800.css";
+import { dropOldCookies } from "./analytics/dropOldCookies.js";
 import { App } from "./App.js";
 import { registerOffline } from "./offline/register.js";
 
@@ -29,3 +30,4 @@ createRoot(root).render(
   </StrictMode>,
 );
 registerOffline();
+dropOldCookies();

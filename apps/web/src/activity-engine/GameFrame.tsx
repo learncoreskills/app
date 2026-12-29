@@ -8,6 +8,8 @@ import {
   type GameToApp,
 } from "@learncoreskills/subject-contract";
 
+import { count, type CountEvent, type Counted } from "../analytics/count.js";
+
 /** What the site can call on a running game. */
 export interface GameFrameHandle {
   /** Asks the game for its current score and time; it comes back through `onResult` (`final` is false until the session is finished). */
@@ -36,6 +38,8 @@ export interface GameFrameProps {
   readyTimeoutMs?: number;
   /** Pauses the game (e.g. the tab is hidden or a dialog is open). */
   paused?: boolean;
+  /** What to count anonymously (start, end, error); absent = nothing is counted. */
+  counted?: Counted;
 }
 
 /**
@@ -52,6 +56,10 @@ export function GameFrame(props: GameFrameProps) {
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     let ready = false;
+    let playing = false;
+    const tally = (event: CountEvent) => { if (live.current.counted) count(event, live.current.counted); };
+    const started = () => { if (!playing) { playing = true; tally("game_start"); } };
+    const fail = (message: string) => { tally("error"); live.current.onError(message); };
     const post = (data: unknown) => frameRef.current?.contentWindow?.postMessage(data, "*");
     const onMessage = (e: MessageEvent) => {
       if (e.source === null || e.source !== frameRef.current?.contentWindow) return;
@@ -61,20 +69,24 @@ export function GameFrame(props: GameFrameProps) {
       switch (msg.type) {
         case "hello":
           post({ v: 1, type: "init", lang, seed, tier, reducedMotion, sound });
-          timer = setTimeout(() => { if (!ready) p.onError("The game did not start."); }, readyTimeoutMs);
+          timer = setTimeout(() => { if (!ready) fail("The game did not start."); }, readyTimeoutMs);
           break;
         case "ready":
           ready = true;
           clearTimeout(timer);
+          started();
           break;
         case "item":
+          // A game replayed without reloading sends no new `ready`.
+          started();
           p.onItem(gameItemToResultItem(msg));
           break;
         case "result":
+          if (msg.final) { tally("game_end"); playing = false; }
           p.onResult?.(msg);
           break;
         case "error":
-          p.onError(msg.message);
+          fail(msg.message);
           break;
       }
     };

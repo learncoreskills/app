@@ -28,7 +28,7 @@ describe("checkProductionConfig", () => {
   });
 
   it("flags SAMPLE-annotated owner fields in the config source", () => {
-    const src = `  region: "Canada", // SAMPLE\n  contactEmail: "a@b.ca",\n  donationUrl: "", // SAMPLE\n  gtmId: "1", // SAMPLE`;
+    const src = `  region: "Canada", // SAMPLE\n  contactEmail: "a@b.ca",\n  donationUrl: "", // SAMPLE\n  analyticsToken: "1", // SAMPLE`;
     expect(findSampleMarkers(src)).toEqual([
       "siteConfig.region is still a SAMPLE value",
       "siteConfig.donationUrl is still a SAMPLE value",

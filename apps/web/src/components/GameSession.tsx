@@ -115,6 +115,7 @@ export function GameSession({ childId, exercise, grade, onComplete, loadHtml = d
           onItem={onItem}
           onResult={onResult}
           onError={onError}
+          counted={{ subject: exercise.competency.subjectId, activity: exercise.key }}
         />
       )}
       {result !== null && (

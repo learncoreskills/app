@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
 import { siteConfig, type SiteConfig } from "../config/siteConfig.js";
-import { setConsentDefaults } from "./consent.js";
 
 /** Adult-facing screens, the only ones that may be measured (FR-019). Home is measured only while
  *  no child is active (the landing view a parent or new visitor sees); once a child is playing it is
@@ -19,40 +18,32 @@ export function isAnalyticsRoute(pathname: string, childActive = false): boolean
   return first === undefined ? !childActive : ANALYTICS_SECTIONS.has(first);
 }
 
-let gtmLoaded = false;
+export const BEACON_SRC = "https://static.cloudflareinsights.com/beacon.min.js";
 
-export function isAnalyticsLoaded(): boolean {
-  return gtmLoaded;
-}
+let loaded = false;
 
 /** Test-only. */
 export function resetAnalyticsForTests(): void {
-  gtmLoaded = false;
+  loaded = false;
 }
 
-export function gtmScriptSrc(config: Pick<SiteConfig, "gtmId"> = siteConfig): string {
-  return `https://www.googletagmanager.com/gtm.js?id=${config.gtmId}`;
-}
-
-/** Loads Google Tag Manager once, after the consent-mode defaults are set (which keep its storage
- *  denied in the consent regions). Never when no GTM id is configured. */
+/** Loads Cloudflare Web Analytics once: no cookie, no identifier, no consent message needed. `spa: false` keeps it
+ *  to the page that was loaded, so later in-app navigation is not reported. Never when no token is configured. */
 export function loadAnalytics(config: SiteConfig = siteConfig): boolean {
-  if (config.gtmId === "") return false;
-  if (gtmLoaded) return true;
-  setConsentDefaults();
-  window.dataLayer = window.dataLayer ?? [];
-  window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  if (config.analyticsToken === "") return false;
+  if (loaded) return true;
   const script = document.createElement("script");
-  script.async = true;
-  script.src = gtmScriptSrc(config);
+  script.defer = true;
+  script.src = BEACON_SRC;
+  script.setAttribute("data-cf-beacon", JSON.stringify({ token: config.analyticsToken, spa: false }));
   document.head.appendChild(script);
-  gtmLoaded = true;
+  loaded = true;
   return true;
 }
 
-/** Mounted once in the app shell. GTM loads on the first adult-facing route. A loaded script cannot
+/** Mounted once in the app shell. The beacon loads on the first adult-facing route. A loaded script cannot
  *  be unloaded, so leaving an adult-facing route for a child screen after it loaded is a full
- *  document load, which leaves the child screen without GTM.
+ *  document load, which leaves the child screen without it.
  *  `hardLoad` is the full-document load (injectable for tests). `childActive` is read at navigation
  *  time only: creating a child on the home screen does not reload the page, but the next navigation
  *  to a child screen does. */
@@ -72,7 +63,7 @@ export function useAnalytics(
     previousWasAnalytics.current = analyticsRoute;
     if (analyticsRoute) {
       loadAnalytics(config);
-    } else if (before === true && gtmLoaded) {
+    } else if (before === true && loaded) {
       hardLoad(window.location.href);
     }
   }, [pathname, config, hardLoad]);

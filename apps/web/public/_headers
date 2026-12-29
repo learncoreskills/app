@@ -1,0 +1,9 @@
+# 099 US3. The content policy is report-only for one release: once the browser console shows no violation, rename
+# Content-Security-Policy-Report-Only to Content-Security-Policy and merge frame-ancestors into it.
+# 'unsafe-inline' scripts are needed by the games: their sandboxed frames inherit this policy.
+# frame-ancestors is ignored in a report-only policy, so it has its own header.
+/*
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://cloudflareinsights.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

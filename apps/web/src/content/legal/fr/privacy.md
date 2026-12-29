@@ -22,15 +22,16 @@ Nous n'offrons pas de comptes d'utilisateur et nous ne demandons ni nom, ni adre
 
 ## Les tiers concernés
 
-Une partie du contenu et de la mesure est fournie par d'autres entreprises. Chacune peut déposer des témoins (cookies) ou utiliser des identifiants semblables, ou recevoir des informations techniques comme votre adresse IP et le type de navigateur :
+L'hébergement et une partie de la mesure sont fournis par d'autres entreprises. Elles reçoivent des informations techniques comme votre adresse IP et le type de navigateur :
 
-- **Hébergement.** Le site est servi sous forme de fichiers statiques par GitHub Pages. GitHub reçoit les informations habituelles d'un serveur web (dont votre adresse IP) quand votre navigateur demande une page.
+- **Hébergement.** Le site est servi par Cloudflare. Cloudflare reçoit les informations habituelles d'un serveur web (dont votre adresse IP) quand votre navigateur demande une page.
 - **Polices.** Les polices de caractères sont hébergées sur nos propres serveurs; aucune requête n'est envoyée à Google Fonts.
-- **Mesure d'audience.** Nous utilisons Google Tag Manager pour mesurer l'utilisation des pages destinées aux adultes : la page d'accueil (seulement avant le choix d'un profil d'enfant), l'espace parent, la documentation, les articles et ces pages d'information. Il n'est jamais chargé une fois un enfant sélectionné, sur les listes de compétences et d'activités ni dans une activité. Avant son chargement, son stockage est réglé sur « refusé » dans l'Espace économique européen, au Royaume-Uni, en Suisse et au Canada : il n'y enregistre rien.
+- **Statistiques de visite.** Nous utilisons Cloudflare Web Analytics, qui ne dépose ni témoin (cookie) ni identifiant, pour compter les visites des pages destinées aux adultes : la page d'accueil (seulement avant le choix d'un profil d'enfant), l'espace parent (pas la page de sauvegarde), la documentation, les articles et ces pages d'information. Cet outil n'est jamais chargé une fois un enfant sélectionné, sur les listes de compétences et d'activités ni dans une activité.
+- **Compteurs de jeux.** Quand un jeu commence, se termine ou tombe en panne, le site envoie à notre propre serveur trois informations seulement : ce qui s'est passé, la matière et le nom de l'activité. Rien sur l'enfant n'est envoyé : ni nom, ni âge, ni réponse, ni score, ni identifiant. Nous les conservons sous forme de totaux, pour savoir quels jeux sont utilisés et lesquels échouent.
 
 ## Aucune publicité
 
-Ce site n'affiche aucune publicité et ne contacte aucun service publicitaire. Vous pouvez bloquer ou supprimer les témoins dans les paramètres de votre navigateur ; les activités d'entraînement fonctionnent sans eux.
+Ce site n'affiche aucune publicité et ne contacte aucun service publicitaire. Il ne dépose aucun témoin de suivi ni identifiant persistant : il n'y a donc pas de message de consentement.
 
 ## Sauvegarde chiffrée facultative
 
@@ -46,7 +47,7 @@ Nous ne détenons pas les données des enfants; il n'y a donc rien à conserver.
 
 ## Vos choix et vos demandes
 
-Vous pouvez exporter ou supprimer vous-même la progression d'un enfant à tout moment, depuis l'espace parent ou en effaçant les données du site dans votre navigateur. Vous pouvez refuser ou retirer votre consentement dans les paramètres de votre navigateur. Pour poser une question, demander l'accès à un message que vous nous avez envoyé ou sa suppression, ou exprimer une préoccupation, écrivez à {{contactEmail}}. Nous répondrons dès que possible.
+Vous pouvez exporter ou supprimer vous-même la progression d'un enfant à tout moment, depuis l'espace parent ou en effaçant les données du site dans votre navigateur. Pour poser une question, demander l'accès à un message que vous nous avez envoyé ou sa suppression, ou exprimer une préoccupation, écrivez à {{contactEmail}}. Nous répondrons dès que possible.
 
 ## Modifications de cette politique
 

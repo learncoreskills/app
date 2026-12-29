@@ -20,7 +20,7 @@ Nous faisons de notre mieux pour que les activités et les articles soient exact
 
 ## Vos données
 
-Les données de pratique des enfants sont stockées sur votre propre appareil. La page Confidentialité explique ce qui est collecté ou non, y compris la gestion des statistiques sur les pages destinées aux adultes.
+Les données de pratique des enfants sont stockées sur votre propre appareil. La page Confidentialité explique ce qui est collecté ou non, y compris la façon dont les visites et les débuts de jeu sont comptés.
 
 ## Gratuit, sans publicité ; liens
 

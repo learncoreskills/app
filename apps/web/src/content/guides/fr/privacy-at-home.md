@@ -14,15 +14,16 @@ Revers de la médaille : effacer les données de votre navigateur les supprime
 
 ## Ce que reçoivent d'autres entreprises
 
-Certaines parties du site sont fournies par d'autres entreprises, qui peuvent utiliser des témoins (cookies) ou des identifiants semblables, ou recevoir des informations techniques comme votre adresse IP et le type de navigateur.
+Certaines parties du site sont fournies par d'autres entreprises, qui reçoivent des informations techniques comme votre adresse IP et le type de navigateur.
 
-- **Hébergement.** Le site est servi par GitHub Pages, qui reçoit les informations habituelles d'un serveur web, comme votre adresse IP, quand votre navigateur demande une page.
+- **Hébergement.** Le site est servi par Cloudflare, qui reçoit les informations habituelles d'un serveur web, comme votre adresse IP, quand votre navigateur demande une page.
 - **Polices.** Les polices de caractères sont hébergées sur nos propres serveurs. Aucune requête n'est envoyée à Google Fonts.
-- **Mesure d'audience.** Google Tag Manager mesure l'utilisation des pages destinées aux adultes : la page d'accueil avant le choix d'un enfant, l'espace parent, les pages d'aide, les articles et les pages d'information. Il n'est jamais chargé une fois un enfant sélectionné, sur les listes de compétences et d'activités, ni dans une activité. Dans l'Espace économique européen, au Royaume-Uni, en Suisse et au Canada, il n'enregistre rien.
+- **Statistiques de visite.** Cloudflare Web Analytics, sans témoin (cookie), compte les visites des pages destinées aux adultes : la page d'accueil avant le choix d'un enfant, l'espace parent, les pages d'aide, les articles et les pages d'information. Il n'est jamais chargé une fois un enfant sélectionné, sur les listes de compétences et d'activités, ni dans une activité.
+- **Compteurs de jeux.** Le site compte les jeux commencés, terminés ou en panne, avec seulement la matière et le nom de l'activité. Rien sur votre enfant n'est envoyé.
 
 ## Aucune publicité
 
-Le site n'affiche aucune publicité. Vous pouvez bloquer ou supprimer les témoins dans les paramètres de votre navigateur ; les activités d'entraînement fonctionnent sans eux.
+Le site n'affiche aucune publicité et ne dépose aucun témoin de suivi : il n'y a donc pas de message de consentement.
 
 ## Que faire en tant que parent
 
