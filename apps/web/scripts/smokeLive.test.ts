@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  adsTxtMatches,
   counterpartHref,
   englishStopwordShare,
-  EXPECTED_ADS_TXT,
   rawHtmlWordCount,
   robotsProblems,
   sitemapUrls,
@@ -37,26 +35,13 @@ describe("sitemapUrls", () => {
   });
 });
 
-describe("adsTxtMatches", () => {
-  it("accepts the expected line, ignoring whitespace, blanks and comments", () => {
-    expect(adsTxtMatches(`# c\n\n${EXPECTED_ADS_TXT}\n`)).toBe(true);
-    expect(adsTxtMatches("google.com,  pub-2503112416832365, DIRECT, f08c47fec0942fa0")).toBe(true);
-  });
-
-  it("rejects a different publisher id or extra lines", () => {
-    expect(adsTxtMatches("google.com, pub-1, DIRECT, f08c47fec0942fa0")).toBe(false);
-    expect(adsTxtMatches(`${EXPECTED_ADS_TXT}\nother.com, 1, DIRECT`)).toBe(false);
-  });
-});
-
 describe("robotsProblems", () => {
   it("passes a permissive robots.txt", () => {
     expect(robotsProblems("User-agent: *\nAllow: /\nSitemap: https://x.test/sitemap.xml")).toEqual([]);
   });
 
-  it("flags Disallow: / and Mediapartners-Google blocks", () => {
+  it("flags Disallow: /", () => {
     expect(robotsProblems("User-agent: *\nDisallow: /")).toHaveLength(1);
-    expect(robotsProblems("User-agent: Mediapartners-Google\nDisallow: /en")).toHaveLength(1);
   });
 });
 

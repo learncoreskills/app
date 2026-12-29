@@ -20,11 +20,11 @@ Nous faisons de notre mieux pour que les activités et les articles soient exact
 
 ## Vos données
 
-Les données de pratique des enfants sont stockées sur votre propre appareil. La page Confidentialité explique ce qui est collecté ou non, y compris la gestion de la publicité et des statistiques sur les pages destinées aux adultes.
+Les données de pratique des enfants sont stockées sur votre propre appareil. La page Confidentialité explique ce qui est collecté ou non, y compris la gestion des statistiques sur les pages destinées aux adultes.
 
-## Publicité et liens
+## Gratuit, sans publicité ; liens
 
-Les pages destinées aux adultes peuvent afficher de la publicité, ce qui aide à financer le site. Les écrans d'activités des enfants n'en affichent aucune. Les liens vers d'autres sites sont fournis par commodité, et nous ne sommes pas responsables de leur contenu.
+Le site est gratuit. Il n'affiche aucune publicité et n'offre aucune fonction payante. Les liens vers d'autres sites sont fournis par commodité, et nous ne sommes pas responsables de leur contenu.
 
 ## Modifications et contact
 

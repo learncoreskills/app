@@ -18,9 +18,9 @@ Les compétences sont présentées niveau par niveau, dans un ordre inspiré de 
 
 Les articles de la section Articles s'adressent aux parents et aux enseignants : ce que signifie réellement une compétence, ce qu'il faut observer et comment la pratiquer à la maison avec des objets du quotidien. Ils sont rédigés avec l'aide d'outils d'intelligence artificielle, puis chaque article est lu, vérifié à la lumière de notre référentiel de compétences et corrigé par une personne avant sa publication. Chaque article indique qui l'a révisé et à quelle date. Les nouvelles du projet forment une section distincte; elles décrivent les changements apportés au site et ne sont pas des articles pédagogiques.
 
-## Vie privée et publicité
+## Vie privée
 
-Les données d'entraînement des enfants restent sur l'appareil de la famille. Le site est soutenu par un peu de publicité, affichée seulement sur des pages de lecture destinées aux parents, jamais pendant qu'un enfant s'exerce. La page Confidentialité explique précisément ce qui est recueilli et par qui.
+Les données d'entraînement des enfants restent sur l'appareil de la famille. Le site est gratuit, n'affiche aucune publicité et ne vend rien. La page Confidentialité explique précisément ce qui est recueilli et par qui.
 
 ## Nous joindre
 

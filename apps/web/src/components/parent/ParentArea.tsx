@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
 import "../../docs.css";
+import { siteConfig, type SiteConfig } from "../../config/siteConfig.js";
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import { BuildInfo } from "../BuildInfo.js";
@@ -22,7 +23,7 @@ import { PracticeSignalsCard } from "./PracticeSignalsCard.js";
  * 023-persistent-nav-menu: the "Parent Area"/back-to-app nav formerly rendered here is now
  * provided by the persistent AppNav (mounted in App.tsx), not duplicated here.
  */
-export function ParentArea() {
+export function ParentArea({ config = siteConfig }: { config?: SiteConfig }) {
   const { activeChildId, refresh } = useProfiles();
   const { t, lang } = useTranslation();
 
@@ -35,6 +36,13 @@ export function ParentArea() {
           <p>
             <Link to={`/${lang}/parent/backup`}>{t("parentArea.backupLink")}</Link>
           </p>
+          {config.donationUrl !== "" && (
+            <p>
+              <a href={config.donationUrl} target="_blank" rel="noopener noreferrer">
+                {t("parentArea.support")}
+              </a>
+            </p>
+          )}
         </div>
         {activeChildId === null ? (
           <div className="card">

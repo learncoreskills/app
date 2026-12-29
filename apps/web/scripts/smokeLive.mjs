@@ -9,7 +9,6 @@
 import { pathToFileURL } from "node:url";
 
 export const DEFAULT_BASE_URL = "https://learncoreskills.com";
-export const EXPECTED_ADS_TXT = "google.com, pub-2503112416832365, DIRECT, f08c47fec0942fa0";
 export const MIN_ARTICLES_PER_LANGUAGE = 12;
 export const MIN_RAW_WORDS = 300;
 const LANGS = ["en", "fr"];
@@ -33,16 +32,7 @@ export function sitemapUrls(xml) {
   return [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
 }
 
-/** True when ads.txt holds exactly the expected line (ignoring blank lines and comments). */
-export function adsTxtMatches(text, expected = EXPECTED_ADS_TXT) {
-  const lines = text
-    .split(/\r?\n/)
-    .map((l) => l.trim())
-    .filter((l) => l !== "" && !l.startsWith("#"));
-  return lines.length === 1 && lines[0].replace(/\s+/g, " ") === expected;
-}
-
-/** robots.txt problems: a Disallow that blocks all content, or anything for Mediapartners-Google. */
+/** robots.txt problems: a Disallow that blocks all content. */
 export function robotsProblems(text) {
   const problems = [];
   let agents = [];
@@ -61,8 +51,7 @@ export function robotsProblems(text) {
     }
     inGroupHeader = false;
     if (field === "disallow" && value !== "") {
-      if (agents.includes("mediapartners-google")) problems.push(`Mediapartners-Google disallowed: ${value}`);
-      else if (agents.includes("*") && (value === "/" || value.startsWith("/en") || value.startsWith("/fr"))) {
+      if (agents.includes("*") && (value === "/" || value.startsWith("/en") || value.startsWith("/fr"))) {
         problems.push(`content disallowed: ${value}`);
       }
     }
@@ -171,12 +160,10 @@ export async function runChecks(base) {
   });
 
   await guard("C5", async () => {
-    const ads = await get(base, "/ads.txt");
     const robots = await get(base, "/robots.txt");
     const problems = [];
-    if (ads.status !== 200 || !adsTxtMatches(ads.text)) problems.push("ads.txt mismatch");
     problems.push(...robotsProblems(robots.text));
-    record("C5", problems.length === 0, problems.length ? problems.join("; ") : "ads.txt and robots.txt ok");
+    record("C5", problems.length === 0, problems.length ? problems.join("; ") : "robots.txt ok");
   });
 
   await guard("C6", async () => {

@@ -20,11 +20,11 @@ We work hard to keep activities and articles correct and suited to the grade the
 
 ## Your data
 
-Children's practice data is stored on your own device. The Privacy page explains what is and is not collected, including how advertising and analytics are handled on pages meant for adults.
+Children's practice data is stored on your own device. The Privacy page explains what is and is not collected, including how analytics is handled on pages meant for adults.
 
-## Advertising and links
+## Free, without advertising; links
 
-Pages meant for adults may show advertising, which helps pay for the site. Children's activity screens show none. Links to other sites are provided for convenience, and we are not responsible for their content.
+The site is free. It shows no advertising and has no paid features. Links to other sites are provided for convenience, and we are not responsible for their content.
 
 ## Changes and contact
 

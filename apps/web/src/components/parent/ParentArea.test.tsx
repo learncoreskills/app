@@ -3,6 +3,7 @@ import { act, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { MemoryRouter, Route, Routes, useNavigate } from "react-router-dom";
 
+import { siteConfig } from "../../config/siteConfig.js";
 import { ProfilesProvider } from "../../hooks/useProfiles.js";
 import { ParentArea } from "./ParentArea.js";
 
@@ -25,6 +26,20 @@ function renderAtLang(lang: "en" | "fr") {
 }
 
 describe("ParentArea", () => {
+  it("shows the support link only when a donation address is configured", () => {
+    const view = (donationUrl: string) => (
+      <MemoryRouter>
+        <ProfilesProvider>
+          <ParentArea config={{ ...siteConfig, donationUrl }} />
+        </ProfilesProvider>
+      </MemoryRouter>
+    );
+    const { rerender } = render(view(""));
+    expect(screen.queryByRole("link", { name: "Support the project" })).toBeNull();
+    rerender(view("https://example.org/donate"));
+    expect(screen.getByRole("link", { name: "Support the project" })).toHaveAttribute("href", "https://example.org/donate");
+  });
+
   it("shows a create-a-profile-first state when there is no active child", () => {
     render(
       <MemoryRouter>

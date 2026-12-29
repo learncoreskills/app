@@ -1,17 +1,16 @@
 import type { Language } from "@learncoreskills/preferences";
 
-import { MIN_AD_CONTENT_WORDS } from "../ads/adPolicy.js";
-import { readableWordCount } from "../ads/readableWords.js";
 import { getGuide } from "../content/loadGuides.js";
 import { enrichmentMarkdown } from "../domain/curriculum/skillEnrichment.js";
 import { skillsFrameworkSkillsByDomain, type SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
 import { skillsFrameworkSkillsByDomainFr } from "../domain/curriculum/skillsFrameworkSkills.fr.js";
 import { hasDetailedSyllabus, syllabusSkillById, syllabusSkillsForTier, type SyllabusSkillView } from "../domain/curriculum/syllabusSkills.js";
+import { readableWordCount } from "./readableWords.js";
 import type { RouteDescriptor, SubjectGradeRouteDescriptor, SyllabusItemRouteDescriptor } from "./types.js";
 
 /** A generated page below this many readable words is "thin" (FR-020/FR-027): noindex and left out
- *  of the sitemap until it is enriched. The same threshold an ad needs beside an article. */
-export const THIN_PAGE_WORDS = MIN_AD_CONTENT_WORDS;
+ *  of the sitemap until it is enriched. */
+export const THIN_PAGE_WORDS = 300;
 
 const GRADE_TIERS: SkillsFrameworkTier[] = ["K", "G1", "G2", "G3", "G4", "G5", "G6"];
 

@@ -169,7 +169,7 @@ function lookAtPage(childScreen) {
   }
   if (document.documentElement.scrollWidth > innerWidth + 1) problems.push(`page is ${document.documentElement.scrollWidth}px wide in a ${innerWidth}px window`);
   if (childScreen) {
-    for (const el of document.querySelectorAll(".site-footer, .app-nav, .build-info, .ad-card, .house-banner, .adsbygoogle")) if (el.checkVisibility()) problems.push(`${el.className} is visible on a child's screen`);
+    for (const el of document.querySelectorAll(".site-footer, .app-nav, .build-info")) if (el.checkVisibility()) problems.push(`${el.className} is visible on a child's screen`);
     for (const el of document.querySelectorAll(".sea :is(button, a, select), .sea-owl :is(button, a)")) {
       const b = el.getBoundingClientRect();
       if (el.closest("svg") === null && b.width > 0 && (b.width < 43.5 || b.height < 43.5)) problems.push(`target ${Math.round(b.width)}x${Math.round(b.height)}: ${el.getAttribute("aria-label") ?? el.textContent.slice(0, 30)}`);

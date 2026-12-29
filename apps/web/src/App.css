@@ -164,48 +164,6 @@ body:has(.home-space) {
   gap: 0.5rem;
 }
 
-/* Ad card (between Subjects and Coming Soon on the home page) */
-
-.ad-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.ad-card-label {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-ink-soft);
-}
-
-.ad-card-placeholder {
-  width: 200px;
-  height: 200px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px dashed rgba(11, 95, 120, 0.35);
-  border-radius: var(--radius-sm);
-  background: repeating-linear-gradient(
-    45deg,
-    rgba(11, 95, 120, 0.05),
-    rgba(11, 95, 120, 0.05) 10px,
-    rgba(11, 95, 120, 0.09) 10px,
-    rgba(11, 95, 120, 0.09) 20px
-  );
-  color: var(--color-ink-soft);
-}
-
-.ad-card-placeholder-size {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.95rem;
-}
-
 /* Buttons: the game's yellow "Go!" is the main button everywhere. */
 
 .btn {
@@ -2020,45 +1978,18 @@ body:has(.home-space) {
   color: inherit;
 }
 
-.house-banner {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  align-items: center;
-  justify-content: center;
-  margin: 0.75rem auto;
-  padding: 0.5rem 1rem;
-  max-width: 40rem;
-  font-size: 0.9rem;
-  border-radius: 0.5rem;
-  background: rgba(0, 0, 0, 0.05);
-}
-.house-banner-dismiss {
-  margin-left: auto;
-}
 .list-intro {
   max-width: 40rem;
   margin-left: auto;
   margin-right: auto;
 }
 
-.site-footer-link {
-  background: none;
-  border: none;
-  padding: 0;
-  font: inherit;
-  color: inherit;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-/* Mobile usability (AdSense): tap targets at least 48px, and text at least 16px on phones. */
+/* Mobile usability: tap targets at least 48px, and text at least 16px on phones. */
 @media (max-width: 640px) {
   .site-footer {
     font-size: 1rem;
   }
-  .site-footer a,
-  .site-footer-link {
+  .site-footer a {
     display: inline-flex;
     align-items: center;
     min-height: 48px;
@@ -2072,8 +2003,7 @@ body:has(.home-space) {
   .home-intro-check,
   .app-nav-child-invite,
   .app-shell .build-info,
-  .app-shell .build-info-module,
-  .ad-card-label {
+  .app-shell .build-info-module {
     font-size: 1rem;
   }
   .docs-entry-list li > a {

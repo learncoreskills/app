@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import { MIN_AD_CONTENT_WORDS } from "../ads/adPolicy.js";
-import { readableWordCount } from "../ads/readableWords.js";
 import { loadIntro } from "./loadIntro.js";
 
 describe("loadIntro", () => {
@@ -10,19 +8,9 @@ describe("loadIntro", () => {
     ["syllabus", "fr"],
     ["activities", "en"],
     ["activities", "fr"],
-  ] as const)("the %s intro in %s clears the ad-content threshold", (kind, lang) => {
-    expect(readableWordCount(loadIntro(kind, lang))).toBeGreaterThanOrEqual(MIN_AD_CONTENT_WORDS);
-  });
-
-  it.each([
-    ["syllabus", "en"],
-    ["syllabus", "fr"],
-    ["activities", "en"],
-    ["activities", "fr"],
-  ] as const)("the number-sense %s intro in %s is its own text that clears the ad threshold", (kind, lang) => {
+  ] as const)("the number-sense %s intro in %s is its own text", (kind, lang) => {
     const text = loadIntro(kind, lang, "ns");
     expect(text).not.toBe(loadIntro(kind, lang));
-    expect(readableWordCount(text)).toBeGreaterThanOrEqual(MIN_AD_CONTENT_WORDS);
   });
 
   it.each(["en", "fr"] as const)("the home text loads in %s", (lang) => {

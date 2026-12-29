@@ -20,7 +20,7 @@
 @media print {
   /* Zero page margin: the browser then prints no date, title or URL header and footer. The 15mm gutter is padding. */
   @page { size: A4 portrait; margin: 0; }
-  nav, header, footer, aside, .app-nav, .site-footer, .build-info, .house-banner, .ad-card, .context-bar, .mental-math-actions, .mental-math-intro { display: none !important; }
+  nav, header, footer, aside, .app-nav, .site-footer, .build-info, .context-bar, .mental-math-actions, .mental-math-intro { display: none !important; }
   body { background: #fff; }
   .mental-math { max-width: none; padding: 15mm; margin: 0; }
   .mental-math-page { border: 0; padding: 0; margin: 0; }

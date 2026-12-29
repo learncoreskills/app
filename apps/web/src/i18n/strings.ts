@@ -3856,18 +3856,12 @@ export type PlainStringKey =
   | "subjectPage.siblingSkillsHeading"
   | "subjectPage.allActivities"
   // AdSquareCard
-  | "adCard.label"
-  | "adCard.devPlaceholder"
-  // Site chrome / ads / blog sections (058-adsense-compliance)
+  // Site chrome / blog sections (058-adsense-compliance)
   | "site.footer.privacy"
   | "site.footer.about"
   | "site.footer.contact"
   | "site.footer.facebook"
   | "site.footer.terms"
-  | "site.footer.consentSettings"
-  | "houseBanner.text"
-  | "houseBanner.dismiss"
-  | "houseBanner.donate"
   | "site.otherLanguageNotice"
   | "site.otherLanguageNotice.link"
   | "blog.section.articles"
@@ -4023,6 +4017,7 @@ export type PlainStringKey =
   | "backup.error.storageFailed"
   | "backup.error.unknown"
   | "parentArea.backupLink"
+  | "parentArea.support"
   // parent/SkillMasteryTable
   | "skillMasteryTable.ariaLabel"
   | "skillMasteryTable.subjectHeader"
@@ -7894,17 +7889,11 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "progressStats.passed": ({ count }) => `${count} passed`,
     "progressStats.notYet": ({ count }) => `${count} to do`,
 
-    "adCard.label": "Advertisement",
-    "adCard.devPlaceholder": "Ad preview (square, 200×200) — shown here instead of a live ad while running locally",
     "site.footer.privacy": "Privacy",
     "site.footer.about": "About",
     "site.footer.contact": "Contact",
     "site.footer.facebook": "Facebook",
     "site.footer.terms": "Terms",
-    "site.footer.consentSettings": "Privacy choices",
-    "houseBanner.text": "Enjoying learnCoreSkills? Help us keep it free and ad-light.",
-    "houseBanner.dismiss": "Dismiss",
-    "houseBanner.donate": "Support the project",
     "site.otherLanguageNotice": "This article is written in French.",
     "site.otherLanguageNotice.link": "Read it in French",
     "blog.section.articles": "Articles",
@@ -8146,6 +8135,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "backup.error.storageFailed": "The restore couldn't be saved on this device. Please try again.",
     "backup.error.unknown": "Something went wrong. Please try again.",
     "parentArea.backupLink": "Encrypted backup to GitHub",
+    "parentArea.support": "Support the project",
     "importConflictDialog.conflictMessage": ({ alias }) =>
       `A profile matching "${alias}" already exists on this device. How should this import be applied?`,
 
@@ -12024,17 +12014,11 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "progressStats.passed": ({ count }) => `${count} ${count === 1 ? "réussie" : "réussies"}`,
     "progressStats.notYet": ({ count }) => `${count} à faire`,
 
-    "adCard.label": "Publicité",
-    "adCard.devPlaceholder": "Aperçu de la publicité (carré, 200×200) — affiché ici au lieu d'une vraie publicité en local",
     "site.footer.privacy": "Confidentialité",
     "site.footer.about": "À propos",
     "site.footer.contact": "Contact",
     "site.footer.facebook": "Facebook",
     "site.footer.terms": "Conditions",
-    "site.footer.consentSettings": "Choix de confidentialité",
-    "houseBanner.text": "Vous aimez learnCoreSkills ? Aidez-nous à le garder gratuit et peu publicitaire.",
-    "houseBanner.dismiss": "Fermer",
-    "houseBanner.donate": "Soutenir le projet",
     "site.otherLanguageNotice": "Cet article est rédigé en anglais.",
     "site.otherLanguageNotice.link": "Le lire en anglais",
     "blog.section.articles": "Articles",
@@ -12278,6 +12262,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "backup.error.storageFailed": "La restauration n'a pas pu être enregistrée sur cet appareil. Veuillez réessayer.",
     "backup.error.unknown": "Une erreur est survenue. Veuillez réessayer.",
     "parentArea.backupLink": "Sauvegarde chiffrée sur GitHub",
+    "parentArea.support": "Soutenir le projet",
     "importConflictDialog.conflictMessage": ({ alias }) =>
       `Un profil correspondant à « ${alias} » existe déjà sur cet appareil. Comment souhaitez-vous appliquer cet import ?`,
 

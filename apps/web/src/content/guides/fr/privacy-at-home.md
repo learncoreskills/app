@@ -1,6 +1,6 @@
 ---
 title: "La vie privée à la maison"
-summary: "Pas de compte, pas de courriel pour les enfants, des résultats qui restent sur votre appareil. Un résumé simple de qui voit quoi, y compris les annonces pour parents."
+summary: "Pas de compte, pas de courriel pour les enfants, des résultats qui restent sur votre appareil. Un résumé simple de qui voit quoi, sans aucune publicité."
 lang: fr
 slug: privacy-at-home
 category: privacy
@@ -18,14 +18,11 @@ Certaines parties du site sont fournies par d'autres entreprises, qui peuvent ut
 
 - **Hébergement.** Le site est servi par GitHub Pages, qui reçoit les informations habituelles d'un serveur web, comme votre adresse IP, quand votre navigateur demande une page.
 - **Polices.** Les polices de caractères sont hébergées sur nos propres serveurs. Aucune requête n'est envoyée à Google Fonts.
-- **Mesure d'audience.** Google Tag Manager mesure l'utilisation des pages destinées aux adultes : la page d'accueil avant le choix d'un enfant, l'espace parent, les pages d'aide, les articles et les pages d'information. Il n'est jamais chargé une fois un enfant sélectionné, sur les listes de compétences et d'activités, ni dans une activité. Dans l'Espace économique européen, au Royaume-Uni et en Suisse, il n'enregistre rien tant que vous n'avez pas donné votre accord.
-- **Publicité.** Certaines pages destinées aux parents affichent une annonce de Google AdSense : sous les articles, dans les listes de compétences et d'activités que consultent les parents, et sur la page d'accueil avant le choix d'un enfant. Aucune annonce n'apparaît dans une activité, pendant l'entraînement, dans le rapport de progression ni sur un écran que l'enfant utilise pour s'exercer.
+- **Mesure d'audience.** Google Tag Manager mesure l'utilisation des pages destinées aux adultes : la page d'accueil avant le choix d'un enfant, l'espace parent, les pages d'aide, les articles et les pages d'information. Il n'est jamais chargé une fois un enfant sélectionné, sur les listes de compétences et d'activités, ni dans une activité. Dans l'Espace économique européen, au Royaume-Uni, en Suisse et au Canada, il n'enregistre rien.
 
-## Comment la publicité est encadrée
+## Aucune publicité
 
-Le site s'adressant aux enfants, nous demandons à Google de traiter toute demande d'annonce comme provenant d'un service destiné aux enfants. Concrètement, les annonces sont contextuelles et non personnalisées : elles se rapportent à la page, non à un profil de vous, et aucune publicité ciblée selon les centres d'intérêt ni aucun reciblage n'est utilisé. Google peut tout de même recourir à des témoins ou à des identifiants pour mesurer, prévenir la fraude et limiter la fréquence d'une annonce.
-
-Dans l'Espace économique européen, au Royaume-Uni et en Suisse, un message de consentement s'affiche la première fois que vous ouvrez une page pouvant afficher une annonce ou faisant l'objet d'une mesure. Vous pouvez le rouvrir à tout moment avec le lien « Choix de confidentialité » au bas des pages où il est offert. Vous pouvez aussi bloquer ou supprimer les témoins dans les paramètres de votre navigateur ; les activités d'entraînement fonctionnent sans eux.
+Le site n'affiche aucune publicité. Vous pouvez bloquer ou supprimer les témoins dans les paramètres de votre navigateur ; les activités d'entraînement fonctionnent sans eux.
 
 ## Que faire en tant que parent
 

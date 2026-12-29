@@ -1,6 +1,6 @@
 ---
 title: "Privacy at home"
-summary: "No accounts, no emails from children, and results that stay on your device. A plain summary of who sees what, including the ads parents may notice."
+summary: "No accounts, no emails from children, and results that stay on your device. A plain summary of who sees what, with no advertising."
 lang: en
 slug: privacy-at-home
 category: privacy
@@ -18,14 +18,11 @@ Some parts of the site are provided by other companies, and they may use cookies
 
 - **Hosting.** The site is served by GitHub Pages, which receives ordinary web-server information, such as your IP address, when your browser asks for a page.
 - **Fonts.** The typefaces are hosted on our own servers. No request is made to Google Fonts.
-- **Analytics.** Google Tag Manager measures how adult-facing pages are used: the home page before a child is selected, the Parent Area, the help pages, the articles and the information pages. It is never loaded once a child is selected, on the skill and activity lists, or inside an activity. In the European Economic Area, the United Kingdom and Switzerland, it stores nothing until you agree.
-- **Advertising.** Some parent-facing pages show an ad from Google AdSense: below articles, on the skill and activity lists that parents browse, and on the home page before a child is selected. Ads never appear inside an activity, during practice, in the progress report or on any screen a child uses to practise.
+- **Analytics.** Google Tag Manager measures how adult-facing pages are used: the home page before a child is selected, the Parent Area, the help pages, the articles and the information pages. It is never loaded once a child is selected, on the skill and activity lists, or inside an activity. In the European Economic Area, the United Kingdom, Switzerland and Canada, it stores nothing.
 
-## How the ads are handled
+## No advertising
 
-Because the site is meant for children, we ask Google to treat every ad request as coming from a child-directed service. In practice the ads are contextual and not personalised: they relate to the page, not to a profile of you, and no interest-based advertising or remarketing is used. Google may still use cookies or identifiers to measure, to prevent fraud and to limit how often an ad is shown.
-
-In the European Economic Area, the United Kingdom and Switzerland, a consent message appears the first time you open a page that can show an ad or is measured. You can reopen it at any time with the "Privacy choices" link in the footer of pages where it is available. You can also block or delete cookies in your browser settings, and the practice activities work without them.
+The site shows no advertising. You can block or delete cookies in your browser settings, and the practice activities work without them.
 
 ## What to do as a parent
 

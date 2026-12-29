@@ -5,7 +5,6 @@ import { useBlogPostContent } from "../../hooks/useBlogPostContent.js";
 import "../../docs-help.css";
 import { readingMinutes } from "../../content/loadGuides.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
-import { AdSlot } from "../../ads/AdSlot.js";
 import { MarkdownContent } from "./MarkdownContent.js";
 
 export function BlogPostPage() {
@@ -93,7 +92,6 @@ export function BlogPostPage() {
         )}
       </p>
       <MarkdownContent content={content} />
-      <AdSlot kind={post.kind === "news" ? "news" : "article"} visibleText={content} />
     </div>
   );
 }

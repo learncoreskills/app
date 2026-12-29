@@ -7,8 +7,6 @@ import { useRouteMetadata } from "./hooks/useRouteMetadata.js";
 import { BuildInfo } from "./components/BuildInfo.js";
 import { useTranslation } from "./i18n/useTranslation.js";
 import { useAnalytics } from "./ads/analytics.js";
-import { loadConsentManager } from "./ads/consent.js";
-import { useAdNavigationGuard } from "./ads/adScript.js";
 import { LegalPage } from "./components/LegalPage.js";
 import { SiteFooter } from "./components/SiteFooter.js";
 import { HomeMarketing } from "./components/HomeMarketing.js";
@@ -117,8 +115,8 @@ function HomePage() {
     }
   }, [hash]);
 
-  // 096: for a child who plays, home is the main page of the game: all the seas. The parent articles and the ad stay
-  // on the public page.
+  // 096: for a child who plays, home is the main page of the game: all the seas. The parent articles stay on the
+  // public page.
   if (activeChildId !== null && !showKidCard && !showLanguageCard) {
     return (
       <Suspense fallback={<SeaLoading at="home" />}>
@@ -348,13 +346,7 @@ function AppShell() {
 function RouteMetadata() {
   useRouteMetadata();
   const { activeChildId } = useProfiles();
-  useAdNavigationGuard(undefined, activeChildId !== null);
   useAnalytics(undefined, undefined, activeChildId !== null);
-  // Primary consent path (research.md section 11, owner choice 2026-10-20): the Google Privacy &
-  // messaging loader runs on every route; it is a no-op when ads are disabled.
-  useEffect(() => {
-    loadConsentManager();
-  }, []);
   return null;
 }
 

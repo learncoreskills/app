@@ -18,9 +18,9 @@ Skills are laid out grade by grade, in an order that follows widely used nationa
 
 The articles in the Articles section are written for parents and teachers: what a skill really means, what to look for, and how to practise it at home with everyday objects. They are drafted with the help of AI tools, and then every article is read, checked against our competency reference and edited by a person before it is published. Articles are marked with the person who reviewed them and the date. Project news posts are a separate section; they describe changes to the site and are not teaching articles.
 
-## Privacy and advertising
+## Privacy
 
-Children's practice data stays on the family's device. The site is supported by a small amount of advertising shown only on parent-facing reading pages, never while a child is practising. The Privacy page explains exactly what is collected and by whom.
+Children's practice data stays on the family's device. The site is free, shows no advertising and sells nothing. The Privacy page explains exactly what is collected and by whom.
 
 ## Get in touch
 

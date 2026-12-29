@@ -3,7 +3,7 @@ import { MemoryRouter, useNavigate } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { siteConfig } from "../config/siteConfig.js";
-import { isConsentManagerLoaded, resetConsentForTests } from "./consent.js";
+import { resetConsentForTests } from "./consent.js";
 import {
   gtmScriptSrc,
   isAnalyticsLoaded,
@@ -90,16 +90,14 @@ describe("useAnalytics", () => {
   });
 
   it("loads no GTM on the child home (061 FR-016)", () => {
-    // The home carries an ad (and so the consent message) but not analytics once a child is active.
-    expect(isAnalyticsRoute("/en/", new Set(), true)).toBe(false);
-    expect(isAnalyticsRoute("/en/mathematics/g1", new Set(), true)).toBe(false);
+    expect(isAnalyticsRoute("/en/", true)).toBe(false);
+    expect(isAnalyticsRoute("/en/mathematics/g1", true)).toBe(false);
   });
 
-  it("loads GTM and the consent message on the landing home, but not once a child is active", () => {
-    expect(isAnalyticsRoute("/en/", new Set(), true)).toBe(false);
+  it("loads GTM on the landing home, but not once a child is active", () => {
+    expect(isAnalyticsRoute("/en/", true)).toBe(false);
     mount("/en/");
     expect(gtmScripts()).toHaveLength(1);
-    expect(isConsentManagerLoaded()).toBe(true);
   });
 
   it("loads GTM on a parent-facing route", () => {

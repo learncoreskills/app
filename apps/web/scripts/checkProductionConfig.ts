@@ -1,17 +1,14 @@
 /**
  * Production build guard (058-adsense-compliance, contracts/live-site-checks.md "Build guards").
  * Run as `node --experimental-strip-types scripts/checkProductionConfig.ts` at the start of the
- * production build; exits non-zero while `siteConfig` still has owner placeholders or an enabled
- * ad setup without a publisher id. The pure `checkProductionConfig` is what the tests exercise.
+ * production build; exits non-zero while `siteConfig` still has owner placeholders. The pure `checkProductionConfig` is what the tests exercise.
  */
 import { resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 interface ConfigShape {
-  adsEnabled: boolean;
   region: string;
   contactEmail: string;
-  adClient: string;
   donationUrl?: string;
 }
 
@@ -39,7 +36,6 @@ export function checkProductionConfig(config: ConfigShape): string[] {
   if (config.contactEmail === CONTACT_EMAIL_PLACEHOLDER) {
     problems.push("siteConfig.contactEmail is still the placeholder");
   }
-  if (config.adsEnabled && !config.adClient) problems.push("siteConfig.adsEnabled is true but adClient is unset");
   for (const field of OWNER_FIELDS) {
     const value = config[field];
     if (value && SAMPLE_VALUE.test(value)) problems.push(`siteConfig.${field} looks like a sample value`);

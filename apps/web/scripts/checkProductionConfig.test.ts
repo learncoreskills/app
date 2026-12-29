@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { checkProductionConfig, findSampleMarkers } from "./checkProductionConfig.js";
 
-const good = { adsEnabled: true, region: "Quebec, Canada", contactEmail: "hi@learncoreskills.ca", adClient: "ca-pub-1" };
+const good = { region: "Quebec, Canada", contactEmail: "hi@learncoreskills.ca" };
 
 describe("checkProductionConfig", () => {
   it("passes with real values", () => {
@@ -17,14 +17,6 @@ describe("checkProductionConfig", () => {
     expect(checkProductionConfig({ ...good, contactEmail: "__CONTACT_EMAIL__" })).toHaveLength(1);
   });
 
-  it("fails when ads are enabled without an adClient", () => {
-    expect(checkProductionConfig({ ...good, adClient: "" })).toHaveLength(1);
-  });
-
-  it("allows an unset adClient when ads are disabled", () => {
-    expect(checkProductionConfig({ ...good, adsEnabled: false, adClient: "" })).toEqual([]);
-  });
-
   it("rejects sample-looking values", () => {
     expect(checkProductionConfig({ ...good, contactEmail: "sample@example.com" }).length).toBeGreaterThan(0);
     expect(checkProductionConfig({ ...good, region: "SAMPLE region" }).length).toBeGreaterThan(0);
@@ -36,7 +28,7 @@ describe("checkProductionConfig", () => {
   });
 
   it("flags SAMPLE-annotated owner fields in the config source", () => {
-    const src = `  region: "Canada", // SAMPLE\n  contactEmail: "a@b.ca",\n  donationUrl: "", // SAMPLE\n  adSlot: "1", // SAMPLE`;
+    const src = `  region: "Canada", // SAMPLE\n  contactEmail: "a@b.ca",\n  donationUrl: "", // SAMPLE\n  gtmId: "1", // SAMPLE`;
     expect(findSampleMarkers(src)).toEqual([
       "siteConfig.region is still a SAMPLE value",
       "siteConfig.donationUrl is still a SAMPLE value",

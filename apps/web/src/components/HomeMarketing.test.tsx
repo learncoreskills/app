@@ -2,8 +2,6 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 
-import { MIN_AD_CONTENT_WORDS } from "../ads/adPolicy.js";
-import { readableWordCount } from "../ads/readableWords.js";
 import { HomeMarketing } from "./HomeMarketing.js";
 
 function renderMarketing(lang: "en" | "fr") {
@@ -17,11 +15,8 @@ function renderMarketing(lang: "en" | "fr") {
 }
 
 describe("HomeMarketing", () => {
-  it.each(["en", "fr"] as const)("has enough readable text and prefixed links (%s)", (lang) => {
-    const { container } = renderMarketing(lang);
-    expect(readableWordCount(container.textContent ?? "")).toBeGreaterThanOrEqual(
-      MIN_AD_CONTENT_WORDS,
-    );
+  it.each(["en", "fr"] as const)("has prefixed links (%s)", (lang) => {
+    renderMarketing(lang);
     for (const page of ["about", "privacy", "parent"]) {
       const hrefs = screen.getAllByRole("link").map((a) => a.getAttribute("href"));
       expect(hrefs).toContain(`/${lang}/${page}`);

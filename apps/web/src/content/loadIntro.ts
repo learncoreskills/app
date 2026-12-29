@@ -9,7 +9,7 @@ const modules = import.meta.glob("./intro/*/*.md", {
 }) as Record<string, string>;
 
 /** 058-adsense-compliance (FR-012, spec "Resolved by default"): the original per-language text
- *  shown above the ad slot on the syllabus and activity-list screens, so those screens carry the
+ *  shown on the syllabus and activity-list screens, so those screens carry the
  *  same >= 300 readable words an article does. */
 export function loadIntro(kind: IntroKind, lang: Language, topic?: string): string {
   // A topic may ship its own text (`<kind>.<topic>.md`, e.g. `syllabus.ns.md`) so topic pages do

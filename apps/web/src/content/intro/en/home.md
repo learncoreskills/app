@@ -12,7 +12,7 @@ You do not need to be a teacher to help. Each skill is written in plain language
 
 ## Your family's data stays with you
 
-There is no account to create and no email address to give. Each child's progress is saved on your own device, and you can export it and import it on another device whenever you like. Children never see advertising while they practise; any advertising on this site appears only on pages written for adults, like this one, and it is kept contextual rather than personalised.
+There is no account to create and no email address to give. Each child's progress is saved on your own device, and you can export it and import it on another device whenever you like. The site is free and shows no advertising, to children or to adults.
 
 ## Where to start
 

@@ -12,7 +12,7 @@ Nul besoin d'être enseignant pour aider. Chaque compétence est décrite en lan
 
 ## Les données de votre famille restent chez vous
 
-Aucun compte à créer, aucune adresse courriel à fournir. La progression de chaque enfant est enregistrée sur votre propre appareil, et vous pouvez l'exporter puis l'importer sur un autre appareil quand vous le voulez. Les enfants ne voient jamais de publicité pendant qu'ils s'exercent ; la publicité de ce site n'apparaît que sur des pages écrites pour les adultes, comme celle-ci, et elle est contextuelle plutôt que personnalisée.
+Aucun compte à créer, aucune adresse courriel à fournir. La progression de chaque enfant est enregistrée sur votre propre appareil, et vous pouvez l'exporter puis l'importer sur un autre appareil quand vous le voulez. Le site est gratuit et n'affiche aucune publicité, ni aux enfants ni aux adultes.
 
 ## Par où commencer
 

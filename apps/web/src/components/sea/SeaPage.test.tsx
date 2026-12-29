@@ -58,8 +58,9 @@ function open(path: string, quest: Partial<Quest> | null = {}) {
   );
 }
 /** Every game of an island at a grade, in the mist or not. */
+let atlas: ReturnType<typeof deriveAtlas>; // the same for every test: an empty save
 const gamesAt = (world: string, tier = "G2") =>
-  deriveAtlas([], allCompetencies, "en").worlds.find((w) => w.id === world)!.continents.find((c) => c.tier === tier)!.countries;
+  (atlas ??= deriveAtlas([], allCompetencies, "en")).worlds.find((w) => w.id === world)!.continents.find((c) => c.tier === tier)!.countries;
 const path = () => screen.getByTestId("path").textContent;
 const trail = () => within(screen.getByRole("navigation", { name: "Where you are" }));
 const main = () => document.querySelector<HTMLButtonElement>(".sea-go")!;
@@ -161,7 +162,7 @@ describe("the mist (097 ISL)", () => {
     open("/en/mathematics/number-sense");
     expect(stopsOf()).toEqual(firstTopic());
     expect(document.querySelectorAll(".sea-stop--mist")).toHaveLength(gamesAt("ns").length - firstTopic().length);
-    expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(1);
+    expect(document.querySelectorAll("h2")).toHaveLength(1);
     expect(screen.queryByText(gamesAt("ns").at(-1)!.activityLabel)).toBeNull();
   });
 
@@ -169,7 +170,7 @@ describe("the mist (097 ISL)", () => {
     const stars = Object.fromEntries(firstTopic().map((key) => [`G2/${key}`, 1 as const]));
     open("/en/mathematics/number-sense", { stars });
     expect(stopsOf().length).toBeGreaterThan(firstTopic().length);
-    expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(2);
+    expect(document.querySelectorAll("h2")).toHaveLength(2);
     expect(document.querySelector(".sea-stop--fresh")).toBeInTheDocument();
   });
 

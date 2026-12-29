@@ -13,7 +13,7 @@
 
 /* ---- The frame ---- */
 body.sea-open { overflow: hidden; background: var(--sea); }
-body.sea-open :is(.app-nav-bar, .app-nav, .app-nav-current-page, .site-footer, .storage-unavailable-notice, .build-info, .ad-card) { display: none; }
+body.sea-open :is(.app-nav-bar, .app-nav, .app-nav-current-page, .site-footer, .storage-unavailable-notice, .build-info) { display: none; }
 .sea {
   position: fixed;
   inset: 0;

@@ -10,13 +10,7 @@
 			"path": "../blog"
 		},
 		{
-			"path": "../distrib"
-		},
-		{
 			"path": "../subjects"
-		},
-		{
-			"path": "../distrib-local"
 		}
 	],
 	"settings": {}
