@@ -1,0 +1,38 @@
+name: Daily tests and coverage
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    name: All tests with coverage
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: app
+          lfs: true
+      - uses: actions/checkout@v4
+        with:
+          repository: learncoreskills/specs
+          path: specs
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: "app/.nvmrc"
+          cache: "npm"
+          cache-dependency-path: "app/package-lock.json"
+      - run: npm install --no-audit --no-fund --prefer-offline
+      - run: npm run coverage
+      - if: failure()
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          [ -n "$DISCORD_WEBHOOK_URL" ] && curl -sS -H 'content-type: application/json' -d "{\"content\":\"❌ **$GITHUB_REPOSITORY** daily tests failed at commit ${GITHUB_SHA:0:7} $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\"}" "$DISCORD_WEBHOOK_URL"

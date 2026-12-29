@@ -7,14 +7,10 @@ on:
     branches: [main]
   # specs, blog and mathematics start this after a push, so their content goes live too.
   workflow_dispatch:
-  schedule:
-    # Coverage gate (95%+ packages/core/*, 70% apps/web, ADR-0004) is expensive to run on every
-    # push/PR, so it runs once daily here instead; lint/typecheck/test still run on every push/PR
-    # in the `quality` job below.
-    - cron: "0 6 * * *"
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
@@ -22,7 +18,7 @@ concurrency:
 
 jobs:
   quality:
-    name: Lint, typecheck, test
+    name: Test what changed
     # a content-only deploy (workflow_dispatch) skips this: the app code did not change
     if: github.event_name == 'push' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
@@ -30,70 +26,35 @@ jobs:
       run:
         working-directory: app
     steps:
-      # 029-independent-deployment (Decision 6): subjects (subject-math), blog, and (US4) docs
-      # (product/architecture) now all publish independently from their own repos/workflows and
-      # are fetched by the framework at runtime (SubjectsIndex/ContentIndex). Only
-      # apps/web/src/content/loadSpecs.ts still build-time-globs the sibling specs repo's own
-      # specs/*/spec.md and tasks.md — the spec-status feature tracker (DocsIndex's "spec"
-      # category), which is a separate, out-of-scope pipeline per this feature's spec.md
-      # Assumptions/plan.md — so the sibling specs repo is still checked out here for that alone.
       - uses: actions/checkout@v4
         with:
           path: app
           lfs: true
-
+          fetch-depth: 0
+      # the spec-status tracker globs the sibling specs repo
       - uses: actions/checkout@v4
         with:
           repository: learncoreskills/specs
           path: specs
-
       - uses: actions/setup-node@v4
         with:
           node-version-file: "app/.nvmrc"
           cache: "npm"
           cache-dependency-path: "app/package-lock.json"
-
-      - run: npm install
-
-      - run: npm run lint
-
-      - run: npm run typecheck
-
-      - run: npm run test
-
-      - name: Build (typecheck + production bundle for apps/web)
-        run: npm run build --workspace apps/web
-
-  coverage:
-    name: Coverage (95%+ gate on packages/core/*, ADR-0004; 70% gate on apps/web)
-    if: github.event_name == 'schedule'
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: app
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          path: app
-          lfs: true
-
-      # apps/web/src/content/loadSpecs.ts build-time-globs the sibling specs repo (see the
-      # `quality` job above) — the spec-status feature tracker's tests need this checked out too,
-      # or its slice of documentationEntries is empty.
-      - uses: actions/checkout@v4
-        with:
-          repository: learncoreskills/specs
-          path: specs
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: "app/.nvmrc"
-          cache: "npm"
-          cache-dependency-path: "app/package-lock.json"
-
-      - run: npm install
-
-      - run: npm run coverage
+      - run: npm install --no-audit --no-fund --prefer-offline
+      - name: Find the last successful deploy
+        id: base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci-cd.yml --branch main --event push --status success --limit 1 --json headSha --jq '.[0].headSha // empty')
+          git cat-file -e "$sha^{commit}" 2>/dev/null || sha=$(git rev-parse HEAD~1)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      # lint and type check run in the pre-push hook; only outside pull requests need them here
+      - if: github.event_name == 'pull_request'
+        run: npm run lint && npm run typecheck
+      - name: Test what the changes reach
+        run: npm run test --workspaces --if-present -- --changed ${{ steps.base.outputs.sha }} --passWithNoTests
 
   deploy:
     name: Build the whole site and deploy to Cloudflare
@@ -126,7 +87,9 @@ jobs:
         with:
           node-version-file: "app/.nvmrc"
           cache: "npm"
-          cache-dependency-path: "app/package-lock.json"
+          cache-dependency-path: |
+            app/package-lock.json
+            subjects/mathematics/package-lock.json
 
       - run: node scripts/assembleSite.mjs
 

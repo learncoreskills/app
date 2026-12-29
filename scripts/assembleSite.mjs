@@ -44,16 +44,14 @@ const work = mkdtempSync(join(tmpdir(), "lcs-site-"));
 const content = join(work, "content");
 try {
   // mathematics depends on the app's shared packages, so those are installed first
-  await run(app, "npm install --no-audit --no-fund");
+  await run(app, "npm install --no-audit --no-fund --prefer-offline");
   // in CI the vendored copies are rebuilt so they cannot be stale; locally they are tracked files, left alone
   if (process.env.CI) await run(math, "node scripts/refresh-vendor.mjs ../../app");
-  await run(math, "npm install --no-audit --no-fund");
+  await run(math, "npm install --no-audit --no-fund --prefer-offline");
   await run(math, "npm run build");
   await run(math, "node --experimental-strip-types scripts/build-subjects-index.ts");
-  await run(math, `npm pack --pack-destination "${work}"`);
-  const tarball = readdirSync(work).find((name) => name.endsWith(".tgz"));
-  cpSync(join(work, tarball), join(app, "apps/web/vendor/learncoreskills-subject-math-0.1.0.tgz"));
-  await run(app, "npm install --no-audit --no-fund");
+  // the only thing the app build reads from the vendored subject package is the list of islands
+  cpSync(join(math, "sea.json"), join(app, "node_modules/@learncoreskills/subject-math/sea.json"));
 
   await run(blog, "node --experimental-strip-types scripts/buildIndex.ts");
   await run(specs, "node --experimental-strip-types scripts/buildDocsIndex.ts");
