@@ -16,11 +16,11 @@ jobs:
       run:
         working-directory: app
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: app
           lfs: true
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: learncoreskills/specs
           path: specs
@@ -41,7 +41,7 @@ jobs:
     if: vars.COMMUNITY_BACKUP == 'on'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Export and encrypt
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
