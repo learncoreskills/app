@@ -26,13 +26,13 @@ jobs:
       run:
         working-directory: app
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: app
           lfs: true
           fetch-depth: 0
       # the spec-status tracker globs the sibling specs repo
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: learncoreskills/specs
           path: specs
@@ -65,31 +65,31 @@ jobs:
       run:
         working-directory: app
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: app
           lfs: true
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: learncoreskills/specs
           path: specs
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: learncoreskills/blog
           path: blog
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: learncoreskills/mathematics
           path: subjects/mathematics
           lfs: true
       # not there until the repository exists; assembleSite takes every subject folder it finds
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         continue-on-error: true
         with:
           repository: learncoreskills/french
           path: subjects/french
       # not there until the repository exists; assembleSite takes every subject folder it finds
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         continue-on-error: true
         with:
           repository: learncoreskills/english
