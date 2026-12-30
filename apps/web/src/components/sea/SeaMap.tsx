@@ -8,12 +8,12 @@ import { nextStep, stopsAt } from "../../domain/sea/questLogic.js";
 import { seaWorld } from "../../domain/sea/seaWorlds.js";
 import type { Quest } from "../../hooks/useQuest.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
-import type { Atlas } from "../../report/atlasModel.js";
+import { progressPercent, type Atlas } from "../../report/atlasModel.js";
 import { BoatShape } from "./drawings/Captain.js";
 import { CreatureShape } from "./drawings/Creature.js";
 import { LandmarkShape } from "./drawings/Landmark.js";
 import { IsleShape } from "./drawings/Isle.js";
-import { INK, PAPER, STAR_PATH } from "./drawings/shapes.js";
+import { INK, PAPER } from "./drawings/shapes.js";
 import { OwlSays } from "./SeaFrame.js";
 import { islandPath, mapPlace, useSail, worldVars } from "./seaNav.js";
 
@@ -129,6 +129,7 @@ export function SeaMap({ atlas, quest, captain, tier }: SeaMapProps) {
           const [x, y] = map.at(i);
           const progress = atlas.worlds.find((p) => p.id === w.id);
           const stars = progress?.stars ?? 0;
+          const percent = progress === undefined ? 0 : progressPercent([progress], progress, tier);
           const friend = friendOfWorld(w.id);
           return (
             <Link
@@ -138,7 +139,7 @@ export function SeaMap({ atlas, quest, captain, tier }: SeaMapProps) {
               className="sea-isle sea-w"
               style={worldVars(w.id)}
               data-isle={w.id}
-              aria-label={t("sea.map.isleLabel", { island: name(w.id), topic: progress?.topicLabel ?? "", stars, note: note(w.id) })}
+              aria-label={`${t("sea.map.isleLabel", { island: name(w.id), topic: progress?.topicLabel ?? "", stars, note: note(w.id) })} ${t("sea.home.progress", { percent })}`}
             >
               <g transform={`translate(${x} ${y})`}>
                 <IsleShape />
@@ -149,10 +150,11 @@ export function SeaMap({ atlas, quest, captain, tier }: SeaMapProps) {
                   {name(w.id)}
                 </text>
                 <g transform="translate(0 48)">
-                  <rect x={-30} y={-12} width={60} height={24} rx={12} fill={PAPER} />
-                  <path d={STAR_PATH} transform="translate(-14 0) scale(.55)" fill="#ffc83a" stroke="#d99a0b" strokeWidth={3} />
-                  <text x={10} y={6} textAnchor="middle" fontSize={18} fill={INK}>
-                    {stars}
+                  <rect x={-52} y={-12} width={104} height={24} rx={12} fill={PAPER} />
+                  <rect x={-43} y={-5} width={48} height={10} rx={5} fill="#d5dde0" />
+                  {percent > 0 && <rect x={-43} y={-5} width={Math.max(10, (48 * percent) / 100)} height={10} rx={5} fill="#ffc83a" />}
+                  <text x={29} y={6} textAnchor="middle" fontSize={16} fill={INK}>
+                    {percent} %
                   </text>
                 </g>
                 {friend !== undefined && (

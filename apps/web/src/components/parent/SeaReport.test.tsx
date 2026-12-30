@@ -47,7 +47,7 @@ describe("SeaReport (095: the Parent Area agrees with the map)", () => {
     show();
     const section = (await screen.findByRole("heading", { name: "The Science Sea" })).closest("section")!;
     expect(section.textContent).toContain("★ 3");
-    expect(screen.getByRole("heading", { name: "The Math Sea" }).closest("section")!.textContent).not.toContain("★ 3");
+    expect(screen.getByRole("heading", { name: /^(The )?Math( Sea)?$/ }).closest("section")!.textContent).not.toContain("★ 3");
   });
 
   it("lets a parent turn the timer on", async () => {

@@ -171,6 +171,17 @@ export function deriveAtlas(signals: MasterySignal[], competencies: Competency[]
   };
 }
 
+/** Share of the stars of one grade already won on these islands, or of `total` when they have nothing at that grade. */
+export function progressPercent(worlds: readonly AtlasWorldProgress[], total: { stars: number; maxStars: number }, tier: SkillsFrameworkTier): number {
+  // A game on two islands is one stop.
+  const stops = new Map<string, number>();
+  for (const world of worlds) for (const c of world.continents) if (c.tier === tier) for (const s of c.countries) stops.set(s.key, s.stars);
+  const won = stops.size === 0 ? total.stars : [...stops.values()].reduce((n, stars) => n + stars, 0);
+  const max = stops.size === 0 ? total.maxStars : stops.size * 3;
+  // Rounded down, so 100 means all done; the first star already shows.
+  return won === 0 ? 0 : Math.max(1, Math.floor((won / max) * 100));
+}
+
 /** Every stop with a star, keyed as in the saved record: what a first visit after 095 writes down. */
 export function starsInAtlas(atlas: Atlas): Record<string, Stars> {
   const out: Record<string, Stars> = {};

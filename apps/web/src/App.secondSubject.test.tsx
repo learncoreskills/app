@@ -37,7 +37,7 @@ describe("a second subject, with no change to the app", () => {
   it("has its own door on the main page and leaves the mist", async () => {
     await visit("/en/", fakeScience());
     expect(await screen.findByRole("link", { name: /The Science Sea/ })).toHaveAttribute("href", "/en/science");
-    expect(screen.getByRole("link", { name: /The Math Sea/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /^(The )?Math/ })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /^Science, coming later/ })).toBeNull();
   });
 

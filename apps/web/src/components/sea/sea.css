@@ -221,6 +221,14 @@ body.sea-open :is(.app-nav-bar, .app-nav, .app-nav-current-page, .site-footer, .
 .sea-home > .sea-hello { max-width: none; margin: 0 0 10px; text-align: center; color: var(--paper); font: 800 22px/1.2 "Baloo 2", sans-serif; text-shadow: 0 2px 0 rgb(4 62 102 / 45%); }
 .sea-door--collection { flex-direction: row; align-items: center; }
 .sea-home > .sea-door--collection { max-width: 440px; margin-bottom: 14px; }
+.sea-home > .sea-me { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; max-width: 440px; margin-bottom: 14px; }
+.sea-me > a, .sea-me .language-flag { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 3px solid transparent; border-radius: 22px; background: rgb(255 255 255 / 88%); color: var(--ink); font: 800 16px Nunito, sans-serif; text-decoration: none; cursor: pointer; }
+.sea-me .language-flag-control { display: flex; gap: 8px; }
+.sea-me .language-flag.is-selected { border-color: var(--sun); background: #fff; }
+/* The flag alone; the language name stays for screen readers. */
+.sea-me .language-flag { position: relative; justify-content: center; gap: 0; min-width: 56px; padding: 0 10px; }
+.sea-me .language-flag-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sea-me .language-flag-icon svg { display: block; width: 32px; height: 22px; }
 .sea-door--collection .sea-door-picture { flex: 0 0 132px; align-self: stretch; }
 .sea-door--collection .sea-door-text strong { font-size: 22px; }
 .sea-mists { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; margin-block: 0 22px; padding: 0; list-style: none; }

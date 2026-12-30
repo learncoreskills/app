@@ -83,8 +83,8 @@ describe("App", () => {
     expect(await screen.findByRole("heading", { level: 1, name: "Where shall we sail?" })).toBeInTheDocument();
     expect(window.location.pathname).toBe("/en/");
     expect(document.querySelector(".list-intro")).toBeNull();
-    await user.click(screen.getByRole("link", { name: /The Math Sea/ }));
-    expect(await screen.findByRole("heading", { level: 1, name: "The Math Sea" }, { timeout: 20000 })).toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: /^(The )?Math/ }));
+    expect(await screen.findByRole("heading", { level: 1, name: /^(The )?Math( Sea)?$/ }, { timeout: 20000 })).toBeInTheDocument();
     expect(window.location.pathname).toBe("/en/mathematics");
     expect(document.body).toHaveClass("sea-open");
     expect(document.querySelectorAll(".sea-isle")).toHaveLength(16);

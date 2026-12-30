@@ -10,11 +10,14 @@ import type { OpenSea } from "../../domain/sea/seaWorlds.js";
 import type { SeaProgress } from "../../hooks/useAtlas.js";
 import type { Quest } from "../../hooks/useQuest.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
-import type { Atlas } from "../../report/atlasModel.js";
+import { progressPercent } from "../../report/atlasModel.js";
+import { LanguageFlagControl } from "../nav/LanguageFlagControl.js";
+import { useLanguagePreference } from "../nav/useLanguagePreference.js";
 import { BoatShape, CaptainShape } from "./drawings/Captain.js";
 import { CreatureShape } from "./drawings/Creature.js";
 import { LandmarkShape } from "./drawings/Landmark.js";
 import { IsleShape } from "./drawings/Isle.js";
+import { seaScene } from "./drawings/SeaScene.js";
 import { Drawing, Oval } from "./drawings/shapes.js";
 import { OwlSays } from "./SeaFrame.js";
 import { Waves } from "./SeaMap.js";
@@ -33,20 +36,24 @@ function shownIsles({ worlds }: OpenSea) {
   return isles.filter((isle, i) => isles.findIndex((other) => other.world === isle.world) === i);
 }
 
-/** A sea from far away: a few of its islands, and the child's own boat on its way there. */
+/** A sea from far away: its subject's own scene, or a few of its islands, and the child's own boat on its way there. */
 const SeaPicture = ({ sea, captain }: { sea: OpenSea; captain: Captain }) => (
   <svg viewBox="0 0 480 196" className="sea-door-picture" aria-hidden="true" focusable="false">
     <Waves width={480} height={190} />
-    <path d="M70 74C110 150 150 150 196 142S290 60 330 66 400 90 418 146" fill="none" stroke="#fffaf0" strokeWidth={4} strokeDasharray="1 12" strokeLinecap="round" />
-    {shownIsles(sea).map(({ world, at: [x, y], size }) => (
-      <g key={world} className="sea-w" style={worldVars(world)} transform={`translate(${x} ${y}) scale(${size})`}>
-        <IsleShape />
-        <g className="sea-3d" transform="translate(0 8)">
-          <LandmarkShape world={world} />
-        </g>
-      </g>
-    ))}
-    <g transform="translate(262 112) scale(1.15)">
+    {seaScene(sea.id) ?? (
+      <>
+        <path d="M70 74C110 150 150 150 196 142S290 60 330 66 400 90 418 146" fill="none" stroke="#fffaf0" strokeWidth={4} strokeDasharray="1 12" strokeLinecap="round" />
+        {shownIsles(sea).map(({ world, at: [x, y], size }) => (
+          <g key={world} className="sea-w" style={worldVars(world)} transform={`translate(${x} ${y}) scale(${size})`}>
+            <IsleShape />
+            <g className="sea-3d" transform="translate(0 8)">
+              <LandmarkShape world={world} />
+            </g>
+          </g>
+        ))}
+      </>
+    )}
+    <g transform={seaScene(sea.id) === undefined ? "translate(262 112) scale(1.15)" : "translate(392 146) scale(1.3)"}>
       <BoatShape look={captain} />
     </g>
   </svg>
@@ -84,18 +91,6 @@ const Beach = () => (
 
 const FRIENDS_SHOWN = 3;
 
-/** Share of the stars of the child's grade already won, or of the whole sea when it has nothing at that grade. */
-function progressOf(atlas: Atlas | null, tier: SkillsFrameworkTier): number {
-  if (atlas === null) return 0;
-  // A game on two islands is one stop.
-  const stops = new Map<string, number>();
-  for (const world of atlas.worlds) for (const c of world.continents) if (c.tier === tier) for (const s of c.countries) stops.set(s.key, s.stars);
-  const won = stops.size === 0 ? atlas.stars : [...stops.values()].reduce((n, stars) => n + stars, 0);
-  const max = stops.size === 0 ? atlas.maxStars : stops.size * 3;
-  // Rounded down, so 100 means all done; the first star already shows.
-  return won === 0 ? 0 : Math.max(1, Math.floor((won / max) * 100));
-}
-
 const Gauge = ({ percent, label }: { percent: number; label: string }) => (
   <span className="sea-gauge" role="img" aria-label={label}>
     <span className="sea-gauge-track">
@@ -112,6 +107,7 @@ const Gauge = ({ percent, label }: { percent: number; label: string }) => (
 export function SeasHome({ quest, captain, seas, name, tier }: { quest: Quest; captain: Captain; seas: readonly SeaProgress[]; name: string | null; tier: SkillsFrameworkTier }) {
   const { t, lang } = useTranslation();
   const sail = useSail();
+  const { setLanguage } = useLanguagePreference();
   const [says, setSays] = useState<string | null>(null);
   const first = seas[0]!.sea;
   const friends = quest.friends.slice(0, FRIENDS_SHOWN);
@@ -136,10 +132,14 @@ export function SeasHome({ quest, captain, seas, name, tier }: { quest: Quest; c
           <span>{t("sea.collection.friends", { count: quest.friends.length })}</span>
         </span>
       </Link>
+      <div className="sea-me">
+        <Link to={`/${lang}/#switch-kid`}>{t("sea.crew.changePlayer")}</Link>
+        <LanguageFlagControl setLanguage={setLanguage} />
+      </div>
       <h1>{t("sea.home.title")}</h1>
       <div className="sea-doors">
         {seas.map(({ sea, atlas }) => {
-          const percent = progressOf(atlas, tier);
+          const percent = atlas === null ? 0 : progressPercent(atlas.worlds, atlas, tier);
           return (
             <Link key={sea.id} className="sea-door" to={sail.to(sea.path)} state={sail.from("home")} data-sea={sea.id}>
               <SeaPicture sea={sea} captain={captain} />
@@ -167,7 +167,6 @@ export function SeasHome({ quest, captain, seas, name, tier }: { quest: Quest; c
         })}
       </ul>
       <p className="sea-links">
-        <Link to={`/${lang}/#switch-kid`}>{t("sea.crew.changePlayer")}</Link>
         <Link to={`/${lang}/parent`}>{t("sea.grownUps")}</Link>
       </p>
       <OwlSays say={says ?? t("sea.home.say", { sea: first.name[lang] })} action={{ label: t("sea.map.go"), onClick: () => sail.deeper(first.path, "home") }} />

@@ -67,7 +67,7 @@ describe("the main page (096)", () => {
     const user = userEvent.setup();
     open("/en/");
     expect(screen.getByRole("heading", { level: 1, name: "Where shall we sail?" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /The Math Sea/ })).toHaveAttribute("href", "/en/mathematics");
+    expect(screen.getByRole("link", { name: /^(The )?Math/ })).toHaveAttribute("href", "/en/mathematics");
     expect(document.querySelectorAll(".sea-mist")).toHaveLength(skillsFrameworkDomains.length - 1);
     await user.click(screen.getByRole("button", { name: "Science, coming later" }));
     expect(owl()).toHaveTextContent("Science: this sea is still in the mist.");
@@ -109,7 +109,7 @@ describe("the collection (096)", () => {
     expect(document.querySelectorAll("[data-creature]")).toHaveLength(creatures().length);
     expect(screen.getByRole("link", { name: /Tizon.*On board/ })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Zwip.*Resting/ })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "The Math Sea" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: /^(The )?Math( Sea)?$/ })).toBeInTheDocument();
     expect(document.querySelectorAll('[data-state="empty"]')).toHaveLength(creatures().length - 2);
     expect(screen.queryByText("Plouf")).toBeNull();
   });

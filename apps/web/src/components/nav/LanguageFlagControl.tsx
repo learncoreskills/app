@@ -86,7 +86,7 @@ export function LanguageFlagControl({ setLanguage }: LanguageFlagControlProps) {
           <span className="language-flag-icon" aria-hidden="true">
             <Flag />
           </span>{" "}
-          {t(labelKey)}
+          <span className="language-flag-name">{t(labelKey)}</span>
         </button>
       ))}
     </div>
