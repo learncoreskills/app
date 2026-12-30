@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url";
+
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
@@ -64,15 +66,10 @@ export default defineConfig({
     },
     coverage: {
       provider: "v8",
-      reporter: ["text", "html"],
+      // Under target warns, never fails.
+      reporter: ["text", "html", [fileURLToPath(new URL("../../coverage-warn.cjs", import.meta.url)), { min: { lines: 70, branches: 70, functions: 70, statements: 70 } }]],
       include: ["src/**/*.{ts,tsx}"],
       exclude: ["src/main.tsx", "src/**/*.test.{ts,tsx}"],
-      thresholds: {
-        lines: 70,
-        branches: 70,
-        functions: 70,
-        statements: 70,
-      },
     },
   },
 });

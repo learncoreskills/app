@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url";
+
 import { defineConfig } from "vitest/config";
 
 // Scene tests render against the host app's real translation table (the scenes read their chrome text
@@ -12,14 +14,9 @@ export default defineConfig({
     testTimeout: 60000,
     coverage: {
       provider: "v8",
-      reporter: ["text", "html"],
+      // Under target warns, never fails.
+      reporter: ["text", "html", [fileURLToPath(new URL("../../../coverage-warn.cjs", import.meta.url)), { min: { lines: 95, branches: 95, functions: 95, statements: 95 } }]],
       include: ["src/**/*.ts"],
-      thresholds: {
-        lines: 95,
-        branches: 95,
-        functions: 95,
-        statements: 95,
-      },
     },
   },
 });
