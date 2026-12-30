@@ -163,16 +163,19 @@ function Round({
       ? []
       : presentation.options.filter((o) => o.id !== question.correctAnswer && sayableAnswer(presentation, o.id) !== undefined);
 
-  function canHelp(id: CreatureId): boolean {
-    if (helped || feedback !== null || awaitingPresence) return false;
+  /** A power this question has no use for is not shown at all: a grey button would not say why. */
+  function useful(id: CreatureId): boolean {
     const { power } = creature(id);
     if (power === "boost") return timed;
     if (power === "burn") return nameable.length > 1;
+    if (power === "sprout") return (questionTip(presentation) ?? tip) !== undefined;
     return true;
   }
+  const helpers = crew.filter(useful);
+  const canHelp = !helped && feedback === null && !awaitingPresence;
 
   function askForHelp(id: CreatureId): void {
-    if (!question || !canHelp(id)) return;
+    if (!question || !canHelp || !useful(id)) return;
     const name = creatureName(id);
     const { power } = creature(id);
     if (power === "rinse") {
@@ -272,18 +275,20 @@ function Round({
       {review ? (
         crew.length > 0 && <p className="sea-powers-rest">{t("sea.play.powersRest")}</p>
       ) : (
-        crew.length > 0 && (
+        helpers.length > 0 && (
           <div className="sea-powers" role="group" aria-label={t("sea.play.powers")}>
-            {crew.map((id) => (
+            <p className="sea-powers-title">{t(helped ? "sea.play.powersUsed" : "sea.play.powersTitle")}</p>
+            {helpers.map((id) => (
               <button
                 key={id}
                 type="button"
                 className="sea-power"
                 aria-label={t("sea.power.label", { name: creatureName(id), what: t(`sea.power.${creature(id).power}`) })}
-                disabled={!canHelp(id)}
+                disabled={!canHelp}
                 onClick={() => askForHelp(id)}
               >
                 <Creature id={id} look={looks[id] ?? 1} />
+                <span aria-hidden="true">{t(`sea.power.short.${creature(id).power}`)}</span>
               </button>
             ))}
           </div>

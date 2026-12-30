@@ -720,7 +720,7 @@ describe("PracticeSession", () => {
     it("Boost only works where there is a timer, and adds ten seconds", async () => {
       const user = userEvent.setup();
       const { unmount } = renderSession({ childId: "crew", ...addition, onComplete: vi.fn(), crew: ["zwip"] });
-      expect(power(/^Zwip/)).toBeDisabled();
+      expect(screen.queryByRole("button", { name: /^Zwip/ })).toBeNull();
       unmount();
       renderSession({ childId: "crew", ...addition, onComplete: vi.fn(), crew: ["zwip"], timed: true });
       await user.click(power(/^Zwip/));

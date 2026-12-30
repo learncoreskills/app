@@ -178,9 +178,10 @@ body.sea-open :is(.app-nav-bar, .app-nav, .app-nav-current-page, .site-footer, .
 .sea-session .answer-input { min-height: 72px; font-size: 28px; border-radius: 22px; }
 .sea-session .confusing-row { margin: 0; }
 .sea-session .confusing-button { width: auto; color: var(--ink); background: var(--paper); box-shadow: none; }
-.sea-powers { display: flex; justify-content: center; gap: 10px; }
-.sea-power { width: 60px; height: 60px; padding: 4px; border: 0; border-radius: 50%; background: var(--paper); box-shadow: 0 4px 0 var(--w-dark); }
-.sea-power svg { width: 100%; height: 100%; }
+.sea-powers { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.sea-powers-title { flex-basis: 100%; text-align: center; font-size: 16px; font-weight: 800; }
+.sea-power { display: grid; justify-items: center; align-content: start; flex: 0 1 84px; min-width: 0; padding: 4px 0; border: 0; border-radius: 20px; background: var(--paper); box-shadow: 0 4px 0 var(--w-dark); font-size: 16px; font-weight: 800; line-height: 1.15; }
+.sea-power svg { width: 46px; height: 46px; }
 .sea-power:disabled { opacity: .5; box-shadow: none; cursor: default; }
 .sea-powers-rest { align-self: center; padding: 6px 16px; border-radius: 16px; background: var(--paper); text-align: center; }
 .sea-game .game-session { max-width: 900px; margin: 0 auto; padding: 10px; border: 0; }
@@ -275,14 +276,16 @@ body.sea-open :is(.app-nav-bar, .app-nav, .app-nav-current-page, .site-footer, .
 .sea-pick[aria-pressed="true"] strong::before { content: "✓ "; }
 .sea-crew-boat { width: 100%; max-width: 440px; }
 .sea-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.sea-big-captain { width: min(20vh, 190px); height: min(20vh, 190px); }
+.sea-big-captain { width: min(27vh, 260px); height: min(27vh, 260px); }
 .sea-big-creature { width: 150px; height: 124px; }
 .sea-big-creature--here { animation: sea-hop .6s; }
 .sea-big-shell { width: 84px; }
-.sea-layers { display: grid; gap: 8px; width: 100%; }
-.sea-choices { display: flex; justify-content: center; gap: 8px; }
-.sea-choice { flex: 0 1 50px; min-width: 44px; aspect-ratio: 1; padding: 4px; border: 4px solid var(--paper); border-radius: 50%; background: var(--paper); overflow: hidden; }
-.sea-choice--picture { flex-basis: 62px; border-radius: 22px; }
+.sea-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; max-width: 360px; }
+.sea-choice { flex: 0 0 56px; min-width: 44px; aspect-ratio: 1; padding: 4px; border: 4px solid var(--paper); border-radius: 50%; background: var(--paper); overflow: hidden; }
+.sea-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 420px; }
+.sea-tab { min-height: 44px; padding: 4px 12px; border: 0; border-radius: 999px; background: var(--paper); font-weight: 800; font-size: 16px; }
+.sea-tab[aria-selected="true"] { background: var(--ink); color: #fff; }
+.sea-choice--picture { flex-basis: 76px; border-radius: 22px; }
 .sea-choice svg { width: 100%; height: 100%; }
 .sea-swatch { display: block; width: 100%; height: 100%; border-radius: 50%; }
 .sea-choice[aria-checked="true"] { border-color: var(--ink); outline: 3px solid var(--paper); }
@@ -308,7 +311,7 @@ body.sea-open :is(.app-nav-bar, .app-nav, .app-nav-current-page, .site-footer, .
   .sea-session .fg--w-keypad .kp-keys { gap: 7px; }
   .sea-session .fg--w-keypad .kp-keys button { min-height: 46px; }
   .sea-session .fg-go { min-height: 48px; }
-  .sea-power { width: 54px; height: 54px; }
+  .sea-power svg { width: 38px; height: 38px; }
 }
 /* A narrow trail keeps the steps nearest to the child; the map leads to the main page. */
 @media (max-width: 520px) {
@@ -365,10 +368,7 @@ body.sea-open :is(.app-nav-bar, .app-nav, .app-nav-current-page, .site-footer, .
 
 /* Collection states (097 COL-1). */
 .sea-pick--waiting { background: #e3f1f4; border-style: dashed; border-color: #fff; }
-.sea-pick--waiting[data-state="seen"] svg { filter: grayscale(1) opacity(.55); }
-.sea-pick--waiting[data-state="close"] svg { filter: saturate(.45) opacity(.8) drop-shadow(0 0 0 var(--deep)); }
 .sea-pick--waiting[data-state="close"] { border-style: dotted; border-color: var(--deep); background: #f4fafb; }
-.sea-pick-empty { display: grid; place-items: center; width: 74px; height: 74px; margin: 7px 0; border-radius: 50%; background: #c4dde3; color: #fff; font: 800 38px "Baloo 2", sans-serif; }
 
 /* ---- Look and feel: an underwater world with glossy cream cards (design target of 097) ---- */
 .sea {
@@ -422,3 +422,42 @@ body.sea-open :is(.app-nav-bar, .app-nav, .app-nav-current-page, .site-footer, .
 .sea-3d, .sea-boat, .sea-owl-picture, .sea-island-landmark, .sea-big-captain, .sea-big-creature, .sea-portrait svg, .sea-door--collection .sea-door-picture > g { filter: url(#sea-3d); }
 .sea-door-picture { background: radial-gradient(ellipse 90% 70% at 30% 0, rgb(255 255 255 / 45%), transparent 70%), linear-gradient(#6ee0f7, #24aee6 45%, #0f7cc4); }
 .sea-door { border-width: 5px; box-shadow: inset 0 1px 0 #fff, 0 2px 4px rgb(4 62 102 / 20%), 0 18px 40px rgb(4 62 102 / 32%); }
+
+/* ---- The friend's collectible card (097) ---- */
+/* One colour per growth step: --c1 light, --c2 deep. */
+[data-step="1"] { --c1: #c9ee9b; --c2: #3f9b4b; }
+[data-step="2"] { --c1: #b9e6fb; --c2: #1f7fc4; }
+[data-step="3"] { --c1: #dccbfa; --c2: #7349c4; }
+[data-step="4"] { --c1: #ffc7b8; --c2: #cc3f3f; }
+[data-step="5"] { --c1: #eef3f8; --c2: #6f8299; }
+[data-step="6"] { --c1: #ffe98a; --c2: #c98500; }
+[data-step="7"] { --c1: #ffd6f1; --c2: #6a3fb5; }
+.friend-card { position: relative; width: min(100%, 360px); margin-inline: auto; padding: 10px; overflow: hidden; border-radius: 24px; background: linear-gradient(145deg, var(--c1), var(--c2) 45%, var(--c1) 70%, var(--c2)); box-shadow: 0 0 0 2px var(--c2), 0 14px 30px rgb(4 40 80 / 45%); color: var(--ink); }
+.friend-card[data-step="7"] { background: linear-gradient(135deg, #ff8fab, #ffd166, #8be38b, #6ec6ff, #b794f6, #ff8fab); }
+/* The foil: a band of light that crosses the best cards. */
+.friend-card:is([data-step="5"], [data-step="6"], [data-step="7"])::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 55%) 47%, rgb(160 240 255 / 30%) 52%, transparent 62%) 120% 0 / 260% 100% no-repeat; animation: friend-foil 3.5s ease-in-out infinite; }
+@keyframes friend-foil { 0%, 30% { background-position: 120% 0; } 80%, 100% { background-position: -40% 0; } }
+.friend-card-face { display: grid; gap: 8px; padding: 8px; border-radius: 16px; background: radial-gradient(circle at 12% 8%, rgb(255 255 255 / 80%), transparent 40%), repeating-linear-gradient(45deg, rgb(255 255 255 / 22%) 0 6px, transparent 6px 12px), var(--c1); box-shadow: inset 0 0 0 2px rgb(255 255 255 / 70%); }
+.friend-card header { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 6px; }
+.friend-card header h1 { margin: 0; color: var(--ink); text-shadow: none; font-size: 30px; font-style: italic; text-align: center; overflow-wrap: anywhere; }
+.friend-card-step, .friend-card-orb { display: grid; place-items: center; width: 44px; height: 44px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 3px 6px rgb(0 0 0 / 30%); }
+.friend-card-step { background: var(--c2); color: #fff; font: 800 24px "Baloo 2", sans-serif; }
+.friend-card-orb { background: radial-gradient(circle at 35% 30%, #fff, var(--c1) 55%, var(--c2)); font-size: 22px; }
+.friend-card .sea-portrait { width: 100%; padding: 0; overflow: hidden; border: 6px solid; border-color: #fff3c4 #b98a2e #8f6518 #f3d27a; border-radius: 8px; box-shadow: 0 6px 10px rgb(0 0 0 / 30%); }
+.friend-card .sea-portrait svg { display: block; width: 100%; filter: none; }
+.friend-card-hero { filter: url(#sea-3d); }
+.friend-card-strip { display: flex; justify-content: center; gap: 14px; margin: 0 10px; padding: 1px 8px; border-radius: 4px; background: linear-gradient(90deg, transparent, #fff 20% 80%, transparent); font-size: 16px; font-style: italic; font-weight: 800; }
+.friend-card-power { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: rgb(255 255 255 / 88%); }
+.friend-card-power > span { flex: none; font-size: 30px; }
+.friend-card-power p { font-size: 16px; line-height: 1.25; text-align: left; }
+.friend-card-power b { display: block; font: 800 21px "Baloo 2", sans-serif; }
+.friend-card-line { padding: 6px 10px; border: 2px solid var(--c2); border-radius: 12px; background: rgb(255 255 255 / 88%); font-size: 16px; font-style: italic; font-weight: 700; text-align: center; }
+.friend-card footer { display: flex; justify-content: space-between; align-items: center; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 16px; font-weight: 800; }
+.friend-card-rarity { display: flex; gap: 2px; }
+.friend-card-rarity svg { width: 18px; height: 18px; fill: rgb(255 255 255 / 25%); }
+.friend-card-rarity svg[data-won] { fill: #ffd23f; }
+/* The same colour on the friend's place in the collection. */
+.sea-pick[data-step] { border: 5px solid var(--c2); background: var(--c1); }
+.sea-pick .card-back { width: 100%; max-width: 110px; height: auto; border-radius: 10px; box-shadow: 0 4px 10px rgb(4 40 80 / 35%); }
+.sea-sheet .friend-back { width: min(70%, 260px); margin-inline: auto; }
+.friend-back .card-back { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 14px 30px rgb(4 40 80 / 45%); }

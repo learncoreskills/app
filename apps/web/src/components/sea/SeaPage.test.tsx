@@ -114,7 +114,9 @@ describe("the captain (095 QUEST-1)", () => {
   it("is made with pictures before the first game", async () => {
     const user = userEvent.setup();
     open("/en/mathematics", null);
+    await user.click(screen.getByRole("tab", { name: "Clothes" }));
     await user.click(screen.getByRole("radio", { name: "Clothes 3" }));
+    await user.click(screen.getByRole("tab", { name: "Glasses" }));
     await user.click(screen.getByRole("radio", { name: "Glasses 2" }));
     await user.click(main());
     expect(getQuest(child)).toMatchObject({ captain: { clothes: 2, glasses: 1 }, friends: [], crew: [] });

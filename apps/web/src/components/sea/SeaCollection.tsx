@@ -7,7 +7,6 @@ import { GRADE_NAME } from "../../domain/atlas/atlasContinents.js";
 import type { SkillsFrameworkTier } from "../../domain/curriculum/skillsFrameworkSkills.js";
 import type { Captain } from "../../domain/sea/captain.js";
 import { MAX_CREW, creature, creatureName, friendsFoundPercent, homeOf, lookOf, shelves, type CreatureId, type SeaCreature } from "../../domain/sea/creatures.js";
-import type { CREATURE_NAMES } from "../../i18n/seaNames.js";
 import { friendCard, stepsOf, type CardState } from "../../domain/sea/friendQuest.js";
 import type { Look } from "../../domain/sea/growth.js";
 import { firstSea } from "../../domain/sea/seaWorlds.js";
@@ -18,6 +17,8 @@ import type { Atlas } from "../../report/atlasModel.js";
 import { CaptainShape } from "./drawings/Captain.js";
 import { Creature, CreatureShape } from "./drawings/Creature.js";
 import { PAPER, Shape } from "./drawings/shapes.js";
+import { CardBack } from "./CardBack.js";
+import { FriendCard } from "./FriendCard.js";
 import { OwlSays } from "./SeaFrame.js";
 import { CAPTAIN_PATH, creaturePath, useSail } from "./seaNav.js";
 
@@ -73,7 +74,7 @@ export function SeaCollection({ quest, captain, atlases, tier }: SeaCollectionPr
       const look = lookOf(quest, id);
       const step = atlas === undefined ? undefined : stepsOf(atlas, home).filter((s) => s.look <= look).at(-1);
       return (
-        <Link key={id} className="sea-pick" to={sail.to(creaturePath(id))} state={sail.from("collection")} data-creature={id} data-state="full">
+        <Link key={id} className="sea-pick" to={sail.to(creaturePath(id))} state={sail.from("collection")} data-creature={id} data-state="full" data-step={look}>
           <Creature id={id} look={look} />
           <strong>{creatureName(id)}</strong>
           <small>{step === undefined ? island : GRADE_NAME[step.tier][lang]}</small>
@@ -87,7 +88,7 @@ export function SeaCollection({ quest, captain, atlases, tier }: SeaCollectionPr
     const state = found.state === "full" ? "close" : found.state;
     return (
       <div key={id} className="sea-pick sea-pick--waiting" data-creature={id} data-state={state}>
-        {state === "empty" ? <span className="sea-pick-empty" aria-hidden="true">?</span> : <Creature id={id} look={1} />}
+        <CardBack />
         <strong>{island}</strong>
         {state !== "empty" && <small>{t("sea.collection.left", { count: found.left })}</small>}
         {foundBy(seaId, id)}
@@ -150,8 +151,8 @@ export function SeaCreaturePage({ id, quest, atlases, tier, change }: SeaCreatur
     return (
       <div className="sea-sheet">
         <h1>{t("sea.collection.unknown")}</h1>
-        <div className="sea-portrait">
-          <Creature id={id} look={1} shadow />
+        <div className="friend-back">
+          <CardBack />
         </div>
         {card !== undefined && <p>{t("sea.collection.left", { count: card.left })}</p>}
         <OwlSays
@@ -183,10 +184,7 @@ export function SeaCreaturePage({ id, quest, atlases, tier, change }: SeaCreatur
           : t("sea.grow.later", { name });
   return (
     <div className="sea-sheet">
-      <h1>{name}</h1>
-      <div className="sea-portrait">
-        <Creature id={id} look={shown} />
-      </div>
+      <FriendCard id={id} look={shown} />
       <section className="sea-growing">
         <h2>{t("sea.grow.title", { name })}</h2>
         <ol>
@@ -211,16 +209,6 @@ export function SeaCreaturePage({ id, quest, atlases, tier, change }: SeaCreatur
         </ol>
       </section>
       <dl className="sea-facts">
-        {one.own === undefined && (
-          <div>
-            <dt>{t("sea.collection.element")}</dt>
-            <dd>{t(`sea.element.${id as keyof typeof CREATURE_NAMES}`)}</dd>
-          </div>
-        )}
-        <div>
-          <dt>{t("sea.collection.met")}</dt>
-          <dd>{island}</dd>
-        </div>
         <div>
           <dt>{t("sea.collection.now")}</dt>
           <dd>{t(aboard ? "sea.crew.onBoard" : "sea.crew.resting")}</dd>

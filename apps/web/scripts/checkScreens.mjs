@@ -276,7 +276,7 @@ async function tour(lang, width, height) {
   await w.until(`document.querySelector(".sea-facts") && ${STILL}`, "a friend's page");
   await check(w, at("friend"));
   await w.go(`/${lang}/collection/zwip`);
-  await w.until('document.querySelector(".sea-portrait")', "a creature still to meet");
+  await w.until('document.querySelector(".friend-back")', "a creature still to meet");
   await check(w, at("unknown"));
   await w.go(`/${lang}/parent`);
   await w.until('document.querySelector("#sea-settings-heading")', "parent area");
