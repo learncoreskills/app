@@ -18,10 +18,10 @@ export function BuildInfo({ subjectId }: BuildInfoProps = {}) {
   const moduleLine = manifest === undefined ? undefined : formatModuleLine(manifest);
 
   return (
-    <footer className="build-info">
+    <aside className="build-info" aria-label="Build">
       Build {__BUILD_DATE__}
       {moduleLine !== undefined && <div className="build-info-module">{moduleLine}</div>}
-    </footer>
+    </aside>
   );
 }
 
