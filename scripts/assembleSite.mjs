@@ -10,6 +10,7 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { cardList } from "./cardList.mjs";
 
 const app = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const root = resolve(app, "..");
@@ -89,6 +90,13 @@ try {
   cpSync(join(blog, "dist"), join(content, "blog"), { recursive: true });
   cpSync(join(specs, "dist"), join(content, "docs"), { recursive: true });
   writeSeaFiles(join(content, "subjects"));
+  // 099 US6: the only card ids the community service accepts
+  const seas = [math, ...others].map((repo) => {
+    const sea = JSON.parse(readFileSync(join(repo, "sea.json"), "utf8"));
+    return { folder: sea.id, sea };
+  });
+  const mathsFriends = JSON.parse(readFileSync(join(app, "apps/web/src/domain/sea/mathsFriends.json"), "utf8"));
+  writeFileSync(join(content, "subjects/cards.json"), JSON.stringify(cardList(seas, { mathematics: mathsFriends })));
 
   const server = await serve(content);
   try {

@@ -13,6 +13,8 @@ export interface SiteConfig {
   donationUrl: string;
   /** Cloudflare Web Analytics site token (public); empty ⇒ analytics never loads. */
   analyticsToken: string;
+  /** 099 US6: stays false until the owner records the legal review (ADR-0010, FR-020) and sets up the service. */
+  communityEnabled: boolean;
 }
 
 export const REGION_PLACEHOLDER = "__REGION__";
@@ -25,4 +27,5 @@ export const siteConfig: SiteConfig = {
   donationUrl: "",
   // TODO(owner): paste the token of the Cloudflare Web Analytics site (manual snippet, not automatic injection).
   analyticsToken: "",
+  communityEnabled: false,
 };

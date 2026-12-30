@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
+import { cardId } from "../../community/cards.js";
+import { usePopularity } from "../../community/useCommunity.js";
 import { GRADE_NAME } from "../../domain/atlas/atlasContinents.js";
 import type { SkillsFrameworkTier } from "../../domain/curriculum/skillsFrameworkSkills.js";
 import type { Captain } from "../../domain/sea/captain.js";
@@ -9,6 +11,7 @@ import type { CREATURE_NAMES } from "../../i18n/seaNames.js";
 import { friendCard, stepsOf, type CardState } from "../../domain/sea/friendQuest.js";
 import type { Look } from "../../domain/sea/growth.js";
 import { firstSea } from "../../domain/sea/seaWorlds.js";
+import { useProfiles } from "../../hooks/useProfiles.js";
 import type { Quest } from "../../hooks/useQuest.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import type { Atlas } from "../../report/atlasModel.js";
@@ -56,7 +59,13 @@ const atlasWith = (atlases: readonly Atlas[], world: string): Atlas | undefined 
 export function SeaCollection({ quest, captain, atlases, tier }: SeaCollectionProps) {
   const { t, lang } = useTranslation();
   const sail = useSail();
-  const card = (one: SeaCreature) => {
+  // 099 US6: how many players found each friend, for a joined child only.
+  const popularity = usePopularity(useProfiles().activeChildId);
+  const foundBy = (seaId: string, id: CreatureId) => {
+    const count = popularity?.[cardId(seaId, id)];
+    return count === undefined ? null : <small>{t("sea.collection.foundBy", { count })}</small>;
+  };
+  const card = (one: SeaCreature, seaId: string) => {
     const { id, home } = one;
     const atlas = atlasWith(atlases, home);
     const island = homeOf(one)?.name[lang] ?? "";
@@ -69,6 +78,7 @@ export function SeaCollection({ quest, captain, atlases, tier }: SeaCollectionPr
           <strong>{creatureName(id)}</strong>
           <small>{step === undefined ? island : GRADE_NAME[step.tier][lang]}</small>
           <small>{t(quest.crew.includes(id) ? "sea.crew.onBoard" : "sea.crew.resting")}</small>
+          {foundBy(seaId, id)}
         </Link>
       );
     }
@@ -80,6 +90,7 @@ export function SeaCollection({ quest, captain, atlases, tier }: SeaCollectionPr
         {state === "empty" ? <span className="sea-pick-empty" aria-hidden="true">?</span> : <Creature id={id} look={1} />}
         <strong>{island}</strong>
         {state !== "empty" && <small>{t("sea.collection.left", { count: found.left })}</small>}
+        {foundBy(seaId, id)}
       </div>
     );
   };
@@ -96,7 +107,7 @@ export function SeaCollection({ quest, captain, atlases, tier }: SeaCollectionPr
       {shelves().map(({ sea, creatures }) => (
         <section key={sea.id} className="sea-shelf">
           <h2>{sea.name[lang]}</h2>
-          <div className="sea-cards">{creatures.map(card)}</div>
+          <div className="sea-cards">{creatures.map((one) => card(one, sea.id))}</div>
         </section>
       ))}
       <p className="sea-links">

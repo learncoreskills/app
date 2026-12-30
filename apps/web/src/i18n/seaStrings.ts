@@ -34,6 +34,7 @@ export interface SeaParams {
   "sea.home.mistSays": { subject: string };
   "sea.collection.friends": { count: number };
   "sea.collection.howTo": { island: string };
+  "sea.collection.foundBy": { count: number };
   "sea.crew.says": { name: string; what: string };
   "sea.grow.title": { name: string };
   "sea.grow.look": { grade: string; state: "before" | "now" | "later" };
@@ -316,6 +317,7 @@ export const seaEn: Record<SeaKey, string> & SeaParamTable = {
   "sea.home.mistSays": ({ subject }) => `${subject}: this sea is still in the mist. Coming later!`,
   "sea.collection.friends": ({ count }) => `${count} ${count === 1 ? "friend" : "friends"}`,
   "sea.collection.howTo": ({ island }) => `This one lives on ${island}. Win every star there to meet!`,
+  "sea.collection.foundBy": ({ count }) => `Found by ${count} ${count === 1 ? "explorer" : "explorers"}`,
   "sea.crew.says": ({ name, what }) => `${name} ${what}.`,
   "sea.grow.title": ({ name }) => `How ${name} grows`,
   "sea.grow.look": ({ grade, state }) => `${grade}, ${{ before: "already seen", now: "now", later: "still to come" }[state]}`,
@@ -354,6 +356,7 @@ export const seaFr: Record<SeaKey, string> & SeaParamTable = {
   "sea.home.mistSays": ({ subject }) => `${subject} : cette mer est encore dans la brume. Ce sera pour plus tard !`,
   "sea.collection.friends": ({ count }) => `${count} ${count < 2 ? "créature" : "créatures"}`,
   "sea.collection.howTo": ({ island }) => `Cette créature vit sur ${island}. Gagne toutes les étoiles de l'île pour la rencontrer !`,
+  "sea.collection.foundBy": ({ count }) => `Trouvé par ${count} ${count === 1 ? "explorateur" : "explorateurs"}`,
   "sea.crew.says": ({ name, what }) => `${name} ${what}.`,
   "sea.grow.title": ({ name }) => `Comment ${name} grandit`,
   "sea.grow.look": ({ grade, state }) => `${grade}, ${{ before: "déjà vue", now: "maintenant", later: "à venir" }[state]}`,

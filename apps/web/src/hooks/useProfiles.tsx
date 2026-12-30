@@ -10,6 +10,7 @@ import {
 import { deleteChildProgress } from "@learncoreskills/progress-store";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
+import { leave } from "../community/client.js";
 import { disableSignals } from "../storage/practiceSignals.js";
 import { clear, hydrateProgress } from "../storage/progressCache.js";
 import { deleteQuest } from "../storage/quest.js";
@@ -63,12 +64,14 @@ function useProfilesState(): UseProfilesResult {
     refresh();
   }
 
-  /** Deletes the profile, its IndexedDB progress, its cached snapshot, its practice signals and its quest (043, 093, 095). */
+  /** Deletes the profile, its IndexedDB progress, its cached snapshot, its practice signals and its quest (043, 093, 095),
+   *  and its community profile if it joined (099; the server is told later when it cannot be now). */
   async function deleteProfile(childId: string): Promise<void> {
     await deleteChildProgress(childId);
     clear(childId);
     disableSignals(childId);
     deleteQuest(childId);
+    void leave(childId).catch(() => {});
     deleteChildProfile(window.localStorage, childId);
     refresh();
   }

@@ -2,8 +2,10 @@ import { createChildProfile } from "@learncoreskills/profiles";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { saveJoin } from "../../community/store.js";
+import { siteConfig } from "../../config/siteConfig.js";
 import { DEFAULT_CAPTAIN } from "../../domain/sea/captain.js";
 import { firstSea } from "../../domain/sea/seaWorlds.js";
 import { creatures } from "../../domain/sea/creatures.js";
@@ -217,5 +219,24 @@ describe("addresses from before (095)", () => {
     expect(path()).toBe("/en/collection");
     await user.click(screen.getByRole("button", { name: "browser back" }));
     expect(path()).toBe("/en/mathematics/number-sense");
+  });
+});
+
+describe("community popularity (099 US6)", () => {
+  it("shows how many explorers found a friend, to a joined child only", async () => {
+    const load = vi.fn(async () => new Response(JSON.stringify({ "mathematics/tizon": 2 })));
+    vi.stubGlobal("fetch", load);
+    siteConfig.communityEnabled = true;
+    try {
+      const before = open("/en/collection");
+      expect(load).not.toHaveBeenCalled();
+      before.unmount();
+      saveJoin(child, { playerId: "p1", nickname: "Nova Panda 12", country: null, sent: ["mathematics/tizon"] });
+      open("/en/collection");
+      expect(await screen.findByText("Found by 2 explorers")).toBeInTheDocument();
+    } finally {
+      siteConfig.communityEnabled = false;
+      vi.unstubAllGlobals();
+    }
   });
 });

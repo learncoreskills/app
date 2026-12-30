@@ -32,12 +32,3 @@ export async function handleCount(request: Request, env: Env): Promise<Response>
   env.COUNTS?.writeDataPoint({ blobs: [event as string, subject, activity], doubles: [1], indexes: [subject] });
   return status(204);
 }
-
-export default {
-  fetch(request: Request, env: Env): Promise<Response> {
-    const { pathname } = new URL(request.url);
-    if (pathname === "/api/count") return handleCount(request, env);
-    if (pathname.startsWith("/api/")) return Promise.resolve(status(404));
-    return env.ASSETS.fetch(request);
-  },
-};

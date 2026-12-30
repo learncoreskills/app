@@ -37,13 +37,22 @@ This site shows no advertising and contacts no advertising service. It sets no t
 
 The parent area offers an optional backup to your own GitHub account. It is off unless a parent turns it on. If you do, the children's data is encrypted in your browser with a passphrase that only you know, and only the encrypted text is sent to GitHub, as a private gist in your own account, using a token you create and paste in. We never receive the backup, the token or the passphrase, and we cannot read or recover them. GitHub handles the stored file under its own privacy policy. The token and passphrase are kept only in memory while the page is open, and no analytics script runs on that page.
 
+## Optional community
+
+The community is not open yet: today nothing described here is sent. When it opens, it will be off for every child until an adult passes the adult check in the parent area and agrees.
+
+- **What is sent** to our server, and only for a child who has joined: a random player number, a nickname made up by the site (never typed), a country if the adult chooses one from a list, and the identifiers of the friends the child has found. We also record the day of joining. Never the child's name or alias, age, answers or scores. No cookie is set, and we do not store your IP address; it is only used for a moment to limit how often requests can be made.
+- **What others see**: the nickname, the country and the number of friends found, in the rankings, and for each friend how many players found it.
+- **How long**: the profile is kept until you leave. Daily backups of the community data are encrypted and kept for 30 days.
+- **Deletion**: leaving the community, or deleting the child on this device, deletes the profile and its friends from the server. If the server cannot be reached at that moment, the site asks again on a later visit. Clearing your browser's data removes the only key to the profile: leave the community first, or write to {{contactEmail}} with the nickname.
+
 ## Children's privacy
 
-We do not knowingly collect personal information from children. Children's practice data stays on the family's device, as described above. We show no advertising to anyone. If you are in Quebec, note that the Act on the protection of personal information in the private sector (Law 25) governs how personal information is handled.
+We do not knowingly collect personal information from children. Children's practice data stays on the family's device, as described above, apart from the optional community an adult may join. We show no advertising to anyone. If you are in Quebec, note that the Act on the protection of personal information in the private sector (Law 25) governs how personal information is handled.
 
 ## How long we keep information
 
-We do not hold children's data, so there is nothing for us to retain. Email correspondence is kept only as long as needed to answer you. Third parties named above keep information under their own policies.
+Unless an adult joins the community, we hold no data about a child, so there is nothing for us to retain. Email correspondence is kept only as long as needed to answer you. Third parties named above keep information under their own policies.
 
 ## Your choices and requests
 

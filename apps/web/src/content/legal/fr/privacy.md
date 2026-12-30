@@ -37,13 +37,22 @@ Ce site n'affiche aucune publicité et ne contacte aucun service publicitaire. I
 
 L'espace parent propose une sauvegarde facultative vers votre propre compte GitHub. Elle est désactivée tant qu'un parent ne l'active pas. Si vous l'activez, les données des enfants sont chiffrées dans votre navigateur avec une phrase secrète que vous seul connaissez, et seul le texte chiffré est envoyé à GitHub, sous forme de gist privé de votre propre compte, avec un jeton que vous créez et collez. Nous ne recevons jamais la sauvegarde, le jeton ni la phrase secrète, et nous ne pouvons ni les lire ni les récupérer. GitHub conserve le fichier selon sa propre politique de confidentialité. Le jeton et la phrase secrète ne sont gardés qu'en mémoire tant que la page est ouverte, et aucun script de mesure ne s'exécute sur cette page.
 
+## Communauté facultative
+
+La communauté n'est pas encore ouverte : aujourd'hui, rien de ce qui est décrit ici n'est envoyé. Quand elle ouvrira, elle restera désactivée pour chaque enfant tant qu'un adulte n'aura pas réussi la vérification dans l'espace parent et donné son accord.
+
+- **Ce qui est envoyé** à notre serveur, et seulement pour un enfant inscrit : un numéro de joueur aléatoire, un pseudonyme inventé par le site (jamais saisi), un pays si l'adulte en choisit un dans une liste, et les identifiants des amis que l'enfant a trouvés. Nous enregistrons aussi le jour de l'inscription. Jamais le nom ou l'alias de l'enfant, son âge, ses réponses ou ses scores. Aucun témoin (cookie) n'est déposé et nous ne conservons pas votre adresse IP ; elle ne sert qu'un instant à limiter la fréquence des requêtes.
+- **Ce que les autres voient** : le pseudonyme, le pays et le nombre d'amis trouvés, dans les classements, et pour chaque ami le nombre de joueurs qui l'ont trouvé.
+- **Durée** : le profil est conservé jusqu'à votre départ. Les sauvegardes quotidiennes des données de la communauté sont chiffrées et gardées 30 jours.
+- **Suppression** : quitter la communauté, ou supprimer l'enfant sur cet appareil, supprime du serveur le profil et ses amis. Si le serveur est injoignable à ce moment-là, le site le redemande lors d'une prochaine visite. Effacer les données du navigateur supprime la seule clé du profil : quittez d'abord la communauté, ou écrivez à {{contactEmail}} en donnant le pseudonyme.
+
 ## La vie privée des enfants
 
-Nous ne recueillons pas sciemment de renseignements personnels auprès des enfants. Les données d'entraînement des enfants restent sur l'appareil de la famille, comme décrit plus haut. Nous n'affichons de publicité à personne. Au Québec, la Loi sur la protection des renseignements personnels dans le secteur privé (Loi 25) encadre le traitement des renseignements personnels.
+Nous ne recueillons pas sciemment de renseignements personnels auprès des enfants. Les données d'entraînement des enfants restent sur l'appareil de la famille, comme décrit plus haut, à l'exception de la communauté facultative qu'un adulte peut rejoindre. Nous n'affichons de publicité à personne. Au Québec, la Loi sur la protection des renseignements personnels dans le secteur privé (Loi 25) encadre le traitement des renseignements personnels.
 
 ## Durée de conservation
 
-Nous ne détenons pas les données des enfants; il n'y a donc rien à conserver. Les courriels ne sont gardés que le temps nécessaire pour vous répondre. Les tiers nommés plus haut conservent les informations selon leurs propres politiques.
+Tant qu'aucun adulte ne rejoint la communauté, nous ne détenons aucune donnée sur un enfant ; il n'y a donc rien à conserver. Les courriels ne sont gardés que le temps nécessaire pour vous répondre. Les tiers nommés plus haut conservent les informations selon leurs propres politiques.
 
 ## Vos choix et vos demandes
 

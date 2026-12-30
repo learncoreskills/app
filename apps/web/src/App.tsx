@@ -22,6 +22,7 @@ import { useOpenSeas } from "./domain/sea/seaWorlds.js";
 import { SwitchKidCard } from "./components/SwitchKidCard.js";
 import { SwitchLanguageCard } from "./components/SwitchLanguageCard.js";
 import { ProfilesProvider, useProfiles } from "./hooks/useProfiles.js";
+import { useCommunitySync } from "./community/useCommunity.js";
 import { runProgressMigration } from "./storage/progressMigration.js";
 
 // Load-time: the practice engine, parent area and docs/blog pages are separate chunks fetched on
@@ -46,6 +47,9 @@ const ParentArea = lazy(() =>
 );
 const BackupPage = lazy(() =>
   import("./components/parent/BackupPage.js").then((m) => ({ default: m.BackupPage })),
+);
+const CommunityPage = lazy(() =>
+  import("./components/parent/CommunityPage.js").then((m) => ({ default: m.CommunityPage })),
 );
 const SeaHomePage = lazy(() => import("./components/sea/SeaHomePage.js").then((m) => ({ default: m.SeaHomePage })));
 const SeaPage = lazy(() => import("./components/sea/SeaPage.js").then((m) => ({ default: m.SeaPage })));
@@ -285,6 +289,7 @@ function LanguageRoutes() {
         />
         <Route path="/parent" element={<ParentArea />} />
         <Route path="/parent/backup" element={<BackupPage />} />
+        <Route path="/parent/community" element={<CommunityPage />} />
         <Route path="/atlas" element={<AtlasRedirect />} />
         <Route path="/atlas/:world" element={<AtlasRedirect />} />
         <Route path="/atlas/:world/:grade" element={<AtlasRedirect />} />
@@ -347,6 +352,7 @@ function RouteMetadata() {
   useRouteMetadata();
   const { activeChildId } = useProfiles();
   useAnalytics(undefined, undefined, activeChildId !== null);
+  useCommunitySync(activeChildId);
   return null;
 }
 

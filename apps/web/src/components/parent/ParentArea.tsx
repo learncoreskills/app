@@ -36,6 +36,11 @@ export function ParentArea({ config = siteConfig }: { config?: SiteConfig }) {
           <p>
             <Link to={`/${lang}/parent/backup`}>{t("parentArea.backupLink")}</Link>
           </p>
+          {config.communityEnabled && (
+            <p>
+              <Link to={`/${lang}/parent/community`}>{t("parentArea.communityLink")}</Link>
+            </p>
+          )}
           {config.donationUrl !== "" && (
             <p>
               <a href={config.donationUrl} target="_blank" rel="noopener noreferrer">

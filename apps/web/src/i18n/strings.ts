@@ -58,6 +58,9 @@ export interface ParamsByKey extends SeaParams {
   };
   "importConflictDialog.conflictMessage": { alias: string };
   "deleteChildButton.confirmMessage": { alias: string };
+  "community.join": { alias: string };
+  "community.you": { alias: string; nickname: string };
+  "community.rank": { rank: number };
   "signals.counts": { confusing: number; abandoned: number };
   "blogIndex.pageOf": { page: number; pageCount: number };
   "guides.readingTime": { minutes: number };
@@ -4021,6 +4024,32 @@ export type PlainStringKey =
   | "backup.exportLink"
   | "sea.needsInternet"
   | "parentArea.support"
+  // parent/CommunityPage (099 US6)
+  | "parentArea.communityLink"
+  | "community.heading"
+  | "community.closed"
+  | "community.back"
+  | "community.intro"
+  | "community.sent"
+  | "community.notSent"
+  | "community.removal"
+  | "community.privacyLink"
+  | "community.consent"
+  | "community.country"
+  | "community.noCountry"
+  | "community.newNickname"
+  | "community.leave"
+  | "community.leaveConfirm"
+  | "community.leaveYes"
+  | "community.cancel"
+  | "community.left"
+  | "community.leftPending"
+  | "community.error"
+  | "community.world"
+  | "community.byCountry"
+  | "community.nickname"
+  | "community.players"
+  | "community.friends"
   // parent/SkillMasteryTable
   | "skillMasteryTable.ariaLabel"
   | "skillMasteryTable.subjectHeader"
@@ -8142,6 +8171,34 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "backup.exportLink": "Export your child's progress to a file",
     "sea.needsInternet": "You need the internet once to open this sea.",
     "parentArea.support": "Support the project",
+    "parentArea.communityLink": "Community (optional)",
+    "community.heading": "Community",
+    "community.closed": "The community is not open yet. Nothing is sent from this device.",
+    "community.back": "Back to the parent area",
+    "community.intro": "It is optional. Your child gets a made-up nickname, sees how many explorers found each friend, and appears in the rankings.",
+    "community.sent": "Sent: a random player number, the made-up nickname, the country if you choose one, and the friends found. The day you join is recorded.",
+    "community.notSent": "Never sent: your child's name or alias, age, answers or scores.",
+    "community.removal": "You can leave at any time: the profile and its friends are deleted from the server, and from the daily backups within 30 days.",
+    "community.privacyLink": "Privacy policy",
+    "community.consent": "I am the parent or guardian and I agree to send this.",
+    "community.country": "Country",
+    "community.noCountry": "Do not say",
+    "community.newNickname": "Draw another nickname",
+    "community.leave": "Leave the community",
+    "community.leaveConfirm": "Delete this community profile? Stars and friends on this device are kept.",
+    "community.leaveYes": "Yes, leave and delete",
+    "community.cancel": "Cancel",
+    "community.left": "The community profile has been deleted.",
+    "community.leftPending": "This device has left. The server cannot be reached; the profile will be deleted the next time the site can reach it.",
+    "community.error": "The community cannot be reached. Please try again later.",
+    "community.world": "World ranking",
+    "community.byCountry": "By country",
+    "community.nickname": "Nickname",
+    "community.players": "Explorers",
+    "community.friends": "Friends found",
+    "community.join": ({ alias }) => `Join with ${alias}`,
+    "community.you": ({ alias, nickname }) => `${alias} plays as ${nickname}.`,
+    "community.rank": ({ rank }) => `Your place: ${rank}`,
     "importConflictDialog.conflictMessage": ({ alias }) =>
       `A profile matching "${alias}" already exists on this device. How should this import be applied?`,
 
@@ -12272,6 +12329,34 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "backup.exportLink": "Exporter la progression de votre enfant dans un fichier",
     "sea.needsInternet": "Il faut Internet une fois pour ouvrir cette mer.",
     "parentArea.support": "Soutenir le projet",
+    "parentArea.communityLink": "Communauté (facultative)",
+    "community.heading": "Communauté",
+    "community.closed": "La communauté n'est pas encore ouverte. Rien n'est envoyé depuis cet appareil.",
+    "community.back": "Retour à l'espace parent",
+    "community.intro": "Elle est facultative. Votre enfant reçoit un pseudonyme inventé, voit combien d'explorateurs ont trouvé chaque ami et apparaît dans les classements.",
+    "community.sent": "Envoyé : un numéro de joueur aléatoire, le pseudonyme inventé, le pays si vous en choisissez un et les amis trouvés. Le jour de l'inscription est enregistré.",
+    "community.notSent": "Jamais envoyé : le nom ou l'alias de votre enfant, son âge, ses réponses ou ses scores.",
+    "community.removal": "Vous pouvez partir à tout moment : le profil et ses amis sont supprimés du serveur, et des sauvegardes quotidiennes dans les 30 jours.",
+    "community.privacyLink": "Politique de confidentialité",
+    "community.consent": "Je suis le parent ou le responsable légal et j'accepte cet envoi.",
+    "community.country": "Pays",
+    "community.noCountry": "Ne pas préciser",
+    "community.newNickname": "Tirer un autre pseudonyme",
+    "community.leave": "Quitter la communauté",
+    "community.leaveConfirm": "Supprimer ce profil de communauté ? Les étoiles et les amis sur cet appareil sont conservés.",
+    "community.leaveYes": "Oui, quitter et supprimer",
+    "community.cancel": "Annuler",
+    "community.left": "Le profil de communauté a été supprimé.",
+    "community.leftPending": "Cet appareil a quitté la communauté. Le serveur est injoignable ; le profil sera supprimé dès que le site pourra le joindre.",
+    "community.error": "La communauté est injoignable. Veuillez réessayer plus tard.",
+    "community.world": "Classement mondial",
+    "community.byCountry": "Par pays",
+    "community.nickname": "Pseudonyme",
+    "community.players": "Explorateurs",
+    "community.friends": "Amis trouvés",
+    "community.join": ({ alias }) => `Inscrire ${alias}`,
+    "community.you": ({ alias, nickname }) => `${alias} joue sous le nom de ${nickname}.`,
+    "community.rank": ({ rank }) => `Votre place : ${rank}`,
     "importConflictDialog.conflictMessage": ({ alias }) =>
       `Un profil correspondant à « ${alias} » existe déjà sur cet appareil. Comment souhaitez-vous appliquer cet import ?`,
 

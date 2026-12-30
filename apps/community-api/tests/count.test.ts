@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
-import worker, { type Env } from "../src/count.js";
+import { type Env } from "../src/count.js";
+import worker from "../src/index.js";
 
 const good = { event: "game_start", subject: "math", activity: "clock" };
 

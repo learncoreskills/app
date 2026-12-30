@@ -39,3 +39,26 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
           [ -n "$DISCORD_WEBHOOK_URL" ] && curl -sS -H 'content-type: application/json' -d "{\"content\":\"❌ **$GITHUB_REPOSITORY** daily tests or dependency audit failed at commit ${GITHUB_SHA:0:7} $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\"}" "$DISCORD_WEBHOOK_URL"
+
+  # 099 US6: daily copy of the community database. The file is encrypted before it is stored, and kept 30 days.
+  community-backup:
+    name: Community database backup
+    if: vars.COMMUNITY_BACKUP == 'on'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export and encrypt
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          D1_BACKUP_PASSPHRASE: ${{ secrets.D1_BACKUP_PASSPHRASE }}
+        run: |
+          [ -n "$D1_BACKUP_PASSPHRASE" ] || { echo "D1_BACKUP_PASSPHRASE is not set"; exit 1; }
+          npx --yes wrangler@4 d1 export learncoreskills-community --remote --output=community.sql
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in community.sql -out community.sql.enc -pass env:D1_BACKUP_PASSPHRASE
+          rm community.sql
+      - uses: actions/upload-artifact@v4
+        with:
+          name: community-backup
+          path: community.sql.enc
+          retention-days: 30

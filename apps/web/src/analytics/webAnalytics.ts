@@ -10,8 +10,9 @@ import { siteConfig, type SiteConfig } from "../config/siteConfig.js";
 const ANALYTICS_SECTIONS: ReadonlySet<string> = new Set(["parent", "docs", "blog", "privacy", "about", "contact", "terms"]);
 
 export function isAnalyticsRoute(pathname: string, childActive = false): boolean {
-  // The backup page handles a GitHub token and a passphrase: no third-party script there (090).
-  if (/^\/(?:en\/|fr\/)?parent\/backup\/?$/.test(pathname)) return false;
+  // The backup page handles a GitHub token and a passphrase (090), the community page a player id (099): no
+  // third-party script there.
+  if (/^\/(?:en\/|fr\/)?parent\/(?:backup|community)\/?$/.test(pathname)) return false;
   const segments = pathname.split("/").filter((s) => s.length > 0);
   if (segments[0] === "en" || segments[0] === "fr") segments.shift();
   const first = segments[0];
