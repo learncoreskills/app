@@ -33,6 +33,13 @@ export const creatures = (): SeaCreature[] => shelves().flatMap((shelf) => shelf
  *  always written with their subject in front. */
 export const isCreatureId = (id: string): id is CreatureId => Object.hasOwn(CREATURE_NAMES, id) || id.includes(":");
 
+/** Share of one sea's friends the child has found, in whole percent (099 FR-022). Empty sea: 0. */
+export function friendsFoundPercent(friends: readonly CreatureId[], seaCreatures: readonly SeaCreature[]): number {
+  if (seaCreatures.length === 0) return 0;
+  const found = seaCreatures.filter((c) => friends.includes(c.id)).length;
+  return Math.round((found / seaCreatures.length) * 100);
+}
+
 export function creature(id: CreatureId): SeaCreature {
   return creatures().find((c) => c.id === id) ?? { id, power: "sprout", home: "" };
 }

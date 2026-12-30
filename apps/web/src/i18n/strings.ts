@@ -4005,6 +4005,9 @@ export type PlainStringKey =
   | "backup.done"
   | "backup.deleted"
   | "backup.restored"
+  | "backup.sync"
+  | "backup.synced"
+  | "backup.syncHelp"
   | "backup.summary.ariaLabel"
   | "backup.summary.found"
   | "backup.summary.confirm"
@@ -8152,6 +8155,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "backup.done": "Backup saved.",
     "backup.deleted": "Backup deleted.",
     "backup.restored": "Restore finished.",
+    "backup.sync": "Sync now",
+    "backup.synced": "Sync finished. Both copies now hold the best progress of each.",
+    "backup.syncHelp": "Sync takes this device and your saved copy to the same progress: the best of each stop and every friend, nothing lost. A child found only in the saved copy is listed for you to confirm before it is added here.",
     "backup.summary.ariaLabel": "Backup contents",
     "backup.summary.found": "This backup contains these children. Restore them to this device?",
     "backup.summary.confirm": "Restore these children",
@@ -12310,6 +12316,9 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "backup.done": "Sauvegarde enregistrée.",
     "backup.deleted": "Sauvegarde supprimée.",
     "backup.restored": "Restauration terminée.",
+    "backup.sync": "Synchroniser maintenant",
+    "backup.synced": "Synchronisation terminée. Les deux copies gardent le meilleur de chaque progression.",
+    "backup.syncHelp": "La synchronisation met cet appareil et votre copie sauvegardée au même niveau : la meilleure étoile de chaque étape et chaque ami, rien n'est perdu. Un enfant trouvé seulement dans la copie sauvegardée est listé pour confirmation avant d'être ajouté ici.",
     "backup.summary.ariaLabel": "Contenu de la sauvegarde",
     "backup.summary.found": "Cette sauvegarde contient ces enfants. Les restaurer sur cet appareil ?",
     "backup.summary.confirm": "Restaurer ces enfants",

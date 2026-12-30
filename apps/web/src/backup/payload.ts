@@ -1,4 +1,5 @@
 import {
+  CURRENT_SCHEMA_VERSION,
   parseChildExport,
   serializeChildExport,
   type ParsedChildExport,
@@ -8,6 +9,7 @@ import { listChildProfiles } from "@learncoreskills/profiles";
 import { mathTipsKey } from "../storage/mathTipsProgress.js";
 import { questForExport } from "../storage/quest.js";
 
+/** Version 1 is kept: `savedAt` (099 US7) is additive, and an older payload without it reads as saved at 0. */
 export const PAYLOAD_VERSION = 1;
 
 type StorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem">;
@@ -18,6 +20,8 @@ type Resolvers = {
 
 export interface BackupPayload {
   v: typeof PAYLOAD_VERSION;
+  /** Epoch milliseconds when this copy was made; the newer copy wins a setting. */
+  savedAt: number;
   children: Array<{ export: unknown; mathTips: unknown | null }>;
 }
 
@@ -27,7 +31,9 @@ export interface RestoredChild {
   mathTips: string | null;
 }
 
-export type SplitResult = { ok: true; children: RestoredChild[] } | { ok: false; reason: "invalid-shape" };
+export type SplitResult =
+  | { ok: true; savedAt: number; children: RestoredChild[] }
+  | { ok: false; reason: "invalid-shape" };
 
 function readJson(storage: StorageLike, key: string): unknown | null {
   try {
@@ -39,7 +45,7 @@ function readJson(storage: StorageLike, key: string): unknown | null {
 }
 
 /** Builds the all-children payload (JSON string) from every local profile plus its math-tips progress. */
-export async function buildBackupPayload(storage: StorageLike): Promise<string> {
+export async function buildBackupPayload(storage: StorageLike, savedAt: number = Date.now()): Promise<string> {
   const profiles = listChildProfiles(storage as Storage);
   const children: BackupPayload["children"] = [];
   for (const profile of profiles) {
@@ -48,7 +54,27 @@ export async function buildBackupPayload(storage: StorageLike): Promise<string> 
       mathTips: readJson(storage, mathTipsKey(profile.id)),
     });
   }
-  const payload: BackupPayload = { v: PAYLOAD_VERSION, children };
+  const payload: BackupPayload = { v: PAYLOAD_VERSION, savedAt, children };
+  return JSON.stringify(payload);
+}
+
+/** Builds a payload from children already in memory (a merged result), in the same shape as the local one. */
+export function buildPayloadFromChildren(children: readonly RestoredChild[], savedAt: number): string {
+  const out: BackupPayload["children"] = children.map(({ parsed, mathTips }) => {
+    const { profile, recentAnswers, monthlyScores, quest } = parsed;
+    return {
+      export: {
+        schemaVersion: CURRENT_SCHEMA_VERSION,
+        exportedAt: savedAt,
+        profile,
+        recentAnswers,
+        monthlyScores,
+        ...(quest !== undefined && { quest }),
+      },
+      mathTips: mathTips === null ? null : JSON.parse(mathTips),
+    };
+  });
+  const payload: BackupPayload = { v: PAYLOAD_VERSION, savedAt, children: out };
   return JSON.stringify(payload);
 }
 
@@ -63,6 +89,7 @@ export function splitBackupPayload(plaintext: string, resolvers: Resolvers = {})
   if (typeof raw !== "object" || raw === null) return { ok: false, reason: "invalid-shape" };
   const p = raw as Record<string, unknown>;
   if (p.v !== PAYLOAD_VERSION || !Array.isArray(p.children)) return { ok: false, reason: "invalid-shape" };
+  const savedAt = typeof p.savedAt === "number" && Number.isFinite(p.savedAt) ? p.savedAt : 0;
 
   const children: RestoredChild[] = [];
   for (const entry of p.children as unknown[]) {
@@ -76,7 +103,7 @@ export function splitBackupPayload(plaintext: string, resolvers: Resolvers = {})
     }
     children.push({ parsed: parsed.data, mathTips: tips ? JSON.stringify(tips) : null });
   }
-  return { ok: true, children };
+  return { ok: true, savedAt, children };
 }
 
 /** Writes a child's math-tips progress back to storage (call after the child itself is restored). */

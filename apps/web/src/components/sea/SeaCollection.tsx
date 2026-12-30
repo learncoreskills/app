@@ -6,7 +6,7 @@ import { usePopularity } from "../../community/useCommunity.js";
 import { GRADE_NAME } from "../../domain/atlas/atlasContinents.js";
 import type { SkillsFrameworkTier } from "../../domain/curriculum/skillsFrameworkSkills.js";
 import type { Captain } from "../../domain/sea/captain.js";
-import { MAX_CREW, creature, creatureName, homeOf, lookOf, shelves, type CreatureId, type SeaCreature } from "../../domain/sea/creatures.js";
+import { MAX_CREW, creature, creatureName, friendsFoundPercent, homeOf, lookOf, shelves, type CreatureId, type SeaCreature } from "../../domain/sea/creatures.js";
 import type { CREATURE_NAMES } from "../../i18n/seaNames.js";
 import { friendCard, stepsOf, type CardState } from "../../domain/sea/friendQuest.js";
 import type { Look } from "../../domain/sea/growth.js";
@@ -107,6 +107,7 @@ export function SeaCollection({ quest, captain, atlases, tier }: SeaCollectionPr
       {shelves().map(({ sea, creatures }) => (
         <section key={sea.id} className="sea-shelf">
           <h2>{sea.name[lang]}</h2>
+          <p>{t("sea.collection.percentFound", { percent: friendsFoundPercent(quest.friends, creatures) })}</p>
           <div className="sea-cards">{creatures.map((one) => card(one, sea.id))}</div>
         </section>
       ))}

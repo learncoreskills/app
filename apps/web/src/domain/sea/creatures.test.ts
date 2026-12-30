@@ -3,8 +3,22 @@ import { describe, expect, it } from "vitest";
 import { CREATURE_DRAWINGS } from "../../components/sea/drawings/Creature.js";
 import { CREATURE_NAMES, seaEn } from "../../i18n/seaStrings.js";
 import { learnSubjects } from "../session/subjectDirectory.js";
-import { creature, creatures, homeOf, shelves } from "./creatures.js";
+import { creature, creatures, friendsFoundPercent, homeOf, shelves } from "./creatures.js";
 import { firstSea, openSea, openSeas } from "./seaWorlds.js";
+
+describe("friends found per sea (099 FR-022)", () => {
+  const sea = [
+    { id: "a:x", power: "sprout" as const, home: "i" },
+    { id: "a:y", power: "sprout" as const, home: "i" },
+    { id: "a:z", power: "sprout" as const, home: "i" },
+  ];
+  it("is the whole-percent share of the sea's friends, and 0 for an empty sea", () => {
+    expect(friendsFoundPercent(["a:x"], sea)).toBe(33);
+    expect(friendsFoundPercent(["a:x", "a:y"], sea)).toBe(67);
+    expect(friendsFoundPercent(["b:other"], sea)).toBe(0);
+    expect(friendsFoundPercent(["a:x"], [])).toBe(0);
+  });
+});
 
 const island = (id: string) => ({ id, slug: `the-${id}`, name: { en: id, fr: id }, emblem: "x", colour: "#336699" });
 const science = (creature: string) => ({

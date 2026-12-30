@@ -4,7 +4,8 @@ import { Link } from "react-router-dom";
 
 import { BackupCryptoError, MIN_PASSPHRASE_LENGTH, decryptBackup, encryptBackup } from "../../backup/crypto.js";
 import { GistError, createGistClient } from "../../backup/gistClient.js";
-import { buildBackupPayload, restoreMathTips, splitBackupPayload, type RestoredChild } from "../../backup/payload.js";
+import { mergeSides } from "../../backup/merge.js";
+import { buildBackupPayload, buildPayloadFromChildren, restoreMathTips, splitBackupPayload, type RestoredChild } from "../../backup/payload.js";
 import { loadedAliasMap, resolveCompetencyIds } from "../../domain/curriculum/aliasMap.js";
 import { useProfiles } from "../../hooks/useProfiles.js";
 import type { PlainStringKey } from "../../i18n/strings.js";
@@ -16,7 +17,7 @@ import { ImportConflictDialog } from "./ImportConflictDialog.js";
 
 import "../../docs.css";
 
-type Busy = "backup" | "restore" | "delete" | null;
+type Busy = "backup" | "restore" | "delete" | "sync" | null;
 
 function errorKey(error: unknown): PlainStringKey {
   if (error instanceof GistError) return `backup.error.${error.kind}` as PlainStringKey;
@@ -113,6 +114,47 @@ export function BackupPage() {
       return "backup.deleted";
     });
 
+  /**
+   * Two-device sync (099 US7): pull and decrypt the saved copy, merge it with this device, write what this device
+   * holds, then save the merged copy. A child only in the saved copy is listed for the parent to confirm.
+   * A wrong passphrase fails before anything is written.
+   */
+  const doSync = () =>
+    run("sync", async () => {
+      const tk = token.trim();
+      const now = Date.now();
+      const resolvers = { resolveCompetencyIds: (cid: string) => resolveCompetencyIds(loadedAliasMap(), cid) };
+      const local = splitBackupPayload(await buildBackupPayload(window.localStorage, now), resolvers);
+      if (!local.ok) return "backup.error.invalidShape";
+      const id = await client.findBackup(tk);
+      let remote: { savedAt: number; children: RestoredChild[] } = { savedAt: 0, children: [] };
+      if (id) {
+        let envelope: unknown;
+        try {
+          envelope = JSON.parse(await client.read(tk, id));
+        } catch (error) {
+          if (error instanceof GistError) throw error;
+          throw new BackupCryptoError("bad-envelope");
+        }
+        const split = splitBackupPayload(await decryptBackup(envelope, pass), resolvers);
+        if (!split.ok) return "backup.error.invalidShape";
+        remote = split;
+      }
+      const merged = mergeSides(local, remote);
+      const waiting = new Set(merged.remoteOnly);
+      for (const child of merged.children) {
+        if (waiting.has(child.parsed.profile.id)) continue;
+        await importReplacingExisting(child.parsed);
+        restoreMathTips(window.localStorage, child.parsed.profile.id, child.mathTips);
+      }
+      const envelope = JSON.stringify(await encryptBackup(buildPayloadFromChildren(merged.children, now), pass));
+      if (id) await client.update(tk, id, envelope);
+      else await client.create(tk, envelope);
+      refresh();
+      if (waiting.size > 0) setPending(merged.children.filter((c) => waiting.has(c.parsed.profile.id)));
+      return "backup.synced";
+    });
+
   /** Writes queued children one at a time; an id collision stops at the existing conflict dialog. */
   async function processQueue(items: RestoredChild[]): Promise<void> {
     const existing = new Set(listChildProfiles(window.localStorage).map((c) => c.id));
@@ -190,8 +232,12 @@ export function BackupPage() {
           {pass.length > 0 && passTooShort && <p role="alert">{t("backup.passphraseTooShort")}</p>}
           {pass2.length > 0 && mismatch && <p role="alert">{t("backup.passphraseMismatch")}</p>}
           <p>{t("backup.lossWarning")}</p>
+          <p>{t("backup.syncHelp")}</p>
           <button type="button" className="btn btn-teal" disabled={!canBackup} onClick={() => void doBackup()}>
             {t("backup.backupNow")}
+          </button>{" "}
+          <button type="button" className="btn btn-teal" disabled={!canBackup} onClick={() => void doSync()}>
+            {t("backup.sync")}
           </button>{" "}
           <button type="button" className="btn btn-ghost" disabled={!canRestore} onClick={() => void doRestore()}>
             {t("backup.restore")}
