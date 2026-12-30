@@ -208,27 +208,26 @@ body.sea-open :is(.app-nav-bar, .app-nav, .app-nav-current-page, .site-footer, .
 .sea-home h1, .sea-home h2 { color: var(--paper); text-align: center; }
 .sea-home h1 { margin-bottom: 12px; font-size: 29px; }
 .sea-home h2 { margin: 30px auto 12px; font-size: 22px; }
-.sea-doors { display: grid; gap: 20px; }
+.sea-doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); grid-auto-rows: 1fr; gap: 20px; }
 .sea-door { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 8px solid var(--sand); border-radius: 36px; background: var(--paper); box-shadow: 0 9px 0 var(--deep); text-decoration: none; }
 .sea-door:hover { filter: brightness(1.03); }
 .sea-door:active { transform: translateY(3px); }
 .sea-door-picture { flex: 1; width: 100%; min-height: 0; background: #2ba3ba; }
-.sea-door-text { display: grid; gap: 2px; padding: 10px 100px 12px 16px; line-height: 1.25; }
+.sea-door-text { display: grid; gap: 2px; padding: 10px 16px 12px; line-height: 1.25; }
 .sea-door-text strong { font: 800 26px/1.1 "Baloo 2", sans-serif; }
-.sea-door-stars { position: absolute; right: 14px; bottom: 16px; display: flex; align-items: center; gap: 4px; font: 800 22px "Baloo 2", sans-serif; }
-.sea-door-stars svg { width: 30px; }
+.sea-gauge { display: flex; align-items: center; gap: 10px; margin-top: 6px; font: 800 18px "Baloo 2", sans-serif; }
+.sea-gauge-track { flex: 1; height: 14px; overflow: hidden; border-radius: 7px; background: rgb(4 62 102 / 16%); }
+.sea-gauge-track span { display: block; height: 100%; border-radius: 7px; background: var(--sun); }
+.sea-home > .sea-hello { max-width: none; margin: 0 0 10px; text-align: center; color: var(--paper); font: 800 22px/1.2 "Baloo 2", sans-serif; text-shadow: 0 2px 0 rgb(4 62 102 / 45%); }
 .sea-door--collection { flex-direction: row; align-items: center; }
+.sea-home > .sea-door--collection { max-width: 440px; margin-bottom: 14px; }
 .sea-door--collection .sea-door-picture { flex: 0 0 132px; align-self: stretch; }
-.sea-door--collection .sea-door-text { padding-right: 12px; }
 .sea-door--collection .sea-door-text strong { font-size: 22px; }
 .sea-mists { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; margin-block: 0 22px; padding: 0; list-style: none; }
 .sea-mist { display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; padding: 6px 4px 8px; border: 0; border-radius: 24px; background: color-mix(in srgb, var(--paper) 74%, var(--sea)); }
 .sea-mist-picture { width: 100%; max-width: 120px; }
 .sea-mist span { font: 700 16px/1.15 Nunito, sans-serif; overflow-wrap: anywhere; }
 @media (min-width: 760px) {
-  .sea-doors { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-  .sea-door--collection { flex-direction: column; align-items: stretch; }
-  .sea-door--collection .sea-door-picture { flex: 1; }
   .sea-mists { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 }
 
@@ -410,3 +409,8 @@ body.sea-open :is(.app-nav-bar, .app-nav, .app-nav-current-page, .site-footer, .
 }
 .sea-mist-picture { max-height: 64px; }
 .sea-neighbours { background: transparent; }
+
+/* Depth: the drawings are lit from the top left and cast a soft shadow (filter and gradients in drawings/Isle). */
+.sea-3d, .sea-boat, .sea-owl-picture, .sea-island-landmark, .sea-big-captain, .sea-big-creature, .sea-portrait svg, .sea-door--collection .sea-door-picture > g { filter: url(#sea-3d); }
+.sea-door-picture { background: radial-gradient(ellipse 90% 70% at 30% 0, rgb(255 255 255 / 45%), transparent 70%), linear-gradient(#6ee0f7, #24aee6 45%, #0f7cc4); }
+.sea-door { border-width: 5px; box-shadow: inset 0 1px 0 #fff, 0 2px 4px rgb(4 62 102 / 20%), 0 18px 40px rgb(4 62 102 / 32%); }

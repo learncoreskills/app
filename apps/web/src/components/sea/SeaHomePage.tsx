@@ -66,7 +66,7 @@ export function SeaHomePage({ screen, card }: SeaHomePageProps) {
   const render = (v: View) => {
     switch (v.is) {
       case "home":
-        return <SeasHome quest={quest} captain={captain} seas={seas} />;
+        return <SeasHome tier={tier} quest={quest} captain={captain} seas={seas} name={children.find((c) => c.id === childId)?.alias ?? null} />;
       case "collection":
         return <SeaCollection quest={quest} captain={captain} atlases={loaded} tier={tier} />;
       case "creature":

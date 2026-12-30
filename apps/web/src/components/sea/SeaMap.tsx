@@ -12,12 +12,11 @@ import type { Atlas } from "../../report/atlasModel.js";
 import { BoatShape } from "./drawings/Captain.js";
 import { CreatureShape } from "./drawings/Creature.js";
 import { LandmarkShape } from "./drawings/Landmark.js";
+import { IsleShape } from "./drawings/Isle.js";
 import { INK, PAPER, STAR_PATH } from "./drawings/shapes.js";
 import { OwlSays } from "./SeaFrame.js";
 import { islandPath, mapPlace, useSail, worldVars } from "./seaNav.js";
 
-/** Every island has this one shape and size. */
-export const LAND = "M-78 4C-84-26-40-40-6-34 34-48 84-26 78 6 72 34 28 36-4 34-44 40-74 30-78 4Z";
 const PER_ROW = 4;
 
 const wideQuery = "(min-width: 900px)";
@@ -65,7 +64,7 @@ function route({ at }: Chart, n: number): string {
 }
 
 export const Waves = ({ width, height }: { width: number; height: number }) => (
-  <g fill="none" stroke="#5cb9cc" strokeWidth={4} strokeLinecap="round">
+  <g fill="none" stroke="#fff" strokeOpacity={0.3} strokeWidth={4} strokeLinecap="round">
     {Array.from({ length: Math.floor((height / 54) * (width / 400)) }, (_, i) => (
       <path key={i} d={`M${(i * 137) % (width - 40)} ${30 + ((i * 54) % height)}q8-8 16 0t16 0`} />
     ))}
@@ -142,10 +141,8 @@ export function SeaMap({ atlas, quest, captain, tier }: SeaMapProps) {
               aria-label={t("sea.map.isleLabel", { island: name(w.id), topic: progress?.topicLabel ?? "", stars, note: note(w.id) })}
             >
               <g transform={`translate(${x} ${y})`}>
-                <path d={LAND} transform="translate(0 11)" fill="var(--deep)" />
-                <path className="sea-isle-rim" d={LAND} fill="var(--sand)" />
-                <path className="sea-isle-land" d={LAND} transform="translate(0 -4) scale(.86 .8)" fill="var(--w-land)" />
-                <g transform="translate(0 2)">
+                <IsleShape />
+                <g className="sea-3d" transform="translate(0 2)">
                   <LandmarkShape world={w.id} />
                 </g>
                 <text y={27} textAnchor="middle" fontSize={18} fill={INK} stroke="#fff6da" strokeWidth={5} paintOrder="stroke">

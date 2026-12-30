@@ -29,6 +29,8 @@ export interface SeaParams {
   "sea.end.earned": { stars: number };
   "sea.crew.count": { count: number };
   "sea.home.say": { sea: string };
+  "sea.home.hello": { name: string };
+  "sea.home.progress": { percent: number };
   "sea.home.islands": { count: number };
   "sea.home.mistLabel": { subject: string };
   "sea.home.mistSays": { subject: string };
@@ -313,6 +315,8 @@ export const seaEn: Record<SeaKey, string> & SeaParamTable = {
   "sea.end.earned": ({ stars }) => (stars === 1 ? "You won a star!" : `You won ${stars} stars!`),
   "sea.crew.count": ({ count }) => `Your crew: ${count} of 5`,
   "sea.home.say": ({ sea }) => `${sea} is waiting for you!`,
+  "sea.home.hello": ({ name }) => `Captain ${name}, your crew is ready!`,
+  "sea.home.progress": ({ percent }) => `${percent}% done`,
   "sea.home.islands": ({ count }) => `${count} islands to explore`,
   "sea.home.mistLabel": ({ subject }) => `${subject}, coming later`,
   "sea.home.mistSays": ({ subject }) => `${subject}: this sea is still in the mist. Coming later!`,
@@ -353,6 +357,8 @@ export const seaFr: Record<SeaKey, string> & SeaParamTable = {
   "sea.end.earned": ({ stars }) => (stars === 1 ? "Une étoile gagnée !" : `${stars} étoiles gagnées !`),
   "sea.crew.count": ({ count }) => `Ton équipage : ${count} sur 5`,
   "sea.home.say": ({ sea }) => `${sea} t'attend !`,
+  "sea.home.hello": ({ name }) => `Capitaine ${name}, ton équipage est prêt !`,
+  "sea.home.progress": ({ percent }) => `${percent} % réussi`,
   "sea.home.islands": ({ count }) => `${count} îles à explorer`,
   "sea.home.mistLabel": ({ subject }) => `${subject}, pour plus tard`,
   "sea.home.mistSays": ({ subject }) => `${subject} : cette mer est encore dans la brume. Ce sera pour plus tard !`,

@@ -6,6 +6,7 @@ import { canSpeak, speak } from "@learncoreskills/activity-ui";
 import type { Captain } from "../../domain/sea/captain.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import { CaptainFace } from "./drawings/Captain.js";
+import { DepthDefs } from "./drawings/Isle.js";
 import { Owl, Star } from "./drawings/shapes.js";
 import { canMove } from "./motion.js";
 import { worldVars } from "./seaNav.js";
@@ -93,6 +94,7 @@ export function SeaFrame({ crumbs, world, stars, crew, children }: SeaFrameProps
   return (
     <FrameContext.Provider value={frame}>
       <div className="sea sea-w" style={worldVars(world)} data-world={world}>
+        <DepthDefs />
         <header className="sea-top">
           <nav className="sea-trail" aria-label={t("sea.trail")}>
             <ol>
