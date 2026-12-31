@@ -222,7 +222,16 @@ describe("a round (095 BUG-1, FRAME-5)", () => {
     expect(screen.getByRole("button", { name: "play 10" })).toBeInTheDocument();
   });
 
-  it("finds the island's friend with the last star, at the step of the grade", async () => {
+  it("finds the island's friend with the first finished game", async () => {
+    const user = userEvent.setup();
+    open("/en/mathematics/number-sense", { stars: {}, friends: [], crew: [] });
+    await user.click(main());
+    await user.click(screen.getByRole("button", { name: "play 10" }));
+    expect(await screen.findByText("You found Tizon!")).toBeInTheDocument();
+    expect(getQuest(child)).toMatchObject({ friends: ["tizon"], crew: ["tizon"] });
+  });
+
+  it("grows the friend with the last star, to the step of the grade", async () => {
     const games = gamesAt("ns");
     const stars: Quest["stars"] = Object.fromEntries(games.map((s, i) => [`G2/${s.key}`, i === 0 ? 2 : 3]));
     const user = userEvent.setup();
@@ -231,8 +240,7 @@ describe("a round (095 BUG-1, FRAME-5)", () => {
     expect(screen.getByRole("status")).toHaveTextContent("1 star and this keepsake is yours!");
     await user.click(main());
     await user.click(screen.getByRole("button", { name: "play 10" }));
-    expect(await screen.findByText("You found Tizon!")).toBeInTheDocument();
-    expect(getQuest(child)).toMatchObject({ friends: ["tizon"], crew: ["tizon"], friendLooks: { tizon: 3 } });
+    await waitFor(() => expect(getQuest(child)).toMatchObject({ friends: ["tizon"], crew: ["tizon"], friendLooks: { tizon: 3 } }));
   });
 
   it("has the timer on the speed island only, until a parent asks for it", async () => {

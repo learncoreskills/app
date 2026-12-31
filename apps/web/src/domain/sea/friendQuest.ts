@@ -39,11 +39,17 @@ export function keepsakes(stops: readonly AtlasCountry[]): Keepsake[] {
   });
 }
 
-/** The step the island's stars are worth: the highest grade with three stars everywhere, or 0. */
+/**
+ * The step the island's friend is at: the highest grade with three stars everywhere. Trying the island (one game
+ * finished, so one star) already gives the friend of its first grade; 0 while nothing was finished.
+ */
 export function friendLook(atlas: Atlas, world: string): Look | 0 {
   const grades = gradesOf(atlas, world);
   const done = [...grades].reverse().find((tier) => lowest(stopsAt(atlas, world, tier)) === 3);
-  return done === undefined ? 0 : lookAt(ATLAS_TIERS.indexOf(done), done === grades.at(-1));
+  const tried = grades.some((tier) => stopsAt(atlas, world, tier).some((s) => s.stars > 0));
+    if (done !== undefined) return lookAt(ATLAS_TIERS.indexOf(done), done === grades.at(-1));
+  // The gift is never the grown friend, even on an island with a single grade.
+  return tried ? lookAt(ATLAS_TIERS.indexOf(grades[0]!), false) : 0;
 }
 
 /** The grade whose stars make a friend of this step: what each step of a friend's page is labelled with. */

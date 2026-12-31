@@ -354,9 +354,6 @@ body.sea-open :is(.app-nav-bar, .app-nav, .app-nav-current-page, .site-footer, .
 .sea-keepsake { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px dashed #b9ae93; font-size: 16px; }
 .sea-keepsake--won { border: 2px solid var(--sun-edge); background: radial-gradient(circle at 35% 30%, #fff6c9, var(--sun)); }
 .sea-won .sea-keepsake { grid-column: 1 / -1; justify-self: center; width: 64px; height: 64px; font-size: 34px; }
-.sea-won--appearing[data-state="seen"] svg { filter: grayscale(1) opacity(.55); }
-.sea-won--appearing[data-state="close"] svg { filter: saturate(.45) opacity(.8); }
-.sea-won--appearing svg { grid-column: 1 / -1; justify-self: center; width: 92px; height: 76px; }
 .sea-stop[data-stars="3"] .sea-stop-disc { box-shadow: 0 0 0 5px var(--sun), 0 0 0 7px var(--sun-edge); }
 @keyframes sea-blink { 92% { opacity: 1; } 95% { opacity: .35; } }
 @keyframes sea-wiggle { 86% { transform: rotate(0); } 90% { transform: rotate(-6deg); } 94% { transform: rotate(6deg); } }

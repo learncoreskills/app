@@ -134,7 +134,6 @@ export function SeaPage({ sea, world: worldParam, grade: gradeParam, activity: a
             childId={childId}
             world={v.world}
             tier={v.tier}
-            questTier={questTier}
             // The live stop: its stars change when the round is recorded.
             stop={stopsAt(atlas!, v.world, v.tier).find((s) => s.key === v.at.key) ?? v.at}
           />

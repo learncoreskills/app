@@ -133,18 +133,10 @@ describe("the collection (096)", () => {
     expect(portrait()).toBe(now);
   });
 
-  it.each([
-    [1, "seen"],
-    [2, "close"],
-  ] as const)("shows a friend not yet won with %i star everywhere as %s, and does not open it", async (stars, state) => {
-    const games = deriveAtlas([], allCompetencies, "en").worlds.find((w) => w.id === "ns")!.continents.find((c) => c.tier === "G2")!.countries;
-    open("/en/collection", { stars: Object.fromEntries(games.map((g) => [`G2/${g.key}`, stars])) });
+  it("gives the friend's card as soon as one game of its island is finished", async () => {
+    const [game] = deriveAtlas([], allCompetencies, "en").worlds.find((w) => w.id === "ns")!.continents.find((c) => c.tier === "G2")!.countries;
+    open("/en/collection", { friends: [], crew: [], stars: { [`G2/${game!.key}`]: 1 } });
     await waitFor(() => expect(document.querySelector('[data-creature="tizon"]')).toHaveAttribute("data-state", "full"));
-    open("/en/collection", { friends: [], crew: [], stars: Object.fromEntries(games.map((g) => [`G2/${g.key}`, stars])) });
-    const card = document.querySelectorAll('[data-creature="tizon"]')[1]!;
-    await waitFor(() => expect(card).toHaveAttribute("data-state", state));
-    expect(card.tagName).toBe("DIV");
-    expect(card).toHaveTextContent(`${games.length * (3 - stars)} stars to go`);
   });
 
   it("opens a friend's page, where it comes aboard or rests", async () => {

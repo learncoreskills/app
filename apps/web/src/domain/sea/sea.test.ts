@@ -70,7 +70,10 @@ describe("the friend of an island (097)", () => {
   it("takes the step of the highest finished grade, lower grades counting as done", () => {
     expect(friendLook(graded({ K: 0, G2: 3, G6: 0 }), "ns")).toBe(3);
     expect(friendLook(graded({ K: 3, G2: 0 }), "ns")).toBe(1);
-    expect(friendLook(graded({ K: 2 }), "ns")).toBe(0);
+    // Trying the island gives the friend of its first grade, never the grown one.
+    expect(friendLook(graded({ K: 2 }), "ns")).toBe(1);
+    expect(friendLook(graded({ G1: 1, G2: 0 }), "ns")).toBe(2);
+    expect(friendLook(graded({ G1: 0, G2: 0 }), "ns")).toBe(0);
     // The last grade an island has gives the grown friend.
     expect(friendLook(graded({ G3: 0, G5: 3 }), "ns")).toBe(7);
     expect(stepsOf(graded({ G3: 0, G4: 0, G5: 0 }), "ns").map((s) => s.look)).toEqual([4, 5, 7]);

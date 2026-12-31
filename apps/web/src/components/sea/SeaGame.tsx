@@ -5,7 +5,7 @@ import { GRADE_FROM_TIER } from "../../domain/curriculum/subjectSyllabus.js";
 import type { EndScreenAction } from "../../domain/curriculum/navContext.js";
 import type { Captain } from "../../domain/sea/captain.js";
 import { creatureName, friendOfWorld, lookOf, looksOf } from "../../domain/sea/creatures.js";
-import { friendCard, keepsakes, type CardState } from "../../domain/sea/friendQuest.js";
+import { keepsakes } from "../../domain/sea/friendQuest.js";
 import { stepAfterRound, stopsAt } from "../../domain/sea/questLogic.js";
 import { seaWorld } from "../../domain/sea/seaWorlds.js";
 import { exercises } from "../../domain/session/exerciseRegistry.js";
@@ -28,17 +28,14 @@ export interface SeaGameProps {
   childId: string;
   world: string;
   tier: SkillsFrameworkTier;
-  questTier: SkillsFrameworkTier;
   stop: AtlasCountry;
 }
-
-const CARD_ORDER: readonly CardState[] = ["empty", "seen", "close", "full"];
 
 const NEXT: Omit<EndScreenAction, "to"> = { kind: "nextActivity", icon: "⛵", labelKey: "sea.end.next" };
 const AGAIN: Omit<EndScreenAction, "to"> = { kind: "playAgain", icon: "🔁", labelKey: "sea.end.again" };
 
 /** A stop, played: the existing activity inside the island's ground, then how the round went and what is next. */
-export function SeaGame({ atlas, quest, captain, childId, world, tier, questTier, stop }: SeaGameProps) {
+export function SeaGame({ atlas, quest, captain, childId, world, tier, stop }: SeaGameProps) {
   const { t } = useTranslation();
   const sail = useSail();
   const [run, setRun] = useState(0);
@@ -52,7 +49,6 @@ export function SeaGame({ atlas, quest, captain, childId, world, tier, questTier
     return {
       look: friend !== undefined && quest.friends.includes(friend.id) ? lookOf(quest, friend.id) : 0,
       keepsakes: keepsakes(stopsAt(atlas, world, tier)).filter((k) => k.won).length,
-      card: CARD_ORDER.indexOf(friendCard(atlas, world, questTier).state),
     };
   }
 
@@ -65,8 +61,6 @@ export function SeaGame({ atlas, quest, captain, childId, world, tier, questTier
   const now = standing();
   const grown = end !== null && now.look > end.before.look;
   const newKeepsake = end !== null && now.keepsakes > end.before.keepsakes;
-  // Grey or pale in the collection for the first time (097 COL-5).
-  const appearing = end !== null && now.look === 0 && now.card > end.before.card && now.card < CARD_ORDER.indexOf("full");
   const next = end === null ? null : stepAfterRound(atlas, quest, { world, tier, key: stop.key });
 
   function onAction(action: EndScreenAction): void {
@@ -120,12 +114,6 @@ export function SeaGame({ atlas, quest, captain, childId, world, tier, questTier
               <div className="sea-grown">
                 <Creature id={friend.id} look={lookOf(quest, friend.id)} />
                 <p>{t(end.before.look === 0 ? "sea.end.found" : "sea.end.grew", { name: creatureName(friend.id) })}</p>
-              </div>
-            )}
-            {appearing && friend !== undefined && (
-              <div className="sea-won sea-won--appearing" data-state={now.card === 1 ? "seen" : "close"}>
-                <Creature id={friend.id} look={1} />
-                <p>{t("sea.end.appearing")}</p>
               </div>
             )}
           </SessionEndScreen>
