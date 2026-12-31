@@ -16,7 +16,6 @@ import { useTranslation } from "../../i18n/useTranslation.js";
 import type { Atlas } from "../../report/atlasModel.js";
 import { CaptainShape } from "./drawings/Captain.js";
 import { Creature, CreatureShape } from "./drawings/Creature.js";
-import { PAPER, Shape } from "./drawings/shapes.js";
 import { CardBack } from "./CardBack.js";
 import { FriendCard } from "./FriendCard.js";
 import { OwlSays } from "./SeaFrame.js";
@@ -24,17 +23,23 @@ import { CAPTAIN_PATH, creaturePath, useSail } from "./seaNav.js";
 
 const SEATS = [-112, -68, 48, 86, 120];
 
-/** Who sails today: the boat, the captain and up to five friends. */
+/** Who sails today: the sailing boat, the captain and up to five friends. */
 const CrewBoat = ({ quest, captain }: { quest: Quest; captain: Captain }) => (
-  <svg viewBox="-150 -80 300 124" className="sea-crew-boat" aria-hidden="true">
-    <Shape d="M-140 0H140L112 40H-112Z" fill={PAPER} />
-    <Shape d="M20 0H140L112 40H20Z" fill="#e3d3ae" />
+  <svg viewBox="-170 -168 340 232" className="sea-crew-boat" aria-hidden="true">
+    {/* Mast, sails and flag stay above everybody's head. */}
+    <path d="M-3 4V-156" stroke="#8a5227" strokeWidth={7} strokeLinecap="round" />
+    <path d="M3-156C20-164 30-148 48-154L44-136C30-132 20-144 3-138Z" fill="#ff5d5d" />
+    <path d="M8-132C68-118 96-80 100-50 70-62 36-66 8-60Z" fill="#fffaf0" />
+    <path d="M8-108C50-100 74-84 88-66L93-59C66-72 34-84 8-84Z" fill="#ff7a59" />
+    <path d="M-10-126C-52-108-86-76-98-48-66-60-36-62-10-58Z" fill="#fff3d6" />
+    <path d="M-10-96C-40-88-64-74-80-60L-88-54C-60-64-34-72-10-72Z" fill="#ffc62e" />
+    <path d="M-3-156L-150-12M3-156L152-18" stroke="#fff" strokeWidth={1.5} opacity={0.7} />
     {SEATS.map((x, i) => {
       const id = quest.crew[i];
       return id === undefined ? (
-        <circle key={x} cx={x} cy={-14} r={13} fill="none" stroke="#9fd6e0" strokeWidth={3} strokeDasharray="5 5" />
+        <circle key={x} cx={x} cy={-18} r={14} fill="#fff" fillOpacity={0.25} stroke="#fff" strokeWidth={2.5} strokeDasharray="4 5" />
       ) : (
-        <g key={x} transform={`translate(${x} 4) scale(.8)`}>
+        <g key={x} transform={`translate(${x} 2) scale(.82)`}>
           <CreatureShape id={id} look={lookOf(quest, id)} />
         </g>
       );
@@ -42,7 +47,21 @@ const CrewBoat = ({ quest, captain }: { quest: Quest; captain: Captain }) => (
     <g transform="translate(-10 -4) scale(1.1)">
       <CaptainShape look={captain} />
     </g>
-    <path d="M-140 2H140L136 10H-136Z" fill="#e0503f" />
+    {/* A round wooden hull with a rail, planks and portholes. */}
+    <path d="M-158-14C-140-6-130-2-112-2H112C136-2 150-12 164-26 160 14 132 44 96 46H-92C-130 44-152 20-158-14Z" fill="#b8692f" />
+    <path d="M-149 10C-100 22 100 22 156 4 146 30 124 45 96 46H-92C-120 45-139 31-149 10Z" fill="#8f4a20" />
+    <path d="M-154 4C-100 16 100 16 160-4M-144 24C-90 34 90 34 146 20" fill="none" stroke="#6d3514" strokeWidth={2} strokeLinecap="round" />
+    <path d="M-158-14C-140-6-130-2-112-2H112C136-2 150-12 164-26" fill="none" stroke="#ffd86b" strokeWidth={7} strokeLinecap="round" />
+    {[-88, -44, 0, 44, 88].map((x) => (
+      <g key={x}>
+        <circle cx={x} cy={16} r={9} fill="#ffd86b" />
+        <circle cx={x} cy={16} r={5.5} fill="#8fdcf5" />
+        <circle cx={x - 2} cy={14} r={1.8} fill="#fff" />
+      </g>
+    ))}
+    {([[40, "#1596c9", 0.95], [52, "#59c3f2", 0.9]] as const).map(([y, colour, opacity]) => (
+      <path key={y} d={`M-170 ${y}q17-12 34 0t34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0V${y + 8}q-17 8-34 0t-34 0-34 0-34 0-34 0-34 0-34 0-34 0-34 0-34 0Z`} fill={colour} opacity={opacity} />
+    ))}
   </svg>
 );
 
