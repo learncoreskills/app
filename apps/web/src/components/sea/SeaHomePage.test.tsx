@@ -114,18 +114,16 @@ describe("the collection (096)", () => {
     expect(screen.queryByText("Plouf")).toBeNull();
   });
 
-  it("shows the steps of a friend by grade, the one it has now, and how to get the others", async () => {
+  it("shows the steps of a friend it has won by grade, and grey cards for the others", async () => {
     const user = userEvent.setup();
     open("/en/collection/tizon", { friendLooks: { tizon: 3 } });
     const looks = within((await screen.findByRole("heading", { name: "How Tizon grows" })).parentElement!).getAllByRole("button");
-    expect(looks).toHaveLength(7);
+    // The steps still to win are grey cards, not buttons: they do not show the friend.
+    expect(looks).toHaveLength(3);
+    expect(screen.getAllByRole("img", { name: /still to come/ })).toHaveLength(4);
     expect(looks[2]).toHaveAttribute("aria-current", "step");
-    expect(looks[6]!.getAttribute("aria-label")).toMatch(/still to come/);
     const portrait = () => document.querySelector(".sea-portrait")!.innerHTML;
     const now = portrait();
-    await user.click(looks[6]!);
-    expect(owl()).toHaveTextContent("Win every star of that grade, and Tizon will look like this!");
-    expect(portrait()).not.toBe(now);
     await user.click(looks[0]!);
     expect(owl()).toHaveTextContent("Tizon looked like this before.");
     await user.click(looks[2]!);

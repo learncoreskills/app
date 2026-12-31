@@ -43,7 +43,6 @@ export interface SeaParams {
   "sea.grow.title": { name: string };
   "sea.grow.look": { grade: string; state: "before" | "now" | "later" };
   "sea.grow.before": { name: string };
-  "sea.grow.later": { name: string };
 }
 
 type SeaParamTable = { [K in keyof SeaParams]: (params: SeaParams[K]) => string };
@@ -386,7 +385,6 @@ export const seaEn: Record<SeaKey, string> & SeaParamTable = {
   "sea.grow.title": ({ name }) => `How ${name} grows`,
   "sea.grow.look": ({ grade, state }) => `${grade}, ${{ before: "already seen", now: "now", later: "still to come" }[state]}`,
   "sea.grow.before": ({ name }) => `${name} looked like this before.`,
-  "sea.grow.later": ({ name }) => `Win every star of that grade, and ${name} will look like this!`,
 };
 
 export const seaFr: Record<SeaKey, string> & SeaParamTable = {
@@ -429,5 +427,4 @@ export const seaFr: Record<SeaKey, string> & SeaParamTable = {
   "sea.grow.title": ({ name }) => `Comment ${name} grandit`,
   "sea.grow.look": ({ grade, state }) => `${grade}, ${{ before: "déjà vue", now: "maintenant", later: "à venir" }[state]}`,
   "sea.grow.before": ({ name }) => `Avant, ${name} avait cette forme.`,
-  "sea.grow.later": ({ name }) => `Gagne toutes les étoiles de ce niveau, et ${name} ressemblera à ça !`,
 };

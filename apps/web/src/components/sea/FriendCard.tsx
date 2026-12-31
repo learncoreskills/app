@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { creature, creatureName, homeOf, shelves, type CreatureId } from "../../domain/sea/creatures.js";
 import type { Look } from "../../domain/sea/growth.js";
 import type { CREATURE_NAMES } from "../../i18n/seaNames.js";
@@ -109,6 +111,22 @@ function Scene({ id, home, look }: { id: CreatureId; home: string; look: Look })
         </g>
       </g>
     </svg>
+  );
+}
+
+/** The same card, small, as it sits in the collection: its picture and name, then what the collection says about it. */
+export function MiniFriendCard({ id, look, children }: { id: CreatureId; look: Look; children?: ReactNode }) {
+  const home = creature(id).home;
+  return (
+    <span className="friend-mini sea-w" style={worldVars(home)} data-step={look}>
+      <span className="friend-mini-face">
+        <strong>{creatureName(id)}</strong>
+        <span className="sea-portrait">
+          <Scene id={id} home={home} look={look} />
+        </span>
+        {children}
+      </span>
+    </span>
   );
 }
 

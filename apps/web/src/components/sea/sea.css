@@ -249,7 +249,7 @@ body.sea-open :is(.app-nav-bar, .app-nav, .app-nav-current-page, .site-footer, .
 .sea-look { display: flex; flex-direction: column; align-items: center; width: 100%; min-height: 96px; padding: 6px 4px; border: 4px solid var(--paper); border-radius: 20px; background: var(--paper); color: var(--ink); cursor: pointer; }
 .sea-look svg { width: 100%; height: 72px; }
 .sea-look span { padding: 0 8px; border-radius: 12px; font: 800 16px/1.4 Nunito, sans-serif; }
-.sea-look--later { border-style: dashed; border-color: var(--deep); background: #dff2f6; }
+.sea-look--later { cursor: default; opacity: .6; filter: grayscale(1); }
 .sea-look[aria-pressed="true"] { border-style: solid; border-color: var(--ink); }
 .sea-look[aria-current] span { background: var(--ink); color: var(--paper); }
 @media (min-width: 640px) { .sea-growing ol { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
@@ -451,8 +451,15 @@ body.sea-open :is(.app-nav-bar, .app-nav, .app-nav-current-page, .site-footer, .
 .friend-card-rarity { display: flex; gap: 2px; }
 .friend-card-rarity svg { width: 18px; height: 18px; fill: rgb(255 255 255 / 25%); }
 .friend-card-rarity svg[data-won] { fill: #ffd23f; }
-/* The same colour on the friend's place in the collection. */
-.sea-pick[data-step] { border: 5px solid var(--c2); background: var(--c1); }
+/* A won friend's place in the collection is its card, small. */
+.sea-pick--won { padding: 0; border: 0; background: none; box-shadow: none; }
+.sea-pick.sea-pick--won:not(.sea-pick--waiting) { background: none; box-shadow: none; }
+.friend-mini { display: flex; width: 100%; height: 100%; padding: 5px; border-radius: 16px; background: linear-gradient(145deg, var(--c2), var(--c1) 45%, var(--c2)); box-shadow: 0 0 0 2px var(--c2), 0 8px 16px rgb(4 40 80 / 40%); color: var(--ink); }
+.friend-mini[data-step="7"] { background: linear-gradient(135deg, #ff8fab, #ffd166, #8be38b, #6ec6ff, #b794f6, #ff8fab); }
+.friend-mini-face { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 3px; min-width: 0; padding: 4px 3px 6px; border-radius: 12px; background: var(--c1); box-shadow: inset 0 0 0 2px rgb(255 255 255 / 70%); }
+.friend-mini .sea-portrait { display: block; width: 100%; padding: 0; overflow: hidden; border: 3px solid; border-color: #fff3c4 #b98a2e #8f6518 #f3d27a; border-radius: 6px; }
+.friend-mini .sea-portrait svg { display: block; width: 100%; height: auto; filter: none; }
+
 .sea-pick .card-back { width: 100%; max-width: 110px; height: auto; border-radius: 10px; box-shadow: 0 4px 10px rgb(4 40 80 / 35%); }
 .sea-sheet .friend-back { width: min(70%, 260px); margin-inline: auto; }
 .friend-back .card-back { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 14px 30px rgb(4 40 80 / 45%); }

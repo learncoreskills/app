@@ -18,7 +18,7 @@ import { CaptainShape } from "./drawings/Captain.js";
 import { Creature, CreatureShape } from "./drawings/Creature.js";
 import { ShipHull, ShipRig } from "./drawings/Ship.js";
 import { CardBack } from "./CardBack.js";
-import { FriendCard } from "./FriendCard.js";
+import { FriendCard, MiniFriendCard } from "./FriendCard.js";
 import { OwlSays } from "./SeaFrame.js";
 import { CAPTAIN_PATH, creaturePath, useSail } from "./seaNav.js";
 
@@ -76,12 +76,12 @@ export function SeaCollection({ quest, captain, atlases, tier }: SeaCollectionPr
       const look = lookOf(quest, id);
       const step = atlas === undefined ? undefined : stepsOf(atlas, home).filter((s) => s.look <= look).at(-1);
       return (
-        <Link key={id} className="sea-pick" to={sail.to(creaturePath(id))} state={sail.from("collection")} data-creature={id} data-state="full" data-step={look}>
-          <Creature id={id} look={look} />
-          <strong>{creatureName(id)}</strong>
-          <small>{step === undefined ? island : GRADE_NAME[step.tier][lang]}</small>
-          <small>{t(quest.crew.includes(id) ? "sea.crew.onBoard" : "sea.crew.resting")}</small>
-          {foundBy(seaId, id)}
+        <Link key={id} className="sea-pick sea-pick--won" to={sail.to(creaturePath(id))} state={sail.from("collection")} data-creature={id} data-state="full" data-step={look}>
+          <MiniFriendCard id={id} look={look}>
+            <small>{step === undefined ? island : GRADE_NAME[step.tier][lang]}</small>
+            <small>{t(quest.crew.includes(id) ? "sea.crew.onBoard" : "sea.crew.resting")}</small>
+            {foundBy(seaId, id)}
+          </MiniFriendCard>
         </Link>
       );
     }
@@ -181,33 +181,42 @@ export function SeaCreaturePage({ id, quest, atlases, tier, change }: SeaCreatur
       ? t(`sea.crew.${refused}`)
       : shown === now
         ? t("sea.crew.says", { name, what: t(`sea.power.${one.power}`) })
-        : shown < now
-          ? t("sea.grow.before", { name })
-          : t("sea.grow.later", { name });
+        : t("sea.grow.before", { name });
   return (
     <div className="sea-sheet">
       <FriendCard id={id} look={shown} />
       <section className="sea-growing">
         <h2>{t("sea.grow.title", { name })}</h2>
         <ol>
-          {steps.map(({ tier: grade, look }) => (
-            <li key={grade}>
-              <button
-                type="button"
-                className={`sea-look${look > now ? " sea-look--later" : ""}`}
-                aria-pressed={look === shown}
-                aria-current={look === now ? "step" : undefined}
-                aria-label={t("sea.grow.look", { grade: GRADE_NAME[grade][lang], state: look === now ? "now" : look < now ? "before" : "later" })}
-                onClick={() => {
-                  setRefused(null);
-                  setPicked(look);
-                }}
-              >
-                <Creature id={id} look={look} />
-                <span>{GRADE_NAME[grade][lang]}</span>
-              </button>
-            </li>
-          ))}
+          {steps.map(({ tier: grade, look }) => {
+            const label = t("sea.grow.look", { grade: GRADE_NAME[grade][lang], state: look === now ? "now" : look < now ? "before" : "later" });
+            return (
+              <li key={grade}>
+                {look > now ? (
+                  // Still to win: a grey card, which does not give away what the friend will look like.
+                  <div className="sea-look sea-look--later" role="img" aria-label={label}>
+                    <CardBack />
+                    <span>{GRADE_NAME[grade][lang]}</span>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    className="sea-look"
+                    aria-pressed={look === shown}
+                    aria-current={look === now ? "step" : undefined}
+                    aria-label={label}
+                    onClick={() => {
+                      setRefused(null);
+                      setPicked(look);
+                    }}
+                  >
+                    <Creature id={id} look={look} />
+                    <span>{GRADE_NAME[grade][lang]}</span>
+                  </button>
+                )}
+              </li>
+            );
+          })}
         </ol>
       </section>
       <dl className="sea-facts">
