@@ -92,9 +92,9 @@ describe("withRootContent", () => {
 describe("buildLlmsTxt", () => {
   it("follows the llms.txt shape: H1, blockquote summary, and absolute links incl. the sitemap", () => {
     const txt = buildLlmsTxt();
-    expect(txt.startsWith("# Learn Core Skills\n")).toBe(true);
+    expect(txt.startsWith("# Imki\n")).toBe(true);
     expect(txt).toContain("\n> ");
-    expect(txt).toContain("(https://learncoreskills.com/en)");
-    expect(txt).toContain("(https://learncoreskills.com/sitemap.xml)");
+    expect(txt).toContain("(https://imki.org/en)");
+    expect(txt).toContain("(https://imki.org/sitemap.xml)");
   });
 });

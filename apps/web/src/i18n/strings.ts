@@ -7833,7 +7833,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "nav.blog": "Blog",
     "nav.mentalMath": "Mental math sheet",
     "mentalMath.heading": "Daily mental-math sheet",
-    "mentalMath.site": "LearnCoreSkills.com",
+    "mentalMath.site": "imki.org",
     "mentalMath.intro": "A printable sheet of 100 mental-math exercises (addition, subtraction, multiplication, division) with an answers page. The same sheet shows all day; press New sheet for another.",
     "mentalMath.date": "Date:",
     "mentalMath.start": "Start time:",
@@ -7856,7 +7856,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "nav.parentArea": "Parent Area",
     "docsIndex.heading": "Help center",
     "docsIndex.intro":
-      "Short, plain-language guides for parents and teachers on using learnCoreSkills.",
+      "Short, plain-language guides for parents and teachers on using Imki.",
     "blogIndex.heading": "Blog",
     "blogIndex.intro": "The story of this project, one post per day, newest first.",
     "subjectPage.comingSoon": "Activities for this subject are coming soon.",
@@ -7933,7 +7933,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "site.otherLanguageNotice.link": "Read it in French",
     "blog.section.articles": "Articles",
     "blog.section.news": "Project news",
-    "blog.authorLine": "By the learnCoreSkills team",
+    "blog.authorLine": "By the Imki team",
 
     "subjectsList.heading": "Subjects",
     "subjectsList.comingSoonHeading": "Coming Soon",
@@ -7987,7 +7987,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
 
     "homeIntro.headline": "Free practice for every core skill before middle school",
     "homeIntro.subheadline":
-      "Learn Core Skills gives your child bite-sized practice in the core skills to master before middle school, mapped to a real school syllabus, right in the browser. Mathematics is available now, with more subjects on the way.",
+      "Imki gives your child bite-sized practice in the core skills to master before middle school, mapped to a real school syllabus, right in the browser. Mathematics is available now, with more subjects on the way.",
     "homeIntro.freeStatement": "It's completely free — no signup and no payment required.",
     "homeIntro.syncNote":
       "Progress is saved on this device, and you can move it to another one anytime with export and import, for free.",
@@ -8038,8 +8038,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "appNav.ariaLabel": "App navigation",
     "appNav.addOrChooseChild": "Who's learning?",
     "appNav.toggleMenu": "Toggle menu",
-    "appNav.logoAriaLabel": "Learn Core Skills — go to Home",
-    "appNav.brandName": "Learn Core Skills",
+    "appNav.logoAriaLabel": "Imki — go to Home",
+    "appNav.brandName": "Imki",
     "appNav.languageAriaLabel": ({ languageLabel }) => `Language: ${languageLabel}`,
     "scene.aria.slotNumber": ({ n }) => `Place ${n}`,
     "scene.slot-order.cardAria": ({ name }) => `${name}, choice`,
@@ -11988,7 +11988,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "nav.blog": "Blogue",
     "nav.mentalMath": "Calcul mental",
     "mentalMath.heading": "Feuille de calcul mental du jour",
-    "mentalMath.site": "LearnCoreSkills.com",
+    "mentalMath.site": "imki.org",
     "mentalMath.intro": "Une feuille imprimable de 100 exercices de calcul mental (addition, soustraction, multiplication, division) avec une page de réponses. La même feuille s'affiche toute la journée ; appuyez sur Nouvelle feuille pour en obtenir une autre.",
     "mentalMath.date": "Date :",
     "mentalMath.start": "Heure de début :",
@@ -12011,7 +12011,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "nav.parentArea": "Espace parent",
     "docsIndex.heading": "Centre d'aide",
     "docsIndex.intro":
-      "Des guides courts et clairs pour les parents et les enseignants qui utilisent learnCoreSkills.",
+      "Des guides courts et clairs pour les parents et les enseignants qui utilisent Imki.",
     "blogIndex.heading": "Blogue",
     "blogIndex.intro": "L'histoire de ce projet, un article par jour, du plus récent au plus ancien.",
     "subjectPage.comingSoon": "Les activités pour cette matière arrivent bientôt.",
@@ -12091,7 +12091,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "site.otherLanguageNotice.link": "Le lire en anglais",
     "blog.section.articles": "Articles",
     "blog.section.news": "Nouvelles du projet",
-    "blog.authorLine": "Par l'équipe learnCoreSkills",
+    "blog.authorLine": "Par l'équipe Imki",
 
     "subjectsList.heading": "Matières",
     "subjectsList.comingSoonHeading": "Bientôt disponible",
@@ -12146,7 +12146,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
 
     "homeIntro.headline": "Pratique gratuite de toutes les compétences de base avant le collège",
     "homeIntro.subheadline":
-      "Learn Core Skills propose à votre enfant des exercices courts pour maîtriser les compétences de base avant l'entrée au collège, alignés sur un vrai programme scolaire, directement dans le navigateur. Les mathématiques sont disponibles dès maintenant, d'autres matières suivront.",
+      "Imki propose à votre enfant des exercices courts pour maîtriser les compétences de base avant l'entrée au collège, alignés sur un vrai programme scolaire, directement dans le navigateur. Les mathématiques sont disponibles dès maintenant, d'autres matières suivront.",
     "homeIntro.freeStatement": "C'est entièrement gratuit — aucune inscription, aucun paiement requis.",
     "homeIntro.syncNote":
       "La progression est enregistrée sur cet appareil, et vous pouvez la transférer vers un autre à tout moment par export et import, gratuitement.",
@@ -12198,8 +12198,8 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
     "appNav.ariaLabel": "Navigation de l'application",
     "appNav.addOrChooseChild": "Qui apprend ?",
     "appNav.toggleMenu": "Ouvrir le menu",
-    "appNav.logoAriaLabel": "Learn Core Skills — retour à l'accueil",
-    "appNav.brandName": "Learn Core Skills",
+    "appNav.logoAriaLabel": "Imki — retour à l'accueil",
+    "appNav.brandName": "Imki",
     "appNav.languageAriaLabel": ({ languageLabel }) => `Langue : ${languageLabel}`,
     "scene.aria.slotNumber": ({ n }) => `Place ${n}`,
     "scene.slot-order.cardAria": ({ name }) => `${name}, choix`,

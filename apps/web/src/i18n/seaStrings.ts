@@ -50,6 +50,8 @@ type SeaParamTable = { [K in keyof SeaParams]: (params: SeaParams[K]) => string 
 
 const uiEn = {
   "sea.map.short": "Map",
+  "sea.preview.badge": "Preview",
+  "sea.preview.note": "Still being built: only a few games for now.",
   "sea.friend.hidden": "Someone is hiding here",
   "sea.friend.keepsakes": "Keepsakes",
   "sea.hunt.next": "Next star",
@@ -65,7 +67,7 @@ const uiEn = {
   "sea.lost": "There is nothing here. Let's go back to the map.",
   "sea.backToMap": "Back to the map",
   "sea.grownUps": "For grown-ups",
-  "sea.owl.listen": "Listen to the owl",
+  "sea.owl.listen": "Listen to Imki",
   "sea.island.grade": "Grade",
   "sea.island.empty": "No games here at this grade yet. Try another grade or sail on.",
   "sea.island.previous": "Previous island",
@@ -199,6 +201,8 @@ export type SeaKey = keyof typeof uiEn;
 
 const uiFr: Record<SeaKey, string> = {
   "sea.map.short": "Carte",
+  "sea.preview.badge": "Aperçu",
+  "sea.preview.note": "En construction : encore peu de jeux.",
   "sea.friend.hidden": "Quelqu'un se cache ici",
   "sea.friend.keepsakes": "Souvenirs",
   "sea.hunt.next": "Prochaine étoile",
@@ -214,7 +218,7 @@ const uiFr: Record<SeaKey, string> = {
   "sea.lost": "Il n'y a rien ici. Retournons à la carte.",
   "sea.backToMap": "Retour à la carte",
   "sea.grownUps": "Pour les adultes",
-  "sea.owl.listen": "Écouter le hibou",
+  "sea.owl.listen": "Écouter Imki",
   "sea.island.grade": "Niveau",
   "sea.island.empty": "Pas encore de jeu ici à ce niveau. Essaie un autre niveau ou une autre île.",
   "sea.island.previous": "Île précédente",

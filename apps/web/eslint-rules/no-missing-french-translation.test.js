@@ -50,8 +50,8 @@ describe("no-missing-french-translation", () => {
           // a forgotten translation.
           code: `
             export const strings = {
-              en: { "appNav.brandName": "Learn Core Skills" },
-              fr: { "appNav.brandName": "Learn Core Skills" },
+              en: { "appNav.brandName": "Imki" },
+              fr: { "appNav.brandName": "Imki" },
             };
           `,
         },
@@ -89,7 +89,7 @@ describe("no-missing-french-translation", () => {
           // French value for the same key is still flagged.
           code: `
             export const strings = {
-              en: { "appNav.brandName": "Learn Core Skills" },
+              en: { "appNav.brandName": "Imki" },
               fr: { "appNav.brandName": "" },
             };
           `,

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { documentationEntries, ensureBlogPostsLoaded } from "../src/content/index.js";
+import { syllabusSkillById } from "../src/domain/curriculum/syllabusSkills.js";
 import { resetMathExercisesForTests } from "../src/content/prerenderMathExercises.js";
 import { pageMetadataFor } from "../src/seo/pageMetadata.js";
 import { allRoutes } from "../src/seo/routes.js";
@@ -15,7 +16,7 @@ import {
 } from "../src/seo/thinPages.js";
 import type { RouteDescriptor, SyllabusItemRouteDescriptor } from "../src/seo/types.js";
 
-const SITE = "https://learncoreskills.com";
+const SITE = "https://imki.org";
 
 describe("thin-page rule (058 US5, FR-020/FR-027)", () => {
   beforeEach(async () => {
@@ -52,13 +53,10 @@ describe("thin-page rule (058 US5, FR-020/FR-027)", () => {
     }
   });
 
-  it("treats a skill with no enrichment as thin: noindex, and not in the sitemap", () => {
+  it("indexes a short skill page that has a game to play (100 FR-005)", () => {
     const route = skillRoute("K-NS-3")!;
-    const result = pageIndexability(route);
-    expect(result.status).toBe("thin");
-    expect(result.readableWords).toBeLessThan(THIN_PAGE_WORDS);
-    expect(pageMetadataFor(route).noindex).toBe(true);
-    expect(sitemapEntriesFrom(allRoutes()).some((e) => e.loc === `${SITE}/en${route.path}`)).toBe(false);
+    expect(syllabusSkillById("K-NS-3")?.builtExerciseKeys.length).toBeGreaterThan(0);
+    expect(isIndexable(route)).toBe(true);
   });
 
   it("treats a bare label (a reference-only subject skill) as thin", () => {

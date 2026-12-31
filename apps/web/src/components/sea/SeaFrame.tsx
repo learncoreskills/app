@@ -7,7 +7,8 @@ import type { Captain } from "../../domain/sea/captain.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import { CaptainFace } from "./drawings/Captain.js";
 import { DepthDefs } from "./drawings/Isle.js";
-import { Owl, Star } from "./drawings/shapes.js";
+import { Imki, type ImkiMood } from "./drawings/Imki.js";
+import { Star } from "./drawings/shapes.js";
 import { canMove } from "./motion.js";
 import { worldVars } from "./seaNav.js";
 import "./sea.css";
@@ -152,7 +153,8 @@ export function OwlSays({ say, action, tone }: OwlSaysProps) {
   }, [focus, active, say, slot]);
 
   if (!active) return null;
-  const picture = <Owl className="sea-owl-picture" />;
+  const mood: ImkiMood = tone === "right" ? "cheering" : tone === "wrong" ? "thinking" : "hello";
+  const picture = <Imki className="sea-owl-picture" mood={mood} />;
   const bar = (
     <div className="sea-owl-bar" data-tone={tone}>
       {canSpeak() ? (

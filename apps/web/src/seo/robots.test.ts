@@ -5,14 +5,14 @@ import { buildRobotsTxt } from "./robots.js";
 
 describe("buildRobotsTxt", () => {
   it("emits User-agent/Allow and the Sitemap line by default", () => {
-    const txt = buildRobotsTxt("https://learncoreskills.com/sitemap.xml");
+    const txt = buildRobotsTxt("https://imki.org/sitemap.xml");
     expect(txt).toContain("User-agent: *");
     expect(txt).toContain("Allow: /");
-    expect(txt).toContain("Sitemap: https://learncoreskills.com/sitemap.xml");
+    expect(txt).toContain("Sitemap: https://imki.org/sitemap.xml");
   });
 
   it("emits Disallow lines instead of Allow when disallowedPaths is non-empty", () => {
-    const txt = buildRobotsTxt("https://learncoreskills.com/sitemap.xml", ["/private", "/draft"]);
+    const txt = buildRobotsTxt("https://imki.org/sitemap.xml", ["/private", "/draft"]);
     expect(txt).toContain("Disallow: /private");
     expect(txt).toContain("Disallow: /draft");
     expect(txt).not.toContain("Allow: /");
@@ -20,12 +20,12 @@ describe("buildRobotsTxt", () => {
 });
 
 describe("the generated robots.txt (058 FR-020)", () => {
-  const txt = buildRobotsTxt("https://learncoreskills.com/sitemap.xml");
+  const txt = buildRobotsTxt("https://imki.org/sitemap.xml");
 
   it("blocks no content, and references the sitemap", () => {
     expect(robotsProblems(txt)).toEqual([]);
     expect(txt).not.toMatch(/Disallow:/i);
-    expect(txt).toContain("Sitemap: https://learncoreskills.com/sitemap.xml");
+    expect(txt).toContain("Sitemap: https://imki.org/sitemap.xml");
   });
 
   it("the live-site checker (C5) flags a policy that would block content", () => {

@@ -33,7 +33,7 @@ describe("articleBodyHtml (058 FR-021)", () => {
     const html = articleBodyHtml(post, `# Titre\n\n${words}`);
     expect(html).toContain("<h1>Titre</h1>");
     expect(html).toContain("mot319");
-    expect(html).toContain("2026-10-20 · 1re–2e année · Par l&#x27;équipe learnCoreSkills");
+    expect(html).toContain("2026-10-20 · 1re–2e année · Par l&#x27;équipe Imki");
     expect(html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length).toBeGreaterThan(300);
   });
 
@@ -42,6 +42,6 @@ describe("articleBodyHtml (058 FR-021)", () => {
     delete news.grade;
     const html = articleBodyHtml(news, "# Day 1\n\nText.");
     expect(html).toContain("2026-10-20");
-    expect(html).not.toContain("learnCoreSkills team");
+    expect(html).not.toContain("Imki team");
   });
 });

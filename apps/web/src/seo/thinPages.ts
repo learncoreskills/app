@@ -83,12 +83,23 @@ export function pageIndexability(route: RouteDescriptor): PageIndexability {
 ${guide.summary}
 ${guide.body}`));
     }
-    case "subject":
-      return measured(subjectWords(route.sourceId ?? "", route.lang));
-    case "subjectGrade":
-      return measured(subjectGradeWords(route as SubjectGradeRouteDescriptor, route.lang));
-    case "syllabusEntry":
-      return measured(syllabusEntryWords(route as SyllabusItemRouteDescriptor & { skillId?: string }, route.lang));
+    case "subject": {
+      // Only mathematics has activities: the others' overview is a bare list of grades (100 FR-004).
+      const page = measured(subjectWords(route.sourceId ?? "", route.lang));
+      return route.sourceId === "mathematics" ? page : { ...page, status: "thin" };
+    }
+    case "subjectGrade": {
+      const grade = route as SubjectGradeRouteDescriptor;
+      const page = measured(subjectGradeWords(grade, route.lang));
+      return grade.subjectId !== "mathematics" && grade.tab === "activity" ? { ...page, status: "thin" } : page;
+    }
+    case "syllabusEntry": {
+      // A skill with a game to play is a page worth finding, however short (100 FR-005).
+      const entry = route as SyllabusItemRouteDescriptor & { skillId?: string };
+      const page = measured(syllabusEntryWords(entry, route.lang));
+      const playable = entry.skillId !== undefined && (syllabusSkillById(entry.skillId)?.builtExerciseKeys.length ?? 0) > 0;
+      return playable ? { ...page, status: "ok" } : page;
+    }
     case "activity":
       return measured(readableWordCount((route as SyllabusItemRouteDescriptor).itemLabel));
     default:

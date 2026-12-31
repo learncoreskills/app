@@ -38,6 +38,8 @@ export interface OpenSea {
   /** Where its map is, without the language. */
   path: string;
   name: SubjectSea["name"];
+  /** Still being built, with only a few games: the child's screens say so. */
+  preview: boolean;
   /** In the suggested order. */
   worlds: readonly SeaWorld[];
   creatures: readonly NativeCreature[];
@@ -71,7 +73,7 @@ function chartSea(subjectId: string, folder: string, { name, islands, creatures 
   );
   const all = [...declared, ...missing];
   const order = (c: NativeCreature) => worlds.findIndex((w) => w.id === c.home);
-  return { id: folder, subjectId, path: `/${folder}`, name, worlds, creatures: all.sort((a, b) => order(a) - order(b)) };
+  return { id: folder, subjectId, path: `/${folder}`, name, preview: subjectId !== "math", worlds, creatures: all.sort((a, b) => order(a) - order(b)) };
 }
 
 const readSeas = (): readonly OpenSea[] => knownSubjects().flatMap(({ subjectId, folder, sea }) => (sea === undefined ? [] : [chartSea(subjectId, folder, sea)]));

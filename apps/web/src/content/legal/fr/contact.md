@@ -1,6 +1,6 @@
 # Contact
 
-Vous pouvez joindre la personne qui exploite learnCoreSkills par courriel à l'adresse {{contactEmail}}.
+Vous pouvez joindre la personne qui exploite Imki par courriel à l'adresse {{contactEmail}}.
 
 Écrivez-nous si vous avez une question sur le fonctionnement du site, si vous repérez une erreur dans une activité ou un article, si vous voulez proposer une compétence ou un sujet, ou si vous souhaitez poser une question sur votre vie privée. Nous lisons chaque message et répondons dès que possible, habituellement en quelques jours.
 

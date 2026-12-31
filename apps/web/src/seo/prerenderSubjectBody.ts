@@ -1,6 +1,8 @@
 import type { Language } from "@learncoreskills/preferences";
 
 import type { SkillsFrameworkTier } from "../domain/curriculum/skillsFrameworkSkills.js";
+import { prerenderMathExercises } from "../content/prerenderMathExercises.js";
+import { syllabusLevelIntro, syllabusSkillById, syllabusSkillsForTier, type SyllabusSkillView } from "../domain/curriculum/syllabusSkills.js";
 import { subjectLabelFor, urlSlugForRow, type SyllabusRow } from "../domain/curriculum/subjectSyllabus.js";
 import type { RouteDescriptor, SubjectGradeRouteDescriptor, SyllabusItemRouteDescriptor } from "./types.js";
 
@@ -25,8 +27,14 @@ const EN = {
   tabs: "Subject sections",
   chooseGrade: "Choose a grade to see its skills and activities.",
   noActivities: "No activities are built for this skill yet.",
-  activityIntro: "A short practice activity from the learnCoreSkills syllabus. Open it in the app to start.",
+  activityIntro: "A short practice activity from the Imki syllabus. Open it in the app to start.",
   back: "Back to",
+  games: "Games to practise it",
+  example: "What it means",
+  tryThis: "Things to try",
+  mistakes: "Common mistakes",
+  before: "Practise before this",
+  after: "What comes next",
   gameIntro: (questions: number, minutes: number | undefined) =>
     `An interactive game: ${questions} different questions${minutes !== undefined ? `, about ${minutes} minutes` : ""}. It runs in your browser and needs JavaScript. Open it in the app to play.`,
 };
@@ -41,8 +49,14 @@ const FR: typeof EN = {
   tabs: "Sections de la matière",
   chooseGrade: "Choisissez un niveau pour voir ses compétences et ses activités.",
   noActivities: "Aucune activité n'est encore prévue pour cette compétence.",
-  activityIntro: "Une courte activité de pratique tirée du programme de learnCoreSkills. Ouvrez-la dans l'application pour commencer.",
+  activityIntro: "Une courte activité de pratique tirée du programme d'Imki. Ouvrez-la dans l'application pour commencer.",
   back: "Retour à",
+  games: "Des jeux pour s'entraîner",
+  example: "Ce que cela signifie",
+  tryThis: "À essayer",
+  mistakes: "Erreurs fréquentes",
+  before: "À maîtriser avant",
+  after: "La suite",
   gameIntro: (questions: number, minutes: number | undefined) =>
     `Un jeu interactif : ${questions} questions différentes${minutes !== undefined ? `, environ ${minutes} minutes` : ""}. Il se joue dans votre navigateur et nécessite JavaScript. Ouvrez-le dans l'application pour jouer.`,
 };
@@ -143,6 +157,17 @@ function activityList(route: RouteDescriptor, activities: SyllabusItemRouteDescr
   return `<ul class="static-list">${items}</ul>`;
 }
 
+/** The level's introduction starts with the ages ("Ages 4–6: …"): that part, when it does. */
+function agesFor(subjectId: string, tier: SkillsFrameworkTier, lang: "en" | "fr"): string | undefined {
+  if (subjectId !== "mathematics") return undefined;
+  return /^[^:]*\d[^:]*(?=\s*:)/.exec(syllabusLevelIntro(tier, lang) ?? "")?.[0].trim();
+}
+
+function introFor(subjectId: string, tier: SkillsFrameworkTier, lang: "en" | "fr"): string {
+  const intro = subjectId === "mathematics" ? syllabusLevelIntro(tier, lang) : undefined;
+  return intro !== undefined ? `<p>${escapeHtml(intro)}</p>` : "";
+}
+
 function subjectHtml(route: RouteDescriptor, ctx: SubjectPageContext): string {
   const lang = langOf(route);
   const subjectId = route.sourceId ?? route.path.slice(1);
@@ -155,7 +180,11 @@ function subjectHtml(route: RouteDescriptor, ctx: SubjectPageContext): string {
       (r as SubjectGradeRouteDescriptor).tab === "syllabus" &&
       (r as SubjectGradeRouteDescriptor).topic === undefined,
     )
-    .map((r) => `<li>${anchor(hrefFor(route, r.path), GRADE_NAMES[lang][r.grade] ?? r.grade)}</li>`)
+    .map((r) => {
+      const ages = agesFor(subjectId, r.grade, lang);
+      const name = GRADE_NAMES[lang][r.grade] ?? r.grade;
+      return `<li>${anchor(hrefFor(route, r.path), ages !== undefined ? `${name} (${ages})` : name)}${introFor(subjectId, r.grade, lang)}</li>`;
+    })
     .join("");
   return wrap(
     `${crumbs(lang, `/${route.lang}`, [[label, undefined]])}` +
@@ -215,27 +244,72 @@ function gradeHtml(route: SubjectGradeRouteDescriptor, ctx: SubjectPageContext):
   return wrap(
     `${crumbs(lang, `/${route.lang}`, trail)}` +
       `<h1>${escapeHtml(`${label} · ${gradeName}`)}</h1>` +
+      introFor(subjectId, route.grade, lang) +
       `<nav aria-label="${TEXT[lang].tabs}"><ul class="tabs">${tabs}</ul></nav>` +
       content,
   );
 }
 
+function skillList(route: RouteDescriptor, ctx: SubjectPageContext, heading: string, skill: SyllabusSkillView | undefined): string {
+  if (skill === undefined) return "";
+  const lang = langOf(route);
+  const target = ctx.routes.find(
+    (r) => r.kind === "syllabusEntry" && r.lang === route.lang && (r as SyllabusItemRouteDescriptor).skillId === skill.id,
+  );
+  const title = skill.title[lang];
+  const link = target !== undefined ? anchor(hrefFor(route, target.path), title) : escapeHtml(title);
+  return `<h2>${escapeHtml(heading)}</h2><p>${link}: ${escapeHtml(skill.description[lang])}</p>`;
+}
+
+/** A skill's own page: what the child learns, the ages, the games and the skills around it. */
 function entryHtml(route: SyllabusItemRouteDescriptor, ctx: SubjectPageContext): string {
   const lang = langOf(route);
+  const t = TEXT[lang];
   const label = subjectLabelFor(route.subjectId, lang);
   const gradeName = GRADE_NAMES[lang][route.grade] ?? route.grade;
   const grade = gradeRoute(ctx, route, route.subjectId, route.grade, "syllabus", undefined);
+  const skill = route.skillId !== undefined ? syllabusSkillById(route.skillId) : undefined;
+  const title = skill?.title[lang] ?? route.itemLabel;
   const trail: [string, string | undefined][] = [
     [label, grade !== undefined ? hrefFor(route, grade.path) : undefined],
     [gradeName, grade !== undefined ? hrefFor(route, grade.path) : undefined],
-    [route.itemLabel, undefined],
+    [title, undefined],
   ];
+  const activities = childActivityRoutes(ctx, lang, route.path);
+  const games = activities
+    .map((a) => {
+      const exercise = prerenderMathExercises.find((e) => e.label === a.itemLabel || e.game?.labels[lang] === a.itemLabel);
+      const name = exercise?.labels?.[lang] ?? exercise?.game?.labels[lang] ?? a.itemLabel;
+      const description = exercise?.description?.[lang];
+      return `<li>${anchor(hrefFor(route, a.path), name)}${description !== undefined ? `<p>${escapeHtml(description)}</p>` : ""}</li>`;
+    })
+    .join("");
+  const enrichment = skill?.enrichment?.[lang];
+  const list = (items: readonly string[]) => `<ul>${items.map((i) => `<li>${escapeHtml(i)}</li>`).join("")}</ul>`;
+  const extra =
+    enrichment !== undefined
+      ? `<h2>${escapeHtml(t.example)}</h2><p>${escapeHtml(enrichment.meaning)}</p>` +
+        `<h2>${escapeHtml(t.tryThis)}</h2>${list(enrichment.examples)}<h2>${escapeHtml(t.mistakes)}</h2>${list(enrichment.commonMistakes)}`
+      : "";
+  const siblings = skill !== undefined ? syllabusSkillsForTier(route.grade).filter((s) => s.topic === skill.topic) : [];
+  const at = siblings.findIndex((s) => s.id === skill?.id);
+  const ages = agesFor(route.subjectId, route.grade, lang);
   return wrap(
     `${crumbs(lang, `/${route.lang}`, trail)}` +
-      `<h1>${escapeHtml(route.itemLabel)}</h1>` +
-      `<h2>${escapeHtml(TEXT[lang].activities)}</h2>` +
-      activityList(route, childActivityRoutes(ctx, lang, route.path)),
+      `<h1>${escapeHtml(title)}</h1>` +
+      `<p>${escapeHtml(ages !== undefined ? `${gradeName} · ${ages}` : gradeName)}</p>` +
+      (skill !== undefined ? `<p>${escapeHtml(skill.description[lang])}</p>` : "") +
+      extra +
+      `<h2>${escapeHtml(games !== "" ? t.games : t.activities)}</h2>` +
+      (games !== "" ? `<ul class="static-list">${games}</ul>` : activityList(route, activities)) +
+      skillList(route, ctx, t.before, at > 0 ? siblings[at - 1] : undefined) +
+      skillList(route, ctx, t.after, at >= 0 ? siblings[at + 1] : undefined),
   );
+}
+
+function activityDescription(itemLabel: string, lang: "en" | "fr"): string {
+  const description = prerenderMathExercises.find((e) => e.label === itemLabel || e.game?.labels[lang] === itemLabel)?.description?.[lang];
+  return description !== undefined ? `<p>${escapeHtml(description)}</p>` : "";
 }
 
 function activityHtml(route: SyllabusItemRouteDescriptor, ctx: SubjectPageContext): string {
@@ -260,6 +334,7 @@ function activityHtml(route: SyllabusItemRouteDescriptor, ctx: SubjectPageContex
   return wrap(
     `${crumbs(lang, `/${route.lang}`, trail)}` +
       `<h1>${escapeHtml(route.itemLabel)}</h1>` +
+      activityDescription(route.itemLabel, lang) +
       `<p>${escapeHtml(route.game !== undefined ? TEXT[lang].gameIntro(route.game.questions, route.game.minutes) : TEXT[lang].activityIntro)}</p>` +
       back,
   );

@@ -23,7 +23,7 @@ describe("LegalPage", () => {
 
   it("renders the French about page", () => {
     renderAt("/fr/about");
-    expect(screen.getByRole("heading", { level: 1, name: "À propos de learnCoreSkills" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "À propos d'Imki" })).toBeInTheDocument();
   });
 
   it("shows the not-found page for an unknown legal page", () => {

@@ -1,10 +1,10 @@
 # Terms of use
 
-These terms explain the rules for using learnCoreSkills. By using the site you agree to them. If you do not agree, please do not use the site.
+These terms explain the rules for using Imki. By using the site you agree to them. If you do not agree, please do not use the site.
 
 ## Who the site is for
 
-learnCoreSkills is a free educational site. Children use it to practise skills, and parents and teachers use the parent area to follow progress. Children should use the site with the knowledge of a parent or guardian, who is responsible for how it is used.
+Imki is a free educational site. Children use it to practise skills, and parents and teachers use the parent area to follow progress. Children should use the site with the knowledge of a parent or guardian, who is responsible for how it is used.
 
 ## What you may do
 

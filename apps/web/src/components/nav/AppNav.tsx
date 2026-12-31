@@ -25,7 +25,7 @@ import { exerciseName, exercises } from "../../domain/session/exerciseRegistry.j
 import { skillsFrameworkTierLabels, type SkillsFrameworkTier } from "../../domain/curriculum/skillsFrameworkSkills.js";
 import { resolveContent } from "../../i18n/contentStrings.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
-import { Owl } from "../sea/drawings/shapes.js";
+import { Imki } from "../sea/drawings/Imki.js";
 import { AVATAR_COLORS, avatarFor, pickFor } from "../avatar.js";
 import { FlagGB, FlagFR } from "./LanguageFlagControl.js";
 
@@ -275,7 +275,7 @@ export function AppNav() {
     <header className={`app-nav app-nav--${skin}`}>
       <nav className="app-nav-bar" aria-label={t("appNav.ariaLabel")}>
         <Link to={`/${lang}/`} className="app-nav-logo" aria-label={t("appNav.logoAriaLabel")}>
-          <Owl className="app-nav-logo-owl" />
+          <Imki className="app-nav-logo-owl" />
           <span className="app-nav-brand">{t("appNav.brandName")}</span>
         </Link>
 

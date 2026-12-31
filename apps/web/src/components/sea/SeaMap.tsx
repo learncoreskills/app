@@ -116,6 +116,11 @@ export function SeaMap({ atlas, quest, captain, tier }: SeaMapProps) {
   return (
     <div ref={scroller} className={`sea-map${wide ? " sea-map--wide" : ""}`}>
       <h1 className="sea-hidden">{title}</h1>
+      {atlas.sea.preview && (
+        <p className="sea-preview sea-preview--map">
+          <b>{t("sea.preview.badge")}</b> {t("sea.preview.note")}
+        </p>
+      )}
       <svg viewBox={`0 0 ${map.width} ${map.height}`} role="group" aria-label={title}>
         <Waves width={map.width} height={map.height} />
         <text x={map.width / 2} y={56} textAnchor="middle" fontSize={34} fill={PAPER} aria-hidden="true">

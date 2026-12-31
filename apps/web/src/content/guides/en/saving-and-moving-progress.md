@@ -8,7 +8,7 @@ order: 6
 ---
 ## Where progress is kept
 
-There are no accounts on learnCoreSkills. When you add a child and they practise, the profile and the results are saved in your own browser, on the device you are using. We do not receive them and we do not keep a copy on a server. That is good for privacy, but it means the progress belongs to that browser on that device, and it does not follow your child to a tablet, a school computer or a different browser by itself.
+There are no accounts on Imki. When you add a child and they practise, the profile and the results are saved in your own browser, on the device you are using. We do not receive them and we do not keep a copy on a server. That is good for privacy, but it means the progress belongs to that browser on that device, and it does not follow your child to a tablet, a school computer or a different browser by itself.
 
 ## Saving a copy: export
 

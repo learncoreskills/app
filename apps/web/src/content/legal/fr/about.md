@@ -1,10 +1,10 @@
-# À propos de learnCoreSkills
+# À propos d'Imki
 
-learnCoreSkills est un site gratuit où les enfants s'exercent aux compétences de base, à commencer par les mathématiques de la maternelle 4 ans à la 5e année, avec de courtes activités, une rétroaction immédiate et une progression suivie pour chaque enfant. Il est conçu pour que les enfants l'utilisent et que leurs parents et enseignants puissent suivre leur parcours.
+Imki est un site gratuit où les enfants s'exercent aux compétences de base, à commencer par les mathématiques de la maternelle 4 ans à la 5e année, avec de courtes activités, une rétroaction immédiate et une progression suivie pour chaque enfant. Il est conçu pour que les enfants l'utilisent et que leurs parents et enseignants puissent suivre leur parcours.
 
 ## Qui l'exploite
 
-Le site est exploité par le projet learnCoreSkills depuis {{region}}. C'est un projet éducatif indépendant, et non une entreprise qui vend un cours. Vous pouvez joindre la personne responsable à l'adresse {{contactEmail}}.
+Le site est exploité par le projet Imki depuis {{region}}. C'est un projet éducatif indépendant, et non une entreprise qui vend un cours. Vous pouvez joindre la personne responsable à l'adresse {{contactEmail}}.
 
 ## Pourquoi il existe
 

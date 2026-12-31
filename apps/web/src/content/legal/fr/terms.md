@@ -1,10 +1,10 @@
 # Conditions d'utilisation
 
-Ces conditions expliquent les règles d'utilisation de learnCoreSkills. En utilisant le site, vous les acceptez. Si vous n'êtes pas d'accord, veuillez ne pas utiliser le site.
+Ces conditions expliquent les règles d'utilisation d'Imki. En utilisant le site, vous les acceptez. Si vous n'êtes pas d'accord, veuillez ne pas utiliser le site.
 
 ## À qui s'adresse le site
 
-learnCoreSkills est un site éducatif gratuit. Les enfants s'y exercent, et les parents et les enseignants utilisent l'espace parent pour suivre les progrès. Les enfants devraient utiliser le site avec l'accord d'un parent ou d'un tuteur, qui est responsable de cet usage.
+Imki est un site éducatif gratuit. Les enfants s'y exercent, et les parents et les enseignants utilisent l'espace parent pour suivre les progrès. Les enfants devraient utiliser le site avec l'accord d'un parent ou d'un tuteur, qui est responsable de cet usage.
 
 ## Ce que vous pouvez faire
 

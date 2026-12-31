@@ -1,10 +1,10 @@
 # Politique de confidentialité
 
-learnCoreSkills est un site d'entraînement gratuit destiné aux enfants, conçu pour leurs parents et leurs enseignants. Cette page explique simplement quelles informations le site traite, qui d'autre intervient et quels choix s'offrent à vous. Pour toute question, écrivez-nous à {{contactEmail}}.
+Imki est un site d'entraînement gratuit destiné aux enfants, conçu pour leurs parents et leurs enseignants. Cette page explique simplement quelles informations le site traite, qui d'autre intervient et quels choix s'offrent à vous. Pour toute question, écrivez-nous à {{contactEmail}}.
 
 ## Qui sommes-nous
 
-learnCoreSkills est exploité depuis {{region}}. Vous pouvez joindre la personne responsable du site à l'adresse {{contactEmail}}. La page À propos vous en dit plus.
+Imki est exploité depuis {{region}}. Vous pouvez joindre la personne responsable du site à l'adresse {{contactEmail}}. La page À propos vous en dit plus.
 
 ## Ce qui reste sur votre appareil
 

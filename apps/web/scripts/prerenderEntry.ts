@@ -45,7 +45,7 @@ import { buildSitemapXml, sitemapEntriesFrom } from "../src/seo/sitemap.js";
 import { thinPageReport, thinTotalsBySubject } from "../src/seo/thinPages.js";
 import type { PageMetadata, RouteDescriptor } from "../src/seo/types.js";
 
-const SITE_ORIGIN = "https://learncoreskills.com";
+const SITE_ORIGIN = "https://imki.org";
 /** Where published content is read from at build time; page URLs always use SITE_ORIGIN. */
 const CONTENT_ORIGIN = process.env.CONTENT_ORIGIN ?? SITE_ORIGIN;
 
@@ -208,10 +208,10 @@ function homeStaticFor(lang: "en" | "fr", description: string, subjects: [string
   const copy =
     lang === "fr"
       ? {
-          h1: "Learn Core Skills — entraînement gratuit basé sur la maîtrise pour les enfants",
+          h1: "Imki — entraînement gratuit basé sur la maîtrise pour les enfants",
           h2Learn: "Ce que votre enfant peut pratiquer",
           learn:
-            "Des activités de mathématiques et de compétences de vie, du préscolaire à la 5e année, avec un suivi de la maîtrise pour chaque enfant. Aucune vidéo de cours à regarder : l'enfant pratique, reçoit un retour immédiat et progresse à son rythme.",
+            "Des activités de mathématiques, du préscolaire à la 5e année, avec un suivi de la maîtrise pour chaque enfant. Aucune vidéo de cours à regarder : l'enfant pratique, reçoit un retour immédiat et progresse à son rythme.",
           h2Parents: "Pour les parents",
           parents:
             "Choisissez un niveau, ajoutez vos enfants et suivez leur progression depuis l'espace parent. Les données restent sur votre appareil et peuvent être exportées ou importées.",
@@ -227,7 +227,7 @@ function homeStaticFor(lang: "en" | "fr", description: string, subjects: [string
           faq: [
             [
               "Est-ce vraiment gratuit ?",
-              "Oui. Les activités, le suivi des progrès et l'espace parent sont gratuits. Les pages destinées aux adultes peuvent afficher de la publicité qui aide à financer le site ; les écrans d'activités des enfants n'en affichent jamais.",
+              "Oui. Les activités, le suivi des progrès et l'espace parent sont gratuits. Le site n'affiche aucune publicité.",
             ],
             [
               "Faut-il un compte ?",
@@ -243,29 +243,29 @@ function homeStaticFor(lang: "en" | "fr", description: string, subjects: [string
             ],
             [
               "Qui écrit les activités et les articles ?",
-              "L'équipe learnCoreSkills les écrit, les vérifie par rapport au niveau indiqué et corrige les erreurs signalées par les lecteurs grâce à la page Contact.",
+              "L'équipe Imki les écrit, les vérifie par rapport au niveau indiqué et corrige les erreurs signalées par les lecteurs grâce à la page Contact.",
             ],
           ],
           h2Session: "À quoi ressemble une séance de pratique",
           session:
             "Une séance est courte, habituellement de cinq à dix minutes. L'enfant voit une question à la fois, souvent avec des images qu'il peut compter, déplacer ou comparer, et touche ou écrit sa réponse. Une bonne réponse est soulignée et la question suivante est légèrement différente, de sorte que l'enfant ne peut pas simplement répéter un modèle. Une erreur reçoit une explication bienveillante et une occasion d'essayer tout de suite une question semblable. À la fin, l'enfant voit ce qui a bien fonctionné et ce qu'il doit pratiquer ensuite, et l'espace parent l'enregistre.",
-          h2Trust: "Vie privée et publicité",
+          h2Trust: "Vie privée",
           trust:
-            "Les données de pratique des enfants ne quittent jamais l'appareil de la famille, et nous ne demandons ni nom, ni courriel, ni mot de passe aux enfants. La publicité, lorsqu'elle apparaît, se limite aux pages écrites pour les adultes, comme les articles, et n'est jamais placée sur les écrans d'activités des enfants. Vous trouverez les détails sur la page Confidentialité, et vous pouvez nous poser vos questions par la page Contact.",
-          byline: "Par l'équipe learnCoreSkills",
+            "Les données de pratique des enfants ne quittent jamais l'appareil de la famille, et nous ne demandons ni nom, ni courriel, ni mot de passe aux enfants. Le site n'affiche aucune publicité. Vous trouverez les détails sur la page Confidentialité, et vous pouvez nous poser vos questions par la page Contact.",
+          byline: "Par l'équipe Imki",
           h2How: "Comment ça marche",
           how: "L'enfant choisit une compétence et répond à de courtes questions. Chaque réponse est corrigée tout de suite, avec une explication quand elle est fausse. Quand une compétence est bien maîtrisée, la suivante se débloque ; sinon, l'enfant reçoit d'autres exemples. Les parents voient, compétence par compétence, ce qui est solide et ce qui mérite un nouveau regard, sans compte à créer.",
           h2Why: "Pourquoi la maîtrise",
           why: "Beaucoup d'enfants récitent une procédure sans la comprendre. Ici, on pratique une compétence jusqu'à ce qu'elle soit fiable, avec des activités variées, des images concrètes et des tâches du quotidien comme compter de la monnaie, mesurer ou lire l'heure.",
           who: "À propos de ce site",
           whoText:
-            "learnCoreSkills est un projet éducatif indépendant et gratuit. Les activités sont courtes, corrigées immédiatement et suivies pour chaque enfant ; les données de pratique restent sur l'appareil de la famille. Les écrans des enfants n'affichent aucune publicité.",
+            "Imki est un projet éducatif indépendant et gratuit. Les activités sont courtes, corrigées immédiatement et suivies pour chaque enfant ; les données de pratique restent sur l'appareil de la famille. Le site n'affiche aucune publicité.",
         }
       : {
-          h1: "Learn Core Skills — free mastery-based practice for children",
+          h1: "Imki — free mastery-based practice for children",
           h2Learn: "What your child can practise",
           learn:
-            "Mathematics and life-skills activities from pre-kindergarten to grade 5, with mastery tracked for every child. No lesson videos to sit through: children practise, get instant feedback and move on at their own pace.",
+            "Mathematics activities from pre-kindergarten to grade 5, with mastery tracked for every child. No lesson videos to sit through: children practise, get instant feedback and move on at their own pace.",
           h2Parents: "For parents",
           parents:
             "Pick a grade, add your children and follow their progress from the parent area. Data stays on your device and can be exported or imported.",
@@ -285,7 +285,7 @@ function homeStaticFor(lang: "en" | "fr", description: string, subjects: [string
           faq: [
             [
               "Is it really free?",
-              "Yes. Practice activities, progress tracking and the parent area are free. Pages meant for adults may show advertising that helps pay for the site; children's activity screens never do.",
+              "Yes. Practice activities, progress tracking and the parent area are free. The site shows no advertising.",
             ],
             [
               "Do we need an account?",
@@ -301,23 +301,23 @@ function homeStaticFor(lang: "en" | "fr", description: string, subjects: [string
             ],
             [
               "Who writes the activities and articles?",
-              "The learnCoreSkills team writes them, checks them against the grade they are labelled for, and fixes mistakes that readers report through the Contact page.",
+              "The Imki team writes them, checks them against the grade they are labelled for, and fixes mistakes that readers report through the Contact page.",
             ],
           ],
           h2Session: "What a practice session looks like",
           session:
             "A session is short, usually five to ten minutes. The child sees one question at a time, often with pictures they can count, move or compare, and taps or types an answer. A correct answer is celebrated and the next question is slightly different, so the child cannot simply repeat a pattern. A wrong answer gets a kind explanation and a chance to try a similar question straight away. At the end the child sees what went well and what to practise next, and the parent area records it.",
-          h2Trust: "Privacy and advertising",
+          h2Trust: "Privacy",
           trust:
-            "Children's practice data never leaves the family's device, and we do not ask for names, emails or passwords from children. Advertising, when it appears at all, is limited to pages written for adults, such as articles, and is never placed on children's activity screens. You can read the details on the Privacy page, and ask us anything through the Contact page.",
-          byline: "By the learnCoreSkills team",
+            "Children's practice data never leaves the family's device, and we do not ask for names, emails or passwords from children. The site shows no advertising. You can read the details on the Privacy page, and ask us anything through the Contact page.",
+          byline: "By the Imki team",
           h2How: "How it works",
           how: "A child picks a skill and answers short questions. Every answer is marked straight away, with an explanation when it is wrong. When a skill is solid the next one unlocks; otherwise the child gets more examples. Parents see, skill by skill, what is secure and what needs another look, with no account to create.",
           h2Why: "Why mastery",
           why: "Many children can recite a procedure without understanding it. Here a skill is practised until it is reliable, using varied activities, concrete pictures and everyday tasks such as counting money, measuring and telling the time.",
           who: "About this site",
           whoText:
-            "learnCoreSkills is an independent, free educational project. Activities are short, marked instantly and tracked for each child; practice data stays on the family's device. Children's screens never show advertising.",
+            "Imki is an independent, free educational project. Activities are short, marked instantly and tracked for each child; practice data stays on the family's device. The site shows no advertising.",
         };
   const subjectLinks = subjects
     .map(([path, label]) => `<li><a href="${escapeHtml(path)}">${escapeHtml(label)}</a></li>`)
@@ -382,7 +382,7 @@ export function withRootContent(html: string, content: string): string {
 
 /** `/llms.txt` (llmstxt.org): a plain-markdown map of the site for LLM crawlers. */
 export function buildLlmsTxt(): string {
-  return `# Learn Core Skills
+  return `# Imki
 
 > Free, mastery-based practice activities for children across mathematics and the whole-child skills framework, tracked per child, with no lesson videos to sit through. Works in English and French; progress data stays on the family's device.
 
@@ -415,7 +415,10 @@ function mathTipsMetadata(base: PageMetadata, lang: Language): PageMetadata {
     description,
     canonicalUrl: url,
     noindex: true,
-    hreflangAlternates: [{ lang: other, url: `${SITE_ORIGIN}/${other}${MATH_TIPS_PATH}` }],
+    hreflangAlternates: [
+      { lang, url },
+      { lang: other, url: `${SITE_ORIGIN}/${other}${MATH_TIPS_PATH}` },
+    ],
     openGraph: { ...base.openGraph, title, description, url },
     twitter: { ...base.twitter, title, description },
     structuredData: null,
@@ -511,9 +514,6 @@ export async function runPrerender(distDir: string): Promise<void> {
     const rootHtml = withRootContent(
       pageHtmlFor(shellHtml, rootMetadata),
       `${homeStaticFor("en", rootMetadata.description, subjectLinksFor(canonicalRoutes, "en"))}${footerHtml("en")}`,
-    ).replace(
-      "  </head>",
-      `    <link rel="alternate" hreflang="x-default" href="${escapeHtml(rootMetadata.canonicalUrl)}" />\n  </head>`,
     );
     writeFile(shellPath, rootHtml);
   }

@@ -7,7 +7,7 @@ import { allRoutes } from "./routes.js";
 import { sitemapEntriesFrom } from "./sitemap.js";
 import { isIndexable, pageIndexability } from "./thinPages.js";
 
-const SITE = "https://learncoreskills.com";
+const SITE = "https://imki.org";
 const guideRoutes = () => allRoutes().filter((r) => r.kind === "guide");
 
 describe("help guide routes", () => {

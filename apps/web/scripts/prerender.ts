@@ -58,7 +58,7 @@ async function main(): Promise<void> {
   if (process.env.PRERENDER_ALLOW_NO_ARTICLES !== "1") {
     try {
       // CONTENT_ORIGIN: where scripts/assembleSite.mjs serves the freshly built blog/docs/subjects.
-      await guardArticles(process.env.CONTENT_ORIGIN ?? "https://learncoreskills.com");
+      await guardArticles(process.env.CONTENT_ORIGIN ?? "https://imki.org");
     } catch (error) {
       console.warn(`::warning::${error instanceof Error ? error.message : String(error)}`);
     }

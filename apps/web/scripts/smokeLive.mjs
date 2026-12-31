@@ -1,14 +1,14 @@
 /* global fetch, URL, process, console, setTimeout */
 /**
  * Live-site smoke checks C1-C7 (058-adsense-compliance, contracts/live-site-checks.md).
- * Run as `node scripts/smokeLive.mjs [baseUrl]` (default https://learncoreskills.com). Prints one
+ * Run as `node scripts/smokeLive.mjs [baseUrl]` (default https://imki.org). Prints one
  * `PASS|FAIL <id> <detail>` line per check and a final `ALL PASS` or `FAIL: <id>[,<id>]`; exits
  * non-zero on any failure. Retries the whole run for up to ~5 min while Pages propagates.
  * The pure helpers are exported for smokeLive.test.ts.
  */
 import { pathToFileURL } from "node:url";
 
-export const DEFAULT_BASE_URL = "https://learncoreskills.com";
+export const DEFAULT_BASE_URL = "https://imki.org";
 export const MIN_ARTICLES_PER_LANGUAGE = 12;
 export const MIN_RAW_WORDS = 300;
 const LANGS = ["en", "fr"];

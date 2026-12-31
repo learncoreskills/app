@@ -3,7 +3,7 @@ import { counterpart } from "../content/loadBlog.js";
 import { isIndexable } from "./thinPages.js";
 import type { RouteDescriptor, SitemapEntry } from "./types.js";
 
-const SITE_ORIGIN = "https://learncoreskills.com";
+const SITE_ORIGIN = "https://imki.org";
 
 declare const __BUILD_DATE__: string;
 
@@ -91,7 +91,10 @@ export function buildSitemapXml(entries: SitemapEntry[]): string {
   }
 
   const urlBlocks = entries.map((entry) => {
-    const group: { lang: string; loc: string }[] = entry.alternates ?? groups.get(groupKey(entry.loc)) ?? [entry];
+    const siblings = groups.get(groupKey(entry.loc)) ?? [entry];
+    const english = siblings.find((s) => s.lang === "en");
+    const group: { lang: string; loc: string }[] =
+      entry.alternates ?? (english !== undefined ? [...siblings, { lang: "x-default", loc: english.loc }] : siblings);
     const alternates = group
       .map(
         (alt) =>

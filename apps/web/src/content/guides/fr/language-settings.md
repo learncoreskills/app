@@ -8,7 +8,7 @@ order: 7
 ---
 ## Deux langues, un seul site
 
-learnCoreSkills est offert en anglais et en français. Ce n'est pas qu'un menu traduit : les noms et les descriptions des thèmes, des compétences et des activités, les messages que votre enfant voit pendant un jeu et les pages d'aide que vous lisez en ce moment existent dans les deux langues. C'est pratique pour les familles bilingues, pour les enfants d'une classe d'immersion ou pour un enfant qui s'exerce dans la langue dans laquelle il étudie à l'école.
+Imki est offert en anglais et en français. Ce n'est pas qu'un menu traduit : les noms et les descriptions des thèmes, des compétences et des activités, les messages que votre enfant voit pendant un jeu et les pages d'aide que vous lisez en ce moment existent dans les deux langues. C'est pratique pour les familles bilingues, pour les enfants d'une classe d'immersion ou pour un enfant qui s'exerce dans la langue dans laquelle il étudie à l'école.
 
 ## Comment changer de langue
 

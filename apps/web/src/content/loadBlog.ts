@@ -64,7 +64,7 @@ function sortNewestFirst(posts: BlogPost[]): BlogPost[] {
  * `baseUrl` defaults to "" (a same-origin relative fetch, correct in the browser). The build-time
  * prerender script (prerenderEntry.ts) runs under plain Node, which has no notion of "same
  * origin" the way a browser tab does, so it passes the deployed site's absolute origin
- * (https://learncoreskills.com) to fetch blog's just-published index instead.
+ * (https://imki.org) to fetch blog's just-published index instead.
  */
 export async function fetchBlogIndex(baseUrl = ""): Promise<BlogIndexState> {
   try {

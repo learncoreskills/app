@@ -222,9 +222,9 @@ describe("fetchBlogBodiesForPrerender (058 FR-021)", () => {
   it("fetches each post's markdown from the site origin", async () => {
     const fetchMock = vi.fn(async () => ({ ok: true, status: 200, text: async () => "# Body" }) as unknown as Response);
     vi.stubGlobal("fetch", fetchMock);
-    const bodies = await fetchBlogBodiesForPrerender([post("a", "article"), post("b", "news")], "https://learncoreskills.com");
+    const bodies = await fetchBlogBodiesForPrerender([post("a", "article"), post("b", "news")], "https://imki.org");
     expect([...bodies.entries()]).toEqual([["a", "# Body"], ["b", "# Body"]]);
-    expect(fetchMock).toHaveBeenCalledWith("https://learncoreskills.com/blog/a.md");
+    expect(fetchMock).toHaveBeenCalledWith("https://imki.org/blog/a.md");
   });
 
   it("fails the build when an article's text cannot be fetched", async () => {

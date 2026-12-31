@@ -145,6 +145,11 @@ export function SeasHome({ quest, captain, seas, name, tier }: { quest: Quest; c
               <SeaPicture sea={sea} captain={captain} />
               <span className="sea-door-text">
                 <strong>{sea.name[lang]}</strong>
+                {sea.preview && (
+                  <span className="sea-preview">
+                    <b>{t("sea.preview.badge")}</b> {t("sea.preview.note")}
+                  </span>
+                )}
                 <span>{t("sea.home.islands", { count: sea.worlds.length })}</span>
                 <Gauge percent={percent} label={t("sea.home.progress", { percent })} />
               </span>

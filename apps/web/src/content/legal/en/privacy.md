@@ -1,10 +1,10 @@
 # Privacy policy
 
-learnCoreSkills is a free practice site for children, written for their parents and teachers. This page explains, in plain language, what information the site handles, who else is involved, and what choices you have. If anything here is unclear, write to us at {{contactEmail}}.
+Imki is a free practice site for children, written for their parents and teachers. This page explains, in plain language, what information the site handles, who else is involved, and what choices you have. If anything here is unclear, write to us at {{contactEmail}}.
 
 ## Who we are
 
-learnCoreSkills is run from {{region}}. The person responsible for the site can be reached at {{contactEmail}}. You can read more on the About page.
+Imki is run from {{region}}. The person responsible for the site can be reached at {{contactEmail}}. You can read more on the About page.
 
 ## What stays on your device
 

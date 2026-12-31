@@ -8,7 +8,7 @@ order: 6
 ---
 ## Où la progression est conservée
 
-learnCoreSkills n'a pas de comptes. Lorsque vous ajoutez un enfant et qu'il s'entraîne, son profil et ses résultats sont enregistrés dans votre propre navigateur, sur l'appareil que vous utilisez. Nous ne les recevons pas et nous n'en gardons aucune copie sur un serveur. C'est excellent pour la vie privée, mais cela veut dire que la progression appartient à ce navigateur sur cet appareil : elle ne suit pas votre enfant, d'elle-même, sur une tablette, un ordinateur d'école ou un autre navigateur.
+Imki n'a pas de comptes. Lorsque vous ajoutez un enfant et qu'il s'entraîne, son profil et ses résultats sont enregistrés dans votre propre navigateur, sur l'appareil que vous utilisez. Nous ne les recevons pas et nous n'en gardons aucune copie sur un serveur. C'est excellent pour la vie privée, mais cela veut dire que la progression appartient à ce navigateur sur cet appareil : elle ne suit pas votre enfant, d'elle-même, sur une tablette, un ordinateur d'école ou un autre navigateur.
 
 ## Garder une copie : l'export
 

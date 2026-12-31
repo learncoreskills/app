@@ -53,7 +53,7 @@ describe("sitemapEntriesFrom", () => {
     for (const [i, entry] of entries.entries()) {
       const route = nonRedirect[i]!;
       expect(entry.lang).toBe(route.lang);
-      expect(entry.loc).toBe(`https://learncoreskills.com/${route.lang}${route.path === "/" ? "" : route.path}`);
+      expect(entry.loc).toBe(`https://imki.org/${route.lang}${route.path === "/" ? "" : route.path}`);
     }
   });
 
@@ -77,8 +77,8 @@ describe("buildSitemapXml", () => {
       expect(xml).toContain(`<loc>${entry.loc}</loc>`);
     }
     // Every home page's <url> should cross-link both languages via hreflang.
-    expect(xml).toContain('hreflang="en" href="https://learncoreskills.com/en"');
-    expect(xml).toContain('hreflang="fr" href="https://learncoreskills.com/fr"');
+    expect(xml).toContain('hreflang="en" href="https://imki.org/en"');
+    expect(xml).toContain('hreflang="fr" href="https://imki.org/fr"');
     expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
   });
 });

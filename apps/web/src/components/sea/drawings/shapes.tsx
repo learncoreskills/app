@@ -60,19 +60,6 @@ export const Shell = ({ won, className }: { won: number; className?: string }) =
   </Drawing>
 );
 
-export const Owl = ({ className }: { className?: string }) => (
-  <Drawing box="-30 -34 60 62" className={className}>
-    <Shape d="M-22-28L-8-22H8L22-28V8C22 34-22 34-22 8Z" fill="#8a5a3b" />
-    <Shape d="M8-22L22-28V8C22 24 6 29 0 28 14 22 14 0 8-22Z" fill="#6d432a" />
-    <Oval at={[0, 13]} r={12} fill="#ffefc9" />
-    <Oval at={[-9, -8]} r={10} fill="#fff" />
-    <Oval at={[9, -8]} r={10} fill="#fff" />
-    <Oval at={[-7, -7]} r={4.5} fill={INK} />
-    <Oval at={[7, -7]} r={4.5} fill={INK} />
-    <Shape d="M-4 0H4L0 7Z" fill="#d9822b" />
-  </Drawing>
-);
-
 export const HomePicture = () => (
   <Drawing box="0 0 30 30">
     <rect x="6" y="13" width="18" height="14" rx="3" fill="#ffefc9" stroke={INK} strokeWidth={1.5} />

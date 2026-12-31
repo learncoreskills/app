@@ -21,9 +21,9 @@ export const REGION_PLACEHOLDER = "__REGION__";
 export const CONTACT_EMAIL_PLACEHOLDER = "__CONTACT_EMAIL__";
 
 export const siteConfig: SiteConfig = {
-  publisherName: "learnCoreSkills",
+  publisherName: "Imki",
   region: "Europe / France",
-  contactEmail: "mail@learncoreskills.com",
+  contactEmail: "mail@imki.org",
   donationUrl: "",
   // Public token of the Cloudflare Web Analytics site (manual snippet, never automatic injection).
   analyticsToken: "5680eefd111644948272f3fdbf983bd2",

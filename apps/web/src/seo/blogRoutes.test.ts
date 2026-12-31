@@ -60,8 +60,9 @@ describe("blog routes (058: language-true, counterpart-only hreflang)", () => {
     const fr = postRoutes().find((r) => r.sourceId === "2026-10-20-place-value.fr")!;
     const { hreflangAlternates, structuredData } = pageMetadataFor(fr);
     expect(hreflangAlternates).toEqual([
-      { lang: "en", url: "https://learncoreskills.com/en/blog/2026-10-20-place-value.en" },
-      { lang: "x-default", url: "https://learncoreskills.com/en/blog/2026-10-20-place-value.en" },
+      { lang: "fr", url: "https://imki.org/fr/blog/2026-10-20-place-value.fr" },
+      { lang: "en", url: "https://imki.org/en/blog/2026-10-20-place-value.en" },
+      { lang: "x-default", url: "https://imki.org/en/blog/2026-10-20-place-value.en" },
     ]);
     expect(structuredData?.inLanguage).toBe("fr");
   });
@@ -84,13 +85,13 @@ describe("blog routes (058: language-true, counterpart-only hreflang)", () => {
   it("lists every post in the sitemap under its own language, with counterpart alternates", () => {
     const entries = sitemapEntriesFrom(allRoutes());
     const locs = entries.map((e) => e.loc);
-    expect(locs).toContain("https://learncoreskills.com/fr/blog/2026-10-20-place-value.fr");
-    expect(locs).toContain("https://learncoreskills.com/en/blog/2026-10-20-english-only.en");
-    expect(locs).not.toContain("https://learncoreskills.com/fr/blog/2026-10-20-english-only.fr");
+    expect(locs).toContain("https://imki.org/fr/blog/2026-10-20-place-value.fr");
+    expect(locs).toContain("https://imki.org/en/blog/2026-10-20-english-only.en");
+    expect(locs).not.toContain("https://imki.org/fr/blog/2026-10-20-english-only.fr");
     expect(locs.some((l) => l.includes("/fr/blog/kicking-off"))).toBe(false);
 
     const xml = buildSitemapXml(entries);
-    expect(xml).toContain('hreflang="x-default" href="https://learncoreskills.com/en/blog/2026-10-20-place-value.en"');
+    expect(xml).toContain('hreflang="x-default" href="https://imki.org/en/blog/2026-10-20-place-value.en"');
     const englishOnly = xml.split("<url>").find((b) => b.includes("2026-10-20-english-only.en"))!;
     expect(englishOnly).not.toContain("hreflang");
   });

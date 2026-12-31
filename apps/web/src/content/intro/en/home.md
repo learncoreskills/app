@@ -1,6 +1,6 @@
 ## What to look for in a practice site
 
-Children learn core skills best in short, frequent sessions where every answer is checked straight away. A site that only shows videos, or that marks a worksheet days later, leaves a child guessing about what went right. Learn Core Skills is built around the opposite idea: a child answers one question at a time, sees at once whether it was correct, and gets a kind explanation when it was not.
+Children learn core skills best in short, frequent sessions where every answer is checked straight away. A site that only shows videos, or that marks a worksheet days later, leaves a child guessing about what went right. Imki is built around the opposite idea: a child answers one question at a time, sees at once whether it was correct, and gets a kind explanation when it was not.
 
 ## How mastery works here
 

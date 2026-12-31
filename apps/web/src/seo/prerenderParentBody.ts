@@ -38,7 +38,7 @@ const PARENT: Record<Language, PageCopy> = {
         h2: "You stay in control",
         paragraphs: [
           "You can delete a child's profile and results at any time; the site asks for confirmation because this cannot be undone. Clearing your browser data removes them too, so export first if you want to keep them.",
-          "Optional practice notes, which help improve the activities, are off until a parent turns them on, and turning them off deletes them. Children's activity screens never show advertising.",
+          "Optional practice notes, which help improve the activities, are off until a parent turns them on, and turning them off deletes them. The site shows no advertising.",
         ],
       },
     ],
@@ -72,7 +72,7 @@ const PARENT: Record<Language, PageCopy> = {
         h2: "Vous gardez le contrôle",
         paragraphs: [
           "Vous pouvez supprimer le profil et les résultats d'un enfant à tout moment ; le site demande une confirmation, car cette action est irréversible. Effacer les données du navigateur les supprime aussi : exportez d'abord si vous souhaitez les garder.",
-          "Les notes d'exercice facultatives, qui aident à améliorer les activités, restent désactivées tant qu'un parent ne les active pas, et les désactiver les efface. Les écrans d'activités des enfants n'affichent jamais de publicité.",
+          "Les notes d'exercice facultatives, qui aident à améliorer les activités, restent désactivées tant qu'un parent ne les active pas, et les désactiver les efface. Le site n'affiche aucune publicité.",
         ],
       },
     ],
@@ -89,11 +89,11 @@ export const MATH_TIPS_PATH = "/mathematics/math-tips";
 
 export const MATH_TIPS_META: Record<Language, { title: string; description: string }> = {
   en: {
-    title: "Mental math tips — learnCoreSkills",
+    title: "Mental math tips — Imki",
     description: "Learn a mental math trick, try it, then race the clock. Short lessons with printable worksheets.",
   },
   fr: {
-    title: "Astuces de calcul mental — learnCoreSkills",
+    title: "Astuces de calcul mental — Imki",
     description: "Apprends une astuce de calcul mental, essaie-la, puis défie le chronomètre. Leçons courtes et fiches à imprimer.",
   },
 };

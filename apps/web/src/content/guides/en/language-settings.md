@@ -8,7 +8,7 @@ order: 7
 ---
 ## Two languages, one site
 
-learnCoreSkills is available in English and in French. This is more than a translated menu: the names and descriptions of topics, skills and activities, the messages your child sees during a game and the help pages you are reading now all exist in both languages. It is handy for families who speak both, for children in a French-immersion class, or for a child who is practising in the language they study in at school.
+Imki is available in English and in French. This is more than a translated menu: the names and descriptions of topics, skills and activities, the messages your child sees during a game and the help pages you are reading now all exist in both languages. It is handy for families who speak both, for children in a French-immersion class, or for a child who is practising in the language they study in at school.
 
 ## How to switch
 

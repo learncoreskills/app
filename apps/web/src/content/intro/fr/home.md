@@ -1,6 +1,6 @@
 ## Ce qu'il faut chercher dans un site de pratique
 
-Les enfants apprennent le mieux les compétences de base par de courtes séances fréquentes où chaque réponse est vérifiée tout de suite. Un site qui ne propose que des vidéos, ou qui corrige une feuille d'exercices quelques jours plus tard, laisse l'enfant deviner ce qui était juste. Learn Core Skills repose sur l'idée contraire : l'enfant répond à une question à la fois, voit aussitôt si sa réponse était bonne et reçoit une explication bienveillante quand elle ne l'était pas.
+Les enfants apprennent le mieux les compétences de base par de courtes séances fréquentes où chaque réponse est vérifiée tout de suite. Un site qui ne propose que des vidéos, ou qui corrige une feuille d'exercices quelques jours plus tard, laisse l'enfant deviner ce qui était juste. Imki repose sur l'idée contraire : l'enfant répond à une question à la fois, voit aussitôt si sa réponse était bonne et reçoit une explication bienveillante quand elle ne l'était pas.
 
 ## Comment fonctionne la maîtrise ici
 

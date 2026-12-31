@@ -1,6 +1,6 @@
 # Contact
 
-You can reach the person who runs learnCoreSkills by email at {{contactEmail}}.
+You can reach the person who runs Imki by email at {{contactEmail}}.
 
 Write to us if you have a question about how the site works, spot a mistake in an activity or an article, want to suggest a skill or a topic, or would like to ask about your privacy. We read every message and reply as soon as we can, usually within a few days.
 

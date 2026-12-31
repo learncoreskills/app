@@ -24,8 +24,8 @@ import type {
   SyllabusItemRouteDescriptor,
 } from "./types.js";
 
-const SITE_ORIGIN = "https://learncoreskills.com";
-const SITE_NAME = "Learn Core Skills";
+const SITE_ORIGIN = "https://imki.org";
+const SITE_NAME = "Imki";
 const DEFAULT_SOCIAL_IMAGE = `${SITE_ORIGIN}/social-default.png`;
 const ORGANIZATION_LOGO = `${SITE_ORIGIN}/icon-512.png`;
 
@@ -171,19 +171,39 @@ function canonicalUrlFor(route: RouteDescriptor): string {
 }
 
 function hreflangAlternatesFor(route: RouteDescriptor): PageMetadata["hreflangAlternates"] {
+  // Every page that has a translation names itself, the other language and x-default = English.
   if (route.kind === "blogPost") {
-    // Only true counterparts (same slug, other language) plus x-default = English (contract §3).
+    // Only true counterparts (same slug, other language) (contract §3).
     const post = blogPosts.find((p) => p.id === route.sourceId);
     const twin = post !== undefined ? counterpart(post, blogPosts) : undefined;
     if (post === undefined || twin === undefined) return [];
     const english = post.lang === "en" ? post : twin;
+    const urlOf = (p: { lang: string; id: string }): string => `${SITE_ORIGIN}/${p.lang}/blog/${p.id}`;
     return [
-      { lang: twin.lang, url: `${SITE_ORIGIN}/${twin.lang}/blog/${twin.id}` },
-      { lang: "x-default", url: `${SITE_ORIGIN}/en/blog/${english.id}` },
+      { lang: post.lang, url: urlOf(post) },
+      { lang: twin.lang, url: urlOf(twin) },
+      { lang: "x-default", url: urlOf(english) },
     ];
   }
   const other = OTHER_LANGUAGE[route.lang];
-  return [{ lang: other, url: `${SITE_ORIGIN}/${other}${route.path === "/" ? "" : route.path}` }];
+  const urlIn = (lang: Language): string => canonicalUrlFor({ ...route, lang });
+  return [
+    { lang: route.lang, url: urlIn(route.lang) },
+    { lang: other, url: urlIn(other) },
+    { lang: "x-default", url: urlIn("en") },
+  ];
+}
+
+/** One preview image per page family and language (100 FR-010). */
+function socialImageFor(route: RouteDescriptor): string {
+  const subjectId = (route as Partial<SyllabusItemRouteDescriptor>).subjectId ?? route.sourceId;
+  const family =
+    route.kind === "blogPost" || route.kind === "blogIndex" || route.kind === "guide"
+      ? "articles"
+      : route.kind === "home" || subjectId === "mathematics"
+        ? "maths"
+        : undefined;
+  return family === undefined ? DEFAULT_SOCIAL_IMAGE : `${SITE_ORIGIN}/social-${family}${route.lang === "fr" ? "-fr" : ""}.png`;
 }
 
 function buildMetadata(
@@ -197,7 +217,7 @@ function buildMetadata(
   },
 ): PageMetadata {
   const url = canonicalUrlFor(route);
-  const image = options.image ?? DEFAULT_SOCIAL_IMAGE;
+  const image = options.image ?? socialImageFor(route);
   return {
     title,
     description,
@@ -299,8 +319,8 @@ export function pageMetadataFor(route: RouteDescriptor): PageMetadata {
       const title = `${subjectLabel} — ${gradeLabel} (${tabLabel})`;
       const description =
         route.lang === "fr"
-          ? `${tabLabel} de ${subjectLabel} pour ${gradeLabel} sur Learn Core Skills.`
-          : `${subjectLabel} ${tabLabel.toLowerCase()} for ${gradeLabel} on Learn Core Skills.`;
+          ? `${tabLabel} de ${subjectLabel} pour ${gradeLabel} sur Imki.`
+          : `${subjectLabel} ${tabLabel.toLowerCase()} for ${gradeLabel} on Imki.`;
       return buildMetadata(route, title, truncateForMeta(description), { type: "website" });
     }
 
