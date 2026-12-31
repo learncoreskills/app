@@ -222,13 +222,14 @@ describe("a round (095 BUG-1, FRAME-5)", () => {
     expect(screen.getByRole("button", { name: "play 10" })).toBeInTheDocument();
   });
 
-  it("finds the island's friend with the first finished game", async () => {
+  it("finds no friend with the first finished game on an island with maternelle games", async () => {
     const user = userEvent.setup();
     open("/en/mathematics/number-sense", { stars: {}, friends: [], crew: [] });
     await user.click(main());
     await user.click(screen.getByRole("button", { name: "play 10" }));
-    expect(await screen.findByText("You found Tizon!")).toBeInTheDocument();
-    expect(getQuest(child)).toMatchObject({ friends: ["tizon"], crew: ["tizon"] });
+    expect(await screen.findByRole("button", { name: "Next adventure" })).toBeInTheDocument();
+    expect(screen.queryByText("You found Tizon!")).not.toBeInTheDocument();
+    expect(getQuest(child)).toMatchObject({ friends: [], crew: [] });
   });
 
   it("grows the friend with the last star, to the step of the grade", async () => {

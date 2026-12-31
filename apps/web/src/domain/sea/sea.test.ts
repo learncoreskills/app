@@ -70,8 +70,9 @@ describe("the friend of an island (097)", () => {
   it("takes the step of the highest finished grade, lower grades counting as done", () => {
     expect(friendLook(graded({ K: 0, G2: 3, G6: 0 }), "ns")).toBe(3);
     expect(friendLook(graded({ K: 3, G2: 0 }), "ns")).toBe(1);
-    // Trying the island gives the friend of its first grade, never the grown one.
-    expect(friendLook(graded({ K: 2 }), "ns")).toBe(1);
+    // With maternelle games, the friend is only found by finishing them all.
+    expect(friendLook(graded({ K: 2 }), "ns")).toBe(0);
+    // Without, trying the island gives the friend of its first grade, never the grown one.
     expect(friendLook(graded({ G1: 1, G2: 0 }), "ns")).toBe(2);
     expect(friendLook(graded({ G1: 0, G2: 0 }), "ns")).toBe(0);
     // The last grade an island has gives the grown friend.

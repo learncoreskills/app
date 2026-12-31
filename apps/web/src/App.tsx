@@ -45,6 +45,9 @@ const DocsLayout = lazy(() =>
 const ParentArea = lazy(() =>
   import("./components/parent/ParentArea.js").then((m) => ({ default: m.ParentArea })),
 );
+const AdminFriendsPage = lazy(() =>
+  import("./components/parent/AdminFriendsPage.js").then((m) => ({ default: m.AdminFriendsPage })),
+);
 const BackupPage = lazy(() =>
   import("./components/parent/BackupPage.js").then((m) => ({ default: m.BackupPage })),
 );
@@ -290,6 +293,7 @@ function LanguageRoutes() {
         <Route path="/parent" element={<ParentArea />} />
         <Route path="/parent/backup" element={<BackupPage />} />
         <Route path="/parent/community" element={<CommunityPage />} />
+        <Route path="/admin/friends" element={<AdminFriendsPage />} />
         <Route path="/atlas" element={<AtlasRedirect />} />
         <Route path="/atlas/:world" element={<AtlasRedirect />} />
         <Route path="/atlas/:world/:grade" element={<AtlasRedirect />} />

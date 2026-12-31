@@ -15,6 +15,8 @@ export interface SiteConfig {
   analyticsToken: string;
   /** 099 US6: stays false until the owner records the legal review (ADR-0010, FR-020) and sets up the service. */
   communityEnabled: boolean;
+  /** Temporary owner tools under /admin (delete friends). Set to false to turn them off. */
+  adminEnabled: boolean;
 }
 
 export const REGION_PLACEHOLDER = "__REGION__";
@@ -28,4 +30,5 @@ export const siteConfig: SiteConfig = {
   // Public token of the Cloudflare Web Analytics site (manual snippet, never automatic injection).
   analyticsToken: "5680eefd111644948272f3fdbf983bd2",
   communityEnabled: false,
+  adminEnabled: true,
 };

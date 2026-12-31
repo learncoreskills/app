@@ -213,6 +213,13 @@ export function befriend(quest: Quest, creature: CreatureId, look: Look = 1): Qu
   };
 }
 
+export function removeFriend(quest: Quest, creature: CreatureId): Quest {
+  const friendLooks = { ...quest.friendLooks };
+  delete friendLooks[creature];
+  const others = (ids: readonly CreatureId[]) => ids.filter((id) => id !== creature);
+  return { ...quest, friends: others(quest.friends), crew: others(quest.crew), friendLooks };
+}
+
 /** The quest as plain data for an export or a backup, or null when the child never started one. */
 export function questForExport(childId: string): Quest | null {
   const quest = getQuest(childId);

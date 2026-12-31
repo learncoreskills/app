@@ -40,14 +40,16 @@ export function keepsakes(stops: readonly AtlasCountry[]): Keepsake[] {
 }
 
 /**
- * The step the island's friend is at: the highest grade with three stars everywhere. Trying the island (one game
- * finished, so one star) already gives the friend of its first grade; 0 while nothing was finished.
+ * The step the island's friend is at: the highest grade with three stars everywhere; 0 before that. An island with
+ * no maternelle games has nothing a young child can finish, so trying it (one star) already gives the friend of
+ * its first grade.
  */
 export function friendLook(atlas: Atlas, world: string): Look | 0 {
   const grades = gradesOf(atlas, world);
   const done = [...grades].reverse().find((tier) => lowest(stopsAt(atlas, world, tier)) === 3);
   const tried = grades.some((tier) => stopsAt(atlas, world, tier).some((s) => s.stars > 0));
-    if (done !== undefined) return lookAt(ATLAS_TIERS.indexOf(done), done === grades.at(-1));
+  if (done !== undefined) return lookAt(ATLAS_TIERS.indexOf(done), done === grades.at(-1));
+  if (grades.includes("K")) return 0;
   // The gift is never the grown friend, even on an island with a single grade.
   return tried ? lookAt(ATLAS_TIERS.indexOf(grades[0]!), false) : 0;
 }

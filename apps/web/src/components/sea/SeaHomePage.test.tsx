@@ -131,10 +131,11 @@ describe("the collection (096)", () => {
     expect(portrait()).toBe(now);
   });
 
-  it("gives the friend's card as soon as one game of its island is finished", async () => {
+  it("gives no friend for one finished game on an island with maternelle games", async () => {
     const [game] = deriveAtlas([], allCompetencies, "en").worlds.find((w) => w.id === "ns")!.continents.find((c) => c.tier === "G2")!.countries;
     open("/en/collection", { friends: [], crew: [], stars: { [`G2/${game!.key}`]: 1 } });
-    await waitFor(() => expect(document.querySelector('[data-creature="tizon"]')).toHaveAttribute("data-state", "full"));
+    await waitFor(() => expect(document.querySelector('[data-creature="tizon"]')).toHaveAttribute("data-state", "empty"));
+    expect(getQuest(child).friends).toEqual([]);
   });
 
   it("opens a friend's page, where it comes aboard or rests", async () => {
