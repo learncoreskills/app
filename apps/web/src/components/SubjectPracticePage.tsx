@@ -8,6 +8,7 @@ import { exerciseName, exercises } from "../domain/session/exerciseRegistry.js";
 import { useChildGrade } from "../hooks/useChildGrade.js";
 import { useMasterySignals } from "../hooks/useMasterySignals.js";
 import { useProfiles } from "../hooks/useProfiles.js";
+import { GUEST_ID } from "../storage/guest.js";
 import { NotFoundPage } from "./NotFoundPage.js";
 import { useSubjectLoadState } from "../hooks/useSubjectLoadState.js";
 import { tipKey } from "../i18n/seaStrings.js";
@@ -200,10 +201,10 @@ export function SubjectPracticePage() {
     itemSlug?: string;
     activitySlug?: string;
   }>();
-  const { activeChildId } = useProfiles();
-  const { currentGrade: schoolGrade } = useChildGrade(activeChildId);
+  const childId = useProfiles().activeChildId ?? GUEST_ID;
+  const { currentGrade: schoolGrade } = useChildGrade(childId);
   const readMasterySignals = useMasterySignals();
-  const { quest } = useQuest(activeChildId);
+  const { quest } = useQuest(childId);
   const { t, lang } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
@@ -339,7 +340,7 @@ export function SubjectPracticePage() {
   if (legacyMathShape || topicLevelOnNonMath) {
     return <NotFoundPage />;
   }
-  if (activeChildId === null || pageSource.kind === "not-found") {
+  if (pageSource.kind === "not-found") {
     return <Navigate to={`/${lang}/`} replace />;
   }
 
@@ -479,7 +480,7 @@ export function SubjectPracticePage() {
   }
 
   // 095: every activity is played inside the one frame of the game, whatever page it was started from.
-  function renderSession(session: SessionScreen, childId: string) {
+  function renderSession(session: SessionScreen) {
     // 094: a standalone game plays on its own screen; every other activity goes through the question session.
     const only = session.selections.length === 1 ? session.selections[0]! : undefined;
     const exercise = only === undefined ? undefined : exercises.find((e) => e.key === only.exerciseKey);
@@ -567,7 +568,7 @@ export function SubjectPracticePage() {
   let passedTotal: { passed: number; total: number } | undefined;
   if (screen.name === "tabs") {
     if (pageSource.kind === "tracked") {
-      const signals = readMasterySignals(activeChildId);
+      const signals = readMasterySignals(childId);
       const built = buildMathematicsSyllabusGrade(
         signals,
         allCompetencies,
@@ -641,7 +642,7 @@ export function SubjectPracticePage() {
   const filteredActivities = gradeActivities.filter((activity) => needle === "" || matches(activity.label));
   const showStatusFilter = passedTotal !== undefined;
 
-  if (screen.name === "session") return renderSession(screen, activeChildId);
+  if (screen.name === "session") return renderSession(screen);
 
   return (
     <main className="app-shell">

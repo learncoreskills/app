@@ -11,6 +11,7 @@ import { deleteChildProgress } from "@learncoreskills/progress-store";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
 import { leave } from "../community/client.js";
+import { GUEST_ID, adoptGuestProgress } from "../storage/guest.js";
 import { disableSignals } from "../storage/practiceSignals.js";
 import { clear, hydrateProgress } from "../storage/progressCache.js";
 import { deleteQuest } from "../storage/quest.js";
@@ -40,7 +41,7 @@ function useProfilesState(): UseProfilesResult {
 
   // Load the active child's history from IndexedDB at start and whenever the child changes.
   useEffect(() => {
-    if (activeChildId !== null) void hydrateProgress(activeChildId);
+    void hydrateProgress(activeChildId ?? GUEST_ID);
   }, [activeChildId]);
 
   /** Re-reads both pieces of state from storage — used after a write made outside this hook (e.g. a child import). */
@@ -50,7 +51,10 @@ function useProfilesState(): UseProfilesResult {
   }
 
   function createProfile(alias: string, birthYear?: number): void {
+    const first = listChildProfiles(window.localStorage).length === 0;
     createChildProfile(window.localStorage, alias, birthYear);
+    const created = getActiveChildId(window.localStorage);
+    if (first && created !== null) void adoptGuestProgress(created);
     refresh();
   }
 

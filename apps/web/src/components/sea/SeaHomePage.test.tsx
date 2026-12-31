@@ -196,10 +196,10 @@ describe("the collection (096)", () => {
     expect(path()).toBe("/en/collection");
   });
 
-  it("asks who is playing when nobody is", () => {
+  it("lets a guest in, captain first (100 FR-001)", () => {
     window.localStorage.clear();
     open("/en/collection", null);
-    expect(owl()).toHaveTextContent("Who is sailing today?");
+    expect(owl()).toHaveTextContent("Make the captain look the way you like.");
   });
 });
 

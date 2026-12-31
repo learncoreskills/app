@@ -102,11 +102,10 @@ describe("the map (095 FRAME-2)", () => {
     expect(path()).toBe("/en/elsewhere");
   });
 
-  it("asks for a player when nobody is playing", () => {
+  it("lets a guest in, captain first (100 FR-001)", () => {
     window.localStorage.clear();
     open("/en/mathematics", null);
-    expect(screen.getByRole("status")).toHaveTextContent(/\w/);
-    expect(main()).toHaveTextContent("Choose a player");
+    expect(main()).toHaveTextContent("Done");
   });
 });
 

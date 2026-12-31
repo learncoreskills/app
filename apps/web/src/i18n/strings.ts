@@ -7990,15 +7990,14 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
       "Learn Core Skills gives your child bite-sized practice in the core skills to master before middle school, mapped to a real school syllabus, right in the browser. Mathematics is available now, with more subjects on the way.",
     "homeIntro.freeStatement": "It's completely free — no signup and no payment required.",
     "homeIntro.syncNote":
-      "Progress is saved on this device, and you can move it to another one anytime with export and import, for free. " +
-      "One optional extra may be offered later for a fee: automatic syncing of progress across devices.",
+      "Progress is saved on this device, and you can move it to another one anytime with export and import, for free.",
     "homeIntro.howItWorksHeading": "How it works",
     "homeIntro.howItWorksBody":
       "Add a child below (just a name, no account needed), pick a grade, and start practicing. " +
       "Every activity tracks progress against a real syllabus, so you can see what's mastered and " +
       "what's next — at home, through the end of elementary school.",
     "homeIntro.teaserHeading": "A few of the math topics available now",
-    "homeIntro.cta": "Get started",
+    "homeIntro.cta": "Play now",
     "homeIntro.step1Title": "Add your child",
     "homeIntro.step2Title": "Pick a grade",
     "homeIntro.step3Title": "Practice and track progress",
@@ -12150,8 +12149,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
       "Learn Core Skills propose à votre enfant des exercices courts pour maîtriser les compétences de base avant l'entrée au collège, alignés sur un vrai programme scolaire, directement dans le navigateur. Les mathématiques sont disponibles dès maintenant, d'autres matières suivront.",
     "homeIntro.freeStatement": "C'est entièrement gratuit — aucune inscription, aucun paiement requis.",
     "homeIntro.syncNote":
-      "La progression est enregistrée sur cet appareil, et vous pouvez la transférer vers un autre à tout moment par export et import, gratuitement. " +
-      "Une option supplémentaire pourrait être proposée plus tard, moyennant un coût : la synchronisation automatique de la progression entre appareils.",
+      "La progression est enregistrée sur cet appareil, et vous pouvez la transférer vers un autre à tout moment par export et import, gratuitement.",
     "homeIntro.howItWorksHeading": "Comment ça marche",
     "homeIntro.howItWorksBody":
       "Ajoutez un enfant ci-dessous (juste un prénom, aucun compte requis), choisissez un niveau, " +
@@ -12159,7 +12157,7 @@ export const strings: Record<Language, Record<PlainStringKey, string> & { [K in 
       "programme, pour voir ce qui est maîtrisé et ce qui suit — à la maison, jusqu'à la fin de " +
       "l'école primaire.",
     "homeIntro.teaserHeading": "Quelques sujets de mathématiques disponibles maintenant",
-    "homeIntro.cta": "Commencer",
+    "homeIntro.cta": "Jouer maintenant",
     "homeIntro.step1Title": "Ajoutez votre enfant",
     "homeIntro.step2Title": "Choisissez un niveau",
     "homeIntro.step3Title": "Pratiquez et suivez les progrès",

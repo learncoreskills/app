@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 import { allCompetencies } from "../domain/curriculum/curriculum.js";
 import { resolveContent } from "../i18n/contentStrings.js";
 import { useTranslation } from "../i18n/useTranslation.js";
@@ -131,9 +133,9 @@ export function HomeIntro() {
             <CheckIcon />
             {t("homeIntro.freeStatement")}
           </p>
-          <a href="#switch-kid-alias-input" className="btn btn-lg home-intro-cta">
+          <Link to={`/${lang}/mathematics`} className="btn btn-lg home-intro-cta">
             {t("homeIntro.cta")} <span aria-hidden="true">→</span>
-          </a>
+          </Link>
           <p className="home-intro-sync-note">{t("homeIntro.syncNote")}</p>
         </div>
         <HeroIllustration />

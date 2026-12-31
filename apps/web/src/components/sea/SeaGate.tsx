@@ -1,23 +1,7 @@
-import { useNavigate } from "react-router-dom";
-
 import { useQuest } from "../../hooks/useQuest.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
 import { CaptainMaker } from "./CaptainMaker.js";
-import { OwlSays, SeaFrame, type Crumb } from "./SeaFrame.js";
-
-/** Before any screen of the game: nobody is playing yet. */
-export function NoPlayer({ crumbs, title }: { crumbs: Crumb[]; title: string }) {
-  const { t, lang } = useTranslation();
-  const navigate = useNavigate();
-  return (
-    <SeaFrame crumbs={crumbs} stars={0}>
-      <div className="sea-sheet">
-        <h1>{title}</h1>
-        <OwlSays say={t("sea.noChild")} action={{ label: t("sea.chooseChild"), onClick: () => navigate(`/${lang}/#switch-kid`) }} />
-      </div>
-    </SeaFrame>
-  );
-}
+import { SeaFrame } from "./SeaFrame.js";
 
 /** Before any screen of the game: the child makes a captain. The page itself follows. */
 export function FirstCaptain({ childId, stars }: { childId: string; stars: number }) {

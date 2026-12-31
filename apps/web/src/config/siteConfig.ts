@@ -25,7 +25,7 @@ export const siteConfig: SiteConfig = {
   region: "Europe / France",
   contactEmail: "mail@learncoreskills.com",
   donationUrl: "",
-  // TODO(owner): paste the token of the Cloudflare Web Analytics site (manual snippet, not automatic injection).
-  analyticsToken: "",
+  // Public token of the Cloudflare Web Analytics site (manual snippet, never automatic injection).
+  analyticsToken: "5680eefd111644948272f3fdbf983bd2",
   communityEnabled: false,
 };

@@ -1,3 +1,4 @@
+import { GUEST_ID } from "../storage/guest.js";
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 
@@ -9,7 +10,7 @@ import { isLessonDone, isLessonUnlocked, loadMathTipsProgress } from "../storage
 import "./MathTipsPage.css";
 
 /** Id used for progress when no child profile is active. */
-export const GUEST_ID = "guest";
+export { GUEST_ID };
 
 /** 089/091: the stages of mental-math technique lessons, with locked/open/done state, stars and best time. */
 export function MathTipsListPage() {

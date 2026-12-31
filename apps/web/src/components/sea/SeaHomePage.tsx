@@ -7,11 +7,12 @@ import { useFriends } from "../../hooks/useFriends.js";
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { useQuest } from "../../hooks/useQuest.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
+import { GUEST_ID } from "../../storage/guest.js";
 import { CaptainMaker } from "./CaptainMaker.js";
 import { HomePicture } from "./drawings/shapes.js";
 import { SeaCollection, SeaCreaturePage } from "./SeaCollection.js";
 import { OwlSays, SeaFrame, type Crumb } from "./SeaFrame.js";
-import { FirstCaptain, NoPlayer } from "./SeaGate.js";
+import { FirstCaptain } from "./SeaGate.js";
 import { SeasHome } from "./SeasHome.js";
 import { SeaStage } from "./SeaStage.js";
 import { COLLECTION_PATH, HOME_PATH, useSail } from "./seaNav.js";
@@ -32,7 +33,7 @@ export function SeaHomePage({ screen, card }: SeaHomePageProps) {
   const { t } = useTranslation();
   const sail = useSail();
   const { children, activeChildId } = useProfiles();
-  const childId = children.find((c) => c.id === activeChildId)?.id ?? null;
+  const childId = children.find((c) => c.id === activeChildId)?.id ?? GUEST_ID;
   // Also starts loading the open subjects, so their maps are there sooner.
   const seas = useAtlases(childId, useOpenSeas());
   const ready = seas.every((s) => s.ready);
@@ -44,7 +45,6 @@ export function SeaHomePage({ screen, card }: SeaHomePageProps) {
   const stars = ready ? loaded.reduce((sum, atlas) => sum + atlas.stars, 0) : Object.values(quest.stars).reduce<number>((sum, n) => sum + n, 0);
 
   const homeCrumb: Crumb = { label: t("sea.home.short"), icon: <HomePicture />, onBack: () => sail.up("home", HOME_PATH) };
-  if (childId === null) return <NoPlayer crumbs={[homeCrumb]} title={t(screen === "home" ? "sea.home.title" : "sea.collection.title")} />;
   if (quest.captain === null) return <FirstCaptain childId={childId} stars={stars} />;
   const captain = quest.captain;
 

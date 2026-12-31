@@ -25,7 +25,7 @@ import {
   UNLOCK_ACCURACY,
   type Stars,
 } from "../storage/mathTipsProgress.js";
-import { GUEST_ID } from "./MathTipsListPage.js";
+import { GUEST_ID } from "../storage/guest.js";
 import "./MathTipsPage.css";
 
 type Phase = "learn" | "try" | "speed" | "result";

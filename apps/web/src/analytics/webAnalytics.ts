@@ -34,7 +34,7 @@ export function loadAnalytics(config: SiteConfig = siteConfig): boolean {
   if (config.analyticsToken === "") return false;
   if (loaded) return true;
   const script = document.createElement("script");
-  script.defer = true;
+  script.type = "module";
   script.src = BEACON_SRC;
   script.setAttribute("data-cf-beacon", JSON.stringify({ token: config.analyticsToken, spa: false }));
   document.head.appendChild(script);

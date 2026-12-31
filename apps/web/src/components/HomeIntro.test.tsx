@@ -40,13 +40,14 @@ describe("HomeIntro", () => {
   );
 
   it.each(["en", "fr"] as const)(
-    "clarifies that only cross-device sync may be paid later (%s)",
+    "says progress can be moved for free and promises no paid feature (%s)",
     (lang) => {
       renderIntro(lang);
       const note = document.querySelector(".home-intro-sync-note");
       expect(note).toBeInTheDocument();
       expect(note?.textContent).toMatch(lang === "en" ? /export and import/ : /export et import/);
       expect(note?.textContent).not.toMatch(/homeIntro\./);
+      expect(note?.textContent).not.toMatch(/fee|coût/);
     },
   );
 

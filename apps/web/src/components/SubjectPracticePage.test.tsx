@@ -141,9 +141,9 @@ beforeEach(() => {
 });
 
 describe("SubjectPracticePage", () => {
-  it("redirects to home when there is no active child (022-home-subjects-navigation FR-008)", () => {
+  it("opens the page with no child profile: guest play (100 FR-001)", () => {
     renderAt("/mathematics");
-    expect(screen.getByText("home page")).toBeInTheDocument();
+    expect(screen.queryByText("home page")).not.toBeInTheDocument();
   });
 
   it("redirects to home for a truly unknown subject id, even with an active child (FR-009)", () => {
@@ -489,9 +489,9 @@ describe("SubjectPracticePage", () => {
       expect(window.location.search).toBe("");
     });
 
-    it("still redirects home for a deep link with no active child", () => {
+    it("opens a deep link with no child profile (100 FR-001)", () => {
       renderAtDeepLink(`/en/mathematics/k/geo/${slugOf(K_GEO)}`);
-      expect(screen.getByText("home page")).toBeInTheDocument();
+      expect(screen.queryByText("home page")).not.toBeInTheDocument();
     });
   });
 

@@ -13,13 +13,14 @@ import { useFriends } from "../../hooks/useFriends.js";
 import { useProfiles } from "../../hooks/useProfiles.js";
 import { useQuest } from "../../hooks/useQuest.js";
 import { useTranslation } from "../../i18n/useTranslation.js";
+import { GUEST_ID } from "../../storage/guest.js";
 import { requestSeaCache } from "../../offline/register.js";
 import type { AtlasCountry } from "../../report/atlasModel.js";
 import { Landmark } from "./drawings/Landmark.js";
 import { HomePicture, MapPicture } from "./drawings/shapes.js";
 import { OwlSays, SeaFrame, type Crumb } from "./SeaFrame.js";
 import { SeaGame } from "./SeaGame.js";
-import { FirstCaptain, NoPlayer } from "./SeaGate.js";
+import { FirstCaptain } from "./SeaGate.js";
 import { SeaIsland } from "./SeaIsland.js";
 import { SeaWaiting } from "./SeaLoading.js";
 import { SeaMap } from "./SeaMap.js";
@@ -54,7 +55,7 @@ export function SeaPage({ sea, world: worldParam, grade: gradeParam, activity: a
   const sail = useSail();
   const { children, activeChildId } = useProfiles();
   const child = children.find((c) => c.id === activeChildId);
-  const childId = child?.id ?? null;
+  const childId = child?.id ?? GUEST_ID;
   const { atlas, ready } = useAtlas(childId, sea);
   const { currentGrade } = useChildGrade(childId);
   const { quest, change } = useQuest(childId);
@@ -68,7 +69,7 @@ export function SeaPage({ sea, world: worldParam, grade: gradeParam, activity: a
   const style = worldBySlug(sea, worldParam);
   const worldId = style?.id;
   useEffect(() => {
-    if (worldId !== undefined && childId !== null) change((q) => (q.boat === worldId ? q : { ...q, boat: worldId }));
+    if (worldId !== undefined) change((q) => (q.boat === worldId ? q : { ...q, boat: worldId }));
   }, [worldId, childId]);
 
   if (worldParam !== undefined && MOVED_SEA_SCREENS.has(worldParam)) {
@@ -77,7 +78,6 @@ export function SeaPage({ sea, world: worldParam, grade: gradeParam, activity: a
   const homeCrumb: Crumb = { label: t("sea.home.short"), icon: <HomePicture />, onBack: () => sail.up("home", HOME_PATH) };
   const mapCrumb: Crumb = { label: t("sea.map.short"), icon: <MapPicture />, onBack: () => sail.up(mapPlace(sea), sea.path) };
 
-  if (childId === null) return <NoPlayer crumbs={[homeCrumb, mapCrumb]} title={sea.name[lang]} />;
   if (quest.captain === null) return <FirstCaptain childId={childId} stars={atlas?.stars ?? 0} />;
   const captain = quest.captain;
 

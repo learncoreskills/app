@@ -15,7 +15,7 @@ import { useTranslation } from "../i18n/useTranslation.js";
 import { isLessonUnlocked, loadMathTipsProgress } from "../storage/mathTipsProgress.js";
 import { lessonName, techniqueName } from "./mathTipsLabels.js";
 import { QuestionRun } from "./MathTipsLessonPage.js";
-import { GUEST_ID } from "./MathTipsListPage.js";
+import { GUEST_ID } from "../storage/guest.js";
 import "./MathTipsPage.css";
 
 type Length = (typeof DRILL_LENGTHS)[number];
