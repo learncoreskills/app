@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 
 import { ATLAS_TIERS, GRADE_NAME, tierFromSegment } from "../../domain/atlas/atlasContinents.js";
@@ -19,47 +19,60 @@ import { Star } from "./drawings/shapes.js";
 import { FriendPanel } from "./FriendPanel.js";
 import { OwlSays } from "./SeaFrame.js";
 import { islandPath, useSail, worldVars, type Place } from "./seaNav.js";
+import { Bridge, Chest, Scenery, ZONE_KINDS, type ZoneKind } from "./zones.js";
 
 const STOP_HEIGHT = 158;
-const TITLE_HEIGHT = 62;
+const TITLE_HEIGHT = 132;
+const CHEST_HEIGHT = 84;
 /** Where the path swings to, in percent of its width. */
 const SWING = [50, 27, 50, 73];
 
-type Row =
-  | { kind: "title"; title: string; top: number; open: boolean }
-  | { kind: "stop"; stop: AtlasCountry; x: number; top: number; open: boolean; fresh: boolean };
+interface Spot {
+  stop: AtlasCountry;
+  x: number;
+  top: number;
+  open: boolean;
+  fresh: boolean;
+}
 
-/** Lays the stops out in teaching order, each skill under its own heading. What is not open yet is in the mist. */
-function layOut(stops: readonly AtlasCountry[]): { rows: Row[]; height: number } {
+/** One topic of the path: a place of its own, with its games. */
+interface Zone {
+  title: string;
+  kind: ZoneKind;
+  open: boolean;
+  spots: Spot[];
+  height: number;
+}
+
+/** Lays the stops out in teaching order, one place per skill. What is not open yet is in the clouds. */
+function layOut(stops: readonly AtlasCountry[], world: string): Zone[] {
   const topics = topicsOf(stops);
   const current = currentTopic(topics);
   const open = new Set(openStops(stops).map((s) => s.key));
-  const rows: Row[] = [];
-  let top = 0;
+  // Each island starts its voyage somewhere else.
+  const first = [...world].reduce((n, c) => n + c.charCodeAt(0), 0);
   let i = 0;
-  for (const [index, topic] of topics.entries()) {
-    rows.push({ kind: "title", title: topic.title, top, open: topic.stops.some((s) => open.has(s.key)) });
-    top += TITLE_HEIGHT;
-    // A topic that just opened comes out of the mist.
+  return topics.map((topic, index) => {
+    // A topic that just opened comes out of the clouds.
     const fresh = index === current && index > 0 && topic.stops.every((s) => s.stars === 0);
-    for (const stop of topic.stops) {
-      rows.push({ kind: "stop", stop, x: SWING[i % SWING.length]!, top, open: open.has(stop.key), fresh });
-      top += STOP_HEIGHT;
-      i += 1;
-    }
-  }
-  return { rows, height: top };
+    const spots = topic.stops.map((stop, n) => ({ stop, x: SWING[i++ % SWING.length]!, top: TITLE_HEIGHT + n * STOP_HEIGHT, open: open.has(stop.key), fresh }));
+    return {
+      title: topic.title,
+      kind: ZONE_KINDS[(first + index) % ZONE_KINDS.length]!,
+      open: topic.stops.some((s) => open.has(s.key)),
+      spots,
+      height: TITLE_HEIGHT + spots.length * STOP_HEIGHT + CHEST_HEIGHT,
+    };
+  });
 }
 
-/** The sandy path through the middle of every stop. x is a percentage, y is in pixels. */
-function pathThrough(rows: readonly Row[]): string {
-  let d = "";
-  let last: { x: number; y: number } | undefined;
-  for (const row of rows) {
-    if (row.kind !== "stop") continue;
-    const y = row.top + 42;
-    d += last === undefined ? `M${row.x} ${y}` : `C${last.x} ${(last.y + y) / 2} ${row.x} ${(last.y + y) / 2} ${row.x} ${y}`;
-    last = { x: row.x, y };
+/** The sandy path of one place, from the bridge it is reached by to the bridge it leaves by. y is in pixels. */
+function pathThrough({ spots, height }: Zone): string {
+  let last = { x: 50, y: 0 };
+  let d = "M50 0";
+  for (const { x, y } of [...spots.map((s) => ({ x: s.x, y: s.top + 42 })), { x: 50, y: height }]) {
+    d += `C${last.x} ${(last.y + y) / 2} ${x} ${(last.y + y) / 2} ${x} ${y}`;
+    last = { x, y };
   }
   return d;
 }
@@ -98,7 +111,7 @@ export function SeaIsland({ atlas, quest, captain, world, tier, questTier }: Sea
   const open = openStops(stops);
   const hunting = stops.length > 0 && stops.every((s) => s.stars > 0);
   const current = open.find((s) => s.stars === 0) ?? huntStop(stops, stuckGames(quest.tries, tier)) ?? stops[0];
-  const { rows, height } = layOut(stops);
+  const zones = layOut(stops, world);
   const progress = atlas.worlds.find((w) => w.id === world);
   const friend = friendOfWorld(world);
 
@@ -162,53 +175,70 @@ export function SeaIsland({ atlas, quest, captain, world, tier, questTier }: Sea
           <FriendPanel atlas={atlas} quest={quest} world={world} tier={tier} here={here} />
           {stops.length === 0 && <p className="sea-empty">{t("sea.island.empty")}</p>}
           {open.length < stops.length && <p className="sea-hidden">{t("sea.island.mist")}</p>}
-          <div className="sea-path" style={{ height }}>
-            <svg viewBox={`0 0 100 ${Math.max(1, height)}`} preserveAspectRatio="none" aria-hidden="true">
-              <path d={pathThrough(rows)} fill="none" stroke="#fffaf0" strokeWidth={16} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-            </svg>
-            {rows.map((row) => {
-              if (row.kind === "title") {
-                return row.open ? (
-                  <h2 key={`t-${row.title}`} style={{ top: row.top }}>
-                    <span>{row.title}</span>
-                  </h2>
-                ) : (
-                  <div key={`t-${row.title}`} className="sea-mist-title" style={{ top: row.top }} aria-hidden="true" />
-                );
-              }
-              const { stop } = row;
-              if (!row.open) {
-                return (
-                  <div key={stop.key} className="sea-stop sea-stop--mist" style={{ top: row.top, left: `${row.x}%` }} aria-hidden="true">
-                    <span className="sea-stop-disc" />
+          <div className="sea-path">
+            {zones.map((zone, index) => (
+              <Fragment key={zone.title}>
+                {index > 0 && <Bridge />}
+                <div className={zone.open ? "sea-zone" : "sea-zone sea-zone--mist"} data-zone={zone.kind} style={{ height: zone.height }}>
+                  <svg className="sea-zone-path" viewBox={`0 0 100 ${zone.height}`} preserveAspectRatio="none" aria-hidden="true">
+                    <path d={pathThrough(zone)} fill="none" stroke="#fffaf0" strokeWidth={16} strokeLinecap="round" strokeDasharray={zone.open ? undefined : "2 26"} vectorEffect="non-scaling-stroke" />
+                  </svg>
+                  <div className="sea-zone-sign">
+                    <p>{t(`sea.zone.${zone.kind}`)}</p>
+                    {zone.open ? (
+                      <h2>
+                        <span>{zone.title}</span>
+                      </h2>
+                    ) : (
+                      <div className="sea-mist-title" aria-hidden="true">
+                        {t("sea.zone.secret")}
+                      </div>
+                    )}
                   </div>
-                );
-              }
-              const state = stop.key === current?.key ? "current" : stop.stars > 0 ? "done" : "new";
-              return (
-                <Link
-                  key={stop.key}
-                  to={sail.to(stop.path)}
-                  state={sail.from(here)}
-                  className={row.fresh ? "sea-stop sea-stop--fresh" : "sea-stop"}
-                  data-stop={stop.key}
-                  data-state={state}
-                  data-stars={stop.stars}
-                  style={{ top: row.top, left: `${row.x}%` }}
-                  aria-label={t("sea.stop.label", {
-                    game: stop.activityLabel,
-                    state: `${t(`sea.stop.${state}`)}${stop.stars > 0 ? `, ${t("sea.stop.starsLabel", { stars: stop.stars })}` : ""}`,
+                  {zone.spots.map(({ stop, x, top }, n) => (
+                    <span key={stop.key} className={`sea-scenery sea-scenery--${x > 50 || (x === 50 && n % 2 === 0) ? "left" : "right"}`} style={{ top: top + 16 }}>
+                      <Scenery kind={zone.kind} />
+                    </span>
+                  ))}
+                  {zone.spots.map(({ stop, x, top, open: reachable, fresh }) => {
+                    if (!reachable) {
+                      return (
+                        <div key={stop.key} className="sea-stop sea-stop--mist" style={{ top, left: `${x}%` }} aria-hidden="true">
+                          <span className="sea-stop-disc">?</span>
+                        </div>
+                      );
+                    }
+                    const state = stop.key === current?.key ? "current" : stop.stars > 0 ? "done" : "new";
+                    return (
+                      <Link
+                        key={stop.key}
+                        to={sail.to(stop.path)}
+                        state={sail.from(here)}
+                        className={fresh ? "sea-stop sea-stop--fresh" : "sea-stop"}
+                        data-stop={stop.key}
+                        data-state={state}
+                        data-stars={stop.stars}
+                        style={{ top, left: `${x}%` }}
+                        aria-label={t("sea.stop.label", {
+                          game: stop.activityLabel,
+                          state: `${t(`sea.stop.${state}`)}${stop.stars > 0 ? `, ${t("sea.stop.starsLabel", { stars: stop.stars })}` : ""}`,
+                        })}
+                      >
+                        <span className="sea-stop-disc" aria-hidden="true">
+                          {stop.icon}
+                        </span>
+                        {state === "current" && <Boat look={captain} className="sea-stop-boat" />}
+                        {stop.stars > 0 && <StopStars stars={stop.stars} />}
+                        <span className="sea-stop-name">{stop.activityLabel}</span>
+                      </Link>
+                    );
                   })}
-                >
-                  <span className="sea-stop-disc" aria-hidden="true">
-                    {stop.icon}
+                  <span className="sea-zone-chest">
+                    <Chest open={zone.spots.every((spot) => spot.stop.stars > 0)} />
                   </span>
-                  {state === "current" && <Boat look={captain} className="sea-stop-boat" />}
-                  {stop.stars > 0 && <StopStars stars={stop.stars} />}
-                  <span className="sea-stop-name">{stop.activityLabel}</span>
-                </Link>
-              );
-            })}
+                </div>
+              </Fragment>
+            ))}
           </div>
         </div>
       </div>

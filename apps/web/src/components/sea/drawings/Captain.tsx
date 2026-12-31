@@ -1,5 +1,6 @@
 import { CLOTHES, EYE_COLOURS, HAIR_COLOURS, SKINS, type Captain } from "../../../domain/sea/captain.js";
-import { Drawing, INK, Oval, PAPER, Shape } from "./shapes.js";
+import { ShipHull, ShipRig } from "./Ship.js";
+import { Drawing, Oval, PAPER } from "./shapes.js";
 
 const HEIGHT = [0.84, 1, 1.14];
 const SHADE = "#1b1035";
@@ -179,21 +180,25 @@ export const CaptainFace = ({ look }: { look: Captain }) => (
   </Drawing>
 );
 
-/** The captain's boat, waterline at 0,18. */
+/** The captain on the sailing ship, waterline at 0,18. */
 export function BoatShape({ look }: { look: Captain }) {
   return (
     <g className="sea-boat">
-      <g transform="translate(0 4) scale(.62)">
+      <g transform="translate(0 2) scale(.2 .34)">
+        <ShipRig />
+      </g>
+      <g transform="translate(0 -4) scale(.62)">
         <CaptainShape look={look} />
       </g>
-      <Shape d="M-24 2H24L16 18H-16Z" fill={PAPER} stroke={INK} strokeWidth={1.5} />
-      <Shape d="M4 2H24L16 18H0Z" fill="#e3d3ae" />
+      <g transform="translate(0 2) scale(.2 .34)">
+        <ShipHull />
+      </g>
     </g>
   );
 }
 
 export const Boat = ({ look, className }: { look: Captain; className?: string }) => (
-  <Drawing box="-28 -42 56 64" className={className}>
+  <Drawing box="-34 -52 68 72" className={className}>
     <BoatShape look={look} />
   </Drawing>
 );
