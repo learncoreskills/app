@@ -24,10 +24,10 @@ export function CardBack() {
       </g>
       <g textAnchor="middle" fontFamily="'Baloo 2', Nunito, sans-serif" fontWeight={800}>
         <text x={120} y={56} fontSize={34} fill="#fff">
-          Learn
+          Imki
         </text>
         <text x={120} y={296} fontSize={32} fill="#ffd86b">
-          Core Skills
+          imki.org
         </text>
       </g>
       <path d="M52 310q8.5-6 17 0t17 0 17 0 17 0 17 0 17 0 17 0 17 0" fill="none" stroke="#7fd0ee" strokeWidth={2.5} strokeLinecap="round" />
