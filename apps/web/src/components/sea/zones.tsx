@@ -77,16 +77,134 @@ export const Chest = ({ open }: { open: boolean }) => (
   </svg>
 );
 
-/** A rope bridge over the water between two places. */
+/** A closed, smooth line through the points. x is a percentage, y is in pixels. */
+function smooth(points: readonly (readonly [number, number])[]): string {
+  const at = (i: number) => points[(i + points.length) % points.length]!;
+  let d = `M${at(0)[0]} ${at(0)[1]}`;
+  for (let i = 0; i < points.length; i++) {
+    const [p, q, r, t] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    d += `C${q[0] + (r[0] - p[0]) / 6} ${q[1] + (r[1] - p[1]) / 6} ${r[0] - (t[0] - q[0]) / 6} ${r[1] - (t[1] - q[1]) / 6} ${r[0]} ${r[1]}`;
+  }
+  return `${d}Z`;
+}
+
+/** An irregular coast for an island of this height; the same seed always draws the same one. */
+function coast(height: number, seed: number, inset: number): string {
+  const wobble = (n: number) => ((seed * 31 + n * 47) % 7) + inset;
+  const steps = Math.max(2, Math.round(height / 130));
+  const side = Array.from({ length: steps - 1 }, (_, i) => ((i + 1) / steps) * height);
+  const deep = inset * 3;
+  return smooth([
+    [14 + inset, 38 + deep],
+    [36, 10 + deep + wobble(1)],
+    [66, 18 + deep],
+    [88 - inset, 34 + deep],
+    ...side.map((y, i) => [99 - wobble(i + 2), y] as const),
+    [86 - inset, height - 30 - deep],
+    [60, height - 8 - deep - wobble(3)],
+    [34, height - 20 - deep],
+    [12 + inset, height - 34 - deep],
+    ...[...side].reverse().map((y, i) => [1 + wobble(i + 5), y] as const),
+  ]);
+}
+
+/** The ground of each kind of region: the land and its hills. */
+const COLOURS: Record<ZoneKind, readonly [string, string]> = {
+  jungle: ["#a9dd7f", "#6fbf5c"],
+  beach: ["#ffe29a", "#f6c566"],
+  snow: ["#eaf6ff", "#b7d9f3"],
+  volcano: ["#f8b896", "#d9836a"],
+  crystal: ["#cdbcf6", "#a58ce6"],
+  candy: ["#ffc8de", "#ff9fc4"],
+};
+
+/** The room a river takes between two regions. */
+export const RIVER = 88;
+/** The shore above the first region and below the last one. */
+export const SHORE = 34;
+
+export interface Region {
+  kind: ZoneKind;
+  height: number;
+  open: boolean;
+}
+
+/** A river's winding course across the island, at this height. */
+const course = (y: number, seed: number): string => {
+  const k = seed % 2 === 0 ? 1 : -1;
+  return `M-4 ${y}C14 ${y - 22 * k} 30 ${y + 20 * k} 50 ${y}S86 ${y - 22 * k} 104 ${y + 4 * k}`;
+};
+
+/** The one ground of the whole island: its shadow on the sea, the shore, then region after region, cut by rivers. */
+export function Terrain({ regions, height, seed, id }: { regions: readonly Region[]; height: number; seed: number; id: string }) {
+  const shore = coast(height, seed, 0);
+  let top = SHORE;
+  const placed = regions.map((region) => {
+    const at = top;
+    top += region.height + RIVER;
+    return { ...region, top: at };
+  });
+  return (
+    <svg className="sea-isle-land" viewBox={`0 0 100 ${height}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id={id}>
+          <path d={coast(height, seed, 3)} />
+        </clipPath>
+      </defs>
+      <path d={shore} transform="translate(0 16)" fill="rgb(5 45 90 / 30%)" />
+      <path d={shore} fill="none" stroke="rgb(255 255 255 / 45%)" strokeWidth={28} vectorEffect="non-scaling-stroke" />
+      <path d={shore} fill="none" stroke="#fff" strokeWidth={16} vectorEffect="non-scaling-stroke" />
+      <path d={shore} fill="#f4dc9a" stroke="#f4dc9a" strokeWidth={9} vectorEffect="non-scaling-stroke" />
+      <g clipPath={`url(#${id})`}>
+        {placed.map((region, i) => {
+          const [land, hill] = COLOURS[region.kind];
+          const from = i === 0 ? 0 : region.top - RIVER / 2;
+          return (
+            <g key={i}>
+              <path d={i === 0 ? `M-4 0H104V${height}H-4Z` : `${course(from, seed + i)}V${height}H-4Z`} fill={land} />
+              {Array.from({ length: Math.max(1, Math.floor(region.height / 200)) }, (_, n) => {
+                const y = region.top + 190 + n * 190;
+                const left = (n + i + seed) % 2 === 0;
+                return <path key={n} d={left ? `M4 ${y}C12 ${y - 74} 34 ${y - 62} 48 ${y}Z` : `M52 ${y}C68 ${y - 80} 88 ${y - 54} 96 ${y}Z`} fill={hill} opacity={0.5} />;
+              })}
+              {!region.open && <rect x={-4} y={from} width={108} height={region.height + RIVER} fill="#dfe8f2" opacity={0.32} />}
+            </g>
+          );
+        })}
+        {placed.slice(1).map((region, i) => (
+          <g key={i} fill="none" strokeLinecap="round">
+            <path d={course(region.top - RIVER / 2, seed + i + 1)} stroke="#f4dc9a" strokeWidth={46} vectorEffect="non-scaling-stroke" />
+            <path d={course(region.top - RIVER / 2, seed + i + 1)} stroke="#2aa7de" strokeWidth={34} vectorEffect="non-scaling-stroke" />
+            <path d={course(region.top - RIVER / 2, seed + i + 1)} stroke="#bfeeff" strokeWidth={3} strokeDasharray="14 22" vectorEffect="non-scaling-stroke" />
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+export const Cloud = () => (
+  <svg viewBox="-60 -34 120 60" aria-hidden="true" focusable="false">
+    <path d="M-44 18C-62 18-58-8-38-6-38-28-4-36 6-16 20-32 48-22 40-2 60-4 60 18 42 18Z" fill="#fff" />
+  </svg>
+);
+
+/** A plank bridge over a river. */
 export const Bridge = () => (
   <div className="sea-bridge" aria-hidden="true">
-    <svg viewBox="-60 0 120 72" focusable="false">
-      <rect x={-24} y={0} width={48} height={72} fill="#8a5227" />
-      {[3, 15, 27, 39, 51, 63].map((y) => (
-        <rect key={y} x={-28} y={y} width={56} height={8} rx={3} fill="#d79a55" />
+    <svg viewBox="-40 0 80 88" focusable="false">
+      <rect x={-21} y={14} width={50} height={66} rx={6} fill="rgb(5 45 90 / 25%)" />
+      <rect x={-23} y={8} width={46} height={72} fill="#8a5227" />
+      {[9, 21, 33, 45, 57, 69].map((y) => (
+        <rect key={y} x={-27} y={y} width={54} height={9} rx={3} fill="#e0a760" />
       ))}
-      <path d="M-30 0Q-38 36-30 72M30 0Q38 36 30 72" fill="none" stroke="#f3d9a4" strokeWidth={4} strokeLinecap="round" />
-      {[-31, 31].map((x) => [4, 68].map((y) => <circle key={`${x}${y}`} cx={x} cy={y} r={5.5} fill="#6d3f1c" />))}
+      {[-27, 27].map((x) => (
+        <g key={x}>
+          <path d={`M${x} 10Q${x * 1.3} 44 ${x} 78`} fill="none" stroke="#fbe3b0" strokeWidth={4} strokeLinecap="round" />
+          <circle cx={x} cy={9} r={5.5} fill="#6d3f1c" />
+          <circle cx={x} cy={79} r={5.5} fill="#6d3f1c" />
+        </g>
+      ))}
     </svg>
   </div>
 );

@@ -19,11 +19,11 @@ import { Star } from "./drawings/shapes.js";
 import { FriendPanel } from "./FriendPanel.js";
 import { OwlSays } from "./SeaFrame.js";
 import { islandPath, useSail, worldVars, type Place } from "./seaNav.js";
-import { Bridge, Chest, Scenery, ZONE_KINDS, type ZoneKind } from "./zones.js";
+import { Bridge, Chest, Cloud, RIVER, SHORE, Scenery, Terrain, ZONE_KINDS, type ZoneKind } from "./zones.js";
 
 const STOP_HEIGHT = 158;
-const TITLE_HEIGHT = 132;
-const CHEST_HEIGHT = 84;
+const TITLE_HEIGHT = 138;
+const CHEST_HEIGHT = 92;
 /** Where the path swings to, in percent of its width. */
 const SWING = [50, 27, 50, 73];
 
@@ -175,7 +175,15 @@ export function SeaIsland({ atlas, quest, captain, world, tier, questTier }: Sea
           <FriendPanel atlas={atlas} quest={quest} world={world} tier={tier} here={here} />
           {stops.length === 0 && <p className="sea-empty">{t("sea.island.empty")}</p>}
           {open.length < stops.length && <p className="sea-hidden">{t("sea.island.mist")}</p>}
-          <div className="sea-path">
+          <div className="sea-path" style={{ paddingBlock: SHORE }}>
+            {zones.length > 0 && (
+              <Terrain
+                regions={zones}
+                height={zones.reduce((sum, zone) => sum + zone.height, SHORE * 2 + RIVER * (zones.length - 1))}
+                seed={world.length}
+                id={`isle-${world}`}
+              />
+            )}
             {zones.map((zone, index) => (
               <Fragment key={zone.title}>
                 {index > 0 && <Bridge />}
@@ -196,9 +204,14 @@ export function SeaIsland({ atlas, quest, captain, world, tier, questTier }: Sea
                     )}
                   </div>
                   {zone.spots.map(({ stop, x, top }, n) => (
-                    <span key={stop.key} className={`sea-scenery sea-scenery--${x > 50 || (x === 50 && n % 2 === 0) ? "left" : "right"}`} style={{ top: top + 16 }}>
-                      <Scenery kind={zone.kind} />
-                    </span>
+                    <Fragment key={stop.key}>
+                      <span className={`sea-scenery sea-scenery--${x > 50 || (x === 50 && n % 2 === 0) ? "left" : "right"}`} style={{ top: top + 6 + ((n * 37) % 30), width: 66 + ((n * 23) % 34) }}>
+                        <Scenery kind={zone.kind} />
+                      </span>
+                      <span className={`sea-scenery sea-scenery--${x > 50 || (x === 50 && n % 2 === 0) ? "right" : "left"}`} style={{ top: top + 96, width: 38 }}>
+                        <Scenery kind={zone.kind} />
+                      </span>
+                    </Fragment>
                   ))}
                   {zone.spots.map(({ stop, x, top, open: reachable, fresh }) => {
                     if (!reachable) {
@@ -233,6 +246,12 @@ export function SeaIsland({ atlas, quest, captain, world, tier, questTier }: Sea
                       </Link>
                     );
                   })}
+                  {!zone.open &&
+                    [28, 55, 82].map((share, n) => (
+                      <span key={share} className="sea-cloud" style={{ top: `${share}%`, left: n % 2 === 0 ? "-2%" : "68%" }}>
+                        <Cloud />
+                      </span>
+                    ))}
                   <span className="sea-zone-chest">
                     <Chest open={zone.spots.every((spot) => spot.stop.stars > 0)} />
                   </span>

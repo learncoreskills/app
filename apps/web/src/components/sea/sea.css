@@ -456,31 +456,30 @@ body.sea-open :is(.app-nav-bar, .app-nav, .app-nav-current-page, .site-footer, .
 .sea-sheet .friend-back { width: min(70%, 260px); margin-inline: auto; }
 .friend-back .card-back { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 14px 30px rgb(4 40 80 / 45%); }
 
-/* ---- The places of an island's path: one world per topic, joined by bridges ---- */
-.sea-path { position: relative; margin-top: 12px; }
-.sea-zone { position: relative; overflow: hidden; border: 5px solid #fffaf0; border-radius: 36px; background: var(--zone); box-shadow: 0 7px 0 rgb(11 60 90 / 28%); }
-.sea-zone[data-zone="jungle"] { --zone: linear-gradient(#d4f2b4, #a6dc8c); }
-.sea-zone[data-zone="beach"] { --zone: linear-gradient(#ffe9ae, #ffd58a); }
-.sea-zone[data-zone="snow"] { --zone: linear-gradient(#eef8ff, #c3e2f7); }
-.sea-zone[data-zone="volcano"] { --zone: linear-gradient(#ffd9c4, #f7b199); }
-.sea-zone[data-zone="crystal"] { --zone: linear-gradient(#e6dcfd, #c3b0f2); }
-.sea-zone[data-zone="candy"] { --zone: linear-gradient(#ffe0ee, #ffc0da); }
-.sea-zone-path { position: absolute; inset: 0; width: 100%; height: 100%; }
-.sea-zone-sign { position: absolute; left: 8px; right: 8px; top: 8px; display: grid; justify-items: center; gap: 2px; text-align: center; }
-.sea-zone-sign p { padding: 1px 14px; border-radius: 999px; background: var(--ink); color: #fff; font: 800 16px "Baloo 2", sans-serif; }
-.sea-zone-sign h2, .sea-mist-title { max-width: 100%; padding: 5px 16px; border-radius: 14px; background: #f7dfae; box-shadow: 0 4px 0 #b9843f; font-size: 18px; line-height: 1.15; }
+/* ---- The places of an island's path: one little island per topic, joined by bridges ---- */
+.sea-island .sea-land { padding: 0; border: 0; background: none; box-shadow: none; }
+.sea-island .sea-island-head { padding: 8px 14px; border-radius: 40px 30px 44px 28px; background: var(--paper); box-shadow: 0 7px 0 rgb(11 60 90 / 28%); }
+.sea-path { position: relative; margin-top: 18px; }
+.sea-zone { position: relative; }
+.sea-isle-land, .sea-zone-path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sea-zone-sign { position: absolute; left: 20px; right: 20px; top: 14px; display: grid; justify-items: center; text-align: center; }
+.sea-zone-sign p { position: relative; z-index: 1; padding: 2px 26px; background: var(--ink); color: #fff; font: 800 16px "Baloo 2", sans-serif; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%, 12px 50%); }
+.sea-zone-sign h2, .sea-mist-title { max-width: 100%; margin-top: -4px; padding: 10px 24px 8px; border-radius: 46% 54% 48% 52% / 22px 26px 24px 20px; background: #fdf0cf; box-shadow: 0 5px 0 #c08c48; font-size: 18px; line-height: 1.15; }
 .sea-zone-sign h2 span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .sea-mist-title { font-weight: 800; }
-.sea-scenery { position: absolute; width: 74px; pointer-events: none; }
-.sea-scenery--left { left: 2px; }
-.sea-scenery--right { right: 2px; }
-.sea-zone-chest { position: absolute; left: 50%; bottom: 8px; width: 68px; margin-left: -34px; }
-.sea-bridge { height: 72px; margin: -2px -10px; background: repeating-radial-gradient(ellipse 30px 10px at 20px 50%, transparent 0 8px, rgb(255 255 255 / 35%) 9px 11px, transparent 12px 22px), linear-gradient(#59c3f2, #1596c9); background-size: 90px 36px, auto; }
-.sea-bridge svg { display: block; height: 100%; margin: 0 auto; }
-/* A place still in the clouds: its colours and shapes can be guessed, its games cannot. */
-.sea-zone--mist .sea-scenery { filter: brightness(.25) saturate(0); opacity: .35; }
-.sea-zone--mist::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60px 34px at 12% 30%, #fff 60%, transparent 62%), radial-gradient(80px 40px at 88% 52%, #fff 60%, transparent 62%), radial-gradient(70px 36px at 18% 76%, #fff 60%, transparent 62%), radial-gradient(90px 40px at 80% 92%, #fff 60%, transparent 62%); opacity: .7; animation: sea-clouds 7s ease-in-out infinite alternate; }
-@keyframes sea-clouds { to { transform: translateX(14px); } }
+.sea-scenery { position: absolute; pointer-events: none; }
+.sea-scenery--left { left: 4%; }
+.sea-scenery--right { right: 4%; }
+.sea-zone-chest { position: absolute; left: 50%; bottom: 8px; width: 76px; margin-left: -38px; }
+.sea-zone .sea-stop-disc { box-shadow: 0 9px 0 rgb(70 40 10 / 25%); }
+.sea-zone .sea-stop[data-state="current"] .sea-stop-disc { box-shadow: 0 0 0 4px var(--ink), 0 12px 0 rgb(70 40 10 / 30%); }
+.sea-zone .sea-stop-name { padding: 1px 10px; border-radius: 999px; background: rgb(255 250 240 / 88%); }
+.sea-bridge { position: relative; z-index: 1; height: 88px; }
+.sea-bridge svg { display: block; height: 100%; margin: 0 auto; overflow: visible; }
+/* An island still in the clouds: its colours and shapes can be guessed, its games cannot. */
+.sea-zone--mist .sea-scenery { filter: brightness(.3) saturate(0); opacity: .35; }
+.sea-cloud { position: absolute; width: 34%; opacity: .85; pointer-events: none; animation: sea-clouds 7s ease-in-out infinite alternate; }
+@keyframes sea-clouds { to { transform: translateX(18px); } }
 .sea-zone--mist .sea-zone-chest { filter: drop-shadow(0 0 12px #ffe27a); animation: sea-wiggle 3s ease-in-out infinite; z-index: 1; }
 @keyframes sea-wiggle { 0%, 80%, 100% { transform: none; } 85% { transform: rotate(-9deg); } 92% { transform: rotate(9deg); } }
-.sea-stop--mist .sea-stop-disc { background: radial-gradient(circle at 35% 30%, #5a6f9e, #27395f); border: 4px solid #ffe27a; color: #ffe27a; font: 800 40px "Baloo 2", sans-serif; box-shadow: 0 0 18px rgb(255 226 122 / 85%); }
+.sea-zone .sea-stop--mist .sea-stop-disc { background: radial-gradient(circle at 35% 30%, #5a6f9e, #27395f); border: 4px solid #ffe27a; color: #ffe27a; font: 800 40px "Baloo 2", sans-serif; box-shadow: 0 0 18px rgb(255 226 122 / 85%); }
