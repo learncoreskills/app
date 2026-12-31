@@ -65,15 +65,39 @@ export const Scenery = ({ kind }: { kind: ZoneKind }) => (
   </svg>
 );
 
-/** The treasure at the end of a place: shut until every game of it has a star. */
-export const Chest = ({ open }: { open: boolean }) => (
-  <svg viewBox="-34 -46 68 52" aria-hidden="true" focusable="false">
-    {open && <path d="M-24-24L-32-42M0-28V-46M24-24L32-42" stroke="#ffc62e" strokeWidth={5} strokeLinecap="round" />}
-    <rect x={-24} y={-18} width={48} height={22} rx={4} fill="#a0602a" />
-    <path d={open ? "M-24-20L-28-36Q0-48 28-36L24-20Z" : "M-24-18Q-24-36 0-36T24-18Z"} fill="#c07a35" />
-    <path d="M-24-18H24M-14-18V4M14-18V4" stroke="#ffd23f" strokeWidth={4} />
-    <rect x={-6} y={-22} width={12} height={12} rx={3} fill="#ffd23f" />
-    <circle cy={-16} r={2.4} fill="#7a4a26" />
+/** The gate before a bridge: barred until the region beyond it opens, then both doors stand aside. */
+export const Gate = ({ open }: { open: boolean }) => (
+  <svg viewBox="-40 -56 80 62" aria-hidden="true" focusable="false">
+    {open ? (
+      <path d="M-28 2V-34L-38-28V8ZM28 2V-34L38-28V8Z" fill="#c07a35" stroke="#7a4a26" strokeWidth={2} />
+    ) : (
+      <g>
+        <rect x={-28} y={-34} width={56} height={36} rx={3} fill="#c07a35" />
+        <path d="M-14-34V2M0-34V2M14-34V2M-28-24H28M-28-8H28" stroke="#7a4a26" strokeWidth={3} />
+        <path d="M-6-18V-22a6 6 0 0 1 12 0v4" fill="none" stroke="#5a6478" strokeWidth={3.5} />
+        <rect x={-9} y={-18} width={18} height={14} rx={3} fill="#ffd23f" />
+        <circle cy={-11} r={2.6} fill="#7a4a26" />
+      </g>
+    )}
+    <path d="M-30 4V-42M30 4V-42" stroke="#8a5227" strokeWidth={9} strokeLinecap="round" />
+    <path d="M30-44V-54L40-50 30-46" fill={open ? "#3f9a50" : "#e0503f"} />
+  </svg>
+);
+
+/** The island's treasure, at the very end of its path: shut until every game of the island has a star. */
+export const Treasure = ({ open }: { open: boolean }) => (
+  <svg viewBox="-60 -76 120 88" aria-hidden="true" focusable="false">
+    <g stroke="#ffd23f" strokeWidth={5} strokeLinecap="round">
+      <path d="M-42-40L-54-48M-26-56L-33-70M0-60V-74M26-56L33-70M42-40L54-48" />
+    </g>
+    <ellipse cy={6} rx={50} ry={6} fill="#000" opacity={0.18} />
+    <path d="M-46 6L-36-4H36L46 6Z" fill="#b9b3c9" />
+    <rect x={-34} y={-30} width={68} height={28} rx={5} fill="#8a3f9e" />
+    <path d={open ? "M-34-32L-40-52Q0-70 40-52L34-32Z" : "M-34-28Q-34-54 0-54T34-28Z"} fill="#a555bd" />
+    {open && <path d="M-30-30Q-20-46-8-36 0-50 10-36 22-46 30-30Z" fill="#ffd23f" />}
+    <path d="M-34-28H34M-21-28V-3M21-28V-3" stroke="#ffd23f" strokeWidth={6} />
+    <rect x={-10} y={-36} width={20} height={20} rx={5} fill="#ffd23f" stroke="#c98500" strokeWidth={2} />
+    <path d="M0-33L2.6-28 8-27 4-23 5-18 0-21-5-18-4-23-8-27-2.6-28Z" fill="#fff" />
   </svg>
 );
 

@@ -19,11 +19,12 @@ import { Star } from "./drawings/shapes.js";
 import { FriendPanel } from "./FriendPanel.js";
 import { OwlSays } from "./SeaFrame.js";
 import { islandPath, useSail, worldVars, type Place } from "./seaNav.js";
-import { Bridge, Chest, Cloud, RIVER, SHORE, Scenery, Terrain, ZONE_KINDS, type ZoneKind } from "./zones.js";
+import { Bridge, Cloud, Gate, RIVER, Treasure, SHORE, Scenery, Terrain, ZONE_KINDS, type ZoneKind } from "./zones.js";
 
 const STOP_HEIGHT = 158;
 const TITLE_HEIGHT = 138;
-const CHEST_HEIGHT = 92;
+const GATE_HEIGHT = 92;
+const TREASURE_HEIGHT = 160;
 /** Where the path swings to, in percent of its width. */
 const SWING = [50, 27, 50, 73];
 
@@ -61,7 +62,7 @@ function layOut(stops: readonly AtlasCountry[], world: string): Zone[] {
       kind: ZONE_KINDS[(first + index) % ZONE_KINDS.length]!,
       open: topic.stops.some((s) => open.has(s.key)),
       spots,
-      height: TITLE_HEIGHT + spots.length * STOP_HEIGHT + CHEST_HEIGHT,
+      height: TITLE_HEIGHT + spots.length * STOP_HEIGHT + (index === topics.length - 1 ? TREASURE_HEIGHT : GATE_HEIGHT),
     };
   });
 }
@@ -252,9 +253,15 @@ export function SeaIsland({ atlas, quest, captain, world, tier, questTier }: Sea
                         <Cloud />
                       </span>
                     ))}
-                  <span className="sea-zone-chest">
-                    <Chest open={zone.spots.every((spot) => spot.stop.stars > 0)} />
-                  </span>
+                  {index < zones.length - 1 ? (
+                    <span className="sea-zone-gate">
+                      <Gate open={zones[index + 1]!.open} />
+                    </span>
+                  ) : (
+                    <span className="sea-zone-treasure">
+                      <Treasure open={stops.every((s) => s.stars > 0)} />
+                    </span>
+                  )}
                 </div>
               </Fragment>
             ))}
