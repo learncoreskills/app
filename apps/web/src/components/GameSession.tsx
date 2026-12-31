@@ -4,7 +4,9 @@ import { useReducedMotion } from "@learncoreskills/activity-ui";
 import { itemToMasterySignal, scoreRound, type RoundScore } from "@learncoreskills/mastery-engine";
 import type { ActivityResultItem, GameToApp } from "@learncoreskills/subject-contract";
 
+import { SoundToggle } from "../activity-engine/ActivityStage.js";
 import { GameFrame } from "../activity-engine/GameFrame.js";
+import { isFeedbackSoundOn } from "../activity-engine/feedbackSound.js";
 import type { ExerciseDefinition, Grade } from "../domain/session/exerciseRegistry.js";
 import { persistSignal } from "../domain/session/practiceSession.js";
 import { useTranslation } from "../i18n/useTranslation.js";
@@ -53,6 +55,7 @@ export function GameSession({ childId, exercise, grade, onComplete, loadHtml = d
   const [result, setResult] = useState<{ shown: Result; score: RoundScore } | null>(null);
   const items = useRef<ActivityResultItem[]>([]);
   const [paused, setPaused] = useState(false);
+  const [sound, setSound] = useState(isFeedbackSoundOn);
   const runSeed = useRef(seed ?? Date.now() % 2147483647);
   const label = lang === "fr" ? game.labels.fr : game.labels.en;
   const known = useRef(new Set(exercise.competencies.map((c) => c.id)));
@@ -102,6 +105,7 @@ export function GameSession({ childId, exercise, grade, onComplete, loadHtml = d
           </button>
         </div>
       )}
+      <SoundToggle onChange={setSound} />
       {load.state === "ready" && (
         <GameFrame
           key={attempt}
@@ -110,6 +114,7 @@ export function GameSession({ childId, exercise, grade, onComplete, loadHtml = d
           seed={runSeed.current}
           tier={game.tier}
           reducedMotion={reducedMotion}
+          sound={sound}
           title={t("gameSession.frameTitle", { label })}
           paused={paused}
           onItem={onItem}

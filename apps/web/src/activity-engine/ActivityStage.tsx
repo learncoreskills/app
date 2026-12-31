@@ -35,7 +35,7 @@ function ReplayButton({ text, lang }: { text: string; lang: "en" | "fr" }) {
 }
 
 /** Mutes or unmutes the answer chime; the choice is remembered on this device. */
-function SoundToggle() {
+export function SoundToggle({ onChange }: { onChange?: (on: boolean) => void }) {
   const { t } = useTranslation();
   const [on, setOn] = useState(isFeedbackSoundOn);
   const label = t(on ? "scene.sound.on" : "scene.sound.off");
@@ -49,6 +49,7 @@ function SoundToggle() {
       onClick={() => {
         setFeedbackSoundOn(!on);
         setOn(!on);
+        onChange?.(!on);
       }}
     >
       <span aria-hidden="true">{on ? "🔔" : "🔕"}</span>

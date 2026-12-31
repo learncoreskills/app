@@ -68,7 +68,7 @@ export function GameFrame(props: GameFrameProps) {
       const p = live.current;
       switch (msg.type) {
         case "hello":
-          post({ v: 1, type: "init", lang, seed, tier, reducedMotion, sound });
+          post({ v: 1, type: "init", lang, seed, tier, reducedMotion, sound: live.current.sound ?? false });
           timer = setTimeout(() => { if (!ready) fail("The game did not start."); }, readyTimeoutMs);
           break;
         case "ready":
@@ -95,7 +95,12 @@ export function GameFrame(props: GameFrameProps) {
       window.removeEventListener("message", onMessage);
       clearTimeout(timer);
     };
-  }, [html, lang, seed, tier, reducedMotion, sound, readyTimeoutMs]);
+  }, [html, lang, seed, tier, reducedMotion, readyTimeoutMs]);
+
+  // The child can mute in the middle of a game: tell it, without restarting it.
+  useEffect(() => {
+    frameRef.current?.contentWindow?.postMessage({ v: 1, type: "sound", sound }, "*");
+  }, [sound]);
 
   useImperativeHandle(props.handleRef, () => ({
     requestResult: () => frameRef.current?.contentWindow?.postMessage({ v: 1, type: "getResult" }, "*"),
