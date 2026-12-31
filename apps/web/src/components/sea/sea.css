@@ -69,8 +69,10 @@ body.sea-open :is(.app-nav-bar, .app-nav, .app-nav-current-page, .site-footer, .
 .sea-owl { z-index: 3; min-height: 88px; background: var(--paper); border-top: 4px solid var(--w); color: var(--ink); padding-bottom: env(safe-area-inset-bottom); }
 .sea-owl--alone { position: sticky; bottom: 0; }
 .sea-owl-bar { display: flex; align-items: center; gap: 10px; min-height: 84px; max-width: 900px; margin: auto; padding: 8px 12px; }
-.sea-owl-button { flex: none; width: 56px; height: 60px; padding: 0; border: 0; border-radius: 22px; background: none; }
-.sea-owl-picture { flex: none; width: 56px; height: 58px; }
+.sea-logo { flex: none; display: flex; flex-direction: column; align-items: center; }
+.sea-logo-name { font: 800 15px/1 "Baloo 2", Nunito, system-ui, sans-serif; letter-spacing: .5px; }
+.sea-owl-button { flex: none; width: 56px; height: 52px; padding: 0; border: 0; border-radius: 22px; background: none; }
+.sea-owl-picture { flex: none; width: 50px; height: 52px; }
 .sea-owl-says { flex: 1; min-width: 0; margin: 0; font: 700 17px/1.25 Nunito, sans-serif; overflow-wrap: anywhere; }
 .sea-owl-bar[data-tone="right"] .sea-owl-says::before { content: "✓ "; font-weight: 800; color: #1c7a44; }
 .sea-owl-bar[data-tone="right"] .sea-owl-picture { animation: sea-hop .5s; }

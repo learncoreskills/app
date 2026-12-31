@@ -157,13 +157,17 @@ export function OwlSays({ say, action, tone }: OwlSaysProps) {
   const picture = <Imki className="sea-owl-picture" mood={mood} />;
   const bar = (
     <div className="sea-owl-bar" data-tone={tone}>
-      {canSpeak() ? (
-        <button type="button" className="sea-owl-button" aria-label={t("sea.owl.listen")} onClick={() => speak(say, lang)}>
-          {picture}
-        </button>
-      ) : (
-        picture
-      )}
+      {/* The robot with the site's name under it: the logo, so a phone without an address bar still says where we are. */}
+      <div className="sea-logo">
+        {canSpeak() ? (
+          <button type="button" className="sea-owl-button" aria-label={t("sea.owl.listen")} onClick={() => speak(say, lang)}>
+            {picture}
+          </button>
+        ) : (
+          picture
+        )}
+        <span className="sea-logo-name">{t("appNav.brandName")}</span>
+      </div>
       <p role="status" className="sea-owl-says">
         {say}
       </p>
