@@ -52,7 +52,7 @@ jobs:
           npx --yes wrangler@4 d1 export learncoreskills-community --remote --output=community.sql
           openssl enc -aes-256-cbc -pbkdf2 -salt -in community.sql -out community.sql.enc -pass env:D1_BACKUP_PASSPHRASE
           rm community.sql
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: community-backup
           path: community.sql.enc
